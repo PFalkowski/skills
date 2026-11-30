@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Exercises check-unlisted-tests.sh against fixtures: a test file named in the workflow or matched by
+# a loop glob passes; one that is neither fails, whether it is a *.test.* file or a tests/test_*.py module.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CHECK="$ROOT/scripts/check-unlisted-tests.sh"
+
+fail=0
+expect_status() {
+  local desc="$1" expected="$2" dir="$3" out status
+  out=$(CHECK_TESTS_ROOT="$dir" bash "$CHECK" 2>&1); status=$?
+  if [ "$status" -ne "$expected" ]; then
+    echo "FAIL: $desc -- expected exit $expected, got $status"
+    echo "$out"
+    fail=$((fail + 1))
+  fi
+}
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+make_tree() {
+  local d="$1"
+  mkdir -p "$d/.github/workflows" "$d/a/scripts" "$d/b" "$d/tests" "$d/x/fixtures/tests"
+  touch "$d/a/scripts/one.test.sh" "$d/b/two.test.js" "$d/tests/test_alpha.py" "$d/x/fixtures/tests/test_skipped.py"
+  cat > "$d/.github/workflows/checks.yml" <<'YML'
+      - run: |
+          python3 -m unittest discover -s tests -p 'test_al*.py'
+          bash a/scripts/one.test.sh
+          for t in b/*.test.js; do
+            node --test "$t"
+          done
+YML
+}
+
+make_tree "$TMP/good"
+expect_status "named, globbed and fixture files pass" 0 "$TMP/good"
+
+make_tree "$TMP/sh"
+touch "$TMP/sh/a/scripts/three.test.sh"
+expect_status "an unlisted .test.sh file fails" 1 "$TMP/sh"
+
+make_tree "$TMP/mjs"
+touch "$TMP/mjs/c.test.mjs"
+expect_status "an unlisted .test.mjs file fails" 1 "$TMP/mjs"
+
+make_tree "$TMP/py"
+touch "$TMP/py/tests/test_beta.py"
+expect_status "an unlisted tests/test_*.py module fails" 1 "$TMP/py"
+
+if [ "$fail" -ne 0 ]; then
+  echo "$fail check(s) failed"
+  exit 1
+fi
+echo "ok"
