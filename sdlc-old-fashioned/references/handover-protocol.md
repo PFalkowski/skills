@@ -109,9 +109,10 @@ $brief = "<state>/runs/$phase.brief.md"
 $log   = "<state>/runs/$phase.log"
 $sid   = [guid]::NewGuid().Guid            # so you know exactly which transcript file it is
 
+$env:CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS = "0"
 Get-Content $brief -Raw |
   claude -p --session-id $sid --model opus --add-dir . `
-    --permission-mode acceptEdits --verbose 2>&1 |
+    --permission-mode auto --verbose 2>&1 |
   Tee-Object -FilePath $log
 ```
 
@@ -119,13 +120,14 @@ Get-Content $brief -Raw |
 ```bash
 phase="05-plan-review"; sid=$(uuidgen)
 cat "<state>/runs/$phase.brief.md" \
- | claude -p --session-id "$sid" --model opus --add-dir . \
-     --permission-mode acceptEdits --verbose 2>&1 \
+ | CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p --session-id "$sid" --model opus --add-dir . \
+     --permission-mode auto --verbose 2>&1 \
  | tee "<state>/runs/$phase.log"
 ```
 
 Notes:
 - `claude -p` reads the prompt from **stdin** when piped, avoiding command-line length/escaping limits.
+- `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` lets a phase wait for its own background subagents. Without it, print mode stops them about 10 minutes after the phase's last turn, and a review phase that fans out reviewers ends without posting.
 - Run **one process at a time**. The gates keep phases sequential, so there's no working-tree contention.
 - Add `--output-format stream-json` (with `--verbose`) if you want to parse the run programmatically; plain text is fine for human inspection.
 - If a phase dies (API error, timeout), re-dispatch changing **one variable at a time** — resume the session first, then a fresh process, then another model — so the cause is learnable rather than asserted. A phase that keeps dying at its write is re-briefed to write the artifact incrementally, so a crash costs a paragraph, not the phase.
@@ -176,7 +178,7 @@ It checks the gate against those, writes its decision (scope change, revised fig
 
 ## Permissions & safety
 
-- Non-interactive children must not hang on a prompt. Use `--permission-mode acceptEdits` for edit/build phases (auto-approves file edits, still refuses genuinely risky actions). For a fully sandboxed autonomous run you *may* use `--dangerously-skip-permissions` — only inside a sandbox, never for a phase that can touch an irreversible/outward action.
+- Non-interactive children must not hang on a prompt. Use `--permission-mode auto`: it approves what the session's classifier and rules allow and refuses risky actions. `acceptEdits` approves only file edits, so a phase under it cannot run `gh`, `git fetch` or the repo's check scripts. For a fully sandboxed autonomous run you *may* use `--dangerously-skip-permissions` — only inside a sandbox, never for a phase that can touch an irreversible/outward action.
 - **Irreversible gates** (Phase 12 merge to a protected branch, publish, schema/data migration, spend) are **never** delegated to a skip-permissions child. The child stops at the gate and hands the action back; the conductor performs it under the usual stop-and-confirm, on explicit human go (attended) or per the logged decision (autonomous).
 - Scope the child's reach with `--add-dir` to the repo; don't hand it directories it has no business in.
 
