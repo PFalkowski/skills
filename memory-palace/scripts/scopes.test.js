@@ -483,6 +483,32 @@ test('in a deleted current folder, global and --palace commands work and only th
     'the current folder no longer exists, so it has no project scope. Change to an existing folder, or use --scope global. Nothing was changed.');
 });
 
+test('430: in a deleted current folder, a bare read or status warns that it left out the project scope', { skip: process.platform === 'win32' }, async (t) => {
+  const box = sandbox(t);
+  ok(await cli(box.env, ['setup'], UNPROTECTED));
+  ok(await cli(box.env, ['save'], memoryAt('wing/room', 'x')));
+  const warning = 'project palace: the current folder no longer exists, so it has no project scope. Change to an existing folder, or use --scope global. Nothing was changed.';
+  assert.deepStrictEqual(ok(inDeletedFolder(box, ['recall'], { place: 'p/only' })), { found: false, warning });
+  assert.strictEqual(ok(inDeletedFolder(box, ['recall'], { place: 'wing/room' })).warning, warning);
+  assert.strictEqual(ok(inDeletedFolder(box, ['browse'], { place: 'wing' })).warning, warning);
+  assert.strictEqual(ok(inDeletedFolder(box, ['list'], { place: 'wing' })).warning, warning);
+  assert.strictEqual(ok(inDeletedFolder(box, ['status'])).warning, warning);
+});
+
+test('429: save and forget with --palace exit 0 when labelling the scope fails after the write', { skip: process.platform === 'win32' }, async (t) => {
+  const box = sandbox(t);
+  const root = project(box);
+  ok(await cli(box.env, ['setup'], UNPROTECTED));
+  const shim = path.join(box.root, 'shim');
+  fs.mkdirSync(shim);
+  fs.writeFileSync(path.join(shim, 'git'), `#!/bin/sh\ncase "$*" in *"rev-parse --path-format=absolute"*) sleep 7;; esac\nexec ${execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()} "$@"\n`, { mode: 0o755 });
+  const hanging = { ...box.env, PATH: `${shim}${path.delimiter}${box.env.PATH}` };
+  assert.strictEqual(ok(await cli(hanging, ['save', '--palace', box.globalFolder], memoryAt('a/d', 'first'), { cwd: root })).scope, null);
+  fs.writeFileSync(box.record, JSON.stringify({ ...box.machine(), projects: null }));
+  assert.strictEqual(ok(await cli(box.env, ['forget', '--palace', box.globalFolder], { place: 'a/d' }, { cwd: root })).scope, null);
+  assert.deepStrictEqual(ok(await cli(box.env, ['recall', '--palace', box.globalFolder], { place: 'a/d' })), { found: false });
+});
+
 test('a session save never creates a folder through a link planted at the temporary fallback', { skip: process.platform === 'win32' }, async (t) => {
   const box = sandbox(t);
   const { XDG_RUNTIME_DIR: _, ...env } = withSession(box.env, 'abc');
