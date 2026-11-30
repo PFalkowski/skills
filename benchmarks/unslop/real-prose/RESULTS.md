@@ -225,15 +225,18 @@ drop or invert the rule: "You cannot read the check without the tool." (inverted
 reader can follow each step. Do not upgrade the tool between runs." (the match crossed a
 sentence end), "The report is ready once no tool error remains." ("read" matched "ready")
 and "Use the following: no tool version drift." ("follow" matched "following"). It also
-accepted "No one can read the check without the tool." and "Without the tool, nobody can
-read the check." The new key keeps every gap inside one sentence. It matches the reading
-words as whole words ("read", "reads", "reader", "readable", "follow", "followed" and so
-on). It fails when "cannot", "not", "never", "unable", "nobody", "no one", "impossible" or
-"-n't" is one of the 3 words before the reading word, or before "without", or anywhere
-between "tool" and the reading word. A negation further back in the sentence does not
-count, so "It is not enough to run it: the check must be readable without the tool."
-passes. One known limit: "e.g." ends a sentence for the key, so "A reader can follow it,
-e.g. on paper, without the tool." fails.
+accepted "No one can read the check without the tool.", "Without the tool, nobody can
+read the check." and "A reader cannot follow the check without the tool." The new key
+keeps every gap inside one sentence. It matches the reading words as whole words ("read",
+"reads", "readable", "follow", "followed" and so on). "Reader" and "readers" count as a
+reading word only when they come before "without … tool". The key fails when "cannot",
+"not", "never", "unable", "no", "nobody", "impossible" or "-n't" is one of the 3 words
+before the reading word or before "without", or lies between the reading word and the
+"without … tool" phrase. A negation further back in the sentence does not count, so "It is not enough to run
+it: the check must be readable without the tool." passes. Known limits: "e.g." ends a
+sentence for the key, so "A reader can follow it, e.g. on paper, without the tool."
+fails. Wording that weakens the rule without a negation, such as "The check is hard to
+read without the tool.", still passes.
 
 The #397 key also dropped "model" from the tool words (the frozen key had "tool",
 "checker" or "model"), and the #397 addendum did not say so. It stays out: in this source
@@ -251,15 +254,15 @@ fronted "Until a check has been seen to fail, it proves nothing." Both keys now 
 gap inside one sentence.
 
 **Tests.** `tests/test_unslop_real_prose.py` (`R1g13KeyTests`) now checks all three keys.
-Each faithful paraphrase passes, including the rerun's actual R10 and R5 sentences. Each
-rewrite that drops or inverts the rule fails, including every R13 probe above and, for R10
-and R5, a match that would cross a sentence end. The probes were added before each key
+Each faithful paraphrase in the test passes, including the rerun's actual R10 and R5
+sentences. Each rewrite in the test that drops or inverts the rule fails, including every
+R13 probe above and, for R10 and R5, a match that would cross a sentence end. The probes were added before each key
 change and failed on the key before it. `grade_real.py --self-test` still passes, and the
-source of `r1g13` still keeps every rule. No key takes more than half a second on inputs
-of 40,000 to 560,000 characters.
+source of `r1g13` still keeps every rule. Matching time grows in step with input length:
+the slowest input tried, 520,000 characters, took under one second.
 
 **New freeze.** The key change and this addendum land in one change, made before any new
-run. `cases.json` SHA-256 is now `c4419799…a7ef84` (it was `3f75e445…fcb766`). Only R5,
+run. `cases.json` SHA-256 is now `86475390…0b469b` (it was `3f75e445…fcb766`). Only R5,
 R10 and R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that
 commit was squashed into `467ea45` on `main`.
 
