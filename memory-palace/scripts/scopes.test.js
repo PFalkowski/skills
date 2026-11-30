@@ -504,8 +504,11 @@ test('429: save and forget with --palace exit 0 when labelling the scope fails a
   fs.writeFileSync(path.join(shim, 'git'), `#!/bin/sh\ncase "$*" in *"rev-parse --path-format=absolute"*) sleep 7;; esac\nexec ${execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()} "$@"\n`, { mode: 0o755 });
   const hanging = { ...box.env, PATH: `${shim}${path.delimiter}${box.env.PATH}` };
   assert.strictEqual(ok(await cli(hanging, ['save', '--palace', box.globalFolder], memoryAt('a/d', 'first'), { cwd: root })).scope, null);
+  assert.match(failed(await cli(hanging, ['recall', '--palace', box.globalFolder], { place: 'a/d' }, { cwd: root }), 'read with a hanging git'), /timed out/);
+  const record = fs.readFileSync(box.record);
   fs.writeFileSync(box.record, JSON.stringify({ ...box.machine(), projects: null }));
   assert.strictEqual(ok(await cli(box.env, ['forget', '--palace', box.globalFolder], { place: 'a/d' }, { cwd: root })).scope, null);
+  fs.writeFileSync(box.record, record);
   assert.deepStrictEqual(ok(await cli(box.env, ['recall', '--palace', box.globalFolder], { place: 'a/d' })), { found: false });
 });
 

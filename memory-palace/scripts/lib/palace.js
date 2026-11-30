@@ -167,10 +167,14 @@ function target(ctx, command) {
 }
 
 function scopeOf(dir, ctx) {
+  const bound = boundFolders(ctx, readMachine(ctx.env));
+  const real = fs.realpathSync(dir);
+  return SCOPES.find((scope) => bound[scope] === real) ?? null;
+}
+
+function writtenScope(dir, ctx) {
   try {
-    const bound = boundFolders(ctx, readMachine(ctx.env));
-    const real = fs.realpathSync(dir);
-    return SCOPES.find((scope) => bound[scope] === real) ?? null;
+    return scopeOf(dir, ctx);
   } catch {
     return null;
   }
@@ -797,7 +801,7 @@ function run(command, input, ctx) {
   const dir = target(ctx, command);
   const result = open({ ...ctx, palace: dir })[command === 'remote' ? 'setRemote' : command](input);
   if (!READS.has(command) && command !== 'save' && command !== 'forget') return result;
-  const scope = ctx.palace === undefined ? ctx.scope ?? 'global' : scopeOf(dir, ctx);
+  const scope = ctx.palace === undefined ? ctx.scope ?? 'global' : (READS.has(command) ? scopeOf : writtenScope)(dir, ctx);
   return READS.has(command) ? labelled(command, result, scope) : { ...result, scope };
 }
 
