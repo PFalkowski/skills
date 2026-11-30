@@ -49,6 +49,17 @@ make_tree "$TMP/py"
 touch "$TMP/py/tests/test_beta.py"
 expect_status "an unlisted tests/test_*.py module fails" 1 "$TMP/py"
 
+make_tree "$TMP/dir"
+mkdir -p "$TMP/dir/foo/tests"
+touch "$TMP/dir/foo/tests/test_gamma.py"
+echo "          python3 -m unittest discover -s foo/tests -p 'test_*.py'" >> "$TMP/dir/.github/workflows/checks.yml"
+expect_status "a module under the -s directory of its discover line passes" 0 "$TMP/dir"
+
+make_tree "$TMP/otherdir"
+echo "          python3 -m unittest discover -s benchmarks/x -p 'test_*.py'" >> "$TMP/otherdir/.github/workflows/checks.yml"
+touch "$TMP/otherdir/tests/test_beta.py"
+expect_status "a -p pattern does not cover tests/ when -s names another directory" 1 "$TMP/otherdir"
+
 if [ "$fail" -ne 0 ]; then
   echo "$fail check(s) failed"
   exit 1

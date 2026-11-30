@@ -14,11 +14,18 @@ for word in $words; do
   set +f
   case "$word" in
     *.test.*) for f in $word; do covered[$f]=1; done ;;
-    test_*.py) for f in tests/$word; do covered[$f]=1; done ;;
   esac
   set -f
 done
 set +f
+
+discover_re='-s +([^ ]+).* -p +([^ ]+)'
+while IFS= read -r line; do
+  line=$(tr -d "'\";" <<< "$line")
+  if [[ $line == *"unittest discover"* && $line =~ $discover_re ]]; then
+    for f in "${BASH_REMATCH[1]%/}/"${BASH_REMATCH[2]}; do covered[$f]=1; done
+  fi
+done < "$workflow"
 
 status=0
 while IFS= read -r f; do
