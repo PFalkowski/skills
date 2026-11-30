@@ -182,6 +182,22 @@ export const meta = {
 }
 EOF2
 expect_status "a whenToUse at an unexpected indent fails" 1 bash "$CHECK"
+write_shape <<'EOF2'
+export const meta = {
+  name: 'shape',
+  description: 'Short.',
+whenToUse: 'Misindented.',
+}
+EOF2
+expect_status "a whenToUse at zero spaces of indent fails" 1 bash "$CHECK"
+write_shape <<'EOF2'
+export const meta = {
+  name: 'shape',
+  description: 'Short.',
+ whenToUse: 'Misindented.',
+}
+EOF2
+expect_status "a whenToUse at one space of indent fails" 1 bash "$CHECK"
 
 printed_total() { bash "$CHECK" 2>&1 | sed -n 's/^total across all descriptions: \([0-9]*\) chars$/\1/p'; }
 rm "$FIXTURE/workflows/shape.js"
