@@ -60,6 +60,11 @@ echo "          python3 -m unittest discover -s benchmarks/x -p 'test_*.py'" >> 
 touch "$TMP/otherdir/tests/test_beta.py"
 expect_status "a -p pattern does not cover tests/ when -s names another directory" 1 "$TMP/otherdir"
 
+make_tree "$TMP/twoper"
+echo "          python3 -m unittest discover -s tests -p 'test_x.py' && python3 -m unittest discover -s other -p 'test_*.py'" >> "$TMP/twoper/.github/workflows/checks.yml"
+touch "$TMP/twoper/tests/test_a.py"
+expect_status "two discover commands on one line are read separately" 1 "$TMP/twoper"
+
 if [ "$fail" -ne 0 ]; then
   echo "$fail check(s) failed"
   exit 1
