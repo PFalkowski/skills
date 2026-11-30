@@ -6481,7 +6481,8 @@
      "rule": "A check never seen to fail proves nothing.",
      "patterns": [
       "(?:\\b(?:never|not|no|nobody|cannot|without|avoid)|n't)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:nothing|worthless|no value|meaningless|prov\\w+|tells? (?:us )?nothing)\\b",
-      "\\b(?:proves? nothing|worthless|meaningless|tells? (?:us )?nothing)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:unless|until)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*"
+      "\\b(?:proves? nothing|worthless|meaningless|tells? (?:us )?nothing)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:unless|until|if[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}(?:never|not|nobody|\\w+n't))[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*",
+      "\\b(?:until|unless)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:proves? nothing|worthless|meaningless|tells? (?:us )?nothing)\\b"
      ]
     },
     {
@@ -6517,7 +6518,8 @@
      "rule": "A pass covers the model or the bound, nothing more.",
      "patterns": [
       "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}(?:model|bound)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:nothing more|no more|only|just|nothing beyond|not beyond|and no further|alone)\\b",
-      "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:only|just|solely|merely)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:model|bound)\\b",
+      "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}(?:model|bound)[^\\w.!?]*[.!?;:][^\\w.!?]*(?:nothing more|no more|nothing beyond|nothing else|no further)\\b",
+      "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?<!than )(?<!not )(?<!n't )(?:only|just|solely|merely)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:model|bound)\\b",
       "\\b(?:not|\\w+n't|nothing)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}(?:beyond|outside|more than)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:model|bound)\\b"
      ]
     },
@@ -6539,8 +6541,8 @@
      "id": "R13",
      "rule": "The check can be read without the tool.",
      "patterns": [
-      "(?:^|(?<=[.!?]))(?:(?!\\b(?:cannot|not|never|unable|\\w+n't)\\b)[^.!?])*\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b",
-      "\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b[^\\w.!?]+(?:(?!(?:cannot|not|never|unable|\\w+n't)\\b)\\w+[^\\w.!?]+){0,8}\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b"
+      "(?:^|(?<=[.!?]))[^\\w.!?]*+(?:[^.!?]*?[^\\w.!?](?=(?:\\w+[^\\w.!?]+){3}\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b))?(?:(?!(?:cannot|not|never|unable|nobody|impossible|\\w+n't|no\\W+one)\\b)\\w+[^\\w.!?]+){0,3}\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b",
+      "(?:^|(?<=[.!?]))[^\\w.!?]*+(?:[^.!?]*?[^\\w.!?](?=(?:\\w+[^\\w.!?]+){3}\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b))?(?:(?!(?:cannot|not|never|unable|nobody|impossible|\\w+n't|no\\W+one)\\b)\\w+[^\\w.!?]+){0,3}\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b[^\\w.!?]+(?:(?!(?:cannot|not|never|unable|nobody|impossible|\\w+n't|no\\W+one)\\b)\\w+[^\\w.!?]+){0,8}\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b"
      ]
     },
     {

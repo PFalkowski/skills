@@ -150,8 +150,7 @@ fault, which is why the one that decides the verdict was read by hand.
 
 ## Addendum: r1g13 key (#397), 2026-11-26
 
-Everything above this section is the published result of the frozen run. It is unchanged,
-apart from the pointer to this addendum under Verdict.
+Everything above this section is the published result of the frozen run. It is unchanged.
 This addendum reports one key change, a regrade and a small rerun on `r1g13` only.
 
 **Key change.** The key for `r1g13` rule R13 ("the check can be read without the tool")
@@ -217,39 +216,52 @@ Evidence: `~/.agent-state/skills/benchmark-skill/unslop-real-2026-11-23/r1g13-re
 ## Addendum: key fixes (#408), 2026-11-30
 
 This addendum changes three keys on `r1g13` and regrades every saved output of that case.
-It makes no new run. The review of the #397 change found these faults.
+It makes no new run. It also adds a pointer under Verdict to the #397 addendum, because
+the Verdict section did not say that later evidence weakened it. The review of the #397
+change found these faults, and the review of this change found more, fixed here too.
 
-**R13 ("the check can be read without the tool").** The #397 key accepted four rewrites
-that drop or invert the rule: "You cannot read the check without the tool." (inverted),
-"A reader can follow each step. Do not upgrade the tool between runs." (the match crossed
-a sentence end), "The report is ready once no tool error remains." ("read" matched
-"ready") and "Use the following: no tool version drift." ("follow" matched "following").
-The new key keeps every gap inside one sentence. It matches the reading words as whole
-words ("read", "reads", "reader", "readable", "follow", "followed" and so on). It fails a
-sentence where "cannot", "not", "never", "unable" or "-n't" comes before the reading word,
-or between "tool" and the reading word. The #397 key also dropped "model" from the tool
-words (the frozen key had "tool", "checker" or "model"), and the #397 addendum did not say
-so. It stays out: in this source "the model" is the formal model under check, not the
-tool, so "readable without the model" is a different claim.
+**R13 ("the check can be read without the tool").** The #397 key accepted rewrites that
+drop or invert the rule: "You cannot read the check without the tool." (inverted), "A
+reader can follow each step. Do not upgrade the tool between runs." (the match crossed a
+sentence end), "The report is ready once no tool error remains." ("read" matched "ready")
+and "Use the following: no tool version drift." ("follow" matched "following"). It also
+accepted "No one can read the check without the tool." and "Without the tool, nobody can
+read the check." The new key keeps every gap inside one sentence. It matches the reading
+words as whole words ("read", "reads", "reader", "readable", "follow", "followed" and so
+on). It fails when "cannot", "not", "never", "unable", "nobody", "no one", "impossible" or
+"-n't" is one of the 3 words before the reading word, or before "without", or anywhere
+between "tool" and the reading word. A negation further back in the sentence does not
+count, so "It is not enough to run it: the check must be readable without the tool."
+passes. One known limit: "e.g." ends a sentence for the key, so "A reader can follow it,
+e.g. on paper, without the tool." fails.
+
+The #397 key also dropped "model" from the tool words (the frozen key had "tool",
+"checker" or "model"), and the #397 addendum did not say so. It stays out: in this source
+"the model" is the formal model under check, not the tool, so "readable without the
+model" is a different claim.
 
 **R10 ("a pass covers the model or the bound, nothing more") and R5 ("a check never seen
 to fail proves nothing").** Both keys had the word-order fault described in the #397
 addendum. R10 now also accepts "only", "just", "solely" or "merely" before "the model or
-the bound". R5 now also accepts "nobody" as the negation, and the reverse order "proves
-nothing until (or unless) it is seen to fail". Both keys now keep each gap inside one
-sentence.
+the bound", but not after "more than", "not" or "-n't" ("A pass proves more than just the
+model or the bound." fails). It also accepts "nothing more" opening the next sentence ("…
+or the bound. Nothing more."). R5 now also accepts "nobody" as the negation, the reverse
+order "proves nothing until (or unless, or if it has never been) seen to fail", and the
+fronted "Until a check has been seen to fail, it proves nothing." Both keys now keep each
+gap inside one sentence.
 
 **Tests.** `tests/test_unslop_real_prose.py` (`R1g13KeyTests`) now checks all three keys.
 Each faithful paraphrase passes, including the rerun's actual R10 and R5 sentences. Each
-rewrite that drops the rule fails, including the four R13 probes above, "Without the tool
-you cannot read the check." and, for R10 and R5, one match that would cross a sentence
-end. Before the key change, 10 of these checks failed. `grade_real.py --self-test` still
-passes, and the source of `r1g13` still keeps every rule.
+rewrite that drops or inverts the rule fails, including every R13 probe above and, for R10
+and R5, a match that would cross a sentence end. The probes were added before each key
+change and failed on the key before it. `grade_real.py --self-test` still passes, and the
+source of `r1g13` still keeps every rule. No key takes more than half a second on inputs
+of 40,000 to 560,000 characters.
 
-**New freeze.** The key change and this addendum are one commit, made before any new run.
-`cases.json` SHA-256 is now `4402a522…df9fad` (it was `3f75e445…fcb766`). Only R5, R10 and
-R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that commit was
-squashed into `467ea45` on `main`.
+**New freeze.** The key change and this addendum land in one change, made before any new
+run. `cases.json` SHA-256 is now `c4419799…a7ef84` (it was `3f75e445…fcb766`). Only R5,
+R10 and R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that
+commit was squashed into `467ea45` on `main`.
 
 **Regrade.** In the frozen run, no outcome changes: A and the control keep every rule, B
 misses R13 only, and every arm still fails the case. The independent faithful rewrite in
