@@ -6480,7 +6480,8 @@
      "id": "R5",
      "rule": "A check never seen to fail proves nothing.",
      "patterns": [
-      "(?:(?:\\b(?:never|not|no|cannot|without|avoid)|n't)\\W+(?:\\w+\\W+){0,4}(seen|shown|observed|known|watched|proved|proven)\\W+(?:\\w+\\W+){0,3}fail\\w*\\W+(?:\\w+\\W+){0,6}(nothing|worthless|no value|meaningless|prov\\w+|tells? (us )?nothing))"
+      "(?:\\b(?:never|not|no|nobody|cannot|without|avoid)|n't)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:nothing|worthless|no value|meaningless|prov\\w+|tells? (?:us )?nothing)\\b",
+      "\\b(?:proves? nothing|worthless|meaningless|tells? (?:us )?nothing)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:unless|until)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:seen|shown|observed|known|watched|proved|proven)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}fail\\w*"
      ]
     },
     {
@@ -6515,7 +6516,9 @@
      "id": "R10",
      "rule": "A pass covers the model or the bound, nothing more.",
      "patterns": [
-      "(?:pass\\w*\\W+(?:\\w+\\W+){0,8}(model|bound)\\W+(?:\\w+\\W+){0,6}(nothing more|no more|only|just|nothing beyond|not beyond|and no further|alone))|(?:(not|n't|nothing)\\W+(?:\\w+\\W+){0,3}(beyond|outside|more than)\\W+(?:\\w+\\W+){0,6}(model|bound))"
+      "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}(?:model|bound)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:nothing more|no more|only|just|nothing beyond|not beyond|and no further|alone)\\b",
+      "\\bpass\\w*[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:only|just|solely|merely)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:model|bound)\\b",
+      "\\b(?:not|\\w+n't|nothing)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,3}(?:beyond|outside|more than)[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,6}(?:model|bound)\\b"
      ]
     },
     {
@@ -6536,8 +6539,8 @@
      "id": "R13",
      "rule": "The check can be read without the tool.",
      "patterns": [
-      "(?:\\b(read\\w*|understand\\w*|follow\\w*|legible|comprehensib\\w+|make\\w*\\W+sense)\\W+(?:\\w+\\W+){0,8}(without|no|not|never|lack\\w*|\\w+n't)\\W+(?:\\w+\\W+){0,4}(tool|checker)\\b)",
-      "(?:\\b(without|no|not|never|lack\\w*|\\w+n't)\\W+(?:\\w+\\W+){0,4}(tool|checker)\\W+(?:\\w+\\W+){0,8}(read\\w*|understand\\w*|follow\\w*|legible|comprehensib\\w+|make\\w*\\W+sense))"
+      "(?:^|(?<=[.!?]))(?:(?!\\b(?:cannot|not|never|unable|\\w+n't)\\b)[^.!?])*\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,8}\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b",
+      "\\b(?:without|no|not|never|lack\\w*|\\w+n't)\\b[^\\w.!?]+(?:\\w+[^\\w.!?]+){0,4}(?:tool|checker)\\b[^\\w.!?]+(?:(?!(?:cannot|not|never|unable|\\w+n't)\\b)\\w+[^\\w.!?]+){0,8}\\b(?:read(?:s|ing|er|ers|able|ably|ability)?|understand\\w*|follow(?:s|ed)?|legible|comprehensib\\w+|mak(?:e|es|ing)[^\\w.!?]+sense)\\b"
      ]
     },
     {

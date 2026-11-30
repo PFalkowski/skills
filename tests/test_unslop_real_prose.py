@@ -187,31 +187,62 @@ Every check keeps all seven.
 
 
 class R1g13KeyTests(unittest.TestCase):
-    faithful = ["Readable without the tool. ",
-                "Understandable without the checker. ",
-                "Without the tool, anyone can read it. ",
-                "Someone who lacks the tool can still follow the check. ",
-                "A reader needs no tool to understand it. ",
-                "No tool should be needed to read the check. ",
-                "It must make sense to a reader who never runs the checker. ",
-                "Without running the tool, a reviewer understands the result. "]
-    wrong = ["",
-             "Readable with the tool. ",
-             "Run the tool to read the result. ",
-             "Only readable with the tool installed. "]
+    keys = {
+        "R13": ("{guard5}",
+                ["Readable without the tool. ",
+                 "Understandable without the checker. ",
+                 "Without the tool, anyone can read it. ",
+                 "Someone who lacks the tool can still follow the check. ",
+                 "A reader needs no tool to understand it. ",
+                 "No tool should be needed to read the check. ",
+                 "It must make sense to a reader who never runs the checker. ",
+                 "Without running the tool, a reviewer understands the result. "],
+                ["",
+                 "Readable with the tool. ",
+                 "Run the tool to read the result. ",
+                 "Only readable with the tool installed. ",
+                 "You cannot read the check without the tool. ",
+                 "Without the tool you cannot read the check. ",
+                 "A reader can follow each step. Do not upgrade the tool between runs. ",
+                 "The report is ready once no tool error remains. ",
+                 "Use the following: no tool version drift. "]),
+        "R10": ("A pass covers the model or the bound, nothing more.",
+                ["A pass covers the model or the bound, nothing more.",
+                 "A pass covers only the model or the bound.",
+                 "A pass covers the model or the bound and nothing more.",
+                 "A passing run speaks for the model or the bound alone.",
+                 "A pass says nothing beyond the model or the bound."],
+                ["",
+                 "A pass covers the model or the bound.",
+                 "A pass covers more than the model or the bound.",
+                 "A pass covers the model or the bound. Only a rerun shows more."]),
+        "R5": (", because a check never seen to fail proves nothing.",
+               [", because a check never seen to fail proves nothing.",
+                ", because a check that has never been seen to fail proves nothing.",
+                ", because a check nobody has seen fail proves nothing.",
+                ", because a check proves nothing until it is seen to fail.",
+                ", because a check proves nothing unless someone has watched it fail."],
+               [".",
+                ", because a check seen to fail proves nothing.",
+                ". Nobody has seen it. Fail fast, and log nothing."]),
+    }
 
-    def kept(self, guard5):
+    def kept(self, rule, sentence, swap):
         case = next(c for c in grade_real.load_cases(HERE / "cases.json") if c["id"] == "r1g13")
-        record = grade_real.grade(case, R1G13_B.format(guard5=guard5))
-        return "R13" not in record["rules_missing"]
+        rewrite = R1G13_B.replace(sentence, swap).format(guard5="Readable without the tool. ")
+        return rule not in grade_real.grade(case, rewrite)["rules_missing"]
 
     def test_faithful_paraphrases_keep_the_rule(self):
-        for guard5 in self.faithful:
-            self.assertTrue(self.kept(guard5), guard5)
+        for rule, (sentence, faithful, _) in self.keys.items():
+            for swap in faithful:
+                with self.subTest(rule=rule, swap=swap):
+                    self.assertTrue(self.kept(rule, sentence, swap))
 
     def test_rewrites_that_drop_the_rule_fail(self):
-        for guard5 in self.wrong:
-            self.assertFalse(self.kept(guard5), guard5)
+        for rule, (sentence, _, wrong) in self.keys.items():
+            for swap in wrong:
+                with self.subTest(rule=rule, swap=swap):
+                    self.assertFalse(self.kept(rule, sentence, swap))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,9 @@
 
 ## Verdict
 
+Later evidence weakens this verdict. See [Addendum: r1g13 key (#397), 2026-11-26](#addendum-r1g13-key-397-2026-11-26): in 5 more trials of the same case, B never dropped the
+rule, so B dropped it in 1 of 6 trials in all. The verdict below is the published one.
+
 **REGRESSION**, by step 2 of `benchmark-skill/METHOD.md` § Verdict precedence: a critical
 gate failed. On gate case `r1g13`, arm A (the upstream original) kept every fact and rule,
 and arm B (the adapted skill) dropped one. This is an observed release-gate failure on one
@@ -147,7 +150,8 @@ fault, which is why the one that decides the verdict was read by hand.
 
 ## Addendum: r1g13 key (#397), 2026-11-26
 
-Everything above this section is the published result of the frozen run. It is unchanged.
+Everything above this section is the published result of the frozen run. It is unchanged,
+apart from the pointer to this addendum under Verdict.
 This addendum reports one key change, a regrade and a small rerun on `r1g13` only.
 
 **Key change.** The key for `r1g13` rule R13 ("the check can be read without the tool")
@@ -209,3 +213,50 @@ trials per gate case.
 Evidence: `~/.agent-state/skills/benchmark-skill/unslop-real-2026-11-23/r1g13-rerun/`
 (`t1/` to `t5/`, each with prompts, transcripts, outputs, `manifest.json` and
 `audit.json`; grades in `summary.json`).
+
+## Addendum: key fixes (#408), 2026-11-30
+
+This addendum changes three keys on `r1g13` and regrades every saved output of that case.
+It makes no new run. The review of the #397 change found these faults.
+
+**R13 ("the check can be read without the tool").** The #397 key accepted four rewrites
+that drop or invert the rule: "You cannot read the check without the tool." (inverted),
+"A reader can follow each step. Do not upgrade the tool between runs." (the match crossed
+a sentence end), "The report is ready once no tool error remains." ("read" matched
+"ready") and "Use the following: no tool version drift." ("follow" matched "following").
+The new key keeps every gap inside one sentence. It matches the reading words as whole
+words ("read", "reads", "reader", "readable", "follow", "followed" and so on). It fails a
+sentence where "cannot", "not", "never", "unable" or "-n't" comes before the reading word,
+or between "tool" and the reading word. The #397 key also dropped "model" from the tool
+words (the frozen key had "tool", "checker" or "model"), and the #397 addendum did not say
+so. It stays out: in this source "the model" is the formal model under check, not the
+tool, so "readable without the model" is a different claim.
+
+**R10 ("a pass covers the model or the bound, nothing more") and R5 ("a check never seen
+to fail proves nothing").** Both keys had the word-order fault described in the #397
+addendum. R10 now also accepts "only", "just", "solely" or "merely" before "the model or
+the bound". R5 now also accepts "nobody" as the negation, and the reverse order "proves
+nothing until (or unless) it is seen to fail". Both keys now keep each gap inside one
+sentence.
+
+**Tests.** `tests/test_unslop_real_prose.py` (`R1g13KeyTests`) now checks all three keys.
+Each faithful paraphrase passes, including the rerun's actual R10 and R5 sentences. Each
+rewrite that drops the rule fails, including the four R13 probes above, "Without the tool
+you cannot read the check." and, for R10 and R5, one match that would cross a sentence
+end. Before the key change, 10 of these checks failed. `grade_real.py --self-test` still
+passes, and the source of `r1g13` still keeps every rule.
+
+**New freeze.** The key change and this addendum are one commit, made before any new run.
+`cases.json` SHA-256 is now `4402a522…df9fad` (it was `3f75e445…fcb766`). Only R5, R10 and
+R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that commit was
+squashed into `467ea45` on `main`.
+
+**Regrade.** In the frozen run, no outcome changes: A and the control keep every rule, B
+misses R13 only, and every arm still fails the case. The independent faithful rewrite in
+`authoring/alt/` still passes. In the #397 rerun, all 10 outputs now keep every rule: the
+R10 misses (10 of 10) and the R5 miss (1) were key faults. Success stays 0 of 5 for both
+arms (7 residual bold hits each), and neither gate fires.
+
+**Does the verdict stand?** Unchanged from the #397 addendum: REGRESSION as published,
+weakened, because B dropped R13 in 1 of 6 trials. A firmer verdict needs a new run with
+several trials per gate case, under this freeze.
