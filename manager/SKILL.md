@@ -61,6 +61,8 @@ The manager stays on a self-paced `/loop`, waking when dispatched work reports b
 
 Proactively dispatch [triage](../triage/SKILL.md) for board grooming, [wrap-up](../wrap-up/SKILL.md) for session leftovers, and `housekeeping` for doc/code drift. Suggest `/desloppify` for code drift (manual-only). Rule 5, the mandate and hard lines still apply.
 
+Every worker and `fix-pr` agent in a `Workflow` the manager dispatches runs on Sonnet, a single item included. Reviewers, and the adversarial and hard-to-reverse phases of a load-bearing `sdlc-old-fashioned` or `sdlc-workhorse` run, stay on the strongest tier.
+
 **Sweep small open items.** When two or more small tickets that meet the [readiness bar](../triage/READINESS.md) pile up, such as review follow-ups, carried findings and doc fixes, close them in one dynamic `Workflow`. The script dispatches one Sonnet worker per ticket, and the fixers run on Sonnet too, each in its own worktree, test-first where code changes, opening its own PR. It then dispatches `code-review-grill` by a fresh strongest-tier reviewer per PR, whose `Reviewed at <sha>` summary is posted on the PR, and sends findings to `fix-pr` and a re-review of the delta, until nothing blocks. The script dispatches every reviewer and fixer itself, because a worker cannot spawn one ([PRINCIPAL.md](PRINCIPAL.md)). The manager merges each PR under the mandate. Small means one PR, no design decision and no hard line; a single ticket goes to `go-go-go`, and anything else goes through the [routing table](#routing-table). In a local-model session the script runs one agent at a time. These tickets block nothing on their own, so they pile up unless someone batches them, and Sonnet is enough for them.
 
 Groom when board state would change dispatch, not on a schedule. Filing, `nights-watch` and `nightshift` share [READINESS.md](../triage/READINESS.md).
@@ -83,7 +85,7 @@ The mandate still bounds what the maintenance may do. The manager grants the yes
 | The item is | Dispatch |
 |---|---|
 | load-bearing: public API, schema, subsystem, money, security | `sdlc-old-fashioned` (autonomous dial; its Dial 2 picks the execution model) |
-| one small, mechanical, well-understood item | `go-go-go`, or a `nightshift` backlog item |
+| one small, mechanical, well-understood item | `go-go-go`, or a `nightshift` backlog item; as a `Workflow`, its worker runs on Sonnet |
 | two or more small, ready tickets | a `Workflow` of Sonnet workers, one per ticket ([§ Maintenance](#maintenance-the-manager-starts-itself)) |
 | a PR with no independent review yet | `code-review-grill` — a fresh reviewer, then `fix-pr` headless for what it finds |
 | review comments to work | `fix-pr` with `reply=`/`resolve=` from the mandate |
