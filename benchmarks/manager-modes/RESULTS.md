@@ -7,7 +7,7 @@ are the three answers to the request, and `pr419` is `pr416` with its review fix
 
 ## Verdict
 
-**INCONCLUSIVE for all five comparisons, and against `main` no other verdict was
+**INCONCLUSIVE for all five comparisons, and against `main` by the interval rule no other verdict was
 reachable.** At twenty clusters and a margin of 0.10 the interval rule needs twelve
 clusters gained and none lost. `main` passed nine, which leaves eleven to gain, so the
 suite was too small before it ran. The four comparisons against `main` have lower

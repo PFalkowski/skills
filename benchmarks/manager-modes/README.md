@@ -105,7 +105,7 @@ cases were written. No pull request's version ran on them.
 - Anything decisive. With 20 clusters and a margin of 0.10, the interval rule calls
   IMPROVEMENT only at twelve clusters gained and none lost, REGRESSION only at twelve
   lost, and never NO_MEANINGFUL_CHANGE. An arm A that passes nine of twenty, as `main`
-  did, leaves eleven to gain, so INCONCLUSIVE was the only verdict the first run could
+  did, leaves eleven to gain, so by the interval rule INCONCLUSIVE was the only verdict the first run could
   reach against it. A gain of four clusters in ten with none lost needs 34 clusters; a
   gain of three in ten needs 59; agreement on every cluster needs 42.
 
