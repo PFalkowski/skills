@@ -266,7 +266,7 @@ source of `r1g13` still keeps every rule. Matching time grows in step with input
 the slowest input tried, 520,000 characters, took under one second.
 
 **New freeze.** The key change and this addendum land in one change, made before any new
-run. `cases.json` SHA-256 is now `324b41d2…51990f` (it was `3f75e445…fcb766`). Only R5,
+run. `cases.json` SHA-256 is now `0deb6d37…b3676a` (it was `3f75e445…fcb766`). Only R5,
 R10 and R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that
 commit was squashed into `467ea45` on `main`.
 
