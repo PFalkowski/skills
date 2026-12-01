@@ -46,6 +46,10 @@ for f in workflows/*.js; do
   [ -f "$f" ] || continue
   meta=$(awk '/^export const meta = \{/ { on = 1; print; if (/\}/) exit; next } on { print } on && /^\}/ { exit }' "$f")
   for field in description whenToUse; do
+    if [ "$field" = whenToUse ] && grep -E "^[[:space:]]*whenToUse:" <<<"$meta" | grep -qvE "^  whenToUse:"; then
+      echo "FAIL $f: meta.whenToUse is not indented two spaces (put each meta field on its own line at two spaces)"; status=1
+      continue
+    fi
     if ! grep -qE "^  $field:" <<<"$meta"; then
       [ "$field" = description ] && { echo "FAIL $f: no meta.description line (put each meta field on its own line)"; status=1; }
       continue

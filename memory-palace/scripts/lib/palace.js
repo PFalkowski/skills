@@ -135,14 +135,18 @@ function writeReplacing(file, text) {
 
 function boundFolder(scope, ctx, machine) {
   if (scope === 'global') return { dir: machine.default };
-  if (ctx.cwd === null && ctx.scope === undefined) return { root: null, dir: null };
   const root = projectRoot(ctx.env, ctx.cwd);
   return { root, dir: machine.projects[root] ?? null };
 }
 
 function boundFolders(ctx, machine) {
-  const project = boundFolder('project', ctx, machine);
-  return { projectRoot: project.root, global: machine.default, project: project.dir };
+  try {
+    const project = boundFolder('project', ctx, machine);
+    return { projectRoot: project.root, global: machine.default, project: project.dir };
+  } catch (err) {
+    if (ctx.cwd !== null) throw err;
+    return { projectRoot: null, global: machine.default, project: null, warning: inScope('project', err.message) };
+  }
 }
 
 function sessionTarget(ctx, command) {
@@ -166,6 +170,14 @@ function scopeOf(dir, ctx) {
   const bound = boundFolders(ctx, readMachine(ctx.env));
   const real = fs.realpathSync(dir);
   return SCOPES.find((scope) => bound[scope] === real) ?? null;
+}
+
+function writtenScope(dir, ctx) {
+  try {
+    return scopeOf(dir, ctx);
+  } catch {
+    return null;
+  }
 }
 
 const inScope = (scope, message) => `${scope} palace: ${message}`;
@@ -283,7 +295,8 @@ function status(ctx) {
   }
   const session = fromSession(ctx, (dir) => palaceStatus(dir, machine, ctx.env));
   scopes.session = session.value ?? null;
-  const result = { scopes, projectRoot: bound.projectRoot, ...(session.warning && { warning: session.warning }) };
+  const warning = [bound.warning, session.warning].filter(Boolean).join(' ');
+  const result = { scopes, projectRoot: bound.projectRoot, ...(warning && { warning }) };
   return scopes.global || scopes.project ? result : { ...result, proposed: proposal('global', ctx.env) };
 }
 
@@ -776,9 +789,9 @@ function acrossScopes(command, input, ctx) {
       answers.push(prefixingErrors(scope, () => answer(scope, dir)));
     }
   }
-  if (answers.length === 0 && !session.warning) throw new PalaceError('no palace set up on this machine');
+  if (answers.length === 0 && !session.warning && !bound.warning) throw new PalaceError('no palace set up on this machine');
   const merged = MERGE[command](answers);
-  const warnings = [session.warning, ...answers.filter((one) => one.warning).map((one) => inScope(one.scope, one.warning))];
+  const warnings = [bound.warning, session.warning, ...answers.filter((one) => one.warning).map((one) => inScope(one.scope, one.warning))];
   const warning = warnings.filter(Boolean).join(' ');
   return warning ? { ...merged, warning } : merged;
 }
@@ -788,7 +801,7 @@ function run(command, input, ctx) {
   const dir = target(ctx, command);
   const result = open({ ...ctx, palace: dir })[command === 'remote' ? 'setRemote' : command](input);
   if (!READS.has(command) && command !== 'save' && command !== 'forget') return result;
-  const scope = ctx.palace === undefined ? ctx.scope ?? 'global' : scopeOf(dir, ctx);
+  const scope = ctx.palace === undefined ? ctx.scope ?? 'global' : (READS.has(command) ? scopeOf : writtenScope)(dir, ctx);
   return READS.has(command) ? labelled(command, result, scope) : { ...result, scope };
 }
 
