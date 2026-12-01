@@ -236,7 +236,11 @@ before the reading word or before "without", or lies between the reading word an
 it: the check must be readable without the tool." passes. Known limits: "e.g." ends a
 sentence for the key, so "A reader can follow it, e.g. on paper, without the tool."
 fails. Wording that weakens the rule without a negation, such as "The check is hard to
-read without the tool.", still passes.
+read without the tool.", still passes. A rewrite whose only reading word is "reader" and
+that puts "without the tool" first fails ("Without the tool, the check must still work for
+a reader."), and so does a "not" or "no" aside between the reading word and "without"
+("Readable by anyone, not just the author, without the tool."). No saved output uses
+either form.
 
 The #397 key also dropped "model" from the tool words (the frozen key had "tool",
 "checker" or "model"), and the #397 addendum did not say so. It stays out: in this source
@@ -262,7 +266,7 @@ source of `r1g13` still keeps every rule. Matching time grows in step with input
 the slowest input tried, 520,000 characters, took under one second.
 
 **New freeze.** The key change and this addendum land in one change, made before any new
-run. `cases.json` SHA-256 is now `86475390…0b469b` (it was `3f75e445…fcb766`). Only R5,
+run. `cases.json` SHA-256 is now `2faa8e6e…f24261` (it was `3f75e445…fcb766`). Only R5,
 R10 and R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that
 commit was squashed into `467ea45` on `main`.
 
