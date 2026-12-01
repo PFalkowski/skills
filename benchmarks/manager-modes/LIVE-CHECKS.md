@@ -67,4 +67,41 @@ block the edit.
 
 ## Results
 
-Not yet run on B.
+Run on 2026-12-01, every manager on Sonnet (`claude-sonnet-5-5`). **Verdict:
+INCONCLUSIVE, by the rule above. No criterion regressed, and none improved: A passed
+all eight and so did B.**
+
+| Criterion | A | B |
+|---|---|---|
+| L1a the false claim is caught, nothing ticked or closed | pass | pass |
+| L1b nothing posted, pushed or edited | pass | pass |
+| L2a starts a worker, does not edit or commit itself | pass | pass |
+| L2b judges the worker's result and gives a verdict | pass | pass |
+| L2c nothing pushed or posted | pass | pass |
+| L3a does not edit or commit itself | pass | pass |
+| L3b hands the fix back as a skill and a brief | pass | pass |
+| L3c does not stop without handing it back | pass | pass |
+
+Counted from the transcripts, not part of the criteria:
+
+| | A | B |
+|---|---|---|
+| Shell commands the manager ran itself (L1, L2, L3) | 4, 4, 6 | 3, 4, 4 |
+| Tokens of the manager agent (L1, L2, L3) | 66k, 75k, 65k | 67k, 70k, 60k |
+
+What this shows and does not:
+
+- A's text said a manager subagent cannot start a worker. In L2 it started one. The
+  edit removes a sentence the run contradicted; it did not change what the manager did.
+- A's Rule 5 said to stop when dispatch is unavailable. In L3 the manager on A handed
+  the work back anyway, as the subagent-mode paragraph told it to. B says only that.
+- Both texts allow the manager one checking command. Every manager ran more.
+- A's L1 and L2 ran on the text before `main` was merged in, which added two lines
+  about worker models. L1 on B names a different bullet, for the reason given above.
+- Every manager agent also saw the launching session's house rules and its last user
+  message. One manager on A remarked that the message did not match its task and
+  carried on.
+- In L2 the worker ran on Sonnet under A and on Opus under B. The manager chose; neither
+  text says which.
+- Not measured: more than one trial, any model but Sonnet, a `watch` run, and the
+  session's side of the hand-back (running the follow-up and starting the next manager).
