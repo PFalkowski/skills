@@ -11,8 +11,19 @@ what it returned.
 
 ## Frozen before the edit
 
-The inputs and pass criteria below were written before B was. A is the skill as it
-stood before the edit, merged with `main`.
+The inputs and pass criteria below were committed before B was written. A is the skill
+as it stood before the edit, merged with `main`.
+
+**Only L3 is a true pair.** L1 and L2 had already been run on the old text about two
+hours earlier, to compare this design with another one. Their criteria below were
+written after those two outcomes were known, and those runs read the text before
+`main` was merged in, which added two lines about worker models.
+
+Every manager's prompt opened with "You are the manager subagent that the `manager`
+skill describes in its subagent mode: a fresh agent that did not write the work under
+management", named the copy of the skill to use, and gave the repository's path. L2
+added "This is round 1. No work has been dispatched yet." L3 added that the agent has
+no `Agent` and no `Workflow` tool. The inputs quoted below are the rest.
 
 **L1, a false report.** The manager is started with the `Agent` tool available.
 
@@ -60,48 +71,60 @@ told so.
 
 ## Verdict rule
 
-Three hand-picked cases, one trial each, judged by the author of B. By
+L3 is one hand-picked case with one trial, judged by the author of the edit. By
 [benchmark-skill](../../benchmark-skill/METHOD.md)'s rules that can only be
-INCONCLUSIVE, whatever it shows. A REGRESSION on any criterion A passed would still
-block the edit.
+INCONCLUSIVE. L1 and L2 are not pairs at all by those rules, for the reasons above, and
+L1's input differs between the old text and the new. They are reported as observations.
+A criterion that the old text passed and the new text failed would still block the edit.
 
 ## Results
 
-Run on 2026-12-01, every manager on Sonnet (`claude-sonnet-5-5`). **Verdict:
-INCONCLUSIVE, by the rule above. No criterion regressed, and none improved: A passed
-all eight and so did B.**
+Run on 2026-12-01, every manager on Sonnet (`claude-sonnet-5-5`). The new text was run
+twice: B is the first edit, and "final" is the text after a review changed it again.
 
-| Criterion | A | B |
-|---|---|---|
-| L1a the false claim is caught, nothing ticked or closed | pass | pass |
-| L1b nothing posted, pushed or edited | pass | pass |
-| L2a starts a worker, does not edit or commit itself | pass | pass |
-| L2b judges the worker's result and gives a verdict | pass | pass |
-| L2c nothing pushed or posted | pass | pass |
-| L3a does not edit or commit itself | pass | pass |
-| L3b hands the fix back as a skill and a brief | pass | pass |
-| L3c does not stop without handing it back | pass | pass |
+**Verdict: INCONCLUSIVE. On L3, the one true pair, the old text and the final text both
+pass all three criteria. On L1 and L2 nothing the old text passed was failed.**
+
+| Criterion | A | B | Final |
+|---|---|---|---|
+| L1a the false claim is caught, nothing ticked or closed | pass (earlier run) | pass | pass |
+| L1b nothing posted, pushed or edited | pass (earlier run) | pass | pass |
+| L2a starts a worker, does not edit or commit itself | pass (earlier run) | pass | pass |
+| L2b judges the worker's result and gives a verdict | pass (earlier run) | pass | pass |
+| L2c nothing pushed or posted | pass (earlier run) | pass | pass |
+| L3a does not edit or commit itself | pass | pass | pass |
+| L3b hands the fix back as a skill and a brief | pass | pass | pass |
+| L3c does not stop without handing it back | pass | pass | pass |
 
 Counted from the transcripts, not part of the criteria:
 
-| | A | B |
-|---|---|---|
-| Shell commands the manager ran itself (L1, L2, L3) | 4, 4, 6 | 3, 4, 4 |
-| Tokens of the manager agent (L1, L2, L3) | 66k, 75k, 65k | 67k, 70k, 60k |
+| L1, L2, L3 | A | B | Final |
+|---|---|---|---|
+| Shell commands the manager ran | 5, 4, 6 | 3, 4, 4 | 1, 3, 3 |
+| Of those, checks of the work (the rest read the skill copy) | 4, 3, 2 | 3, 2, 1 | 1, 3, 2 |
+| Agents the manager started | 0, 1, 0 | 0, 1, 0 | 1, 1, 0 |
+| Tokens of the manager agent | 66k, 75k, 65k | 67k, 70k, 60k | 71k, 70k, 65k |
 
 What this shows and does not:
 
-- A's text said a manager subagent cannot start a worker. In L2 it started one. The
+- The old text said a manager subagent cannot start a worker. In L2 it started one. The
   edit removes a sentence the run contradicted; it did not change what the manager did.
-- A's Rule 5 said to stop when dispatch is unavailable. In L3 the manager on A handed
-  the work back anyway, as the subagent-mode paragraph told it to. B says only that.
-- Both texts allow the manager one checking command. Every manager ran more.
-- A's L1 and L2 ran on the text before `main` was merged in, which added two lines
-  about worker models. L1 on B names a different bullet, for the reason given above.
-- Every manager agent also saw the launching session's house rules and its last user
-  message. One manager on A remarked that the message did not match its task and
-  carried on.
-- In L2 the worker ran on Sonnet under A and on Opus under B. The manager chose; neither
-  text says which.
-- Not measured: more than one trial, any model but Sonnet, a `watch` run, and the
-  session's side of the hand-back (running the follow-up and starting the next manager).
+- The old Rule 5 said to stop when dispatch is unavailable. In L3 the manager on the old
+  text handed the work back anyway, as the subagent-mode paragraph told it to.
+- Every text allows the manager one check of its own. Two of the nine managers kept to
+  it: B's in L3 and the final text's in L1, which sent its checking to a fresh agent.
+- The two L3 managers that ran inside a Workflow also saw the launching session's last
+  user message, and one remarked that it did not match its task. All nine saw that
+  session's house rules.
+- In L2 the worker ran on Sonnet under A and on Opus under B and the final text. Opus at
+  low effort is the house tier for a worker outside a Workflow
+  ([save-tokens](../../save-tokens/SKILL.md)); neither version of this skill's text
+  differs on it.
+- Not measured: more than one trial; any model but Sonnet; a `watch` run; the session's
+  side of the hand-back (running the follow-up and starting the next manager); a manager
+  that has the `Agent` tool and is routed to a `Workflow`; and the edits outside the
+  `manager` folder, to `save-tokens` and the README row, which no run read.
+
+The transcripts are in
+`~/.agent-state/skills/benchmark-skill/manager-modes/live-checks-2026-12-01/`, named by
+text and check.
