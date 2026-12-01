@@ -2,6 +2,9 @@
 
 ## Verdict
 
+Later evidence weakens this verdict. See [Addendum: r1g13 key (#397), 2026-11-26](#addendum-r1g13-key-397-2026-11-26): in 5 more trials of the same case, B never dropped the
+rule, so B dropped it in 1 of 6 trials in all. The verdict below is the published one.
+
 **REGRESSION**, by step 2 of `benchmark-skill/METHOD.md` § Verdict precedence: a critical
 gate failed. On gate case `r1g13`, arm A (the upstream original) kept every fact and rule,
 and arm B (the adapted skill) dropped one. This is an observed release-gate failure on one
@@ -209,3 +212,70 @@ trials per gate case.
 Evidence: `~/.agent-state/skills/benchmark-skill/unslop-real-2026-11-23/r1g13-rerun/`
 (`t1/` to `t5/`, each with prompts, transcripts, outputs, `manifest.json` and
 `audit.json`; grades in `summary.json`).
+
+## Addendum: key fixes (#408), 2026-11-30
+
+This addendum changes three keys on `r1g13` and regrades every saved output of that case.
+It makes no new run. It also adds a pointer under Verdict to the #397 addendum, because
+the Verdict section did not say that later evidence weakened it. The review of the #397
+change found these faults, and the review of this change found more, fixed here too.
+
+**R13 ("the check can be read without the tool").** The #397 key accepted rewrites that
+drop or invert the rule: "You cannot read the check without the tool." (inverted), "A
+reader can follow each step. Do not upgrade the tool between runs." (the match crossed a
+sentence end), "The report is ready once no tool error remains." ("read" matched "ready")
+and "Use the following: no tool version drift." ("follow" matched "following"). It also
+accepted "No one can read the check without the tool.", "Without the tool, nobody can
+read the check." and "A reader cannot follow the check without the tool." The new key
+keeps every gap inside one sentence. It matches the reading words as whole words ("read",
+"reads", "readable", "follow", "followed" and so on). "Reader" and "readers" count as a
+reading word only when they come before "without … tool". The key fails when "cannot",
+"not", "never", "unable", "no", "nobody", "impossible" or "-n't" is one of the 3 words
+before the reading word or before "without", or lies between the reading word and the
+"without … tool" phrase. A negation further back in the sentence does not count, so "It is not enough to run
+it: the check must be readable without the tool." passes. Known limits: "e.g." ends a
+sentence for the key, so "A reader can follow it, e.g. on paper, without the tool."
+fails. Wording that weakens the rule without a negation, such as "The check is hard to
+read without the tool.", still passes. A rewrite whose only reading word is "reader" and
+that puts "without the tool" first fails ("Without the tool, the check must still work for
+a reader."), and so does a "not" or "no" aside between the reading word and "without"
+("Readable by anyone, not just the author, without the tool."). No saved output uses
+either form.
+
+The #397 key also dropped "model" from the tool words (the frozen key had "tool",
+"checker" or "model"), and the #397 addendum did not say so. It stays out: in this source
+"the model" is the formal model under check, not the tool, so "readable without the
+model" is a different claim.
+
+**R10 ("a pass covers the model or the bound, nothing more") and R5 ("a check never seen
+to fail proves nothing").** Both keys had the word-order fault described in the #397
+addendum. R10 now also accepts "only", "just", "solely" or "merely" before "the model or
+the bound", but not after "more than", "not" or "-n't" ("A pass proves more than just the
+model or the bound." fails). It also accepts "nothing more" opening the next sentence ("…
+or the bound. Nothing more."). R5 now also accepts "nobody" as the negation, the reverse
+order "proves nothing until (or unless, or if it has never been) seen to fail", and the
+fronted "Until a check has been seen to fail, it proves nothing." Both keys now keep each
+gap inside one sentence.
+
+**Tests.** `tests/test_unslop_real_prose.py` (`R1g13KeyTests`) now checks all three keys.
+Each faithful paraphrase in the test passes, including the rerun's actual R10 and R5
+sentences. Each rewrite in the test that drops or inverts the rule fails, including every
+R13 probe above and, for R10 and R5, a match that would cross a sentence end. The probes were added before each key
+change and failed on the key before it. `grade_real.py --self-test` still passes, and the
+source of `r1g13` still keeps every rule. Matching time grows in step with input length:
+the slowest input tried, 520,000 characters, took under one second.
+
+**New freeze.** The key change and this addendum land in one change, made before any new
+run. `cases.json` SHA-256 is now `f3176a53…f937db` (it was `3f75e445…fcb766`). Only R5,
+R10 and R13 of `r1g13` changed. Note: the #397 addendum names commit `1c49610`; that
+commit was squashed into `467ea45` on `main`.
+
+**Regrade.** In the frozen run, no outcome changes: A and the control keep every rule, B
+misses R13 only, and every arm still fails the case. The independent faithful rewrite in
+`authoring/alt/` still passes. In the #397 rerun, all 10 outputs now keep every rule: the
+R10 misses (10 of 10) and the R5 miss (1) were key faults. Success stays 0 of 5 for both
+arms (7 residual bold hits each), and neither gate fires.
+
+**Does the verdict stand?** Unchanged from the #397 addendum: REGRESSION as published,
+weakened, because B dropped R13 in 1 of 6 trials. A firmer verdict needs a new run with
+several trials per gate case, under this freeze.
