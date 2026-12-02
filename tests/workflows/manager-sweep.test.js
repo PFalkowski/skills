@@ -77,6 +77,26 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
   await t('a conflict item is resolved on its PR, then reviewed',
     () => /merge origin\/<base>/.test(conflict.dispatched[0].prompt) && conflict.prs[0].pr === 40 && conflict.prs[0].mergeReady)
 
+  const threw = await run({ args: { items: [ticket] }, agentFn: async () => { throw new Error('token budget spent') } })
+  await t('an agent that throws is reported in failed, never a complete run',
+    () => threw.failed.length === 1 && threw.failed[0].id === 'T1' && !threw.complete)
+
+  const two = [ticket, { id: 'T2', kind: 'ticket', ticket: 13 }]
+  let live = 0, peak = 0
+  const slow = async (prompt, opts) => {
+    live++; peak = Math.max(peak, live)
+    await new Promise(r => setTimeout(r, 5))
+    live--
+    return mkAgent()(prompt, opts)
+  }
+  await run({ args: { items: two }, agentFn: slow })
+  await t('items run concurrently by default', () => peak === 2)
+  peak = 0
+  const serial = await run({ args: { items: two, local: true }, agentFn: slow })
+  await t('args.local runs one agent at a time', () => peak === 1 && serial.prs.length === 2 && serial.complete)
+  const serialThrew = await run({ args: { items: two, local: true }, agentFn: async () => { throw new Error('x') } })
+  await t('a throw in local mode is reported in failed for every item', () => serialThrew.failed.length === 2)
+
   const rv = clean.dispatched.find(d => d.opts.label.startsWith('review:')).prompt
   await t('the review prompt carries the filing bar and the date rule',
     () => /minor and nit findings/.test(rv) && /do not file them/.test(rv) && /`date` command/.test(rv))

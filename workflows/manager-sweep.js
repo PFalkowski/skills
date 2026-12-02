@@ -6,7 +6,7 @@ export const meta = {
 // args: { startedAt: '12-02 18:58',
 //         items: [{ id: 'T1', kind: 'ticket', ticket: 12, instruction: 'fix the typo in README' },
 //                 { id: 'C1', kind: 'conflict', pr: 40, instruction: 'merge origin/main into the PR branch' }, ...],
-//         maxRounds: 4, tiers: { fix: 'sonnet', review: 'opus' } }
+//         maxRounds: 4, local: true (one agent at a time, for a local-model session), tiers: { fix: 'sonnet', review: 'opus' } }
 //
 // The manager's small-item sweep and conflict resolution, shipped so a conductor dispatches it
 // instead of writing it again. Each item gets one fixer in its own worktree; each PR then gets a
@@ -72,34 +72,47 @@ const fixReviewPrompt = (pr, head) =>
 const failed = []
 
 phase('Fix')
-const results = await pipeline(args.items ?? [],
-  async it => {
-    const f = await agent(fixPrompt(it), { label: `fix:${it.id}`, phase: 'Fix', model: fixModel,
-      schema: FIXED, isolation: 'worktree' })
-    if (!f || !sha(f.head)) { failed.push({ id: it.id, why: 'fixer died or returned no head sha' }); return null }
-    return { id: it.id, pr: f.pr, head: sha(f.head) }
-  },
-  async (st, it) => {
-    if (!st) return null
-    phase('Review')
-    let head = st.head, prev = null, round = 0, last = null
-    while (round < maxRounds) {
-      round++
-      const r = await agent(reviewPrompt(st.pr, head, round, prev),
-        { label: `review:${st.id}:${round}`, phase: 'Review', model: reviewModel, schema: REVIEWED,
-          isolation: 'worktree' })
-      if (!r) { failed.push({ id: st.id, why: `reviewer died in round ${round}` }); return null }
-      last = { reviewed: sha(r.head), blockers: r.blockers, verdict: r.verdict ?? '' }
-      if (!last.blockers) break
-      prev = head
-      const f = await agent(fixReviewPrompt(st.pr, head),
-        { label: `fixpr:${st.id}:${round}`, phase: 'Review', model: fixModel, schema: FIXED,
-          isolation: 'worktree' })
-      if (!f || !sha(f.head)) { failed.push({ id: st.id, why: `fix-pr died in round ${round}` }); return null }
-      head = sha(f.head)
-    }
-    return { ...st, head, ...last, mergeReady: last.blockers === 0 && !!last.reviewed && last.reviewed === head }
-  })
+const items = args.items ?? []
+const fixStage = async it => {
+  const f = await agent(fixPrompt(it), { label: `fix:${it.id}`, phase: 'Fix', model: fixModel,
+    schema: FIXED, isolation: 'worktree' })
+  if (!f || !sha(f.head)) { failed.push({ id: it.id, why: 'fixer died or returned no head sha' }); return null }
+  return { id: it.id, pr: f.pr, head: sha(f.head) }
+}
+const reviewStage = async st => {
+  if (!st) return null
+  phase('Review')
+  let head = st.head, prev = null, round = 0, last = null
+  while (round < maxRounds) {
+    round++
+    const r = await agent(reviewPrompt(st.pr, head, round, prev),
+      { label: `review:${st.id}:${round}`, phase: 'Review', model: reviewModel, schema: REVIEWED,
+        isolation: 'worktree' })
+    if (!r) { failed.push({ id: st.id, why: `reviewer died in round ${round}` }); return null }
+    last = { reviewed: sha(r.head), blockers: r.blockers, verdict: r.verdict ?? '' }
+    if (!last.blockers) break
+    prev = head
+    const f = await agent(fixReviewPrompt(st.pr, head),
+      { label: `fixpr:${st.id}:${round}`, phase: 'Review', model: fixModel, schema: FIXED,
+        isolation: 'worktree' })
+    if (!f || !sha(f.head)) { failed.push({ id: st.id, why: `fix-pr died in round ${round}` }); return null }
+    head = sha(f.head)
+  }
+  return { ...st, head, ...last, mergeReady: last.blockers === 0 && !!last.reviewed && last.reviewed === head }
+}
+
+let results
+if (args.local) {
+  results = []
+  for (const it of items) {
+    try { results.push(await reviewStage(await fixStage(it))) } catch { results.push(null) }
+  }
+} else {
+  results = await pipeline(items, fixStage, reviewStage)
+}
+items.forEach((it, i) => {
+  if (!results[i] && !failed.some(f => f.id === it.id)) failed.push({ id: it.id, why: 'an agent call threw' })
+})
 
 const prs = results.filter(Boolean)
 return {
