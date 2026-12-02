@@ -439,6 +439,22 @@ const nSlices = n => ({ slices: Array.from({ length: n }, (_, i) =>
   ({ id: `s${i + 1}`, title: `S${i + 1}`, acceptanceCriterion: `AC${i + 1}`, effort: 'low' })) })
 const blockerFinding = finding({ summary: 'SQL injection in query builder', severity: 'blocker' })
 
+console.log('\nthe defaults cap the refuter fan-out at 3 claims per gate and the design at 2 rounds:')
+{
+  const manyClaims = { claims: ['c1', 'c2', 'c3', 'c4', 'c5'].map(c => ({ claim: c, blastRadius: 'major' })) }
+  const claimed = await runWorkhorse({ args: baseArgs(), agentFn: overriding({ 'claims:': () => manyClaims }) })
+  const attacked = new Set(claimed.calls.filter(c => c.opts.label.startsWith('refute:'))
+    .flatMap(c => ['c1', 'c2', 'c3', 'c4', 'c5'].filter(n => c.prompt.includes(`"${n}"`) || c.prompt.includes(n))))
+  await t('by default 3 claims are examined, not 5', () => attacked.size === 3)
+  const raised = await runWorkhorse({ args: baseArgs({ maxClaimsPerGate: 5 }), agentFn: overriding({ 'claims:': () => manyClaims }) })
+  await t('maxClaimsPerGate: 5 examines 5', () => ['c1', 'c2', 'c3', 'c4', 'c5'].every(n =>
+    raised.calls.some(c => c.opts.label.startsWith('refute:') && c.prompt.includes(n))))
+  const rejecting = await runWorkhorse({ args: baseArgs(), agentFn: overriding({
+    'plan-review:': () => ({ verdict: 'revise', findings: [{ category: 'x', concern: 'redo', mustFix: true }] }) }) })
+  const planRounds = rejecting.calls.filter(c => /^plan:r\d+$/.test(c.opts.label)).length
+  await t('by default the plan gets 2 rounds, then the run stops', () => planRounds === 2 && rejecting.stoppedAt !== undefined)
+}
+
 console.log('\na gate that did not run never reads as passed:')
 {
   const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviewDies: ['_single'] }) })
@@ -1108,7 +1124,7 @@ console.log('\na claim settled by test X goes to the build as its first test, an
 
 const planIdOf = (p, claim) => ((p.split('\n').find(l => l.includes(claim)) || '').match(/\b[A-Z]+\d+\b/) || [])[0]
 const unsettledAnswered = ({ claims, answer, refute = () => undefined, rounds = 1, extra = {} }) => runWorkhorse({
-  args: baseArgs({ maxPlanRounds: rounds }), agentFn: overriding({
+  args: baseArgs({ maxPlanRounds: rounds, maxClaimsPerGate: 5 }), agentFn: overriding({
     'claims:plan': () => ({ claims: claims.map(claim => ({ claim, whyLoadBearing: 'load-bearing', blastRadius: 'total' })) }),
     'refute:': async (p, o) => (await refute(p, o)) ??
       (claims.some(c => p.includes(`Claim: ${c}\n`)) ? { status: 'unverifiable', evidence: 'no runtime here' } : undefined),

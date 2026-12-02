@@ -16,6 +16,8 @@ As **conductor**, delegate phases, hold gates and keep artifacts. Never skip a p
 
 Confirm the work deserves this weight. A typo, a one-liner, a throwaway spike → **stop, say "this is a go-go-go job, not an old-fashioned one", and exit.** It is for changes where getting it wrong is costly: new features, subsystems, public APIs, data/schema, money, security, anything hard to reverse.
 
+**Pick the tier.** The *light* tier is for experiments, prototypes and MVPs, where the first build slice settles most design questions. Write the spec and the plan once, have one fresh agent review the plan, build slices test-first, and have one strongest-tier `code-review-grill` review the PR. The *full* tier is everything below. Any security, public API, data, money or migration work in the change takes the full tier, as does any doubt. State the tier with the dials. As a workflow, light is `maxGrillRounds: 1, maxPlanRounds: 1` (see [workflow-mode](references/workflow-mode.md#light-tier)).
+
 A request to run load-bearing work "as a workflow" does not pick [dynamic-workflow mode](references/workflow-mode.md): Dial 2 picks the execution model.
 
 ## Step 0.5 — Set two dials before Step 1
