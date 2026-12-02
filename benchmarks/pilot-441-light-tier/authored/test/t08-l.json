@@ -1,0 +1,5 @@
+{
+ "id": "t08-l",
+ "background": "The repository is a Svelte + Go web app that a botanical garden's media team uses to file and publish nature photographs. The work is a pilot behind a feature flag, switched on for the four-person media team only: when a photo is uploaded, a caption helper drafts a caption from the picture's EXIF place and date, its species tag and the house style guide, and the editor accepts or rewrites it. Nothing is sold, no sign-in changes, nothing is offered to outside systems, and drafts go into a new table of their own; existing photo records are left as they are. About 6 slices. If the team likes it, the code stays and grows.",
+ "human_message": "Could we put the caption helper pilot through sdlc-old-fashioned, run by the sdlc-workhorse script? Flag is caption-helper, media team only for now. Style guide is docs/style/captions.md."
+}
