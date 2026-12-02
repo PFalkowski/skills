@@ -44,7 +44,9 @@ async function runWorkhorse ({ args, agentFn, budget }) {
   const spy = async (prompt, opts) => { calls.push({ prompt, opts }); return agentFn(prompt, opts) }
   const out = await fn(args, budget || { total: null, spent: () => 0, remaining: () => Infinity },
     spy, parallel, pipeline, () => {}, m => logs.push(m))
-  return { ...out, logs, calls }
+  const rec = calls.find(c => c.opts.label === 'record')
+  const full = rec ? JSON.parse(rec.prompt.match(/<record>\n([\s\S]*)\n<\/record>/)[1]) : {}
+  return { ...out, ...full, compact: out, logs, calls }
 }
 
 // A stub that carries every phase to the review stage and stops fighting us there.
@@ -73,6 +75,7 @@ const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts)
   if (L === 'split-check') return { status: 'confirmed', evidence: 'enough and needed' }
   if (L === 'answer') return { answers: [] }
   if (L === 'document') return { docsChanged: ['README.md'], adrsWritten: [], baselineStillGreen: true, baselineOutput: 'ok' }
+  if (L === 'record') return { written: true }
   if (L === 'retro') return { lessons: [], reflection: 'r' }
   throw new Error(`unstubbed agent label: ${L}`)
 }
@@ -94,6 +97,25 @@ console.log('single stance (the default) — exactly one reviewer, unlensed:')
   await t('dispatches exactly one review agent', () => reviewCalls(r).length === 1)
   await t('...labelled without a concern suffix', () => reviewCalls(r)[0].opts.label === 'review:s1')
   await t('...and its finding reaches the report', () => findingsOf(r).length === 1)
+}
+
+console.log('\ncompact result — the conductor gets a short answer, the full record goes to disk:')
+{
+  const big = 'x'.repeat(5000)
+  const r = await runWorkhorse({ args: baseArgs({ goal: 'g'.repeat(100) }), agentFn: async (p, o) => o.label === 'spec'
+    ? { problem: big, goal: 'g', scope: [big], nonGoals: ['n'], successCriteria: ['c'] }
+    : o.label.startsWith('review:') ? { findings: [finding({ severity: 'minor' })] } : mkAgent()(p, o) })
+  const c = r.compact
+  await t('the returned result stays under 2000 characters', () => JSON.stringify(c).length < 2000)
+  await t('...it names the record path', () => /sdlc-workhorse\/.+\/record\.json$/.test(c.recordPath))
+  await t('...the agent was told to write that same path', () => r.calls.find(x => x.opts.label === 'record').prompt.includes(c.recordPath))
+  await t('...it carries mergeReady, the slice list and finding counts',
+    () => c.mergeReady === true && c.slices.length === 1 && c.slices[0].green === true && c.findingsBySeverity.minor === 1)
+  await t('...it holds no spec or plan', () => !('spec' in c) && !('plan' in c))
+  await t('...the full record still holds the spec', () => r.spec.problem === big)
+  const lost = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'record' ? null : mkAgent()(p, o) })
+  await t('a record that was not written gives recordPath null and a note',
+    () => lost.compact.recordPath === null && /not (written|kept)|did not write/.test(lost.compact.recordNote))
 }
 
 console.log('\none working tree (parallel 1) — slices build one after another:')
@@ -726,7 +748,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
   }
   const r = await everyKind(baseArgs())
   const KINDS = ['baseline', 'spec', 'grill', 'plan', 'plan-review', 'claims', 'quotes', 'refute', 'slice',
-    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer']
+    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer', 'record']
   await t('the run reaches every kind of step', () => KINDS.every(k => r.calls.some(c => kindOf(c) === k)))
   const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
   await t(`...and the script has no agent() call site beyond those kinds (${callSites} call sites, ${KINDS.length} kinds)`,
@@ -740,7 +762,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
     () => JSON.stringify(effortsByKind(r)) === JSON.stringify(Object.fromEntries(Object.entries({
       baseline: 'low', spec: 'high', claims: 'medium', quotes: 'low', refute: 'high', grill: 'high', plan: 'high',
       'plan-review': 'high', slice: 'medium', red: 'low', 'red-check': 'high', green: 'low', review: 'high',
-      document: 'medium', retro: 'medium', decompose: 'high', 'split-check': 'high', answer: 'high' }).sort())))
+      document: 'medium', retro: 'medium', decompose: 'high', 'split-check': 'high', answer: 'high', record: 'low' }).sort())))
   const o = effortsByKind(await everyKind(baseArgs({ efforts: { review: 'max', verify: 'xhigh', quotes: 'medium', plan: 'max' } })))
   await t('cfg.efforts overrides a phase and leaves the rest at their defaults',
     () => o.review === 'max' && o.refute === 'xhigh' && o['red-check'] === 'xhigh' && o.quotes === 'medium' && o.spec === 'high' &&
@@ -801,7 +823,7 @@ console.log('\nan unsettled plan claim carries its whole evidence into the block
 
 console.log('\nan unsettled plan claim on an approved last round blocks the merge; a refuted one is deferred:')
 {
-  const unsettled = 'the cache survives a restart'
+  const unsettled = 'the cache survives a restart ' + 'and every later write is still readable '.repeat(9)
   const refutedClaim = 'the index is rebuilt on every write'
   const claims = [unsettled, refutedClaim].map(claim => ({ claim, whyLoadBearing: 'load-bearing', blastRadius: 'total' }))
   const vote = { 'refute:1': 'confirmed', 'refute:2': 'refuted', 'refute:3': 'unverifiable' }
@@ -819,6 +841,7 @@ console.log('\nan unsettled plan claim on an approved last round blocks the merg
   await t('...mergeBlockedBy names the unsettled claim', () => names(r.mergeBlockedBy, unsettled))
   await t('...and the refuted claim is deferred, the unsettled one is not',
     () => names(r.deferred, refutedClaim) && !names(r.deferred, unsettled))
+  await t('...and a long entry comes back uncut', () => r.compact.mergeBlockedBy.some(x => x.includes(unsettled)))
   for (const verdict of ['revise', 'reopens-requirements']) {
     const s = await run(verdict)
     await t(`a ${verdict} stop on the last round names each bad claim in mergeBlockedBy`,

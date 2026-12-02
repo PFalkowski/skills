@@ -99,6 +99,7 @@ const tiers = Object.assign({
   verify: 'opus',
   document: 'opus',
   retro: 'opus',
+  record: 'sonnet',    // copies the full record to disk verbatim
 }, cfg.tiers || {})
 const fableTier = Object.entries(tiers).find(([, m]) => /fable/i.test(String(m)))
 if (fableTier) throw new Error(`sdlc-workhorse: tiers.${fableTier[0]} is '${fableTier[1]}' — subagents never run on fable; use opus or sonnet.`)
@@ -118,6 +119,7 @@ const efforts = Object.assign({
   quotes: 'low',
   document: 'medium',
   retro: 'medium',
+  record: 'low',
 }, cfg.efforts || {})
 const badEffort = Object.entries(efforts).find(([, e]) => !EFFORT_NAMES.includes(e))
 if (badEffort) throw new Error(`sdlc-workhorse: efforts.${badEffort[0]} is '${badEffort[1]}' — use one of ${EFFORT_NAMES.join(', ')}.`)
@@ -853,6 +855,31 @@ const note = (phase, detail) => { record.phases.push({ phase, detail }); say(`${
 // reflection. (A red baseline is the one exception: it aborts before there is
 // anything to reflect on.)
 // ---------------------------------------------------------------------------
+// The conductor's context re-reads every later turn, so the full record (spec, plan, reviews, every slice) goes to
+// the state folder and only a short result comes back. A script has no file access, so one agent copies it.
+const recordPath = `${stateRoot}/record.json`
+async function finish(full) {
+  const saved = await agent(
+    `Write the JSON below, byte for byte and with no edits, to ${recordPath}. Create the folder if it is missing. ` +
+    `Report written: true only once the file exists. ${OUTWARD_RULE}\n\n<record>\n${JSON.stringify(full, null, 2)}\n</record>`,
+    { label: 'record', phase: 'Retrospective', model: tiers.record, effort: efforts.record, schema: {
+      type: 'object', required: ['written'], properties: { written: { type: 'boolean' } },
+    } }
+  )
+  const counts = {}
+  for (const r of full.slices || []) for (const f of r.verifiedFindings || []) counts[f.severity] = (counts[f.severity] || 0) + 1
+  return {
+    goal: full.goal,
+    mergeReady: full.mergeReady,
+    mergeBlockedBy: full.mergeBlockedBy,
+    ...(full.stoppedAt && { stoppedAt: full.stoppedAt }),
+    slices: (full.slices || []).map(r => ({ id: r.id, green: r.green, skipped: r.skipped })),
+    findingsBySeverity: counts,
+    recordPath: saved && saved.written ? recordPath : null,
+    ...(!(saved && saved.written) && { recordNote: 'the record agent did not write the file; the full record was not kept' }),
+  }
+}
+
 async function runRetro(sliceCount) {
   phase('Retrospective')
   return agent(
@@ -1108,7 +1135,7 @@ if (record.blockers.length) {
   // Still close properly — a design that failed its gate twice is exactly the
   // kind of run whose lessons are worth keeping.
   const retro = await runRetro(0)
-  return {
+  return finish({
     goal: cfg.goal,
     stoppedAt: 'Plan review',
     baseline,
@@ -1122,7 +1149,7 @@ if (record.blockers.length) {
     mergeReady: false,
     mergeBlockedBy: [...record.blockers.map(b => b.what), ...record.unchecked],
     reproduction: { goal: cfg.goal, tiers, backlogPath, chronicleDir, tokensSpent: budget.spent() },
-  }
+  })
 }
 
 // The plan JSON the builders read still states these claims as written, so the outcome has to travel beside it.
@@ -1430,7 +1457,7 @@ const mergeReady =
   !ruleFindings.length &&
   !!docs && docs.baselineStillGreen
 
-return {
+return finish({
   goal: cfg.goal,
   mergeReady,
   mergeBlockedBy: mergeReady ? [] : [
@@ -1460,4 +1487,4 @@ return {
   planClaims,
   // Everything a human (or the next run) needs to pick this up cold.
   reproduction: { goal: cfg.goal, tiers, backlogPath, chronicleDir, tokensSpent: budget.spent() },
-}
+})
