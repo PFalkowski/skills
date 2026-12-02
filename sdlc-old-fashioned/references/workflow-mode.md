@@ -9,7 +9,7 @@ The conductor dispatches that script and **never authors its own**. It is autono
 autonomous in this mode) and ends at a merge-ready report. Dial 2 picks this mode when it weighs a wrong plan as costly (no revert can
 fix it, wide scope, large size), or when the human names the script, because it is the costliest mode: every load-bearing claim and every review finding faces three
 refuters. One 11-slice run that added about 1,700 lines used about 13 million subagent tokens (47% design phases, 30%
-refuting per-slice review findings, 16% building); budget about 1.2 million per slice. Confirm first that this session has a `Workflow` tool; if it does not, say so and run
+refuting per-slice review findings, 16% building); budget about 1.2 million per slice. That run used five claims per gate and three design rounds; the defaults are now three claims and two rounds, so expect less, but that is not yet measured. Three measured design phases cost 5-12 million tokens each. Confirm first that this session has a `Workflow` tool; if it does not, say so and run
 the lifecycle as fresh process per phase instead.
 
 ## Dispatch
@@ -28,7 +28,7 @@ Workflow({
     maxSlices: 12,
     maxGrillRounds: 3,                     // then unresolved questions defer with their defaults logged
     maxPlanRounds: 2,                      // at least 1; then it stops rather than build on an unapproved design. Pipeline, SEO or consent changes took 4 (static-export run); set 4 for them
-    maxClaimsPerGate: 5,                   // claims refuted per premise gate, largest blast radius first. 5-9 per gate went unexamined in the static-export run and later rounds refuted some of them; raise it to 8+ for infra changes
+    maxClaimsPerGate: 3,                   // claims refuted per premise gate, largest blast radius first. 5-9 per gate went unexamined in the static-export run and later rounds refuted some of them; raise it to 5 for security, public API, data, money or migrations and to 8+ for infra changes
     reserve: 60000,                        // output tokens held back per slice
     reviewStance: 'single',                // code-review-grill Step 0; 'quorum' fans out one reviewer per concern
     reviewConcerns: ['correctness', 'documentation'],   // quorum only; the script appends 'quality-standard'
@@ -53,6 +53,10 @@ Without `backlogPath` or `chronicleDir` the prompts carry the placeholder
 `test -f` the path. If neither the name nor the path resolves, **stop and report blocked** — never improvise a
 lifecycle script in its place. On Windows a CRLF copy fails `scriptPath` validation; pass the file's contents
 as `script` instead ([WATCH.md § Dispatch](../../nights-watch/WATCH.md)).
+
+## Light tier
+
+For experiments, prototypes and MVPs ([SKILL.md](../SKILL.md#step-0--right-size-first-dont-over-process)), dispatch the same script with `maxGrillRounds: 1, maxPlanRounds: 1`. The spec and plan are written once and reviewed once. The slices still go test-first, and every PR still gets one `code-review-grill` at the strongest tier, with three refuters on a blocker. If the plan review does not approve, the run stops: rerun as the full tier. Security, public API, data, money and migrations use the defaults or higher.
 
 ## What the script enforces
 

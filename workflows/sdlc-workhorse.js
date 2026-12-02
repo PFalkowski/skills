@@ -76,7 +76,7 @@ const maxSlices = cfg.maxSlices ?? 12
 // matter most. It is to spend them on the claims the artifact actually rests on. An extractor
 // handed a verbose spec will happily call fifteen things load-bearing; this bounds how many get
 // the full triple, most-blast-radius first, and says out loud what it dropped.
-const maxClaimsPerGate = cfg.maxClaimsPerGate ?? 5
+const maxClaimsPerGate = cfg.maxClaimsPerGate ?? 3
 // code-review-grill decides its Step 0 stance without asking, and has one human gate, Step 7 (posting). The script
 // sets the stance below and pre-answers that gate — there is no human to ask.
 const reviewStance = cfg.reviewStance || 'single'
