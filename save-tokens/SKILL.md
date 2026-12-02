@@ -59,6 +59,7 @@ One exact-command suggestion per boundary for steps only the user can take; afte
 | Had to search for the user's file | After searching, suggest an @-mention once; avoids a Read. Repeated mentions attach duplicate copies |
 | Setting up local `/loop`, reminder, or cron | Use a fresh session/terminal: each firing carries its full conversation; after 1h idle, cache misses too. Cloud `/schedule` is exempt |
 | Delegated work reaches a committed checkpoint, or a usage limit is hit | Start a fresh session unprompted. First save every prompt needed next to a file and identify session-started background processes that will die with the session |
+| A long conductor session: many dispatched workflows or sweep rounds, or a context that is mostly their results | Write a [`handoff`](../handoff/SKILL.md) and continue in a fresh session; every later turn re-reads that context |
 | Fresh session, unused MCPs, or workflow-heavy CLAUDE.md | `/context`, `/model`, `/effort`; `/mcp disable <server>` for this session. Offer moving workflow prose into skills |
 | Repeated noisy command now has a known quiet form | Propose its exact one-line CLAUDE.md invocation. Alternatively offer a `PreToolUse` Bash hook via `hookSpecificOutput.updatedInput.command`; [example](https://code.claude.com/docs/en/costs#offload-processing-to-hooks-and-skills) |
 | Repeated delegated noisy job | Write `.claude/agents/<name>.md` with explicit worker `model:` and appropriate `effort:`; report in one line |

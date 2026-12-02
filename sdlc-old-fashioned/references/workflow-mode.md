@@ -83,10 +83,12 @@ For experiments, prototypes and MVPs ([SKILL.md](../SKILL.md#step-0--right-size-
 
 ## Reading the report
 
+The script writes its full record to `<state folder>/record.json` and returns only a short result, so the conductor's context stays small: `goal`, `mergeReady`, `mergeBlockedBy`, `stoppedAt` (when set), `slices` (`id`, `green`, `skipped`), `findingsBySeverity`, and `recordPath`. If `recordPath` is null the record agent failed and `recordNote` says so; the findings below are then lost, so say so in the PR. Read the fields below from the file at `recordPath`, only the part you need, and never paste the whole file into the conversation.
+
 - `mergeReady` — every planned slice built and green, every gate ran, no blockers, no verified blocker/major or
   quality-standard finding, baseline still green. When false, `mergeBlockedBy` says why; report it unsoftened.
 - `stoppedAt` — the design never cleared its gate; no code was written.
-- `slices[].verifiedFindings` — findings that survived refutation, each with its `rule`.
+- `slices[].verifiedFindings` (in the record only) — findings that survived refutation, each with its `rule`.
 - `planClaims` — plan claims settled after the plan review, in claim order: confirmed by its atoms, confirmed after the answer round (a rewording in its confirmed wording, with the claim it `replaces`), withdrawn, or to be settled by a test (with the slice that carries it and a `green` or `not green` result). They are never part of a `VERIFIED PREMISE`. A planned test no slice carries is named in `mergeBlockedBy`.
 - `blockers` / `deferred` — each plan claim left unsettled or refuted is its own blocker, `plan claim <status>: <claim>`, whose detail holds every vote, atom and answer. Otherwise, what needs a human, and what was parked in the backlog with a default chosen.
 - `retro`, `reproduction` — lessons, and enough to pick the run up cold.
@@ -95,7 +97,7 @@ The script never commits, pushes or touches a PR. When it returns, the conductor
 
 1. commits the run's work on the run's branch;
 2. pushes and opens the PR with the manual-testing notes Phase 8 asks for, as a draft with `mergeBlockedBy` in its body when `mergeReady` is false;
-3. posts the report's `spec`, `plan`, each slice's `verifiedFindings` (severity, rule, summary, evidence), and `retro` on the PR ([SKILL.md](../SKILL.md), Step 0.7);
+3. posts the record's `spec`, `plan`, each slice's `verifiedFindings` (severity, rule, summary, evidence), and `retro` on the PR ([SKILL.md](../SKILL.md), Step 0.7);
 4. runs Phase 9 onward: `code-review-grill` on the PR head, Phase 10, the Phase 12 merge gate, Phase 13.
 
-When `stoppedAt` is set, no code was written: post the spec, plan and retro on the tracker issue instead and report.
+When `stoppedAt` is set, no code was written: post the spec, plan and retro from the record on the tracker issue instead and report.
