@@ -77,7 +77,7 @@ Repeat until the inventory is exhausted.
    - *Reply to each thread with how it was addressed?* Drafted replies cite the fix commit; for carried comments, the class ticket; for refuted comments, the refuting evidence (politely: "checked this — see snippet/output; happy to change it anyway if you prefer").
    - *File the Carried class tickets the filing rule clears?* The security or data-loss one is named first.
    - *Resolve/close the threads that were fixed, and the carried and noted ones?* GitHub → resolve via GraphQL `resolveReviewThread`; Azure DevOps → set thread status `fixed`/`closed` via [AZURE-DEVOPS.md](../code-review-grill/AZURE-DEVOPS.md).
-4. Post only what the user approves; post one reply first, confirm it landed, then the rest. Refuted threads are replied to but left **unresolved** unless the user says otherwise — the reviewer gets to disagree. Carried threads are resolved only once their ticket exists and the reply links it.
+4. Post only what the user approves; post one reply first, confirm it landed, then the rest. Refuted threads are replied to but left **unresolved** unless the user says otherwise — the reviewer gets to disagree. Carried threads are resolved only once their reply links the ticket, or says the finding is counted.
 
 ## Headless — driven by another skill
 
