@@ -866,13 +866,12 @@ async function finish(full) {
       type: 'object', required: ['written'], properties: { written: { type: 'boolean' } },
     } }
   )
-  const cut = (t) => String(t).slice(0, 300)
   const counts = {}
   for (const r of full.slices || []) for (const f of r.verifiedFindings || []) counts[f.severity] = (counts[f.severity] || 0) + 1
   return {
     goal: full.goal,
     mergeReady: full.mergeReady,
-    mergeBlockedBy: full.mergeBlockedBy.map(cut),
+    mergeBlockedBy: full.mergeBlockedBy,
     ...(full.stoppedAt && { stoppedAt: full.stoppedAt }),
     slices: (full.slices || []).map(r => ({ id: r.id, green: r.green, skipped: r.skipped })),
     findingsBySeverity: counts,

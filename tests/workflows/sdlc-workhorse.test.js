@@ -823,7 +823,7 @@ console.log('\nan unsettled plan claim carries its whole evidence into the block
 
 console.log('\nan unsettled plan claim on an approved last round blocks the merge; a refuted one is deferred:')
 {
-  const unsettled = 'the cache survives a restart'
+  const unsettled = 'the cache survives a restart ' + 'and every later write is still readable '.repeat(9)
   const refutedClaim = 'the index is rebuilt on every write'
   const claims = [unsettled, refutedClaim].map(claim => ({ claim, whyLoadBearing: 'load-bearing', blastRadius: 'total' }))
   const vote = { 'refute:1': 'confirmed', 'refute:2': 'refuted', 'refute:3': 'unverifiable' }
@@ -841,6 +841,7 @@ console.log('\nan unsettled plan claim on an approved last round blocks the merg
   await t('...mergeBlockedBy names the unsettled claim', () => names(r.mergeBlockedBy, unsettled))
   await t('...and the refuted claim is deferred, the unsettled one is not',
     () => names(r.deferred, refutedClaim) && !names(r.deferred, unsettled))
+  await t('...and a long entry comes back uncut', () => r.compact.mergeBlockedBy.some(x => x.includes(unsettled)))
   for (const verdict of ['revise', 'reopens-requirements']) {
     const s = await run(verdict)
     await t(`a ${verdict} stop on the last round names each bad claim in mergeBlockedBy`,
