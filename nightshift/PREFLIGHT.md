@@ -2,6 +2,26 @@
 
 Walk every category below with the user before saying you're ready.
 
+## 0. Incremental read (tracker input)
+
+Applies only when items come from a tracker query (`items=...`). For a backlog file (`backlog=...`) there is no incremental read: read the whole file, even when a previous backlog exists.
+
+The previous backlog is the newest file matching `backlog*.md` (`backlog.md`, `backlog-2.md`, …) by `Built at`, under `~/.agent-state/<repo-slug>/nightshift/runs/*/`. It records `Built at: <UTC timestamp>` on its first line.
+
+Read every open issue in full (a full read) when any of these holds:
+- No previous backlog exists for this repo.
+- Its `Built at` is more than 14 days old.
+- The user asks for a full read.
+
+Otherwise read incrementally. Carry the previous `## Not ready` list (issue number and reason per line) forward unchanged. Read in full only:
+- Issues not in the previous backlog.
+- Issues updated since `Built at`: `gh issue list --limit 1000 --state open --search "updated:>=<date of Built at>"`; without `--limit` the list stops at 30.
+- Not-ready issues whose stated blocker may have cleared: the PR merged, or the lifecycle run finished. Check the PR or run record, not the whole issue list.
+
+Say in the opening report which mode ran and how many issues were read in full.
+
+When the backlog is final, list every issue judged not ready under `## Not ready` as `- #<number>: <reason>`, then write `Built at: <output of date -u +%Y-%m-%dT%H:%M:%SZ>` as its first line, and copy it to `~/.agent-state/<repo-slug>/nightshift/runs/YYYY-MM-DD/backlog.md` (`backlog-2.md`, … for a later same-day run).
+
 ## 1. Backlog hygiene
 
 For each item in the backlog file:
