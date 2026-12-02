@@ -7,9 +7,9 @@ skill's; this file holds only what is particular to running them as [`workflows/
 
 The conductor dispatches that script and **never authors its own**. It is autonomous by construction (Dial 1 is
 autonomous in this mode) and ends at a merge-ready report. Dial 2 picks this mode when it weighs a wrong plan as costly (no revert can
-fix it, wide scope, large size), or when the human names the script, because it is the costliest mode: every load-bearing claim and every review finding faces three
-refuters. One 11-slice run that added about 1,700 lines used about 13 million subagent tokens (47% design phases, 30%
-refuting per-slice review findings, 16% building); budget about 1.2 million per slice. That run used five claims per gate and three design rounds; the defaults are now three claims and two rounds, so expect less, but that is not yet measured. Three measured design phases cost 5-12 million tokens each. Confirm first that this session has a `Workflow` tool; if it does not, say so and run
+fix it, wide scope, large size), or when the human names the script, because it is the costliest mode: every load-bearing claim and every blocker or major review finding faces three
+refuters (a minor or nit finding faces one). One 11-slice run that added about 1,700 lines used about 13 million subagent tokens (47% design phases, 30%
+refuting per-slice review findings, 16% building); budget about 1.2 million per slice. That run used five claims per gate and three design rounds, and predates the one-refuter rule for minor and nit findings; the defaults are now three claims and two rounds, so expect less, but that is not yet measured. With `sliceReview: 'off'` none of the per-slice review or its refuting runs. Three measured design phases cost 5-12 million tokens each. Confirm first that this session has a `Workflow` tool; if it does not, say so and run
 the lifecycle as fresh process per phase instead.
 
 ## Dispatch
@@ -32,6 +32,7 @@ Workflow({
     reserve: 60000,                        // output tokens held back per slice
     reviewStance: 'single',                // code-review-grill Step 0; 'quorum' fans out one reviewer per concern
     reviewConcerns: ['correctness', 'documentation'],   // quorum only; the script appends 'quality-standard'
+    sliceReview: 'full',                   // 'blockers-only' or 'off' turns per-slice review down; see Slice review below
     libraryIndex: null,                    // '.nights-watch/library/INDEX.md' if the repo keeps one
     tiers: { document: 'sonnet' },         // per-phase model; fable throws; spec, grill, plan and plan review never drop below opus
     efforts: { review: 'xhigh' },          // per-phase effort over the defaults below; an unknown effort value throws
@@ -54,6 +55,18 @@ Without `backlogPath` or `chronicleDir` the prompts carry the placeholder
 lifecycle script in its place. On Windows a CRLF copy fails `scriptPath` validation; pass the file's contents
 as `script` instead ([WATCH.md § Dispatch](../../nights-watch/WATCH.md)).
 
+## Slice review
+
+`sliceReview` sets how much the script reviews each slice. Blocker and major findings always face three refuters.
+
+| Value | Dispatches | Safe when |
+|---|---|---|
+| `full` (default) | The reviewers, then one refuter per minor or nit finding and three per blocking finding. | No whole-PR review follows, so this is the only review the diff gets. |
+| `blockers-only` | The same reviewers, told to report only blocking findings; any other finding is dropped before refuting. | A whole-PR `code-review-grill` follows and will catch the minor findings. |
+| `off` | No per-slice reviewer and no review refuter. Tests, the quality rules in the builder prompt and the document phase still run. | A strongest-tier whole-PR `code-review-grill` follows, and the slices are small and well tested. |
+
+Never use `off` when no whole-PR review will follow: the run would report a diff nobody reviewed as merge-ready.
+
 ## Light tier
 
 For experiments, prototypes and MVPs ([SKILL.md](../SKILL.md#step-0--right-size-first-dont-over-process)), dispatch the same script with `maxGrillRounds: 1, maxPlanRounds: 1`. The spec and plan are written once and reviewed once. The slices still go test-first, and every PR still gets one `code-review-grill` at the strongest tier, with three refuters on a blocker. If the plan review does not approve, the run stops: rerun as the full tier. Security, public API, data, money and migrations use the defaults or higher.
@@ -75,7 +88,7 @@ For experiments, prototypes and MVPs ([SKILL.md](../SKILL.md#step-0--right-size-
 | Pipeline macros and cleaning are test-backed | Every `$(name)` in pipeline YAML is checked by a test against a declared variable, and every "folder is cleaned between runs" assumption is proven for the agent pool that runs it. |
 | invert in design | Plan and plan review read invert/SKILL.md; every failure mode names what blocks it. |
 | The quality standard is a gate | GREEN writes to `less-is-more` and `no-comment`; a verified breach blocks `mergeReady` whatever its severity. |
-| Findings are verified | Every review finding is refute-tested before it counts; a blocking one the refuters leave without a majority either way blocks `mergeReady`. A verdict needs two of the three refuters; a dead or unverifiable one is no verdict. |
+| Findings are verified | Every review finding is refute-tested before it counts, by three refuters for a blocker, a major or a less-is-more or no-comment breach, by one for a minor or nit; a blocking one the refuters leave without a majority either way blocks `mergeReady`. A three-refuter verdict needs two of the three; a dead or unverifiable one is no verdict. |
 | A gate that did not run did not pass | A dead reviewer, lens or claim extractor blocks `mergeReady` and is named in `mergeBlockedBy`. |
 | Docs ship with the code | The Document phase updates docs and re-runs the baseline. |
 | The retro closes every path | Including a run that stopped at the design gate. |

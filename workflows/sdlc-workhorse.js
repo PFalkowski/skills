@@ -80,6 +80,10 @@ const maxClaimsPerGate = cfg.maxClaimsPerGate ?? 3
 // code-review-grill decides its Step 0 stance without asking, and has one human gate, Step 7 (posting). The script
 // sets the stance below and pre-answers that gate — there is no human to ask.
 const reviewStance = cfg.reviewStance || 'single'
+// 'full' reviews every slice; 'blockers-only' keeps only findings that block merge; 'off' skips per-slice review for a
+// conductor that grills the whole PR before merge.
+const sliceReview = cfg.sliceReview || 'full'
+if (!['full', 'blockers-only', 'off'].includes(sliceReview)) throw new Error(`sdlc-workhorse: sliceReview must be 'full', 'blockers-only' or 'off', got '${sliceReview}'.`)
 const QUALITY_LENS = 'quality-standard'
 const callerConcerns = [].concat(cfg.reviewConcerns || ['correctness', 'documentation'])
 const appendsQualityLens = !callerConcerns.includes(QUALITY_LENS)
@@ -559,9 +563,10 @@ const EVEN_HANDED_OPENING = `Settle this claim either way on the same basis. Ans
   `and say what would settle it.`
 
 // The fallbacks pass memo: false: they re-check a claim with evidence its first check did not have.
-async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = String(claim).trim(), memo = true } = {}) {
+async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = String(claim).trim(), memo = true, refuters = LENSES.length } = {}) {
   if (memo && provenMemo.has(memoKey)) return provenMemo.get(memoKey)
-  const votes = await parallel(LENSES.map((lens, i) => () =>
+  const lenses = LENSES.slice(0, refuters)
+  const votes = await parallel(lenses.map((lens, i) => () =>
     agent(
       `${EVEN_HANDED_OPENING}\n\n` +
       `Claim: ${claim}\nWhy it is load-bearing: ${whyLoadBearing}\n` +
@@ -575,7 +580,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
       `executable (what the code does at runtime) → run a minimal script and paste its ACTUAL output, never a ` +
       `citation or link in its place; about this codebase → cite the exact path:line; documentable → confirm across ` +
       `two or more independent authoritative sources. Attach the evidence itself, never your confidence.\n\n` +
-      `Return only your own verdict on this one claim. You are one vote of ${LENSES.length}; do not try to reach a ` +
+      `Return only your own verdict on this one claim. You are one vote of ${lenses.length}; do not try to reach a ` +
       `balanced conclusion on your own — attack the claim from your lens and report what you actually found.\n\n` +
       READ_ONLY_RULE,
       { label: `refute:${i + 1}`, phase: phaseName, model: tiers.verify, effort: efforts.verify, schema: REFUTE_SCHEMA }
@@ -587,7 +592,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
   if (!valid.length) return { proven: false, unverified: true, why: 'no verifier returned a verdict — treated as unproven' }
   const confirmed = valid.filter(v => v.status === 'confirmed')
   const refuted = valid.filter(v => v.status === 'refuted')
-  const majority = (side, other) => side.length > other.length && side.length >= Math.ceil(LENSES.length / 2)
+  const majority = (side, other) => side.length > other.length && side.length >= Math.ceil(lenses.length / 2)
   const isProven = majority(confirmed, refuted)
   const verdict = {
     proven: isProven,
@@ -1301,6 +1306,7 @@ const buildStages = [
   async (prev) => {
     if (prev.skipped || !prev.green || !prev.green.passed) return prev
     const { slice } = prev
+    if (sliceReview === 'off') return { ...prev, findings: [] }
     // One reviewer. `concern` non-null = one lens of a quorum; null = the single stance.
     const grill = (concern) => agent(
       `Grill the diff for slice "${slice.id}" (${slice.title}). You never saw the author's rationale and you are not ` +
@@ -1312,6 +1318,8 @@ const buildStages = [
       `behaviour? Every behaviour finding needs a CONCRETE failure scenario — inputs/state → wrong output/crash. A ` +
       `finding without one is speculation and does not count.\n\n` +
       (!concern || concern === QUALITY_LENS ? `${QUALITY_REVIEW_RULE}\n\n` : '') +
+      (sliceReview === 'blockers-only' ? `Report only findings that block merge: blocker or major severity, or a less-is-more or ` +
+        `no-comment breach. Leave out minor findings and nits.\n\n` : '') +
       `${MINOR_FILING_RULE}\n\n` +
       // code-review-grill has one ALWAYS-ASK human gate, Step 7 (posting). Its Step 0 stance is decided, not asked,
       // and the script sets it here. There is no human in this run, so the gate is pre-answered. An autonomous agent
@@ -1343,7 +1351,7 @@ const buildStages = [
     // before paying to verify each; paraphrases survive to verification, which is the real
     // filter anyway — this only avoids obviously duplicated work.
     const seen = new Set()
-    const findings = reviews.filter(f => {
+    const findings = reviews.filter(f => sliceReview === 'full' || blocksMerge(f)).filter(f => {
       const k = `${f.file || ''}::${String(f.summary || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`
       return seen.has(k) ? false : (seen.add(k), true)
     })
@@ -1356,7 +1364,7 @@ const buildStages = [
       proven(f.summary, f.failureScenario, 'Review',
         `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}` +
         (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : ''),
-        { memoKey: `${slice.id}::${f.file || ''}::${f.summary}` })
+        { memoKey: `${slice.id}::${f.file || ''}::${f.summary}`, refuters: blocksMerge(f) ? LENSES.length : 1 })
         .then(v => ({ ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }))
     ))
     const real = verified.filter(f => f && f.confirmed)
