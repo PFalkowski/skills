@@ -221,7 +221,7 @@ console.log('\ndedupe — overlapping lenses must not be paid for twice:')
     agentFn: mkAgent({ reviews: { security: [finding()], tests: [dup] } }) })
   await t('the same defect found by two lenses collapses to one finding', () => findingsOf(r).length === 1)
   await t('...and only the surviving one is verified (no wasted refute round)',
-    () => r.calls.filter(c => c.opts.label.startsWith('refute:')).length === 3)  // 3 lenses × 1 finding
+    () => r.calls.filter(c => c.opts.label.startsWith('refute:')).length === 1)  // 1 minor finding, 1 refuter
 }
 {
   const r = await runWorkhorse({ args: baseArgs({ reviewStance: 'quorum', reviewConcerns: ['security', 'tests'] }),
@@ -1183,7 +1183,7 @@ console.log('\nevery first check is even-handed, and a claim nobody can settle i
   }, mkAgent({ reviews: { _single: [blockerFinding, nit] } })) })
   const refutersOf = c => r.calls.filter(x => x.opts.label.startsWith('refute:') && x.prompt.includes(`Claim: ${c}\n`))
   await t('the spec, sharpened spec, plan and review-finding refuters carry the even-handed line, not the default-to-refuted one',
-    () => open.every(c => refutersOf(c).length === 3 && refutersOf(c).every(x => EVEN.test(x.prompt) && !DEFAULT_REFUTED.test(x.prompt))))
+    () => open.every(c => refutersOf(c).length === (c === nit.summary ? 1 : 3) && refutersOf(c).every(x => EVEN.test(x.prompt) && !DEFAULT_REFUTED.test(x.prompt))))
   await t('...the plan claim reaches the decomposer on the approved last round',
     () => promptFor(r, 'decompose').includes(planned))
   await t('...the blocker finding blocks the merge as unadjudicated, the nit does not',
@@ -1533,6 +1533,51 @@ console.log('\nthe retrospective is posted by the dispatcher, not committed as a
   await t('the reflection is returned for the dispatcher to post on the PR', () => /dispatcher posts it on the PR/i.test(p))
   await t('...and is not committed to the repo', () => !/committed to the repo/i.test(p))
   await t('...while lessons for this repo are still committed on the run branch', () => /on this run's branch/.test(p))
+}
+
+console.log('\nrefuters follow severity: three for a finding that blocks, one for the rest:')
+{
+  const refutersFor = async sev => (await runWorkhorse({ args: baseArgs(),
+    agentFn: mkAgent({ reviews: { _single: [finding({ severity: sev })] } }) }))
+    .calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length
+  await t('a blocker dispatches three refuters', async () => await refutersFor('blocker') === 3)
+  await t('a major dispatches three refuters', async () => await refutersFor('major') === 3)
+  await t('a minor dispatches exactly one refuter', async () => await refutersFor('minor') === 1)
+  await t('a nit dispatches exactly one refuter', async () => await refutersFor('nit') === 1)
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: nitOn('no-comment') })
+  await t('a quality nit, which blocks merge, keeps three refuters',
+    () => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length === 3)
+  const one = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label.startsWith('refute:') && o.phase === 'Review'
+    ? { status: 'refuted', evidence: 'not real' } : mkAgent({ reviews: { _single: [finding()] } })(p, o) })
+  await t('the single refuter decides a minor finding alone', () => findingsOf(one).length === 0)
+  await t('...and is told it is one vote of one', () => promptFor(one, 'refute:1').includes('one vote of 1;'))
+}
+
+console.log('\nsliceReview turns per-slice review down:')
+{
+  const mixed = [finding({ severity: 'major', summary: 'real bug' }), finding({ severity: 'minor', summary: 'style' })]
+  const run = (sliceReview, extra) => runWorkhorse({ args: baseArgs({ sliceReview, ...extra }),
+    agentFn: mkAgent({ reviews: { _single: mixed, security: mixed, tests: mixed } }) })
+  const refutes = r => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length
+  const full = await run('full')
+  await t('full: one reviewer, both findings refuted (3 + 1)', () => reviewCalls(full).length === 1 && refutes(full) === 4)
+  await t('full: the reviewer is not told to hold back', () => !/Report only findings that block merge/.test(promptFor(full, 'review:s1')))
+  const dflt = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: mixed } }) })
+  await t('the default is full', () => refutes(dflt) === 4 && findingsOf(dflt).length === 2)
+  const bo = await run('blockers-only')
+  await t('blockers-only: one reviewer, told to report only blocking findings',
+    () => reviewCalls(bo).length === 1 && /Report only findings that block merge/.test(promptFor(bo, 'review:s1')))
+  await t('...a minor the reviewer still returns is dropped before it is refuted',
+    () => refutes(bo) === 3 && findingsOf(bo).length === 1 && findingsOf(bo)[0].summary === 'real bug')
+  const boq = await run('blockers-only', { reviewStance: 'quorum', reviewConcerns: ['security', 'tests'] })
+  await t('blockers-only keeps the quorum fan-out', () => reviewCalls(boq).length === 3)
+  const off = await run('off')
+  await t('off: no review agent and no review refuter is dispatched', () => reviewCalls(off).length === 0 && refutes(off) === 0)
+  await t('...and the slice still builds and the run reports no findings',
+    () => off.calls.some(c => c.opts.label === 'green:s1') && findingsOf(off).length === 0)
+  let msg = ''
+  try { await run('sometimes') } catch (e) { msg = e.message }
+  await t('an unknown value throws', () => /sliceReview must be/.test(msg))
 }
 
 console.log(`\n${pass} passed, ${fail} failed`)
