@@ -30,7 +30,9 @@ async function runWorkhorse ({ args, agentFn }) {
   const spy = async (prompt, opts) => { calls.push({ prompt, opts }); return agentFn(prompt, opts) }
   const out = await fn(args, { total: null, spent: () => 0, remaining: () => Infinity },
     spy, parallel, pipeline, () => {}, () => {})
-  return { ...out, calls }
+  const rec = calls.find(c => c.opts.label === 'record')
+  const full = rec ? JSON.parse(rec.prompt.match(/<record>\n([\s\S]*)\n<\/record>/)[1]) : {}
+  return { ...out, ...full, calls }
 }
 
 let pass = 0, fail = 0
@@ -68,6 +70,7 @@ const mkAgent = ({ blockLines, grillWritesCriteria }) => async (prompt, { label 
     severity: 'minor', file: 'a.js' }] }
   if (label.startsWith('refute:')) return { status: 'confirmed', evidence: 'reproduced it' }
   if (label === 'document') return { docsChanged: ['README.md'], adrsWritten: [], baselineStillGreen: true, baselineOutput: 'ok' }
+  if (label === 'record') return { written: true }
   if (label === 'retro') return { lessons: [], reflection: 'r' }
   throw new Error(`unstubbed agent label: ${label}`)
 }
@@ -102,7 +105,7 @@ const a = await runWorkhorse({ args: { goal, chronicleDir: '/c' }, agentFn: mkAg
 console.log('\nscenario A, the grill writes acceptance criteria:')
 await t('goal is put into the baseline, spec and document prompts, and into no other',
   () => ['baseline', 'spec', 'document'].every(l => prompt(a, l).includes(block)) &&
-    a.calls.every(c => ['baseline', 'spec', 'document'].includes(c.opts.label) || !header.some(h => c.prompt.includes(h))))
+    a.calls.every(c => ['baseline', 'spec', 'document', 'record'].includes(c.opts.label) || !header.some(h => c.prompt.includes(h))))
 await t('the rules the Spec agent copies travel in the spec to the grill, the plan and the plan review',
   () => ['grill:r1', 'plan:r1', 'plan-review:r1'].every(l => holdsAll(prompt(a, l), rules)))
 await t("the grill's acceptance criteria reach the plan and the slicer",
