@@ -219,6 +219,9 @@ const QUALITY_RULE =
 const QUALITY_REVIEW_RULE =
   `${QUALITY_RULE} Grade the diff against both. A breach is a finding with rule "less-is-more" or "no-comment", and ` +
   `it blocks merge like a bug whatever severity you give it.`
+const MINOR_FILING_RULE =
+  `Minor and nit findings are counted in the review summary, not filed. A ticket is only for a behaviour, data, ` +
+  `rollback or gate risk, or a vulnerability, or a finding whose summary names why a human would want it on the board.`
 const QUALITY_REFUTE_RULE =
   `A quality finding is refuted if the lines it cites are not in this slice's diff; for no-comment, if the comment ` +
   `says why rather than what; for less-is-more, if the smaller change it names does not keep the slice's test green.`
@@ -1282,6 +1285,7 @@ const buildStages = [
       `behaviour? Every behaviour finding needs a CONCRETE failure scenario — inputs/state → wrong output/crash. A ` +
       `finding without one is speculation and does not count.\n\n` +
       (!concern || concern === QUALITY_LENS ? `${QUALITY_REVIEW_RULE}\n\n` : '') +
+      `${MINOR_FILING_RULE}\n\n` +
       // code-review-grill has one ALWAYS-ASK human gate, Step 7 (posting). Its Step 0 stance is decided, not asked,
       // and the script sets it here. There is no human in this run, so the gate is pre-answered. An autonomous agent
       // left to hit it either stalls or improvises past the skill's own rules.

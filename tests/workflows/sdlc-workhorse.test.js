@@ -1551,6 +1551,18 @@ console.log('\nthe retrospective is posted by the dispatcher, not committed as a
   await t('...while lessons for this repo are still committed on the run branch', () => /on this run's branch/.test(p))
 }
 
+console.log('\nminor and nit findings are counted, not filed (issue 440):')
+{
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
+  const RULE = /Minor and nit findings are counted in the review summary, not filed/
+  await t('the review prompt says so', () => RULE.test(promptFor(r, 'review:s1')))
+  await t('...and names what a ticket is still for', () => /behaviour, data, rollback or gate risk, or a vulnerability/.test(promptFor(r, 'review:s1')))
+  const root = path.join(__dirname, '../..')
+  for (const f of ['code-review-grill/REFERENCE.md', 'manager/SKILL.md']) {
+    await t(`${f} states the same rule`, () => RULE.test(fs.readFileSync(path.join(root, f), 'utf8')))
+  }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()
