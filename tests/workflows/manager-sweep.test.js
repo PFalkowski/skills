@@ -100,6 +100,8 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
   const rv = clean.dispatched.find(d => d.opts.label.startsWith('review:')).prompt
   await t('the review prompt carries the filing bar and the date rule',
     () => /minor and nit findings/.test(rv) && /do not file them/.test(rv) && /`date` command/.test(rv))
+  await t('every dispatched prompt carries the rm rule',
+    () => clean.dispatched.every(d => /Never write an rm whose target is a bare variable/.test(d.prompt)))
   await t('the reviewer runs on the strongest tier and the fixer on sonnet',
     () => clean.dispatched.find(d => d.opts.label.startsWith('review:')).opts.model === 'opus' &&
           clean.dispatched.find(d => d.opts.label.startsWith('fix:')).opts.model === 'sonnet')

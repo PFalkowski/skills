@@ -106,6 +106,8 @@ const houseRules = await agent(
   { label: 'house-rules', phase: 'House rules', model: args.tiers?.docs ?? 'opus', effort: 'low' })
 if (!houseRules) say('house-rules agent died — each reviewer will read the docs itself')
 
+const RM_RULE = 'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
+
 const grillPrompt = concern =>
   `You are a FRESH adversarial reviewer of the Night's Watch — you never saw the author's
    rationale and you are not here to be agreeable. Grill PR #${args.pr} ("${args.title}").
@@ -115,7 +117,7 @@ const grillPrompt = concern =>
    the skill because you cannot ask: stance is decided (you are the single reviewer for this
    task), and posting is decided (post nothing — the watcher owns the channel; return findings).
    Run your own \`git diff ${args.range}\` — both ends are explicit SHAs; never diff against HEAD,
-   you are in a temporary worktree where HEAD is not the PR. Changed files: ${args.files.join(', ')}.
+   you are in a temporary worktree where HEAD is not the PR. ${RM_RULE} Changed files: ${args.files.join(', ')}.
    Go hunk by hunk: what must be true for this to be correct? What input breaks it? What caller
    relied on the old behaviour? Read changed files IN FULL plus their callers.
    ${houseRules ? `HOUSE RULES (already distilled — judge the diff against these):\n${houseRules}`

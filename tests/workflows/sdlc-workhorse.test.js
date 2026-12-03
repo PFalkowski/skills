@@ -1631,6 +1631,15 @@ console.log('\nminor and nit findings are counted, not filed (issue 440):')
   }
 }
 
+console.log('\nrm targets must be guarded (the built-in check prompts on a bare variable or glob):')
+{
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
+  const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
+  await t('the dispatched spec prompt carries the rm rule', () => RULE.test(promptFor(r, 'spec')))
+  const root = path.join(__dirname, '../..')
+  await t('templates/CLAUDE.md holds the full rule', () => /rm -rf "\$\{root:\?\}\/\$\{sub:\?\}"/.test(fs.readFileSync(path.join(root, 'templates/CLAUDE.md'), 'utf8')))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()
