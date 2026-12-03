@@ -176,21 +176,21 @@ const LIBRARY_RULE = libraryIndex
   : ''
 // The dispatcher pushes and opens the PR (nights-watch WATCH.md, sdlc-old-fashioned workflow-mode.md). The
 // templates every agent loads say "deliver every change as a PR", so the line has to be said, not left absent.
-const OUTWARD_RULE =
-  `Commit only on the branch you were started on. NEVER push, open, comment on or merge a PR, file an issue, ` +
-  `force-push, or delete or switch a branch: those steps belong to whoever dispatched this run.`
 const RM_RULE =
   'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
+const OUTWARD_RULE =
+  `Commit only on the branch you were started on. NEVER push, open, comment on or merge a PR, file an issue, ` +
+  `force-push, or delete or switch a branch: those steps belong to whoever dispatched this run. ${RM_RULE}`
 const BACKLOG_RULE =
   `This run is AUTONOMOUS. A question you cannot answer does NOT stop the run: if it is REVERSIBLE, pick the sensible ` +
   `default, log the choice and its rationale to ${backlogPath}, and carry on. If it is IRREVERSIBLE (schema/data ` +
   `migration, publishing or releasing, spending money, deleting data, history or another person's branch, ` +
   `force-pushing, weakening security, contacting anyone outside the team, any merge), do NOT do it — record it as a ` +
   `blocker and return. Out-of-scope work you discover is filed to ${backlogPath} on the spot, never silently absorbed. ` +
-  OUTWARD_RULE + ' ' + RM_RULE
+  OUTWARD_RULE
 const READ_ONLY_RULE =
   `The working tree is READ-ONLY for you and shared with other agents: put any scratch file outside it, and never ` +
-  `run git checkout, git switch, git stash, git reset, git clean, git commit, or git worktree add/remove.`
+  `run git checkout, git switch, git stash, git reset, git clean, git commit, or git worktree add/remove. ${RM_RULE}`
 
 // The premise phases (spec, grill, plan) do not merely *permit* fact-checking —
 // they are where "what correct means" is fixed, so grounding is the work rather

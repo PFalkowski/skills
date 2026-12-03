@@ -1637,6 +1637,9 @@ console.log('\nrm targets must be guarded (the built-in check prompts on a bare 
   const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
   await t('the dispatched spec prompt carries the rm rule', () => RULE.test(promptFor(r, 'spec')))
   const root = path.join(__dirname, '../..')
+  for (const l of ['baseline', 'document', 'red:s1', 'red-check:s1', 'review:s1', 'green:s1'])
+    await t(`the ${l} prompt carries the rm rule`, () => RULE.test(promptFor(r, l)))
+  await t('a claim verifier prompt carries the rm rule', () => r.calls.filter(c => /^refute:/.test(c.opts.label)).every(c => RULE.test(c.prompt)))
   await t('templates/CLAUDE.md holds the full rule', () => /rm -rf "\$\{root:\?\}\/\$\{sub:\?\}"/.test(fs.readFileSync(path.join(root, 'templates/CLAUDE.md'), 'utf8')))
 }
 

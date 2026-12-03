@@ -190,7 +190,7 @@ const verified = await parallel(candidates.map(f => () => (async () => {
        If it holds, set refuted:false, your own severity call, and 'proof': for an executable
        claim, the real output of running it — never a citation or link in its place; for an
        in-repo or documentable claim, the exact lines or an authoritative reference, as before.
-       ${NO_SPAWN}`,
+       ${NO_SPAWN} ${RM_RULE}`,
       { label: `verify:${norm(f.title).slice(0, 24)}`, phase: 'Verifiers',
         model: args.tiers?.verify ?? 'opus', schema: VERDICT, isolation: 'worktree' })
     // A dead verifier is not a verdict: an unverified finding must not post (the skill's rule —
