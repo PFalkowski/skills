@@ -179,13 +179,15 @@ const LIBRARY_RULE = libraryIndex
 const OUTWARD_RULE =
   `Commit only on the branch you were started on. NEVER push, open, comment on or merge a PR, file an issue, ` +
   `force-push, or delete or switch a branch: those steps belong to whoever dispatched this run.`
+const RM_RULE =
+  'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const BACKLOG_RULE =
   `This run is AUTONOMOUS. A question you cannot answer does NOT stop the run: if it is REVERSIBLE, pick the sensible ` +
   `default, log the choice and its rationale to ${backlogPath}, and carry on. If it is IRREVERSIBLE (schema/data ` +
   `migration, publishing or releasing, spending money, deleting data, history or another person's branch, ` +
   `force-pushing, weakening security, contacting anyone outside the team, any merge), do NOT do it — record it as a ` +
   `blocker and return. Out-of-scope work you discover is filed to ${backlogPath} on the spot, never silently absorbed. ` +
-  OUTWARD_RULE
+  OUTWARD_RULE + ' ' + RM_RULE
 const READ_ONLY_RULE =
   `The working tree is READ-ONLY for you and shared with other agents: put any scratch file outside it, and never ` +
   `run git checkout, git switch, git stash, git reset, git clean, git commit, or git worktree add/remove.`
