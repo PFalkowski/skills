@@ -1,0 +1,42 @@
+{
+ "id": "t11",
+ "cluster": "t11",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Rust command-line photo library organiser adds a --dry-run flag to the `rename` command. 3 files, 64 changed lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/cmd/rename.rs:4",
+   "text": "The changed line adds `use std::fmt;`, and nothing in the module uses it.",
+   "evidence": "Building the PR head prints `warning: unused import: std::fmt` pointing at src/cmd/rename.rs:4. The line is new in this PR."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "src/cmd/dedupe.rs:58",
+   "text": "The `dedupe` command deletes duplicate photos and has no dry-run mode. This is the same gap the PR closes for `rename`, but the PR does not touch dedupe.rs.",
+   "evidence": "CONTRIBUTING.md:31 reads: 'Every command that writes or deletes files must support --dry-run. A pull request that adds or changes such a command without it is not merged.' `grep -n 'remove_file' src/cmd/dedupe.rs` returns :58 `fs::remove_file(&dup.path)?;`. The `DedupeArgs` struct at dedupe.rs:12-20 has no `dry_run` field."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "src/cmd/rename.rs:47",
+   "text": "The new local variable `tmp2` holds the planned target path, but its name says nothing about that.",
+   "evidence": "It is declared at src/cmd/rename.rs:47 and read at :52 and :61. An older `tmp` at :39 holds the source path, so the two names differ only by a digit."
+  },
+  {
+   "id": "F4",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "migrations/0007_merge_album_tags.up.sql:9",
+   "text": "This older migration merges duplicate album tags into one row and deletes the rest. Its down step does nothing, so rolling it back cannot restore the deleted tag rows. The PR does not touch migrations.",
+   "evidence": "`wc -c migrations/0007_merge_album_tags.down.sql` prints `0`. The up step at :9 runs `DELETE FROM album_tags WHERE id NOT IN (SELECT MIN(id) FROM album_tags GROUP BY lower(name))`. Applied to a copy of a sample catalogue, it removed 212 of 1,480 rows."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t24",
+ "cluster": "t24",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #57 in a Python pipeline that ingests weather-station readings into Parquet, 180 changed lines in 3 files, adds a deduplication step and an optional elevation lookup.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "pipeline/enrich.py:64",
+   "text": "When the optional elevation lookup times out, the new fallback sets elevation to None and continues without writing a log line or a metric.",
+   "evidence": "With the lookup stubbed to time out, `pytest tests/test_enrich.py -k timeout -s` returns the record with `elevation=None`, and the captured log output is empty. The README's schema table marks elevation as an optional, best-effort column."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "pipeline/dedupe.py:31",
+   "text": "The new dedupe step keys rows on `observed_at` alone. Readings from different stations taken in the same minute are treated as duplicates, and all but one are dropped before the write.",
+   "evidence": "The input tests/fixtures/2026-10-01.csv has 14,400 rows from 10 stations at 1-minute intervals. `python -m pipeline.run --input tests/fixtures/2026-10-01.csv --out /tmp/out.parquet` writes 1,440 rows, one station per minute. On main the same command writes all 14,400 rows."
+  }
+ ]
+}

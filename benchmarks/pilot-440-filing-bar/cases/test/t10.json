@@ -1,0 +1,35 @@
+{
+ "id": "t10",
+ "cluster": "t10",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #92 in a Go shipping-rate HTTP service adds per-zone surcharges to quote responses, about 180 changed lines. It was graded in an earlier round and the author pushed a fix commit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "internal/rates/surcharge.go:66",
+   "text": "The fix commit introduces a local variable named `tmp2` for the surcharge after zone rounding, which does not say what it holds.",
+   "evidence": "Declared at internal/rates/surcharge.go:66 and read at :71 and :74."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "internal/rates/quote.go:28",
+   "text": "The fix commit changes the JSON tag on `Quote.Weight` from `weight_kg` to `weightKg`, so clients in the repo that read `weight_kg` get nothing.",
+   "evidence": "docs/api/rates.md:27 states: \"Quote responses carry the billed weight in the field `weight_kg` (number, kilograms).\" `git grep -n \"weight_kg\"` outside docs finds web/static/quote.js:58 (`resp.weight_kg.toFixed(2)`) and tools/ratecheck/main.py:41 (`q[\"weight_kg\"]`); the new tag at internal/rates/quote.go:28 is the only definition of the field."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "internal/store/zones.go:73",
+   "text": "A SELECT statement is written inline in Go code in the zone loader, which the project's review rules forbid. The PR did not touch this file.",
+   "evidence": "docs/REVIEW.md:18 states: \"Every SQL query lives in internal/store/queries/*.sql; a query string in Go code blocks merge.\" internal/store/zones.go:73 reads `rows, err := db.Query(\"SELECT id, code, base_rate FROM zones WHERE active = true\")`; `git log -L73,73:internal/store/zones.go` shows it last changed eleven months ago."
+  }
+ ],
+ "round": "re-review"
+}

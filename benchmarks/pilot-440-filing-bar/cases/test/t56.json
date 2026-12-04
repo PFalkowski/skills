@@ -1,0 +1,31 @@
+{
+ "id": "t56",
+ "cluster": "t56",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #2291 in a Java time-parsing library changes `DurationParser.parse` error handling and hoists its regex into a static field; 2 files, +40/−22 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/main/java/org/tempora/DurationParser.java:47",
+   "text": "You've switched parse() to return null on bad input, but the API doc promises a ParseException, and our own callers depend on that exception and never check for null.",
+   "evidence": "Confirmed true: docs/api.md:77 reads '`parse(String)` throws `ParseException` when the input is not a valid ISO-8601 duration; it never returns null.' DurationParser.java:47 now reads `return null;` in the no-match branch. `git grep -n 'DurationParser.parse' src/main` finds callers at src/main/java/org/tempora/Schedule.java:63, Interval.java:118 and cli/TimeoutFlag.java:29. Each sits inside `try { ... } catch (ParseException e)` and none compares the result with null."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "src/main/java/org/tempora/PeriodParser.java:52",
+   "text": "`PeriodParser.parse` still calls `Pattern.compile` on every call, the same shape this PR fixed in DurationParser.",
+   "evidence": "Confirmed true: PeriodParser.java:52 reads `Pattern.compile(PERIOD_REGEX).matcher(input)`. A JMH run on 20-character inputs measured 1.9 µs/op, against 0.6 µs/op with a static pattern. PeriodParser.java is not in the PR diff."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

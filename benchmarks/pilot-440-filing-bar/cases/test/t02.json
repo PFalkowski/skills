@@ -1,0 +1,26 @@
+{
+ "id": "t02",
+ "cluster": "t02",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #519 in a Go web service that returns freight shipping quotes adds an upper cap on `page_size` to the quotes list endpoint; 64 changed lines in 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "internal/handlers/quotes.go:73",
+   "text": "The new page-size logic drops the zero-means-default branch. A request with `page_size` omitted or set to 0 now returns an empty page instead of the documented default of 50 results.",
+   "evidence": "Ran `go test ./internal/handlers -run TestListQuotesDefaultPage -v` on a 120-row fixture: `quotes_test.go:88: got 0 results, want 50 --- FAIL: TestListQuotesDefaultPage (0.01s)`. The contract is docs/api/quotes.md:44: \"`page_size` omitted or 0 returns the default page of 50 results.\""
+  },
+  {
+   "id": "F2",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "internal/handlers/quotes.go:68",
+   "text": "The added comment misspells \"receive\" as \"recieve\".",
+   "evidence": "`codespell internal/handlers/quotes.go` reports `quotes.go:68: recieve ==> receive`. The line was added in this PR."
+  }
+ ]
+}

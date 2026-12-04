@@ -1,0 +1,40 @@
+{
+  "benchmark": "pilot-440-filing-bar",
+  "old_ref": "d9c8a7f^",
+  "new_ref": "d9c8a7f",
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "effort": "medium",
+  "trials": 2,
+  "decision": {
+    "margin": 0.1,
+    "alpha": 0.05,
+    "min_clusters": 60,
+    "quality_floor": 0.7,
+    "ceiling_rate": 0.9,
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": []
+  },
+  "comparisons": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "control": "control",
+  "test_clusters": {
+    "review": 38,
+    "fixpr": 16,
+    "manager": 16
+  },
+  "seed": 4401,
+  "dropped_by_audit": [
+    "t14",
+    "t32"
+  ]
+}

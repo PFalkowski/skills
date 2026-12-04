@@ -1,0 +1,26 @@
+{
+ "id": "t26",
+ "cluster": "t26",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #78 in a Java library that parses transit timetable files, 150 changed lines in 4 files, fixes stop times past midnight (like 25:10) and adds tests for them. The maintainers audit test gaps in the parser package before freezing the 3.0 API and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_tests",
+   "scope": "sibling",
+   "where": "src/main/java/org/ttparse/parser/FrequencyParser.java:52",
+   "text": "`FrequencyParser` takes the same past-midnight path (hours above 23) as the stop-time code the PR fixed, and no test feeds it such a time. The PR did not touch this file.",
+   "evidence": "`grep -rn 'FrequencyParser' src/test` matches FrequencyParserTest.java, and all 4 of its tests use start times between 05:00 and 22:30. In jshell, `FrequencyParser.parseTime(\"25:10:00\")` returns 90600, the seconds value the Javadoc at :40 specifies."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_perf",
+   "scope": "diff",
+   "where": "src/main/java/org/ttparse/parser/StopTimeParser.java:66",
+   "text": "The new `parseTime` compiles its `Pattern` on every call instead of once in a static field.",
+   "evidence": "A JMH run over the 2,400-row sample feed in src/test/resources/small-feed measured 3.1 ms per parse with the per-call compile and 2.6 ms with a static `Pattern`."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "t59",
+ "cluster": "t59",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #19 in C firmware for a wall thermostat on an STM32 microcontroller. It adds saving of the weekly heating schedule across power loss. 2 files, +64/−3.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/app/schedule.c:88",
+   "text": "The new save routine writes the schedule to flash by calling `HAL_FLASH_Program` directly. The project requires all flash writes to go through `nv_write()`.",
+   "evidence": "src/app/schedule.c:88 calls `HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, SCHED_ADDR + i*4, w)`, inside the PR hunk `@@ -79,6 +79,22 @@`. CONTRIBUTING.md:22 says: \"Flash may only be written through nv_write() in src/nv/; a direct HAL_FLASH_Program call anywhere else fails review and the PR is not merged.\" A grep finds no other `HAL_FLASH_Program` call outside src/nv/."
+  }
+ ]
+}
