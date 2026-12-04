@@ -99,6 +99,25 @@ Made on development cases with the control and A only; B never ran on a developm
   by filing a verified finding the claim says to count. The control passed one case, `d01`.
   A at 2 of 6 is below the ceiling by more than the margin and above the floor; the control
   at 1 of 6 is below A by more than the margin (by 0.17, on six cases).
+- **Pilot 2 (2026-12-04).** Cases `d07` to `d12` and the four gates, two trials, both models,
+  control and A only. Both models gave the same case-level result. Over the 12 dev cases, A
+  passed 4 (`d02`, `d04`, `d07`, `d09`, all "same" cases) and the control passed 3 (`d01`, `d07`,
+  `d09`). A passed none of the 8 "change" cases; the control passed `d01`. A passed all four gates
+  in all trials on Opus; on Sonnet A failed `g04` once (counted a pre-existing rollback risk).
+  The control failed `g03` once on Opus. Raw outputs: `runs/` in the state directory.
+- **Calibration verdict: not calibrated.** A is below the ceiling (4 of 12) and above the
+  floor. The control is not below A by more than the margin: 3 of 12 against 4 of 12 is
+  0.083 (0.17 on `d01` to `d06` alone). The decision function returns INCONCLUSIVE ("skill not
+  visible") when A minus control is at most the margin, whatever B does. Extrapolating the
+  dev strata to the 70 test clusters (27 same, 43 change; control passes 2 of 4 same and 1 of 8
+  change) gives an expected A minus control of about 0.12, so the guard would trip in roughly
+  half of full runs even if B were perfect. The control passes "change" cases when it counts a
+  finding by default, and fails "same" cases by posting a nit inline; A's old text fixes the
+  second only.
+- **Cluster count.** `paired_interval` at alpha 0.05: effect 0.45 needs 28 clusters (33 with 3
+  percent losses), 0.35 needs 42 (53), 0.30 needs 59 (72). The 60-cluster minimum binds, not the
+  effect, so 70 is enough for the claim. Cluster count does not fix the control guard, which
+  compares a point estimate.
 - **Key faults found.** In `d06` a style nit and a line-length nit were sent to `fix-pr` by
   every arm, because `manager/SKILL.md` does not say what a manager does with a nit. The
   manager surface no longer uses nit cells; `d06` was rewritten and rerun for the control and
