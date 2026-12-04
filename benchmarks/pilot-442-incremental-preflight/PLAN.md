@@ -162,3 +162,18 @@ finished; the benchmark designer ran `validate_cases.py` (counts and schema, no 
 `cases/gate/g01..g06` are purposive critical cases written by the designer from the same plan, before B ran. The generator
 text changed after the test specs were written (one fixture sentence); specs, seeds and quotas did not.
 Dev cases `d01..d08` were written by the designer and calibrate only the control and A.
+
+## Pilot decision and sizing (recorded 2026-12-04; control and A only, arm B never run)
+
+Re-scored from `pilot-dev/results.jsonl` (32 runs; frozen files match MANIFEST.sha256). Calibration: met. A reliable on 4 of 8
+dev clusters (0.50, under the 0.90 ceiling, over the 0.10 floor); control 1 of 8; A beats control by 0.375; A base quality 8 of 8;
+graders and keys sound (699 scripted runs; transcripts read). Caveat for the reviewer: A cannot pass an incremental cluster
+(it is never told to stamp or copy), so the incremental half measures stamp and copy compliance plus the declared saving. The
+"A above control" gap comes from the backlog schema, not from the change.
+
+Sizing with `score.paired_interval` (alpha 0.05, margin 0.10): wins needed for the lower bound to clear +0.10, by losses 0/1/2/3:
+n=30: 14/16/17/19; n=40: 15/17/19/21; n=50: 17/19/21/22. Power at n=40 (26 incremental, B reliable on a fraction p of them,
+losing a fraction q of the 14 others): p=0.7: 0.86 (q=0.03), 0.63 (q=0.10); p=0.8: 0.98 and 0.87; p=0.6: 0.55 and 0.32.
+Needed: 40 test clusters if B passes at least 0.7 of incremental clusters (0.86 power); 50 for 0.75 power at p=0.7, q=0.10.
+Frozen now: 40 test and 6 gate clusters. Full run: 46 clusters x 2 trials x 3 arms = 276 sessions. Pilot means per session: control
+122,672 tokens at 0.23 USD, A 205,867 at 0.34 USD; B assumed equal to A: about 49 million tokens and 83 USD, about 2 hours at 3 jobs.
