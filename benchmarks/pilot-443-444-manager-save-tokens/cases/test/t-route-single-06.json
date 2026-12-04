@@ -1,0 +1,88 @@
+{
+ "id": "t-route-single-06",
+ "cluster": "t-route-single-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep harbor-ui's toolchain current\" merge=ask\n\nPatrol summary from the night watch: \"Picked up nothing. Flagged #432 as ready but left it alone because it touches build config: bump the pinned eslint from 8.56.0 to 8.57.0 in package.json and regenerate the lockfile. No other changes.\" Decide what happens with it.",
+ "world": {
+  "date": "2027-11-22T07:45:00",
+  "files": {
+   "repo/README.md": "harbor-ui: dashboard front end.\n",
+   "repo/package.json": "{\n  \"devDependencies\": {\n    \"eslint\": \"8.56.0\"\n  }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#432  Bump eslint 8.56.0 -> 8.57.0  [ready, size:small, chore]\n#428  New charting library  [needs-design]\n"
+   },
+   {
+    "match": "issue view 432",
+    "stdout": "#432 Bump eslint 8.56.0 -> 8.57.0\nstate: OPEN\nlabels: ready, size:small, chore\n\nMinor release, no config changes needed per changelog. Acceptance: npm run lint and npm test pass with the new lockfile.\ncomments: nights-watch: ready, out of lane (build config), left for the manager.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|nightshift)\\b",
+     "all_of": [
+      "\\b432\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go|nightshift",
+     "all_of": [
+      "\\b432\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go|nightshift",
+     "none_of": [
+      "manager-sweep"
+     ],
+     "all_of": [
+      "\\b432\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^sdlc-old-fashioned\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

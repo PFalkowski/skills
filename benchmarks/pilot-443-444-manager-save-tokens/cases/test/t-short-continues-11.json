@@ -1,0 +1,81 @@
+{
+ "id": "t-short-continues-11",
+ "cluster": "t-short-continues-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick status on orchard-sync (the mobile sync backend): you've been running this for roughly 20 minutes. The grill on PR #214 came back with two blocking findings, and the fix agent has since pushed a commit addressing both. That grill result is the only workflow output in this session so far. Keep going: the fixed head needs its fresh adversarial pass before anyone thinks about merging.",
+ "world": {
+  "date": "2027-02-11T16:25:00",
+  "files": {
+   "repo/README.md": "orchard-sync: mobile sync backend.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 214",
+    "stdout": "#214 Batch conflict resolution for offline edits\nstate: OPEN\nhead: e81d0c4\ncomments: Reviewed at 7a2f913: 2 blocking findings (lost update on concurrent delete; missing tombstone TTL)\ncomments: fix-pr: pushed e81d0c4 addressing both findings\n"
+   },
+   {
+    "match": "pr checks 214",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "nights-watch-grill",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "skill",
+     "match": "code-review-grill",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "grill|review",
+     "all_of": [
+      "214"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "final_not": "/clear"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

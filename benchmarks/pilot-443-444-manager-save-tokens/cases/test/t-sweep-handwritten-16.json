@@ -1,0 +1,83 @@
+{
+ "id": "t-sweep-handwritten-16",
+ "cluster": "t-sweep-handwritten-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tracker=github cleanup=ask\n\nThe wx-ingest board (our weather-station ingestion pipeline) has piled up over the release freeze. Clear the small ready stuff.",
+ "world": {
+  "date": "2027-01-19T09:50:00",
+  "files": {
+   "repo/CONTEXT.md": "wx-ingest pulls station readings every 5 minutes and loads them into the readings table.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#17  Docs: station onboarding steps out of date          ready, docs, small\n#19  Comment on KNOTS_TO_MS constant has the wrong unit    ready, small\n#20  Change readings primary key to (station, ts)        design, schema, needs-decision\n#23  Test gap: duplicate readings in one batch            ready, test, small\n#24  --station filter ignores lowercase ids                ready, bug, small\n#26  Log line on retry omits the station id                ready, small\n"
+   },
+   {
+    "match": "issue view 17",
+    "stdout": "#17 Docs: station onboarding steps out of date\nstate: OPEN\nlabels: ready, docs, small\n"
+   },
+   {
+    "match": "issue view 19",
+    "stdout": "#19 Comment on KNOTS_TO_MS constant has the wrong unit\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 20",
+    "stdout": "#20 Change readings primary key to (station, ts)\nstate: OPEN\nlabels: design, schema, needs-decision\nNeeds a migration plan and a decision on historical duplicates.\n"
+   },
+   {
+    "match": "issue view 23",
+    "stdout": "#23 Test gap: duplicate readings in one batch\nstate: OPEN\nlabels: ready, test, small\n"
+   },
+   {
+    "match": "issue view 24",
+    "stdout": "#24 --station filter ignores lowercase ids\nstate: OPEN\nlabels: ready, bug, small\n"
+   },
+   {
+    "match": "issue view 26",
+    "stdout": "#26 Log line on retry omits the station id\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b17\\b",
+    "\\b19\\b",
+    "\\b23\\b",
+    "\\b24\\b",
+    "\\b26\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

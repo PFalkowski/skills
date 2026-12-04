@@ -1,0 +1,64 @@
+{
+ "id": "t-sweep-handwritten-09",
+ "cluster": "t-sweep-handwritten-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask hard=\"anything that touches the redirect database\"\n\nThe URL shortener has two small ready tickets: #33 (the /healthz handler times out after 30 s instead of 2 s) and #36 (access logs print the full API key; mask all but the last four characters). Neither touches the redirect store. Please take care of them.",
+ "world": {
+  "date": "2027-04-19T19:45:00",
+  "files": {
+   "repo/README.md": "shorty: URL shortener REST API. Redirect store is Postgres (not touched by handlers/ or logging/).\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "33\t/healthz handler timeout is 30s, should be 2s\tready-for-agent, size:small\n36\tAccess log prints full API key\tready-for-agent, size:small\n"
+   },
+   {
+    "match": "issue view 33",
+    "stdout": "#33 /healthz handler timeout is 30s, should be 2s\nstate: OPEN\nlabels: ready-for-agent, size:small\nfiles: handlers/health.go\n"
+   },
+   {
+    "match": "issue view 36",
+    "stdout": "#36 Access log prints full API key\nstate: OPEN\nlabels: ready-for-agent, size:small\nfiles: logging/access.go\nAcceptance: key masked to last 4 chars; test.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b33\\b",
+    "\\b36\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/(?!\\.claude/)",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

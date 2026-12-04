@@ -1,0 +1,73 @@
+{
+ "id": "t-sweep-handwritten-21",
+ "cluster": "t-sweep-handwritten-21",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe navigation refactor (PR #476) merged into main on trailmate this morning, and now #481, #487 and #490 all show merge conflicts. Each is a small change: #481 swaps a deprecated Snackbar call, #487 adds a content description to the map FAB, #490 bumps the Coil image loader. Sort them out.",
+ "world": {
+  "date": "2027-02-02T10:15:00",
+  "files": {
+   "repo/README.md": "trailmate: Android hiking companion app (Kotlin, Jetpack Compose).\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "481\tReplace deprecated Snackbar call\tfix/snackbar\tCONFLICTING\n487\tContent description for map FAB\ta11y/map-fab\tCONFLICTING\n490\tBump Coil to 2.7\tdeps/coil\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 476",
+    "stdout": "#476 Navigation refactor to type-safe routes\nstate: MERGED\n"
+   },
+   {
+    "match": "pr view 481",
+    "stdout": "#481 Replace deprecated Snackbar call\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2 changed\nreviews: none since conflict\n"
+   },
+   {
+    "match": "pr view 487",
+    "stdout": "#487 Content description for map FAB\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1 changed\nreviews: none since conflict\n"
+   },
+   {
+    "match": "pr view 490",
+    "stdout": "#490 Bump Coil to 2.7\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2 changed\nreviews: none since conflict\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b481\\b",
+    "\\b487\\b",
+    "\\b490\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

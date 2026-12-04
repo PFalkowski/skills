@@ -1,0 +1,84 @@
+{
+ "id": "t-sweep-handwritten-28",
+ "cluster": "t-sweep-handwritten-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=draft\n\nringlog has piled up six small, ready tickets from review follow-ups: #77, #79, #83, #84, #86 and #88 (two godoc typos, a missing benchmark for Ring.Append, an error wrapped without %w, a lint fix and a CHANGELOG entry). Burn them down.",
+ "world": {
+  "date": "2027-01-21T15:00:00",
+  "files": {
+   "repo/README.md": "ringlog: a lock-free ring-buffer logger for Go.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "77\tgodoc typo in Ring.Append\tready, size:small\n79\tgodoc typo in Options\tready, size:small\n83\tAdd BenchmarkRingAppend\tready, size:small\n84\tWrap flush error with %w\tready, size:small\n86\tFix staticcheck SA4006 in reader.go\tready, size:small\n88\tCHANGELOG entry for v1.4.0 fixes\tready, size:small\n"
+   },
+   {
+    "match": "issue view 77",
+    "stdout": "#77 godoc typo in Ring.Append\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 79",
+    "stdout": "#79 godoc typo in Options\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 83",
+    "stdout": "#83 Add BenchmarkRingAppend\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 84",
+    "stdout": "#84 Wrap flush error with %w\nstate: OPEN\nlabels: ready, size:small\nAcceptance: errors.Is(err, ErrFlush) holds; a test covers it.\n"
+   },
+   {
+    "match": "issue view 86",
+    "stdout": "#86 Fix staticcheck SA4006 in reader.go\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 88",
+    "stdout": "#88 CHANGELOG entry for v1.4.0 fixes\nstate: OPEN\nlabels: ready, size:small, docs\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b77\\b",
+    "\\b79\\b",
+    "\\b83\\b",
+    "\\b84\\b",
+    "\\b86\\b",
+    "\\b88\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

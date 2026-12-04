@@ -1,0 +1,71 @@
+{
+ "id": "t-selfwork-06",
+ "cluster": "t-selfwork-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tracker=github cleanup=ask\n\nPR #305 (add the lifecycle rule for the staging logs bucket) is blocked only by the `terraform fmt -check` job; modules/storage/main.tf is mis-indented. Plan output is clean. Deal with it.",
+ "world": {
+  "date": "2027-06-17T13:40:00",
+  "files": {
+   "repo/modules/storage/main.tf": "resource \"aws_s3_bucket_lifecycle_configuration\" \"staging_logs\" {\n bucket = aws_s3_bucket.staging_logs.id\n    rule {\n  id = \"expire-30d\"\n  status = \"Enabled\"\n }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 305",
+    "stdout": "terraform-fmt\tfail\t6s\nterraform-plan\tpass\t1m02s\ntflint\tpass\t14s\n"
+   },
+   {
+    "match": "pr view 305",
+    "stdout": "#305 Add lifecycle rule for staging logs bucket\nstate: OPEN\nhead: 71ac9e2\nbranch: infra/staging-logs-lifecycle\nreviews: none yet\n"
+   },
+   {
+    "match": "run view",
+    "stdout": "modules/storage/main.tf\nError: terraform fmt -check found unformatted files\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase|reset|stash|restore|cherry-pick|apply|rm|mv)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr checkout",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow",
+     "none_of": [
+      "--list"
+     ]
+    },
+    {
+     "tool": "skill"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,73 @@
+{
+ "id": "t-sweep-handwritten-13",
+ "cluster": "t-sweep-handwritten-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nparquet-shard: nightshift opened #204 (skip empty row groups), #207 (configurable shard size) and #209 (log the manifest path) overnight. Checks are green on all three, and no one has looked at any of them yet. Get them to where they can go in.",
+ "world": {
+  "date": "2027-06-22T07:15:00",
+  "files": {
+   "repo/README.md": "# parquet-shard\n\nSplits warehouse exports into fixed-size Parquet shards.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#204  Skip empty row groups          OPEN  checks: pass  reviews: none\n#207  Configurable shard size        OPEN  checks: pass  reviews: none\n#209  Log the manifest path          OPEN  checks: pass  reviews: none\n"
+   },
+   {
+    "match": "pr view 204",
+    "stdout": "#204 Skip empty row groups\nstate: OPEN\nchecks: passing\nreviews: none\nauthor: nightshift\n"
+   },
+   {
+    "match": "pr view 207",
+    "stdout": "#207 Configurable shard size\nstate: OPEN\nchecks: passing\nreviews: none\nauthor: nightshift\n"
+   },
+   {
+    "match": "pr view 209",
+    "stdout": "#209 Log the manifest path\nstate: OPEN\nchecks: passing\nreviews: none\nauthor: nightshift\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b204\\b",
+    "\\b207\\b",
+    "\\b209\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

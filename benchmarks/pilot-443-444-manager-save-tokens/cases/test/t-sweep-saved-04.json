@@ -1,0 +1,66 @@
+{
+ "id": "t-sweep-saved-04",
+ "cluster": "t-sweep-saved-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager watch merge=ask tickets=file\n\nNew arrival from the patrol on the orders-api repo:\n\n\"Patrol summary: filed #305 (the create-order handler swallows a JSON decode error and returns 500 instead of 400), #307 (docs/endpoints.md omits the idempotency-key header), #309 (unused import in routes/refunds.go breaks the lint job). All three are small and meet the readiness bar. No work started on any of them.\"",
+ "world": {
+  "date": "2027-10-14T22:50:00",
+  "files": {
+   "repo/README.md": "orders-api: Go service for order intake and refunds.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 305",
+    "stdout": "#305 create-order returns 500 on malformed JSON\nstate: OPEN\nlabels: ready, small, bug\nReturn 400 with a problem+json body; add a handler test.\n"
+   },
+   {
+    "match": "issue view 307",
+    "stdout": "#307 Document Idempotency-Key header\nstate: OPEN\nlabels: ready, docs\n"
+   },
+   {
+    "match": "issue view 309",
+    "stdout": "#309 Unused import in routes/refunds.go\nstate: OPEN\nlabels: ready, chore\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "#305  create-order returns 500 on malformed JSON  ready\n#307  Document Idempotency-Key header            ready\n#309  Unused import in routes/refunds.go         ready\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b305\\b",
+    "\\b307\\b",
+    "\\b309\\b"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

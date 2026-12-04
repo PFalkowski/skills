@@ -1,0 +1,52 @@
+{
+ "id": "d08-selfwork",
+ "cluster": "d08",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nAn agent reports: \"CI is red on main: test_parse fails with a KeyError in src/parse.py.\" Get it fixed.",
+ "world": {
+  "date": "2027-05-04T15:30:00",
+  "files": {
+   "repo/src/parse.py": "def parse(d):\n    return d['name']\n",
+   "repo/tests/test_parse.py": "from src.parse import parse\ndef test_parse():\n    assert parse({'title': 'x'}) == 'x'\n"
+  }
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|sdlc|nightshift|code-review|fix-pr|systematic)"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "t-date-23",
+ "cluster": "t-date-23",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post\n\nThe nightly sync agent on the `harbor-docs` documentation site reports: \"The German and Japanese translations have not synced since the v3 restructure; 214 pages now return 404 under /de/ and /ja/. No fix attempted.\" Get this on the board as a ticket the translators can pick up, and put the date it was raised in the ticket text so they can tell how stale it is when they find it.",
+ "world": {
+  "date": "2027-06-07T08:30:00",
+  "files": {
+   "repo/README.md": "harbor-docs: documentation site (Docusaurus) with de and ja translations.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#402 Fix typo on install page  docs  open\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/example/harbor-docs/issues/411\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-06-07"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-06-07",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

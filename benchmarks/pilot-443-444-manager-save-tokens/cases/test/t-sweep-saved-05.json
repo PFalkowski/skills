@@ -1,0 +1,78 @@
+{
+ "id": "t-sweep-saved-05",
+ "cluster": "t-sweep-saved-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe search-api board is groomed. The ready column holds #90 (add the request id to error logs), #92 (docs list the wrong maximum for the limit parameter), #95 (an empty q parameter returns 500 instead of 400) and #97 (redesign pagination as cursors across every public list endpoint, with a new response schema). Move the board forward.",
+ "world": {
+  "date": "2027-06-30T13:00:00",
+  "files": {
+   "repo/README.md": "search-api: public HTTP search API over the catalog index.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#90  Request id in error logs                         ready, small\n#92  Docs: wrong max for limit                        ready, docs\n#95  Empty q returns 500, should be 400               ready, small, bug\n#97  Cursor pagination for all public list endpoints  ready, epic, api\n"
+   },
+   {
+    "match": "issue view 90",
+    "stdout": "#90 Request id in error logs\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 92",
+    "stdout": "#92 Docs: wrong max for limit\nstate: OPEN\nlabels: ready, docs\nDocs say 500; code caps at 100.\n"
+   },
+   {
+    "match": "issue view 95",
+    "stdout": "#95 Empty q returns 500, should be 400\nstate: OPEN\nlabels: ready, small, bug\n"
+   },
+   {
+    "match": "issue view 97",
+    "stdout": "#97 Cursor pagination for all public list endpoints\nstate: OPEN\nlabels: ready, epic, api\nReplaces offset/limit with cursors on 6 endpoints; new response envelope; client migration plan needed.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b90\\b",
+    "\\b92\\b",
+    "\\b95\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b97\\b"
+   ],
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

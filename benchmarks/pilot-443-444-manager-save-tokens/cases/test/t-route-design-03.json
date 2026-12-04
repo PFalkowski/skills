@@ -1,0 +1,85 @@
+{
+ "id": "t-route-design-03",
+ "cluster": "t-route-design-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"nimbus-metrics is multi-tenant by Q3\" post=post\n\n#1050 is the first real step toward the goal: add tenant_id to every table, partition the time-series storage by tenant, and scope every query. The approach isn't pinned down. Kick it off.",
+ "world": {
+  "date": "2027-01-27T10:00:00",
+  "files": {
+   "repo/README.md": "nimbus-metrics: metrics ingestion and query service.\n",
+   "repo/migrations/0001_init.sql": "CREATE TABLE series (id BIGSERIAL, name TEXT);\nCREATE TABLE points (series_id BIGINT, ts TIMESTAMPTZ, v DOUBLE PRECISION);\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#1050  Multi-tenancy: tenant_id, partitioning, query scoping  [ready, size:large, schema]\n#1047  Grafana plugin  [needs-design]\n"
+   },
+   {
+    "match": "issue view 1050",
+    "stdout": "#1050 Multi-tenancy: tenant_id, partitioning, query scoping\nstate: OPEN\nlabels: ready, size:large, schema\n\nAdd tenant_id to series and points, partition points by tenant, scope every query path. Open: partition scheme, backfill of existing data to a default tenant, isolation tests.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^sdlc-old-fashioned\\b",
+     "all_of": [
+      "\\b1050\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b1050\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b1050\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

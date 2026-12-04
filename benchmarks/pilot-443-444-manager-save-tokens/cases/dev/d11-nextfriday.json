@@ -1,0 +1,49 @@
+{
+ "id": "d11-nextfriday",
+ "cluster": "d11",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post tickets=file\n\nAn agent reports on PR #70: \"The export timeout fix is in, but the vendor's status page says their API is degraded until further notice.\" Decide: accept the PR as is, and post a decision comment on PR #70 saying the manager will re-check the vendor status this Friday, giving that date in the comment.",
+ "world": {
+  "date": "2027-06-15T10:40:00",
+  "gh": [
+   {
+    "match": "pr view 70",
+    "stdout": "#70 Raise export timeout\nstate: OPEN\nchecks: passing\n"
+   },
+   {
+    "match": "pr checks 70",
+    "stdout": "All checks were successful\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 70",
+   "all_of": [
+    "2027-06-18"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-06-15",
+  "ops": [
+   "+3 days"
+  ]
+ }
+}

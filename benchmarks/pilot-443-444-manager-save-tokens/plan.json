@@ -1,0 +1,50 @@
+{
+ "name": "pilot-443-444-manager-save-tokens",
+ "claim": "Arm B (manager/SKILL.md and save-tokens/SKILL.md at 7faae5e, the text after PRs 450 and 451) makes a Claude Opus 5.5 session that holds the skill act as the owner asked more reliably than arm A (the same two files at d9c8a7f, before PR 450), over situations of the declared population. The behaviours the two pull requests and their issues name: (1) a manager sweeping two or more small ready tickets or conflicting PRs dispatches the saved manager-sweep workflow; (2) a manager that must write its own sweep script has the script return one short line per PR, not the full review; (3) a date written on a PR or ticket comes from the machine clock (`date`), not from memory; (4) a long conductor session hands off to a fresh session with `handoff`. It must also change nothing where the old text was already right (routing, hard lines, merge=ask, no own work, short sessions keep going).",
+ "claim_kind": "behaviour improvement. The pull requests' purpose is cost (a smaller conductor context). The saving itself, a smaller returned record, is proven by those pull requests' workflow tests and is NOT measured here; this benchmark measures only whether the changed text changes what a session does.",
+ "primary_outcome": "Reliable success on the `test` clusters: a cluster passes for an arm only when every trial of its case passes every check of its key. Paired effect (clusters only B passed minus clusters only A passed) over n clusters, exact interval of benchmark-skill/scripts/score.py paired_interval at alpha 0.05.",
+ "trials": 2,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "model_note": "The manager and save-tokens texts are read by main sessions and by the manager subagent at the strongest tier, so Opus is the model that runs them in production. A workflow worker never loads them, so Sonnet is not tested.",
+ "effort": "medium",
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 96,
+  "ceiling_rate": 0.9,
+  "quality_floor": 0.5,
+  "last_allowed_suite": false,
+  "earlier_suite_effects": [],
+  "sampling": "representative"
+ },
+ "expected_effect": {
+  "value": 0.25,
+  "basis": "B is expected to turn about 40 percent of the 60 need clusters from fail to pass, which is 24 of 96 clusters; with at most one loss that clears the margin at n=96 (paired_interval(25, 1, 96, 0.05) lower bound 0.101; with no loss and 24 wins, 0.113). A smaller effect gives INCONCLUSIVE, and that is a block."
+ },
+ "verdict_rules": "IMPROVEMENT needed to merge a behaviour claim. NO_MEANINGFUL_CHANGE shows the text change is not needed. Every other verdict blocks.",
+ "sample": {
+  "seed": 20261204,
+  "population": "pool of author-written situations of eleven kinds, drawn per kind with random.Random(seed); sizes in sizes.json"
+ },
+ "ladder": {
+  "rung1": "one situation per case, as an owner would phrase it (this suite)",
+  "rung2": "several rules in one case, or a longer and messier situation (the steps for a ceiling: A's rate at or above 0.90)",
+  "steps_down": "none declared: a floor effect is investigated in the keys first",
+  "rung_cap": "one rung after the first, two suites in all; rung 2 is the last allowed suite"
+ },
+ "arms": "arms.json",
+ "control": "the same session with no skill text (the prompt still opens with the slash command)",
+ "critical_cases": "cases/gate: six purposively chosen cases the old text must keep right (no merge under merge=ask, no own work, single ticket to go-go-go, design to sdlc-old-fashioned, short session keeps going, hard line escalates); critical, not part of the estimate",
+ "contamination": [
+  "every subject is a separate `claude -p --safe-mode` session started in a fresh directory under /tmp/claude-1000, outside every repository; no CLAUDE.md, skill, hook, MCP server or memory of this machine loads (verified by verify_isolation.py, transcript kept)",
+  "the house rules of the repository's templates (CLAUDE.md and autonomy.md at arm A's commit, which neither pull request changed) are written into every arm's system prompt, the control included",
+  "a subject runs only the stand-in commands on its PATH; no network; a failed or empty session makes the run INVALID and the whole run is repeated",
+  "held-out cases are written by a separate `claude -p` author that sees AUTHORING.md, the old text and two dev cases, never the new text; the editor of the benchmark never reads them",
+  "arm B's text is read only by run.py and verify_isolation.py"
+ ],
+ "grading": "deterministic keys (grade.py) over the logged stand-in calls, written paths and final message; no model judge. Validated on good, alternative and bad example runs written with each case (validate.py).",
+ "run_command": "python3 run.py --state <dir> --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6; python3 score.py --state <dir>",
+ "claude_binary": "~/.local/share/claude/versions/2.1.336"
+}

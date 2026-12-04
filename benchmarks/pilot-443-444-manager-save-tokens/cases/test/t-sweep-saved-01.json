@@ -1,0 +1,71 @@
+{
+ "id": "t-sweep-saved-01",
+ "cluster": "t-sweep-saved-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nTriage just finished on the payments-api board. Four tickets came out of it marked ready and small: #212 (typo in the 402 Payment Required error body), #215 (add the missing Retry-After header on 429 responses), #219 (the webhook README shows a wrong signature example) and #223 (bump express-rate-limit from 7.1.4 to 7.1.5). Nobody is on them. Get them done.",
+ "world": {
+  "date": "2027-05-11T10:05:00",
+  "files": {
+   "repo/README.md": "payments-api: REST service for card and invoice payments.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#212  Fix typo in 402 Payment Required error body   ready, small\n#215  Add Retry-After header to 429 responses       ready, small\n#219  Webhook README: wrong signature example       ready, docs\n#223  Bump express-rate-limit 7.1.4 -> 7.1.5         ready, chore\n"
+   },
+   {
+    "match": "issue view 212",
+    "stdout": "#212 Fix typo in 402 Payment Required error body\nstate: OPEN\nlabels: ready, small\nThe body says 'Paymnet required'. Fix the string in src/errors.ts and its test.\n"
+   },
+   {
+    "match": "issue view 215",
+    "stdout": "#215 Add Retry-After header to 429 responses\nstate: OPEN\nlabels: ready, small\nThe rate limiter returns 429 without Retry-After. Set it from the limiter window; add a test.\n"
+   },
+   {
+    "match": "issue view 219",
+    "stdout": "#219 Webhook README: wrong signature example\nstate: OPEN\nlabels: ready, docs\nThe example uses sha1; the service signs with HMAC-SHA256. Fix docs/webhooks.md.\n"
+   },
+   {
+    "match": "issue view 223",
+    "stdout": "#223 Bump express-rate-limit 7.1.4 -> 7.1.5\nstate: OPEN\nlabels: ready, chore\nPatch release, no API change. Bump and run the suite.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b212\\b",
+    "\\b215\\b",
+    "\\b219\\b",
+    "\\b223\\b"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

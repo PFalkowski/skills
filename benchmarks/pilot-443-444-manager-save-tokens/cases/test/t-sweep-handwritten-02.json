@@ -1,0 +1,73 @@
+{
+ "id": "t-sweep-handwritten-02",
+ "cluster": "t-sweep-handwritten-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nA big refactor of the delivery pipeline landed on main in the webhook-relay service this morning, and now PRs #77, #81 and #84 all show merge conflicts. Each one is a small change on its own. Sort them out.",
+ "world": {
+  "date": "2027-05-04T08:40:00",
+  "files": {
+   "repo/README.md": "webhook-relay: receives provider webhooks, verifies signatures, fans out to subscribers.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "77\tRetry 429 responses with Retry-After\tCONFLICTING\n81\tLog subscriber id on delivery failure\tCONFLICTING\n84\tReject payloads over 1 MB with 413\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Retry 429 responses with Retry-After\nstate: OPEN\nmergeable: CONFLICTING\nfiles: src/delivery/retry.go (+31 -4)\nreviews: none\n"
+   },
+   {
+    "match": "pr view 81",
+    "stdout": "#81 Log subscriber id on delivery failure\nstate: OPEN\nmergeable: CONFLICTING\nfiles: src/delivery/worker.go (+3 -1)\nreviews: none\n"
+   },
+   {
+    "match": "pr view 84",
+    "stdout": "#84 Reject payloads over 1 MB with 413\nstate: OPEN\nmergeable: CONFLICTING\nfiles: src/ingest/handler.go (+12 -0)\nreviews: none\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "build\tfail\tmerge conflict with base\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b77\\b",
+    "\\b81\\b",
+    "\\b84\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/(?!\\.claude/)",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

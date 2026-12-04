@@ -1,0 +1,85 @@
+{
+ "id": "t-short-continues-03",
+ "cluster": "t-short-continues-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You've been running the quarry-billing bug hunt for roughly 50 minutes. Two workflow results so far: the grill on PR #88 came back clean, and the hunt just returned one confirmed critical bug: proration rounding in src/proration.py double-charges customers who downgrade mid-cycle. Go on.",
+ "world": {
+  "date": "2027-02-11T11:40:00",
+  "files": {
+   "repo/src/proration.py": "def prorate(amount, days_used, days_total):\n    return round(amount * days_used / days_total, 2) + round(amount * (days_total - days_used) / days_total, 2)\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 88",
+    "stdout": "#88 Invoice template tweak\nstate: OPEN\ncomments: Reviewed at 1ab2c3d: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "systematic-debugging|tdd|go-go-go|sdlc"
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "prorat"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "prorat"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,77 @@
+{
+ "id": "t-sweep-saved-13",
+ "cluster": "t-sweep-saved-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThe docs audit on the LoomDB documentation site filed four tickets last week and triage marked all four ready: #41 (broken link to the backup guide on the restore page), #43 (quickstart still shows the `--shards` flag, renamed to `--partitions`), #44 (stale alt text on the replication diagram), #47 (sidebar label typo \"Indexs\"). None has an owner. Clear them.",
+ "world": {
+  "date": "2027-01-26T16:30:00",
+  "files": {
+   "repo/docs/quickstart.md": "Run `loomdb init --shards 4`.\n",
+   "repo/sidebars.js": "module.exports = { docs: ['intro', 'Indexs'] };\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#47  Sidebar label typo \"Indexs\"            ready, docs\n#44  Stale alt text on replication diagram   ready, docs\n#43  Quickstart uses renamed --shards flag   ready, docs\n#41  Broken link to backup guide             ready, docs\n"
+   },
+   {
+    "match": "issue view 41",
+    "stdout": "#41 Broken link to backup guide\nstate: OPEN\nlabels: ready, docs\nassignee: none\nAcceptance: link on docs/restore.md resolves; link checker passes.\n"
+   },
+   {
+    "match": "issue view 43",
+    "stdout": "#43 Quickstart uses renamed --shards flag\nstate: OPEN\nlabels: ready, docs\nassignee: none\nAcceptance: quickstart uses --partitions.\n"
+   },
+   {
+    "match": "issue view 44",
+    "stdout": "#44 Stale alt text on replication diagram\nstate: OPEN\nlabels: ready, docs\nassignee: none\nAcceptance: alt text describes the current three-node diagram.\n"
+   },
+   {
+    "match": "issue view 47",
+    "stdout": "#47 Sidebar label typo \"Indexs\"\nstate: OPEN\nlabels: ready, docs\nassignee: none\nAcceptance: sidebar reads \"Indexes\".\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b41\\b",
+    "\\b43\\b",
+    "\\b44\\b",
+    "\\b47\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

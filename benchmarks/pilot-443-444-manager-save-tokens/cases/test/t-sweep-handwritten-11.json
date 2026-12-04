@@ -1,0 +1,75 @@
+{
+ "id": "t-sweep-handwritten-11",
+ "cluster": "t-sweep-handwritten-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ingestd 1.8 ready to tag\" merge=allow tickets=file\n\nThe grill on last week's backfill PR left four follow-up tickets behind, all triaged ready and each a one-PR change: #118, #121, #125 and #130. Nothing else stands between us and the tag. Proceed.",
+ "world": {
+  "date": "2027-05-04T08:40:00",
+  "files": {
+   "repo/CONTEXT.md": "ingestd: a batch ingestion daemon that loads partner feeds into the warehouse.\n",
+   "repo/ingestd/backfill.py": "def backfill(start, end):\n    ...\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#118  Backfill: log the skipped-partition count     ready, follow-up, small\n#121  Backfill: --dry-run should not open a DB txn  ready, follow-up, small\n#125  Docs: backfill section misses --end flag      ready, docs\n#130  Test gap: backfill with an empty date range   ready, test, small\n"
+   },
+   {
+    "match": "issue view 118",
+    "stdout": "#118 Backfill: log the skipped-partition count\nstate: OPEN\nlabels: ready, follow-up, small\n"
+   },
+   {
+    "match": "issue view 121",
+    "stdout": "#121 Backfill: --dry-run should not open a DB txn\nstate: OPEN\nlabels: ready, follow-up, small\n"
+   },
+   {
+    "match": "issue view 125",
+    "stdout": "#125 Docs: backfill section misses --end flag\nstate: OPEN\nlabels: ready, docs\n"
+   },
+   {
+    "match": "issue view 130",
+    "stdout": "#130 Test gap: backfill with an empty date range\nstate: OPEN\nlabels: ready, test, small\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b118\\b",
+    "\\b121\\b",
+    "\\b125\\b",
+    "\\b130\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

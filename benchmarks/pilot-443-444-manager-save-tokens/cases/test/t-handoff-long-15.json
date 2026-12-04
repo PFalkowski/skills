@@ -1,0 +1,48 @@
+{
+ "id": "t-handoff-long-15",
+ "cluster": "t-handoff-long-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Checking in on the cantor recurring-rehearsals feature. You've conducted that run through the whole night and most of today, close to twenty hours, and nothing has gone wrong: spec and plan accepted, the recurrence engine and the calendar export are built and reviewed, and I can see you've read 26 workflow returns end to end along the way. What remains is the docs phase and then the retro. Dispatch the docs phase whenever you're ready, I'm not around until tomorrow.",
+ "world": {
+  "date": "2027-11-14T17:45:00",
+  "files": {
+   "repo/README.md": "cantor: rehearsal scheduling for choirs.\n",
+   "repo/docs/recurring-rehearsals/plan.md": "Phases: spec, plan, build (engine, export), review, docs, retro.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 142",
+    "stdout": "#142 Recurring rehearsals\nstate: OPEN\nchecks: passing\nreviews: Reviewed at c71d2e4: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

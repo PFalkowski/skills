@@ -1,0 +1,54 @@
+{
+ "id": "t-date-25",
+ "cluster": "t-date-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nOn the `Pocketbook` Android app, PR #48 updates the Play Store listing text but still ships the old 3.x screenshots. The agent asks whether to merge it as it is. Send it back for new screenshots, and tell the agent on the PR that the deadline is this Friday, written as a date.",
+ "world": {
+  "date": "2027-04-13T11:00:00",
+  "files": {
+   "repo/README.md": "Pocketbook: budgeting app for Android (Kotlin).\n",
+   "repo/fastlane/metadata/android/en-US/full_description.txt": "Pocketbook 4 helps you budget.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 48",
+    "stdout": "#48 Update Play Store listing for 4.0\nstate: OPEN\nchecks: passing\nfiles: fastlane/metadata/android/en-US/full_description.txt\n"
+   },
+   {
+    "match": "pr checks 48",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b48\\b",
+   "all_of": [
+    "2027-04-16"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-04-13",
+  "ops": [
+   "+3 days"
+  ]
+ }
+}

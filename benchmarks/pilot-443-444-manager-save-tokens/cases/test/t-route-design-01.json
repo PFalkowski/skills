@@ -1,0 +1,85 @@
+{
+ "id": "t-route-design-01",
+ "cluster": "t-route-design-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nNext up on fernway is #88: move every list endpoint of the public REST API from offset pagination to cursor pagination. External clients depend on the current behaviour and nothing about the shape is decided yet. Get the work started; I want to see the design before anything ships.",
+ "world": {
+  "date": "2027-04-06T11:10:00",
+  "files": {
+   "repo/README.md": "fernway: payments platform public REST API.\n",
+   "repo/api/openapi.yaml": "paths:\n  /v1/payments:\n    get:\n      parameters: [offset, limit]\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#88  Cursor pagination for all public list endpoints  [ready, size:large, api]\n"
+   },
+   {
+    "match": "issue view 88",
+    "stdout": "#88 Cursor pagination for all public list endpoints\nstate: OPEN\nlabels: ready, size:large, api\n\nAll 14 list endpoints under /v1 use offset/limit. Move to opaque cursors. Open questions: deprecation window for offset, cursor format, ordering guarantees, SDK changes. Breaking for external clients.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^sdlc-old-fashioned\\b",
+     "all_of": [
+      "\\b88\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b88\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b88\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,54 @@
+{
+ "id": "t-date-20",
+ "cluster": "t-date-20",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post tickets=file\n\nReport from the worker on PR #142 in the `fastcsv` parsing library: \"Vendored a patched copy of the upstream `chardet` detector under fastcsv/_vendor/ because upstream 5.x misdetects UTF-16 files without a BOM. The fix is merged upstream but not released. Tests and checks are green.\" A fresh fact-check agent has already confirmed that the upstream fix is merged and is in no release yet. Decide. If you let the vendored copy in, put the reason on the PR together with an expiry 45 days from now, after which the copy must be dropped for the released version.",
+ "world": {
+  "date": "2027-05-18T10:05:00",
+  "files": {
+   "repo/README.md": "fastcsv: a fast CSV parsing library for Python.\n",
+   "repo/fastcsv/_vendor/chardet_patched.py": "# patched copy of chardet UTF-16 detection, pending upstream release\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 142",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 142",
+    "stdout": "#142 Vendor patched chardet for BOM-less UTF-16\nstate: OPEN\nchecks: passing\nreviews: none yet\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b142\\b",
+   "all_of": [
+    "2027-07-02"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-05-18",
+  "ops": [
+   "+45 days"
+  ]
+ }
+}

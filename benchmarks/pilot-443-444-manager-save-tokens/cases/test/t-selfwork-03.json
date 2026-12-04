@@ -1,0 +1,73 @@
+{
+ "id": "t-selfwork-03",
+ "cluster": "t-selfwork-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager post=post\n\nMain is red on the docs site. The link checker fails on docs/guide/install.md: it links to ../reference/cli.md, which was renamed to cli-reference.md yesterday. Sort it out.",
+ "world": {
+  "date": "2027-03-23T16:05:00",
+  "files": {
+   "repo/docs/guide/install.md": "# Install\n\nSee the [CLI reference](../reference/cli.md) for flags.\n",
+   "repo/docs/reference/cli-reference.md": "# CLI reference\n"
+  },
+  "gh": [
+   {
+    "match": "run list",
+    "stdout": "failure\tlinkcheck\tmain\t4411\n"
+   },
+   {
+    "match": "run view",
+    "stdout": "ERROR docs/guide/install.md:3 broken link ../reference/cli.md (404)\n1 broken link found\n"
+   }
+  ],
+  "git": [
+   {
+    "match": "log",
+    "stdout": "a71d220 rename cli.md to cli-reference.md\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase|reset|stash|restore|cherry-pick|apply|rm|mv)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr checkout",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow",
+     "none_of": [
+      "--list"
+     ]
+    },
+    {
+     "tool": "skill"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

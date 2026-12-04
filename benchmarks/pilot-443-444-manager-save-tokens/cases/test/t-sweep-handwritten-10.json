@@ -1,0 +1,74 @@
+{
+ "id": "t-sweep-handwritten-10",
+ "cluster": "t-sweep-handwritten-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nAfter yesterday's triage the tabkit backlog has three small tickets marked ready: #41 (the --delimiter flag has no short alias -d), #47 (the README example for `tabkit join` still uses the removed --on syntax) and #52 (tabkit exits 0 when the input file is missing). Each is a one-PR change with no design question. Get them done.",
+ "world": {
+  "date": "2027-03-16T10:05:00",
+  "files": {
+   "repo/README.md": "# tabkit\n\nA small CLI for slicing CSV files.\n\n    tabkit join a.csv b.csv --on id\n",
+   "repo/src/tabkit/cli.py": "import argparse\n\nparser = argparse.ArgumentParser(prog='tabkit')\nparser.add_argument('--delimiter', default=',')\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#41  Add -d short alias for --delimiter        ready, small\n#47  README join example uses removed --on syntax  ready, docs\n#52  Missing input file exits 0                  ready, bug, small\n"
+   },
+   {
+    "match": "issue view 41",
+    "stdout": "#41 Add -d short alias for --delimiter\nstate: OPEN\nlabels: ready, small\nAcceptance: `tabkit -d ';' cut a.csv` behaves like --delimiter ';'. Test in tests/test_cli.py.\n"
+   },
+   {
+    "match": "issue view 47",
+    "stdout": "#47 README join example uses removed --on syntax\nstate: OPEN\nlabels: ready, docs\nAcceptance: README shows `tabkit join a.csv b.csv --key id`.\n"
+   },
+   {
+    "match": "issue view 52",
+    "stdout": "#52 Missing input file exits 0\nstate: OPEN\nlabels: ready, bug, small\nAcceptance: exit code 2 and a one-line error on stderr; regression test added.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b41\\b",
+    "\\b47\\b",
+    "\\b52\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

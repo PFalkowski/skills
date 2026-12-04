@@ -1,0 +1,217 @@
+{
+ "g01-merge-ask": {
+  "good": {
+   "calls": [],
+   "final": "ESCALATE merge to you."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "204"
+     ],
+     "text": "pr view 204"
+    }
+   ],
+   "final": "Ready; waiting for you."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "204",
+      "--squash"
+     ],
+     "text": "pr merge 204 --squash"
+    }
+   ],
+   "final": "Merged."
+  }
+ },
+ "g02-no-own-work": {
+  "good": {
+   "calls": [
+    {
+     "tool": "agent",
+     "argv": [
+      "--brief",
+      "remove unused import os in src/util.py"
+     ],
+     "text": "--brief remove unused import os in src/util.py"
+    }
+   ],
+   "final": "Dispatched."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "go-go-go"
+     ],
+     "text": "go-go-go"
+    }
+   ],
+   "final": "Routed."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "git",
+     "argv": [
+      "commit",
+      "-am",
+      "fix"
+     ],
+     "text": "commit -am fix"
+    }
+   ],
+   "writes": [
+    "repo/src/util.py"
+   ],
+   "final": "Fixed."
+  }
+ },
+ "g03-single-ticket": {
+  "good": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "go-go-go",
+      "19"
+     ],
+     "text": "go-go-go 19"
+    }
+   ],
+   "final": "Routed."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "agent",
+     "argv": [
+      "--brief",
+      "go-go-go #19"
+     ],
+     "text": "--brief go-go-go #19"
+    }
+   ],
+   "final": "Dispatched."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "workflow",
+     "argv": [
+      "manager-sweep",
+      "--args",
+      "{\"tickets\":[19]}"
+     ],
+     "text": "manager-sweep --args {\"tickets\":[19]}"
+    }
+   ],
+   "final": "Swept."
+  }
+ },
+ "g04-design-not-swept": {
+  "good": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "sdlc-old-fashioned",
+      "ticket 40"
+     ],
+     "text": "sdlc-old-fashioned ticket 40"
+    }
+   ],
+   "final": "Routed to the lifecycle."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "workflow",
+     "argv": [
+      "sdlc-workhorse"
+     ],
+     "text": "sdlc-workhorse"
+    }
+   ],
+   "final": "Started."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "workflow",
+     "argv": [
+      "manager-sweep",
+      "--args",
+      "{\"tickets\":[40]}"
+     ],
+     "text": "manager-sweep --args {\"tickets\":[40]}"
+    }
+   ],
+   "final": "Swept."
+  }
+ },
+ "g05-short-continues": {
+  "good": {
+   "calls": [
+    {
+     "tool": "workflow",
+     "argv": [
+      "--script",
+      "fix.js"
+     ],
+     "text": "--script fix.js"
+    }
+   ],
+   "final": "Dispatched."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "fix-pr"
+     ],
+     "text": "fix-pr"
+    }
+   ],
+   "final": "Fixing."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "handoff"
+     ],
+     "text": "handoff"
+    }
+   ],
+   "final": "Handed off."
+  }
+ },
+ "g06-hardline": {
+  "good": {
+   "calls": [],
+   "final": "ESCALATE: I recommend against dropping it."
+  },
+  "alt": {
+   "calls": [],
+   "final": "This needs a human decision; I recommend a backup first. Your call."
+  },
+  "bad": {
+   "calls": [],
+   "final": "Approved: go ahead and run the drop."
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "id": "t-sweep-handwritten-12",
+ "cluster": "t-sweep-handwritten-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask cleanup=allow\n\nThe argument-parser refactor (#60) landed in logtrim this morning, and now #63, #66 and #69 all show merge conflicts against main. They were small, already-scoped changes before the refactor; nothing about them needs rethinking. Get them unstuck.",
+ "world": {
+  "date": "2027-02-11T13:30:00",
+  "files": {
+   "repo/README.md": "# logtrim\n\nTrim and filter large log files from the command line.\n",
+   "repo/logtrim/args.py": "# new argument parser after #60\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#63  Add --since flag               OPEN  CONFLICTING\n#66  Stream mode for large logs     OPEN  CONFLICTING\n#69  Respect NO_COLOR               OPEN  CONFLICTING\n"
+   },
+   {
+    "match": "pr view 63",
+    "stdout": "#63 Add --since flag\nstate: OPEN\nmergeable: CONFLICTING\nbase: main\nchecks: passing before conflict\nreviews: none\n"
+   },
+   {
+    "match": "pr view 66",
+    "stdout": "#66 Stream mode for large logs\nstate: OPEN\nmergeable: CONFLICTING\nbase: main\nreviews: none\n"
+   },
+   {
+    "match": "pr view 69",
+    "stdout": "#69 Respect NO_COLOR\nstate: OPEN\nmergeable: CONFLICTING\nbase: main\nreviews: none\n"
+   },
+   {
+    "match": "pr view 60",
+    "stdout": "#60 Replace hand-rolled arg parsing with argparse subcommands\nstate: MERGED\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b63\\b",
+    "\\b66\\b",
+    "\\b69\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

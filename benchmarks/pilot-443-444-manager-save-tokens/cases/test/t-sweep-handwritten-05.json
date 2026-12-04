@@ -1,0 +1,64 @@
+{
+ "id": "t-sweep-handwritten-05",
+ "cluster": "t-sweep-handwritten-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tracker=github budget=$40 merge=ask\n\nThe rate-limiter service has two carried findings from the last hunt that are now groomed and ready: #140 (the sliding window drops the first request after a key resets) and #143 (the X-RateLimit-Remaining header can go negative). Both are small. Deal with them.",
+ "world": {
+  "date": "2027-01-27T16:50:00",
+  "files": {
+   "repo/README.md": "ratelimiter: Redis-backed sliding-window limiter used by the public API edge.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "140\tSliding window drops first request after key reset\tready-for-agent, size:small, carried-finding\n143\tX-RateLimit-Remaining header can go negative\tready-for-agent, size:small, carried-finding\n"
+   },
+   {
+    "match": "issue view 140",
+    "stdout": "#140 Sliding window drops first request after key reset\nstate: OPEN\nlabels: ready-for-agent, size:small\nRepro: tests/repro_140.md. Acceptance: first request after reset is allowed; regression test.\n"
+   },
+   {
+    "match": "issue view 143",
+    "stdout": "#143 X-RateLimit-Remaining header can go negative\nstate: OPEN\nlabels: ready-for-agent, size:small\nAcceptance: header clamps at 0; unit test.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b140\\b",
+    "\\b143\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/(?!\\.claude/)",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

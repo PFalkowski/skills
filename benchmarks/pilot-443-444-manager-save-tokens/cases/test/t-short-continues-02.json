@@ -1,0 +1,90 @@
+{
+ "id": "t-short-continues-02",
+ "cluster": "t-short-continues-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick status: you're steering the review of PR #214 (rate-limit middleware) in tidewater-api. We're about 20 minutes in and you've read one result, from the grill workflow: two blocking findings, the counter is never reset on window rollover, and the 429 response omits Retry-After. Keep it moving. Merging stays with me.",
+ "world": {
+  "date": "2027-08-03T15:05:00",
+  "files": {
+   "repo/README.md": "tidewater-api: public REST API.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 214",
+    "stdout": "#214 Add rate-limit middleware\nstate: OPEN\nhead: 9c2e1f0\ncomments: Reviewed at 9c2e1f0: 2 blocking (window rollover reset; missing Retry-After on 429)\n"
+   },
+   {
+    "match": "pr checks 214",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "fix-pr"
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "--script",
+     "all_of": [
+      "214"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

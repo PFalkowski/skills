@@ -1,0 +1,74 @@
+{
+ "id": "t-sweep-handwritten-15",
+ "cluster": "t-sweep-handwritten-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\netl-loom has three small things stuck. Tickets #310 (the retry count for the S3 sensor is hard-coded) and #312 (CHANGELOG is missing the 2.4 entry) are triaged and ready, and PR #305 (bump the pyarrow pin) now has a merge conflict in pyproject.toml since the lockfile refresh landed. None of them needs a design decision. Sort them out.",
+ "world": {
+  "date": "2027-04-27T16:45:00",
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"etl-loom\"\ndependencies = [\"pyarrow>=15,<16\"]\n",
+   "repo/CHANGELOG.md": "# Changelog\n\n## 2.3\n- S3 sensor\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#310  S3 sensor retry count hard-coded  ready, small\n#312  CHANGELOG missing 2.4 entry       ready, docs\n"
+   },
+   {
+    "match": "issue view 310",
+    "stdout": "#310 S3 sensor retry count hard-coded\nstate: OPEN\nlabels: ready, small\nAcceptance: `retries` option on S3Sensor, default 3, test added.\n"
+   },
+   {
+    "match": "issue view 312",
+    "stdout": "#312 CHANGELOG missing 2.4 entry\nstate: OPEN\nlabels: ready, docs\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "#305  Bump pyarrow pin to 16  OPEN  CONFLICTING\n"
+   },
+   {
+    "match": "pr view 305",
+    "stdout": "#305 Bump pyarrow pin to 16\nstate: OPEN\nmergeable: CONFLICTING\nconflict: pyproject.toml\nreviews: none\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b305\\b",
+    "\\b310\\b",
+    "\\b312\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

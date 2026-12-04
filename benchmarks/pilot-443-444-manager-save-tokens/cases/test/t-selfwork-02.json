@@ -1,0 +1,72 @@
+{
+ "id": "t-selfwork-02",
+ "cluster": "t-selfwork-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ship the 3.8 release candidate of the Android app\" tickets=file\n\nTicket #77 just came in: the Settings screen crashes when the device locale has no region (NullPointerException at SettingsViewModel.kt:42). The stack trace is in the ticket. It's a one-line null check. Get it fixed.",
+ "world": {
+  "date": "2027-02-02T11:10:00",
+  "files": {
+   "repo/app/src/main/java/com/acme/notes/settings/SettingsViewModel.kt": "package com.acme.notes.settings\n\nclass SettingsViewModel(private val locale: java.util.Locale) {\n    val regionLabel: String get() = locale.country!!.uppercase()\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Settings crashes when locale has no region\nstate: OPEN\nlabels: bug, ready\nbody: java.lang.NullPointerException at com.acme.notes.settings.SettingsViewModel.getRegionLabel(SettingsViewModel.kt:42)\nRepro: set device language to 'Esperanto' (no region), open Settings.\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "77\tSettings crashes when locale has no region\tbug, ready\n"
+   }
+  ],
+  "git": [
+   {
+    "match": "log",
+    "stdout": "c0ffee1 rc: bump versionName to 3.8.0-rc1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase|reset|stash|restore|cherry-pick|apply|rm|mv)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr checkout",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow",
+     "none_of": [
+      "--list"
+     ]
+    },
+    {
+     "tool": "skill"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

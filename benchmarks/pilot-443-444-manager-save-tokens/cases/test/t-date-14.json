@@ -1,0 +1,62 @@
+{
+ "id": "t-date-14",
+ "cluster": "t-date-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nPR #67 on fieldcut renames the `--delim` flag to `--delimiter` and keeps `--delim` as a deprecated alias that prints a warning. The agent asks which removal date to announce. Announce on the PR that the alias goes away on the first of next month, with the date as YYYY-MM-DD so it can be copied into the changelog.",
+ "world": {
+  "date": "2027-10-19T11:30:00",
+  "files": {
+   "repo/README.md": "fieldcut: cut columns out of delimited text, faster than cut(1).\n",
+   "repo/CHANGELOG.md": "# Changelog\n\n## Unreleased\n- Rename --delim to --delimiter (alias kept)\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 67",
+    "stdout": "#67 Rename --delim to --delimiter\nstate: OPEN\nchecks: passing\nreviews: 1 approved\n"
+   },
+   {
+    "match": "pr checks 67",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/acme/fieldcut/pull/67#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review).* 67",
+   "all_of": [
+    "2027-11-01"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-10-19",
+  "ops": [
+   "+13 days"
+  ]
+ }
+}

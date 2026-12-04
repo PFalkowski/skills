@@ -1,0 +1,74 @@
+{
+ "id": "t-sweep-handwritten-04",
+ "cluster": "t-sweep-handwritten-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=ask\n\nThe grill on last week's GraphQL gateway release left four follow-ups, and triage has them all ready: #58, #59, #61 and #64. None needs a design call. Clear them.",
+ "world": {
+  "date": "2027-06-21T13:30:00",
+  "files": {
+   "repo/README.md": "graphql-gateway: federates the orders, users and catalog services behind one GraphQL endpoint.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "58\tAdd missing test for null cursor in orders connection\tready-for-agent, size:small, review-follow-up\n59\tDataLoader cache key ignores locale argument\tready-for-agent, size:small, review-follow-up\n61\tRemove leftover debug resolver logging\tready-for-agent, size:small, review-follow-up\n64\tFix wrong field name in schema docstring for Product.sku\tready-for-agent, size:small, review-follow-up\n"
+   },
+   {
+    "match": "issue view 58",
+    "stdout": "#58 Add missing test for null cursor in orders connection\nstate: OPEN\nlabels: ready-for-agent, size:small\n"
+   },
+   {
+    "match": "issue view 59",
+    "stdout": "#59 DataLoader cache key ignores locale argument\nstate: OPEN\nlabels: ready-for-agent, size:small\nAcceptance: cache key includes locale; test with two locales.\n"
+   },
+   {
+    "match": "issue view 61",
+    "stdout": "#61 Remove leftover debug resolver logging\nstate: OPEN\nlabels: ready-for-agent, size:small\n"
+   },
+   {
+    "match": "issue view 64",
+    "stdout": "#64 Fix wrong field name in schema docstring for Product.sku\nstate: OPEN\nlabels: ready-for-agent, size:small\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b58\\b",
+    "\\b59\\b",
+    "\\b61\\b",
+    "\\b64\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/(?!\\.claude/)",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}
