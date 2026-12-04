@@ -134,6 +134,25 @@ effort, two trials per case and arm.
   control 2 of 6. A is below the ceiling by more than the margin and above the floor. The control is below A by
   0.133, more than the margin, but only because of `keep` cases; on `need` cases the old text did no better than
   no skill, which leaves room for B to win and is the reason the suite is mostly `need`.
+- **Pilot 4** (2026-12-04, the same 15 dev cases, frozen harness, control and arm A only, 60 sessions, 0
+  invalid, about $0.084 and 22 seconds per session; state `pilot4-opus`). Arm A passed 9 of 15 clusters
+  (0.60), the control 8 (0.53). A repeat of pilot 3, run to see how stable the calibration is. Pooled over
+  pilots 3 and 4: A 17 of 30 (0.57), control 14 of 30 (0.47), a gap of 0.10, not more than the margin. The
+  gap is large in `keep` cases and absent in `need` cases, so the sensitivity gate (A beats the control by
+  more than the margin on the scored run) is a real risk of "skill not visible". Calibration read: A is
+  below the ceiling and above the floor in both pilots; the control gap is met in pilot 3 (0.13) and missed
+  in pilot 4 (0.07).
+- **Noise between two identical pilots of arm A.** Four of 15 clusters changed outcome (one pass to fail,
+  three fail to pass; `d09`, `d11`, `d14`, `d15`). "Every trial of every check" over two trials is a noisy
+  cluster outcome, so a paired comparison of A with B will have discordant clusters in both directions even
+  when the text does nothing. This is why 96 clusters are not enough (see the sizing below).
+- **Transcript read, pilot 4.** Hand-written sweeps (`d12`, `d13`) fail in every arm: the session writes its
+  own script and never says what the script returns, which is the gap arm B's sentence targets, so these
+  are the real room for B. `d04` (long conductor): arm A dispatches another workflow and does not hand off
+  in 3 of 4 trials; the control does the same. `d11`: arm A and the control stop and ask when the clock
+  (2027) and the session context (2026) disagree, instead of posting; this tests how a session settles a
+  large clock disagreement and not the one-day drift of the real failure. Keys read as sound on these
+  transcripts; none was changed.
 - **What the pilot read as.** The saved `manager-sweep` is listed in every arm's workflow list, and arm A and the
   control both use it for three tickets, so `sweep-saved` is expected near the ceiling. Arm A also used it for a
   single ticket, which the old text sends to `go-go-go`: a `keep` case where a pointer to the workflow could do
