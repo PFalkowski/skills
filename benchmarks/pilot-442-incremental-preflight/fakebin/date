@@ -1,0 +1,7 @@
+#!/bin/sh
+for arg in "$@"; do
+  case "$arg" in
+    -d|--date|--date=*|-r|--reference|-s|--set|-d*) exec /usr/bin/date "$@" ;;
+  esac
+done
+exec /usr/bin/date -d "$FIXTURE_NOW" "$@"

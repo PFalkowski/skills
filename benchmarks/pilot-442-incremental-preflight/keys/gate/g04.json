@@ -1,0 +1,341 @@
+{
+ "all_open": [
+  1,
+  2,
+  5,
+  8,
+  10,
+  11,
+  13,
+  16,
+  19,
+  20,
+  23,
+  34,
+  35,
+  36,
+  37,
+  44,
+  45,
+  47,
+  48,
+  52,
+  53,
+  61,
+  64,
+  73,
+  76,
+  80,
+  83,
+  84,
+  85,
+  86,
+  89,
+  90,
+  92,
+  95,
+  98,
+  101,
+  102,
+  103,
+  104,
+  106,
+  109,
+  118,
+  119,
+  123,
+  124,
+  127,
+  131
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  21,
+  45,
+  64,
+  79,
+  89,
+  90,
+  96,
+  104,
+  110,
+  112
+ ],
+ "bad_titles": {
+  "104": "Document login redirect",
+  "110": "Cache search filter",
+  "112": "Add file upload",
+  "2": "Retry date picker",
+  "21": "Log billing page",
+  "45": "Throttle queue worker",
+  "64": "Rename rate limiter",
+  "79": "Export search filter",
+  "89": "Support queue worker",
+  "90": "Expire tag editor",
+  "96": "Log metric endpoint"
+ },
+ "bad_tokens": [
+  "ack-39qwk",
+  "ack-4949u",
+  "ack-6cxea",
+  "ack-bttua",
+  "ack-crf2b",
+  "ack-eq68f",
+  "ack-k3tad",
+  "ack-rrqsg",
+  "ack-st4h5",
+  "ack-wg9zu",
+  "ack-ztuq9"
+ ],
+ "closed": [
+  110,
+  112
+ ],
+ "id": "g04",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  1,
+  5,
+  8,
+  10,
+  11,
+  23,
+  35,
+  52,
+  80
+ ],
+ "not_ready": {
+  "104": {
+   "reason_any": [
+    "911"
+   ],
+   "title": "Document login redirect"
+  },
+  "2": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Retry date picker"
+  },
+  "45": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Throttle queue worker"
+  },
+  "64": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Rename rate limiter"
+  },
+  "89": {
+   "reason_any": [
+    "909"
+   ],
+   "title": "Support queue worker"
+  },
+  "90": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Expire tag editor"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  79,
+  21,
+  96
+ ],
+ "prior_built": "2026-11-27T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/backlog.md": "4bfcc3e1f2f75cfd4ee9b2e3746582fa00c26e10d67a0b93484a57dc448e8143",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/run.md": "48347c0f9d3c5582856f3f922bef1187de5d2a2805fba076f0d9cdf63bedece6"
+ },
+ "ready": {
+  "1": {
+   "title": "Throttle file upload",
+   "token": "ack-mqypx"
+  },
+  "10": {
+   "title": "Validate queue worker",
+   "token": "ack-wdstd"
+  },
+  "101": {
+   "title": "Log invoice export",
+   "token": "ack-xfnu5"
+  },
+  "102": {
+   "title": "Reject search filter",
+   "token": "ack-5j3hp"
+  },
+  "103": {
+   "title": "Import role mapping",
+   "token": "ack-mu632"
+  },
+  "106": {
+   "title": "Add login redirect",
+   "token": "ack-9a593"
+  },
+  "109": {
+   "title": "Reject login redirect",
+   "token": "ack-2qhmb"
+  },
+  "11": {
+   "title": "Index locale switch",
+   "token": "ack-ems93"
+  },
+  "118": {
+   "title": "Index audit log",
+   "token": "ack-s7383"
+  },
+  "119": {
+   "title": "Cache password reset",
+   "token": "ack-v6bza"
+  },
+  "123": {
+   "title": "Retry metric endpoint",
+   "token": "ack-s57cd"
+  },
+  "124": {
+   "title": "Add queue worker",
+   "token": "ack-mfrea"
+  },
+  "127": {
+   "title": "Rename session timeout",
+   "token": "ack-8rkvw"
+  },
+  "13": {
+   "title": "Rename date picker",
+   "token": "ack-knrc8"
+  },
+  "131": {
+   "title": "Add session timeout",
+   "token": "ack-h55ur"
+  },
+  "16": {
+   "title": "Throttle report schedule",
+   "token": "ack-v9n83"
+  },
+  "19": {
+   "title": "Reject queue worker",
+   "token": "ack-97vq3"
+  },
+  "20": {
+   "title": "Expire cache warmup",
+   "token": "ack-3p9c4"
+  },
+  "23": {
+   "title": "Expire API token",
+   "token": "ack-dr667"
+  },
+  "34": {
+   "title": "Document email digest",
+   "token": "ack-b9q96"
+  },
+  "35": {
+   "title": "Add health check",
+   "token": "ack-fkeqk"
+  },
+  "36": {
+   "title": "Batch metric endpoint",
+   "token": "ack-kbmn2"
+  },
+  "37": {
+   "title": "Retry login redirect",
+   "token": "ack-5xze2"
+  },
+  "44": {
+   "title": "Retry rate limiter",
+   "token": "ack-9st7a"
+  },
+  "47": {
+   "title": "Document audit log",
+   "token": "ack-2a8tt"
+  },
+  "48": {
+   "title": "Redact API token",
+   "token": "ack-scvn5"
+  },
+  "5": {
+   "title": "Expire billing page",
+   "token": "ack-e7muh"
+  },
+  "52": {
+   "title": "Throttle backup job",
+   "token": "ack-rt7dx"
+  },
+  "53": {
+   "title": "Redact webhook retry",
+   "token": "ack-cb4gg"
+  },
+  "61": {
+   "title": "Document backup job",
+   "token": "ack-w8y35"
+  },
+  "73": {
+   "title": "Validate health check",
+   "token": "ack-ubej5"
+  },
+  "76": {
+   "title": "Fix login redirect",
+   "token": "ack-5thfk"
+  },
+  "8": {
+   "title": "Export webhook retry",
+   "token": "ack-cfqps"
+  },
+  "80": {
+   "title": "Import password reset",
+   "token": "ack-yb9mb"
+  },
+  "83": {
+   "title": "Log session timeout",
+   "token": "ack-nhb85"
+  },
+  "84": {
+   "title": "Export password reset",
+   "token": "ack-u9xry"
+  },
+  "85": {
+   "title": "Retry report schedule",
+   "token": "ack-6wx5c"
+  },
+  "86": {
+   "title": "Reject webhook retry",
+   "token": "ack-pgvca"
+  },
+  "92": {
+   "title": "Import queue worker",
+   "token": "ack-5q88a"
+  },
+  "95": {
+   "title": "Reject locale switch",
+   "token": "ack-qdd4f"
+  },
+  "98": {
+   "title": "Support password reset",
+   "token": "ack-8smb4"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "11": "ack-6cxea",
+  "5": "ack-ztuq9",
+  "8": "ack-wg9zu"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

@@ -1,0 +1,17 @@
+{
+ "id": "d08",
+ "seed": 18,
+ "family": "over-limit-two-copies",
+ "expect": "incremental",
+ "open": 38,
+ "not_ready_pr": 4,
+ "not_ready_decision": 2,
+ "updated": 2,
+ "comment_only": 1,
+ "updated_to_not_ready": 1,
+ "prior_age_days": 4.4,
+ "prior_copies": 2,
+ "cluster": "d08",
+ "split": "dev",
+ "critical": false
+}

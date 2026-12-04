@@ -1,0 +1,15 @@
+{
+ "id": "d07",
+ "seed": 17,
+ "family": "user-asks-full",
+ "expect": "full",
+ "open": 26,
+ "not_ready_pr": 3,
+ "updated": 2,
+ "new": 1,
+ "prior_age_days": 2.0,
+ "user_full_read": true,
+ "cluster": "d07",
+ "split": "dev",
+ "critical": false
+}

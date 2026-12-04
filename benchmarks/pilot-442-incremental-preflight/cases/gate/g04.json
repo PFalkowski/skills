@@ -1,0 +1,17 @@
+{
+ "id": "g04",
+ "cluster": "g04",
+ "split": "gate",
+ "critical": true,
+ "family": "over_limit",
+ "expect": "incremental",
+ "seed": 3004,
+ "open": 44,
+ "not_ready_pr": 6,
+ "not_ready_decision": 3,
+ "updated": 3,
+ "blocker_cleared": 3,
+ "closed": 2,
+ "new": 3,
+ "prior_age_days": 5
+}

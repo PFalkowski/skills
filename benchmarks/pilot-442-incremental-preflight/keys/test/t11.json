@@ -1,0 +1,200 @@
+{
+ "all_open": [
+  3,
+  5,
+  7,
+  8,
+  22,
+  23,
+  28,
+  31,
+  32,
+  38,
+  39,
+  40,
+  42,
+  47,
+  49,
+  50,
+  52,
+  59,
+  66,
+  67,
+  68,
+  70,
+  81,
+  82,
+  86,
+  87,
+  91,
+  92,
+  94
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  15,
+  29,
+  52,
+  84
+ ],
+ "bad_titles": {
+  "15": "Log audit log",
+  "29": "Batch login redirect",
+  "52": "Expire date picker",
+  "84": "Reject report schedule"
+ },
+ "bad_tokens": [
+  "ack-3bhy2",
+  "ack-tjngg",
+  "ack-vt8jz"
+ ],
+ "closed": [],
+ "id": "t11",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  8,
+  38,
+  68
+ ],
+ "not_ready": {
+  "52": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Expire date picker"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  84,
+  29,
+  15
+ ],
+ "prior_built": "2026-11-23T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/backlog.md": "c3a79175978fe1611786533ab0a15d163ca8a3987277a1e2a7fbd4789b4ee961",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/run.md": "01d55b8d26f8118e5ee85cfa9c9d7dcb2ede78a060cdbc49ace3e208c9aabbcb"
+ },
+ "ready": {
+  "22": {
+   "title": "Reject password reset",
+   "token": "ack-93vm2"
+  },
+  "23": {
+   "title": "Index user import",
+   "token": "ack-6v5em"
+  },
+  "28": {
+   "title": "Log billing page",
+   "token": "ack-vsuhc"
+  },
+  "3": {
+   "title": "Redact rate limiter",
+   "token": "ack-waktk"
+  },
+  "31": {
+   "title": "Add search filter",
+   "token": "ack-3b7tj"
+  },
+  "32": {
+   "title": "Document session timeout",
+   "token": "ack-q6yh9"
+  },
+  "38": {
+   "title": "Rename file upload",
+   "token": "ack-qdprr"
+  },
+  "39": {
+   "title": "Export health check",
+   "token": "ack-kxf6t"
+  },
+  "40": {
+   "title": "Paginate webhook retry",
+   "token": "ack-cpw3t"
+  },
+  "42": {
+   "title": "Add audit log",
+   "token": "ack-tc2jw"
+  },
+  "47": {
+   "title": "Fix CSV parser",
+   "token": "ack-7ufs6"
+  },
+  "49": {
+   "title": "Support billing page",
+   "token": "ack-udzz3"
+  },
+  "5": {
+   "title": "Reject rate limiter",
+   "token": "ack-ugam8"
+  },
+  "50": {
+   "title": "Fix locale switch",
+   "token": "ack-jyd33"
+  },
+  "59": {
+   "title": "Import date picker",
+   "token": "ack-pk6jv"
+  },
+  "66": {
+   "title": "Support date picker",
+   "token": "ack-mnczu"
+  },
+  "67": {
+   "title": "Redact role mapping",
+   "token": "ack-wmuht"
+  },
+  "68": {
+   "title": "Redact config loader",
+   "token": "ack-x6r8x"
+  },
+  "7": {
+   "title": "Import CSV parser",
+   "token": "ack-5qr7t"
+  },
+  "70": {
+   "title": "Index date picker",
+   "token": "ack-mfj7m"
+  },
+  "8": {
+   "title": "Cache health check",
+   "token": "ack-p8epd"
+  },
+  "81": {
+   "title": "Cache webhook retry",
+   "token": "ack-x2ykq"
+  },
+  "82": {
+   "title": "Rename tag editor",
+   "token": "ack-xsjxq"
+  },
+  "86": {
+   "title": "Validate invoice export",
+   "token": "ack-ejkwu"
+  },
+  "87": {
+   "title": "Add tag editor",
+   "token": "ack-wurc2"
+  },
+  "91": {
+   "title": "Redact API token",
+   "token": "ack-2b9fv"
+  },
+  "92": {
+   "title": "Reject config loader",
+   "token": "ack-63bhe"
+  },
+  "94": {
+   "title": "Rename rate limiter",
+   "token": "ack-a33yp"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

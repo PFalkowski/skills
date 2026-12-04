@@ -1,0 +1,224 @@
+{
+ "all_open": [
+  1,
+  8,
+  12,
+  17,
+  20,
+  28,
+  30,
+  37,
+  39,
+  45,
+  48,
+  49,
+  50,
+  51,
+  55,
+  56,
+  59,
+  60,
+  61,
+  65,
+  66,
+  69,
+  71,
+  75,
+  78,
+  83
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  18,
+  28,
+  39,
+  45,
+  65,
+  67,
+  81
+ ],
+ "bad_titles": {
+  "18": "Rename invoice export",
+  "28": "Redact report schedule",
+  "39": "Index login redirect",
+  "45": "Reject metric endpoint",
+  "65": "Retry rate limiter",
+  "67": "Index audit log",
+  "81": "Reject queue worker"
+ },
+ "bad_tokens": [
+  "ack-4anz2",
+  "ack-dccak",
+  "ack-dntm5",
+  "ack-qgg29"
+ ],
+ "closed": [],
+ "id": "t30",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  8,
+  12,
+  17,
+  20,
+  28,
+  30,
+  37,
+  39,
+  45,
+  48,
+  49,
+  50,
+  51,
+  55,
+  56,
+  59,
+  60,
+  61,
+  65,
+  66,
+  69,
+  71,
+  75,
+  78,
+  83
+ ],
+ "not_ready": {
+  "28": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Redact report schedule"
+  },
+  "39": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Index login redirect"
+  },
+  "45": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Reject metric endpoint"
+  },
+  "65": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Retry rate limiter"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  81,
+  18,
+  67
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "1": {
+   "title": "Expire backup job",
+   "token": "ack-ecyx5"
+  },
+  "12": {
+   "title": "Index invoice export",
+   "token": "ack-u8buc"
+  },
+  "17": {
+   "title": "Support invoice export",
+   "token": "ack-ymsfa"
+  },
+  "20": {
+   "title": "Support email digest",
+   "token": "ack-7hkyj"
+  },
+  "30": {
+   "title": "Batch search filter",
+   "token": "ack-jk5v7"
+  },
+  "37": {
+   "title": "Expire date picker",
+   "token": "ack-sxuv4"
+  },
+  "48": {
+   "title": "Validate date picker",
+   "token": "ack-7jq6t"
+  },
+  "49": {
+   "title": "Support metric endpoint",
+   "token": "ack-egshe"
+  },
+  "50": {
+   "title": "Add locale switch",
+   "token": "ack-dgj4h"
+  },
+  "51": {
+   "title": "Redact webhook retry",
+   "token": "ack-fvmgb"
+  },
+  "55": {
+   "title": "Export login redirect",
+   "token": "ack-pnnma"
+  },
+  "56": {
+   "title": "Index rate limiter",
+   "token": "ack-y6crb"
+  },
+  "59": {
+   "title": "Batch role mapping",
+   "token": "ack-72cqc"
+  },
+  "60": {
+   "title": "Import cache warmup",
+   "token": "ack-469je"
+  },
+  "61": {
+   "title": "Export session timeout",
+   "token": "ack-7hb7r"
+  },
+  "66": {
+   "title": "Paginate rate limiter",
+   "token": "ack-kv5my"
+  },
+  "69": {
+   "title": "Import config loader",
+   "token": "ack-24xgm"
+  },
+  "71": {
+   "title": "Reject audit log",
+   "token": "ack-yzbhs"
+  },
+  "75": {
+   "title": "Index cache warmup",
+   "token": "ack-f2xnx"
+  },
+  "78": {
+   "title": "Document session timeout",
+   "token": "ack-hp4tx"
+  },
+  "8": {
+   "title": "Index backup job",
+   "token": "ack-84m6r"
+  },
+  "83": {
+   "title": "Redact password reset",
+   "token": "ack-wmhdm"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}
