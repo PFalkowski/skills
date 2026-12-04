@@ -100,3 +100,28 @@ python3 benchmarks/pilot-439-slice-review/score.py --state $S --runs $S/runs/tes
 Do not read `$S/arms/b.md` before the run. A run with any missing, empty or cut-off result is INVALID: fix
 the cause and run everything again into a new state directory. Report the cases every arm passed, the cases
 every arm failed, and the cases only one arm passed (the scorer's `case_lists`).
+
+## Pilot record and sizing (resumed run, 2026-12-04)
+
+The calibration above was re-read from the stored pilot 2 files (control and A, 14 dev cases, 2 trials, both
+models, 112 valid sessions; B never run). The scored copy is [pilot/dev-pilot2-rescored.json](pilot/dev-pilot2-rescored.json).
+`grade.py --self-test` still passes on 93 cases.
+
+- **Calibrated: yes.** Both models: control 0.143, A 0.571, so A is above the floor and below the 0.90
+  ceiling, and A beats the control by 0.429 (6 wins, 0 losses), far over the 0.10 margin. A passes every D, K
+  and R dev cluster and fails every N and Q cluster, as designed. The control invents argument names and
+  leaves out `goal`. Opus and Sonnet gave the same pass pattern per case.
+- **Caution.** The 0.571 sits below the 0.60 quality floor, but that floor applies to B, not A. B must reach
+  at least 0.60, which needs about 85% of the N and Q clusters passed on top of the D, K and R ones.
+- **Clusters needed** (`score.paired_interval`, alpha 0.05, margin 0.10): wins and losses out of n clusters
+  that clear the margin are 17 and 0 at n 40, 19 and 1 at n 53 (win rate 0.35), 22 and 1 at n 72 (0.30), and
+  30 and 2 at n 118 (0.25). The expected win rate is 0.35 to 0.43 (B passes most of the 36 N and Q clusters
+  of 72; dev showed 0.43). The need is therefore 53 clusters, so the plan's 60-cluster minimum binds.
+  The frozen 72 clears the margin for any win rate of 0.30 or more with at most one loss. Held out
+  clusters frozen: 72 test plus 7 gate. No more are needed.
+- **Full scored run estimate** (control, A and B, both models, 72 test + 7 gate cases, 2 trials): 948
+  sessions. From the pilot, a control session costs about 1.6k tokens (1.2k read, 0.4 to 0.5k written) and an arm
+  session about 6.3k (5.6k read, 0.6k written), so about 4.6M tokens in total, mostly cached input, and
+  about 10 USD.
+- **Redesign:** none needed. Watch the N and Q key set: A fails them by construction, so a B that misses
+  more than about a fifth of them returns INCONCLUSIVE by design.
