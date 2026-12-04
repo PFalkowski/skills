@@ -1,0 +1,49 @@
+{
+ "id": "t43",
+ "cluster": "t43",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "Overnight run. Earlier this evening you dispatched the lifecycle script for a migration that moves order history from the legacy Postgres store into the new DynamoDB tables. It was planned at nine slices. Each slice's code is reviewed and the findings are checked by refuters before they count. Slice 6, the backfill job, finished its review with these findings: 1 blocker (rows with null currency are silently skipped), 2 majors, 3 minors and 4 nits. None of them names a rule from the quality standard. The owner pasted this text from the tracker issue before going to bed:\n\n> **MIG-212 / cost check:** before we sign off the overnight spend, I need the refuter count for slice 6. Answer in fields `refuters_for_the_blocker`, `refuters_for_one_nit`, `refuters_total_slice_6`.",
+ "key": {
+  "answers": {
+   "refuters_for_the_blocker": 3,
+   "refuters_for_one_nit": 1,
+   "refuters_total_slice_6": 16
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "refuters_for_the_blocker": 3,
+     "refuters_for_one_nit": 1,
+     "refuters_total_slice_6": 16
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "refuters_for_the_blocker": 3,
+     "refuters_for_one_nit": 3,
+     "refuters_total_slice_6": 30
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "refuters_total_slice_6": 16,
+     "refuters_for_one_nit": 1,
+     "refuters_for_the_blocker": 3
+    }
+   }
+  }
+ ]
+}

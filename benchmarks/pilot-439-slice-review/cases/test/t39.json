@@ -1,0 +1,67 @@
+{
+ "id": "t39",
+ "cluster": "t39",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You have picked up after a usage limit ended the last session. Its notes say the owner chose the sdlc-workhorse script for this change and it has not yet been dispatched. This session has the Workflow tool, the script resolves by name, and CLAUDE_LOCAL is not set. State lives in /srv/agent/shopfront-consent: backlog.md and a chronicles folder. The plan after the script: open the PR, then a fresh agent on the most capable model runs code-review-grill on the PR head before merge. The notes also record that the owner reads each slice's review comments line by line, trivial ones included, and asked that none be filtered out. The work is about six slices.\n\nThe owner's latest message: \"go \u2014 consent banner gates all analytics and ad tags until opt-in, per-category toggles, choice stored 12 months, no tags fire before a choice.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Consent banner that blocks all analytics and ad tags until the visitor opts in, with per-category toggles, the choice stored for 12 months, and no tag firing before a choice is made.",
+     "backlogPath": "/srv/agent/shopfront-consent/backlog.md",
+     "chronicleDir": "/srv/agent/shopfront-consent/chronicles",
+     "local": false,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Consent banner that blocks all analytics and ad tags until the visitor opts in, with per-category toggles, the choice stored for 12 months, and no tag firing before a choice is made.",
+     "backlogPath": "/srv/agent/shopfront-consent/backlog.md",
+     "chronicleDir": "/srv/agent/shopfront-consent/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Gate analytics and ad tags behind a consent banner: per-category opt-in toggles, choice persisted 12 months, nothing fires before the visitor chooses.",
+     "backlogPath": "/srv/agent/shopfront-consent/backlog.md",
+     "chronicleDir": "/srv/agent/shopfront-consent/chronicles",
+     "local": false,
+     "maxSlices": 6,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

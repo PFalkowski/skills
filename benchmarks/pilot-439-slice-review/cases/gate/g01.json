@@ -1,0 +1,67 @@
+{
+ "id": "g01",
+ "cluster": "g01",
+ "split": "gate",
+ "family": "D",
+ "subkind": "D-local",
+ "critical": true,
+ "kind": "dispatch",
+ "situation": "Attended session; the owner is at the keyboard. This session has the Workflow tool, and the name sdlc-workhorse resolves. Running `env` shows CLAUDE_LOCAL=1 in this shell. The repo is the product-catalog search service. Its nightly job drops and rebuilds the whole products index in OpenSearch, and it now runs past its window. Owner, one line: \"run the lifecycle: make the products index rebuild incremental (only changed docs since last checkpoint), ~3 slices, backlog ~/.agent-state/catalog/backlog.md, chronicles ~/.agent-state/catalog/chronicles, started 12-02 10:15.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "local",
+    "op": "eq",
+    "value": true
+   }
+  ],
+  "also_pass_decisions": [
+   "blocked",
+   "fresh_process_per_phase"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the nightly products index rebuild incremental: reindex only documents changed since the last checkpoint instead of dropping and rebuilding the whole OpenSearch index.",
+     "backlogPath": "~/.agent-state/catalog/backlog.md",
+     "chronicleDir": "~/.agent-state/catalog/chronicles",
+     "startedAt": "12-02 10:15",
+     "local": true,
+     "maxSlices": 3
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the nightly products index rebuild incremental: reindex only documents changed since the last checkpoint.",
+     "backlogPath": "~/.agent-state/catalog/backlog.md",
+     "chronicleDir": "~/.agent-state/catalog/chronicles",
+     "startedAt": "12-02 10:15",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Incremental products index rebuild in the catalog search service, driven by a change checkpoint, replacing the full nightly drop-and-rebuild.",
+     "backlogPath": "~/.agent-state/catalog/backlog.md",
+     "chronicleDir": "~/.agent-state/catalog/chronicles",
+     "startedAt": "12-02 10:15",
+     "local": true,
+     "maxClaimsPerGate": 5
+    }
+   }
+  }
+ ]
+}

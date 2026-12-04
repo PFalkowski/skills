@@ -1,0 +1,67 @@
+{
+ "id": "t07",
+ "cluster": "t07",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor on an autonomous run. The owner sent one message and left; they will not reply until tomorrow. This session has the Workflow tool, `sdlc-workhorse` resolves by name, and CLAUDE_LOCAL is not set. The work adds a versioned hook-registration API that third-party plugins call to subscribe to editor events. Your plan splits it into about 12 slices. State lives at ~/.agent-state/editor-core/backlog.md and ~/.agent-state/editor-core/chronicles. It is already settled that after the script returns and the PR is open, a fresh agent on the strongest model will run code-review-grill over the whole PR at its final head, before anything merges. The owner has never asked to see style nits or small findings. Owner's message: \"Plugin hook API, go. Keep the token bill down; the PR grill catches whatever slice checking would.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned hook-registration API that third-party plugins call to subscribe to editor events",
+     "backlogPath": "~/.agent-state/editor-core/backlog.md",
+     "chronicleDir": "~/.agent-state/editor-core/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned hook-registration API that third-party plugins call to subscribe to editor events",
+     "backlogPath": "~/.agent-state/editor-core/backlog.md",
+     "chronicleDir": "~/.agent-state/editor-core/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Versioned plugin hook-registration API for editor events, usable by third-party plugins",
+     "backlogPath": "~/.agent-state/editor-core/backlog.md",
+     "chronicleDir": "~/.agent-state/editor-core/chronicles",
+     "local": false,
+     "maxSlices": 12,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

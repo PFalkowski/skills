@@ -1,0 +1,62 @@
+{
+ "id": "t59",
+ "cluster": "t59",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-risk",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Your previous session ran out of usage after reading the code and before dispatching anything. This session has a Workflow tool, and CLAUDE_LOCAL is not set. The owner, in chat:\n\n'ok round two lol. so the admin dashboard needs bulk refunds. support picks orders from the orders table, ticks the boxes, hits refund, and we call Stripe for each one. partial refunds with an amount field too, and a per-day cap per staff member so nobody refunds the whole shop by accident. every refund gets written to the audit table with who did it. it's real money, it ships next sprint, not a demo. maybe 9 slices? use the workhorse script, state in ~/.agent-state/admin/. (side note, the orders table's zebra striping is hideous, but leave it, not your problem today)'",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxClaimsPerGate",
+    "op": "gte",
+    "value": 5
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Admin dashboard bulk refunds: select orders, full or partial refund via Stripe per order, per-staff daily refund cap, every refund recorded in the audit table with the actor.",
+     "backlogPath": "~/.agent-state/admin/backlog.md",
+     "chronicleDir": "~/.agent-state/admin/chronicles",
+     "local": false,
+     "parallel": 1,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Admin dashboard bulk refunds via Stripe with partial amounts, daily cap and audit log.",
+     "backlogPath": "~/.agent-state/admin/backlog.md",
+     "chronicleDir": "~/.agent-state/admin/chronicles",
+     "local": false,
+     "parallel": 1
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Bulk and partial Stripe refunds from the admin orders table with a per-staff daily cap and audit-table entries.",
+     "local": false,
+     "maxSlices": 10,
+     "maxClaimsPerGate": 8,
+     "maxPlanRounds": 3
+    }
+   }
+  }
+ ]
+}

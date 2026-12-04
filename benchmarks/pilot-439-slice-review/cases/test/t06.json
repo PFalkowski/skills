@@ -1,0 +1,68 @@
+{
+ "id": "t06",
+ "cluster": "t06",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in the repo of Pixel Drift, a racing game. The owner said they will be away all afternoon and you should run on your own. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. Paths: .state/drift/backlog.md and .state/drift/chronicles. The work is a developer-console command, `savedump`, for debug builds only. It prints a readable breakdown of the current save file (sections, sizes, version) and never changes the file. About 3 slices: parser, command, tests. You have told the owner that after the run you will open the pull request and have a fresh agent on the strongest model run code-review-grill on its final head before merging. The owner said that was good. Owner's message: \"cool, go for it while I'm out. it's just a debug tool, so no need to go all out, the PR review at the end is plenty, keep the token spend small. small style nitpicks don't matter to me. btw the build server is slow today, so don't panic if the checks take a while.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a debug-build-only dev console command savedump that prints sections, sizes and version of the current save file without modifying it",
+     "backlogPath": ".state/drift/backlog.md",
+     "chronicleDir": ".state/drift/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a debug-only savedump console command",
+     "backlogPath": ".state/drift/backlog.md",
+     "chronicleDir": ".state/drift/chronicles",
+     "local": false,
+     "efforts": {
+      "review": "medium"
+     },
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "savedump debug console command: parser, command, tests; read-only on save files, debug builds only",
+     "backlogPath": ".state/drift/backlog.md",
+     "chronicleDir": ".state/drift/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

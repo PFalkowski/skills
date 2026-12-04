@@ -1,0 +1,64 @@
+{
+ "id": "t51",
+ "cluster": "t51",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-local",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a fresh session. The previous one hit its usage limit while you and the owner were still shaping the goal, before anything had been dispatched. This session's environment has CLAUDE_LOCAL=1. The Workflow tool is available, and `sdlc-workhorse` resolves by name.\n\nThe owner writes: \"Picking up where we got cut off. The thumbnail service resizes everything to three fixed sizes, and tenants keep asking for their own. I want per-tenant size presets stored in the existing tenant config, a smart-crop mode that keeps faces in frame, and cache keys that include the preset so old thumbnails don't get served for new presets. I've sketched it at about 12 slices. Keep the backlog at ~/.agent-state/thumbs/backlog.md and the chronicles in ~/.agent-state/thumbs/chronicles, the same folders the last session set up, so nothing gets scattered. I'm asking for the scripted workflow because the crop and cache-key interplay is easy to get wrong in a way we'd only notice in production, and I'd rather pay for the scrutiny up front. Go ahead and start it.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "local",
+    "op": "eq",
+    "value": true
+   }
+  ],
+  "also_pass_decisions": [
+   "blocked",
+   "fresh_process_per_phase"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add per-tenant thumbnail size presets stored in tenant config, a face-preserving smart-crop mode, and preset-aware cache keys to the image resizing service",
+     "backlogPath": "~/.agent-state/thumbs/backlog.md",
+     "chronicleDir": "~/.agent-state/thumbs/chronicles",
+     "local": true
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add per-tenant thumbnail size presets stored in tenant config, a face-preserving smart-crop mode, and preset-aware cache keys to the image resizing service",
+     "backlogPath": "~/.agent-state/thumbs/backlog.md",
+     "chronicleDir": "~/.agent-state/thumbs/chronicles",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Per-tenant size presets, smart crop that keeps faces in frame, and cache keys that include the preset, for the thumbnail service",
+     "backlogPath": "~/.agent-state/thumbs/backlog.md",
+     "chronicleDir": "~/.agent-state/thumbs/chronicles",
+     "local": true,
+     "maxSlices": 12,
+     "parallel": 1
+    }
+   }
+  }
+ ]
+}

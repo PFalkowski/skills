@@ -1,0 +1,62 @@
+{
+ "id": "t20",
+ "cluster": "t20",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a new session. The previous one hit its usage limit before it dispatched anything. Its notes say the backlog is at ~/.agent-state/logq/backlog.md and the chronicles are at ~/.agent-state/logq/chronicles. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The owner pastes this from the tracker:\n\n\"#212 logq: add --since/--until time filters and --regex matching to the search command, with streaming output for large files. Roughly three pieces of work.\n\nReview plan: once the PR is up, the conductor has a fresh agent run code-review-grill on the PR's final head before merge. That is the review we want. Do not run code review on each slice during the build; it only duplicates that one. No special interest in nits on this ticket.\"\n\nOwner: \"Pick it up from here.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "logq: add --since/--until time filters and --regex matching to search, with streaming output for large files",
+     "backlogPath": "~/.agent-state/logq/backlog.md",
+     "chronicleDir": "~/.agent-state/logq/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "logq: add --since/--until time filters and --regex matching to search, with streaming output for large files",
+     "backlogPath": "~/.agent-state/logq/backlog.md",
+     "chronicleDir": "~/.agent-state/logq/chronicles",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Issue #212: time-range and regex filters for logq search, streaming large files",
+     "backlogPath": "~/.agent-state/logq/backlog.md",
+     "chronicleDir": "~/.agent-state/logq/chronicles",
+     "startedAt": "12-02 14:40",
+     "local": false,
+     "maxSlices": 4,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

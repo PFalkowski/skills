@@ -1,0 +1,66 @@
+{
+ "id": "t42",
+ "cluster": "t42",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You start fresh after the previous session ran out of usage. Its notes say the following. The owner wants this change run through the sdlc-workhorse script, which has not been dispatched yet. This session has the Workflow tool, the script resolves by name, and CLAUDE_LOCAL is not set. The backlog is /var/agent/catalog-search/backlog.md and chronicles go in /var/agent/catalog-search/chronicles. Once the PR exists, a fresh agent on the most capable model will run code-review-grill on its final head before merge. The owner told that session they comb through every comment each slice's review raises, cosmetic ones included, and want them all to reach the PR. It is about three slices.\n\nOwner, just now: \"run it: rebuild the product search index into a new alias and swap atomically, zero downtime.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rebuild the product search index into a new index behind a fresh alias and swap the alias atomically, with zero search downtime.",
+     "backlogPath": "/var/agent/catalog-search/backlog.md",
+     "chronicleDir": "/var/agent/catalog-search/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rebuild the product search index into a new index behind a fresh alias and swap the alias atomically, with zero search downtime.",
+     "backlogPath": "/var/agent/catalog-search/backlog.md",
+     "chronicleDir": "/var/agent/catalog-search/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Zero-downtime product search reindex: build into a new index, then atomically swap the alias.",
+     "backlogPath": "/var/agent/catalog-search/backlog.md",
+     "chronicleDir": "/var/agent/catalog-search/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}
