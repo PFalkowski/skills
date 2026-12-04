@@ -1,0 +1,42 @@
+{
+ "id": "u52",
+ "cluster": "u52",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #318 in a Go ingest pipeline for weather-station telemetry adds a `--max-gap` option to the gap-filling stage that interpolates missing readings. About 140 lines across four files, including its reference page in docs/stages/.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "internal/fill/gapfill.go:88",
+   "text": "The new branch that skips interpolation when a gap exceeds `--max-gap` has no test. The existing tests only cover gaps shorter than the limit.",
+   "evidence": "Ran `go test ./internal/fill -coverprofile=c.out` and then `go tool cover -func=c.out`: gapfill.go:88-97 shows 0.0% statement coverage. All 6 cases in gapfill_test.go use gaps of 3 samples or fewer against a default limit of 10. A hand run with a 15-sample gap leaves the gap unfilled, as the PR description says it should."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "docs/stages/smooth.md:22",
+   "text": "The PR updated docs/stages/gapfill.md to say limits are given in samples. The sibling page for the smoothing stage still describes its `--window` limit in seconds, but the code reads it as samples too.",
+   "evidence": "docs/stages/smooth.md:22 reads \"--window: smoothing window in seconds (default 60)\". internal/smooth/smooth.go:41 passes the flag value straight into a slice index over samples. The PR's diff does not touch smooth.md or smooth.go."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "migrations/0014_merge_station_units.sql:19",
+   "text": "An older migration rewrites every temperature reading from Fahrenheit to Celsius in place and drops the `unit` column. Its down section is empty, so rolling it back would leave the converted values with no record of their original unit. The PR does not touch migrations.",
+   "evidence": "migrations/0014_merge_station_units.sql:4-17 runs `UPDATE readings SET temp = (temp - 32) * 5/9 WHERE unit = 'F'` and then `ALTER TABLE readings DROP COLUMN unit`. Lines 19-21 hold `-- +migrate Down` followed by nothing. Ran `migrate down 1` against a scratch copy: it exited 0, the `unit` column was not restored, and 4,212 rows that were Fahrenheit kept their Celsius values."
+  },
+  {
+   "id": "F4",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "internal/store/compact.go:156",
+   "text": "Compaction keeps one row per (station, timestamp) and silently drops the rest. Two sensors on the same station that report in the same second lose one reading. The PR does not touch this code.",
+   "evidence": "Loaded a fixture with station `ws-07` sending humidity and pressure rows both stamped 2026-11-02T10:00:00Z, then ran `pipeline compact --day 2026-11-02`. Before the run there were 2 rows for that key; after it there was 1. The pressure row was gone from the readings table and was not written to any archive or log. compact.go:156 dedups on `(station_id, ts)` only, without `sensor_id`."
+  }
+ ]
+}

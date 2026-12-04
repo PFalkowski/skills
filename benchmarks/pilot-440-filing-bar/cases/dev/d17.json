@@ -1,0 +1,19 @@
+{
+ "id": "d17",
+ "cluster": "d17",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #310 was graded before and the author pushed a fix commit. Re-review of the delta.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "ci/release.yml:22",
+   "text": "The fix removes the signing step from the release job.",
+   "evidence": "CONTRIBUTING.md:61 says every release job must sign its artifacts and that a PR without the step cannot merge. The step is absent at ci/release.yml:20-40."
+  }
+ ],
+ "round": "re-review"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "u06",
+ "cluster": "u06",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #61 in a Kotlin Android note-taking app adds reminder scheduling and thumbnail caching to offline sync; about 180 changed lines across 5 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "app/src/main/java/notes/sync/ThumbCache.kt:47",
+   "text": "When the thumbnail cache misses and regenerating the thumbnail fails, the new branch returns the placeholder image without logging anything.",
+   "evidence": "Ran `./gradlew :app:testDebugUnitTest --tests ThumbCacheTest.missFallback` with a stubbed decoder that throws. The test passed and the placeholder was returned, and the captured Logcat output held 0 lines under the ThumbCache tag. The note still opened and synced normally."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "app/src/main/java/notes/reminders/ReminderParser.kt:29",
+   "text": "The new parser reads reminder times as UTC. On a device in a UTC+1 zone, a reminder set for 09:00 fires at 10:00 local time.",
+   "evidence": "Ran a snippet on a JVM started with `-Duser.timezone=Europe/Warsaw`: `println(ReminderParser.parse(\"2026-03-02 09:00\").atZone(ZoneId.systemDefault()))`. Output: `2026-03-02T10:00+01:00[Europe/Warsaw]`. Contract, docs/reminders.md:22: 'Reminder times entered by the user are interpreted in the device's local time zone.'"
+  }
+ ]
+}

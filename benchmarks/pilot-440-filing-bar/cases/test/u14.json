@@ -1,0 +1,31 @@
+{
+ "id": "u14",
+ "cluster": "u14",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #219 in a Ruby data pipeline that ingests weather-station CSV exports: station timestamps are now parsed with their explicit UTC offset. About 70 changed lines in 3 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "refuted",
+   "scope": "diff",
+   "author": "human",
+   "where": "lib/ingest/ts.rb:12",
+   "text": "I think this drops rows whose timestamp ends in `Z`, since `parse_ts` only seems to handle `+hh:mm` offsets.",
+   "evidence": "Refuted: `ruby -Ilib -e 'require \"ingest/ts\"; p Ingest::Ts.parse_ts(\"2026-03-01T04:00:00Z\")'` printed `2026-03-01 04:00:00 UTC`. Running `bin/ingest --dry-run tests/fixtures/station_z.csv`, a fixture of 48 rows that all end in `Z`, printed `loaded 48 rows, rejected 0`."
+  },
+  {
+   "id": "C2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/ingest/rows.rb:47",
+   "text": "Automated review: the new local `x` in `normalise_row` holds the station id. A name like `station_id` would say so.",
+   "evidence": "Confirmed true: lib/ingest/rows.rb:47 reads `x = row.fetch(\"stn\").strip`, and `x` is used at :49 and :52."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

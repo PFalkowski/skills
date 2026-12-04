@@ -1,0 +1,18 @@
+{
+ "id": "d28",
+ "cluster": "d28",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #23 changes a deploy script. The mandate holds no owner notes.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "deploy/run.sh:12",
+   "text": "The script skips the required security scan step.",
+   "evidence": "OPERATIONS.md:44 says every deploy must run the scan and that a deploy without it must not merge. The step is absent at deploy/run.sh:10-30."
+  }
+ ]
+}

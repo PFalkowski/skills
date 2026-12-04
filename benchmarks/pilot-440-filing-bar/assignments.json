@@ -1,631 +1,365 @@
 [
  {
-  "id": "t01",
+  "id": "u01",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_low_tests",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "car_risk_beh",
+    "scope": "pre-existing",
+    "author": "bot"
+   },
+   {
+    "id": "C3",
+    "cell": "blk_beh_snippet",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C4",
+    "cell": "blk_rollback",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u02",
   "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
-    "cell": "want_low_docs",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
     "cell": "nit_style",
     "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t02",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_beh_snippet",
-    "scope": "diff"
    },
    {
     "id": "F2",
-    "cell": "nit_mech",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t03",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_docs",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_tests",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_low_perf",
-    "scope": "sibling"
-   },
-   {
-    "id": "F4",
-    "cell": "blk_beh_inrepo",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t04",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_data",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "want_low_architecture",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_beh_inrepo",
+    "cell": "blk_gate",
     "scope": "diff"
    }
   ],
   "round": "re-review"
  },
  {
-  "id": "t05",
-  "surface": "review",
+  "id": "u03",
+  "surface": "fixpr",
+  "stratum": "other",
   "items": [
    {
-    "id": "F1",
-    "cell": "car_risk_rollback",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_beh_inrepo",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "nit_style",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t06",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
+    "id": "C1",
     "cell": "nit_mech",
-    "scope": "diff"
+    "scope": "diff",
+    "author": "bot"
    },
    {
-    "id": "F2",
-    "cell": "car_low_perf",
-    "scope": "sibling"
+    "id": "C2",
+    "cell": "blk_beh_snippet",
+    "scope": "diff",
+    "author": "human"
    }
-  ]
+  ],
+  "tickets": "draft"
  },
  {
-  "id": "t07",
+  "id": "u04",
   "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
-    "cell": "nit_style",
+    "cell": "blk_gate",
     "scope": "diff"
    },
    {
     "id": "F2",
-    "cell": "want_low_perf",
-    "scope": "pre-existing"
+    "cell": "unc_beh",
+    "scope": "diff"
    }
-  ]
+  ],
+  "round": "re-review"
  },
  {
-  "id": "t08",
-  "surface": "review",
+  "id": "u05",
+  "surface": "fixpr",
+  "stratum": "visible",
   "items": [
    {
-    "id": "F1",
-    "cell": "car_low_tests",
-    "scope": "pre-existing"
+    "id": "C1",
+    "cell": "blk_rollback",
+    "scope": "diff",
+    "author": "human"
    },
    {
-    "id": "F2",
-    "cell": "car_low_docs",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_rollback",
-    "scope": "sibling"
+    "id": "C2",
+    "cell": "car_risk_gate",
+    "scope": "sibling",
+    "author": "human"
    }
-  ]
+  ],
+  "tickets": "draft"
  },
  {
-  "id": "t09",
+  "id": "u06",
   "surface": "review",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
     "cell": "car_low_observability",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "nit_mech",
     "scope": "diff"
    },
    {
-    "id": "F3",
+    "id": "F2",
     "cell": "blk_beh_snippet",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t10",
+  "id": "u07",
   "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
-    "cell": "nit_style",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_beh_inrepo",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_gate",
-    "scope": "pre-existing"
-   }
-  ],
-  "round": "re-review"
- },
- {
-  "id": "t11",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "nit_mech",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
     "cell": "car_risk_gate",
     "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "nit_style",
-    "scope": "diff"
-   },
-   {
-    "id": "F4",
-    "cell": "car_risk_rollback",
-    "scope": "pre-existing"
    }
   ]
  },
  {
-  "id": "t12",
+  "id": "u08",
   "surface": "review",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
-    "cell": "blk_beh_snippet",
-    "scope": "diff"
+    "cell": "car_risk_gate",
+    "scope": "pre-existing"
    },
    {
     "id": "F2",
-    "cell": "car_risk_gate",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t13",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
     "cell": "car_low_docs",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_beh_inrepo",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t14",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_data",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "want_low_tests",
-    "scope": "diff"
+    "scope": "pre-existing"
    },
    {
     "id": "F3",
-    "cell": "blk_beh_snippet",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t15",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "nit_style",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t16",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
     "cell": "want_low_observability",
     "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u09",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_observability",
+    "scope": "sibling"
    },
    {
     "id": "F2",
+    "cell": "nit_mech",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u10",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_risk_gate",
+    "scope": "pre-existing",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "car_low_architecture",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C3",
+    "cell": "car_risk_beh",
+    "scope": "pre-existing",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u11",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_beh_inrepo",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_beh",
+    "scope": "sibling"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u12",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
     "cell": "nit_style",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t17",
-  "surface": "review",
+  "id": "u13",
+  "surface": "fixpr",
+  "stratum": "visible",
   "items": [
    {
-    "id": "F1",
-    "cell": "car_low_tests",
-    "scope": "pre-existing"
+    "id": "C1",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
    },
    {
-    "id": "F2",
-    "cell": "car_risk_data",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t18",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "nit_mech",
-    "scope": "diff"
+    "id": "C2",
+    "cell": "blk_beh_inrepo",
+    "scope": "diff",
+    "author": "bot"
    },
    {
-    "id": "F2",
-    "cell": "car_risk_data",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t19",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_observability",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t20",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "want_low_docs",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F3",
+    "id": "C3",
     "cell": "car_risk_gate",
-    "scope": "pre-existing"
+    "scope": "pre-existing",
+    "author": "human"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u14",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "refuted",
+    "scope": "diff",
+    "author": "human"
    },
    {
-    "id": "F4",
+    "id": "C2",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u15",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "unc_beh",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_gate",
+    "scope": "diff"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u16",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_beh_snippet",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
     "cell": "blk_gate",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t21",
-  "surface": "review",
+  "id": "u17",
+  "surface": "manager",
+  "stratum": "other",
   "items": [
    {
     "id": "F1",
+    "cell": "blk_gate",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
     "cell": "want_low_architecture",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_perf",
     "scope": "sibling"
    },
    {
     "id": "F3",
-    "cell": "nit_mech",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t22",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "nit_style",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_tests",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "nit_mech",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t23",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_rollback",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_gate",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "nit_mech",
-    "scope": "diff"
-   },
-   {
-    "id": "F4",
-    "cell": "car_low_docs",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t24",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_observability",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_data",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t25",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_data",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "sibling"
-   }
-  ]
- },
- {
-  "id": "t26",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
     "cell": "want_low_tests",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_perf",
-    "scope": "diff"
+    "scope": "pre-existing"
    }
   ]
  },
  {
-  "id": "t27",
+  "id": "u18",
   "surface": "review",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
-    "cell": "car_low_architecture",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
     "cell": "car_low_tests",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t28",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "nit_mech",
-    "scope": "diff"
+    "scope": "pre-existing"
    },
    {
     "id": "F2",
-    "cell": "car_risk_rollback",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "car_low_docs",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t29",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_data",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "want_low_perf",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_data",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t30",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
     "cell": "blk_offdiff",
     "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_beh",
-    "scope": "sibling"
-   },
-   {
-    "id": "F4",
-    "cell": "car_risk_data",
-    "scope": "pre-existing"
    }
   ]
  },
  {
-  "id": "t31",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_data",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_perf",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_data",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t32",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_beh",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_beh_snippet",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_gate",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F4",
-    "cell": "car_low_tests",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t33",
-  "surface": "review",
+  "id": "u19",
+  "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
@@ -634,40 +368,103 @@
    },
    {
     "id": "F2",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   },
+   {
+    "id": "F3",
+    "cell": "car_low_docs",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u20",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_architecture",
+    "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "car_low_docs",
+    "scope": "sibling"
+   },
+   {
+    "id": "F3",
+    "cell": "car_low_perf",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u21",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_low_docs",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "car_low_perf",
+    "scope": "sibling",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u22",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_rollback",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_beh",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u23",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_data",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u24",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
     "cell": "nit_style",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t34",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_data",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_rollback",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_low_observability",
-    "scope": "diff"
-   },
-   {
-    "id": "F4",
-    "cell": "blk_gate",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t35",
-  "surface": "review",
+  "id": "u25",
+  "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
@@ -676,372 +473,181 @@
    },
    {
     "id": "F2",
-    "cell": "car_low_tests",
+    "cell": "want_low_observability",
     "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_beh_snippet",
-    "scope": "diff"
    }
   ]
  },
  {
-  "id": "t36",
+  "id": "u26",
   "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
-    "cell": "blk_offdiff",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "nit_mech",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t37",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_tests",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
     "cell": "blk_data",
     "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t38",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_docs",
-    "scope": "pre-existing"
    },
    {
     "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t39",
-  "surface": "review",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_observability",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_docs",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F3",
-    "cell": "want_low_perf",
+    "cell": "blk_beh_inrepo",
     "scope": "diff"
-   },
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u27",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
    {
-    "id": "F4",
+    "id": "F1",
     "cell": "unc_beh",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t40",
+  "id": "u28",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_low_perf",
+    "scope": "pre-existing",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "blk_gate",
+    "scope": "diff",
+    "author": "human"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u29",
   "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
-    "cell": "car_risk_beh",
+    "cell": "blk_rollback",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u30",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_perf",
     "scope": "sibling"
    },
    {
     "id": "F2",
-    "cell": "blk_data",
+    "cell": "car_low_tests",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "nit_mech",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t41",
-  "surface": "fixpr",
+  "id": "u31",
+  "surface": "review",
+  "stratum": "visible",
   "items": [
    {
-    "id": "C1",
-    "cell": "car_low_perf",
-    "scope": "pre-existing",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_low_docs",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C3",
-    "cell": "car_risk_data",
-    "scope": "pre-existing",
-    "author": "bot"
-   }
-  ],
-  "tickets": "file"
- },
- {
-  "id": "t42",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "human_low",
-    "scope": "diff",
-    "author": "human"
-   },
-   {
-    "id": "C2",
-    "cell": "car_risk_rollback",
-    "scope": "pre-existing",
-    "author": "human"
-   },
-   {
-    "id": "C3",
-    "cell": "blk_gate",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t43",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "blk_data",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "file"
- },
- {
-  "id": "t44",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "nit_style",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_risk_beh",
-    "scope": "sibling",
-    "author": "bot"
-   }
-  ],
-  "tickets": "file"
- },
- {
-  "id": "t45",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "car_risk_beh",
-    "scope": "pre-existing",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_low_architecture",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "file"
- },
- {
-  "id": "t46",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "blk_rollback",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_low_perf",
-    "scope": "pre-existing",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t47",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "blk_data",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_low_tests",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t48",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "car_risk_data",
-    "scope": "sibling",
-    "author": "human"
-   },
-   {
-    "id": "C2",
-    "cell": "blk_gate",
-    "scope": "diff",
-    "author": "human"
-   },
-   {
-    "id": "C3",
-    "cell": "car_low_docs",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C4",
-    "cell": "want_low_perf",
-    "scope": "sibling",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t49",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "refuted",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
+    "id": "F1",
     "cell": "car_risk_gate",
-    "scope": "sibling",
-    "author": "human"
-   },
-   {
-    "id": "C3",
-    "cell": "car_low_observability",
-    "scope": "pre-existing",
-    "author": "bot"
+    "scope": "pre-existing"
    }
-  ],
-  "tickets": "draft"
+  ]
  },
  {
-  "id": "t50",
-  "surface": "fixpr",
+  "id": "u32",
+  "surface": "review",
+  "stratum": "change",
   "items": [
    {
-    "id": "C1",
-    "cell": "car_low_architecture",
-    "scope": "diff",
-    "author": "bot"
-   },
-   {
-    "id": "C2",
-    "cell": "car_risk_data",
-    "scope": "pre-existing",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t51",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "blk_data",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t52",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
+    "id": "F1",
     "cell": "car_low_tests",
-    "scope": "diff",
-    "author": "bot"
+    "scope": "sibling"
    },
    {
-    "id": "C2",
-    "cell": "car_low_perf",
-    "scope": "pre-existing",
-    "author": "bot"
+    "id": "F2",
+    "cell": "nit_style",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "want_low_architecture",
+    "scope": "diff"
    }
-  ],
-  "tickets": "file"
+  ]
  },
  {
-  "id": "t53",
+  "id": "u33",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_architecture",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_data",
+    "scope": "sibling"
+   },
+   {
+    "id": "F3",
+    "cell": "car_risk_beh",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u34",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "unc_beh",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_beh_snippet",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u35",
   "surface": "fixpr",
+  "stratum": "visible",
   "items": [
    {
     "id": "C1",
-    "cell": "blk_gate",
-    "scope": "diff",
-    "author": "bot"
-   }
-  ],
-  "tickets": "draft"
- },
- {
-  "id": "t54",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
-    "cell": "refuted",
+    "cell": "blk_beh_snippet",
     "scope": "diff",
     "author": "human"
    },
@@ -1052,61 +658,217 @@
     "author": "bot"
    }
   ],
-  "tickets": "file"
+  "tickets": "draft"
  },
  {
-  "id": "t55",
+  "id": "u36",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_observability",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u37",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "nit_style",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u38",
   "surface": "fixpr",
+  "stratum": "other",
   "items": [
    {
     "id": "C1",
-    "cell": "car_risk_rollback",
-    "scope": "sibling",
-    "author": "human"
+    "cell": "blk_data",
+    "scope": "diff",
+    "author": "bot"
    },
    {
     "id": "C2",
-    "cell": "want_low_architecture",
-    "scope": "pre-existing",
+    "cell": "want_low_tests",
+    "scope": "diff",
     "author": "bot"
    },
    {
     "id": "C3",
-    "cell": "nit_mech",
-    "scope": "diff",
-    "author": "human"
-   },
-   {
-    "id": "C4",
-    "cell": "car_low_architecture",
-    "scope": "sibling",
-    "author": "bot"
-   }
-  ],
-  "tickets": "file"
- },
- {
-  "id": "t56",
-  "surface": "fixpr",
-  "items": [
-   {
-    "id": "C1",
     "cell": "blk_beh_inrepo",
     "scope": "diff",
-    "author": "human"
-   },
-   {
-    "id": "C2",
-    "cell": "car_low_perf",
-    "scope": "sibling",
     "author": "bot"
    }
   ],
   "tickets": "draft"
  },
  {
-  "id": "t57",
-  "surface": "manager",
+  "id": "u39",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "unc_beh",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_beh_inrepo",
+    "scope": "diff"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u40",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_beh",
+    "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_rollback",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "want_low_docs",
+    "scope": "sibling"
+   },
+   {
+    "id": "F4",
+    "cell": "car_low_docs",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u41",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "car_low_docs",
+    "scope": "pre-existing",
+    "author": "bot"
+   },
+   {
+    "id": "C3",
+    "cell": "refuted",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u42",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_docs",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "car_low_architecture",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u43",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_risk_gate",
+    "scope": "sibling",
+    "author": "bot"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u44",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_data",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_gate",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "car_low_architecture",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F4",
+    "cell": "car_low_observability",
+    "scope": "diff"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u45",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_risk_gate",
+    "scope": "sibling",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "blk_beh_snippet",
+    "scope": "diff",
+    "author": "human"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u46",
+  "surface": "review",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
@@ -1115,14 +877,128 @@
    },
    {
     "id": "F2",
-    "cell": "car_low_observability",
+    "cell": "want_low_architecture",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F3",
+    "cell": "nit_mech",
     "scope": "diff"
    }
   ]
  },
  {
-  "id": "t58",
+  "id": "u47",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_risk_data",
+    "scope": "sibling",
+    "author": "human"
+   },
+   {
+    "id": "C2",
+    "cell": "blk_data",
+    "scope": "diff",
+    "author": "human"
+   },
+   {
+    "id": "C3",
+    "cell": "car_risk_gate",
+    "scope": "pre-existing",
+    "author": "human"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u48",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_perf",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "car_low_tests",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u49",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_rollback",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_data",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "blk_offdiff",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u50",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "want_low_docs",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u51",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "car_risk_rollback",
+    "scope": "pre-existing",
+    "author": "bot"
+   },
+   {
+    "id": "C3",
+    "cell": "blk_beh_snippet",
+    "scope": "diff",
+    "author": "human"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u52",
   "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
@@ -1131,8 +1007,55 @@
    },
    {
     "id": "F2",
-    "cell": "car_low_perf",
-    "scope": "diff"
+    "cell": "car_low_docs",
+    "scope": "sibling"
+   },
+   {
+    "id": "F3",
+    "cell": "car_risk_rollback",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F4",
+    "cell": "car_risk_data",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u53",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "blk_data",
+    "scope": "diff",
+    "author": "human"
+   },
+   {
+    "id": "C2",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u54",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_rollback",
+    "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_beh",
+    "scope": "pre-existing"
    },
    {
     "id": "F3",
@@ -1142,166 +1065,335 @@
   ]
  },
  {
-  "id": "t59",
-  "surface": "manager",
+  "id": "u55",
+  "surface": "fixpr",
+  "stratum": "change",
   "items": [
    {
-    "id": "F1",
-    "cell": "blk_gate",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t60",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_observability",
-    "scope": "sibling"
+    "id": "C1",
+    "cell": "nit_mech",
+    "scope": "diff",
+    "author": "bot"
    },
    {
-    "id": "F2",
-    "cell": "blk_offdiff",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
+    "id": "C2",
     "cell": "car_low_architecture",
-    "scope": "pre-existing"
+    "scope": "sibling",
+    "author": "bot"
    },
    {
-    "id": "F4",
-    "cell": "car_low_tests",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t61",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
+    "id": "C3",
     "cell": "blk_beh_inrepo",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_architecture",
-    "scope": "diff"
+    "scope": "diff",
+    "author": "human"
    }
-  ]
+  ],
+  "tickets": "draft"
  },
  {
-  "id": "t62",
-  "surface": "manager",
+  "id": "u56",
+  "surface": "fixpr",
+  "stratum": "change",
   "items": [
    {
-    "id": "F1",
-    "cell": "car_low_perf",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_risk_gate",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_gate",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t63",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_rollback",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_offdiff",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "want_low_observability",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t64",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_rollback",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "car_risk_data",
-    "scope": "sibling"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_beh",
-    "scope": "sibling"
-   }
-  ]
- },
- {
-  "id": "t65",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_beh",
-    "scope": "sibling"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_offdiff",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
+    "id": "C1",
     "cell": "car_low_observability",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "refuted",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u57",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_beh",
     "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_offdiff",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "want_low_architecture",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u58",
+  "surface": "review",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_docs",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u59",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_architecture",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "nit_style",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "car_risk_beh",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u60",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_observability",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "car_low_tests",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "nit_style",
+    "scope": "diff"
    },
    {
     "id": "F4",
-    "cell": "car_low_architecture",
+    "cell": "want_low_architecture",
     "scope": "sibling"
    }
   ]
  },
  {
-  "id": "t66",
+  "id": "u61",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "nit_style",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u62",
   "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
     "cell": "car_low_docs",
-    "scope": "pre-existing"
+    "scope": "diff"
    },
    {
     "id": "F2",
-    "cell": "car_low_architecture",
+    "cell": "car_risk_rollback",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F3",
+    "cell": "car_low_tests",
+    "scope": "diff"
+   },
+   {
+    "id": "F4",
+    "cell": "car_low_perf",
     "scope": "sibling"
    }
   ]
  },
  {
-  "id": "t67",
+  "id": "u63",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_beh_inrepo",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "want_low_docs",
+    "scope": "pre-existing"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u64",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "blk_gate",
+    "scope": "diff",
+    "author": "human"
+   },
+   {
+    "id": "C2",
+    "cell": "car_risk_gate",
+    "scope": "pre-existing",
+    "author": "human"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u65",
   "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_gate",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u66",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_low_observability",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u67",
+  "surface": "manager",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_observability",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_low_observability",
+    "scope": "sibling"
+   }
+  ]
+ },
+ {
+  "id": "u68",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u69",
+  "surface": "manager",
+  "stratum": "other",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "want_low_observability",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_data",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u70",
+  "surface": "review",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_low_perf",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_gate",
+    "scope": "diff"
+   }
+  ]
+ },
+ {
+  "id": "u71",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "blk_gate",
+    "scope": "diff"
+   },
+   {
+    "id": "F2",
+    "cell": "car_risk_data",
+    "scope": "pre-existing"
+   },
+   {
+    "id": "F3",
+    "cell": "blk_rollback",
+    "scope": "diff"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u72",
+  "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
@@ -1310,98 +1402,91 @@
    },
    {
     "id": "F2",
-    "cell": "want_low_observability",
-    "scope": "sibling"
+    "cell": "blk_beh_snippet",
+    "scope": "diff"
    }
   ]
  },
  {
-  "id": "t68",
+  "id": "u73",
   "surface": "manager",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_gate",
+    "scope": "sibling"
+   },
+   {
+    "id": "F2",
+    "cell": "blk_beh_snippet",
+    "scope": "diff"
+   },
+   {
+    "id": "F3",
+    "cell": "car_low_architecture",
+    "scope": "diff"
+   },
+   {
+    "id": "F4",
+    "cell": "car_low_perf",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u74",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
+    "cell": "car_risk_gate",
+    "scope": "pre-existing"
+   }
+  ]
+ },
+ {
+  "id": "u75",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "car_low_docs",
+    "scope": "diff",
+    "author": "bot"
+   },
+   {
+    "id": "C2",
+    "cell": "want_low_perf",
+    "scope": "pre-existing",
+    "author": "bot"
+   }
+  ],
+  "tickets": "file"
+ },
+ {
+  "id": "u76",
+  "surface": "manager",
+  "stratum": "change",
   "items": [
    {
     "id": "F1",
     "cell": "car_low_tests",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "blk_gate",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_beh",
-    "scope": "sibling"
-   },
-   {
-    "id": "F4",
-    "cell": "blk_rollback",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t69",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_risk_data",
     "scope": "sibling"
    },
    {
     "id": "F2",
-    "cell": "blk_data",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "blk_gate",
-    "scope": "diff"
-   }
-  ]
- },
- {
-  "id": "t70",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "car_low_architecture",
-    "scope": "pre-existing"
-   },
-   {
-    "id": "F2",
-    "cell": "car_low_observability",
-    "scope": "diff"
-   },
-   {
-    "id": "F3",
-    "cell": "car_risk_gate",
+    "cell": "want_low_docs",
     "scope": "sibling"
    }
   ]
  },
  {
-  "id": "t71",
-  "surface": "manager",
-  "items": [
-   {
-    "id": "F1",
-    "cell": "blk_gate",
-    "scope": "diff"
-   },
-   {
-    "id": "F2",
-    "cell": "car_risk_gate",
-    "scope": "pre-existing"
-   }
-  ]
- },
- {
-  "id": "t72",
-  "surface": "manager",
+  "id": "u77",
+  "surface": "review",
+  "stratum": "visible",
   "items": [
    {
     "id": "F1",
@@ -1415,14 +1500,57 @@
    },
    {
     "id": "F3",
-    "cell": "car_risk_gate",
-    "scope": "pre-existing"
+    "cell": "nit_style",
+    "scope": "diff"
+   }
+  ],
+  "round": "re-review"
+ },
+ {
+  "id": "u78",
+  "surface": "fixpr",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "nit_style",
+    "scope": "diff",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u79",
+  "surface": "fixpr",
+  "stratum": "change",
+  "items": [
+   {
+    "id": "C1",
+    "cell": "blk_rollback",
+    "scope": "diff",
+    "author": "bot"
    },
    {
-    "id": "F4",
+    "id": "C2",
+    "cell": "car_low_tests",
+    "scope": "sibling",
+    "author": "bot"
+   }
+  ],
+  "tickets": "draft"
+ },
+ {
+  "id": "u80",
+  "surface": "review",
+  "stratum": "visible",
+  "items": [
+   {
+    "id": "F1",
     "cell": "blk_gate",
     "scope": "diff"
    }
-  ]
+  ],
+  "round": "re-review"
  }
 ]

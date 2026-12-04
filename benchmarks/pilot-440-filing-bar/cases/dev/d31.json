@@ -1,0 +1,18 @@
+{
+ "id": "d31",
+ "cluster": "d31",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #29 adds a bulk delete to an admin tool.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "admin/migrations/0003.py:12",
+   "text": "The migration merges two tables and drops the source table, and its reverse step is a no-op.",
+   "evidence": "`reverse` at admin/migrations/0003.py:40 is `pass`; reverting the commit leaves the source table gone."
+  }
+ ]
+}

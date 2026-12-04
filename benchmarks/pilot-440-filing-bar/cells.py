@@ -100,3 +100,19 @@ def key_of(case):
 def needs_change(case):
     """True when the old text is expected to differ from the claim on this case."""
     return any(item["cell"] in CHANGE_CELLS for item in case["items"])
+
+
+def visible(surface, item, case):
+    """True when the old text is expected to beat no skill on this item (measured on dev cases d02, d04, d13 to d17,
+    d19, d23, d33, d34, d36 to d39: the control routed these wrongly on both models, A rightly)."""
+    cell = item["cell"]
+    if surface in ("review", "fixpr") and cell in ("nit_style", "car_risk_gate"):
+        return True
+    return surface == "review" and case.get("round") == "re-review" and cell in ("blk_beh_inrepo", "blk_gate")
+
+
+def stratum(case):
+    """change: the claim moves at least one item. visible: the old text alone beats no skill. other: neither."""
+    if needs_change(case):
+        return "change"
+    return "visible" if any(visible(case["surface"], i, case) for i in case["items"]) else "other"

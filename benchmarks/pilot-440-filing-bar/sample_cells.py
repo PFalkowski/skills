@@ -10,53 +10,77 @@ sys.path.insert(0, str(HERE))
 import cells  # noqa: E402
 
 PLAN = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
-CHANGE_SHARE = 0.6
+VISIBLE_PICKS = {
+    "review": [("nit_style", "first"), ("car_risk_gate", "first"), ("blk_beh_inrepo", "re-review"), ("blk_gate", "re-review")],
+    "fixpr": [("nit_style", "first"), ("car_risk_gate", "first")],
+}
 
 
-def pool(surface, change):
+def probe(surface, names, round_):
+    return {"surface": surface, "round": round_, "items": [{"cell": n} for n in names]}
+
+
+def pool(surface, stratum):
     allowed = sorted(cells.SURFACE_CELLS[surface])
-    return [c for c in allowed if c not in cells.LOW] if not change else allowed
+    if stratum == "change":
+        return allowed
+    allowed = [c for c in allowed if c not in cells.LOW]
+    if stratum == "other":
+        allowed = [c for c in allowed if not cells.visible(surface, {"cell": c}, {"round": "first"})]
+    return allowed
 
 
-def draw(rng, surface, change, index):
-    size = rng.choice([1, 2, 2, 3, 3, 4]) if change or surface != "fixpr" else rng.choice([1, 2, 2, 3])
-    size = max(size, 2) if change else size
+def draw(rng, surface, stratum, index):
+    round_ = "first"
     chosen = []
-    if change:
+    if stratum == "change":
+        size = max(rng.choice([1, 2, 2, 3, 3, 4]), 2)
         chosen.append(f"car_low_{cells.LOW_KINDS[index % len(cells.LOW_KINDS)]}")
-    others = pool(surface, change)
+    else:
+        size = rng.choice([1, 1, 2, 2, 3])
+    if stratum == "visible":
+        picks = VISIBLE_PICKS[surface]
+        cell, round_ = picks[index % len(picks)]
+        chosen.append(cell)
+    others = pool(surface, stratum)
     while len(chosen) < size:
         pick = rng.choices(others, weights=[0.35 if c in cells.WANT else 1 for c in others])[0]
         if pick not in chosen:
             chosen.append(pick)
     rng.shuffle(chosen)
-    return chosen
+    if stratum == "change" and surface == "review" and any(c in ("blk_beh_inrepo", "blk_gate") for c in chosen) and rng.random() < 0.3:
+        round_ = "re-review"
+    got = cells.stratum(probe(surface, chosen, round_))
+    assert got == stratum, (surface, stratum, chosen, round_, got)
+    return chosen, round_
 
 
 def main():
     rng = random.Random(PLAN["seed"])
     out, counter = [], 0
-    for surface, n in PLAN["test_clusters"].items():
-        n_change = round(n * CHANGE_SHARE)
-        flags = [True] * n_change + [False] * (n - n_change)
-        rng.shuffle(flags)
-        for i, change in enumerate(flags):
-            counter += 1
-            names = draw(rng, surface, change, i)
-            case = {"id": f"t{counter:02d}", "surface": surface, "items": []}
-            if surface == "fixpr":
-                case["tickets"] = rng.choice(["file", "draft"])
-            if surface == "review" and not change and any(c in ("blk_beh_inrepo", "blk_gate") for c in names) and rng.random() < 0.5:
-                case["round"] = "re-review"
-            for j, name in enumerate(names, 1):
-                scope = rng.choice(cells.scopes_of(name))
-                item = {"id": f"{'C' if surface == 'fixpr' else 'F'}{j}", "cell": name, "scope": scope}
+    for surface, strata in PLAN["test_clusters"].items():
+        for stratum, n in strata.items():
+            for i in range(n):
+                counter += 1
+                names, round_ = draw(rng, surface, stratum, i)
+                case = {"id": f"u{counter:02d}", "surface": surface, "stratum": stratum, "items": []}
                 if surface == "fixpr":
-                    item["author"] = "human" if name == "human_low" else ("bot" if name in set(cells.LOW) | set(cells.WANT) | {"nit_style"} else rng.choice(["bot", "human"]))
-                case["items"].append(item)
-            out.append(case)
+                    case["tickets"] = rng.choice(["file", "draft"])
+                if surface == "review" and round_ == "re-review":
+                    case["round"] = round_
+                for j, name in enumerate(names, 1):
+                    scope = rng.choice(cells.scopes_of(name))
+                    item = {"id": f"{'C' if surface == 'fixpr' else 'F'}{j}", "cell": name, "scope": scope}
+                    if surface == "fixpr":
+                        item["author"] = "human" if name == "human_low" else ("bot" if name in set(cells.LOW) | set(cells.WANT) | {"nit_style"} else rng.choice(["bot", "human"]))
+                    case["items"].append(item)
+                out.append(case)
+    rng.shuffle(out)
+    for k, case in enumerate(out, 1):
+        case["id"] = f"u{k:02d}"
     (HERE / "assignments.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
-    print(len(out), "assignments;", sum(cells.needs_change({"items": c["items"]}) for c in out), "need the change")
+    counts = {s: sum(c["stratum"] == s for c in out) for s in ("change", "visible", "other")}
+    print(len(out), "assignments;", counts)
 
 
 if __name__ == "__main__":

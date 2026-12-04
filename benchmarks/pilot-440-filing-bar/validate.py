@@ -69,7 +69,7 @@ def main():
                 print(f"{f.name}: {p}")
                 bad += 1
             surf[case.get("surface")] += 1
-            strata["change" if cells.needs_change(case) else "same"] += 1
+            strata[cells.stratum(case)] += 1
         print(f"{split}: {len(files)} cases, surfaces {dict(surf)}, strata {dict(strata)}")
     sys.exit(1 if bad else 0)
 

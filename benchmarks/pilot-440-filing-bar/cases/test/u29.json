@@ -1,0 +1,26 @@
+{
+ "id": "u29",
+ "cluster": "u29",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #146 in C firmware for a wall thermostat adds a humidity setpoint to the stored configuration and converts saved settings to a new flash layout at boot. It also moves the timer interrupt handler into the interrupt table. 310 changed lines across 11 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "src/config/cfg_migrate.c:48",
+   "text": "At first boot the new firmware rewrites the saved configuration in flash from layout v3 to v4 in place, and nothing converts it back. If the commit is reverted and the previous firmware is flashed, that firmware reads a layout it does not understand.",
+   "evidence": "src/config/cfg_migrate.c:48 calls `cfg_write_v4()` over the v3 block after conversion. At the PR head, `git grep -n 'v4_to_v3\\|cfg_write_v3' src/` returns nothing. On a bench device, booted the PR build with a saved setpoint of 21.5 °C, then flashed the previous release: it read the setpoint as 0.0 °C and the schedule as empty."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "drivers/uart/uart_rx.c:140",
+   "text": "The UART receive interrupt handler is still defined directly in the driver instead of being registered in the interrupt table, which is the placement the PR fixed for the timer handler. The PR did not touch this file.",
+   "evidence": "CONTRIBUTING.md:58 states: \"Every interrupt handler must be registered in src/isr_table.c; changes with a handler defined elsewhere are rejected at review.\" At the PR head, `git grep -n '__attribute__((interrupt' -- ':!src/isr_table.c'` returns drivers/uart/uart_rx.c:140 `void __attribute__((interrupt)) USART1_IRQHandler(void)`."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "u04",
+ "cluster": "u04",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #153 in a Go HTTP service for parking-spot reservations adds an endpoint that holds a spot; about 210 changed lines across 7 files. The PR was graded before, and the author has since pushed a fix commit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "internal/http/router.go:58",
+   "text": "The fix commit registers the route `/v1/spots/{id}/hold`, but the route is missing from api/openapi.yaml.",
+   "evidence": "docs/MERGE.md:9 reads: 'Every route registered in internal/http/router.go must have a matching path in api/openapi.yaml. A PR that adds an undocumented route is not merged.' `git diff 9b2d71e..HEAD -- internal/http/router.go` shows the new registration at line 58, and `grep -n 'hold' api/openapi.yaml` returns nothing."
+  },
+  {
+   "id": "F2",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "internal/reservations/hold.go:34",
+   "text": "The reviewer believes hold expiry should round up to the next whole minute. `holdExpiry` in the fix commit truncates instead, so a 90-second hold shows as 1 minute.",
+   "evidence": "Ran `go test -run TestHoldExpiryDisplay -v ./internal/reservations/` with a 90 s hold; the output was `expires_in_minutes=1`. Searched docs/, api/openapi.yaml and the tests for 'round', 'minute' and 'expiry': no text says whether truncation or rounding up is intended. The reviewer's reading of the code is the only basis for the claim."
+  }
+ ],
+ "round": "re-review"
+}

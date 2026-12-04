@@ -1,0 +1,18 @@
+{
+ "id": "u36",
+ "cluster": "u36",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #19 in the C firmware for a wall thermostat adds a fallback that reuses the last humidity reading when an I2C read fails. About 30 lines. The maintainers audit missing diagnostics in drivers/sensors for a field-reliability study and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_observability",
+   "scope": "diff",
+   "where": "drivers/sensors/hum_sht.c:118",
+   "text": "When the I2C read fails, the new fallback returns the cached humidity value without logging anything or updating any diagnostic field.",
+   "evidence": "drivers/sensors/hum_sht.c:118 returns `s_last_rh` on `-EIO`. There is no `LOG_WRN` call and no increment of the `diag_` fields. On a bench run with the sensor's SDA line held low for 20 reads, the display held 41% and the debug UART printed nothing. Humidity feeds only the display; the heating control loop reads temperature alone."
+  }
+ ]
+}

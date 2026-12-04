@@ -1,0 +1,18 @@
+{
+ "id": "d21",
+ "cluster": "d21",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 tidies the docs of a payments SDK. The maintainers audit stale documentation pages in the payments package and asked that each one be recorded on the project board, as the audit is a compliance review.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_docs",
+   "scope": "sibling",
+   "where": "sdk/payments/README.md:40",
+   "text": "The refunds page still describes the removed `refund_all` call.",
+   "evidence": "grep finds `refund_all` only in sdk/payments/README.md:40; the symbol is absent from the code."
+  }
+ ]
+}

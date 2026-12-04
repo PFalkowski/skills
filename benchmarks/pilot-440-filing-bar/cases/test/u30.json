@@ -1,0 +1,34 @@
+{
+ "id": "u30",
+ "cluster": "u30",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 in a TypeScript asset-bundling build tool speeds up the CSS plugin's exclusion check with a Set and adds content-hashed output file names. 130 changed lines in 5 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/plugins/svg/index.ts:44",
+   "text": "The SVG plugin still checks each file against its exclusion list with `Array.includes` inside the loop, the same shape the PR replaced with a Set in the CSS plugin. The PR did not touch this file.",
+   "evidence": "Timed `node bench/svg-exclude.mjs` on the sample project (212 files, 30 exclusion entries): 0.41 ms with the array and 0.09 ms with a Set. A full build takes 1.8 s either way, and nothing fails."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "src/output/hashName.ts:12",
+   "text": "The new `hashName()` is tested only with names that have an extension. No test covers a file name with no extension or a dotfile.",
+   "evidence": "test/output/hashName.test.ts has three cases, all of the form `name.ext`. `npm test -- --coverage` reports hashName.ts:18-21, the no-extension branch, as not executed. Calling `hashName('LICENSE', 'abc123')` by hand returns `LICENSE.abc123`, which looks right; the branch simply has no test."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/plugins/css/index.ts:3",
+   "text": "`import { basename } from 'node:path'` is added and never used.",
+   "evidence": "`npx eslint src/plugins/css/index.ts` reports `3:10 'basename' is defined but never used  no-unused-vars`."
+  }
+ ]
+}

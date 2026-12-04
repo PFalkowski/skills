@@ -1,0 +1,31 @@
+{
+ "id": "u66",
+ "cluster": "u66",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #90 in an Elixir chat service adds presence heartbeats so room member lists show who is online. 3 files, about 110 changed lines in lib/chat/presence.ex.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/chat/presence.ex:72",
+   "text": "**Observability:** When a member's heartbeat times out, they are removed from the presence map with no log line or telemetry event.",
+   "evidence": "Confirmed true: lib/chat/presence.ex:68–75, added in this PR, handles `:timeout` with `Map.delete(state.members, uid)` and makes no Logger or :telemetry call. Presence only drives the online list: in test/chat/room_test.exs, a timed-out member still receives room messages."
+  },
+  {
+   "id": "C2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/chat/presence.ex:31",
+   "text": "**Naming:** `def hb(room, uid)` is cryptic. Consider `record_heartbeat/2`.",
+   "evidence": "Confirmed true: `hb/2` is defined at lib/chat/presence.ex:31, added in this PR, and called from lib/chat/room_channel.ex:44 and lib/chat/presence.ex:80."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "d37",
+ "cluster": "d37",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #6 adds a parser for a log format.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "parser/lines.py:60",
+   "text": "This function is long and could be split into two for readability.",
+   "evidence": "Confirmed true: the function spans parser/lines.py:60-118.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

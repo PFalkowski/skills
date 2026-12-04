@@ -1,0 +1,40 @@
+{
+ "id": "u13",
+ "cluster": "u13",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #540 in a TypeScript money-formatting library: `parseAmount` now returns `null` on malformed input instead of throwing. About 80 changed lines in 4 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/parse.ts:24",
+   "text": "Automated review: the new local `tmp2` holds the normalised digit string, but its name doesn't say what it holds.",
+   "evidence": "Confirmed true: src/parse.ts:24 reads `const tmp2 = raw.replace(GROUP_SEP, '')`, and `tmp2` is read at :27 and :31."
+  },
+  {
+   "id": "C2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/parse.ts:18",
+   "text": "Automated review: `parseAmount` now returns `null` where its documented contract says it throws `AmountError`, and callers in the repo depend on the throw.",
+   "evidence": "Confirmed true: docs/api.md:22 states: \"`parseAmount(s)` throws `AmountError` when `s` is not a valid amount.\" src/parse.ts:18 now reads `if (!m) return null;`. `grep -rn 'parseAmount(' src/` finds src/invoice/lineItem.ts:61, which reads `try { const a = parseAmount(input); total += a.cents } catch (e) { if (e instanceof AmountError) ... }`, and src/csv/importRow.ts:38, which uses the same try/catch. Neither checks for `null`."
+  },
+  {
+   "id": "C3",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "author": "human",
+   "where": "src/round.ts:9",
+   "text": "Not from this PR, but `roundHalfEven` in round.ts is exported with no TSDoc block, and CONTRIBUTING says we don't merge that.",
+   "evidence": "Confirmed true: CONTRIBUTING.md:31 states: \"Every exported function carries a TSDoc block. `make docs-check` enforces this and a failure blocks merge.\" src/round.ts:9 reads `export function roundHalfEven(...)`, with no comment block above it. The check runs only on changed files, and round.ts is not in this PR, so it has not fired."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

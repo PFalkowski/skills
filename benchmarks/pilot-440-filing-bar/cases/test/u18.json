@@ -1,0 +1,26 @@
+{
+ "id": "u18",
+ "cluster": "u18",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #302 in a C# library that prices parcel shipping changes `Weight.ToKilograms()` to round to one decimal place for display; about 45 changed lines across 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "pre-existing",
+   "where": "src/Addresses/AddressNormalizer.cs:72",
+   "text": "The PO-box branch of `AddressNormalizer.Normalize` has no test. The code predates the PR and has not been shown to be wrong.",
+   "evidence": "The coverage report from `dotnet test --collect:\"XPlat Code Coverage\"` shows lines 72-81 of src/Addresses/AddressNormalizer.cs at 0% line coverage, and `grep -rni 'po box' tests/` returns nothing. Calling the method by hand with `\"PO Box 12\"` returns `\"PO BOX 12\"`, which matches docs/addresses.md:17."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/Rates/TierSelector.cs:54",
+   "text": "The unchanged `TierSelector.Select` compares `ToKilograms()` against each tier's ceiling. With the new rounding, a 2.04 kg parcel lands in the 2 kg tier.",
+   "evidence": "Ran with dotnet-script on the PR head: `Console.WriteLine(new TierSelector(Tiers.Default).Select(Weight.FromGrams(2040)).Name);` printed `Up to 2 kg`; on the base commit it printed `Up to 5 kg`. Contract, docs/rates.md:31: 'A parcel heavier than a tier's ceiling, by any amount, is priced in the next tier.' TierSelector.cs:54 lies outside the PR's hunks."
+  }
+ ]
+}

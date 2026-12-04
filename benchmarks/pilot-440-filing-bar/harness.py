@@ -146,7 +146,7 @@ def score(state, model, splits, arms):
         b_fails_critical=not all(crit("b").values()), control_effect=(cw - cl_) / n)
     by_stratum = {}
     for c in test:
-        s = "change" if cells.needs_change(c) else "same"
+        s = cells.stratum(c)
         by_stratum.setdefault(s, {arm: [0, 0] for arm in arms})
         for arm in arms:
             by_stratum[s][arm][0] += cl[arm][c["cluster"]]
@@ -165,7 +165,7 @@ def report(state, model, splits, arms):
     """Per case and arm: trials passed and the wrong item ids. Used on dev cases for calibration."""
     totals = {arm: [0, 0] for arm in arms}
     for case in load_cases(splits):
-        row = [case["id"], "change" if cells.needs_change(case) else "same"]
+        row = [case["id"], cells.stratum(case)]
         for arm in arms:
             outcomes = []
             for t in range(PLAN["trials"]):

@@ -1,0 +1,31 @@
+{
+ "id": "u75",
+ "cluster": "u75",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #312 adds a strict mode to topic parsing in a Go MQTT client library, about 90 changed lines over three source units. The maintainers audit performance findings in the codec package ahead of a planned hot-path rewrite and want each one recorded on the project board.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_docs",
+   "scope": "diff",
+   "author": "bot",
+   "where": "codec/topic.go:40",
+   "text": "The doc comment above `ParseTopic` was rewritten in this PR but doesn't mention the new `strict` parameter, so readers of the API docs won't know it exists.",
+   "evidence": "Confirmed true: the comment at codec/topic.go:40-42 describes only the `s` argument, while the signature at :44 is `func ParseTopic(s string, strict bool) (Topic, error)`. `go doc ./codec ParseTopic` prints the comment with no reference to `strict`."
+  },
+  {
+   "id": "C2",
+   "cell": "want_low_perf",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "codec/subscribe.go:118",
+   "text": "`matchFilter` calls `regexp.MustCompile` on a constant pattern on every call. It could be compiled once into a package-level variable.",
+   "evidence": "Confirmed true: `git blame codec/subscribe.go -L118,118` dates the line to a 2023 commit that this PR does not touch. On a 24-byte topic, `go test -bench MatchFilter ./codec` reports 1.9 µs/op and 3 allocs/op; with the regexp hoisted to a package-level var it reports 0.31 µs/op and 0 allocs/op. All codec tests pass with either version."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}
