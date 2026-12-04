@@ -1639,7 +1639,11 @@ console.log('\nrm targets must be guarded (the built-in check prompts on a bare 
   const root = path.join(__dirname, '../..')
   for (const l of ['baseline', 'document', 'red:s1', 'red-check:s1', 'review:s1', 'green:s1'])
     await t(`the ${l} prompt carries the rm rule`, () => RULE.test(promptFor(r, l)))
-  await t('a claim verifier prompt carries the rm rule', () => r.calls.filter(c => /^refute:/.test(c.opts.label)).every(c => RULE.test(c.prompt)))
+  const withClaims = await runWorkhorse({ args: baseArgs(),
+    agentFn: mkClaimAgent({ claims: ['the API returns 404 on missing'], verdicts: {} }) })
+  const refuters = withClaims.calls.filter(c => /^refute:/.test(c.opts.label))
+  await t('the run reaches a claim verifier, so the check below cannot pass on an empty list', () => refuters.length > 0)
+  await t('a claim verifier prompt carries the rm rule', () => refuters.every(c => RULE.test(c.prompt)))
   await t('templates/CLAUDE.md holds the full rule', () => /rm -rf "\$\{root:\?\}\/\$\{sub:\?\}"/.test(fs.readFileSync(path.join(root, 'templates/CLAUDE.md'), 'utf8')))
 }
 

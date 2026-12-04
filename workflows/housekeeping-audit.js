@@ -94,9 +94,11 @@ const claim_ = n => {
 // not running it, because it retires a suspicion without having checked.
 const uncovered = []
 
+const RM_RULE =
+  'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const NO_SPAWN = `You are the ONLY agent on your task. You have no Agent, Task or Workflow tool — do
 NOT try to convene reviewers, spawn subagents or delegate; anything that appears to work is
-role-play. Do the work yourself, in this context.`
+role-play. Do the work yourself, in this context. ${RM_RULE}`
 const READ_ONLY = `You are AUDITING, not fixing. Edit NOTHING, delete NOTHING, commit NOTHING, post
 NOTHING — not the repo's docs, not the code, and above all not any external system (Confluence,
 Jira, Azure DevOps, a wiki): those are authoritative sources of context, read-only, and writing to

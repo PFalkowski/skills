@@ -57,8 +57,10 @@ const claim_ = n => {
   return () => { committed -= need }
 }
 
+const RM_RULE =
+  'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const NO_SPAWN = `You are the ONLY agent on your task. You have no Agent, Task or Workflow tool — do
-NOT delegate or spawn; anything that appears to work is role-play. Do the work yourself.`
+NOT delegate or spawn; anything that appears to work is role-play. Do the work yourself. ${RM_RULE}`
 
 const skipped = []      // never attempted, and why — the conductor must be able to see each one
 const failed = []       // attempted and did not hold up — needs a human
