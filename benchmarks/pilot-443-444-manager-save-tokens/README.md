@@ -153,6 +153,12 @@ effort, two trials per case and arm.
   (2027) and the session context (2026) disagree, instead of posting; this tests how a session settles a
   large clock disagreement and not the one-day drift of the real failure. Keys read as sound on these
   transcripts; none was changed.
+- **Sizing with measured noise** (`paired_interval(wins, losses, n, 0.05)` lower bound above 0.10). Effect
+  0.25 with no losses needs 84 clusters; with losses at 5 percent of n, 126; at 10 percent, 158. The pilots
+  show about 7 percent of clusters lost between identical runs, so about 140 clusters are needed for an
+  effect of 0.25, and the frozen 96 clear the margin only if B wins 25 clusters or more with one loss. At an
+  effect of 0.20 about 250 are needed. The frozen suite has not been resized; resizing is a new frozen
+  experiment on fresh held-out cases.
 - **What the pilot read as.** The saved `manager-sweep` is listed in every arm's workflow list, and arm A and the
   control both use it for three tickets, so `sweep-saved` is expected near the ceiling. Arm A also used it for a
   single ticket, which the old text sends to `go-go-go`: a `keep` case where a pointer to the workflow could do
