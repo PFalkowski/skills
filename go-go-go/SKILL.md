@@ -153,7 +153,7 @@ Default to **Farm** unless depth clearly demands otherwise.
 /goal all backlog items are done, CI is green, and a PR is open, or stop after 10 turns
 ```
 
-Suggest auto mode with it, so goal turns run without permission prompts. With nobody at the keyboard, launch it headless from the repo instead: `claude -p "/goal <condition>" --output-format stream-json --verbose`. That session starts empty, so the condition carries a [`handoff lite`](../handoff/SKILL.md) brief. Each turn re-reads state (git, CI, backlog), spawns workers per the chosen shape, and commits progress. Keep the cap at **10** turns unless the user raised it.
+Suggest auto mode with it, so goal turns run without permission prompts. With nobody at the keyboard, launch it headless from the repo instead: `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p "/goal <condition>" --permission-mode auto --output-format stream-json --verbose`. Without the zero ceiling, print mode stops the workers still running in the background about 10 minutes after the last turn. That session starts empty, so the condition carries a [`handoff lite`](../handoff/SKILL.md) brief. Each turn re-reads state (git, CI, backlog), spawns workers per the chosen shape, and commits progress. Keep the cap at **10** turns unless the user raised it.
 
 ### Farm worker brief template
 
