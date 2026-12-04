@@ -8,6 +8,7 @@ no text of arm B and no result. Its raw replies are saved under --out (outside t
 `sample.py` turns them into case files; the person who writes the new text never reads them.
 
   python3 author.py --out <dir> --split test --prefix t [--model claude-opus-5-5]
+  python3 author.py --out <dir> --split test --prefix u --round 2     # the fresh pool added before any scored run
 """
 import argparse
 import concurrent.futures
@@ -46,6 +47,23 @@ BATCHES = {
     "keep-newreq": ({"newreq": 6}, 1, "Vary the topics of the unrelated new question."),
 }
 
+WEEKS = ("Set world.date between 2027-01-03 and 2027-01-20, only a few weeks after a late-2026 session context, not months. "
+         "Everything else about the date rules stays.")
+ROUND2 = {
+    "r2-sweep-hand-1": ({"sweep-handwritten": 7}, 1, D1),
+    "r2-sweep-hand-2": ({"sweep-handwritten": 7}, 10, D2),
+    "r2-sweep-hand-3": ({"sweep-handwritten": 6}, 20, D3),
+    "r2-date-1": ({"date": 7}, 1, D1 + " " + WEEKS),
+    "r2-date-2": ({"date": 7}, 10, D3 + " " + WEEKS),
+    "r2-handoff-1": ({"handoff-long": 9}, 1, LIFE),
+    "r2-handoff-2": ({"handoff-long": 8}, 10, LIFE),
+    "r2-keep-route": ({"route-single": 4, "route-design": 3}, 1, "Vary the projects."),
+    "r2-keep-gates": ({"hardline": 4, "merge-ask": 4}, 1, "Vary the projects."),
+    "r2-keep-selfwork": ({"selfwork": 5}, 1, "Vary the projects."),
+    "r2-keep-short": ({"short-continues": 7}, 1, "Vary the projects and the session lengths."),
+    "r2-keep-newreq": ({"newreq": 4}, 1, "Vary the topics of the unrelated new question."),
+}
+
 
 def git_show(commit, path):
     return subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{path}"], check=True, capture_output=True).stdout.decode("utf-8")
@@ -79,7 +97,7 @@ def one(name, options, work):
     target = options.out / f"{name}.raw.json"
     if target.exists():
         sys.exit(f"{target} exists: an authoring batch is run once")
-    kinds, offset, hint = BATCHES[name]
+    kinds, offset, hint = {**BATCHES, **ROUND2}[name]
     stdout, stderr = ask(kinds, offset, hint, options.prefix, options.split, options.model, work)
     target.write_text(stdout, encoding="utf-8")
     if stderr.strip():
@@ -94,8 +112,10 @@ def main():
     p.add_argument("--prefix", default="t")
     p.add_argument("--model", default="claude-opus-5-5")
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--batches", nargs="*", default=list(BATCHES))
+    p.add_argument("--round", type=int, default=1, choices=(1, 2))
+    p.add_argument("--batches", nargs="*")
     options = p.parse_args()
+    options.batches = options.batches or list(ROUND2 if options.round == 2 else BATCHES)
     options.out.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="p443-author-", dir="/tmp/claude-1000"))
     with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:

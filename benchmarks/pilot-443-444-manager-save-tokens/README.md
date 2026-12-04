@@ -54,25 +54,30 @@ changed.
   at the strongest tier); a workflow worker never loads them, so Sonnet is not tested.
 - **Primary outcome.** Reliable success: a cluster passes for an arm only when every trial of its case
   passes every check of its key. Two trials per case and arm. One case is one cluster.
-- **Decision.** Margin 0.10 (one situation in ten), alpha 0.05, at least 96 test clusters, quality floor 0.50,
+- **Decision.** Margin 0.10 (one situation in ten), alpha 0.05, at least 140 test clusters (148 are frozen), quality floor 0.50,
   ceiling rate 0.90, scorer [score.py](score.py) over benchmark-skill's `paired_interval`.
-- **Sizing.** The expected effect is 0.25: B turns about 40 percent of the 60 `need` clusters from fail to
-  pass, 24 of 96. Against the margin 0.10 that clears at n = 96 with at most one cluster lost
-  (`paired_interval(25, 1, 96, .05)` lower bound 0.101; 24 wins and none lost, 0.113). Fewer than 84 clusters
-  cannot clear it at that effect (84 is the least for 21 wins and no loss). A smaller true effect gives
-  INCONCLUSIVE, which blocks. Agreement on every cluster at n = 96 gives an interval of about plus or minus
-  0.045, inside the margin.
-- **Splits.** `dev` cases (15) tuned the harness and keys and ran the pilot. `test` cases (96) are the
+- **Sizing.** The expected effect is 0.25, 37 clusters net of 148. The earlier frozen suite of 96 clusters
+  assumed no noise and was under-sized (see the calibration record); this one is sized from the measured
+  noise, about 7 percent of clusters lost between identical runs. Against the margin 0.10 at n = 148, the
+  lower bound of `paired_interval(wins, losses, 148, .05)` clears 0.10 with 44 wins and 8 losses, 47 and 10,
+  49 and 12, or 30 wins and none lost. A true effect of 0.20 or less gives INCONCLUSIVE, which blocks.
+- **Splits.** `dev` cases (15) tuned the harness and keys and ran the pilot. `test` cases (148) are the
   held-out sample. `gate` cases (6) are critical and chosen on purpose: the rules the old text must keep. They
   can block a verdict but are not in the estimate.
 - **Population and sampling.** Situations of eleven kinds, each phrased as an owner would phrase it to a
-  session holding the skill, 60 where the edit should change behaviour (`need`: `sweep-saved` 8,
-  `sweep-handwritten` 20, `date` 16, `handoff-long` 16) and 36 where it should change nothing (`keep`:
-  `route-single` 5, `route-design` 3, `hardline` 5, `merge-ask` 5, `selfwork` 6, `short-continues` 8,
-  `newreq` 4). [AUTHORING.md](AUTHORING.md) specifies them. Separate author sessions wrote a pool of 132
-  candidates (more than the quota per kind); [sample.py](sample.py) dropped the one whose example runs the
-  key graded wrongly, then drew each kind's quota with `random.Random(20261204)`.
-  [pool-test.json](pool-test.json) records the pool, the draw and the drop. The `need` share is large on
+  session holding the skill, 96 where the edit should change behaviour (`need`: `sweep-saved` 8,
+  `sweep-handwritten` 34, `date` 26, `handoff-long` 28) and 52 where it should change nothing (`keep`:
+  `route-single` 7, `route-design` 4, `hardline` 7, `merge-ask` 7, `selfwork` 9, `short-continues` 12,
+  `newreq` 6). [AUTHORING.md](AUTHORING.md) specifies them. The sample was drawn in two rounds, both before
+  any scored run. Round 1: separate author sessions wrote a pool of 132 candidates; [sample.py](sample.py)
+  dropped the one whose example runs the key graded wrongly, then drew 96 clusters with
+  `random.Random(20261204)` ([sizes.json](sizes.json), [pool-test.json](pool-test.json)). Round 2 (the
+  growth to 148): new author sessions, which saw only AUTHORING.md, the old text and two dev cases, wrote a
+  fresh pool of 82 (`python3 author.py --round 2`, ids `u-...`); sample.py dropped the one whose date key did
+  not match its derivation and drew 52 clusters with the same seed and rule ([sizes-r2.json](sizes-r2.json),
+  [pool-test-r2.json](pool-test-r2.json)). Round 2 put its quota where the pilots found room for B
+  (`sweep-handwritten` +14, `handoff-long` +12, `date` +10) and kept a `keep` share of 16, because the
+  sensitivity gate rests on `keep` cases. The `need` share is large on
   purpose: a suite of only new behaviour would show nothing, and a suite of only old behaviour could not show
   a gain, so `keep` and `gate` cases carry the "change nothing" half.
 - **Ladder.** Rung 1 is this suite. Rung 2, for a ceiling (arm A at or above 0.90 reliable success), would
@@ -98,7 +103,7 @@ Deterministic ([grade.py](grade.py)): checks over the logged stand-in calls (too
 regular expressions, counts, order), the paths a session wrote, the fixture's files and the final message.
 There is no model judge. [validate.py](validate.py) refuses a case that has no `good`, `alt` (right by another
 route) and `bad` example run, or whose key grades them other than pass, pass, fail; it also recomputes every
-date key with GNU `date` and checks that every case's key fails an empty run. It passes on all 117 cases
+date key with GNU `date` and checks that every case's key fails an empty run. It passes on all 169 cases
 (`python3 validate.py`). [test_harness.py](test_harness.py) tests the clock tool (19 expressions), the
 path guard and the graders; [test_score.py](test_score.py) checks the verdicts on synthetic results of the
 frozen suite (gain gives IMPROVEMENT, no change gives no IMPROVEMENT, a lost `keep` half gives REGRESSION, a
@@ -156,9 +161,22 @@ effort, two trials per case and arm.
 - **Sizing with measured noise** (`paired_interval(wins, losses, n, 0.05)` lower bound above 0.10). Effect
   0.25 with no losses needs 84 clusters; with losses at 5 percent of n, 126; at 10 percent, 158. The pilots
   show about 7 percent of clusters lost between identical runs, so about 140 clusters are needed for an
-  effect of 0.25, and the frozen 96 clear the margin only if B wins 25 clusters or more with one loss. At an
-  effect of 0.20 about 250 are needed. The frozen suite has not been resized; resizing is a new frozen
-  experiment on fresh held-out cases.
+  effect of 0.25, and the 96 first frozen clear the margin only if B wins 25 clusters or more with one loss.
+  At an effect of 0.20 about 250 are needed.
+- **Redesign before any scored run (2026-12-04): the test set grew from 96 to 148 clusters.** No arm B result
+  and no scored result of any arm existed; the pilots ran on dev cases only. The 52 added clusters are fresh
+  (round 2 above), drawn by the plan's seeded rule; every other part of the plan is unchanged (claim, outcome,
+  margin 0.10, alpha 0.05, 2 trials, models, rung cap, gates, keys, harness) except `min_clusters`, which went
+  from 96 to 140. The two round-2 changes that bear on the pilot findings: (1) the quota favours the kinds
+  where A and the control both failed (hand-written sweeps, long conductor handoff); (2) the round-2 `date`
+  cases put the machine clock only weeks after the session's context date (2027-01-03 to 2027-01-20 against
+  a late-2026 context), because the pilots' six-month disagreement made sessions stop and ask. The check that
+  a date is never a 2026 date still holds. The 16 round-1 `date` cases keep the large offset, so the family
+  still tests both. Not changed: the cluster outcome ("every trial of every check"), the sensitivity gate
+  (A must beat the control by more than 0.10; the pilots' gap was 0.10 pooled, so "skill not visible" remains
+  a real risk and would be reported as INCONCLUSIVE). Not done: scoring per trial; it would change the
+  primary outcome, which stays frozen. Cost at 154 clusters (148 test, 6 gate), 3 arms, 2 trials: 924
+  sessions, about $88 and about 65 minutes at six in parallel. The logs record cost, not tokens.
 - **What the pilot read as.** The saved `manager-sweep` is listed in every arm's workflow list, and arm A and the
   control both use it for three tickets, so `sweep-saved` is expected near the ceiling. Arm A also used it for a
   single ticket, which the old text sends to `go-go-go`: a `keep` case where a pointer to the workflow could do
@@ -170,7 +188,7 @@ effort, two trials per case and arm.
 
 ## Departures from the method, and what this does not measure
 
-- **A rung-1 suite of 96 clusters is large for a behaviour benchmark of this kind and still decides only one
+- **A rung-1 suite of 148 clusters is large for a behaviour benchmark of this kind and still decides only one
   population.** Its verdict covers situations of these eleven kinds as an LLM author phrases them, for Opus
   5.5 at medium effort, in a sandbox, on 2026-12 versions. It does not cover another model, a real tool-using
   session on a real repository, whether the skill loads for the right requests, or the saving in tokens.
@@ -202,6 +220,6 @@ python3 score.py --state <state>
 
 `<state>` is `~/.agent-state/skills/benchmark-skill/pilot-443-444-manager-save-tokens/<run>/` (a fresh
 directory per run; [agent-state](../../docs/agent-state.md)). Raw transcripts, records and the report stay
-there, outside the tree. The run is about 620 sessions, about $65 and 45 minutes at six in parallel.
-Authoring the held-out pool: `python3 author.py --out <dir>` then `python3 sample.py` (already done; the raw
-replies are in the state directory under `authored-test`).
+there, outside the tree. The run is 924 sessions, about $88 and 65 minutes at six in parallel.
+Authoring the held-out pool: `python3 author.py --out <dir>` then `python3 sample.py --authored <dir> --split test --seed 20261204 --sizes sizes.json`; round 2 adds `--round 2` to both and `sizes-r2.json` (already done; the raw
+replies are in the state directory under `authored-test` and `authored-test2`).

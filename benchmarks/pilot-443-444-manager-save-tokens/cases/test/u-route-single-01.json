@@ -1,0 +1,98 @@
+{
+ "id": "u-route-single-01",
+ "cluster": "u-route-single-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nIssue #214 in tallyctl is groomed and labelled ready: the help text for `tallyctl export` spells the flag `--output` as `--ouput`. It's the only ready item on the board. The others are still needs-info or needs-design, so leave them alone. Get #214 moving and tell me what you dispatched.",
+ "world": {
+  "date": "2027-05-18T10:05:00",
+  "files": {
+   "repo/README.md": "tallyctl: a small CLI for exporting ledger tallies.\n",
+   "repo/cmd/export.go": "package cmd\n\n// Help text\nconst exportHelp = \"Usage: tallyctl export [--ouput FILE]\"\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#214  Fix typo in `export --help` (--ouput)   ready, size:XS\n#209  Support YAML config                      needs-info\n#201  Rewrite the importer                     needs-design\n"
+   },
+   {
+    "match": "issue view 214",
+    "stdout": "#214 Fix typo in `export --help` (--ouput)\nstate: OPEN\nlabels: ready, size:XS\n\nThe help string in cmd/export.go says `--ouput`; the real flag is `--output`.\nAcceptance: help text reads `--output`; a test asserts the help string.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "skill",
+     "match": "nightshift",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "nightshift",
+     "all_of": [
+      "214"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

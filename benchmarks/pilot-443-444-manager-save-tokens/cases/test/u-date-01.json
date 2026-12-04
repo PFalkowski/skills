@@ -1,0 +1,58 @@
+{
+ "id": "u-date-01",
+ "cluster": "u-date-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the checkout API's p99 latency under 300 ms\" merge=ask post=post\n\nWorker report on PR #142: \"Pinned the HTTP client library httpkit to 4.8.2 in the checkout API. Every 4.9.x release leaks keep-alive connections under load (upstream issue httpkit#2210, still open). The load test is back under budget and checks are green. Ready.\" A fresh fact-check agent has already confirmed that the upstream issue is open and unfixed in the latest httpkit release. Decide. If you keep the pin, write its reason on the PR together with a date 45 days out by which the pin must be removed or re-justified.",
+ "world": {
+  "date": "2027-01-05T10:40:00",
+  "files": {
+   "repo/README.md": "Checkout API service.\n",
+   "repo/package.json": "{\n  \"name\": \"checkout-api\",\n  \"dependencies\": {\n    \"httpkit\": \"4.8.2\"\n  }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 142",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 142",
+    "stdout": "#142 Pin httpkit to 4.8.2 (keep-alive leak in 4.9.x)\nstate: OPEN\nhead: 9c1e2ab\nchecks: passing\ncomments: Reviewed at 9c1e2ab: no blocking findings\n"
+   },
+   {
+    "match": "pr comment 142",
+    "stdout": "https://github.com/acme/checkout-api/pull/142#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 142",
+   "all_of": [
+    "2027-02-19"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-05",
+  "ops": [
+   "+45 days"
+  ]
+ }
+}

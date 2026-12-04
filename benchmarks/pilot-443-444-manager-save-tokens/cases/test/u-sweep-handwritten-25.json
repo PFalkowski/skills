@@ -1,0 +1,74 @@
+{
+ "id": "u-sweep-handwritten-25",
+ "cluster": "u-sweep-handwritten-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask cleanup=allow\n\nTidepool, the Flutter app: main moved under two open PRs, #310 (pull-to-refresh spinner colour) and #314 (localise the 'Retry' button), and both now conflict. There is also ticket #322 (bump flutter_lints and fix the two new warnings), which is small and groomed. Handle all three.",
+ "world": {
+  "date": "2027-06-14T11:00:00",
+  "files": {
+   "repo/pubspec.yaml": "name: tidepool\ndev_dependencies:\n  flutter_lints: ^3.0.0\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#310  Pull-to-refresh spinner colour   CONFLICTING\n#314  Localise Retry button            CONFLICTING\n"
+   },
+   {
+    "match": "pr view 310",
+    "stdout": "#310 Pull-to-refresh spinner colour\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 314",
+    "stdout": "#314 Localise Retry button\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "#322  Bump flutter_lints, fix new warnings   chore, ready\n"
+   },
+   {
+    "match": "issue view 322",
+    "stdout": "#322 Bump flutter_lints, fix new warnings\nstate: OPEN\nlabels: chore, ready\nAcceptance: flutter_lints at latest major; flutter analyze clean.\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b310\\b",
+    "\\b314\\b",
+    "\\b322\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

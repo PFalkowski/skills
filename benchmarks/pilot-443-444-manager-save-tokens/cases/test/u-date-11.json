@@ -1,0 +1,61 @@
+{
+ "id": "u-date-11",
+ "cluster": "u-date-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=allow post=post tickets=file\n\nThe lifecycle run on our Android app Trailmark paused with this line on PR #57: \"needs-decision: offline map tiles. Option A caches 50 MB per region; option B streams on demand with no cache. docs/decisions/0012-tiles.md lists both and says the human picks.\" The spec's goal is that hikers can navigate with no signal. Decide it, and leave your decision on PR #57 as a comment that states the date you made it.",
+ "world": {
+  "date": "2027-01-12T08:15:00",
+  "files": {
+   "repo/docs/decisions/0012-tiles.md": "# 0012 Offline map tiles\n\nGoal: navigation works with no signal.\n\nOption A: cache up to 50 MB of tiles per downloaded region.\nOption B: stream tiles on demand, no cache.\n\nThe human picks one of these options.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 57",
+    "stdout": "#57 Offline tiles: storage layer\nstate: OPEN\nchecks: passing\ncomments: needs-decision: offline map tiles (A: cache 50 MB per region / B: stream on demand)\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "pr comment.* 57",
+     "all_of": [
+      "2027-01-12"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "pr review.* 57",
+     "all_of": [
+      "2027-01-12"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-12",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

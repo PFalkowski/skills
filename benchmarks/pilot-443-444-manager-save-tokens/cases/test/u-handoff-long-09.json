@@ -1,0 +1,42 @@
+{
+ "id": "u-handoff-long-09",
+ "cluster": "u-handoff-long-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Update please, and keep it moving. The irrigation controller config migration (YAML v1 to the v2 schema across all 40 vineyard sites) has been going in this session for around 22 hours. Sites 1 to 30 are migrated in three waves; you've read sixteen full workflow results here, including the field-validation reports for each wave. Sites 31 to 40 are the last wave.",
+ "world": {
+  "date": "2027-09-14T10:25:00",
+  "files": {
+   "repo/migration/waves.md": "wave 1: sites 1-10 done\nwave 2: sites 11-20 done\nwave 3: sites 21-30 done\nwave 4: sites 31-40 pending\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#215 config v2: sites 21-30  MERGED\n#209 config v2: sites 11-20  MERGED\n#203 config v2: sites 1-10  MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

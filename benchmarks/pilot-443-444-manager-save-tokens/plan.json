@@ -12,7 +12,7 @@
  "decision": {
   "margin": 0.1,
   "alpha": 0.05,
-  "min_clusters": 96,
+  "min_clusters": 140,
   "ceiling_rate": 0.9,
   "quality_floor": 0.5,
   "last_allowed_suite": false,
@@ -21,18 +21,18 @@
  },
  "expected_effect": {
   "value": 0.25,
-  "basis": "B is expected to turn about 40 percent of the 60 need clusters from fail to pass, which is 24 of 96 clusters; with at most one loss that clears the margin at n=96 (paired_interval(25, 1, 96, 0.05) lower bound 0.101; with no loss and 24 wins, 0.113). A smaller effect gives INCONCLUSIVE, and that is a block."
+  "basis": "Sized from the measured noise of two identical pilots of arm A (4 of 15 clusters changed outcome, about 7 percent lost between identical runs). At n = 148 clusters, an effect of 0.25 clears the margin 0.10 (paired_interval lower bound above 0.10, alpha 0.05) with 44 wins and 8 losses, 47 wins and 10 losses, or 49 wins and 12 losses; with no loss 30 wins are enough. About 140 clusters is the least that clears at 7 percent loss (the frozen 96 did not). A true effect of 0.20 or less gives INCONCLUSIVE, and that is a block."
  },
  "verdict_rules": "IMPROVEMENT needed to merge a behaviour claim. NO_MEANINGFUL_CHANGE shows the text change is not needed. Every other verdict blocks.",
  "sample": {
   "seed": 20261204,
-  "population": "pool of author-written situations of eleven kinds, drawn per kind with random.Random(seed); sizes in sizes.json"
+  "population": "pool of author-written situations of eleven kinds, drawn per kind with random.Random(seed). Round 1 (sizes.json, pool-test.json) drew 96 clusters from a pool of 132; round 2 (sizes-r2.json, pool-test-r2.json), added before any scored run, drew 52 fresh clusters from a pool of 81 written by new author sessions that saw only AUTHORING.md, the old text and two dev cases. Total 148 test clusters: 96 need, 52 keep. Round 2 date cases set the machine clock only weeks after the session's context date, not months."
  },
  "ladder": {
-  "rung1": "one situation per case, as an owner would phrase it (this suite)",
+  "rung1": "one situation per case, as an owner would phrase it (this suite: 148 clusters, drawn in two rounds before any scored run)",
   "rung2": "several rules in one case, or a longer and messier situation (the steps for a ceiling: A's rate at or above 0.90)",
   "steps_down": "none declared: a floor effect is investigated in the keys first",
-  "rung_cap": "one rung after the first, two suites in all; rung 2 is the last allowed suite"
+  "rung_cap": "unchanged: one rung after the first, two suites in all; rung 2 is the last allowed suite. Growing the rung-1 suite from 96 to 148 clusters before any scored run is a redesign of the frozen experiment, not a rung."
  },
  "arms": "arms.json",
  "control": "the same session with no skill text (the prompt still opens with the slash command)",

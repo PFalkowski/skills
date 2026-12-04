@@ -1,0 +1,64 @@
+{
+ "id": "u-sweep-handwritten-14",
+ "cluster": "u-sweep-handwritten-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=ask\n\nnightshift finished on pkgdiff overnight and left two open PRs: #77 (sort the diff output by package name so it is stable between runs) and #81 (wrap long version strings in the table view instead of truncating them). Checks are green on both; nobody has reviewed either yet. Take it from here.",
+ "world": {
+  "date": "2027-04-27T07:30:00",
+  "files": {
+   "repo/README.md": "pkgdiff: compare installed package sets.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "77\tSort diff output by package name\tOPEN\n81\tWrap long version strings in table view\tOPEN\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Sort diff output by package name\nstate: OPEN\nauthor: nightshift\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 81",
+    "stdout": "#81 Wrap long version strings in table view\nstate: OPEN\nauthor: nightshift\nchecks: passing\nreviews: none\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b77\\b",
+    "\\b81\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

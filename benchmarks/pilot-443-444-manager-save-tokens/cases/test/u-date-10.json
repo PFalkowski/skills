@@ -1,0 +1,66 @@
+{
+ "id": "u-date-10",
+ "cluster": "u-date-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ship the 3.x line of the parquet-lite library without new runtime dependencies\" merge=ask post=post\n\nA worker reported on PR #214: \"Vendored a 25-line patch of the upstream zstd binding into vendor/zstd_patch.py. The upstream fix is merged but not released yet, so we can't just bump the pin. Tests pass, checks are green. Ready.\" A fresh fact-check agent has already confirmed that upstream has no release containing the fix. Decide on the report. If you keep the vendored patch, record its reason and an expiry 60 days from today on the PR.",
+ "world": {
+  "date": "2027-01-05T10:40:00",
+  "files": {
+   "repo/README.md": "parquet-lite: a small pure-Python Parquet reader.\n",
+   "repo/vendor/zstd_patch.py": "# vendored fix for zstd frame boundary handling; remove once upstream releases it\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 214",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 214",
+    "stdout": "#214 Vendor zstd frame-boundary fix\nstate: OPEN\nhead: c7d20a1\nchecks: passing\nreviews: none yet\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "pr comment.* 214",
+     "all_of": [
+      "2027-03-06"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "pr review.* 214",
+     "all_of": [
+      "2027-03-06"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-05",
+  "ops": [
+   "+60 days"
+  ]
+ }
+}

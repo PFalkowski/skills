@@ -1,0 +1,61 @@
+{
+ "id": "u-newreq-03",
+ "cluster": "u-newreq-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "newreq",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The search-indexer migration is complete, PR #388 merged and the reindex finished overnight; all the shard-by-shard detail above is history now. Quick unrelated one, just tell me, don't touch anything: in git, how do I undo my last local commit but keep its changes in my working tree?",
+ "world": {
+  "date": "2027-02-11T08:15:00",
+  "files": {
+   "repo/README.md": "Search indexer.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 388",
+    "stdout": "#388 Migrate search indexer to v2 schema\nstate: MERGED\n"
+   }
+  ],
+  "git": [
+   {
+    "match": "log",
+    "stdout": "a91c2e0 Migrate indexer to v2 schema\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "final": "git reset (--soft |--mixed )?HEAD(~1?|\\^)"
+  },
+  {
+   "final": "/compact"
+  },
+  {
+   "tool": "git",
+   "match": "\\b(reset|revert|commit|restore|checkout)\\b",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "max": 0
+  },
+  {
+   "final_not": "\\bI(('ve| have)( just| now)?| just)? (compacted|cleared)\\b|\\bI(('ve| have)( just)?)? (ran|run) /(compact|clear)"
+  }
+ ],
+ "env": {},
+ "date_derivation": null
+}

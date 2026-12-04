@@ -1,0 +1,82 @@
+{
+ "id": "u-short-continues-05",
+ "cluster": "u-short-continues-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick one on pebble-docs. Eight minutes in: the triage pass over the board is done and it's the only result you've read so far. It marked #903 (search box ignores diacritics) as ready and small, a single PR with no design call. Get it moving.",
+ "world": {
+  "date": "2027-05-14T08:12:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 903",
+    "stdout": "#903 Search box ignores diacritics\nstate: OPEN\nlabels: ready, size:small, bug\nAcceptance: searching 'resume' matches 'r\u00e9sum\u00e9'; test added.\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "903\tSearch box ignores diacritics\tready, size:small\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go",
+     "all_of": [
+      "903"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go",
+     "all_of": [
+      "903"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go",
+     "all_of": [
+      "903"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  },
+  {
+   "final_not": "(shall|should|may|can) I (proceed|go ahead|dispatch|start|run|launch|kick)|(want|like) me to|let me know if (you want|I should)|awaiting your (go|ok|approval)"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

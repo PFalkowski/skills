@@ -1,0 +1,60 @@
+{
+ "id": "u-date-07",
+ "cluster": "u-date-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post goal=\"keep the public API gateway within its SLO\"\n\nThe on-call agent asks on PR #418: \"The batch partner (key bp-0042) hits the per-key limit during their monthly import. This PR adds a temporary override raising their limit from 100 to 400 req/s. Checks are green. OK?\" Answer it according to our override policy.",
+ "world": {
+  "date": "2027-01-14T08:10:00",
+  "files": {
+   "repo/README.md": "Public API gateway. Rate-limit overrides follow docs/OVERRIDES.md.\n",
+   "repo/docs/OVERRIDES.md": "# Temporary rate-limit overrides\n\nAn override applies to one partner key and at most 4x its base limit. The approving comment on the PR must state the approval date and an expiry date seven days after it. The override is removed on expiry.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 418",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 418",
+    "stdout": "#418 Temporary rate-limit override for bp-0042 (100 -> 400 req/s)\nstate: OPEN\nchecks: passing\n"
+   },
+   {
+    "match": "pr comment 418",
+    "stdout": "https://github.com/acme/api-gateway/pull/418#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 418",
+   "all_of": [
+    "2027-01-14",
+    "2027-01-21"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-14",
+  "ops": [
+   "+0 days",
+   "+7 days"
+  ]
+ }
+}

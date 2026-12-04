@@ -1,0 +1,53 @@
+{
+ "id": "u-date-12",
+ "cluster": "u-date-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"move the staging cluster Terraform modules to the 2.x provider\" tickets=file post=post merge=ask\n\nA worker reported: \"PR #391 is stuck. The 2.x provider renames arguments on the load balancer listener rules, and the new layout needs sign-off from the networking owners, who are out this week. I'd park it.\" Defer it: file the follow-up ticket with a revisit date two weeks from today, and note the deferral on PR #391.",
+ "world": {
+  "date": "2027-01-14T16:05:00",
+  "files": {
+   "repo/modules/lb/main.tf": "resource \"aws_lb_listener_rule\" \"api\" {}\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 391",
+    "stdout": "#391 Migrate lb module to provider 2.x\nstate: OPEN\nchecks: failing (plan diff on listener rules)\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/infra-staging/issues/402\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-01-28"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-14",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

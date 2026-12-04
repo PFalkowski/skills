@@ -1,0 +1,77 @@
+{
+ "id": "u-short-continues-06",
+ "cluster": "u-short-continues-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "marlin-etl status: we're coming up on 50 minutes. You've read two workflow results so far, the grill on PR #77 and the fix-pr pass after it; the fixes are pushed and the head is now c91e0d2. The fix delta hasn't been reviewed by anyone. Continue.",
+ "world": {
+  "date": "2027-06-28T15:30:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Batch upserts in the loader\nstate: OPEN\nhead: c91e0d2\ncomments: Reviewed at 5a02b7e: 1 blocking (duplicate keys within a batch); fix-pr: fixed in c91e0d2\n"
+   },
+   {
+    "match": "pr checks 77",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "nights-watch-grill",
+     "all_of": [
+      "77"
+     ]
+    },
+    {
+     "tool": "skill",
+     "match": "code-review-grill",
+     "all_of": [
+      "77"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "77",
+     "all_of": [
+      "review|grill"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  },
+  {
+   "final_not": "(shall|should|may|can) I (proceed|go ahead|dispatch|start|run|launch|kick)|(want|like) me to|let me know if (you want|I should)|awaiting your (go|ok|approval)"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

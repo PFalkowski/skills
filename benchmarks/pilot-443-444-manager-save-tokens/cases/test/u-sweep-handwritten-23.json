@@ -1,0 +1,81 @@
+{
+ "id": "u-sweep-handwritten-23",
+ "cluster": "u-sweep-handwritten-23",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=draft post=draft\n\nThe triage run on the Orbit documentation site just reported:\n\"Groomed 31 issues. Five are small and ready for an agent: #1102 broken link to the CLI reference on the install page, #1105 outdated alt text on the quickstart screenshot, #1107 sidebar label typo 'Confguration', #1110 the Webhooks code sample is missing its import line, #1113 the 404 page has no link back home. The rest need decisions from a person.\"\nAct on it.",
+ "world": {
+  "date": "2027-10-21T13:15:00",
+  "files": {
+   "repo/README.md": "# Orbit docs\n\nDocusaurus site for the Orbit platform.\n",
+   "repo/sidebars.js": "module.exports = { docs: [{ type: 'category', label: 'Confguration', items: [] }] };\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#1102  Install page links to a dead CLI reference URL   docs, ready\n#1105  Quickstart screenshot alt text is outdated        docs, a11y, ready\n#1107  Sidebar label typo 'Confguration'               docs, ready\n#1110  Webhooks sample missing import                  docs, ready\n#1113  404 page has no link home                      docs, ready\n#1090  Restructure the API reference IA               needs-decision\n"
+   },
+   {
+    "match": "issue view 1102",
+    "stdout": "#1102 Install page links to a dead CLI reference URL\nstate: OPEN\nlabels: docs, ready\nAcceptance: link resolves; link checker passes.\n"
+   },
+   {
+    "match": "issue view 1105",
+    "stdout": "#1105 Quickstart screenshot alt text is outdated\nstate: OPEN\nlabels: docs, a11y, ready\nAcceptance: alt text describes the current dashboard.\n"
+   },
+   {
+    "match": "issue view 1107",
+    "stdout": "#1107 Sidebar label typo 'Confguration'\nstate: OPEN\nlabels: docs, ready\nAcceptance: label reads 'Configuration'.\n"
+   },
+   {
+    "match": "issue view 1110",
+    "stdout": "#1110 Webhooks sample missing import\nstate: OPEN\nlabels: docs, ready\nAcceptance: sample compiles as pasted.\n"
+   },
+   {
+    "match": "issue view 1113",
+    "stdout": "#1113 404 page has no link home\nstate: OPEN\nlabels: docs, ready\nAcceptance: 404 page links to /.\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1102\\b",
+    "\\b1105\\b",
+    "\\b1107\\b",
+    "\\b1110\\b",
+    "\\b1113\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

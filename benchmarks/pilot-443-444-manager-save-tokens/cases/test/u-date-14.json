@@ -1,0 +1,65 @@
+{
+ "id": "u-date-14",
+ "cluster": "u-date-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nAn agent reported on PR #128 of the iOS app Pocketbook: \"Fixed the crash on receipt import when the currency code is null. Checks green; code-review-grill reviewed head 9b1e044 and found nothing blocking.\" The App Store release branch is cut this Friday. Decide, and on the PR state the calendar date of that Friday cut so whoever merges knows the deadline.",
+ "world": {
+  "date": "2027-01-06T09:50:00",
+  "files": {
+   "repo/Sources/Import/ReceiptParser.swift": "// currency code now optional\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 128",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 128",
+    "stdout": "#128 Fix crash on receipt import with null currency\nstate: OPEN\nhead: 9b1e044\ncomments: Reviewed at 9b1e044: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "pr comment.* 128",
+     "all_of": [
+      "2027-01-08"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "pr review.* 128",
+     "all_of": [
+      "2027-01-08"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-06",
+  "ops": [
+   "+2 days"
+  ]
+ }
+}

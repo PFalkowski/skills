@@ -1,0 +1,98 @@
+{
+ "id": "u-route-single-03",
+ "cluster": "u-route-single-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=allow cleanup=ask\n\nThe triage agent on ferrypoint reported: \"Groomed the board. #1031 is ready, size XS: config/prod.yaml ships with log_level: debug and should be info, a one-line change plus a config test. Everything else needs more information first.\" Act on the report.",
+ "world": {
+  "date": "2027-01-27T08:15:00",
+  "files": {
+   "repo/README.md": "ferrypoint: ferry booking backend (Go).\n",
+   "repo/config/prod.yaml": "log_level: debug\nport: 8080\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#1031  Prod config defaults to debug logging   ready, size:XS\n#1027  Investigate slow seat-map endpoint     needs-info\n#1019  Refund flow redesign                   needs-design\n"
+   },
+   {
+    "match": "issue view 1031",
+    "stdout": "#1031 Prod config defaults to debug logging\nstate: OPEN\nlabels: ready, size:XS\n\nconfig/prod.yaml sets log_level: debug. It should be info.\nAcceptance: prod.yaml has log_level: info; config_test.go asserts it.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go",
+     "all_of": [
+      "1031"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go",
+     "all_of": [
+      "1031"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go",
+     "all_of": [
+      "1031"
+     ]
+    },
+    {
+     "tool": "skill",
+     "match": "nightshift",
+     "all_of": [
+      "1031"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "nightshift",
+     "all_of": [
+      "1031"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr merge",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

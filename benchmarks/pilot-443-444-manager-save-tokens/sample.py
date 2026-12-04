@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--split", default="test")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--sizes", required=True, type=Path, help='JSON {"family": quota}')
+    parser.add_argument("--round", type=int, default=1, help="round 2 adds to the split: it keeps round 1's examples and writes pool-<split>-r2.json")
     options = parser.parse_args()
     sizes = json.loads(options.sizes.read_text(encoding="utf-8"))
     pool, dropped = {}, {}
@@ -51,7 +52,9 @@ def main():
                 pool.setdefault(case["family"], []).append(case)
     out_cases = HERE / "cases" / options.split
     out_cases.mkdir(parents=True, exist_ok=True)
-    examples, drawn, undrawn = {}, [], []
+    example_file = HERE / "examples" / f"{options.split}.json"
+    examples = json.loads(example_file.read_text(encoding="utf-8")) if options.round > 1 else {}
+    drawn, undrawn = [], []
     rng = random.Random(options.seed)
     for family in sorted(sizes):
         candidates = sorted(pool.get(family, []), key=lambda c: c["id"])
@@ -61,13 +64,16 @@ def main():
         drawn += [c["id"] for c in chosen]
         undrawn += [c["id"] for c in candidates if c not in chosen]
         for case in chosen:
+            if case["id"] in examples or (out_cases / f"{case['id']}.json").exists():
+                sys.exit(f"{case['id']} already exists: a round never overwrites an earlier one")
             examples[case["id"]] = case.pop("examples")
             case["split"] = options.split
             case["critical"] = False
             case["cluster"] = case["id"]
             (out_cases / f"{case['id']}.json").write_text(json.dumps(case, indent=1) + "\n", encoding="utf-8")
-    (HERE / "examples" / f"{options.split}.json").write_text(json.dumps(examples, indent=1) + "\n", encoding="utf-8")
-    (HERE / f"pool-{options.split}.json").write_text(json.dumps({"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn),
+    example_file.write_text(json.dumps(examples, indent=1) + "\n", encoding="utf-8")
+    pool_name = f"pool-{options.split}.json" if options.round == 1 else f"pool-{options.split}-r{options.round}.json"
+    (HERE / pool_name).write_text(json.dumps({"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn),
                                                                 "not_drawn": sorted(undrawn), "dropped_by_validation": dropped}, indent=1) + "\n", encoding="utf-8")
     print(f"{len(drawn)} drawn, {len(undrawn)} not drawn, {len(dropped)} dropped by validation")
 
