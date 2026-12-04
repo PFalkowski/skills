@@ -181,11 +181,11 @@ authored. B never ran.
 - **Sizing** (`paired_interval`, alpha 0.05, margin 0.10): IMPROVEMENT needs the lower bound above 0.10. With no
   losses, 16 wins in 44 clusters (B passes about 62 percent of the 26 light clusters while A passes none) clears it
   (0.107); 13 wins need 29 clusters, 18 wins need 60. One loss per 33 clusters raises the need to about 66 clusters
-  for the same 0.35 win share. 44 test clusters therefore suffice if B passes at least 16 light clusters with at most
+  for the same 0.35 win share. 44 test clusters therefore suffice if B passes at least 16 light clusters with
   no loss, and the 8 gate clusters are scored separately as critical gates. A pilot A rate of 0 of 5 on light
   clusters shows the room is there. Full scored run: 52 clusters x 3 arms x 2 models x 2 trials = 624 sessions,
   about 9.6 million input and output tokens in all (arm A and B about 21,700 per session, control about 2,600;
-  measured on the pilot), about 6 minutes of wall time per 100 sessions at 8 workers.
+  measured on the pilot), about 10 seconds of wall time per session.
 
 ## Not measured
 
