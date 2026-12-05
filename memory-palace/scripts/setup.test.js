@@ -271,3 +271,50 @@ test('388: join of an unprotected palace that has its own git repository inside 
   assert.strictEqual(result.joined, copy);
   assert.strictEqual(result.warning, undefined);
 });
+
+function keyFolders(t) {
+  const box = sandbox(t);
+  const here = path.join(box.root, 'here');
+  const there = path.join(box.root, 'there');
+  fs.mkdirSync(here);
+  fs.mkdirSync(there);
+  const key = path.join(here, 'keys.txt');
+  fs.writeFileSync(key, 'a-test-passphrase\n', { mode: 0o600 });
+  return { ...box, here, there, key };
+}
+
+test('340: setup with a relative key file path records it as absolute, so browse works from another folder', async (t) => {
+  const { env, here, there, key, record } = keyFolders(t);
+  const palace = path.join(here, 'palace');
+  ok(await cli(env, ['setup', '--palace', palace], { passphrase: { file: 'keys.txt' } }, { cwd: here }));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(record, 'utf8')).palaces[palace].passphrase, { file: key });
+  ok(await cli(env, ['save', '--palace', palace], MEMORY, { cwd: there }));
+  ok(await cli(env, ['browse', '--palace', palace], {}, { cwd: there }));
+});
+
+test('340: join with a relative key file path records it as absolute, so browse works from another folder', async (t) => {
+  const { env, root, here, there, key, record } = keyFolders(t);
+  const source = path.join(root, 'source');
+  ok(await cli(env, ['setup', '--palace', source], { passphrase: { file: key } }));
+  const copy = path.join(root, 'copy');
+  fs.cpSync(source, copy, { recursive: true });
+  ok(await cli(env, ['join', '--palace', copy], { passphrase: { file: 'keys.txt' }, remote: null }, { cwd: here }));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(record, 'utf8')).palaces[copy].passphrase, { file: key });
+  ok(await cli(env, ['browse', '--palace', copy], {}, { cwd: there }));
+});
+
+test('340: setup and join still refuse a key file source that carries another key', async (t) => {
+  const { env, root, here } = keyFolders(t);
+  const source = { file: 'keys.txt', env: 'NOPE' };
+  const refusal = /passphrase must be null, \{"env": "<variable name>"\} or \{"file": "<key file path>"\}\. Nothing was written\./;
+  const palace = path.join(root, 'palace');
+  const setupFailure = await cli(env, ['setup', '--palace', palace], { passphrase: source }, { cwd: here });
+  assert.strictEqual(setupFailure.code, 1);
+  assert.match(setupFailure.stderr, refusal);
+  assert.ok(!fs.existsSync(palace));
+  const copy = path.join(root, 'copy');
+  ok(await cli(env, ['setup', '--palace', copy], { passphrase: { file: path.join(here, 'keys.txt') } }));
+  const joinFailure = await cli(env, ['join', '--palace', copy], { passphrase: source, remote: null }, { cwd: here });
+  assert.strictEqual(joinFailure.code, 1);
+  assert.match(joinFailure.stderr, refusal);
+});

@@ -305,10 +305,22 @@ function checkSource(source) {
   if (!valid) throw new PalaceError('passphrase must be null, {"env": "<variable name>"} or {"file": "<key file path>"}. Nothing was written.');
 }
 
+const absoluteSource = (source) => (typeof source?.file === 'string' ? { ...source, file: path.resolve(source.file) } : source);
+
+const SCHEME_URL = /^[a-z][a-z0-9+.-]*:\/\//i;
+const SCP_URL = /^[^/\\:]+:/;
+
 function checkUrl(url) {
   if (typeof url !== 'string' || url === '') throw new PalaceError('the remote URL must be a non-empty string. Nothing was written.');
   if (!plainUrl(url)) throw new PalaceError(`the remote URL must be at most ${MOST_URL} characters with no control characters. Nothing was written.`);
   if (git.carriesSecret(url)) throw new PalaceError(git.SECRET_URL);
+}
+
+function checkNewUrl(url) {
+  checkUrl(url);
+  if (!path.isAbsolute(url) && !SCHEME_URL.test(url) && !SCP_URL.test(url)) {
+    throw new PalaceError(`the remote ${url} is a relative path, which would mean a different folder from each place this palace is used. Give an absolute path or a URL. Nothing was written.`);
+  }
 }
 
 function recordedOrigin(entry) {
@@ -379,7 +391,7 @@ function checkSetup(dir, real, options, ctx) {
   checkEmpty(dir);
   if (options.backend === 'sqlite') throw new UsageError('v2 has only the folder backend. Nothing was written.');
   if (![undefined, 'folder'].includes(options.backend)) throw new PalaceError('backend must be "folder" or left out. Nothing was written.');
-  if (options.remote !== null) checkUrl(options.remote);
+  if (options.remote !== null) checkNewUrl(options.remote);
   const bad = badLists(options);
   if (bad) throw new PalaceError(`${bad}. Nothing was written.`);
   const protectedPalace = options.passphrase !== null;
@@ -479,6 +491,7 @@ function setup(target, input, ctx) {
   const scope = ctx.scope ?? 'global';
   const root = scope === 'project' ? projectRoot(ctx.env, ctx.cwd) : undefined;
   const options = { kinds: DEFAULT_KINDS, moments: MOMENTS, ...input, remote: input.remote ?? null };
+  options.passphrase = absoluteSource(options.passphrase);
   const dir = path.resolve(target ?? defaultFolder(scope, ctx.env, root));
   const { palace, protection, warning, keyFile, source } = build(dir, target === undefined, options, ctx);
   const machineDefault = bind(ctx.env, scope, palace, { passphrase: source, protected: Boolean(protection), origin: options.remote }, root);
@@ -508,9 +521,10 @@ function checkJoined(dir, palace, passphrase, ctx, joinRemote) {
   return online;
 }
 
-function join(target, options, ctx) {
+function join(target, input, ctx) {
   const root = ctx.scope === 'project' ? projectRoot(ctx.env, ctx.cwd) : undefined;
   const dir = path.resolve(target ?? defaultFolder(ctx.scope, ctx.env, root));
+  const options = { ...input, passphrase: absoluteSource(input.passphrase) };
   checkSource(options.passphrase);
   let palace;
   let origin = options.remote ?? null;
@@ -523,12 +537,12 @@ function join(target, options, ctx) {
       throw new PalaceError(`${dir} has its own git repository. Pass this palace's remote URL to join as "remote", or null if it has none. Nothing was written.`);
     } else if (origin !== null && !git.hasRepo(dir)) {
       throw new PalaceError(`${dir} has no git repository, so join cannot attach a remote. Join without "remote", then run the remote command. Nothing was written.`);
-    } else if (origin !== null) checkUrl(origin);
+    } else if (origin !== null) checkNewUrl(origin);
     const online = checkJoined(dir, palace, options.passphrase, ctx, known ? null : origin);
     if (!git.hasRepo(dir)) warning = checkRepo(palace,readSettings(dir).protected, ctx.env);
     if (online && !known) git.unlink(ctx.env, dir);
   } else {
-    checkUrl(options.remote);
+    checkNewUrl(options.remote);
     const real = realTarget(dir, target === undefined);
     checkEmpty(dir);
     palace = buildBeside(dir, (temp) => {
@@ -721,7 +735,7 @@ function open(ctx) {
       });
     },
     setRemote(input) {
-      checkUrl(input.url);
+      checkNewUrl(input.url);
       return operate('remote', ({ store, online: existing }) => {
         git.checkRemote(env, existing, input.url, gitTimeout(ctx, true));
         if (!existing) git.init(env, dir);

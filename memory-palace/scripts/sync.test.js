@@ -200,6 +200,31 @@ test('setup and remote refuse an unreachable remote', async (t) => {
   assert.deepStrictEqual(palaceState(box.env, dir), before);
 });
 
+test('340: setup, join and remote refuse a relative local remote by name', async (t) => {
+  const box = sandbox(t);
+  const refusal = (name) => new RegExp(`the remote ${name.replace(/[.~]/g, '\\$&')} is a relative path.* Nothing was written\\.`);
+  for (const relative of ['remote.git', './remote.git', '../remote.git', '~/remote.git']) {
+    const target = box.at('palace');
+    assert.match(failed(await cli(box.env, ['setup', '--palace', target], { ...SETTINGS, remote: relative, private: true }), 'setup'), refusal(relative));
+    assert.ok(!fs.existsSync(target), `${target} exists`);
+    assert.match(failed(await cli(box.env, ['join', '--palace', box.at('joined')], { remote: relative, passphrase: null }), 'join'), refusal(relative));
+  }
+  const { dir } = onlinePalace(box, { name: 'online' });
+  assert.match(failed(await cli(box.env, ['remote', '--palace', dir], { url: 'other.git', private: true }), 'remote'), refusal('other.git'));
+});
+
+test('340: a palace whose record holds a relative origin is still read, and remote repairs it', async (t) => {
+  const box = sandbox(t);
+  const { dir, remote } = onlinePalace(box, { name: 'online' });
+  const file = machineFile(box.env);
+  const record = JSON.parse(readFile(file));
+  record.palaces[dir].origin = 'remote.git';
+  fs.writeFileSync(file, JSON.stringify(record));
+  ok(await cli(box.env, ['browse', '--palace', dir], {}));
+  ok(await cli(box.env, ['remote', '--palace', dir], { url: remote, private: true }));
+  assert.strictEqual(recordedOf(box.env, dir), remote);
+});
+
 test('a remote with only refs/heads/topic/main counts as empty', async (t) => {
   const box = sandbox(t);
   const remote = seeded(box, 'topic.git', 'refs/heads/topic/main');
