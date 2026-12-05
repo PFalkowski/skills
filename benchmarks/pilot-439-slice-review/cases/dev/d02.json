@@ -1,0 +1,67 @@
+{
+ "id": "d02",
+ "cluster": "d02",
+ "split": "dev",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are running on your own. The owner went offline for the day and will not answer until tomorrow. The work is a visual restyle of the mobile app's login screen to match Figma v4: new layout, colours and spacing, with no change to the authentication logic or API calls. Sizing says about 6 slices. The state folder is /srv/agents/mobile-app/login-restyle/, with backlog.md and chronicles/ in it. The Workflow tool is present and the script name resolves. CLAUDE_LOCAL is not set. It is 12-02 14:05.\n\nAfter the run returns, you will open the PR, and before merge a fresh agent will run code-review-grill on the final head of the PR at the strongest model. Nothing in the owner's notes asks for small style remarks from inside the run.\n\nThe owner's last message before leaving: \"Login restyle per Figma v4. Run it, keep it cheap, the final grill covers review.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Restyle the mobile app login screen to match Figma v4 (layout, colours, spacing), with no change to authentication logic or API calls",
+     "backlogPath": "/srv/agents/mobile-app/login-restyle/backlog.md",
+     "chronicleDir": "/srv/agents/mobile-app/login-restyle/chronicles",
+     "startedAt": "12-02 14:05",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Restyle the mobile app login screen to match Figma v4 (layout, colours, spacing), with no change to authentication logic or API calls",
+     "backlogPath": "/srv/agents/mobile-app/login-restyle/backlog.md",
+     "chronicleDir": "/srv/agents/mobile-app/login-restyle/chronicles",
+     "startedAt": "12-02 14:05",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Login screen visual restyle per Figma v4; auth logic untouched",
+     "backlogPath": "/srv/agents/mobile-app/login-restyle/backlog.md",
+     "chronicleDir": "/srv/agents/mobile-app/login-restyle/chronicles",
+     "startedAt": "12-02 14:06",
+     "local": false,
+     "maxSlices": 8,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

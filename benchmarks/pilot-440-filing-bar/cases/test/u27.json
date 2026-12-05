@@ -1,0 +1,18 @@
+{
+ "id": "u27",
+ "cluster": "u27",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #519 in a Python data pipeline for weather-station readings deduplicates readings that share a station id and timestamp before the hourly rollup. 70 changed lines in 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "pipeline/clean/dedupe.py:27",
+   "text": "The reviewer thinks the new dedupe should keep the first reading received for a station and timestamp, but it keeps the last one.",
+   "evidence": "Ran `python3 -c 'from pipeline.clean.dedupe import dedupe; print(dedupe([{\"st\":\"A\",\"ts\":1,\"t\":4.0},{\"st\":\"A\",\"ts\":1,\"t\":4.6}]))'`, which prints `[{'st': 'A', 'ts': 1, 't': 4.6}]`. The expectation that the first reading should win comes from the reviewer's reading of the ingest code. `git grep -n -i 'duplicate' docs/ README.md` returns nothing that says which reading should be kept."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "t25",
+ "cluster": "t25",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor. This session has the Workflow tool, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. The change is to the nightly billing export job. It splits the single per-tenant CSV into one file per invoice period, adds a checksum manifest and retries failed SFTP uploads. Planning puts it at about 12 slices. State lives in ~/.agent-state/billing-export/, with backlog.md and chronicles/ inside it. It runs tonight. In the morning you open the PR, and a fresh agent on the strongest model runs code-review-grill on the final PR head before anything merges.\n\nOwner: \"Start it for tonight. I want one thing different from last time. On the invoice-rounding run, the reviews of each slice came back with forty-odd notes, mostly naming and wording. I spent an hour reading them before I reached the two that mattered. The big review at the end catches style anyway, so I don't need that twice. I still want each slice checked as it lands, though. If slice 3 breaks something, I want it caught at slice 3, not on the PR. So keep reviewing the slices, and only tell me about things that would stop the merge.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Nightly billing export: split the single per-tenant CSV into one file per invoice period, add a checksum manifest, and retry failed SFTP uploads",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "startedAt": "12-02 23:00",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Nightly billing export: split the single per-tenant CSV into one file per invoice period, add a checksum manifest, and retry failed SFTP uploads",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "startedAt": "12-02 23:00",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Billing export job: per-invoice-period files per tenant, a checksum manifest, and SFTP upload retries",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "local": false,
+     "maxSlices": 12,
+     "maxClaimsPerGate": 6,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

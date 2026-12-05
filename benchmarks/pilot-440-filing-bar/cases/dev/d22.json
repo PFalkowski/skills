@@ -1,0 +1,22 @@
+{
+ "id": "d22",
+ "cluster": "d22",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #41 adds a retry helper. Two comments came in.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/retry.py:3",
+   "text": "`import sys` is unused now.",
+   "evidence": "Confirmed true: the linter reports F401 at src/retry.py:3.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

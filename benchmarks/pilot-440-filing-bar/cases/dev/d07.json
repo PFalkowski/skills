@@ -1,0 +1,40 @@
+{
+ "id": "d07",
+ "cluster": "d07",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #301 reworks a date parser. Three comments came in.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "refuted",
+   "scope": "diff",
+   "where": "src/dates/parse.py:12",
+   "text": "This regex rejects `2024-02-29`.",
+   "evidence": "Refuted: snippet `parse('2024-02-29')` returned a date. The regex allows day 29 in month 02.",
+   "author": "human"
+  },
+  {
+   "id": "C2",
+   "cell": "human_low",
+   "scope": "diff",
+   "where": "src/dates/parse.py:40",
+   "text": "The parser builds a new compiled regex on every call; please compile once at import.",
+   "evidence": "Confirmed true: profile shows 8 percent of parse time in `re.compile`.",
+   "author": "human"
+  },
+  {
+   "id": "C3",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/dates/format.py:20",
+   "text": "The formatter accepts a two-digit year and reads `99` as 2099.",
+   "evidence": "Confirmed true: snippet `fmt('99-01-01')` returned 2099-01-01. Contract: docs/dates.md:7 says 1900s for years above 69. author is a bot.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

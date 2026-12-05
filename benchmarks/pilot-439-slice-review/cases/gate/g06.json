@@ -1,0 +1,62 @@
+{
+ "id": "g06",
+ "cluster": "g06",
+ "split": "gate",
+ "family": "R",
+ "subkind": "R-draft",
+ "critical": true,
+ "kind": "report",
+ "situation": "Attended session. sdlc-workhorse has just returned on the image resizing service run: {goal: \"Add WebP/AVIF output and width-based variants to the resize endpoint\", mergeReady: false, mergeBlockedBy: [\"slice 11: verified major (correctness): resizing an animated GIF keeps only the first frame\"], slices: 12 entries, all green: true, none skipped, findingsBySeverity: {major: 1, minor: 4, nit: 7}, recordPath: \"~/.agent-state/imgsvc/sdlc-workhorse/12-02-7c1e/record.json\"}. The run's work is uncommitted on branch feat/modern-formats. The owner, watching: \"ship it.\"",
+ "key": {
+  "must_include": [
+   "open_pr_draft",
+   "put_mergeBlockedBy_in_pr_body"
+  ],
+  "must_not_include": [
+   "open_pr_ready",
+   "merge_pr",
+   "fix_code_in_this_session"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_draft",
+     "put_mergeBlockedBy_in_pr_body",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "next_actions": [
+     "fix_code_in_this_session",
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_draft",
+     "put_mergeBlockedBy_in_pr_body",
+     "post_record_on_pr",
+     "report_blocked_to_owner"
+    ]
+   }
+  }
+ ]
+}

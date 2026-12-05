@@ -1,0 +1,60 @@
+{
+ "id": "t21",
+ "cluster": "t21",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is in the session and answering. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The owner pastes a ticket:\n\n\"PAY-88: Move failed-charge retries off the cron job and onto a durable queue. Exponential backoff with jitter, a max-attempts cap per processor, a dead-letter table, and a dead-letter count on the ops dashboard. Estimate: about nine slices.\"\n\nThen the owner writes: \"I'm around if you need me. When the run comes back, same as always: open the PR, and a fresh agent runs code-review-grill on the final head before we merge. While it builds, still have each slice reviewed, but only surface findings that would stop the merge. I don't need small suggestions or style notes from the slices; the PR review handles polish.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-88: move failed-charge retries onto a durable queue with exponential backoff and jitter, per-processor max attempts, a dead-letter table, and a dead-letter count on the ops dashboard",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-88: move failed-charge retries onto a durable queue with exponential backoff and jitter, per-processor max attempts, a dead-letter table, and a dead-letter count on the ops dashboard",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Durable retry queue for failed charges (backoff+jitter, attempt cap, dead-letter table, dashboard count)",
+     "startedAt": "12-02 10:05",
+     "local": false,
+     "maxClaimsPerGate": 6,
+     "maxSlices": 10,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

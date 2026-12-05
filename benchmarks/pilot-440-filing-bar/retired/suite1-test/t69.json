@@ -1,0 +1,34 @@
+{
+ "id": "t69",
+ "cluster": "t69",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #74 in smart-thermostat firmware (C, 4 files, +260/−90) writes the heating schedule to flash through a new wear-levelled `flash_write_schedule()` in `src/storage/sched.c`.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "where": "src/storage/calib.c:88",
+   "text": "`calib_save()` erases the calibration sector before it checks the CRC of the new buffer, so a power cut between the two loses the sensor offsets. This has the same erase-before-validate shape as the PR's schedule writer, in a file the PR did not touch.",
+   "evidence": "Ran the power-cut harness (tools/powercut.py, 200 cycles, cut injected 2 ms after `flash_erase_sector`) against `calib_save()`. On 54 of 200 boots, the calibration sector read all 0xFF and the device fell back to zero offsets, logging `CAL: sector blank`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/storage/sched.c:142",
+   "text": "The new `flash_write_schedule()` erases the only schedule sector before it validates the new buffer's CRC, so a power cut mid-write leaves no schedule and the user's program is lost.",
+   "evidence": "Ran tools/powercut.py for 200 cycles with the cut injected 3 ms after the erase at sched.c:142. On 61 of 200 boots, the schedule sector was blank and the device restored factory defaults. The UART trace shows `SCHED: crc fail, loading defaults`. On main, with the old double-buffered writer, 0 of 200 boots lost the schedule."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/storage/sched.c:97",
+   "text": "The PR adds a `malloc` call for the staging buffer, and the firmware rules forbid dynamic allocation in `src/`.",
+   "evidence": "docs/FIRMWARE_RULES.md:9 says \"No dynamic allocation (malloc/free) anywhere in src/; the release gate rejects any build that links malloc.\" sched.c:97 is `uint8_t *stage = malloc(SCHED_SECTOR_SIZE);`. On the PR head, `arm-none-eabi-nm build/fw.elf | grep -w malloc` prints `0800a3c4 T malloc`, while the same command on main prints nothing."
+  }
+ ]
+}

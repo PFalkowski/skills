@@ -1,0 +1,26 @@
+{
+ "id": "u16",
+ "cluster": "u16",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #88 in a Rust command-line backup archiver adds `--exclude` glob filtering and a header flag for records of excluded paths. About 240 changed lines across four source files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/filter.rs:58",
+   "text": "The new exclude matcher lowercases both the pattern and the path, so `--exclude '*.TMP'` also drops `notes.tmp`. The documented matching is case-sensitive.",
+   "evidence": "Ran `cargo run -- pack tests/fixtures/mixed --exclude '*.TMP' --list` on the PR head. The output listed 11 entries and left out `notes.tmp` and `Draft.Tmp`. On main the same command listed 13 entries. docs/cli.md:47 states: \"Exclude patterns are matched case-sensitively against the path relative to the source root.\""
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/format.rs:34",
+   "text": "The PR adds a flags byte to the archive header but leaves `FORMAT_VERSION` at 3.",
+   "evidence": "CONTRIBUTING.md:31 states: \"Any change to the on-disk header layout must bump FORMAT_VERSION in src/format.rs; a PR that changes the layout without the bump fails review and is not merged.\" The diff inserts `flags: u8` at src/format.rs:34. `cargo test header_size -- --nocapture` shows the header growing from 24 to 25 bytes, and src/format.rs:12 still reads `pub const FORMAT_VERSION: u16 = 3;`."
+  }
+ ]
+}

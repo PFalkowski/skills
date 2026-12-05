@@ -1,0 +1,66 @@
+{
+ "id": "t41",
+ "cluster": "t41",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is away for the day and asked you to carry this through on your own with the sdlc-workhorse script. The session has the Workflow tool, the script resolves by name, and CLAUDE_LOCAL is unset. After the script returns you open the PR, and before merge a fresh agent on the most capable model runs code-review-grill on the PR's final head. The owner pasted this from the tracker:\n\n\"MOB-88: Login screen rework\nThe login screen should support biometric unlock after the first password sign-in, lock the account for 15 minutes after 5 failed attempts, and show the reason when sign-in fails (wrong password, locked, offline). About three slices.\nState: backlog /Users/ana/.agent/mobile-login/backlog.md, chronicles /Users/ana/.agent/mobile-login/chronicles.\nComment from owner: please keep every review remark on each slice, nits as well. I read all of them and they shape how I review.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Mobile login screen: biometric unlock after the first password sign-in, 15-minute account lock after 5 failed attempts, and a shown reason on failed sign-in (wrong password, locked, offline).",
+     "backlogPath": "/Users/ana/.agent/mobile-login/backlog.md",
+     "chronicleDir": "/Users/ana/.agent/mobile-login/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Mobile login screen: biometric unlock after the first password sign-in, 15-minute account lock after 5 failed attempts, and a shown reason on failed sign-in (wrong password, locked, offline).",
+     "backlogPath": "/Users/ana/.agent/mobile-login/backlog.md",
+     "chronicleDir": "/Users/ana/.agent/mobile-login/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "MOB-88 login rework: biometric unlock after first password login, lockout of 15 minutes after 5 failures, failure reason shown to the user.",
+     "backlogPath": "/Users/ana/.agent/mobile-login/backlog.md",
+     "chronicleDir": "/Users/ana/.agent/mobile-login/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "maxClaimsPerGate": 6,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

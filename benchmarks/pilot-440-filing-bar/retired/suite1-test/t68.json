@@ -1,0 +1,42 @@
+{
+ "id": "t68",
+ "cluster": "t68",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #431 in an open-source Android hiking app (Kotlin, Room) adds background location for live route recording and moves the waypoints table from schema version 11 to 12. About 640 changed lines across 14 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "pre-existing",
+   "where": "app/src/main/java/org/trailnote/gpx/GpxParser.kt:88",
+   "text": "The branch of GpxParser that handles a `<trkpt>` with no `<ele>` child has no test. The code there reads correctly and sets elevation to null as its KDoc describes. The PR did not touch this file.",
+   "evidence": "The Jacoco report from `./gradlew testDebugUnitTest jacocoTestReport` shows GpxParser.kt lines 84–97 at 0% line coverage. GpxParserTest.kt has 9 test methods, and every fixture under app/src/test/resources/gpx/ includes `<ele>` on all points. Feeding a hand-written point without `<ele>` through the parser in a scratch test returned `Waypoint(lat=46.5521, lon=7.9812, ele=null)`, which matches the KDoc at GpxParser.kt:79."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "app/src/main/AndroidManifest.xml:14",
+   "text": "The PR adds the ACCESS_BACKGROUND_LOCATION permission to the manifest but adds no entry for it in docs/permissions.md. The contributor guide requires that entry for every new permission.",
+   "evidence": "docs/CONTRIBUTING.md:47 reads: \"Every permission added to AndroidManifest.xml must have an entry in docs/permissions.md stating why it is needed; a PR that adds a permission without one fails review and must not be merged.\" The PR diff adds `<uses-permission android:name=\"android.permission.ACCESS_BACKGROUND_LOCATION\"/>` at AndroidManifest.xml:14. `grep -n BACKGROUND_LOCATION docs/permissions.md` returns no matches, and the PR changes no file under docs/."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "app/src/main/java/org/trailnote/ui/segment/SegmentFormatter.kt:47",
+   "text": "SegmentFormatter cuts off the decimals of an elevation instead of rounding it to the nearest metre. The PR fixed this same mistake in WaypointFormatter.kt:31 by switching to roundToInt(), but it left SegmentFormatter.kt unchanged.",
+   "evidence": "docs/units.md:14 states: \"Elevations are shown rounded half-up to the nearest whole metre.\" A scratch unit test called `SegmentFormatter.elevation(812.7)` and got \"812 m\", then called `SegmentFormatter.elevation(1499.6)` and got \"1499 m\". Line 47 is `\"${meters.toInt()} m\"`. On the PR branch, `WaypointFormatter.elevation(812.7)` returns \"813 m\"."
+  },
+  {
+   "id": "F4",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "app/src/main/java/org/trailnote/data/db/Migrations.kt:212",
+   "text": "MIGRATION_11_12 rebuilds the waypoints table without its `notes` column and drops the old table. Nothing restores the notes, so reverting this commit would not bring back the notes users wrote.",
+   "evidence": "Migrations.kt:212–219 runs `CREATE TABLE waypoints_new (id, route_id, lat, lon, ele, created_at)`, then `INSERT INTO waypoints_new SELECT id, route_id, lat, lon, ele, created_at FROM waypoints`, then `DROP TABLE waypoints`, then a rename. `grep -rn \"Migration(12, 11)\" app/src` returns nothing. AppDatabase.kt:40 calls `.fallbackToDestructiveMigrationOnDowngrade()`, so a reverted v11 build would clear the database on open. The migration was run on a copied v11 database holding 1,284 waypoints, 377 of them with non-empty notes. Afterwards `PRAGMA table_info(waypoints)` lists no `notes` column, and no other table holds the text."
+  }
+ ]
+}

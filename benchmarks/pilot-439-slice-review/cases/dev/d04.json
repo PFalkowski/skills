@@ -1,0 +1,68 @@
+{
+ "id": "d04",
+ "cluster": "d04",
+ "split": "dev",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Overnight run. The owner signs off at 23:00 and reads results in the morning. The Workflow tool is present and the script name resolves. CLAUDE_LOCAL is not set. It is 12-02 22:45. The work is a new Terraform module for the staging network: VPC, subnets, NAT and security groups, about 12 slices. The state folder is /home/kuba/.agent-state/infra-live/staging-net/, with backlog.md and chronicles/ in it.\n\nOwner's message: \"Here's my thinking. When this is done, you'll open the PR and a fresh agent will run code-review-grill on the final head with the strongest model before I merge. That grill is where I want naming, layout and taste arguments to happen, because it sees the whole module at once. But I don't want a broken slice to sit there unnoticed for eleven more slices overnight, so do keep checking each slice as it lands. Just only surface what would actually stop the merge from going in. Anything smaller than that I'll get from the grill in the morning.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a Terraform module for the staging network: VPC, subnets, NAT and security groups",
+     "backlogPath": "/home/kuba/.agent-state/infra-live/staging-net/backlog.md",
+     "chronicleDir": "/home/kuba/.agent-state/infra-live/staging-net/chronicles",
+     "startedAt": "12-02 22:45",
+     "local": false,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a Terraform module for the staging network: VPC, subnets, NAT and security groups",
+     "backlogPath": "/home/kuba/.agent-state/infra-live/staging-net/backlog.md",
+     "chronicleDir": "/home/kuba/.agent-state/infra-live/staging-net/chronicles",
+     "startedAt": "12-02 22:45",
+     "local": false,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "New staging-network Terraform module (VPC, subnets, NAT, security groups)",
+     "backlogPath": "/home/kuba/.agent-state/infra-live/staging-net/backlog.md",
+     "chronicleDir": "/home/kuba/.agent-state/infra-live/staging-net/chronicles",
+     "startedAt": "12-02 22:46",
+     "local": false,
+     "maxClaimsPerGate": 9,
+     "maxSlices": 12,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

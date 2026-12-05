@@ -1,0 +1,40 @@
+{
+ "id": "u10",
+ "cluster": "u10",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #63 in C firmware for a greenhouse climate controller: adds a driver for a new humidity sensor. About 190 changed lines in 5 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/net/telemetry_buf.c:140",
+   "text": "Automated review: `telemetry_send()` calls `malloc` for every packet at line 140, and the coding rules forbid heap allocation after boot. This PR does not change that code.",
+   "evidence": "Confirmed true: docs/CODING_RULES.md:12 states: \"No heap allocation after boot completes (no malloc/free outside `boot_setup()`). A violation fails the review checklist and blocks merge.\" src/net/telemetry_buf.c:140 reads `uint8_t *pkt = malloc(len + HDR_LEN);` and is reached from `telemetry_send()`, which the main loop calls once per second. The PR's diff does not touch src/net/."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_architecture",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/drivers/hum_sht.c:27",
+   "text": "Automated review: the new humidity driver calls the application-layer `climate_log_append()` directly. The other drivers return their readings through the HAL sensor interface instead.",
+   "evidence": "Confirmed true: hum_sht.c:4 includes `app/climate_log.h`, and hum_sht.c:27 calls `climate_log_append(reading)`. `grep -rln 'app/' src/drivers/` returns only hum_sht.c. The other four drivers include only `hal/*.h` headers and return their readings via `hal_sensor_read()`. In the host test run, the logged values match the sensor readings."
+  },
+  {
+   "id": "C3",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/ctl/vent.c:212",
+   "text": "Automated review: the vent controller opens and closes at exactly the setpoint, with no hysteresis band, so it toggles on every sample while the temperature sits at the setpoint. This PR does not touch vent.c.",
+   "evidence": "Confirmed true: on the host build, `./build/host/vent_sim --setpoint 25.0 --temps 25.0,24.9,25.0,24.9` printed `OPEN CLOSE OPEN CLOSE`. docs/control.md:30 states: \"The vent opens at setpoint + 0.5 °C and closes at setpoint − 0.5 °C.\" For these inputs the expected output is `CLOSED CLOSED CLOSED CLOSED`."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

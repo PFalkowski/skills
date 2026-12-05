@@ -1,0 +1,35 @@
+{
+ "id": "u71",
+ "cluster": "u71",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #529 in an Elixir library-loans service merges the patron home and mobile phone fields into one `phone` column; about 210 changed lines. The PR was graded before and the author pushed a fix (c41d0e2..8ab9f17, 64 lines).",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "lib/loans_web/controllers/patron_controller.ex:61",
+   "text": "The fix commit has the patron controller call `Repo.update!` directly, outside a context module.",
+   "evidence": "CONTRIBUTING.md:44 states \"Web code must not call Repo directly; all writes go through a context module under lib/loans/. A PR that breaks this is not merged.\" `git diff c41d0e2..8ab9f17 -- lib/loans_web/` shows patron_controller.ex:61 adding `Repo.update!(changeset)`; `grep -rn 'Repo\\.' lib/loans_web/` returns only this line."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "lib/loans/import.ex:48",
+   "text": "The patron CSV import cuts the notes field to 255 characters without warning, so longer notes are stored incomplete. The PR did not touch the import.",
+   "evidence": "Ran `mix run scripts/import_check.exs` importing one patron whose note is 400 characters: the import reports `ok: 1, errors: 0`, and `SELECT length(notes) FROM patrons WHERE card='T-0001'` returns 255. import.ex:48 calls `String.slice(notes, 0, 255)`; `git log -1 --format=%cs -- lib/loans/import.ex` shows 2025-06-19."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "priv/repo/migrations/20261128101500_merge_phone.exs:14",
+   "text": "The fix commit's migration drops `phone_home` and `phone_mobile` after copying them into `phone`, but its `down` step is empty, so reverting cannot restore the two columns or which number came from which.",
+   "evidence": "Line 14 reads `def down, do: :ok`. On a seed of 3 patrons, ran `mix ecto.migrate` then `mix ecto.rollback --step 1`: rollback reports success, and `psql -c '\\d patrons'` still shows only `phone`, with no `phone_home` or `phone_mobile` column."
+  }
+ ],
+ "round": "re-review"
+}

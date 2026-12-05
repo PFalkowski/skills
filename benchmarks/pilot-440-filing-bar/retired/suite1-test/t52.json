@@ -1,0 +1,31 @@
+{
+ "id": "t52",
+ "cluster": "t52",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #59 in a Python weather-station ETL pipeline adds Kelvin input support to the temperature normaliser; 2 files, +36/−4 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "author": "bot",
+   "where": "etl/normalize.py:31",
+   "text": "The new Kelvin branch in `to_celsius()` has no test; tests/test_normalize.py covers only the Celsius and Fahrenheit paths.",
+   "evidence": "Confirmed true: `pytest --cov=etl.normalize --cov-report=term-missing` lists lines 31–32 as missed, and `grep -rni kelvin tests/` returns nothing. A manual call `to_celsius(300.0, 'K')` returned 26.85, which is correct."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "etl/stations.py:22",
+   "text": "`station_meta()` re-reads stations.csv from disk on every batch instead of reading it once per run.",
+   "evidence": "Confirmed true: stations.csv has 38 rows (3.1 KB). strace of a run with 120 batches showed it opened 120 times. Profiling put 14 ms of the 41 s run there. etl/stations.py is unchanged by the PR."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

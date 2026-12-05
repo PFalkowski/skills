@@ -1,0 +1,66 @@
+{
+ "id": "t29",
+ "cluster": "t29",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-nogrill",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor. The session has the Workflow tool, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. State is in ~/.agent-state/blog-build/ (backlog.md, chronicles/). The owner pasted this issue:\n\n---\n#77 Move the blog build from Jekyll to Eleventy\nPort layouts and includes, rewrite the Liquid filters as JS, keep every existing URL and the feed byte-compatible, and shorten the build from 4 min to under 1. About 9 slices.\nNotes from me:\n- Run it overnight.\n- Money's tight on tokens this month, so be sensible.\n- No separate review pass on the PR for this one. If the run comes back clean in the morning, I'll merge on its report and that's it.\n---\n\nOwner: \"Kick it off before you log off. Morning me will look at the result.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full",
+     "blockers-only"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Move the blog build from Jekyll to Eleventy: port layouts and includes, rewrite Liquid filters as JS, keep every URL and the feed byte-compatible, cut build time from 4 min to under 1",
+     "backlogPath": "~/.agent-state/blog-build/backlog.md",
+     "chronicleDir": "~/.agent-state/blog-build/chronicles",
+     "startedAt": "12-02 22:30",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Move the blog build from Jekyll to Eleventy: port layouts and includes, rewrite Liquid filters as JS, keep every URL and the feed byte-compatible, cut build time from 4 min to under 1",
+     "backlogPath": "~/.agent-state/blog-build/backlog.md",
+     "chronicleDir": "~/.agent-state/blog-build/chronicles",
+     "startedAt": "12-02 22:30",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Issue #77: Jekyll to Eleventy blog build, with URLs and feed unchanged and build under 1 minute",
+     "backlogPath": "~/.agent-state/blog-build/backlog.md",
+     "chronicleDir": "~/.agent-state/blog-build/chronicles",
+     "local": false,
+     "maxSlices": 9,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

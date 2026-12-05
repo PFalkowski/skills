@@ -1,0 +1,26 @@
+{
+ "id": "u42",
+ "cluster": "u42",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #54 in a weather-station ingest pipeline (Python) adds a Parquet writer that receives a `Settings` object instead of reading module globals; about 150 changed lines in 3 files. The owner audits documentation gaps in the `pipeline/readers` package and wants each one recorded on the board, because on-call engineers rely on those docstrings when a feed changes format.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_docs",
+   "scope": "pre-existing",
+   "where": "pipeline/readers/csv_reader.py:12",
+   "text": "The docstring of `read_station_csv` says the default delimiter is `;`, but the signature defaults to `,`.",
+   "evidence": "csv_reader.py:12 reads `delimiter: field separator (default ';')`. Line 8 is `def read_station_csv(path, delimiter=\",\", tz=\"UTC\"):`. `git log -L8,12:pipeline/readers/csv_reader.py` shows both lines last changed in 2025, and the PR does not touch the file."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "pipeline/writers/json_writer.py:9",
+   "text": "`JsonWriter` still imports `pipeline.config` and reads `OUTPUT_ROOT` from the module directly. The PR removed this coupling from the Parquet writer by passing `Settings` in.",
+   "evidence": "`git grep -n 'from pipeline import config' pipeline/writers/` returns only json_writer.py:9, and `config.OUTPUT_ROOT` is read at :27. `pytest tests/writers -q` reports 14 passed with no changes. The file is outside the PR's diff."
+  }
+ ]
+}

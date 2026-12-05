@@ -1,0 +1,26 @@
+{
+ "id": "u69",
+ "cluster": "u69",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #57 in a Python data pipeline that loads weather-station readings into a warehouse adds a `humidity_pct` column to the nightly CSV export in export/csv_writer.py; 2 files, +22/−3. The owner audits missing logs in the ingest/ stage for a data-lineage review and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_observability",
+   "scope": "pre-existing",
+   "where": "pipeline/ingest/reader.py:96",
+   "text": "The ingest reader skips zero-byte input files without writing any log line, so the run summary does not show that a file was skipped. Empty files carry no readings. The PR did not touch this file.",
+   "evidence": "Read pipeline/ingest/reader.py:90–99: `if os.path.getsize(path) == 0: continue` at :96, with no logger call. Ran the reader on a folder with one empty file and two non-empty files: the run log listed the two non-empty files and nothing for the empty one."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "pipeline/warehouse/compact.py:142",
+   "text": "Partition compaction deletes the old partition files before the merged file is written, so a failure during the write loses that day's readings. The PR did not touch this file.",
+   "evidence": "Read pipeline/warehouse/compact.py:130–150: `shutil.rmtree(part_dir)` at :142 runs before `pq.write_table(merged, out_path)` at :147. Ran a snippet that patches `pq.write_table` to raise `OSError` and compacted the partition `date=2026-11-30` (14 files, 86,400 rows): after the exception the partition directory was gone and the merged file did not exist; 0 rows remained for that date."
+  }
+ ]
+}

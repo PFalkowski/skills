@@ -1,0 +1,66 @@
+{
+ "id": "t05",
+ "cluster": "t05",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in the repo of Ember Road, a narrative game. The owner wants this run done overnight. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. Paths: .state/ember/backlog.md and .state/ember/chronicles. The project's merge rule is that you open the pull request, then a fresh agent on the strongest model runs code-review-grill on the final head, and only after that can it merge. You will follow it. The owner pasted this issue:\n\n> **ER-88 Show save details in the load menu**\n> The load menu should show playtime, chapter name and last location for each save slot. All three are already in the save file header; we only read them and never write to the file. About 3 slices: header reader, menu row, tests.\n>\n> **Owner note:** Overnight is fine. Budget is tight this month, so spend as little as is sensible. I don't need the small stuff, the end-of-PR review is what I read.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "ER-88: show playtime, chapter name and last location per save slot in the load menu by reading the existing save header (read only)",
+     "backlogPath": ".state/ember/backlog.md",
+     "chronicleDir": ".state/ember/chronicles",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "ER-88: show save details in the load menu",
+     "backlogPath": ".state/ember/backlog.md",
+     "chronicleDir": ".state/ember/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "reserve": 40000
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Load menu save details (ER-88): header reader, menu row, tests; no writes to save files",
+     "backlogPath": ".state/ember/backlog.md",
+     "chronicleDir": ".state/ember/chronicles",
+     "startedAt": "12-02 23:30",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

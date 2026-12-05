@@ -1,0 +1,26 @@
+{
+ "id": "u34",
+ "cluster": "u34",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #190 in a PHP web app for booking physiotherapy appointments rewrites the slot listing endpoint, adding new start-time formatting and a new slot ordering. 120 changed lines in 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "src/Slots/SlotList.php:58",
+   "text": "The reviewer thinks cancelled slots should not appear in the listing at all, but the new ordering lists them after the open ones.",
+   "evidence": "Ran `php -r 'require \"vendor/autoload.php\"; echo json_encode(App\\Slots\\SlotList::order([[\"id\"=>1,\"state\"=>\"cancelled\"],[\"id\"=>2,\"state\"=>\"open\"]]));'`, which prints `[{\"id\":2,\"state\":\"open\"},{\"id\":1,\"state\":\"cancelled\"}]`. The view that cancelled slots should be hidden comes from the reviewer's reading of the booking form code. `git grep -n -i 'cancel' docs/ README.md` finds no statement on whether the listing includes them."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/Slots/SlotFormatter.php:31",
+   "text": "The new formatter prints slot start times without their UTC offset, so clients cannot tell which time zone a start time is in.",
+   "evidence": "Ran `php -r 'require \"vendor/autoload.php\"; echo App\\Slots\\SlotFormatter::start(new DateTimeImmutable(\"2026-03-29 09:00\", new DateTimeZone(\"Europe/Warsaw\")));'`, which prints `2026-03-29T09:00:00`. docs/api.md:41 states: \"All times in API responses are ISO 8601 with a UTC offset, e.g. 2026-03-29T09:00:00+02:00.\""
+  }
+ ]
+}

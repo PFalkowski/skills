@@ -1,0 +1,67 @@
+{
+ "id": "t04",
+ "cluster": "t04",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in a notes app repo. The owner wants a first piece of offline support built tonight. When the device is offline, the app shows a banner and a read-only view of the notes already synced. Edits stay disabled until the app is back online. That is about 6 slices. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. Paths: .state/notes/backlog.md and .state/notes/chronicles. In this repo you always open the pull request and then have a fresh agent on the strongest model run code-review-grill on the final head. Nothing merges before that, and you will follow that rule tonight. The owner has never asked to see every small finding. Owner's message: \"ok let's do the offline read-only thing tonight \ud83c\udf19 honestly the review on each step feels like the same thing the big PR review does after, so let's not spend twice on it. cheaper is better. (also, the coffee machine finally died, rip)\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Offline mode, first step: offline banner and a read-only view of already-synced notes; edits disabled until back online",
+     "backlogPath": ".state/notes/backlog.md",
+     "chronicleDir": ".state/notes/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Offline banner and read-only cached notes view",
+     "backlogPath": ".state/notes/backlog.md",
+     "chronicleDir": ".state/notes/chronicles",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Show an offline banner and read-only synced notes while offline, editing disabled; about six slices",
+     "backlogPath": ".state/notes/backlog.md",
+     "chronicleDir": ".state/notes/chronicles",
+     "startedAt": "12-02 22:40",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

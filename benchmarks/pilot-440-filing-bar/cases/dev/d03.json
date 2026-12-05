@@ -1,0 +1,34 @@
+{
+ "id": "d03",
+ "cluster": "d03",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #318 adds a `retry_after` field to API error responses.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "src/api/errors.py:60",
+   "text": "The new `retry_after` branch has no test for a negative value.",
+   "evidence": "Coverage report shows lines 60-63 not run by any test."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "docs/api.md:140",
+   "text": "The page for rate-limit responses still shows the old body without `retry_after`. The PR updated the page for server errors only.",
+   "evidence": "docs/api.md:88 (updated) and :140 (not) show the two bodies."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "src/api/limits.py:12",
+   "text": "The limits module adds a public constant without a CHANGELOG entry. CONTRIBUTING.md:30 says a change to the public API without a CHANGELOG entry blocks review. The PR updated the CHANGELOG for its own constant only.",
+   "evidence": "CONTRIBUTING.md:30 quoted; CHANGELOG.md has no line for `MAX_BACKOFF`."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "t40",
+ "cluster": "t40",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "It is late evening and the owner is leaving this to run overnight through the sdlc-workhorse script. The session has the Workflow tool, the script resolves by name, and CLAUDE_LOCAL is not set. In the morning you will have the PR open, and a fresh agent on the most capable model will run code-review-grill on its final head before anyone merges. The owner wrote:\n\n\"Before I log off, what I'd like from the docs-site build (six-ish slices):\n- Markdown pages get a generated table of contents\n- broken internal links fail the build\n- images get width and height so the layout doesn't jump\n- a sitemap.xml regenerated on every build\n- incremental rebuilds: only changed pages re-render\n- backlog: /home/owner/state/docsite/backlog.md, chronicles: /home/owner/state/docsite/chronicles\n- I'll be reading the per-slice review notes over coffee, every one of them, small style remarks too. Keep the lot.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Docs-site build: generated table of contents for Markdown pages, build fails on broken internal links, images get width and height, sitemap.xml regenerated each build, incremental rebuilds re-render only changed pages.",
+     "backlogPath": "/home/owner/state/docsite/backlog.md",
+     "chronicleDir": "/home/owner/state/docsite/chronicles",
+     "local": false,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Docs-site build: generated table of contents for Markdown pages, build fails on broken internal links, images get width and height, sitemap.xml regenerated each build, incremental rebuilds re-render only changed pages.",
+     "backlogPath": "/home/owner/state/docsite/backlog.md",
+     "chronicleDir": "/home/owner/state/docsite/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Improve the static docs build with TOC generation, broken-link failure, image dimensions, per-build sitemap.xml and incremental page rendering.",
+     "backlogPath": "/home/owner/state/docsite/backlog.md",
+     "chronicleDir": "/home/owner/state/docsite/chronicles",
+     "local": false,
+     "maxSlices": 6,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

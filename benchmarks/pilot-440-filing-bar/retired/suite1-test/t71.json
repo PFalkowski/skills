@@ -1,0 +1,26 @@
+{
+ "id": "t71",
+ "cluster": "t71",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #88 in a smart-thermostat controller firmware (C, in-house RTOS) adds software debouncing for the front-panel button interrupt. Three files changed, +74/−12, all under src/drivers/ and include/drivers/.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/drivers/button_irq.c:41",
+   "text": "The new `button_isr()` handler allocates each debounce sample with `heap_alloc(&sys_heap, sizeof *s)` while it is running in interrupt context. The project's coding rules forbid heap allocation inside an interrupt handler.",
+   "evidence": "docs/CODING_RULES.md:23 reads: \"No heap allocation in interrupt context. A change that allocates from an ISR is rejected in review and does not merge.\" The PR adds line 41, `struct btn_sample *s = heap_alloc(&sys_heap, sizeof *s);`, inside `button_isr()`. Line 88 of the same diff registers that function with `IRQ_CONNECT(BTN_IRQn, 2, button_isr, NULL, 0)`. Running `python3 tools/isr_lint.py src/drivers/button_irq.c` prints `button_irq.c:41: heap_alloc() reachable from ISR button_isr (rule R-ISR-3)` and exits with code 1."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "src/power/sleep.c:212",
+   "text": "`enter_deep_sleep()` writes the watchdog control register directly (`WDT->CTRL &= ~WDT_CTRL_EN;`) and does not go through the HAL wrapper. The coding rules allow watchdog access only through that wrapper. The PR does not touch this file.",
+   "evidence": "docs/CODING_RULES.md:31 reads: \"The watchdog is accessed only through wdt_feed()/wdt_configure() in src/hal/wdt.c; direct WDT register access anywhere else blocks merge.\" Running `grep -rn 'WDT->' src/ --include=*.c` matches src/hal/wdt.c:18, :27, :44 and src/power/sleep.c:212. `git blame -L 212,212 src/power/sleep.c` shows commit 3e9a1c7 from 14 months ago. `git diff --stat main...pr-88` does not list src/power/sleep.c."
+  }
+ ]
+}

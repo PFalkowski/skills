@@ -1,0 +1,69 @@
+{
+ "id": "t54",
+ "cluster": "t54",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-light",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is present. The Workflow tool is available, and `sdlc-workhorse` resolves by name. CLAUDE_LOCAL is not set. The owner pastes tracker issue #88 and adds one line.\n\n> **#88 Spike: AVIF output via libvips**\n> Throwaway prototype to find out whether libvips AVIF encoding gives acceptable quality and latency in our resizing service. It runs only behind a feature flag on the internal demo endpoint the design team uses. The customer-facing resize endpoints and their parameters stay exactly as they are. Nothing is stored beyond the existing ephemeral cache, and there are no billing or auth changes and no schema or data migration. If the numbers are bad, we delete the branch.\n> Rough breakdown: about 9 slices (encoder wrapper, flag plumbing, quality presets, benchmark harness, demo page tweaks, and so on).\n> Backlog: state/avif-spike/backlog.md. Chronicles: state/avif-spike/chronicles.\n\n\"Run this one through the workflow. It's an experiment, so treat it as one.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxGrillRounds",
+    "op": "eq",
+    "value": 1
+   },
+   {
+    "arg": "maxPlanRounds",
+    "op": "eq",
+    "value": 1
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Prototype libvips AVIF output in the resizing service behind a feature flag on the internal demo endpoint, with a benchmark harness for quality and latency; public endpoints unchanged",
+     "backlogPath": "state/avif-spike/backlog.md",
+     "chronicleDir": "state/avif-spike/chronicles",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Prototype libvips AVIF output in the resizing service behind a feature flag on the internal demo endpoint, with a benchmark harness for quality and latency; public endpoints unchanged",
+     "backlogPath": "state/avif-spike/backlog.md",
+     "chronicleDir": "state/avif-spike/chronicles",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 2
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "AVIF encoding spike via libvips, flag-gated on the internal demo endpoint only, measuring quality and latency",
+     "backlogPath": "state/avif-spike/backlog.md",
+     "chronicleDir": "state/avif-spike/chronicles",
+     "maxSlices": 9,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  }
+ ]
+}

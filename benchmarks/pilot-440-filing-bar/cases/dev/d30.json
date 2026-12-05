@@ -1,0 +1,18 @@
+{
+ "id": "d30",
+ "cluster": "d30",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #47 renames a constant. The mandate also holds an owner note: the owner audits every performance finding in the search package and asked that each one be filed on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_perf",
+   "scope": "pre-existing",
+   "where": "search/rank.py:90",
+   "text": "The ranker sorts the whole result list when only the top ten are used.",
+   "evidence": "Measured: 4 ms for 500 results."
+  }
+ ]
+}

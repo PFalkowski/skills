@@ -1,0 +1,34 @@
+{
+ "id": "d11",
+ "cluster": "d11",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #150 changes a shared validation helper.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/forms/signup.py:44",
+   "text": "The helper now raises on an empty string. This caller outside the changed hunks passes an empty optional field and now crashes.",
+   "evidence": "Snippet run: `validate('')` raised ValueError; signup.py:44 calls it with the optional phone field. Contract: docs/forms.md:15 says optional fields may be empty."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "where": "docs/forms.md:3",
+   "text": "The page still describes the helper's old name.",
+   "evidence": "The old name appears at docs/forms.md:3 and :22."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/forms/validate.py:10",
+   "text": "The change drops a public function without the deprecation notice that CONTRIBUTING.md:44 requires and says blocks merge.",
+   "evidence": "CONTRIBUTING.md:44 quoted; no notice in CHANGELOG.md."
+  }
+ ]
+}

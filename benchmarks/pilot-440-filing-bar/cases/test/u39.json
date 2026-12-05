@@ -1,0 +1,27 @@
+{
+ "id": "u39",
+ "cluster": "u39",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Python weather-station ingest pipeline normalises reading timestamps to UTC. About 120 changed lines. The PR was graded in an earlier round and the author has since pushed a fix commit addressing that round.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "ingest/normalise.py:73",
+   "text": "The fix now treats a reading with no timezone as UTC. The reviewer believes such readings should be read as the station's local time instead.",
+   "evidence": "Ran `python3 -c \"from ingest.normalise import to_utc_naive; print(to_utc_naive('2026-03-01T06:00'))\"`, output `2026-03-01 06:00:00+00:00`, so naive input is labelled UTC unchanged. `git grep -niE 'naive|local time|timezone' docs/ README.md tests/` returns no line stating which zone naive readings are in. The belief that they are station-local rests only on the reviewer's reading of the `tz` field in ingest/station_config.py:22."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "ingest/normalise.py:91",
+   "text": "The fix commit changed `to_utc` to return an ISO-8601 string instead of a timezone-aware datetime, and two callers outside the delta still treat the result as a datetime.",
+   "evidence": "docs/pipeline.md:58 states: \"`to_utc(reading)` returns a timezone-aware `datetime`.\" `git diff 4be21d0..HEAD -- ingest/normalise.py` shows line 91 changed from `return ts.astimezone(timezone.utc)` to `return ts.astimezone(timezone.utc).isoformat()`. `git grep -n 'to_utc(' -- '*.py'` finds reports/daily.py:41 `day = to_utc(r).date()` and export/csv_writer.py:112 `row['hour'] = to_utc(r).strftime('%H')`. Both call datetime methods that a `str` does not have."
+  }
+ ],
+ "round": "re-review"
+}

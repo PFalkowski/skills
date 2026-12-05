@@ -1,0 +1,18 @@
+{
+ "id": "d29",
+ "cluster": "d29",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #61 renames two helpers. The mandate holds no owner notes.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "db/migrations/0007.py:15",
+   "text": "An old migration rewrites the amount column to cents and has no reverse step.",
+   "evidence": "The `downgrade` at db/migrations/0007.py:30 is `pass`, so a rollback leaves amounts in cents."
+  }
+ ]
+}

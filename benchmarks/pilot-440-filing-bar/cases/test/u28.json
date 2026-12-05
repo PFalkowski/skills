@@ -1,0 +1,31 @@
+{
+ "id": "u28",
+ "cluster": "u28",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #305 in a PHP web service for a public library's catalogue: adds an ISBN-13 search endpoint. About 210 changed lines in 7 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/Catalog/AuthorFormatter.php:72",
+   "text": "Automated review: `formatAuthors` calls `mb_strtolower` on the whole joined name list once per author, inside the loop instead of once before it. This PR does not change that code.",
+   "evidence": "Confirmed true: the loop at AuthorFormatter.php:70–75 contains `mb_strtolower(implode(',', $names))` inside the `foreach`. For a record with 30 authors, a timed run took 0.06 ms, against 0.01 ms with the call moved before the loop, and the output was identical. The file is not in the PR's diff."
+  },
+  {
+   "id": "C2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "author": "human",
+   "where": "routes/api.php:58",
+   "text": "The new route `GET /search/isbn` has no entry in rate_limits.php, and the review rules say every new route needs one.",
+   "evidence": "Confirmed true: docs/REVIEW_RULES.md:9 states: \"Every new HTTP route must have an entry in routes/rate_limits.php. A route without one blocks merge.\" routes/api.php:58 adds `$r->get('/search/isbn', [IsbnSearchController::class, 'show']);`, and `grep -n 'search/isbn' routes/rate_limits.php` returns nothing."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

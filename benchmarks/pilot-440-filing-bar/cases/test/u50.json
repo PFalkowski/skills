@@ -1,0 +1,26 @@
+{
+ "id": "u50",
+ "cluster": "u50",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #340 in a Swift hiking-trail logging app adds the location permission prompt for the route recorder, moves its alert text into localised strings, and updates RouteRecorder's doc comments. About 95 changed lines. The owner audits stale documentation in the Sync module before handing that module to another team and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "Sources/Media/PhotoPicker.swift:77",
+   "text": "The photo-access alert uses a hard-coded English string instead of `L10n.string`, the same pattern this PR fixed in RouteRecorder. The PR did not touch PhotoPicker.swift.",
+   "evidence": "CONTRIBUTING.md:22 states: \"No view may contain a hard-coded user-facing string; use L10n.string(_:). Code that breaks this rule fails review and is not merged.\" PhotoPicker.swift:77 is `Text(\"Allow access to your photos to attach them to a hike\")`. `git log -L77,77:Sources/Media/PhotoPicker.swift` shows the line unchanged since commit e2d81f0, five months ago."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_docs",
+   "scope": "sibling",
+   "where": "Sources/Sync/TrailUploader.swift:19",
+   "text": "The doc comment on `upload(_:)` says a failed upload is retried 3 times, but the code retries 5 times. The PR did not touch TrailUploader.swift.",
+   "evidence": "TrailUploader.swift:19 reads `/// Retries a failed upload up to 3 times.` Line 31 is `private let maxRetries = 5`. `git log -S'maxRetries = 3'` shows the value changed to 5 in commit 7b3c9a2 without the comment being updated."
+  }
+ ]
+}

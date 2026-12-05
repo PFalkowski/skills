@@ -1,0 +1,26 @@
+{
+ "id": "t37",
+ "cluster": "t37",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 in a Swift journaling app for iOS adds server sync for drafts: the new Sources/Sync/DraftMerger.swift and changes to the sync scheduler. 4 files, +260/−12.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "pre-existing",
+   "where": "Sources/Export/MarkdownExporter.swift:40",
+   "text": "The Markdown exporter's branch for entries with image attachments has no test; the exporter's tests use only text entries. The PR does not touch this code.",
+   "evidence": "`grep -rn 'attachments' Tests/ExportTests/` returns nothing. `swift test --enable-code-coverage` reports MarkdownExporter.swift lines 40-58 as not executed. Exporting a sample entry with two images by hand gives the expected Markdown."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "Sources/Sync/DraftMerger.swift:91",
+   "text": "The merge keeps only drafts that have a server ID. Drafts written offline and never synced are deleted from the local store after the first sync.",
+   "evidence": "Ran `swift test --filter DraftMergerTests/testOfflineDraftsSurvive` against a store with 3 synced drafts and 1 offline draft. The store holds 4 rows before `merge(server:)` and 3 after. The offline draft (id `D-0042`, 1,180 characters) is gone and does not exist on the server."
+  }
+ ]
+}

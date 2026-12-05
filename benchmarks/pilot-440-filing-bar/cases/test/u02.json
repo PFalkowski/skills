@@ -1,0 +1,27 @@
+{
+ "id": "u02",
+ "cluster": "u02",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Rust CLI that converts tile maps between formats adds a --palette flag; about 140 changed lines across 5 files. The PR was graded before, and the author has since pushed a fix commit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "src/palette.rs:61",
+   "text": "The fix commit adds a helper named `fixup` that remaps out-of-range palette indices. The name does not say what it does.",
+   "evidence": "`fixup` is defined at src/palette.rs:61 in the fix commit and called once at src/convert.rs:140. `cargo fmt --check` and `cargo clippy -- -W clippy::pedantic` report nothing on either line."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/palette.rs:77",
+   "text": "The fix commit adds an `unsafe` block that transmutes the index buffer, with no `// SAFETY:` comment above it.",
+   "evidence": "REVIEW.md:12 reads: 'Every `unsafe` block carries a `// SAFETY:` comment stating the invariant it relies on. A PR with an unsafe block lacking one is not approved for merge.' `git diff 4e1a9c0..HEAD -- src/` shows the block at src/palette.rs:77-80, and `grep -n 'SAFETY' src/palette.rs` returns no match."
+  }
+ ],
+ "round": "re-review"
+}
