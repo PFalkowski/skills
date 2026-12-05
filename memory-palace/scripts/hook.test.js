@@ -115,6 +115,16 @@ test('357-6: with CLAUDE_CONFIG_DIR set, install writes there and not under HOME
   assert.ok(!fs.existsSync(box.settings));
 });
 
+test('389: a relative CLAUDE_CONFIG_DIR is ignored: nothing is created in the current folder and the settings file under HOME is used', async (t) => {
+  const box = sandbox(t);
+  const scratch = path.join(box.root, 'scratch');
+  fs.mkdirSync(scratch);
+  const env = { ...box.env, CLAUDE_CONFIG_DIR: 'relative-dir' };
+  assert.strictEqual(ok(await cli(env, ['hook'], { action: 'install' }, { cwd: scratch })).settings, box.settings);
+  assert.deepStrictEqual(fs.readdirSync(scratch), []);
+  assert.deepStrictEqual(ownHandlers(box.read()), [HANDLER]);
+});
+
 test('357-7: install through a linked settings file keeps the link and the mode', { skip: process.platform === 'win32' }, async (t) => {
   const box = sandbox(t);
   const target = path.join(box.root, 'dotfiles', 'settings.json');

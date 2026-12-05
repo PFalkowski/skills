@@ -22,6 +22,7 @@ const reviewModel = args.tiers?.review ?? 'opus'
 
 const NO_SPAWN = `You are the ONLY agent on your task. You have no Agent, Task or Workflow tool — do
 NOT delegate or spawn; anything that appears to work is role-play. Do the work yourself.`
+const RM_RULE = 'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const DATES = 'Take any date or time from the `date` command, never from memory.'
 
 const SHA = /\b[0-9a-f]{40}\b/i
@@ -49,24 +50,24 @@ summary names why a human would want it on the board. Post the review summary on
 const fixPrompt = it => it.kind === 'conflict'
   ? `Resolve the merge conflict on PR #${it.pr} of ${args.repo ?? 'this repo'}. ${it.instruction ?? ''}
    Work in your own worktree on the PR branch: fetch, merge origin/<base> into it, resolve the
-   conflicts keeping the intent of both sides, run the repo checks, push. ${DATES} ${NO_SPAWN}
+   conflicts keeping the intent of both sides, run the repo checks, push. ${DATES} ${NO_SPAWN} ${RM_RULE}
    Return {pr, head: the full 40-hex sha you pushed, summary: one line}.`
   : `Fix ticket #${it.ticket} of ${args.repo ?? 'this repo'}: ${it.instruction ?? ''}
    Work in your own worktree on a new branch from a fresh origin/main. Test-first where code
    changes. Touch only what the ticket needs. Open a PR that says "Closes #${it.ticket}".
-   ${DATES} ${NO_SPAWN}
+   ${DATES} ${NO_SPAWN} ${RM_RULE}
    Return {pr, head: the full 40-hex sha you pushed, summary: one line}.`
 
 const reviewPrompt = (pr, head, round, prev) =>
   `Run code-review-grill on PR #${pr} of ${args.repo ?? 'this repo'} at head ${head}${
     round > 1 ? `, reviewing only the delta since ${prev}` : ''}. You did not write it.
-   ${FILING_BAR} ${DATES} ${NO_SPAWN}
+   ${FILING_BAR} ${DATES} ${NO_SPAWN} ${RM_RULE}
    Return {head: the 40-hex sha you reviewed, blockers: open blocking findings, minor, nits,
    verdict: one short phrase}.`
 
 const fixReviewPrompt = (pr, head) =>
   `Run fix-pr in auto mode on PR #${pr} of ${args.repo ?? 'this repo'} at head ${head}: address every
-   open review thread (fix, answer, or note it as carried), run the repo checks, push. ${DATES} ${NO_SPAWN}
+   open review thread (fix, answer, or note it as carried), run the repo checks, push. ${DATES} ${NO_SPAWN} ${RM_RULE}
    Return {pr, head: the full 40-hex sha you pushed, summary: one line}.`
 
 const failed = []
