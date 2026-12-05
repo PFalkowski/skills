@@ -305,9 +305,17 @@ function checkSource(source) {
   if (!valid) throw new PalaceError('passphrase must be null, {"env": "<variable name>"} or {"file": "<key file path>"}. Nothing was written.');
 }
 
+const absoluteSource = (source) => (typeof source?.file === 'string' ? { file: path.resolve(source.file) } : source);
+
+const SCHEME_URL = /^[a-z][a-z0-9+.-]*:\/\//i;
+const SCP_URL = /^[^/\\:]+:/;
+
 function checkUrl(url) {
   if (typeof url !== 'string' || url === '') throw new PalaceError('the remote URL must be a non-empty string. Nothing was written.');
   if (!plainUrl(url)) throw new PalaceError(`the remote URL must be at most ${MOST_URL} characters with no control characters. Nothing was written.`);
+  if (!path.isAbsolute(url) && !SCHEME_URL.test(url) && !SCP_URL.test(url)) {
+    throw new PalaceError(`the remote ${url} is a relative path, which would mean a different folder from each place this palace is used. Give an absolute path or a URL. Nothing was written.`);
+  }
   if (git.carriesSecret(url)) throw new PalaceError(git.SECRET_URL);
 }
 
@@ -479,6 +487,7 @@ function setup(target, input, ctx) {
   const scope = ctx.scope ?? 'global';
   const root = scope === 'project' ? projectRoot(ctx.env, ctx.cwd) : undefined;
   const options = { kinds: DEFAULT_KINDS, moments: MOMENTS, ...input, remote: input.remote ?? null };
+  options.passphrase = absoluteSource(options.passphrase);
   const dir = path.resolve(target ?? defaultFolder(scope, ctx.env, root));
   const { palace, protection, warning, keyFile, source } = build(dir, target === undefined, options, ctx);
   const machineDefault = bind(ctx.env, scope, palace, { passphrase: source, protected: Boolean(protection), origin: options.remote }, root);
@@ -508,9 +517,10 @@ function checkJoined(dir, palace, passphrase, ctx, joinRemote) {
   return online;
 }
 
-function join(target, options, ctx) {
+function join(target, input, ctx) {
   const root = ctx.scope === 'project' ? projectRoot(ctx.env, ctx.cwd) : undefined;
   const dir = path.resolve(target ?? defaultFolder(ctx.scope, ctx.env, root));
+  const options = { ...input, passphrase: absoluteSource(input.passphrase) };
   checkSource(options.passphrase);
   let palace;
   let origin = options.remote ?? null;
