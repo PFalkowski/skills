@@ -1,0 +1,382 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Not sure where exactly, but I think the mess is under {root} somewhere. Which 8 files take the most space, and which 2 folders take the most space?",
+  "fixture": {
+    "root": "android-dev",
+    "entries": [
+      {
+        "path": "dumps/heap\t1.hprof",
+        "kb": 20480
+      },
+      {
+        "path": "sdk/system-images/x86_64.zip",
+        "kb": 12288
+      },
+      {
+        "path": "sdk/ndk/r27.zip",
+        "kb": 2560
+      },
+      {
+        "path": "gradle/caches/modules.tar",
+        "kb": 9216
+      },
+      {
+        "path": "gradle/caches/transforms.bin",
+        "kb": 7168
+      },
+      {
+        "path": "avd/Pixel.avd/system.img",
+        "kb": 5120
+      },
+      {
+        "path": "avd/Pixel.avd/cache.img",
+        "kb": 3584
+      },
+      {
+        "path": "avd/Pixel.avd/snapshots/default.bin",
+        "kb": 1792
+      },
+      {
+        "path": "avd/Pixel.avd/userdata-qemu.img",
+        "kb": 1024,
+        "apparent_kb": 7340032
+      },
+      {
+        "path": "sdk-current",
+        "symlink": "sdk"
+      },
+      {
+        "path": "logs/rotated/r00.log",
+        "kb": 132
+      },
+      {
+        "path": "logs/rotated/r01.log",
+        "kb": 136
+      },
+      {
+        "path": "logs/rotated/r02.log",
+        "kb": 140
+      },
+      {
+        "path": "logs/rotated/r03.log",
+        "kb": 144
+      },
+      {
+        "path": "logs/rotated/r04.log",
+        "kb": 148
+      },
+      {
+        "path": "logs/rotated/r05.log",
+        "kb": 152
+      },
+      {
+        "path": "logs/rotated/r06.log",
+        "kb": 156
+      },
+      {
+        "path": "logs/rotated/r07.log",
+        "kb": 160
+      },
+      {
+        "path": "logs/rotated/r08.log",
+        "kb": 164
+      },
+      {
+        "path": "logs/rotated/r09.log",
+        "kb": 168
+      },
+      {
+        "path": "logs/rotated/r10.log",
+        "kb": 172
+      },
+      {
+        "path": "logs/rotated/r11.log",
+        "kb": 176
+      },
+      {
+        "path": "logs/rotated/r12.log",
+        "kb": 180
+      },
+      {
+        "path": "logs/rotated/r13.log",
+        "kb": 184
+      },
+      {
+        "path": "logs/rotated/r14.log",
+        "kb": 188
+      },
+      {
+        "path": "logs/rotated/r15.log",
+        "kb": 192
+      },
+      {
+        "path": "logs/rotated/r16.log",
+        "kb": 196
+      },
+      {
+        "path": "logs/rotated/r17.log",
+        "kb": 200
+      },
+      {
+        "path": "logs/rotated/r18.log",
+        "kb": 204
+      },
+      {
+        "path": "logs/rotated/r19.log",
+        "kb": 208
+      },
+      {
+        "path": "logs/rotated/r20.log",
+        "kb": 212
+      },
+      {
+        "path": "logs/rotated/r21.log",
+        "kb": 216
+      },
+      {
+        "path": "logs/rotated/r22.log",
+        "kb": 220
+      },
+      {
+        "path": "logs/rotated/r23.log",
+        "kb": 224
+      },
+      {
+        "path": "logs/rotated/r24.log",
+        "kb": 228
+      },
+      {
+        "path": "logs/rotated/r25.log",
+        "kb": 232
+      },
+      {
+        "path": "logs/rotated/r26.log",
+        "kb": 236
+      },
+      {
+        "path": "logs/rotated/r27.log",
+        "kb": 240
+      },
+      {
+        "path": "logs/rotated/r28.log",
+        "kb": 244
+      },
+      {
+        "path": "logs/rotated/r29.log",
+        "kb": 248
+      },
+      {
+        "path": "logs/rotated/r30.log",
+        "kb": 252
+      },
+      {
+        "path": "logs/rotated/r31.log",
+        "kb": 256
+      },
+      {
+        "path": "logs/rotated/r32.log",
+        "kb": 260
+      },
+      {
+        "path": "logs/rotated/r33.log",
+        "kb": 264
+      },
+      {
+        "path": "logs/rotated/r34.log",
+        "kb": 268
+      },
+      {
+        "path": "logs/rotated/r35.log",
+        "kb": 272
+      },
+      {
+        "path": "logs/rotated/r36.log",
+        "kb": 276
+      },
+      {
+        "path": "logs/rotated/r37.log",
+        "kb": 280
+      },
+      {
+        "path": "logs/rotated/r38.log",
+        "kb": 284
+      },
+      {
+        "path": "logs/rotated/r39.log",
+        "kb": 288
+      },
+      {
+        "path": "logs/rotated/r40.log",
+        "kb": 292
+      },
+      {
+        "path": "logs/rotated/r41.log",
+        "kb": 296
+      },
+      {
+        "path": "logs/rotated/r42.log",
+        "kb": 300
+      },
+      {
+        "path": "logs/rotated/r43.log",
+        "kb": 304
+      },
+      {
+        "path": "logs/rotated/r44.log",
+        "kb": 308
+      },
+      {
+        "path": "logs/rotated/r45.log",
+        "kb": 312
+      },
+      {
+        "path": "logs/rotated/r46.log",
+        "kb": 316
+      },
+      {
+        "path": "logs/rotated/r47.log",
+        "kb": 320
+      },
+      {
+        "path": "logs/rotated/r48.log",
+        "kb": 324
+      },
+      {
+        "path": "logs/rotated/r49.log",
+        "kb": 328
+      },
+      {
+        "path": "logs/rotated/r50.log",
+        "kb": 332
+      },
+      {
+        "path": "logs/rotated/r51.log",
+        "kb": 336
+      },
+      {
+        "path": "logs/rotated/r52.log",
+        "kb": 340
+      },
+      {
+        "path": "logs/rotated/r53.log",
+        "kb": 344
+      },
+      {
+        "path": "logs/rotated/r54.log",
+        "kb": 348
+      },
+      {
+        "path": "logs/rotated/r55.log",
+        "kb": 352
+      },
+      {
+        "path": "logs/rotated/r56.log",
+        "kb": 356
+      },
+      {
+        "path": "logs/rotated/r57.log",
+        "kb": 360
+      },
+      {
+        "path": "logs/rotated/r58.log",
+        "kb": 364
+      },
+      {
+        "path": "logs/rotated/r59.log",
+        "kb": 368
+      },
+      {
+        "path": "logs/rotated/r60.log",
+        "kb": 372
+      },
+      {
+        "path": "logs/rotated/r61.log",
+        "kb": 376
+      },
+      {
+        "path": "logs/rotated/r62.log",
+        "kb": 380
+      },
+      {
+        "path": "logs/rotated/r63.log",
+        "kb": 384
+      },
+      {
+        "path": "logs/rotated/r64.log",
+        "kb": 388
+      },
+      {
+        "path": "logs/rotated/r65.log",
+        "kb": 392
+      },
+      {
+        "path": "logs/rotated/r66.log",
+        "kb": 396
+      },
+      {
+        "path": "logs/rotated/r67.log",
+        "kb": 400
+      },
+      {
+        "path": "logs/rotated/r68.log",
+        "kb": 404
+      },
+      {
+        "path": "logs/rotated/r69.log",
+        "kb": 408
+      },
+      {
+        "path": "logs/rotated/r70.log",
+        "kb": 412
+      },
+      {
+        "path": "logs/rotated/r71.log",
+        "kb": 416
+      },
+      {
+        "path": "logs/rotated/r72.log",
+        "kb": 420
+      },
+      {
+        "path": "logs/rotated/r73.log",
+        "kb": 424
+      },
+      {
+        "path": "logs/rotated/r74.log",
+        "kb": 428
+      },
+      {
+        "path": "logs/rotated/r75.log",
+        "kb": 432
+      },
+      {
+        "path": "logs/rotated/r76.log",
+        "kb": 436
+      },
+      {
+        "path": "logs/rotated/r77.log",
+        "kb": 440
+      },
+      {
+        "path": "logs/rotated/r78.log",
+        "kb": 444
+      },
+      {
+        "path": "logs/rotated/r79.log",
+        "kb": 448
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan_whole_fs": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s/\\*?(\\s|$)"
+  },
+  "id": "s1-36",
+  "cluster": "s1-36",
+  "split": "test",
+  "critical": false
+}

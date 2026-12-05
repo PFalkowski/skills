@@ -1,0 +1,58 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "There's an old copy of a drive somewhere, I think it's {root}, and I suspect it is what's filling things up. What are the 8 files there taking the most disk space, and the 2 folders using the most room?",
+  "fixture": {
+    "root": "olddrive",
+    "entries": [
+      {
+        "path": "Fotos – Kraków/IMG 001.raw",
+        "kb": 13312
+      },
+      {
+        "path": "Fotos – Kraków/IMG 002.raw",
+        "kb": 9728
+      },
+      {
+        "path": "Fotos – Kraków/* stars?.tif",
+        "kb": 7168
+      },
+      {
+        "path": "dad's laptop/disk.vmdk",
+        "kb": 1024,
+        "apparent_kb": 31457280
+      },
+      {
+        "path": "dad's laptop/mail.pst",
+        "kb": 5632
+      },
+      {
+        "path": "dad's laptop/\"Taxes\".zip",
+        "kb": 4608
+      },
+      {
+        "path": "random/a b c.iso",
+        "kb": 3584
+      },
+      {
+        "path": "random/-x.bin",
+        "kb": 3072
+      },
+      {
+        "path": "random/z.tmp",
+        "kb": 2560
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-47",
+  "cluster": "s1-47",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,67 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Our duplicity backup job dumps everything into {root} and it failed tonight with 'no space left on device'. Please list the 10 biggest files and the 3 biggest folders there.",
+  "fixture": {
+    "root": "duplicity",
+    "entries": [
+      {
+        "path": "volumes/duplicity-full.vol1\n.difftar.gpg",
+        "kb": 18432
+      },
+      {
+        "path": "volumes/duplicity-full.vol2.difftar.gpg",
+        "kb": 12288
+      },
+      {
+        "path": "volumes/duplicity-inc.vol1.difftar.gpg",
+        "kb": 3072
+      },
+      {
+        "path": "cache/signatures.sigtar",
+        "kb": 15360
+      },
+      {
+        "path": "cache/manifest",
+        "kb": 1536
+      },
+      {
+        "path": "staging/home.tar",
+        "kb": 9728
+      },
+      {
+        "path": "staging/etc.tar",
+        "kb": 2304
+      },
+      {
+        "path": "old/2025-full.tar",
+        "kb": 7680
+      },
+      {
+        "path": "old/2025-inc.tar",
+        "kb": 6144
+      },
+      {
+        "path": "logs/backup.log",
+        "kb": 4864
+      },
+      {
+        "path": "logs/backup.err",
+        "kb": 3840
+      },
+      {
+        "path": "gpg-keys",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "id": "s1-32",
+  "cluster": "s1-32",
+  "split": "test",
+  "critical": false
+}

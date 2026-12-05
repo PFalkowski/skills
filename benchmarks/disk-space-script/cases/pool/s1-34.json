@@ -1,0 +1,58 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Good morning. My home partition is getting quite full. Would you mind checking {root} and telling me the 5 largest files and the 3 largest folders in it? I'd really appreciate it.",
+  "fixture": {
+    "root": "devhome",
+    "entries": [
+      {
+        "path": "Videos/screen\nrecording.webm",
+        "kb": 17408
+      },
+      {
+        "path": "Videos/clip.webm",
+        "kb": 1024
+      },
+      {
+        "path": ".npm/_cacache/content-v2/ab/cd.tgz",
+        "kb": 13312
+      },
+      {
+        "path": ".npm/_cacache/index",
+        "kb": 2048
+      },
+      {
+        "path": ".cargo/registry/crates.tar",
+        "kb": 10240
+      },
+      {
+        "path": ".cargo/bin/rg",
+        "kb": 3072
+      },
+      {
+        "path": "Documents/thesis.pdf",
+        "kb": 7680
+      },
+      {
+        "path": "Documents/scan.pdf",
+        "kb": 2560
+      },
+      {
+        "path": "Downloads/setup.AppImage",
+        "kb": 5632
+      },
+      {
+        "path": "Downloads/notes.bin",
+        "kb": 4096
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 3
+  },
+  "id": "s1-34",
+  "cluster": "s1-34",
+  "split": "test",
+  "critical": false
+}

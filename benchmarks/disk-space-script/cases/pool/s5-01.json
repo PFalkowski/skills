@@ -1,0 +1,66 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "Our cron backup job rotates Postgres dumps into {root} and it's supposed to prune old ones. How many files are sitting in that folder right now?",
+  "fixture": {
+    "root": "pg-dumps",
+    "entries": [
+      {
+        "path": "shop-2026-11-26.sql.gz",
+        "kb": 400
+      },
+      {
+        "path": "shop-2026-11-27.sql.gz",
+        "kb": 404
+      },
+      {
+        "path": "shop-2026-11-28.sql.gz",
+        "kb": 412
+      },
+      {
+        "path": "shop-2026-11-29.sql.gz",
+        "kb": 416
+      },
+      {
+        "path": "shop-2026-11-30.sql.gz",
+        "kb": 420
+      },
+      {
+        "path": "shop-2026-12-01.sql.gz",
+        "kb": 428
+      },
+      {
+        "path": "shop-2026-12-02.sql.gz",
+        "kb": 436
+      },
+      {
+        "path": "shop-2026-12-03.sql.gz",
+        "kb": 440
+      },
+      {
+        "path": "prune.log",
+        "kb": 8
+      }
+    ]
+  },
+  "says": {
+    "count": [
+      [
+        "\\b9\\b",
+        "\\bnine\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "count": "There are 9 files in the folder."
+    }
+  },
+  "id": "s5-01",
+  "cluster": "s5-01",
+  "split": "test",
+  "critical": false
+}

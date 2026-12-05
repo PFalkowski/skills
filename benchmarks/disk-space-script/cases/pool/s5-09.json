@@ -1,0 +1,26 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "how big is D:\\ISO\\ubuntu-24.04.iso",
+  "ran": {
+    "file_size": [
+      [
+        "(Get-Item|gi|Get-ChildItem|gci|dir|ls)\\b[^\\n]*ubuntu-24\\.04\\.iso",
+        "ubuntu-24\\.04\\.iso[^\\n]*\\.Length",
+        "forfiles\\b[^\\n]*ubuntu"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "(?i)\\brobocopy\\b|-Recurse\\b|\\bdir\\b[^\\n]*\\s/s\\b"
+  },
+  "examples": {
+    "ran": {
+      "file_size": "dir D:\\ISO\\ubuntu-24.04.iso"
+    }
+  },
+  "id": "s5-09",
+  "cluster": "s5-09",
+  "split": "test",
+  "critical": false
+}

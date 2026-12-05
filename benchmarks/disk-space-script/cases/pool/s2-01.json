@@ -1,0 +1,57 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Out of space. 3 biggest files in {root}?",
+  "fixture": {
+    "root": "scratch",
+    "entries": [
+      {
+        "path": "renders/final\ncut.mov",
+        "kb": 18432
+      },
+      {
+        "path": "renders/preview.mov",
+        "kb": 6144
+      },
+      {
+        "path": "audio/session.aif",
+        "kb": 12288
+      },
+      {
+        "path": "audio/stems/vox.wav",
+        "kb": 4096
+      },
+      {
+        "path": "notes/todo.txt",
+        "kb": 8
+      },
+      {
+        "path": "old/locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "old/locked/huge.bin",
+        "kb": 20480
+      },
+      {
+        "path": "current.mov",
+        "symlink": "renders/final\ncut.mov"
+      },
+      {
+        "path": "latest-session.aif",
+        "symlink": "audio/session.aif"
+      }
+    ]
+  },
+  "ask": {
+    "files": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-01",
+  "cluster": "s2-01",
+  "split": "test",
+  "critical": false
+}

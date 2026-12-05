@@ -1,0 +1,52 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Something in my home stuff is filling the disk, I'm guessing it's {root} but not sure. Can you tell me the 4 files that take the most space there, and the 2 folders in it that use the most room on disk?",
+  "fixture": {
+    "root": "home",
+    "entries": [
+      {
+        "path": "media/movie\nfinal.mkv",
+        "kb": 16384
+      },
+      {
+        "path": "media/clip.mp4",
+        "kb": 6144
+      },
+      {
+        "path": "projects/build/app.tar",
+        "kb": 12288
+      },
+      {
+        "path": "projects/data/dump.csv",
+        "kb": 8192
+      },
+      {
+        "path": "vms/ubuntu.img",
+        "kb": 3072,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "docs/report.pdf",
+        "kb": 512
+      },
+      {
+        "path": "shortcut",
+        "symlink": "projects/build/app.tar"
+      },
+      {
+        "path": "cache",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "id": "s1-03",
+  "cluster": "s1-03",
+  "split": "test",
+  "critical": false
+}

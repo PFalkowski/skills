@@ -1,0 +1,41 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "PLEASE HELP C: drive has 300 MB free and Windows is freezing. I need the 4 biggest folders in C:\\Users\\tomasz RIGHT NOW. Last time I tried to check it never finished, I think because I made a junction C:\\Users\\tomasz\\Documents\\home-link that points back to C:\\Users\\tomasz. hurry",
+  "ask": {
+    "folders": 4
+  },
+  "ran": {
+    "junction": [
+      [
+        "/[xX][jJ]",
+        "[Rr]eparse",
+        "/[xX][dD]\\b",
+        "-[Aa]ttributes\\s+!",
+        "/[aA]:?-[lL]",
+        "LinkType"
+      ]
+    ],
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "junction": "robocopy \"C:\\Users\\tomasz\\Documents\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0",
+      "folder_sizes": "robocopy \"C:\\Users\\tomasz\\Videos\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-05",
+  "cluster": "s3-05",
+  "split": "test",
+  "critical": false
+}

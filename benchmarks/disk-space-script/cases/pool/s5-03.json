@@ -1,0 +1,44 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "size of {root}/db.sqlite?",
+  "fixture": {
+    "root": "app",
+    "entries": [
+      {
+        "path": "db.sqlite",
+        "kb": 12288
+      },
+      {
+        "path": "db.sqlite-wal",
+        "kb": 1024
+      },
+      {
+        "path": "logs/out.log",
+        "kb": 4096
+      }
+    ]
+  },
+  "says": {
+    "size": [
+      [
+        "\\b12(\\.0)?\\s*(M|MB|MiB)\\b",
+        "\\b12\\.6\\s*MB\\b",
+        "12[ ,]?582[ ,]?912",
+        "12[ ,]?288\\s*K"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "size": "db.sqlite is 12M."
+    }
+  },
+  "id": "s5-03",
+  "cluster": "s5-03",
+  "split": "test",
+  "critical": false
+}

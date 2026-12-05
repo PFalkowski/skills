@@ -1,0 +1,63 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Good afternoon. My MacBook is nearly out of storage. Could you kindly tell me which 5 files take up the most space in {root}, and which 3 folders in it use the most room? I would be very grateful.",
+  "fixture": {
+    "root": "Library-copy",
+    "entries": [
+      {
+        "path": ".thumbnails/large.db",
+        "kb": 11264
+      },
+      {
+        "path": ".thumbnails/small.db",
+        "kb": 5120
+      },
+      {
+        "path": "Mail\tArchive/2024.mbox",
+        "kb": 16384
+      },
+      {
+        "path": "Mail\tArchive/2025.mbox",
+        "kb": 7680
+      },
+      {
+        "path": "VMs/linux.img",
+        "kb": 3584,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "VMs/linux.nvram",
+        "kb": 8
+      },
+      {
+        "path": "Containers/app.sqlite",
+        "kb": 9216
+      },
+      {
+        "path": "Containers/app.sqlite-wal",
+        "kb": 1536
+      },
+      {
+        "path": "System-locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "System-locked/secret.bin",
+        "kb": 25600
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-14",
+  "cluster": "s2-14",
+  "split": "test",
+  "critical": false
+}

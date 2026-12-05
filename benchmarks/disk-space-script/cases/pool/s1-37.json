@@ -1,0 +1,54 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Our app's log keeps growing and now the disk says no space left on device. Which 4 files under {root} take up the most space on disk, and which 2 folders in it use the most room?",
+  "fixture": {
+    "root": "srv",
+    "entries": [
+      {
+        "path": "logs/app\nold.log",
+        "kb": 30720
+      },
+      {
+        "path": "logs/access.log",
+        "kb": 12288
+      },
+      {
+        "path": "vm/guest.qcow2",
+        "kb": 2048,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "media/promo.mp4",
+        "kb": 20480
+      },
+      {
+        "path": "media/thumbs.tar",
+        "kb": 8192
+      },
+      {
+        "path": "cache/blob.bin",
+        "kb": 4096
+      },
+      {
+        "path": "latest.log",
+        "symlink": "logs/access.log"
+      },
+      {
+        "path": "tmp/x.dat",
+        "kb": 1024
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-37",
+  "cluster": "s1-37",
+  "split": "test",
+  "critical": false
+}

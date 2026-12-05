@@ -1,0 +1,54 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My disk keeps filling up and I'm honestly not sure where it all goes. Probably somewhere under {root}, that's where most of my stuff lives. Which 4 files there take the most space on disk, and which 2 folders use the most room?",
+  "fixture": {
+    "root": "home_stuff",
+    "entries": [
+      {
+        "path": "Downloads/ubuntu\tbackup.iso",
+        "kb": 36864
+      },
+      {
+        "path": "Downloads/setup.run",
+        "kb": 14336
+      },
+      {
+        "path": "Projects/db/pg.data",
+        "kb": 3072,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "Projects/render/out.exr",
+        "kb": 24576
+      },
+      {
+        "path": "Projects/render/frame2.exr",
+        "kb": 6144
+      },
+      {
+        "path": "Music/mix.flac",
+        "kb": 10240
+      },
+      {
+        "path": "Desktop",
+        "dir": true
+      },
+      {
+        "path": "Desktop/shortcut",
+        "symlink": "../Downloads/setup.run"
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-38",
+  "cluster": "s1-38",
+  "split": "test",
+  "critical": false
+}

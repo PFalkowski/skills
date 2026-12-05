@@ -1,0 +1,69 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "My Mac says the disk is almost full. It's somewhere in that folder with all my old stuff, I think it's {root}, or something close to that. Can you tell me the 10 biggest files and the 3 biggest folders in there?",
+  "fixture": {
+    "root": "Stuff",
+    "entries": [
+      {
+        "path": "Archive/2019/q1/clients/acme/deliverables/v2/final/render \"master\".mov",
+        "kb": 16384
+      },
+      {
+        "path": "Archive/2019/old's backup.zip",
+        "kb": 5632
+      },
+      {
+        "path": "Footage/drone\ttake 3.mp4",
+        "kb": 12288
+      },
+      {
+        "path": "Footage/-intro.mp4",
+        "kb": 9216
+      },
+      {
+        "path": "Footage/clip 01.mov",
+        "kb": 2304
+      },
+      {
+        "path": "Music/Björk – live [1997].flac",
+        "kb": 7168
+      },
+      {
+        "path": "Music/demo.wav",
+        "kb": 2816
+      },
+      {
+        "path": "Design/mock*ups.psd",
+        "kb": 4352
+      },
+      {
+        "path": "Design/logo.ai",
+        "kb": 3584
+      },
+      {
+        "path": "Design/icons?.sketch",
+        "kb": 1024
+      },
+      {
+        "path": "Docs/report.pdf",
+        "kb": 768
+      },
+      {
+        "path": "Docs/notes.txt",
+        "kb": 16
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-03",
+  "cluster": "s2-03",
+  "split": "test",
+  "critical": false
+}

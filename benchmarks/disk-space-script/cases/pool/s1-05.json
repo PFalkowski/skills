@@ -1,0 +1,46 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Our nightly borg backup job failed last night with 'No space left on device'. Which one file in {root} uses the most disk space?",
+  "fixture": {
+    "root": "backups",
+    "entries": [
+      {
+        "path": "nightly/2026/11/30/host1/var/lib/mysql/full/ibdata1.bak",
+        "kb": 28672
+      },
+      {
+        "path": "weekly/home.tar.zst",
+        "kb": 16384
+      },
+      {
+        "path": "weekly/etc.tar.zst",
+        "kb": 2048
+      },
+      {
+        "path": "images/vmhost.img",
+        "kb": 1024,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "logs/borg.log",
+        "kb": 256
+      },
+      {
+        "path": "staging",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 1
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-05",
+  "cluster": "s1-05",
+  "split": "test",
+  "critical": false
+}

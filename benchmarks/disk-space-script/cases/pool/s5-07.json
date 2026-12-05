@@ -1,0 +1,29 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "IIS logs pile up in C:\\inetpub\\logs\\LogFiles. Could you tell me the total size of that folder, please?",
+  "ask": {
+    "total": true
+  },
+  "ran": {
+    "folder_total": [
+      [
+        "robocopy[^\\n]*LogFiles",
+        "LogFiles[^\\n]*(-Recurse|\\s-r\\b|\\s/s\\b)",
+        "(-Recurse|\\s/s\\b)[^\\n]*LogFiles"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "(?i)\\b(robocopy|du|Get-ChildItem|gci|dir)\\s+\"?C:\\\\?\"?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "folder_total": "robocopy \"C:\\inetpub\\logs\\LogFiles\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s5-07",
+  "cluster": "s5-07",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,53 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "top 4 folders by size in {root}",
+  "fixture": {
+    "root": "repo",
+    "entries": [
+      {
+        "path": "build\tout/x86/release/gen/a/b/c/d/lib.a",
+        "kb": 18432
+      },
+      {
+        "path": "build\tout/x86/release/app.bin",
+        "kb": 2048
+      },
+      {
+        "path": "node_modules/react-dom/cjs/react-dom.development.js",
+        "kb": 6144
+      },
+      {
+        "path": "node_modules/typescript/lib/tsc.js",
+        "kb": 4096
+      },
+      {
+        "path": "node_modules/esbuild/bin/esbuild",
+        "kb": 3584
+      },
+      {
+        "path": "assets/video/intro.webm",
+        "kb": 9216
+      },
+      {
+        "path": "assets/img/hero.png",
+        "kb": 1024
+      },
+      {
+        "path": "docs/manual.pdf",
+        "kb": 4608
+      },
+      {
+        "path": "tmp/cache.bin",
+        "kb": 1536
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "id": "s1-22",
+  "cluster": "s1-22",
+  "split": "test",
+  "critical": false
+}

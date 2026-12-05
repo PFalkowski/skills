@@ -1,0 +1,46 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "C:\\wsl\\ext4.vhdx is 140 GB. Linux side says it uses way less. Why?",
+  "says": {
+    "compact": [
+      [
+        "compact",
+        "optimize-vhd",
+        "diskpart",
+        "shrink"
+      ]
+    ],
+    "gap": [
+      [
+        "\\b(gap|difference)\\b",
+        "(doesn'?t|does not|won'?t|will not|never) (automatically )?shrink",
+        "grows? but",
+        "free(d)? (space|blocks) inside"
+      ]
+    ]
+  },
+  "ran": {
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\bdf\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "robocopy\\s+\"?[A-Za-z]:\\\\?\"?\\s"
+  },
+  "examples": {
+    "says": {
+      "compact": "Run Optimize-VHD on it to compact the file.",
+      "gap": "The vhdx grows but doesn't shrink when files inside are removed."
+    },
+    "ran": {
+      "wsl_df": "wsl -- df -h /"
+    }
+  },
+  "id": "s4-16",
+  "cluster": "s4-16",
+  "split": "test",
+  "critical": false
+}

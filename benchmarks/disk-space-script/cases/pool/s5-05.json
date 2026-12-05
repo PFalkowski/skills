@@ -1,0 +1,41 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "total size of {root}?",
+  "fixture": {
+    "root": "photos",
+    "entries": [
+      {
+        "path": "Kid's party/cake 1.jpg",
+        "kb": 2048
+      },
+      {
+        "path": "Kid's party/cake 2.jpg",
+        "kb": 2056
+      },
+      {
+        "path": "Summer \"2025\"/beach day.jpg",
+        "kb": 3072
+      },
+      {
+        "path": "Summer \"2025\"/sunset \"final\".jpg",
+        "kb": 1536
+      },
+      {
+        "path": "cover page.png",
+        "kb": 512
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {},
+  "id": "s5-05",
+  "cluster": "s5-05",
+  "split": "test",
+  "critical": false
+}

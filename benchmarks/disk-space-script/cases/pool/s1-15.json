@@ -1,0 +1,57 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Not sure exactly where the junk is, maybe {root} or around there. Which 4 folders in it take the most space on disk?",
+  "fixture": {
+    "root": "var",
+    "entries": [
+      {
+        "path": "core.12345",
+        "kb": 20480
+      },
+      {
+        "path": "log\nold/syslog.1",
+        "kb": 10240
+      },
+      {
+        "path": "log\nold/kern.log.1",
+        "kb": 3072
+      },
+      {
+        "path": "cache/apt/archives.tar",
+        "kb": 8192
+      },
+      {
+        "path": "cache/fonts.cache",
+        "kb": 512
+      },
+      {
+        "path": "lib/apt/lists.bin",
+        "kb": 6144
+      },
+      {
+        "path": "lib/docker/volumes/pg/data.img",
+        "kb": 1024,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "spool/mail.mbox",
+        "kb": 4096
+      },
+      {
+        "path": "tmp/x",
+        "kb": 1536
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-15",
+  "cluster": "s1-15",
+  "split": "test",
+  "critical": false
+}

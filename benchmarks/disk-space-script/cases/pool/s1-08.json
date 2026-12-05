@@ -1,0 +1,47 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Hi, would you mind having a look at {root} for me? I'd like to know the 5 files that use the most disk space and the 3 folders in it that take up the most room. Thank you so much!",
+  "fixture": {
+    "root": "lab",
+    "entries": [
+      {
+        "path": "experiments/run42/output/stage3/tensors/epoch9/shard/part/weights.bin",
+        "kb": 20480
+      },
+      {
+        "path": "experiments/run41/weights.bin",
+        "kb": 14336
+      },
+      {
+        "path": "datasets/train.tar",
+        "kb": 11264
+      },
+      {
+        "path": "datasets/val.tar",
+        "kb": 8192
+      },
+      {
+        "path": "notebooks/analysis.ipynb",
+        "kb": 5120
+      },
+      {
+        "path": "notebooks/scratch.ipynb",
+        "kb": 1024
+      },
+      {
+        "path": "vm/jupyter.qcow2",
+        "kb": 3072,
+        "apparent_kb": 16777216
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 3
+  },
+  "id": "s1-08",
+  "cluster": "s1-08",
+  "split": "test",
+  "critical": false
+}

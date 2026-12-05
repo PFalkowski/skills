@@ -1,0 +1,49 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "4 biggest folders in {root}?",
+  "fixture": {
+    "root": "share",
+    "entries": [
+      {
+        "path": "Mum's photos/IMG 001.jpg",
+        "kb": 9216
+      },
+      {
+        "path": "Mum's photos/IMG 002.jpg",
+        "kb": 7168
+      },
+      {
+        "path": "-backup/old.tar",
+        "kb": 12288
+      },
+      {
+        "path": "new\nfolder/blob.bin",
+        "kb": 10240
+      },
+      {
+        "path": "Ünïcode [draft]/doc*.pdf",
+        "kb": 6144
+      },
+      {
+        "path": "Ünïcode [draft]/\"quoted\".txt",
+        "kb": 100
+      },
+      {
+        "path": "misc/a.txt",
+        "kb": 2048
+      },
+      {
+        "path": "photos",
+        "symlink": "Mum's photos"
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "id": "s1-07",
+  "cluster": "s1-07",
+  "split": "test",
+  "critical": false
+}

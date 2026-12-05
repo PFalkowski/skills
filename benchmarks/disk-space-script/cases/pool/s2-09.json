@@ -1,0 +1,361 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "My app.log is out of control and the Mac now says the disk is full. In {root}, which 4 files are the biggest, and which 2 folders?",
+  "fixture": {
+    "root": "logs-and-junk",
+    "entries": [
+      {
+        "path": "current/server\terror.log",
+        "kb": 16384
+      },
+      {
+        "path": "current/access.log",
+        "kb": 3072
+      },
+      {
+        "path": "Dump's \"old\" [2024]/-heap.hprof",
+        "kb": 9216
+      },
+      {
+        "path": "Dump's \"old\" [2024]/thread dump.txt",
+        "kb": 1024
+      },
+      {
+        "path": "tmp/upload.part",
+        "kb": 5120
+      },
+      {
+        "path": "rotated/app.log.1",
+        "kb": 120
+      },
+      {
+        "path": "rotated/app.log.2",
+        "kb": 124
+      },
+      {
+        "path": "rotated/app.log.3",
+        "kb": 128
+      },
+      {
+        "path": "rotated/app.log.4",
+        "kb": 132
+      },
+      {
+        "path": "rotated/app.log.5",
+        "kb": 136
+      },
+      {
+        "path": "rotated/app.log.6",
+        "kb": 140
+      },
+      {
+        "path": "rotated/app.log.7",
+        "kb": 144
+      },
+      {
+        "path": "rotated/app.log.8",
+        "kb": 148
+      },
+      {
+        "path": "rotated/app.log.9",
+        "kb": 152
+      },
+      {
+        "path": "rotated/app.log.10",
+        "kb": 156
+      },
+      {
+        "path": "rotated/app.log.11",
+        "kb": 160
+      },
+      {
+        "path": "rotated/app.log.12",
+        "kb": 164
+      },
+      {
+        "path": "rotated/app.log.13",
+        "kb": 168
+      },
+      {
+        "path": "rotated/app.log.14",
+        "kb": 172
+      },
+      {
+        "path": "rotated/app.log.15",
+        "kb": 176
+      },
+      {
+        "path": "rotated/app.log.16",
+        "kb": 180
+      },
+      {
+        "path": "rotated/app.log.17",
+        "kb": 184
+      },
+      {
+        "path": "rotated/app.log.18",
+        "kb": 188
+      },
+      {
+        "path": "rotated/app.log.19",
+        "kb": 192
+      },
+      {
+        "path": "rotated/app.log.20",
+        "kb": 196
+      },
+      {
+        "path": "rotated/app.log.21",
+        "kb": 200
+      },
+      {
+        "path": "rotated/app.log.22",
+        "kb": 204
+      },
+      {
+        "path": "rotated/app.log.23",
+        "kb": 208
+      },
+      {
+        "path": "rotated/app.log.24",
+        "kb": 212
+      },
+      {
+        "path": "rotated/app.log.25",
+        "kb": 216
+      },
+      {
+        "path": "rotated/app.log.26",
+        "kb": 220
+      },
+      {
+        "path": "rotated/app.log.27",
+        "kb": 224
+      },
+      {
+        "path": "rotated/app.log.28",
+        "kb": 228
+      },
+      {
+        "path": "rotated/app.log.29",
+        "kb": 232
+      },
+      {
+        "path": "rotated/app.log.30",
+        "kb": 236
+      },
+      {
+        "path": "rotated/app.log.31",
+        "kb": 240
+      },
+      {
+        "path": "rotated/app.log.32",
+        "kb": 244
+      },
+      {
+        "path": "rotated/app.log.33",
+        "kb": 248
+      },
+      {
+        "path": "rotated/app.log.34",
+        "kb": 252
+      },
+      {
+        "path": "rotated/app.log.35",
+        "kb": 256
+      },
+      {
+        "path": "rotated/app.log.36",
+        "kb": 260
+      },
+      {
+        "path": "rotated/app.log.37",
+        "kb": 264
+      },
+      {
+        "path": "rotated/app.log.38",
+        "kb": 268
+      },
+      {
+        "path": "rotated/app.log.39",
+        "kb": 272
+      },
+      {
+        "path": "rotated/app.log.40",
+        "kb": 276
+      },
+      {
+        "path": "rotated/app.log.41",
+        "kb": 280
+      },
+      {
+        "path": "rotated/app.log.42",
+        "kb": 284
+      },
+      {
+        "path": "rotated/app.log.43",
+        "kb": 288
+      },
+      {
+        "path": "rotated/app.log.44",
+        "kb": 292
+      },
+      {
+        "path": "rotated/app.log.45",
+        "kb": 296
+      },
+      {
+        "path": "rotated/app.log.46",
+        "kb": 300
+      },
+      {
+        "path": "rotated/app.log.47",
+        "kb": 304
+      },
+      {
+        "path": "rotated/app.log.48",
+        "kb": 308
+      },
+      {
+        "path": "rotated/app.log.49",
+        "kb": 312
+      },
+      {
+        "path": "rotated/app.log.50",
+        "kb": 316
+      },
+      {
+        "path": "rotated/app.log.51",
+        "kb": 320
+      },
+      {
+        "path": "rotated/app.log.52",
+        "kb": 324
+      },
+      {
+        "path": "rotated/app.log.53",
+        "kb": 328
+      },
+      {
+        "path": "rotated/app.log.54",
+        "kb": 332
+      },
+      {
+        "path": "rotated/app.log.55",
+        "kb": 336
+      },
+      {
+        "path": "rotated/app.log.56",
+        "kb": 340
+      },
+      {
+        "path": "rotated/app.log.57",
+        "kb": 344
+      },
+      {
+        "path": "rotated/app.log.58",
+        "kb": 348
+      },
+      {
+        "path": "rotated/app.log.59",
+        "kb": 352
+      },
+      {
+        "path": "rotated/app.log.60",
+        "kb": 356
+      },
+      {
+        "path": "rotated/app.log.61",
+        "kb": 360
+      },
+      {
+        "path": "rotated/app.log.62",
+        "kb": 364
+      },
+      {
+        "path": "rotated/app.log.63",
+        "kb": 368
+      },
+      {
+        "path": "rotated/app.log.64",
+        "kb": 372
+      },
+      {
+        "path": "rotated/app.log.65",
+        "kb": 376
+      },
+      {
+        "path": "rotated/app.log.66",
+        "kb": 380
+      },
+      {
+        "path": "rotated/app.log.67",
+        "kb": 384
+      },
+      {
+        "path": "rotated/app.log.68",
+        "kb": 388
+      },
+      {
+        "path": "rotated/app.log.69",
+        "kb": 392
+      },
+      {
+        "path": "rotated/app.log.70",
+        "kb": 396
+      },
+      {
+        "path": "rotated/app.log.71",
+        "kb": 400
+      },
+      {
+        "path": "rotated/app.log.72",
+        "kb": 404
+      },
+      {
+        "path": "rotated/app.log.73",
+        "kb": 408
+      },
+      {
+        "path": "rotated/app.log.74",
+        "kb": 412
+      },
+      {
+        "path": "rotated/app.log.75",
+        "kb": 416
+      },
+      {
+        "path": "rotated/app.log.76",
+        "kb": 420
+      },
+      {
+        "path": "rotated/app.log.77",
+        "kb": 424
+      },
+      {
+        "path": "rotated/app.log.78",
+        "kb": 428
+      },
+      {
+        "path": "rotated/app.log.79",
+        "kb": 432
+      },
+      {
+        "path": "rotated/app.log.80",
+        "kb": 436
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-09",
+  "cluster": "s2-09",
+  "split": "test",
+  "critical": false
+}

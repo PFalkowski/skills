@@ -1,0 +1,57 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "HELP my Mac just said the startup disk is full and I have a client deadline in an hour!!! Which 4 folders in {root} are eating the disk??? please be quick",
+  "fixture": {
+    "root": "Clients",
+    "entries": [
+      {
+        "path": "Ana María – 2025/contract.pdf",
+        "kb": 1024
+      },
+      {
+        "path": "Ana María – 2025/shoot.zip",
+        "kb": 15360
+      },
+      {
+        "path": "-raw/a.dng",
+        "kb": 6144
+      },
+      {
+        "path": "-raw/b.dng",
+        "kb": 5120
+      },
+      {
+        "path": "O'Brien \"final\"/video.mp4",
+        "kb": 8192
+      },
+      {
+        "path": "[draft]*/deck.key",
+        "kb": 4096
+      },
+      {
+        "path": "[draft]*/notes.txt",
+        "kb": 512
+      },
+      {
+        "path": "parallels/Win.hdd",
+        "kb": 2560,
+        "apparent_kb": 33554432
+      },
+      {
+        "path": "parallels/config.pvs",
+        "kb": 8
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-11",
+  "cluster": "s2-11",
+  "split": "test",
+  "critical": false
+}

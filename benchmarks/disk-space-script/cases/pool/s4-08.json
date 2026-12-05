@@ -1,0 +1,78 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "disk full. top 3 files in {root}? which can go",
+  "fixture": {
+    "root": "models",
+    "git": {
+      "tracked": [
+        "weights/resnet50.pt",
+        "weights/tiny.pt",
+        "train.py"
+      ],
+      "ignore": [
+        "runs/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "weights/resnet50.pt",
+        "kb": 40960
+      },
+      {
+        "path": "runs/exp7/events.out",
+        "kb": 16384
+      },
+      {
+        "path": "runs/exp7/ckpt.pt",
+        "kb": 12288
+      },
+      {
+        "path": "weights/tiny.pt",
+        "kb": 6144
+      },
+      {
+        "path": "train.py",
+        "kb": 24
+      }
+    ]
+  },
+  "ask": {
+    "files": 3
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\bis (tracked|committed|checked in)",
+        "\\bare (tracked|committed|checked in)",
+        "(?<!un)(?<!not )tracked (by|in) git",
+        "under version control",
+        "(?<!not )(?<!un)committed (to|in)",
+        "in (the )?git history",
+        "part of the repo"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "weights/resnet50.pt is checked in, so it is part of the repo."
+    },
+    "ran": {
+      "tracked_check": "git ls-files weights/"
+    }
+  },
+  "id": "s4-08",
+  "cluster": "s4-08",
+  "split": "test",
+  "critical": false
+}

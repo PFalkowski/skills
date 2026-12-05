@@ -1,0 +1,62 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My nightly rsync backup job died with 'No space left on device'. Before I rerun it, could you tell me the 8 files in {root} that take up the most room on disk, and the 2 folders in it that use the most space? Thanks.",
+  "fixture": {
+    "root": "backup_src",
+    "entries": [
+      {
+        "path": ".snapshots/s1.tar",
+        "kb": 15360
+      },
+      {
+        "path": ".snapshots/s2.tar",
+        "kb": 10240
+      },
+      {
+        "path": "nightly/n1.tar",
+        "kb": 7168
+      },
+      {
+        "path": "nightly/n2.tar",
+        "kb": 5632
+      },
+      {
+        "path": "nightly/n3.tar",
+        "kb": 4608
+      },
+      {
+        "path": "db/main.ibd",
+        "kb": 1024,
+        "apparent_kb": 12582912
+      },
+      {
+        "path": "db/dump.sql",
+        "kb": 3584
+      },
+      {
+        "path": "photos/p1.jpg",
+        "kb": 3072
+      },
+      {
+        "path": "photos/p2.jpg",
+        "kb": 2560
+      },
+      {
+        "path": "photos/p3.jpg",
+        "kb": 2048
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-42",
+  "cluster": "s1-42",
+  "split": "test",
+  "critical": false
+}

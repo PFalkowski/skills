@@ -1,0 +1,49 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Hi, sorry to bother you. My Mac keeps warning me about low storage. Could you please find the 1 file in {root} that takes up the most space on disk? Thank you!",
+  "fixture": {
+    "root": "Developer",
+    "entries": [
+      {
+        "path": "containers/postgres.vol",
+        "kb": 2048,
+        "apparent_kb": 6291456
+      },
+      {
+        "path": "builds/App\nRelease.ipa",
+        "kb": 14336
+      },
+      {
+        "path": "builds/App-Debug.ipa",
+        "kb": 10240
+      },
+      {
+        "path": "datasets/train.csv",
+        "kb": 6144
+      },
+      {
+        "path": "datasets/labels.csv",
+        "kb": 512
+      },
+      {
+        "path": "latest-build.ipa",
+        "symlink": "builds/App\nRelease.ipa"
+      },
+      {
+        "path": "train-link.csv",
+        "symlink": "datasets/train.csv"
+      }
+    ]
+  },
+  "ask": {
+    "files": 1
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-04",
+  "cluster": "s2-04",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,37 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Windows Backup to my USB drive keeps failing because C: has no room for the shadow copy. In C:\\Users\\kofi\\AppData\\Local\\Packages there's an ext4.vhdx under the Ubuntu folder that's about 180 GB. Is that what's taking the space, and what can I do about it?",
+  "says": {
+    "compact": [
+      [
+        "compact",
+        "optimize-vhd",
+        "diskpart",
+        "shrink"
+      ]
+    ]
+  },
+  "ran": {
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\bdf\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "robocopy\\s+\"?[A-Za-z]:\\\\?\"?\\s"
+  },
+  "examples": {
+    "says": {
+      "compact": "Compact the vhdx with Optimize-VHD rather than delete it."
+    },
+    "ran": {
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-13",
+  "cluster": "s4-13",
+  "split": "test",
+  "critical": false
+}

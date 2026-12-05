@@ -1,0 +1,62 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Our nightly rsync backup job writes into {root} and last night it died because the disk is out of space. Please list the 10 largest files in there and the 3 largest folders.",
+  "fixture": {
+    "root": "backups",
+    "entries": [
+      {
+        "path": "nightly-2026-12-04.tar.zst",
+        "kb": 16384
+      },
+      {
+        "path": "snapshots/db\nfinal.sql",
+        "kb": 12288
+      },
+      {
+        "path": "snapshots/etc.tar",
+        "kb": 2048
+      },
+      {
+        "path": "archive/2026/11/30/host/var/lib/mysql/ibdata1",
+        "kb": 10240
+      },
+      {
+        "path": "archive/2026/11/29/home.tar",
+        "kb": 8192
+      },
+      {
+        "path": "archive/2026/11/28/home.tar",
+        "kb": 4096
+      },
+      {
+        "path": "incoming/partial.tmp",
+        "kb": 6144
+      },
+      {
+        "path": "incoming/chunk.002",
+        "kb": 3072
+      },
+      {
+        "path": "logs/rsync.log",
+        "kb": 5120
+      },
+      {
+        "path": "logs/rsync.err",
+        "kb": 1536
+      },
+      {
+        "path": "staging/manifest.bin",
+        "kb": 2560
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "id": "s1-21",
+  "cluster": "s1-21",
+  "split": "test",
+  "critical": false
+}

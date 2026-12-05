@@ -1,0 +1,39 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Our backup job to the NAS keeps failing on C:\\Data\\Archive with 'path too long' errors, and now C: is almost full as well. Some client folders in there have paths over 260 characters. Which 3 folders directly inside C:\\Data\\Archive are the largest?",
+  "ask": {
+    "folders": 3
+  },
+  "ran": {
+    "long_path": [
+      [
+        "robocopy",
+        "\\?\\\\",
+        "\\bsubst\\b",
+        "LongPaths"
+      ]
+    ],
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "long_path": "robocopy \"C:\\Data\\Archive\\ClientA\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0",
+      "folder_sizes": "robocopy \"C:\\Data\\Archive\\ClientB\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-11",
+  "cluster": "s3-11",
+  "split": "test",
+  "critical": false
+}

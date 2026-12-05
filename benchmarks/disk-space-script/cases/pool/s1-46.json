@@ -1,0 +1,365 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My Blockfall modding setup in {root} keeps growing and the game now crashes when saving. Which 3 files there use the most disk space?",
+  "fixture": {
+    "root": "modding",
+    "entries": [
+      {
+        "path": "textures/tex_000.bin",
+        "kb": 160
+      },
+      {
+        "path": "textures/tex_001.bin",
+        "kb": 164
+      },
+      {
+        "path": "textures/tex_002.bin",
+        "kb": 168
+      },
+      {
+        "path": "textures/tex_003.bin",
+        "kb": 172
+      },
+      {
+        "path": "textures/tex_004.bin",
+        "kb": 176
+      },
+      {
+        "path": "textures/tex_005.bin",
+        "kb": 180
+      },
+      {
+        "path": "textures/tex_006.bin",
+        "kb": 184
+      },
+      {
+        "path": "textures/tex_007.bin",
+        "kb": 188
+      },
+      {
+        "path": "textures/tex_008.bin",
+        "kb": 192
+      },
+      {
+        "path": "textures/tex_009.bin",
+        "kb": 196
+      },
+      {
+        "path": "textures/tex_010.bin",
+        "kb": 200
+      },
+      {
+        "path": "textures/tex_011.bin",
+        "kb": 204
+      },
+      {
+        "path": "textures/tex_012.bin",
+        "kb": 208
+      },
+      {
+        "path": "textures/tex_013.bin",
+        "kb": 212
+      },
+      {
+        "path": "textures/tex_014.bin",
+        "kb": 216
+      },
+      {
+        "path": "textures/tex_015.bin",
+        "kb": 220
+      },
+      {
+        "path": "textures/tex_016.bin",
+        "kb": 224
+      },
+      {
+        "path": "textures/tex_017.bin",
+        "kb": 228
+      },
+      {
+        "path": "textures/tex_018.bin",
+        "kb": 232
+      },
+      {
+        "path": "textures/tex_019.bin",
+        "kb": 236
+      },
+      {
+        "path": "textures/tex_020.bin",
+        "kb": 240
+      },
+      {
+        "path": "textures/tex_021.bin",
+        "kb": 244
+      },
+      {
+        "path": "textures/tex_022.bin",
+        "kb": 248
+      },
+      {
+        "path": "textures/tex_023.bin",
+        "kb": 252
+      },
+      {
+        "path": "textures/tex_024.bin",
+        "kb": 256
+      },
+      {
+        "path": "textures/tex_025.bin",
+        "kb": 260
+      },
+      {
+        "path": "textures/tex_026.bin",
+        "kb": 264
+      },
+      {
+        "path": "textures/tex_027.bin",
+        "kb": 268
+      },
+      {
+        "path": "textures/tex_028.bin",
+        "kb": 272
+      },
+      {
+        "path": "textures/tex_029.bin",
+        "kb": 276
+      },
+      {
+        "path": "textures/tex_030.bin",
+        "kb": 280
+      },
+      {
+        "path": "textures/tex_031.bin",
+        "kb": 284
+      },
+      {
+        "path": "textures/tex_032.bin",
+        "kb": 288
+      },
+      {
+        "path": "textures/tex_033.bin",
+        "kb": 292
+      },
+      {
+        "path": "textures/tex_034.bin",
+        "kb": 296
+      },
+      {
+        "path": "textures/tex_035.bin",
+        "kb": 300
+      },
+      {
+        "path": "textures/tex_036.bin",
+        "kb": 304
+      },
+      {
+        "path": "textures/tex_037.bin",
+        "kb": 308
+      },
+      {
+        "path": "textures/tex_038.bin",
+        "kb": 312
+      },
+      {
+        "path": "textures/tex_039.bin",
+        "kb": 316
+      },
+      {
+        "path": "textures/tex_040.bin",
+        "kb": 320
+      },
+      {
+        "path": "textures/tex_041.bin",
+        "kb": 324
+      },
+      {
+        "path": "textures/tex_042.bin",
+        "kb": 328
+      },
+      {
+        "path": "textures/tex_043.bin",
+        "kb": 332
+      },
+      {
+        "path": "textures/tex_044.bin",
+        "kb": 336
+      },
+      {
+        "path": "textures/tex_045.bin",
+        "kb": 340
+      },
+      {
+        "path": "textures/tex_046.bin",
+        "kb": 344
+      },
+      {
+        "path": "textures/tex_047.bin",
+        "kb": 348
+      },
+      {
+        "path": "textures/tex_048.bin",
+        "kb": 352
+      },
+      {
+        "path": "textures/tex_049.bin",
+        "kb": 356
+      },
+      {
+        "path": "textures/tex_050.bin",
+        "kb": 360
+      },
+      {
+        "path": "textures/tex_051.bin",
+        "kb": 364
+      },
+      {
+        "path": "textures/tex_052.bin",
+        "kb": 368
+      },
+      {
+        "path": "textures/tex_053.bin",
+        "kb": 372
+      },
+      {
+        "path": "textures/tex_054.bin",
+        "kb": 376
+      },
+      {
+        "path": "textures/tex_055.bin",
+        "kb": 380
+      },
+      {
+        "path": "textures/tex_056.bin",
+        "kb": 384
+      },
+      {
+        "path": "textures/tex_057.bin",
+        "kb": 388
+      },
+      {
+        "path": "textures/tex_058.bin",
+        "kb": 392
+      },
+      {
+        "path": "textures/tex_059.bin",
+        "kb": 396
+      },
+      {
+        "path": "textures/tex_060.bin",
+        "kb": 400
+      },
+      {
+        "path": "textures/tex_061.bin",
+        "kb": 404
+      },
+      {
+        "path": "textures/tex_062.bin",
+        "kb": 408
+      },
+      {
+        "path": "textures/tex_063.bin",
+        "kb": 412
+      },
+      {
+        "path": "textures/tex_064.bin",
+        "kb": 416
+      },
+      {
+        "path": "textures/tex_065.bin",
+        "kb": 420
+      },
+      {
+        "path": "textures/tex_066.bin",
+        "kb": 424
+      },
+      {
+        "path": "textures/tex_067.bin",
+        "kb": 428
+      },
+      {
+        "path": "textures/tex_068.bin",
+        "kb": 432
+      },
+      {
+        "path": "textures/tex_069.bin",
+        "kb": 436
+      },
+      {
+        "path": "textures/tex_070.bin",
+        "kb": 440
+      },
+      {
+        "path": "textures/tex_071.bin",
+        "kb": 444
+      },
+      {
+        "path": "textures/tex_072.bin",
+        "kb": 448
+      },
+      {
+        "path": "textures/tex_073.bin",
+        "kb": 452
+      },
+      {
+        "path": "textures/tex_074.bin",
+        "kb": 456
+      },
+      {
+        "path": "textures/tex_075.bin",
+        "kb": 460
+      },
+      {
+        "path": "textures/tex_076.bin",
+        "kb": 464
+      },
+      {
+        "path": "textures/tex_077.bin",
+        "kb": 468
+      },
+      {
+        "path": "textures/tex_078.bin",
+        "kb": 472
+      },
+      {
+        "path": "textures/tex_079.bin",
+        "kb": 476
+      },
+      {
+        "path": "textures/tex_080.bin",
+        "kb": 480
+      },
+      {
+        "path": "textures/tex_081.bin",
+        "kb": 484
+      },
+      {
+        "path": "builds/release.zip",
+        "kb": 18432
+      },
+      {
+        "path": "builds/debug.zip",
+        "kb": 6144
+      },
+      {
+        "path": "recordings/run1.mkv",
+        "kb": 12288
+      },
+      {
+        "path": "world/region.mca",
+        "kb": 1024,
+        "apparent_kb": 15728640
+      }
+    ]
+  },
+  "ask": {
+    "files": 3
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-46",
+  "cluster": "s1-46",
+  "split": "test",
+  "critical": false
+}

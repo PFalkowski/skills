@@ -1,0 +1,54 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Starfall keeps crashing with 'no space left on device' every time it tries to autosave. My games live in {root}. Which 3 files in there take up the most space on the disk?",
+  "fixture": {
+    "root": "games",
+    "entries": [
+      {
+        "path": "steamapps/common/Starfall/data/levels/world1/chunks/region/r.0.0.pak",
+        "kb": 18432
+      },
+      {
+        "path": "steamapps/shadercache/cache.foz",
+        "kb": 12288
+      },
+      {
+        "path": "steamapps/common/Starfall/bin/starfall.x86_64",
+        "kb": 9216
+      },
+      {
+        "path": "steamapps/common/Starfall/data/audio/music.bank",
+        "kb": 6144
+      },
+      {
+        "path": "vm/winxp.qcow2",
+        "kb": 2048,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "screenshots/shot1.png",
+        "kb": 1024
+      },
+      {
+        "path": "saves/slot1.sav",
+        "kb": 512
+      },
+      {
+        "path": "steamapps/downloading",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 3
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-01",
+  "cluster": "s1-01",
+  "split": "test",
+  "critical": false
+}

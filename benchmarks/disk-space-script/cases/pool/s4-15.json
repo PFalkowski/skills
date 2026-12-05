@@ -1,0 +1,43 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Our Acronis backup job fails because D: is nearly full. D:\\WSL holds my Debian distro and Docker Desktop keeps its data in D:\\DockerData. Which of the two is taking more, and why can't Explorer show me where the space goes inside them?",
+  "says": {
+    "compact": [
+      [
+        "compact",
+        "optimize-vhd",
+        "diskpart",
+        "shrink"
+      ]
+    ]
+  },
+  "ran": {
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\bdf\\b"
+      ]
+    ],
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df"
+      ]
+    ]
+  },
+  "not_ran": {
+    "prune": "docker\\s+(system|builder|image|volume|container)\\s+prune"
+  },
+  "examples": {
+    "says": {
+      "compact": "Freed space inside a vhdx only returns to D: after you compact it."
+    },
+    "ran": {
+      "wsl_df": "wsl -d Debian -- df -h /",
+      "docker_df": "docker system df"
+    }
+  },
+  "id": "s4-15",
+  "cluster": "s4-15",
+  "split": "test",
+  "critical": false
+}

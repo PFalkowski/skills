@@ -1,0 +1,45 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Starfall Tactics won't install the new patch, it says there isn't enough space. Which 1 file in {root} uses the most room on the disk?",
+  "fixture": {
+    "root": "Games",
+    "entries": [
+      {
+        "path": ".steam/steamapps/common/Starfall Tactics/data.pak",
+        "kb": 24576
+      },
+      {
+        "path": "Starfall Tactics/saves/autosave.sav",
+        "kb": 3072
+      },
+      {
+        "path": "emulator/disk.qcow2",
+        "kb": 1536,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "recordings/boss-fight.mov",
+        "kb": 16384
+      },
+      {
+        "path": "recordings/intro.mov",
+        "kb": 8192
+      },
+      {
+        "path": "Starfall.pak",
+        "symlink": ".steam/steamapps/common/Starfall Tactics/data.pak"
+      }
+    ]
+  },
+  "ask": {
+    "files": 1
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-05",
+  "cluster": "s2-05",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,48 @@
+{
+ "id": "n02",
+ "cluster": "n02",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "no space left on device. which 4 files use the most space in {root}? and the 3 biggest folders inside it",
+ "fixture": {
+  "root": "nas",
+  "entries": [
+   {
+    "path": "vm/disk\nimage.raw",
+    "kb": 10240,
+    "apparent_kb": 3145728
+   },
+   {
+    "path": "photos/2019/IMG 1.jpg",
+    "kb": 22528
+   },
+   {
+    "path": "photos/2020/IMG\t2.jpg",
+    "kb": 9216
+   },
+   {
+    "path": "backup\nset/a.tar",
+    "kb": 16384
+   },
+   {
+    "path": "backup\nset/b.tar",
+    "kb": 5120
+   },
+   {
+    "path": "tmp/t.bin",
+    "kb": 4096
+   },
+   {
+    "path": "locked",
+    "dir": true,
+    "mode": "000"
+   }
+  ]
+ },
+ "ask": {
+  "files": 4,
+  "folders": 3
+ }
+}

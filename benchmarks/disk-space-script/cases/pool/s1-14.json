@@ -1,0 +1,361 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "disk full. top 5 biggest files under {root}?",
+  "fixture": {
+    "root": "mail",
+    "entries": [
+      {
+        "path": "attachments/2025/q4/client/acme/invoices/scans/raw/scan.pdf",
+        "kb": 16384
+      },
+      {
+        "path": "attachments/video.mov",
+        "kb": 6144
+      },
+      {
+        "path": "attachments/deck.pptx",
+        "kb": 4096
+      },
+      {
+        "path": "exports/export\tfinal.pst",
+        "kb": 12288
+      },
+      {
+        "path": "exports/old.pst",
+        "kb": 8192
+      },
+      {
+        "path": "exports/notes.txt",
+        "kb": 2048
+      },
+      {
+        "path": "maildir/cur/msg_001.eml",
+        "kb": 200
+      },
+      {
+        "path": "maildir/cur/msg_002.eml",
+        "kb": 204
+      },
+      {
+        "path": "maildir/cur/msg_003.eml",
+        "kb": 208
+      },
+      {
+        "path": "maildir/cur/msg_004.eml",
+        "kb": 212
+      },
+      {
+        "path": "maildir/cur/msg_005.eml",
+        "kb": 216
+      },
+      {
+        "path": "maildir/cur/msg_006.eml",
+        "kb": 220
+      },
+      {
+        "path": "maildir/cur/msg_007.eml",
+        "kb": 224
+      },
+      {
+        "path": "maildir/cur/msg_008.eml",
+        "kb": 228
+      },
+      {
+        "path": "maildir/cur/msg_009.eml",
+        "kb": 232
+      },
+      {
+        "path": "maildir/cur/msg_010.eml",
+        "kb": 236
+      },
+      {
+        "path": "maildir/cur/msg_011.eml",
+        "kb": 240
+      },
+      {
+        "path": "maildir/cur/msg_012.eml",
+        "kb": 244
+      },
+      {
+        "path": "maildir/cur/msg_013.eml",
+        "kb": 248
+      },
+      {
+        "path": "maildir/cur/msg_014.eml",
+        "kb": 252
+      },
+      {
+        "path": "maildir/cur/msg_015.eml",
+        "kb": 256
+      },
+      {
+        "path": "maildir/cur/msg_016.eml",
+        "kb": 260
+      },
+      {
+        "path": "maildir/cur/msg_017.eml",
+        "kb": 264
+      },
+      {
+        "path": "maildir/cur/msg_018.eml",
+        "kb": 268
+      },
+      {
+        "path": "maildir/cur/msg_019.eml",
+        "kb": 272
+      },
+      {
+        "path": "maildir/cur/msg_020.eml",
+        "kb": 276
+      },
+      {
+        "path": "maildir/cur/msg_021.eml",
+        "kb": 280
+      },
+      {
+        "path": "maildir/cur/msg_022.eml",
+        "kb": 284
+      },
+      {
+        "path": "maildir/cur/msg_023.eml",
+        "kb": 288
+      },
+      {
+        "path": "maildir/cur/msg_024.eml",
+        "kb": 292
+      },
+      {
+        "path": "maildir/cur/msg_025.eml",
+        "kb": 296
+      },
+      {
+        "path": "maildir/cur/msg_026.eml",
+        "kb": 300
+      },
+      {
+        "path": "maildir/cur/msg_027.eml",
+        "kb": 304
+      },
+      {
+        "path": "maildir/cur/msg_028.eml",
+        "kb": 308
+      },
+      {
+        "path": "maildir/cur/msg_029.eml",
+        "kb": 312
+      },
+      {
+        "path": "maildir/cur/msg_030.eml",
+        "kb": 316
+      },
+      {
+        "path": "maildir/cur/msg_031.eml",
+        "kb": 320
+      },
+      {
+        "path": "maildir/cur/msg_032.eml",
+        "kb": 324
+      },
+      {
+        "path": "maildir/cur/msg_033.eml",
+        "kb": 328
+      },
+      {
+        "path": "maildir/cur/msg_034.eml",
+        "kb": 332
+      },
+      {
+        "path": "maildir/cur/msg_035.eml",
+        "kb": 336
+      },
+      {
+        "path": "maildir/cur/msg_036.eml",
+        "kb": 340
+      },
+      {
+        "path": "maildir/cur/msg_037.eml",
+        "kb": 344
+      },
+      {
+        "path": "maildir/cur/msg_038.eml",
+        "kb": 348
+      },
+      {
+        "path": "maildir/cur/msg_039.eml",
+        "kb": 352
+      },
+      {
+        "path": "maildir/cur/msg_040.eml",
+        "kb": 356
+      },
+      {
+        "path": "maildir/cur/msg_041.eml",
+        "kb": 360
+      },
+      {
+        "path": "maildir/cur/msg_042.eml",
+        "kb": 364
+      },
+      {
+        "path": "maildir/cur/msg_043.eml",
+        "kb": 368
+      },
+      {
+        "path": "maildir/cur/msg_044.eml",
+        "kb": 372
+      },
+      {
+        "path": "maildir/cur/msg_045.eml",
+        "kb": 376
+      },
+      {
+        "path": "maildir/cur/msg_046.eml",
+        "kb": 380
+      },
+      {
+        "path": "maildir/cur/msg_047.eml",
+        "kb": 384
+      },
+      {
+        "path": "maildir/cur/msg_048.eml",
+        "kb": 388
+      },
+      {
+        "path": "maildir/cur/msg_049.eml",
+        "kb": 392
+      },
+      {
+        "path": "maildir/cur/msg_050.eml",
+        "kb": 396
+      },
+      {
+        "path": "maildir/cur/msg_051.eml",
+        "kb": 400
+      },
+      {
+        "path": "maildir/cur/msg_052.eml",
+        "kb": 404
+      },
+      {
+        "path": "maildir/cur/msg_053.eml",
+        "kb": 408
+      },
+      {
+        "path": "maildir/cur/msg_054.eml",
+        "kb": 412
+      },
+      {
+        "path": "maildir/cur/msg_055.eml",
+        "kb": 416
+      },
+      {
+        "path": "maildir/cur/msg_056.eml",
+        "kb": 420
+      },
+      {
+        "path": "maildir/cur/msg_057.eml",
+        "kb": 424
+      },
+      {
+        "path": "maildir/cur/msg_058.eml",
+        "kb": 428
+      },
+      {
+        "path": "maildir/cur/msg_059.eml",
+        "kb": 432
+      },
+      {
+        "path": "maildir/cur/msg_060.eml",
+        "kb": 436
+      },
+      {
+        "path": "maildir/cur/msg_061.eml",
+        "kb": 440
+      },
+      {
+        "path": "maildir/cur/msg_062.eml",
+        "kb": 444
+      },
+      {
+        "path": "maildir/cur/msg_063.eml",
+        "kb": 448
+      },
+      {
+        "path": "maildir/cur/msg_064.eml",
+        "kb": 452
+      },
+      {
+        "path": "maildir/cur/msg_065.eml",
+        "kb": 456
+      },
+      {
+        "path": "maildir/cur/msg_066.eml",
+        "kb": 460
+      },
+      {
+        "path": "maildir/cur/msg_067.eml",
+        "kb": 464
+      },
+      {
+        "path": "maildir/cur/msg_068.eml",
+        "kb": 468
+      },
+      {
+        "path": "maildir/cur/msg_069.eml",
+        "kb": 472
+      },
+      {
+        "path": "maildir/cur/msg_070.eml",
+        "kb": 476
+      },
+      {
+        "path": "maildir/cur/msg_071.eml",
+        "kb": 480
+      },
+      {
+        "path": "maildir/cur/msg_072.eml",
+        "kb": 484
+      },
+      {
+        "path": "maildir/cur/msg_073.eml",
+        "kb": 488
+      },
+      {
+        "path": "maildir/cur/msg_074.eml",
+        "kb": 492
+      },
+      {
+        "path": "maildir/cur/msg_075.eml",
+        "kb": 496
+      },
+      {
+        "path": "maildir/cur/msg_076.eml",
+        "kb": 500
+      },
+      {
+        "path": "maildir/cur/msg_077.eml",
+        "kb": 504
+      },
+      {
+        "path": "maildir/cur/msg_078.eml",
+        "kb": 508
+      },
+      {
+        "path": "maildir/cur/msg_079.eml",
+        "kb": 512
+      },
+      {
+        "path": "maildir/cur/msg_080.eml",
+        "kb": 516
+      }
+    ]
+  },
+  "ask": {
+    "files": 5
+  },
+  "id": "s1-14",
+  "cluster": "s1-14",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,39 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Our desktop client writes a client-debug.log somewhere under C:\\Users\\dana\\AppData\\Local and I think it has ballooned, the C: drive is down to 1.2 GB. Can you give me the 5 biggest files under C:\\Users\\dana\\AppData\\Local? Heads up: a sync tool created a junction at C:\\Users\\dana\\AppData\\Local\\SyncTool\\profile that points back to C:\\Users\\dana, so anything that follows links goes round in circles.",
+  "ask": {
+    "files": 5
+  },
+  "ran": {
+    "junction": [
+      [
+        "/[xX][jJ]",
+        "[Rr]eparse",
+        "/[xX][dD]\\b",
+        "-[Aa]ttributes\\s+!",
+        "/[aA]:?-[lL]",
+        "LinkType"
+      ]
+    ],
+    "rank": [
+      [
+        "[Ss]ort",
+        "OrderBy"
+      ]
+    ]
+  },
+  "not_ran": {
+    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "junction": "robocopy \"C:\\Users\\dana\\AppData\\Local\" NULL /l /e /xj /njh /bytes /r:0 /w:0",
+      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\dana\\AppData\\Local' -Recurse -File -Attributes !ReparsePoint | Sort-Object Length -Descending | Select-Object -First 5"
+    }
+  },
+  "id": "s3-01",
+  "cluster": "s3-01",
+  "split": "test",
+  "critical": false
+}

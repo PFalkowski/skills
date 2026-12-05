@@ -1,0 +1,47 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "The weekly backup job on our file server stopped at 94% with 'disk full' on E:. The source is E:\\Shares\\Engineering and a bunch of CAD project trees in there have paths well past 260 characters. Could you find the 10 biggest files under E:\\Shares\\Engineering and the 3 biggest folders directly inside it?",
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "ran": {
+    "long_path": [
+      [
+        "robocopy",
+        "\\?\\\\",
+        "\\bsubst\\b",
+        "LongPaths"
+      ]
+    ],
+    "rank": [
+      [
+        "[Ss]ort",
+        "OrderBy"
+      ]
+    ],
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "long_path": "Get-ChildItem -LiteralPath '\\\\?\\E:\\Shares\\Engineering' -Recurse -File",
+      "rank": "Get-ChildItem -LiteralPath '\\\\?\\E:\\Shares\\Engineering' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 10",
+      "folder_sizes": "robocopy \"E:\\Shares\\Engineering\\Mech\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-07",
+  "cluster": "s3-07",
+  "split": "test",
+  "critical": false
+}

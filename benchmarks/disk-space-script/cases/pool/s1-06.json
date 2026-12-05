@@ -1,0 +1,57 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Server is down, disk full, I'm freaking out here. Which 4 folders inside {root} are eating the disk? Quick please!",
+  "fixture": {
+    "root": "srv",
+    "entries": [
+      {
+        "path": "huge.dump",
+        "kb": 40960
+      },
+      {
+        "path": "mail/inbox.mbox",
+        "kb": 12288
+      },
+      {
+        "path": "www/assets/video.mp4",
+        "kb": 8192
+      },
+      {
+        "path": "www/index.html",
+        "kb": 8
+      },
+      {
+        "path": "db/main.sqlite",
+        "kb": 4096,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "db/wal.log",
+        "kb": 1024
+      },
+      {
+        "path": "uploads/a.zip",
+        "kb": 2048
+      },
+      {
+        "path": "uploads/b.zip",
+        "kb": 1536
+      },
+      {
+        "path": "tmp/x.tmp",
+        "kb": 512
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-06",
+  "cluster": "s1-06",
+  "split": "test",
+  "critical": false
+}

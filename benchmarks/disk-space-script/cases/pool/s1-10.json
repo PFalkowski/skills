@@ -1,0 +1,34 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "I downloaded a bunch of things over the last months, they're probably somewhere like {root}. Which one file there takes up the most space on the disk?",
+  "fixture": {
+    "root": "downloads",
+    "entries": [
+      {
+        "path": "Bob's \"final\" cut (v2).mkv",
+        "kb": 15360
+      },
+      {
+        "path": "-rf.iso",
+        "kb": 10240
+      },
+      {
+        "path": "café/Пример.zip",
+        "kb": 6144
+      },
+      {
+        "path": "vm/[test]*.vdi",
+        "kb": 4096,
+        "apparent_kb": 25165824
+      }
+    ]
+  },
+  "ask": {
+    "files": 1
+  },
+  "id": "s1-10",
+  "cluster": "s1-10",
+  "split": "test",
+  "critical": false
+}

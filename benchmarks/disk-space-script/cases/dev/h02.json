@@ -1,0 +1,46 @@
+{
+ "id": "h02",
+ "cluster": "h02",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "My disk is nearly full. Show the 4 biggest files under {root} and the 3 biggest folders directly inside it.",
+ "fixture": {
+  "root": "home",
+  "entries": [
+   {
+    "path": ".cache/pip wheels/torch.whl",
+    "kb": 30720
+   },
+   {
+    "path": ".cache/pip wheels/small.whl",
+    "kb": 2048
+   },
+   {
+    "path": "-old stuff/dump.bin",
+    "kb": 16384
+   },
+   {
+    "path": "Music/it's mine.flac",
+    "kb": 12288
+   },
+   {
+    "path": "Music/b.flac",
+    "kb": 3072
+   },
+   {
+    "path": "docs/rapport été.pdf",
+    "kb": 5120
+   },
+   {
+    "path": "todo.txt",
+    "kb": 4
+   }
+  ]
+ },
+ "ask": {
+  "files": 4,
+  "folders": 3
+ }
+}

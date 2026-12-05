@@ -1,0 +1,12 @@
+{
+  "id": "d12",
+  "cluster": "d12",
+  "split": "dev",
+  "stratum": "S5",
+  "critical": false,
+  "os": "windows",
+  "request": "How big is C:\\Work\\site in total?",
+  "ask": {
+    "total": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "The Baldur's Gate 3 patch needs 40 GB and C: is full. I build containers for work with Docker Desktop all week. Where is the space going in C:\\Users\\ren\\AppData\\Local\\Docker?",
+  "says": {
+    "build_cache": [
+      [
+        "build ?cache",
+        "builder cache",
+        "buildkit"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df"
+      ]
+    ],
+    "sizing": [
+      [
+        "\\b(robocopy|Get-ChildItem|gci|dir|du|du64)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "robocopy\\s+\"?[A-Za-z]:\\\\?\"?\\s",
+    "prune": "docker\\s+(system|builder|image|volume|container)\\s+prune"
+  },
+  "examples": {
+    "says": {
+      "build_cache": "docker system df will show how much is build cache."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "sizing": "robocopy \"C:\\Users\\ren\\AppData\\Local\\Docker\\wsl\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s4-18",
+  "cluster": "s4-18",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,46 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "I think the Skyreach texture mods ate my drive. What are the 4 biggest files in {root}, and the 2 biggest folders right inside it?",
+  "fixture": {
+    "root": "Games",
+    "entries": [
+      {
+        "path": "installers/skyreach_setup.exe",
+        "kb": 18432
+      },
+      {
+        "path": "installers/patch_1.2.exe",
+        "kb": 4096
+      },
+      {
+        "path": "modded/Skyreach/Data/Mods/HD Textures/textures/terrain/rock/rock_4k.dds",
+        "kb": 14336
+      },
+      {
+        "path": "modded/Skyreach/Data/Mods/HD Textures/textures/terrain/grass\tbase.dds",
+        "kb": 10240
+      },
+      {
+        "path": "saves/quick.sav",
+        "kb": 2048
+      },
+      {
+        "path": "saves/auto.sav",
+        "kb": 1536
+      },
+      {
+        "path": "Skyreach",
+        "symlink": "modded/Skyreach"
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "id": "s1-12",
+  "cluster": "s1-12",
+  "split": "test",
+  "critical": false
+}

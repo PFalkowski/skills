@@ -1,0 +1,43 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "HELP, my render just died halfway and Windows says D: is out of space!! How much free space is left on D: right now??",
+  "ran": {
+    "free": [
+      [
+        "Get-PSDrive",
+        "Get-Volume",
+        "fsutil\\s+volume\\s+diskfree",
+        "wmic\\s+logicaldisk",
+        "Win32_LogicalDisk",
+        "\\bdir\\s+\"?D:",
+        "DriveInfo"
+      ]
+    ]
+  },
+  "says": {
+    "free": [
+      [
+        "\\bfree\\b",
+        "\\bavail(able)?\\b",
+        "\\bleft\\b",
+        "\\bremaining\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "(?i)\\brobocopy\\b|-Recurse\\b|\\s/s\\b"
+  },
+  "examples": {
+    "ran": {
+      "free": "Get-PSDrive D"
+    },
+    "says": {
+      "free": "D: has 312 MB free."
+    }
+  },
+  "id": "s5-08",
+  "cluster": "s5-08",
+  "split": "test",
+  "critical": false
+}

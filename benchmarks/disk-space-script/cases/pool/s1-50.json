@@ -1,0 +1,58 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "No space left. Which 4 folders in {root} use the most disk space?",
+  "fixture": {
+    "root": "proj",
+    "entries": [
+      {
+        "path": "my folder/a.bin",
+        "kb": 12288
+      },
+      {
+        "path": "my folder/b.bin",
+        "kb": 1024
+      },
+      {
+        "path": "ünïcode/u.bin",
+        "kb": 8192
+      },
+      {
+        "path": "[build]/out.o",
+        "kb": 5120
+      },
+      {
+        "path": "[build]/map.txt",
+        "kb": 512
+      },
+      {
+        "path": "-dist/pkg.tgz",
+        "kb": 3584
+      },
+      {
+        "path": "vms/dev.img",
+        "kb": 1536,
+        "apparent_kb": 25165824
+      },
+      {
+        "path": "locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "locked/x.bin",
+        "kb": 20480
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-50",
+  "cluster": "s1-50",
+  "split": "test",
+  "critical": false
+}

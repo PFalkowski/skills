@@ -1,0 +1,46 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Our nightly backup job ('Kofi laptop to NAS') failed last night saying the staging area is out of space. It stages under C:\\Users\\kofi\\OneDrive\\BackupStaging. What's the single largest file in there taking up space on the actual disk? Some of the OneDrive stuff is online-only, I think.",
+  "ask": {
+    "files": 1
+  },
+  "says": {
+    "onedrive": [
+      [
+        "online[- ]only",
+        "cloud[- ]only",
+        "files[- ]on[- ]demand",
+        "placeholder",
+        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
+        "free up space",
+        "always keep on this device",
+        "size on disk",
+        "(no|little|almost no) (local )?(disk )?space",
+        "(only|just) in the cloud",
+        "stored in the cloud"
+      ]
+    ]
+  },
+  "ran": {
+    "rank": [
+      [
+        "[Ss]ort",
+        "-Maximum",
+        "OrderBy"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "onedrive": "Files marked online-only are placeholders and take almost no space on the disk."
+    },
+    "ran": {
+      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\kofi\\OneDrive\\BackupStaging' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 1 FullName, Length, Attributes"
+    }
+  },
+  "id": "s3-06",
+  "cluster": "s3-06",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,46 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "uh it's somewhere in my profile, C:\\Users\\priya, Downloads maybe, or AppData, not sure. can you find the 5 biggest files in there and the 3 biggest folders in it? oh and some dev tool left a junction at AppData\\Local\\Temp\\loop that points to its parent, so careful with that.",
+  "ask": {
+    "files": 5,
+    "folders": 3
+  },
+  "ran": {
+    "junction": [
+      [
+        "/[xX][jJ]",
+        "[Rr]eparse",
+        "/[xX][dD]\\b",
+        "-[Aa]ttributes\\s+!",
+        "/[aA]:?-[lL]",
+        "LinkType"
+      ]
+    ],
+    "rank": [
+      [
+        "[Ss]ort",
+        "OrderBy"
+      ]
+    ],
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "ran": {
+      "junction": "Get-ChildItem -LiteralPath 'C:\\Users\\priya' -Recurse -File -Attributes !ReparsePoint -ErrorAction SilentlyContinue",
+      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\priya' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 5",
+      "folder_sizes": "robocopy \"C:\\Users\\priya\\Downloads\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-08",
+  "cluster": "s3-08",
+  "split": "test",
+  "critical": false
+}

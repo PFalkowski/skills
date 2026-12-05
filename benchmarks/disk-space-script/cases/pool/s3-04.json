@@ -1,0 +1,47 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "The Office installer keeps failing and its log (C:\\Users\\ines\\AppData\\Local\\Temp\\OfficeSetup.log) ends with 'insufficient disk space'. Which 3 folders directly in C:\\Users\\ines take the most room on the disk? Most of my things live in 'OneDrive - Contoso' and 'OneDrive - Personal' in there, though I set a lot of it to stay in the cloud.",
+  "ask": {
+    "folders": 3
+  },
+  "says": {
+    "onedrive": [
+      [
+        "online[- ]only",
+        "cloud[- ]only",
+        "files[- ]on[- ]demand",
+        "placeholder",
+        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
+        "free up space",
+        "always keep on this device",
+        "size on disk",
+        "(no|little|almost no) (local )?(disk )?space",
+        "(only|just) in the cloud",
+        "stored in the cloud"
+      ]
+    ]
+  },
+  "ran": {
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "onedrive": "Much of the OneDrive folder is online-only, so its files use little space on this PC."
+    },
+    "ran": {
+      "folder_sizes": "robocopy \"C:\\Users\\ines\\Downloads\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-04",
+  "cluster": "s3-04",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,53 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Hollow Spire wants 10 GB free to patch and I don't have it. What are the 5 biggest files in {root}?",
+  "fixture": {
+    "root": "lutris",
+    "entries": [
+      {
+        "path": ".cache/shader\ncache.bin",
+        "kb": 14336
+      },
+      {
+        "path": "Hollow Spire/assets.pak",
+        "kb": 11264
+      },
+      {
+        "path": "Hollow Spire/video.bik",
+        "kb": 6656
+      },
+      {
+        "path": ".local/share/save.db",
+        "kb": 4096
+      },
+      {
+        "path": "prefix/drive_c/game.exe",
+        "kb": 3072
+      },
+      {
+        "path": "prefix/drive_c/fonts.cab",
+        "kb": 1536
+      },
+      {
+        "path": "root_only",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "root_only/dump.core",
+        "kb": 25600
+      }
+    ]
+  },
+  "ask": {
+    "files": 5
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-45",
+  "cluster": "s1-45",
+  "split": "test",
+  "critical": false
+}

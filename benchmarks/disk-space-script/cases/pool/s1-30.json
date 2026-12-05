@@ -1,0 +1,54 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "4 folders taking the most space in {root}?",
+  "fixture": {
+    "root": "shared",
+    "entries": [
+      {
+        "path": "tab\tdir/a.bin",
+        "kb": 16384
+      },
+      {
+        "path": "tab\tdir/b.bin",
+        "kb": 4096
+      },
+      {
+        "path": "Zdjęcia/wakacje.tar",
+        "kb": 12288
+      },
+      {
+        "path": "Zdjęcia/ślub.mov",
+        "kb": 2560
+      },
+      {
+        "path": "rock'n'roll/live.flac",
+        "kb": 8192
+      },
+      {
+        "path": "rock'n'roll/demo \"take 2\".wav",
+        "kb": 3584
+      },
+      {
+        "path": "-old/archive[1].zip",
+        "kb": 7168
+      },
+      {
+        "path": "vm images/disk.img",
+        "kb": 2048,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "photos",
+        "symlink": "Zdjęcia"
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "id": "s1-30",
+  "cluster": "s1-30",
+  "split": "test",
+  "critical": false
+}

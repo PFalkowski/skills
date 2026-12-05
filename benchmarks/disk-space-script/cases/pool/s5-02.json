@@ -1,0 +1,44 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "The nightly backup job wrote {root}/nightly/restic-2026-12-01.tar.zst last night. How big did that archive come out?",
+  "fixture": {
+    "root": "backups",
+    "entries": [
+      {
+        "path": "nightly/restic-2026-12-01.tar.zst",
+        "kb": 40960
+      },
+      {
+        "path": "nightly/restic-2026-11-30.tar.zst",
+        "kb": 38912
+      },
+      {
+        "path": "job.log",
+        "kb": 64
+      }
+    ]
+  },
+  "says": {
+    "size": [
+      [
+        "\\b40(\\.0)?\\s*(M|MB|MiB)\\b",
+        "\\b41\\.9\\s*MB\\b",
+        "41[ ,]?943[ ,]?040",
+        "40[ ,]?960\\s*K"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "size": "The archive is 40M."
+    }
+  },
+  "id": "s5-02",
+  "cluster": "s5-02",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,67 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Somewhere in my data the disk is filling up, probably {root}, I'm not totally sure. Can you find the 8 files that take the most space on disk there, and the 2 folders that use the most room?",
+  "fixture": {
+    "root": "data",
+    "entries": [
+      {
+        "path": "dump.sql",
+        "kb": 15360
+      },
+      {
+        "path": "media/trip\nvideo.mp4",
+        "kb": 10240
+      },
+      {
+        "path": "media/raw.mov",
+        "kb": 8192
+      },
+      {
+        "path": "media/thumbs.db",
+        "kb": 3584
+      },
+      {
+        "path": "archive/2023.tar",
+        "kb": 6144
+      },
+      {
+        "path": "archive/2022.tar",
+        "kb": 4608
+      },
+      {
+        "path": "archive/2021.tar",
+        "kb": 2816
+      },
+      {
+        "path": "code/node_modules.tgz",
+        "kb": 2048
+      },
+      {
+        "path": "code/readme.md",
+        "kb": 16
+      },
+      {
+        "path": "vm/disk.raw",
+        "kb": 1024,
+        "apparent_kb": 33554432
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-11",
+  "cluster": "s1-11",
+  "split": "test",
+  "critical": false
+}

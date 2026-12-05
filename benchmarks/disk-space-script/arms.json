@@ -1,0 +1,30 @@
+{
+  "arms": {
+    "control": null,
+    "a": "81a0be5a6f603befcc2717a154f1bc556b799c9b",
+    "original": "1a48a61de21736dbf1ab2547fca9ad271abc51bf",
+    "b": null
+  },
+  "b_rule": "Set to the editor's final commit sha before any test or gate run. The harness refuses to run b while it is null, and never runs b on dev.",
+  "models": {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"},
+  "suite": 1,
+  "trials": 2,
+  "order_seed": 1202,
+  "timeout_s": 1200,
+  "max_budget_usd": 3,
+  "comparisons": [["a", "b"], ["original", "b"], ["original", "a"]],
+  "primary_comparison": ["a", "b"],
+  "control": "control",
+  "decision": {
+    "margin": 0.1,
+    "alpha": 0.05,
+    "min_clusters": 72,
+    "quality_floor": 0.6,
+    "ceiling_rate": 0.9,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": [],
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true
+  }
+}

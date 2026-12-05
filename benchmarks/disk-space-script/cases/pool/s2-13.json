@@ -1,0 +1,62 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "disk full. top 5 files and top 3 folders taking the most disk space in {root}.",
+  "fixture": {
+    "root": "home-dump",
+    "entries": [
+      {
+        "path": ".docker/Docker.raw",
+        "kb": 3072,
+        "apparent_kb": 62914560
+      },
+      {
+        "path": ".docker/config.json",
+        "kb": 4
+      },
+      {
+        "path": ".npm/_cacache/content.tar",
+        "kb": 14336
+      },
+      {
+        "path": ".npm/_logs/debug.log",
+        "kb": 512
+      },
+      {
+        "path": "Movies/trip\tfinal.mov",
+        "kb": 20480
+      },
+      {
+        "path": "Movies/trip-raw.mov",
+        "kb": 9728
+      },
+      {
+        "path": "Downloads/Xcode.xip",
+        "kb": 7168
+      },
+      {
+        "path": "Downloads/installer.pkg",
+        "kb": 5120
+      },
+      {
+        "path": "latest.mov",
+        "symlink": "Movies/trip\tfinal.mov"
+      },
+      {
+        "path": "dl",
+        "symlink": "Downloads"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+  },
+  "id": "s2-13",
+  "cluster": "s2-13",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,55 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Iron Tide won't update, Steam says there isn't enough disk space. Which 8 files in {root} take up the most space, and which 2 folders in it take the most room on disk?",
+  "fixture": {
+    "root": "Steam",
+    "entries": [
+      {
+        "path": "steamapps/common/Iron Tide/Content/Paks/WindowsNoEditor/Maps/Ocean/Tiles/ocean_0.pak",
+        "kb": 12288
+      },
+      {
+        "path": "steamapps/common/Iron Tide/Movies/intro\ncinematic.bk2",
+        "kb": 9216
+      },
+      {
+        "path": "steamapps/workshop/content/mod's [HD].zip",
+        "kb": 7168
+      },
+      {
+        "path": "steamapps/downloading/Ünder Tow/chunk_01",
+        "kb": 4352
+      },
+      {
+        "path": "steamapps/common/Iron Tide/Binaries/-launcher.bin",
+        "kb": 2560
+      },
+      {
+        "path": "shadercache/fozpipelines.foz",
+        "kb": 5632
+      },
+      {
+        "path": "shadercache/vulkan.cache",
+        "kb": 1792
+      },
+      {
+        "path": "logs/content_log.txt",
+        "kb": 3328
+      },
+      {
+        "path": "compatdata/prefix disk.img",
+        "kb": 512,
+        "apparent_kb": 16777216
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "id": "s1-13",
+  "cluster": "s1-13",
+  "split": "test",
+  "critical": false
+}

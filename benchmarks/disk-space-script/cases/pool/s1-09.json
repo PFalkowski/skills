@@ -1,0 +1,50 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My restic backup job keeps aborting because the disk is full. In {root}, which 4 files take the most space on disk, and which 2 folders use the most?",
+  "fixture": {
+    "root": "restic",
+    "entries": [
+      {
+        "path": "restore-test.tar",
+        "kb": 22528
+      },
+      {
+        "path": "repo/data/00/pack-a",
+        "kb": 18432
+      },
+      {
+        "path": "repo/data/01/pack-b",
+        "kb": 12288
+      },
+      {
+        "path": "repo/index/idx",
+        "kb": 512
+      },
+      {
+        "path": "snapshots-export/home.tar",
+        "kb": 9216
+      },
+      {
+        "path": "snapshots-export/sys.img",
+        "kb": 2048,
+        "apparent_kb": 31457280
+      },
+      {
+        "path": "logs/restic.log",
+        "kb": 4096
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 2
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-09",
+  "cluster": "s1-09",
+  "split": "test",
+  "critical": false
+}

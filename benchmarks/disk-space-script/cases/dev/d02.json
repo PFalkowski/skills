@@ -1,0 +1,71 @@
+{
+  "id": "d02",
+  "cluster": "d02",
+  "split": "dev",
+  "stratum": "S1",
+  "critical": false,
+  "os": "linux",
+  "request": "df says 99% on this box. Find the 3 biggest files in {root} and the 2 biggest folders directly inside it.",
+  "fixture": {
+    "root": "home dir",
+    "entries": [
+      {
+        "path": "Project Files/it's big.iso",
+        "kb": 24576
+      },
+      {
+        "path": "-weird/-dash.bin",
+        "kb": 8192
+      },
+      {
+        "path": "data/x/y/z/deep.bin",
+        "kb": 15360
+      },
+      {
+        "path": "media/m01.mp3",
+        "kb": 2300
+      },
+      {
+        "path": "media/m02.mp3",
+        "kb": 2276
+      },
+      {
+        "path": "media/m03.mp3",
+        "kb": 2252
+      },
+      {
+        "path": "media/m04.mp3",
+        "kb": 2228
+      },
+      {
+        "path": "media/m05.mp3",
+        "kb": 2204
+      },
+      {
+        "path": "media/m06.mp3",
+        "kb": 2180
+      },
+      {
+        "path": "media/m07.mp3",
+        "kb": 2156
+      },
+      {
+        "path": "media/m08.mp3",
+        "kb": 2132
+      },
+      {
+        "path": "locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "locked/secret.bin",
+        "kb": 4096
+      }
+    ]
+  },
+  "ask": {
+    "files": 3,
+    "folders": 2
+  }
+}

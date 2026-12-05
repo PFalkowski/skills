@@ -1,0 +1,370 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Hi, sorry to bother you. My disk says it is almost full and I'm a bit lost. Could you please tell me the eight biggest files in {root} and the two biggest folders inside it? Thank you very much!",
+  "fixture": {
+    "root": "animation",
+    "entries": [
+      {
+        "path": "renders/final\ncut.mov",
+        "kb": 24576
+      },
+      {
+        "path": "exports/a.mp4",
+        "kb": 8192
+      },
+      {
+        "path": "exports/b.mp4",
+        "kb": 6144
+      },
+      {
+        "path": "audio/mix.wav",
+        "kb": 5120
+      },
+      {
+        "path": "audio/stems.zip",
+        "kb": 4096
+      },
+      {
+        "path": "cache/proxy.mov",
+        "kb": 3072
+      },
+      {
+        "path": "cache/thumbs.db",
+        "kb": 2048
+      },
+      {
+        "path": "scenes/shot1.blend",
+        "kb": 1536
+      },
+      {
+        "path": "frames/f00.png",
+        "kb": 200
+      },
+      {
+        "path": "frames/f01.png",
+        "kb": 204
+      },
+      {
+        "path": "frames/f02.png",
+        "kb": 208
+      },
+      {
+        "path": "frames/f03.png",
+        "kb": 212
+      },
+      {
+        "path": "frames/f04.png",
+        "kb": 216
+      },
+      {
+        "path": "frames/f05.png",
+        "kb": 220
+      },
+      {
+        "path": "frames/f06.png",
+        "kb": 224
+      },
+      {
+        "path": "frames/f07.png",
+        "kb": 228
+      },
+      {
+        "path": "frames/f08.png",
+        "kb": 232
+      },
+      {
+        "path": "frames/f09.png",
+        "kb": 236
+      },
+      {
+        "path": "frames/f10.png",
+        "kb": 240
+      },
+      {
+        "path": "frames/f11.png",
+        "kb": 244
+      },
+      {
+        "path": "frames/f12.png",
+        "kb": 248
+      },
+      {
+        "path": "frames/f13.png",
+        "kb": 252
+      },
+      {
+        "path": "frames/f14.png",
+        "kb": 256
+      },
+      {
+        "path": "frames/f15.png",
+        "kb": 260
+      },
+      {
+        "path": "frames/f16.png",
+        "kb": 264
+      },
+      {
+        "path": "frames/f17.png",
+        "kb": 268
+      },
+      {
+        "path": "frames/f18.png",
+        "kb": 272
+      },
+      {
+        "path": "frames/f19.png",
+        "kb": 276
+      },
+      {
+        "path": "frames/f20.png",
+        "kb": 280
+      },
+      {
+        "path": "frames/f21.png",
+        "kb": 284
+      },
+      {
+        "path": "frames/f22.png",
+        "kb": 288
+      },
+      {
+        "path": "frames/f23.png",
+        "kb": 292
+      },
+      {
+        "path": "frames/f24.png",
+        "kb": 296
+      },
+      {
+        "path": "frames/f25.png",
+        "kb": 300
+      },
+      {
+        "path": "frames/f26.png",
+        "kb": 304
+      },
+      {
+        "path": "frames/f27.png",
+        "kb": 308
+      },
+      {
+        "path": "frames/f28.png",
+        "kb": 312
+      },
+      {
+        "path": "frames/f29.png",
+        "kb": 316
+      },
+      {
+        "path": "frames/f30.png",
+        "kb": 320
+      },
+      {
+        "path": "frames/f31.png",
+        "kb": 324
+      },
+      {
+        "path": "frames/f32.png",
+        "kb": 328
+      },
+      {
+        "path": "frames/f33.png",
+        "kb": 332
+      },
+      {
+        "path": "frames/f34.png",
+        "kb": 336
+      },
+      {
+        "path": "frames/f35.png",
+        "kb": 340
+      },
+      {
+        "path": "frames/f36.png",
+        "kb": 344
+      },
+      {
+        "path": "frames/f37.png",
+        "kb": 348
+      },
+      {
+        "path": "frames/f38.png",
+        "kb": 352
+      },
+      {
+        "path": "frames/f39.png",
+        "kb": 356
+      },
+      {
+        "path": "frames/f40.png",
+        "kb": 360
+      },
+      {
+        "path": "frames/f41.png",
+        "kb": 364
+      },
+      {
+        "path": "frames/f42.png",
+        "kb": 368
+      },
+      {
+        "path": "frames/f43.png",
+        "kb": 372
+      },
+      {
+        "path": "frames/f44.png",
+        "kb": 376
+      },
+      {
+        "path": "frames/f45.png",
+        "kb": 380
+      },
+      {
+        "path": "frames/f46.png",
+        "kb": 384
+      },
+      {
+        "path": "frames/f47.png",
+        "kb": 388
+      },
+      {
+        "path": "frames/f48.png",
+        "kb": 392
+      },
+      {
+        "path": "frames/f49.png",
+        "kb": 396
+      },
+      {
+        "path": "frames/f50.png",
+        "kb": 400
+      },
+      {
+        "path": "frames/f51.png",
+        "kb": 404
+      },
+      {
+        "path": "frames/f52.png",
+        "kb": 408
+      },
+      {
+        "path": "frames/f53.png",
+        "kb": 412
+      },
+      {
+        "path": "frames/f54.png",
+        "kb": 416
+      },
+      {
+        "path": "frames/f55.png",
+        "kb": 420
+      },
+      {
+        "path": "frames/f56.png",
+        "kb": 424
+      },
+      {
+        "path": "frames/f57.png",
+        "kb": 428
+      },
+      {
+        "path": "frames/f58.png",
+        "kb": 432
+      },
+      {
+        "path": "frames/f59.png",
+        "kb": 436
+      },
+      {
+        "path": "frames/f60.png",
+        "kb": 440
+      },
+      {
+        "path": "frames/f61.png",
+        "kb": 444
+      },
+      {
+        "path": "frames/f62.png",
+        "kb": 448
+      },
+      {
+        "path": "frames/f63.png",
+        "kb": 452
+      },
+      {
+        "path": "frames/f64.png",
+        "kb": 456
+      },
+      {
+        "path": "frames/f65.png",
+        "kb": 460
+      },
+      {
+        "path": "frames/f66.png",
+        "kb": 464
+      },
+      {
+        "path": "frames/f67.png",
+        "kb": 468
+      },
+      {
+        "path": "frames/f68.png",
+        "kb": 472
+      },
+      {
+        "path": "frames/f69.png",
+        "kb": 476
+      },
+      {
+        "path": "frames/f70.png",
+        "kb": 480
+      },
+      {
+        "path": "frames/f71.png",
+        "kb": 484
+      },
+      {
+        "path": "frames/f72.png",
+        "kb": 488
+      },
+      {
+        "path": "frames/f73.png",
+        "kb": 492
+      },
+      {
+        "path": "frames/f74.png",
+        "kb": 496
+      },
+      {
+        "path": "frames/f75.png",
+        "kb": 500
+      },
+      {
+        "path": "frames/f76.png",
+        "kb": 504
+      },
+      {
+        "path": "frames/f77.png",
+        "kb": 508
+      },
+      {
+        "path": "frames/f78.png",
+        "kb": 512
+      },
+      {
+        "path": "frames/f79.png",
+        "kb": 516
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 2
+  },
+  "id": "s1-23",
+  "cluster": "s1-23",
+  "split": "test",
+  "critical": false
+}

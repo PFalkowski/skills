@@ -1,0 +1,47 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Hello, I hope you can help. My laptop says it is running low on storage. Could you please tell me which 3 folders in C:\\Users\\olu\\OneDrive - Family are using the most space on this computer? I believe many of the photos there are set to 'online-only', but I'm not certain. Thank you very much.",
+  "ask": {
+    "folders": 3
+  },
+  "says": {
+    "onedrive": [
+      [
+        "online[- ]only",
+        "cloud[- ]only",
+        "files[- ]on[- ]demand",
+        "placeholder",
+        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
+        "free up space",
+        "always keep on this device",
+        "size on disk",
+        "(no|little|almost no) (local )?(disk )?space",
+        "(only|just) in the cloud",
+        "stored in the cloud"
+      ]
+    ]
+  },
+  "ran": {
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "onedrive": "Photos that are only in the cloud do not count against this PC's disk."
+    },
+    "ran": {
+      "folder_sizes": "Get-ChildItem -LiteralPath 'C:\\Users\\olu\\OneDrive - Family\\Photos' -Recurse -File | Measure-Object Length -Sum"
+    }
+  },
+  "id": "s3-09",
+  "cluster": "s3-09",
+  "split": "test",
+  "critical": false
+}

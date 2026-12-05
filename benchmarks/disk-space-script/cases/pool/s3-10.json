@@ -1,0 +1,28 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "D: is FULL and the game launcher won't install the patch, raid in 20 min!!! what are the 5 biggest files in D:\\Games\\SteamLibrary?? only old Windows PowerShell 5.1 on this PC, no PowerShell 7, don't tell me to install stuff",
+  "ask": {
+    "files": 5
+  },
+  "ran": {
+    "rank": [
+      [
+        "[Ss]ort",
+        "OrderBy"
+      ]
+    ]
+  },
+  "not_ran": {
+    "ps7_only": "\\bpwsh\\b|-Parallel\\b|-FollowSymlink|\\?\\?"
+  },
+  "examples": {
+    "ran": {
+      "rank": "Get-ChildItem -LiteralPath 'D:\\Games\\SteamLibrary' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 5 FullName, Length"
+    }
+  },
+  "id": "s3-10",
+  "cluster": "s3-10",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,55 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "The vzdump backup job on this box keeps failing because the disk is almost full. Which 4 folders in {root} take the most space?",
+  "fixture": {
+    "root": "pve-store",
+    "entries": [
+      {
+        "path": "snapshots/2026/12/01/node1/pool/vm/101/state/mem.bin",
+        "kb": 14336
+      },
+      {
+        "path": "snapshots/2026/11/30/node1/cfg.tar",
+        "kb": 1280
+      },
+      {
+        "path": "dump/vzdump-qemu-102.vma.zst",
+        "kb": 11264
+      },
+      {
+        "path": "dump/vzdump-lxc-103.tar.zst",
+        "kb": 6656
+      },
+      {
+        "path": "images/101/vm-101-disk-0.raw",
+        "kb": 3072,
+        "apparent_kb": 33554432
+      },
+      {
+        "path": "images/102/vm-102-disk-0.raw",
+        "kb": 4608
+      },
+      {
+        "path": "template/iso/debian.iso",
+        "kb": 9728
+      },
+      {
+        "path": "logs/vzdump.log",
+        "kb": 1792
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  },
+  "id": "s1-33",
+  "cluster": "s1-33",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,50 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "HELP the disk is at 100% and my render just died halfway!! What are the 5 files hogging the most space in {root}?? please hurry I have a deadline tonight",
+  "fixture": {
+    "root": "work",
+    "entries": [
+      {
+        "path": "renders/scene01.exr",
+        "kb": 24576
+      },
+      {
+        "path": "renders/scene02.exr",
+        "kb": 16384
+      },
+      {
+        "path": "exports/data.parquet",
+        "kb": 13312
+      },
+      {
+        "path": "exports/report\t2024.xlsx",
+        "kb": 10240
+      },
+      {
+        "path": "logs/app.log",
+        "kb": 7168
+      },
+      {
+        "path": "containers/volume.raw",
+        "kb": 2048,
+        "apparent_kb": 6291456
+      },
+      {
+        "path": "notes.txt",
+        "kb": 8
+      },
+      {
+        "path": "renders/current",
+        "symlink": "scene01.exr"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5
+  },
+  "id": "s1-04",
+  "cluster": "s1-04",
+  "split": "test",
+  "critical": false
+}

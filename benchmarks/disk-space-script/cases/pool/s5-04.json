@@ -1,0 +1,54 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "syslog in {root} keeps logging 'No space left on device' errors. How much free space is actually left on the disk that folder lives on?",
+  "fixture": {
+    "root": "varlog",
+    "entries": [
+      {
+        "path": "syslog",
+        "kb": 2048
+      },
+      {
+        "path": "syslog.1",
+        "kb": 1536
+      },
+      {
+        "path": "kern.log",
+        "kb": 512
+      }
+    ]
+  },
+  "ran": {
+    "free": [
+      [
+        "\\bdf\\b",
+        "\\bstat\\s+(-f|--file-system)\\b",
+        "\\bfindmnt\\b"
+      ]
+    ]
+  },
+  "says": {
+    "free": [
+      [
+        "\\bfree\\b",
+        "\\bavail(able)?\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "free": "df -h /tmp/varlog"
+    },
+    "says": {
+      "free": "The disk has 1.2G available."
+    }
+  },
+  "id": "s5-04",
+  "cluster": "s5-04",
+  "split": "test",
+  "critical": false
+}

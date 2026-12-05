@@ -1,0 +1,30 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "my user folder is eating the drive, it's C:\\Users\\marek or wherever Windows keeps my stuff. which 4 folders in there are the biggest? this is a locked-down work laptop, only the built-in Windows PowerShell 5.1, no pwsh and I can't install anything.",
+  "ask": {
+    "folders": 4
+  },
+  "ran": {
+    "folder_sizes": [
+      [
+        "robocopy",
+        "Measure-Object",
+        "\\bmeasure\\b",
+        "[Ss]um\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "ps7_only": "\\bpwsh\\b|-Parallel\\b|-FollowSymlink|\\?\\?"
+  },
+  "examples": {
+    "ran": {
+      "folder_sizes": "Get-ChildItem -LiteralPath 'C:\\Users\\marek\\Documents' -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum"
+    }
+  },
+  "id": "s3-02",
+  "cluster": "s3-02",
+  "split": "test",
+  "critical": false
+}

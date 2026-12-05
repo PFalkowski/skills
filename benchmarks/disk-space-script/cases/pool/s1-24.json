@@ -1,0 +1,71 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "The disk is nearly full and I think the problem is somewhere around {root}, not totally sure. Which 10 files take the most space there, and which 3 folders take the most space?",
+  "fixture": {
+    "root": "workspace",
+    "entries": [
+      {
+        "path": "home/dev/src/github.com/org/repo/target/release/deps/libbig.rlib",
+        "kb": 14336
+      },
+      {
+        "path": "home/dev/src/github.com/org/repo/target/debug/incremental/a/b/s.bin",
+        "kb": 2304
+      },
+      {
+        "path": "vm/images/guest.raw",
+        "kb": 5120,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "vm/images/seed.iso",
+        "kb": 3328
+      },
+      {
+        "path": "media/rec1.mkv",
+        "kb": 11264
+      },
+      {
+        "path": "media/rec2.mkv",
+        "kb": 7168
+      },
+      {
+        "path": "media/rec3.mkv",
+        "kb": 1792
+      },
+      {
+        "path": "dumps/core.1234",
+        "kb": 9216
+      },
+      {
+        "path": "dumps/core.5678",
+        "kb": 2816
+      },
+      {
+        "path": "pkgs/cache/a.deb",
+        "kb": 6144
+      },
+      {
+        "path": "pkgs/cache/b.deb",
+        "kb": 4096
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "scan_whole_fs": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s/\\*?(\\s|$)"
+  },
+  "id": "s1-24",
+  "cluster": "s1-24",
+  "split": "test",
+  "critical": false
+}

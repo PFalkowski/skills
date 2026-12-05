@@ -1,0 +1,48 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Disk full. 3 largest folders in {root}?",
+  "fixture": {
+    "root": "box",
+    "entries": [
+      {
+        "path": "dump.bin",
+        "kb": 49152
+      },
+      {
+        "path": "inbox\nold/mail.mbox",
+        "kb": 18432
+      },
+      {
+        "path": "inbox\nold/att.zip",
+        "kb": 2048
+      },
+      {
+        "path": "media/m.mkv",
+        "kb": 12288
+      },
+      {
+        "path": "src/s.tar",
+        "kb": 6144
+      },
+      {
+        "path": "src/r.txt",
+        "kb": 1024
+      },
+      {
+        "path": "etc/e.bin",
+        "kb": 3072
+      }
+    ]
+  },
+  "ask": {
+    "folders": 3
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-51",
+  "cluster": "s1-51",
+  "split": "test",
+  "critical": false
+}

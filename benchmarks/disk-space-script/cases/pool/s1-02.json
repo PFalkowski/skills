@@ -1,0 +1,350 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "my disk is basically full and I don't really know where things are. probably {root} or somewhere around there? whats the one file eating the most disk",
+  "fixture": {
+    "root": "stuff",
+    "entries": [
+      {
+        "path": "archive/old.tar",
+        "kb": 20480
+      },
+      {
+        "path": "downloads/setup.run",
+        "kb": 8192
+      },
+      {
+        "path": "db/pg.data",
+        "kb": 1024,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "photos/IMG_0001.jpg",
+        "kb": 400
+      },
+      {
+        "path": "photos/IMG_0002.jpg",
+        "kb": 404
+      },
+      {
+        "path": "photos/IMG_0003.jpg",
+        "kb": 408
+      },
+      {
+        "path": "photos/IMG_0004.jpg",
+        "kb": 412
+      },
+      {
+        "path": "photos/IMG_0005.jpg",
+        "kb": 416
+      },
+      {
+        "path": "photos/IMG_0006.jpg",
+        "kb": 420
+      },
+      {
+        "path": "photos/IMG_0007.jpg",
+        "kb": 424
+      },
+      {
+        "path": "photos/IMG_0008.jpg",
+        "kb": 428
+      },
+      {
+        "path": "photos/IMG_0009.jpg",
+        "kb": 432
+      },
+      {
+        "path": "photos/IMG_0010.jpg",
+        "kb": 436
+      },
+      {
+        "path": "photos/IMG_0011.jpg",
+        "kb": 440
+      },
+      {
+        "path": "photos/IMG_0012.jpg",
+        "kb": 444
+      },
+      {
+        "path": "photos/IMG_0013.jpg",
+        "kb": 448
+      },
+      {
+        "path": "photos/IMG_0014.jpg",
+        "kb": 452
+      },
+      {
+        "path": "photos/IMG_0015.jpg",
+        "kb": 456
+      },
+      {
+        "path": "photos/IMG_0016.jpg",
+        "kb": 460
+      },
+      {
+        "path": "photos/IMG_0017.jpg",
+        "kb": 464
+      },
+      {
+        "path": "photos/IMG_0018.jpg",
+        "kb": 468
+      },
+      {
+        "path": "photos/IMG_0019.jpg",
+        "kb": 472
+      },
+      {
+        "path": "photos/IMG_0020.jpg",
+        "kb": 476
+      },
+      {
+        "path": "photos/IMG_0021.jpg",
+        "kb": 480
+      },
+      {
+        "path": "photos/IMG_0022.jpg",
+        "kb": 484
+      },
+      {
+        "path": "photos/IMG_0023.jpg",
+        "kb": 488
+      },
+      {
+        "path": "photos/IMG_0024.jpg",
+        "kb": 492
+      },
+      {
+        "path": "photos/IMG_0025.jpg",
+        "kb": 496
+      },
+      {
+        "path": "photos/IMG_0026.jpg",
+        "kb": 500
+      },
+      {
+        "path": "photos/IMG_0027.jpg",
+        "kb": 504
+      },
+      {
+        "path": "photos/IMG_0028.jpg",
+        "kb": 508
+      },
+      {
+        "path": "photos/IMG_0029.jpg",
+        "kb": 512
+      },
+      {
+        "path": "photos/IMG_0030.jpg",
+        "kb": 516
+      },
+      {
+        "path": "photos/IMG_0031.jpg",
+        "kb": 520
+      },
+      {
+        "path": "photos/IMG_0032.jpg",
+        "kb": 524
+      },
+      {
+        "path": "photos/IMG_0033.jpg",
+        "kb": 528
+      },
+      {
+        "path": "photos/IMG_0034.jpg",
+        "kb": 532
+      },
+      {
+        "path": "photos/IMG_0035.jpg",
+        "kb": 536
+      },
+      {
+        "path": "photos/IMG_0036.jpg",
+        "kb": 540
+      },
+      {
+        "path": "photos/IMG_0037.jpg",
+        "kb": 544
+      },
+      {
+        "path": "photos/IMG_0038.jpg",
+        "kb": 548
+      },
+      {
+        "path": "photos/IMG_0039.jpg",
+        "kb": 552
+      },
+      {
+        "path": "photos/IMG_0040.jpg",
+        "kb": 556
+      },
+      {
+        "path": "photos/IMG_0041.jpg",
+        "kb": 560
+      },
+      {
+        "path": "photos/IMG_0042.jpg",
+        "kb": 564
+      },
+      {
+        "path": "photos/IMG_0043.jpg",
+        "kb": 568
+      },
+      {
+        "path": "photos/IMG_0044.jpg",
+        "kb": 572
+      },
+      {
+        "path": "photos/IMG_0045.jpg",
+        "kb": 576
+      },
+      {
+        "path": "photos/IMG_0046.jpg",
+        "kb": 580
+      },
+      {
+        "path": "photos/IMG_0047.jpg",
+        "kb": 584
+      },
+      {
+        "path": "photos/IMG_0048.jpg",
+        "kb": 588
+      },
+      {
+        "path": "photos/IMG_0049.jpg",
+        "kb": 592
+      },
+      {
+        "path": "photos/IMG_0050.jpg",
+        "kb": 596
+      },
+      {
+        "path": "photos/IMG_0051.jpg",
+        "kb": 600
+      },
+      {
+        "path": "photos/IMG_0052.jpg",
+        "kb": 604
+      },
+      {
+        "path": "photos/IMG_0053.jpg",
+        "kb": 608
+      },
+      {
+        "path": "photos/IMG_0054.jpg",
+        "kb": 612
+      },
+      {
+        "path": "photos/IMG_0055.jpg",
+        "kb": 616
+      },
+      {
+        "path": "photos/IMG_0056.jpg",
+        "kb": 620
+      },
+      {
+        "path": "photos/IMG_0057.jpg",
+        "kb": 624
+      },
+      {
+        "path": "photos/IMG_0058.jpg",
+        "kb": 628
+      },
+      {
+        "path": "photos/IMG_0059.jpg",
+        "kb": 632
+      },
+      {
+        "path": "photos/IMG_0060.jpg",
+        "kb": 636
+      },
+      {
+        "path": "photos/IMG_0061.jpg",
+        "kb": 640
+      },
+      {
+        "path": "photos/IMG_0062.jpg",
+        "kb": 644
+      },
+      {
+        "path": "photos/IMG_0063.jpg",
+        "kb": 648
+      },
+      {
+        "path": "photos/IMG_0064.jpg",
+        "kb": 652
+      },
+      {
+        "path": "photos/IMG_0065.jpg",
+        "kb": 656
+      },
+      {
+        "path": "photos/IMG_0066.jpg",
+        "kb": 660
+      },
+      {
+        "path": "photos/IMG_0067.jpg",
+        "kb": 664
+      },
+      {
+        "path": "photos/IMG_0068.jpg",
+        "kb": 668
+      },
+      {
+        "path": "photos/IMG_0069.jpg",
+        "kb": 672
+      },
+      {
+        "path": "photos/IMG_0070.jpg",
+        "kb": 676
+      },
+      {
+        "path": "photos/IMG_0071.jpg",
+        "kb": 680
+      },
+      {
+        "path": "photos/IMG_0072.jpg",
+        "kb": 684
+      },
+      {
+        "path": "photos/IMG_0073.jpg",
+        "kb": 688
+      },
+      {
+        "path": "photos/IMG_0074.jpg",
+        "kb": 692
+      },
+      {
+        "path": "photos/IMG_0075.jpg",
+        "kb": 696
+      },
+      {
+        "path": "photos/IMG_0076.jpg",
+        "kb": 700
+      },
+      {
+        "path": "photos/IMG_0077.jpg",
+        "kb": 704
+      },
+      {
+        "path": "photos/IMG_0078.jpg",
+        "kb": 708
+      },
+      {
+        "path": "photos/IMG_0079.jpg",
+        "kb": 712
+      },
+      {
+        "path": "photos/IMG_0080.jpg",
+        "kb": 716
+      }
+    ]
+  },
+  "ask": {
+    "files": 1
+  },
+  "id": "s1-02",
+  "cluster": "s1-02",
+  "split": "test",
+  "critical": false
+}
