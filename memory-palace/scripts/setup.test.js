@@ -302,3 +302,19 @@ test('340: join with a relative key file path records it as absolute, so browse 
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(record, 'utf8')).palaces[copy].passphrase, { file: key });
   ok(await cli(env, ['browse', '--palace', copy], {}, { cwd: there }));
 });
+
+test('340: setup and join still refuse a key file source that carries another key', async (t) => {
+  const { env, root, here } = keyFolders(t);
+  const source = { file: 'keys.txt', env: 'NOPE' };
+  const refusal = /passphrase must be null, \{"env": "<variable name>"\} or \{"file": "<key file path>"\}\. Nothing was written\./;
+  const palace = path.join(root, 'palace');
+  const setupFailure = await cli(env, ['setup', '--palace', palace], { passphrase: source }, { cwd: here });
+  assert.strictEqual(setupFailure.code, 1);
+  assert.match(setupFailure.stderr, refusal);
+  assert.ok(!fs.existsSync(palace));
+  const copy = path.join(root, 'copy');
+  ok(await cli(env, ['setup', '--palace', copy], { passphrase: { file: path.join(here, 'keys.txt') } }));
+  const joinFailure = await cli(env, ['join', '--palace', copy], { passphrase: source, remote: null }, { cwd: here });
+  assert.strictEqual(joinFailure.code, 1);
+  assert.match(joinFailure.stderr, refusal);
+});
