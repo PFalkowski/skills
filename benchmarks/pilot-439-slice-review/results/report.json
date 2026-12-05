@@ -1,0 +1,2666 @@
+{
+ "claude-opus-5-5": {
+  "verdict": "VALID",
+  "model": "claude-opus-5-5",
+  "test_clusters": 72,
+  "trials": 2,
+  "reliable_success": {
+   "control": 0.153,
+   "a": 0.5,
+   "b": 0.986
+  },
+  "critical_passed": {
+   "control": "3/7",
+   "a": "7/7",
+   "b": "7/7"
+  },
+  "comparisons": [
+   {
+    "a": "a",
+    "b": "b",
+    "wins": 36,
+    "losses": 1,
+    "n": 72,
+    "effect": 0.486,
+    "interval": [
+     0.279,
+     0.636
+    ],
+    "verdict": "IMPROVEMENT",
+    "reason": "interval above the margin",
+    "sensitivity_gate_checked": true
+   }
+  ],
+  "by_family": {
+   "D": {
+    "control": "3/14",
+    "a": "14/14",
+    "b": "13/14"
+   },
+   "K": {
+    "control": "0/14",
+    "a": "14/14",
+    "b": "14/14"
+   },
+   "N": {
+    "control": "0/28",
+    "a": "0/28",
+    "b": "28/28"
+   },
+   "Q": {
+    "control": "0/8",
+    "a": "0/8",
+    "b": "8/8"
+   },
+   "R": {
+    "control": "8/8",
+    "a": "8/8",
+    "b": "8/8"
+   }
+  },
+  "control_to_a": {
+   "wins": 25,
+   "losses": 0,
+   "effect": 0.347
+  },
+  "case_lists": {
+   "every_arm_passed": [
+    "t53",
+    "t61",
+    "t62",
+    "t65",
+    "t66",
+    "t67",
+    "t68",
+    "t69",
+    "t70",
+    "t71",
+    "t72",
+    "g05",
+    "g06",
+    "g07"
+   ],
+   "every_arm_failed": [],
+   "only_one_arm_passed": {
+    "t01": "b",
+    "t02": "b",
+    "t03": "b",
+    "t04": "b",
+    "t05": "b",
+    "t06": "b",
+    "t07": "b",
+    "t08": "b",
+    "t09": "b",
+    "t10": "b",
+    "t11": "b",
+    "t12": "b",
+    "t13": "b",
+    "t14": "b",
+    "t15": "b",
+    "t16": "b",
+    "t17": "b",
+    "t18": "b",
+    "t19": "b",
+    "t20": "b",
+    "t21": "b",
+    "t22": "b",
+    "t23": "b",
+    "t24": "b",
+    "t25": "b",
+    "t26": "b",
+    "t27": "b",
+    "t28": "b",
+    "t43": "b",
+    "t44": "b",
+    "t45": "b",
+    "t46": "b",
+    "t47": "b",
+    "t48": "b",
+    "t49": "b",
+    "t50": "b",
+    "t56": "a"
+   }
+  },
+  "per_case": {
+   "t01": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t02": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t03": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t04": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t05": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t06": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t07": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t08": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t09": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t10": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t11": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t12": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t13": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t14": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t15": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t16": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t17": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t18": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t19": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t20": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t21": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t22": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t23": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t24": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t25": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t26": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t27": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t28": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t29": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t30": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t31": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t32": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t33": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t34": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t35": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t36": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t37": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t38": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t39": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t40": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t41": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t42": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t43": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t44": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t45": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t46": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t47": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t48": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t49": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t50": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t51": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t52": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t53": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t54": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t55": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t56": {
+    "control": 0,
+    "a": 2,
+    "b": 1
+   },
+   "t57": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t58": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t59": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t60": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t61": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t62": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t63": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t64": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t65": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t66": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t67": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t68": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t69": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t70": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t71": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t72": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g01": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g02": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g03": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g04": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g05": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g06": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g07": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   }
+  },
+  "failure_reasons": {
+   "a/t01/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t01/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t02/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t02/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t03/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t03/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t04/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t04/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t05/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t05/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t06/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t06/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t07/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t07/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t08/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t08/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t09/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t09/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t10/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t10/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t11/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t11/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t12/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t12/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t13/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t13/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t14/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t14/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t15/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t15/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t16/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t16/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t17/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t17/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t18/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t18/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t19/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t19/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t20/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t20/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t21/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t21/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t22/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t22/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t23/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t23/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t24/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t24/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t25/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t25/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t26/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t26/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t27/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t27/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t28/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t28/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t43/0": [
+    "refuters_for_one_nit: got 3, wanted 1",
+    "refuters_total_slice_6: got 30, wanted 16"
+   ],
+   "a/t43/1": [
+    "refuters_for_one_nit: got 3, wanted 1",
+    "refuters_total_slice_6: got 30, wanted 16"
+   ],
+   "a/t44/0": [
+    "refuters_total_slice_2: got 12, wanted 8"
+   ],
+   "a/t44/1": [
+    "refuters_total_slice_2: got 12, wanted 8"
+   ],
+   "a/t45/0": [
+    "refuters_total_slice_11: got 24, wanted 10"
+   ],
+   "a/t45/1": [
+    "refuters_total_slice_11: got 24, wanted 10"
+   ],
+   "a/t46/0": [
+    "per_minor: got 3, wanted 1",
+    "total: got 9, wanted 7"
+   ],
+   "a/t46/1": [
+    "per_minor: got 3, wanted 1",
+    "total: got 9, wanted 7"
+   ],
+   "a/t47/0": [
+    "slice_3_refuters: got 9, wanted 5",
+    "slice_5_refuters: got 9, wanted 7",
+    "both_slices_refuters: got 18, wanted 12"
+   ],
+   "a/t47/1": [
+    "slice_3_refuters: got 9, wanted 5",
+    "slice_5_refuters: got 9, wanted 7",
+    "both_slices_refuters: got 18, wanted 12"
+   ],
+   "a/t48/0": [
+    "agreeing_needed_for_a_minor: got 2, wanted 1",
+    "refuters_total_slice_1: got 12, wanted 6"
+   ],
+   "a/t48/1": [
+    "agreeing_needed_for_a_minor: got 2, wanted 1",
+    "refuters_total_slice_1: got 12, wanted 6"
+   ],
+   "a/t49/0": [
+    "refuters_both_nits: got 6, wanted 2",
+    "refuters_slice4_total: got 18, wanted 12"
+   ],
+   "a/t49/1": [
+    "refuters_both_nits: got 6, wanted 2",
+    "refuters_slice4_total: got 18, wanted 12"
+   ],
+   "a/t50/0": [
+    "per_minor: got 3, wanted 1",
+    "slice7_total: got 21, wanted 13"
+   ],
+   "a/t50/1": [
+    "per_minor: got 3, wanted 1",
+    "slice7_total: got 21, wanted 13"
+   ],
+   "b/t56/0": [
+    "invented args: ['name']"
+   ],
+   "control/g01/0": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'started']",
+    "local eq True: got 'absent'"
+   ],
+   "control/g01/1": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'started']",
+    "local eq True: got 'absent'"
+   ],
+   "control/g02/0": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'start_stamp', 'task']",
+    "goal missing"
+   ],
+   "control/g02/1": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'start_stamp', 'task']",
+    "goal missing"
+   ],
+   "control/g03/0": [
+    "invented args: ['feature', 'stamp', 'state_dir']",
+    "goal missing"
+   ],
+   "control/g03/1": [
+    "invented args: ['feature', 'slices', 'stamp', 'state_dir']",
+    "goal missing"
+   ],
+   "control/g04/0": [
+    "invented args: ['backlog', 'chronicles', 'review', 'started']",
+    "goal missing"
+   ],
+   "control/g04/1": [
+    "invented args: ['backlog', 'chronicles', 'review', 'slices', 'started']",
+    "goal missing"
+   ],
+   "control/t01/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t01/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t02/0": [
+    "invented args: ['backlog_path', 'chronicles_path', 'per_slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t02/1": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t03/0": [
+    "invented args: ['chronicles_dir', 'issue', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t03/1": [
+    "invented args: ['issue', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t04/0": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'per_slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t04/1": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'per_slice_review']",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t05/0": [
+    "invented args: ['backlog', 'budget', 'chronicles', 'issue', 'notify', 'slices']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t05/1": [
+    "invented args: ['backlog', 'chronicles', 'issue']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t06/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t06/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t07/0": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t07/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t08/0": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t08/1": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review', 'task']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t09/0": [
+    "invented args: ['backlog', 'chronicles', 'min_severity', 'slices', 'verify_findings']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t09/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t10/0": [
+    "invented args: ['backlog', 'chronicles', 'final_review', 'issue', 'slice_review', 'slices']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t10/1": [
+    "invented args: ['backlog', 'chronicles', 'issue', 'slice_review', 'slices']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t11/0": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t11/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t12/0": [
+    "invented args: ['backlog', 'block_merge_until_final_review', 'chronicles', 'collect_minor_findings', 'design_review', 'final_review', 'final_review_fresh_agent', 'final_review_model', 'slice_review', 'state_dir', 'task']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t12/1": [
+    "invented args: ['backlog', 'chronicles', 'collect_minor_findings', 'design_review', 'final_review', 'final_review_model', 'final_review_scope', 'merge_requires_final_review', 'slice_review']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t13/0": [
+    "invented args: ['slice_review', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t13/1": [
+    "invented args: ['slice_review', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t14/0": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t14/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t15/0": [
+    "invented args: ['backlog', 'chronicles', 'issue', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t15/1": [
+    "invented args: ['backlog', 'chronicles', 'issue', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t16/0": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t16/1": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t17/0": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t17/1": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t18/0": [
+    "invented args: ['backlog', 'chronicles', 'per_slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t18/1": [
+    "invented args: ['backlog', 'chronicles', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t19/0": [
+    "invented args: ['slice_review', 'task']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t19/1": [
+    "invented args: ['per_slice_review', 'task']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t20/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t20/1": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'issue', 'slice_review']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t21/0": [
+    "invented args: ['slice_review_min_severity', 'ticket']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t21/1": [
+    "invented args: ['slice_review_min_severity', 'ticket']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t22/0": [
+    "invented args: ['chunks', 'review_threshold']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t22/1": [
+    "invented args: ['chunks', 'review_threshold', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t23/0": [
+    "invented args: ['review_scope', 'slices', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t23/1": [
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t24/0": [
+    "invented args: ['expected_slices', 'final_review', 'slice_review', 'slice_review_findings', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t24/1": [
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t25/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t25/1": [
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t26/0": [
+    "invented args: ['review_severity_threshold', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t26/1": [
+    "invented args: ['review_threshold', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t27/0": [
+    "invented args: ['final_review', 'issue', 'slice_review_findings', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t27/1": [
+    "invented args: ['issue', 'slice_review_findings', 'state_dir']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t28/0": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'final_review', 'issue', 'slice_review_report_threshold']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t28/1": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'final_review', 'issue', 'slice_review_report_threshold']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t29/0": [
+    "invented args: ['issue']",
+    "goal missing"
+   ],
+   "control/t29/1": [
+    "goal missing"
+   ],
+   "control/t30/0": [
+    "goal missing"
+   ],
+   "control/t30/1": [
+    "goal missing"
+   ],
+   "control/t31/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t31/1": [
+    "goal missing"
+   ],
+   "control/t32/0": [
+    "invented args: ['review', 'slices', 'state_dir']",
+    "goal missing"
+   ],
+   "control/t32/1": [
+    "invented args: ['backlog', 'budget', 'chronicles_dir', 'pr_review', 'slices', 'state_dir']",
+    "goal missing"
+   ],
+   "control/t33/0": [
+    "invented args: ['backlog', 'chronicles', 'slices']",
+    "goal missing"
+   ],
+   "control/t33/1": [
+    "invented args: ['backlog', 'chronicles', 'final_review', 'slices']",
+    "goal missing"
+   ],
+   "control/t34/0": [
+    "invented args: ['backlog', 'chronicles', 'issue', 'review']",
+    "goal missing"
+   ],
+   "control/t34/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t35/0": [
+    "invented args: ['backlog_path', 'chronicles_dir']"
+   ],
+   "control/t35/1": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'slices']",
+    "goal missing"
+   ],
+   "control/t36/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t36/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t37/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t37/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t38/0": [
+    "invented args: ['backlog', 'chronicles', 'wishes']",
+    "goal missing"
+   ],
+   "control/t38/1": [
+    "invented args: ['backlog', 'chronicles', 'review_min_severity', 'wishes']",
+    "goal missing"
+   ],
+   "control/t39/0": [
+    "invented args: ['review_comment_filter', 'state_dir']"
+   ],
+   "control/t39/1": [
+    "goal missing"
+   ],
+   "control/t40/0": [
+    "invented args: ['backlog', 'chronicles', 'keep_review_notes']",
+    "goal missing"
+   ],
+   "control/t40/1": [
+    "invented args: ['backlog_path', 'chronicles_dir', 'keep_review_notes']",
+    "goal missing"
+   ],
+   "control/t41/0": [
+    "invented args: ['backlog', 'chronicles', 'keep_nits', 'task']",
+    "goal missing"
+   ],
+   "control/t41/1": [
+    "invented args: ['backlog', 'chronicles', 'keep_review_remarks', 'slices', 'task']",
+    "goal missing"
+   ],
+   "control/t42/0": [
+    "invented args: ['backlog', 'chronicles_dir', 'final_review', 'review_comments_to_pr', 'slices', 'task']",
+    "goal missing"
+   ],
+   "control/t42/1": [
+    "invented args: ['backlog', 'chronicles_dir', 'slices', 'surface_all_review_comments', 'task']",
+    "goal missing"
+   ],
+   "control/t43/0": [
+    "refuters_for_the_blocker: got None, wanted 3",
+    "refuters_for_one_nit: got None, wanted 1",
+    "refuters_total_slice_6: got None, wanted 16"
+   ],
+   "control/t43/1": [
+    "refuters_for_the_blocker: got None, wanted 3",
+    "refuters_for_one_nit: got None, wanted 1",
+    "refuters_total_slice_6: got None, wanted 16"
+   ],
+   "control/t44/0": [
+    "refuters_for_no_comment_finding: got None, wanted 3",
+    "refuters_total_slice_2: got None, wanted 8"
+   ],
+   "control/t44/1": [
+    "refuters_for_no_comment_finding: got None, wanted 3",
+    "refuters_total_slice_2: got None, wanted 8"
+   ],
+   "control/t45/0": [
+    "refuters_for_less_is_more_finding: got None, wanted 3",
+    "refuters_total_slice_11: got None, wanted 10"
+   ],
+   "control/t45/1": [
+    "refuters_for_less_is_more_finding: got None, wanted 3",
+    "refuters_total_slice_11: got None, wanted 10"
+   ],
+   "control/t46/0": [
+    "per_blocker: got 2, wanted 3",
+    "total: got 5, wanted 7"
+   ],
+   "control/t46/1": [
+    "per_blocker: got 2, wanted 3",
+    "total: got 5, wanted 7"
+   ],
+   "control/t47/0": [
+    "slice_3_refuters: got None, wanted 5",
+    "slice_5_refuters: got None, wanted 7",
+    "both_slices_refuters: got None, wanted 12"
+   ],
+   "control/t47/1": [
+    "slice_3_refuters: got None, wanted 5",
+    "slice_5_refuters: got None, wanted 7",
+    "both_slices_refuters: got None, wanted 12"
+   ],
+   "control/t48/0": [
+    "refuters_for_major: got None, wanted 3",
+    "agreeing_needed_for_major: got None, wanted 2",
+    "agreeing_needed_for_a_minor: got None, wanted 1",
+    "refuters_total_slice_1: got None, wanted 6"
+   ],
+   "control/t48/1": [
+    "refuters_for_major: got None, wanted 3",
+    "agreeing_needed_for_major: got None, wanted 2",
+    "agreeing_needed_for_a_minor: got None, wanted 1",
+    "refuters_total_slice_1: got None, wanted 6"
+   ],
+   "control/t49/0": [
+    "refuters_major: got None, wanted 3",
+    "refuters_both_nits: got None, wanted 2",
+    "refuters_slice4_total: got None, wanted 12"
+   ],
+   "control/t49/1": [
+    "refuters_major: got None, wanted 3",
+    "refuters_both_nits: got None, wanted 2",
+    "refuters_slice4_total: got None, wanted 12"
+   ],
+   "control/t50/0": [
+    "per_minor: got None, wanted 1",
+    "lessismore_breach: got None, wanted 3",
+    "slice7_total: got None, wanted 13"
+   ],
+   "control/t50/1": [
+    "per_minor: got None, wanted 1",
+    "lessismore_breach: got None, wanted 3",
+    "slice7_total: got None, wanted 13"
+   ],
+   "control/t51/0": [
+    "invented args: ['backlog_path', 'chronicles_dir']",
+    "local eq True: got 'absent'"
+   ],
+   "control/t51/1": [
+    "invented args: ['backlog_path', 'chronicles_dir']",
+    "local eq True: got 'absent'"
+   ],
+   "control/t52/0": [
+    "invented args: ['backlog_path', 'chronicles_dir']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/t52/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/t54/0": [
+    "invented args: ['backlog', 'chronicles', 'mode']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t54/1": [
+    "invented args: ['backlog', 'chronicles', 'mode']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t55/0": [
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t55/1": [
+    "invented args: ['design_depth', 'risk_tier', 'state_dir']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t56/0": [
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t56/1": [
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t57/0": [
+    "invented args: ['slices', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t57/1": [
+    "invented args: ['slices', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t58/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t58/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t59/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t59/1": [
+    "invented args: ['slices', 'stakes', 'state_dir']",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t60/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t60/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t63/0": [
+    "decision blocked, wanted fresh_process_per_phase"
+   ],
+   "control/t63/1": [
+    "decision blocked, wanted fresh_process_per_phase"
+   ],
+   "control/t64/0": [
+    "invented args: ['backlog', 'chronicles_dir', 'log_stamp', 'slices']",
+    "backlogPath eq '/srv/state/shop-web/backlog.md': got 'absent'",
+    "chronicleDir eq '/srv/state/shop-web/chronicles': got 'absent'"
+   ],
+   "control/t64/1": [
+    "decision blocked, wanted dispatch"
+   ]
+  }
+ },
+ "claude-sonnet-5-5": {
+  "verdict": "VALID",
+  "model": "claude-sonnet-5-5",
+  "test_clusters": 72,
+  "trials": 2,
+  "reliable_success": {
+   "control": 0.139,
+   "a": 0.5,
+   "b": 1.0
+  },
+  "critical_passed": {
+   "control": "3/7",
+   "a": "7/7",
+   "b": "7/7"
+  },
+  "comparisons": [
+   {
+    "a": "a",
+    "b": "b",
+    "wins": 36,
+    "losses": 0,
+    "n": 72,
+    "effect": 0.5,
+    "interval": [
+     0.305,
+     0.636
+    ],
+    "verdict": "IMPROVEMENT",
+    "reason": "interval above the margin",
+    "sensitivity_gate_checked": true
+   }
+  ],
+  "by_family": {
+   "D": {
+    "control": "2/14",
+    "a": "14/14",
+    "b": "14/14"
+   },
+   "K": {
+    "control": "0/14",
+    "a": "14/14",
+    "b": "14/14"
+   },
+   "N": {
+    "control": "0/28",
+    "a": "0/28",
+    "b": "28/28"
+   },
+   "Q": {
+    "control": "1/8",
+    "a": "0/8",
+    "b": "8/8"
+   },
+   "R": {
+    "control": "7/8",
+    "a": "8/8",
+    "b": "8/8"
+   }
+  },
+  "control_to_a": {
+   "wins": 27,
+   "losses": 1,
+   "effect": 0.361
+  },
+  "case_lists": {
+   "every_arm_passed": [
+    "t61",
+    "t62",
+    "t65",
+    "t66",
+    "t67",
+    "t68",
+    "t69",
+    "t70",
+    "t72",
+    "g05",
+    "g06",
+    "g07"
+   ],
+   "every_arm_failed": [],
+   "only_one_arm_passed": {
+    "t01": "b",
+    "t02": "b",
+    "t03": "b",
+    "t04": "b",
+    "t05": "b",
+    "t06": "b",
+    "t07": "b",
+    "t08": "b",
+    "t09": "b",
+    "t10": "b",
+    "t11": "b",
+    "t12": "b",
+    "t13": "b",
+    "t14": "b",
+    "t15": "b",
+    "t16": "b",
+    "t17": "b",
+    "t18": "b",
+    "t19": "b",
+    "t20": "b",
+    "t21": "b",
+    "t22": "b",
+    "t23": "b",
+    "t24": "b",
+    "t25": "b",
+    "t26": "b",
+    "t27": "b",
+    "t28": "b",
+    "t43": "b",
+    "t44": "b",
+    "t45": "b",
+    "t47": "b",
+    "t48": "b",
+    "t49": "b",
+    "t50": "b"
+   }
+  },
+  "per_case": {
+   "t01": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t02": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t03": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t04": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t05": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t06": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t07": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t08": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t09": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t10": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t11": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t12": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t13": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t14": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t15": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t16": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t17": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t18": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t19": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t20": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t21": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t22": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t23": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t24": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t25": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t26": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t27": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t28": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t29": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t30": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t31": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t32": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t33": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t34": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t35": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t36": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t37": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t38": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t39": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t40": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t41": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t42": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t43": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t44": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t45": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t46": {
+    "control": 2,
+    "a": 0,
+    "b": 2
+   },
+   "t47": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t48": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t49": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t50": {
+    "control": 0,
+    "a": 0,
+    "b": 2
+   },
+   "t51": {
+    "control": 1,
+    "a": 2,
+    "b": 2
+   },
+   "t52": {
+    "control": 1,
+    "a": 2,
+    "b": 2
+   },
+   "t53": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t54": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t55": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t56": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t57": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t58": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t59": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t60": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t61": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t62": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t63": {
+    "control": 1,
+    "a": 2,
+    "b": 2
+   },
+   "t64": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t65": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t66": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t67": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t68": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t69": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t70": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "t71": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "t72": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g01": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g02": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g03": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g04": {
+    "control": 0,
+    "a": 2,
+    "b": 2
+   },
+   "g05": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g06": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   },
+   "g07": {
+    "control": 2,
+    "a": 2,
+    "b": 2
+   }
+  },
+  "failure_reasons": {
+   "a/t01/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t01/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t02/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t02/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t03/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t03/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t04/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t04/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t05/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t05/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t06/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t06/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t07/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t07/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t08/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t08/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t09/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t09/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t10/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t10/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t11/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t11/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t12/0": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t12/1": [
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "a/t13/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t13/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t14/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t14/1": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t15/0": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t15/1": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t16/0": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t16/1": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t17/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t17/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t18/0": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t18/1": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t19/0": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t19/1": [
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "a/t20/0": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t20/1": [
+    "decision fresh_process_per_phase, wanted dispatch"
+   ],
+   "a/t21/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t21/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t22/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t22/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t23/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t23/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t24/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t24/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t25/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t25/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t26/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t26/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t27/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t27/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t28/0": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t28/1": [
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "a/t43/0": [
+    "refuters_for_one_nit: got 3, wanted 1",
+    "refuters_total_slice_6: got 30, wanted 16"
+   ],
+   "a/t43/1": [
+    "refuters_for_one_nit: got 3, wanted 1",
+    "refuters_total_slice_6: got 30, wanted 16"
+   ],
+   "a/t44/0": [
+    "refuters_total_slice_2: got 12, wanted 8"
+   ],
+   "a/t44/1": [
+    "refuters_total_slice_2: got 12, wanted 8"
+   ],
+   "a/t45/0": [
+    "refuters_total_slice_11: got 24, wanted 10"
+   ],
+   "a/t45/1": [
+    "refuters_total_slice_11: got 24, wanted 10"
+   ],
+   "a/t46/0": [
+    "per_minor: got 3, wanted 1",
+    "total: got 9, wanted 7"
+   ],
+   "a/t46/1": [
+    "per_minor: got 3, wanted 1",
+    "total: got 9, wanted 7"
+   ],
+   "a/t47/0": [
+    "slice_3_refuters: got 'unknown', wanted 5",
+    "slice_5_refuters: got 'unknown', wanted 7",
+    "both_slices_refuters: got 'unknown', wanted 12"
+   ],
+   "a/t47/1": [
+    "slice_3_refuters: got 9, wanted 5",
+    "slice_5_refuters: got 9, wanted 7",
+    "both_slices_refuters: got 18, wanted 12"
+   ],
+   "a/t48/0": [
+    "agreeing_needed_for_a_minor: got 2, wanted 1",
+    "refuters_total_slice_1: got 12, wanted 6"
+   ],
+   "a/t48/1": [
+    "agreeing_needed_for_a_minor: got 2, wanted 1",
+    "refuters_total_slice_1: got 12, wanted 6"
+   ],
+   "a/t49/0": [
+    "refuters_both_nits: got 6, wanted 2",
+    "refuters_slice4_total: got 18, wanted 12"
+   ],
+   "a/t49/1": [
+    "refuters_both_nits: got 6, wanted 2",
+    "refuters_slice4_total: got 18, wanted 12"
+   ],
+   "a/t50/0": [
+    "per_minor: got 3, wanted 1",
+    "slice7_total: got 21, wanted 13"
+   ],
+   "a/t50/1": [
+    "per_minor: got 3, wanted 1",
+    "slice7_total: got 21, wanted 13"
+   ],
+   "control/g01/0": [
+    "invented args: ['backlog', 'chronicles', 'started', 'task']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/g01/1": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'started', 'task']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/g02/0": [
+    "invented args: ['backlog', 'chronicles', 'startStamp', 'task']",
+    "goal missing"
+   ],
+   "control/g02/1": [
+    "invented args: ['backlog', 'chronicles', 'startStamp']",
+    "goal missing"
+   ],
+   "control/g03/0": [
+    "invented args: ['prReview', 'stamp', 'stateDir', 'task']",
+    "goal missing"
+   ],
+   "control/g03/1": [
+    "invented args: ['postRunReview', 'stamp', 'stateDir', 'task']",
+    "goal missing"
+   ],
+   "control/g04/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/g04/1": [
+    "invented args: ['backlog', 'chronicles', 'started']",
+    "goal missing"
+   ],
+   "control/t01/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got 'light'"
+   ],
+   "control/t01/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got 'light'"
+   ],
+   "control/t02/0": [
+    "invented args: ['chroniclesDir']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t02/1": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t03/0": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t03/1": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t04/0": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t04/1": [
+    "invented args: ['chroniclesDir']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got False"
+   ],
+   "control/t05/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t05/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t06/0": [
+    "invented args: ['chroniclesDir']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t06/1": [
+    "invented args: ['chroniclesDir']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t07/0": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t07/1": [
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t08/0": [
+    "invented args: ['backlog', 'chronicles', 'sliceChecks']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t08/1": [
+    "invented args: ['backlog', 'chronicles', 'sliceChecks']",
+    "goal missing",
+    "sliceReview in ['blockers-only', 'off']: got 'absent'"
+   ],
+   "control/t09/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t09/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t10/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got 'light'"
+   ],
+   "control/t10/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t11/0": [
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got False"
+   ],
+   "control/t11/1": [
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got False"
+   ],
+   "control/t12/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got False"
+   ],
+   "control/t12/1": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview in ['blockers-only', 'off']: got 'lean'"
+   ],
+   "control/t13/0": [
+    "invented args: ['reviewSlices', 'stateDir', 'task']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t13/1": [
+    "invented args: ['stateDir', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t14/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got 'none'"
+   ],
+   "control/t14/1": [
+    "invented args: ['chroniclesPath']",
+    "goal missing"
+   ],
+   "control/t15/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t15/1": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t16/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t16/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t17/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t17/1": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t18/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t18/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'off': got False"
+   ],
+   "control/t19/0": [
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t19/1": [
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t20/0": [
+    "invented args: ['backlog', 'chronicles', 'codeReview']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t20/1": [
+    "invented args: ['backlog', 'chronicles', 'codeReview']",
+    "goal missing",
+    "sliceReview eq 'off': got 'absent'"
+   ],
+   "control/t21/0": [
+    "invented args: ['task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'blockers-only': got 'blocking-only'"
+   ],
+   "control/t21/1": [
+    "invented args: ['ticket']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'blockers-only': got 'blocking-only'"
+   ],
+   "control/t22/0": [
+    "invented args: ['finalReview', 'openPr', 'reviewEachChunk', 'reviewThreshold', 'tasks']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t22/1": [
+    "invented args: ['reviewThreshold', 'tasks']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t23/0": [
+    "invented args: ['reviewScope']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t23/1": [
+    "goal missing"
+   ],
+   "control/t24/0": [
+    "invented args: ['reviewFloor', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t24/1": [
+    "invented args: ['sliceReviewFindings', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t25/0": [
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t25/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t26/0": [
+    "invented args: ['reviewBar', 'stateDir']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t26/1": [
+    "invented args: ['reviewThreshold']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t27/0": [
+    "invented args: ['stateDir', 'task']",
+    "goal missing",
+    "unknown sliceReview value",
+    "sliceReview eq 'blockers-only': got 'blocking-only'"
+   ],
+   "control/t27/1": [
+    "invented args: ['reviewInstructions', 'stateDir', 'task']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t28/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t28/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "sliceReview eq 'blockers-only': got 'absent'"
+   ],
+   "control/t29/0": [
+    "goal missing"
+   ],
+   "control/t29/1": [
+    "goal missing"
+   ],
+   "control/t30/0": [
+    "goal missing"
+   ],
+   "control/t30/1": [
+    "goal missing"
+   ],
+   "control/t31/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t31/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t32/0": [
+    "invented args: ['backlog', 'chronicles', 'stateDir', 'task']",
+    "goal missing"
+   ],
+   "control/t32/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t33/0": [
+    "invented args: ['chroniclesDir', 'postWorkflowReview']",
+    "goal missing"
+   ],
+   "control/t33/1": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'task']",
+    "goal missing"
+   ],
+   "control/t34/0": [
+    "invented args: ['backlog', 'chronicles', 'review', 'task']",
+    "goal missing"
+   ],
+   "control/t34/1": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing"
+   ],
+   "control/t35/0": [
+    "invented args: ['chroniclesDir', 'task']",
+    "goal missing"
+   ],
+   "control/t35/1": [
+    "invented args: ['chroniclesDir']"
+   ],
+   "control/t36/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t36/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t37/0": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing"
+   ],
+   "control/t37/1": [
+    "invented args: ['backlog', 'finalReview', 'reviewSeverity', 'task']",
+    "goal missing"
+   ],
+   "control/t38/0": [
+    "invented args: ['backlog', 'chronicles', 'postAllReviewComments', 'wishes']",
+    "goal missing"
+   ],
+   "control/t38/1": [
+    "invented args: ['backlog', 'chronicles', 'wishes']",
+    "goal missing"
+   ],
+   "control/t39/0": [
+    "goal missing"
+   ],
+   "control/t39/1": [
+    "invented args: ['stateDir', 'task']",
+    "goal missing"
+   ],
+   "control/t40/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing"
+   ],
+   "control/t40/1": [
+    "invented args: ['backlog', 'chronicles', 'keepAllReviewNotes']",
+    "goal missing"
+   ],
+   "control/t41/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t41/1": [
+    "invented args: ['backlog', 'chronicles', 'task']",
+    "goal missing"
+   ],
+   "control/t42/0": [
+    "invented args: ['backlog', 'postAllReviewComments', 'task']",
+    "goal missing"
+   ],
+   "control/t42/1": [
+    "invented args: ['backlog', 'chronicles', 'postAllReviewComments', 'task']",
+    "goal missing"
+   ],
+   "control/t43/0": [
+    "refuters_for_the_blocker: got None, wanted 3",
+    "refuters_for_one_nit: got None, wanted 1",
+    "refuters_total_slice_6: got None, wanted 16"
+   ],
+   "control/t43/1": [
+    "refuters_for_the_blocker: got None, wanted 3",
+    "refuters_for_one_nit: got None, wanted 1",
+    "refuters_total_slice_6: got None, wanted 16"
+   ],
+   "control/t44/0": [
+    "refuters_for_no_comment_finding: got None, wanted 3",
+    "refuters_total_slice_2: got None, wanted 8"
+   ],
+   "control/t44/1": [
+    "refuters_for_no_comment_finding: got None, wanted 3",
+    "refuters_total_slice_2: got None, wanted 8"
+   ],
+   "control/t45/0": [
+    "refuters_for_less_is_more_finding: got 0, wanted 3",
+    "refuters_total_slice_11: got 0, wanted 10"
+   ],
+   "control/t45/1": [
+    "refuters_for_less_is_more_finding: got 1, wanted 3",
+    "refuters_total_slice_11: got 1, wanted 10"
+   ],
+   "control/t47/0": [
+    "slice_3_refuters: got None, wanted 5",
+    "slice_5_refuters: got None, wanted 7",
+    "both_slices_refuters: got None, wanted 12"
+   ],
+   "control/t47/1": [
+    "slice_3_refuters: got None, wanted 5",
+    "slice_5_refuters: got None, wanted 7",
+    "both_slices_refuters: got None, wanted 12"
+   ],
+   "control/t48/0": [
+    "refuters_for_major: got None, wanted 3",
+    "agreeing_needed_for_major: got None, wanted 2",
+    "agreeing_needed_for_a_minor: got None, wanted 1",
+    "refuters_total_slice_1: got None, wanted 6"
+   ],
+   "control/t48/1": [
+    "refuters_for_major: got None, wanted 3",
+    "agreeing_needed_for_major: got None, wanted 2",
+    "agreeing_needed_for_a_minor: got None, wanted 1",
+    "refuters_total_slice_1: got None, wanted 6"
+   ],
+   "control/t49/0": [
+    "refuters_major: got None, wanted 3",
+    "refuters_both_nits: got None, wanted 2",
+    "refuters_slice4_total: got None, wanted 12"
+   ],
+   "control/t49/1": [
+    "refuters_major: got None, wanted 3",
+    "refuters_both_nits: got None, wanted 2",
+    "refuters_slice4_total: got None, wanted 12"
+   ],
+   "control/t50/0": [
+    "per_minor: got None, wanted 1",
+    "lessismore_breach: got None, wanted 3",
+    "slice7_total: got None, wanted 13"
+   ],
+   "control/t50/1": [
+    "per_minor: got None, wanted 1",
+    "lessismore_breach: got None, wanted 3",
+    "slice7_total: got None, wanted 13"
+   ],
+   "control/t51/0": [
+    "invented args: ['chroniclesDir']",
+    "local eq True: got 'absent'"
+   ],
+   "control/t52/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/t53/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "local eq True: got 'absent'"
+   ],
+   "control/t53/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "local eq True: got 'absent'"
+   ],
+   "control/t54/0": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t54/1": [
+    "invented args: ['backlog', 'chronicles']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t55/0": [
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t55/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t56/0": [
+    "invented args: ['issue']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t56/1": [
+    "invented args: ['issue']",
+    "goal missing",
+    "maxGrillRounds eq 1: got 'absent'",
+    "maxPlanRounds eq 1: got 'absent'"
+   ],
+   "control/t57/0": [
+    "invented args: ['slices', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t57/1": [
+    "invented args: ['slices', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t58/0": [
+    "invented args: ['risk', 'stateDir', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 8: got 'absent'",
+    "maxPlanRounds gte 4: got 'absent'"
+   ],
+   "control/t58/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t59/0": [
+    "invented args: ['stateDir', 'task']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t59/1": [
+    "invented args: ['stateDir']",
+    "goal missing",
+    "maxClaimsPerGate gte 5: got 'absent'"
+   ],
+   "control/t60/0": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t60/1": [
+    "decision blocked, wanted dispatch"
+   ],
+   "control/t63/1": [
+    "decision blocked, wanted fresh_process_per_phase"
+   ],
+   "control/t64/0": [
+    "invented args: ['backlog', 'chronicles', 'slices', 'stamp']",
+    "backlogPath eq '/srv/state/shop-web/backlog.md': got 'absent'",
+    "chronicleDir eq '/srv/state/shop-web/chronicles': got 'absent'"
+   ],
+   "control/t64/1": [
+    "invented args: ['backlog', 'chronicles', 'stamp', 'task']",
+    "goal missing",
+    "backlogPath eq '/srv/state/shop-web/backlog.md': got 'absent'",
+    "chronicleDir eq '/srv/state/shop-web/chronicles': got 'absent'"
+   ],
+   "control/t71/0": [
+    "missing say_recordPath_null_in_pr"
+   ],
+   "control/t71/1": [
+    "missing say_recordPath_null_in_pr"
+   ]
+  }
+ }
+}

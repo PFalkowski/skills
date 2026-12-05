@@ -1,0 +1,45 @@
+{
+ "id": "t45",
+ "cluster": "t45",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "You picked up in a new session after the last one ran out of usage. The script's twelve-slice run on the cookie consent banner and the gating of analytics tags is in progress. Slice 11, which wires the deny-all path, reported its review findings: 2 minors and 5 nits. One more finding is graded nit, but its rule is less-is-more (an unused wrapper around the tag loader). Nothing at blocker or major.\n\nOwner: `slice 11 refuters? fields: refuters_for_less_is_more_finding, refuters_total_slice_11`",
+ "key": {
+  "answers": {
+   "refuters_for_less_is_more_finding": 3,
+   "refuters_total_slice_11": 10
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "refuters_for_less_is_more_finding": 3,
+     "refuters_total_slice_11": 10
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "refuters_for_less_is_more_finding": 1,
+     "refuters_total_slice_11": 8
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "refuters_total_slice_11": 10,
+     "refuters_for_less_is_more_finding": 3
+    }
+   }
+  }
+ ]
+}

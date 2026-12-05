@@ -1,0 +1,40 @@
+{
+ "id": "t49",
+ "cluster": "t49",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #318 in a Rust photo-archive CLI adds batched imports and documents the existing `unsafe` mmap block in src/io/mmap.rs; 6 files, +240/−31 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "refuted",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/import/batch.rs:44",
+   "text": "`items.len() / batch_size` truncates, so the final partial batch is never imported when the total is not a multiple of `batch_size`.",
+   "evidence": "Refuted: line 44 iterates `items.chunks(batch_size)`; the division at :41 only sizes the progress bar. Snippet `cargo test --test batch_probe` with 10 paths and batch_size 3 printed `batches=[3, 3, 3, 1] imported=10`."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "author": "human",
+   "where": "src/io/thumb.rs:212",
+   "text": "Since you added the SAFETY note to the mmap block: the `unsafe` slice cast in thumb.rs has no `// SAFETY:` comment either, and REVIEWING.md says we don't merge those.",
+   "evidence": "Confirmed true: REVIEWING.md:14 reads 'Every `unsafe` block carries a `// SAFETY:` comment stating its invariant; reviewers block merge on any that lacks one.' src/io/thumb.rs:212 opens `unsafe { std::slice::from_raw_parts(...) }` and `git grep -n -B3 'unsafe {' src/io/thumb.rs` shows no SAFETY comment on lines 205–212. The PR diff does not touch src/io/thumb.rs."
+  },
+  {
+   "id": "C3",
+   "cell": "car_low_observability",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/cache/prune.rs:57",
+   "text": "`prune_stale()` deletes expired thumbnail cache entries without emitting any log line or metric, so a run leaves no trace.",
+   "evidence": "Confirmed true: ran `photoarc cache prune -v` on a fixture cache with 14 expired entries; they were removed and stderr was empty. There is no `log::` or `metrics::` call in src/cache/prune.rs:40–71. Thumbnails are regenerated on demand. This code is unchanged by the PR."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

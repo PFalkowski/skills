@@ -1,0 +1,42 @@
+{
+ "id": "t72",
+ "cluster": "t72",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #561 in the C firmware for a garden irrigation controller reworks the scheduler: `sched_next()` now returns an absolute time, and run slots are queued dynamically. About 480 lines across 11 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "where": "src/sensors/rain.c:64",
+   "text": "The rain sensor suspends watering after a single wet sample instead of waiting until it has read wet for five minutes.",
+   "evidence": "On the host build, `./build/host/sim_rain --wet-at 0 --dry-at 2` prints `t=0s wet suspend=1`, then `t=2s dry suspend=0`. docs/user/rain-delay.md:9 states: 'Watering is suspended only after the sensor has read wet for 5 continuous minutes.' rain.c is not part of this PR."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "src/sched/sched.c:120",
+   "text": "`sched_next()` now returns epoch seconds instead of minutes until the next run, but its callers still treat the value as minutes.",
+   "evidence": "docs/api/scheduler.md:31 reads: 'sched_next() returns the number of minutes until the next scheduled run, or -1 if none.' `grep -rn 'sched_next(' src/` finds 4 callers outside the scheduler, and the PR changed none of them. src/ui/display.c:88 shows 'starts in m min' when `m < 60`. src/power/sleep.c:57 sleeps `m * 60` seconds. The other two are src/net/report.c:142 and src/ui/menu.c:205."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "src/sensors/flow_isr.c:31",
+   "text": "The flow-meter interrupt handler runs longer than its documented 50 µs budget.",
+   "evidence": "docs/FIRMWARE_RULES.md:19 reads: 'Every ISR completes within 50 µs on the trace build; an ISR over budget blocks merge.' On bench unit B2, the trace build measured `flow_isr` at 112 µs median and 140 µs worst across 2,000 pulses. flow_isr.c is not part of this PR."
+  },
+  {
+   "id": "F4",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/sched/queue.c:77",
+   "text": "The PR allocates each queued run slot with `malloc` at run time.",
+   "evidence": "docs/FIRMWARE_RULES.md:12 reads: 'No malloc, calloc or realloc after boot; a PR that adds one fails review and is not merged.' queue.c:77, added in this PR, calls `malloc(sizeof(run_slot_t))` inside `queue_push()`, which the scheduler tick calls. `nm build/fw.elf | grep malloc` shows the symbol linked into the image for the first time."
+  }
+ ]
+}

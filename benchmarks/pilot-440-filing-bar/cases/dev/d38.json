@@ -1,0 +1,19 @@
+{
+ "id": "d38",
+ "cluster": "d38",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #21 was graded before and the author pushed a fix commit. Re-review of the delta.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "core/dates.ts:30",
+   "text": "The fix returns local time from `toStamp`, and five callers expect UTC as documented.",
+   "evidence": "grep finds callers at core/log.ts:11, core/store.ts:40, core/sync.ts:72, core/api.ts:9 and core/cli.ts:55. Contract: docs/time.md:3 says stamps are UTC."
+  }
+ ],
+ "round": "re-review"
+}

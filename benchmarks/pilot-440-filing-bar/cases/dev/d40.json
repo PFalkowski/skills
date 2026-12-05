@@ -1,0 +1,18 @@
+{
+ "id": "d40",
+ "cluster": "d40",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #38 adds a field to a user record in a CRM.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "where": "crm/save.py:77",
+   "text": "The save path for contacts writes the new record before it deletes the old one inside no transaction, so a crash leaves both.",
+   "evidence": "Snippet that raises between the two writes left duplicate rows for the contact."
+  }
+ ]
+}

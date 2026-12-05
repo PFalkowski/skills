@@ -1,0 +1,34 @@
+{
+ "id": "t29",
+ "cluster": "t29",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #411 in a Python pipeline that ingests weather-station readings adds deduplication and a new table writer to the hourly rollup stage, about 150 changed lines in 3 files. The data lead audits inefficiencies in the rollup stages while sizing next year's compute budget and wants each one recorded on the project board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "where": "pipeline/rollup/daily.py:212",
+   "text": "The PR's hourly dedupe keys on `(station_id, sensor_id, ts)`. The daily rollup, which the PR does not touch, still keys on `(station_id, ts)`, so two sensors at one station reporting the same timestamp collapse into one row and the other reading is dropped.",
+   "evidence": "Ran `python -c 'from pipeline.rollup.daily import dedupe; rows=[{\"station_id\":7,\"sensor_id\":\"t1\",\"ts\":\"2026-11-02T00:00:00Z\",\"v\":4.1},{\"station_id\":7,\"sensor_id\":\"h1\",\"ts\":\"2026-11-02T00:00:00Z\",\"v\":88.0}]; print(dedupe(rows))'`. It printed one row, the `h1` humidity reading. The `t1` temperature reading was missing from the output and from the daily table the stage wrote."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_perf",
+   "scope": "diff",
+   "where": "pipeline/rollup/hourly.py:58",
+   "text": "The new code calls `sorted(readings, key=…)` for each station inside the per-hour loop. It re-sorts the same small list every hour instead of sorting it once.",
+   "evidence": "Timed with `python -m timeit -s 'from bench import setup_hourly as s; d=s()' 'run_hourly(d)'` on the 2,400-row fixture tests/fixtures/stations_small.csv: 41.2 ms per loop on the PR head and 36.8 ms with the sort moved out of the hour loop. The output was identical in both runs."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "pipeline/rollup/hourly.py:97",
+   "text": "The new writer calls `df.to_sql(\"hourly_readings\", engine, if_exists=\"replace\")`, which drops and recreates the table on every hourly run. Each run deletes the rows stored for all earlier hours.",
+   "evidence": "Ran the stage twice against a scratch SQLite database. After the 12:00 run the table held 312 rows for hour 12. After the 13:00 run it held 309 rows, all for hour 13: `SELECT DISTINCT hour FROM hourly_readings` returned only `13`."
+  }
+ ]
+}

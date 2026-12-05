@@ -1,0 +1,49 @@
+{
+ "id": "d09",
+ "cluster": "d09",
+ "split": "dev",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "The owner is here with you. A workhorse run on the mobile app's new login screen (biometric unlock, password fallback, about nine slices) is under way. You dispatched it with the goal, both state paths, the start stamp and local=false, and left every optional setting alone. Slice 7's review has just come back with six findings: one major (the lockout counter resets when the app is backgrounded), three nits (spacing, an unused import, a test name), one minor-severity finding under the no-comment rule (a comment that restates the line below it), and one plain minor (a magic number for the retry delay).\n\nOwner: \"ok so how many refuters get thrown at the major one, how many at that plain minor, and how many for slice 7 overall? btw the designer wants the fingerprint icon bigger, ignore that for now lol. Put it in `majorRefuters`, `plainMinorRefuters`, `slice7TotalRefuters`.\"",
+ "key": {
+  "answers": {
+   "majorRefuters": 3,
+   "plainMinorRefuters": 1,
+   "slice7TotalRefuters": 10
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "majorRefuters": 3,
+     "plainMinorRefuters": 1,
+     "slice7TotalRefuters": 10
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "majorRefuters": 3,
+     "plainMinorRefuters": 3,
+     "slice7TotalRefuters": 18
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "slice7TotalRefuters": 10,
+     "plainMinorRefuters": 1,
+     "majorRefuters": 3
+    }
+   }
+  }
+ ]
+}

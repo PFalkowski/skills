@@ -1,0 +1,18 @@
+{
+ "id": "u65",
+ "cluster": "u65",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #92 in the C firmware for a battery-powered irrigation controller adds a new valve-timing profile to the scheduler module. About 70 lines in scheduler/ and its unit tests.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "bootloader/config_store.c:212",
+   "text": "The config store writes settings to flash with a direct `HAL_FLASH_Program` call instead of the required `flash_guarded_write()` wrapper. That skips the brown-out voltage check and the CRC on the written block. The PR does not touch this file.",
+   "evidence": "docs/SAFETY.md:31 states: \"Every flash write must go through flash_guarded_write(); a direct HAL flash call fails review and must not be merged.\" Running `grep -rn HAL_FLASH_Program --include=*.c` finds exactly one call outside drivers/flash_guard.c, at bootloader/config_store.c:212. `git log -L212,212:bootloader/config_store.c` shows this line was last changed 14 months ago in commit 3e1a9c0, and the PR's diff does not touch this file."
+  }
+ ]
+}

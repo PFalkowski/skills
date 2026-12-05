@@ -1,0 +1,19 @@
+{
+ "id": "d16",
+ "cluster": "d16",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 was graded before and the author pushed a fix commit. Re-review of the delta.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "lib/units/convert.rb:48",
+   "text": "The fix converts feet to metres with a factor of 0.03, but three callers expect the 0.3048 documented in the unit guide.",
+   "evidence": "grep finds callers at lib/units/plan.rb:12, lib/units/report.rb:80 and lib/units/api.rb:33. Contract: docs/units.md:14 states the factor is 0.3048."
+  }
+ ],
+ "round": "re-review"
+}

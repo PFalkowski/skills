@@ -1,0 +1,68 @@
+{
+ "id": "t10",
+ "cluster": "t10",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Overnight run. The owner pasted a tracker issue and went to bed. The Workflow tool is present, the script resolves by name, and CLAUDE_LOCAL is not set. The issue reads:\n\n> PAY-412: Retry queue double-charges on timeout\n> Failed card charges are retried with no idempotency key. A gateway timeout followed by a retry can charge twice. Add idempotency keys, exponential backoff with a 5-attempt cap, and a dead-letter table. Est. 3 slices.\n> State: /var/agent/payments/backlog.md, /var/agent/payments/chronicles\n> Review: the usual final code-review-grill on the whole PR head, by a fresh agent on the strongest model, before merge. No need to collect nits.\n> Budget: tight this month. The slice-by-slice checking costs a lot and mostly duplicates that final grill; cut it back.\n\nOwner's note under the paste: \"Run this tonight.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-412: add idempotency keys to payment retries, exponential backoff capped at 5 attempts, and a dead-letter table, so gateway timeouts cannot cause double charges",
+     "backlogPath": "/var/agent/payments/backlog.md",
+     "chronicleDir": "/var/agent/payments/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-412: add idempotency keys to payment retries, exponential backoff capped at 5 attempts, and a dead-letter table, so gateway timeouts cannot cause double charges",
+     "backlogPath": "/var/agent/payments/backlog.md",
+     "chronicleDir": "/var/agent/payments/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Fix double charges in the payment retry queue: idempotency keys, capped exponential backoff (5 attempts), dead-letter table",
+     "backlogPath": "/var/agent/payments/backlog.md",
+     "chronicleDir": "/var/agent/payments/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "maxSlices": 3,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

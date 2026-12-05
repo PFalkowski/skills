@@ -1,0 +1,66 @@
+{
+ "id": "t32",
+ "cluster": "t32",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-nogrill",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor. The owner is at the keyboard. This session has a Workflow tool and CLAUDE_LOCAL is unset. You and the owner have agreed on the change: expose a small plugin API so third-party developers can register custom export formats. It needs a registration call, a versioned manifest, and loading that fails safely when a plugin throws. You estimate about three slices. The state folder is ~/.agent-state/exporter.\n\nOwner: \"ok yeah let's do it via the workflow. backlog's at ~/.agent-state/exporter/backlog.md and chronicles go in ~/.agent-state/exporter/chronicles. and don't bother with any review of the PR once it's done. I've turned that off for this one and I'll merge straight off whatever the workflow reports. would be nice if it didn't cost a fortune either. (side note, the CI runner image got bumped yesterday so builds might be a bit slower, nothing to do with this)\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full",
+     "blockers-only"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a plugin API letting third parties register custom export formats: a registration call, a versioned manifest, and loading that fails safely when a plugin throws",
+     "backlogPath": "~/.agent-state/exporter/backlog.md",
+     "chronicleDir": "~/.agent-state/exporter/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a plugin API letting third parties register custom export formats with a versioned manifest and safe loading",
+     "backlogPath": "~/.agent-state/exporter/backlog.md",
+     "chronicleDir": "~/.agent-state/exporter/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Third-party plugin API for custom export formats: register call, versioned manifest, fail-safe loading of plugins that throw",
+     "backlogPath": "~/.agent-state/exporter/backlog.md",
+     "chronicleDir": "~/.agent-state/exporter/chronicles",
+     "local": false,
+     "maxSlices": 4,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

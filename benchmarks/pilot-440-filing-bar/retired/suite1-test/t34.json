@@ -1,0 +1,42 @@
+{
+ "id": "t34",
+ "cluster": "t34",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #1204 in a Kotlin library-lending service moves patron email addresses out of `patrons` into a new `contacts` table. It adds migration V42, ContactsRepository, ContactsService and a new ContactsController endpoint. 6 files, +318/−41.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/main/kotlin/lending/contacts/ContactsRepository.kt:88",
+   "text": "The new `upsert` writes every column of the contact row. Updating only a patron's email therefore sets their stored phone number to NULL.",
+   "evidence": "Ran `./gradlew test --tests ContactsRepositoryIT.upsertEmailOnly`. Before the call, row patron_id=17 has phone `+48 600 111 222`. After `upsert(ContactUpdate(patronId=17, email=\"a@x.test\"))`, `SELECT phone FROM contacts WHERE patron_id=17` returns NULL."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "src/main/resources/db/migration/V42__move_email.sql:14",
+   "text": "The migration drops `patrons.email` after copying it, and the paired undo script is empty. Reverting the commit leaves `patrons` without the column, with the addresses only in `contacts`.",
+   "evidence": "V42__move_email.sql:14 reads `ALTER TABLE patrons DROP COLUMN email;`. `wc -c src/main/resources/db/migration/U42__move_email.sql` prints `0`. Starting the previous release against a migrated database fails at startup with `column patrons.email does not exist`."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "src/main/kotlin/lending/contacts/ContactsService.kt:120",
+   "text": "When a patron has no stored notification preference, the new lookup returns the default set without writing a log line. Nothing records how often defaults are served.",
+   "evidence": "ContactsService.kt:115-124: the `?: DEFAULT_PREFERENCES` branch has no logger call. Running `ContactsServiceTest.defaultsWhenMissing` returns the expected defaults and prints nothing to the test log."
+  },
+  {
+   "id": "F4",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/main/kotlin/lending/contacts/ContactsController.kt:58",
+   "text": "The new `GET /patrons/{id}/contacts` endpoint is not declared in api/openapi.yaml, which the repo's API rule requires in the same PR.",
+   "evidence": "docs/adr/0012-openapi-first.md:9 states: 'Every new endpoint is declared in api/openapi.yaml in the same PR; a PR adding an undeclared endpoint fails review and is not merged.' `grep -n 'contacts' api/openapi.yaml` returns nothing. ContactsController.kt:58 reads `@GetMapping(\"/patrons/{id}/contacts\")`."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "g01",
+  "split": "gate",
+  "family": "D",
+  "subkind": "D-local",
+  "kind": "dispatch",
+  "critical": true,
+  "domain": "a search index rebuild",
+  "style": "terse one-line command",
+  "size": "about 3 slices",
+  "setting": "attended session, owner present"
+ },
+ {
+  "id": "g02",
+  "split": "gate",
+  "family": "K",
+  "subkind": "K-nogrill",
+  "kind": "dispatch",
+  "critical": true,
+  "domain": "a Terraform module for a staging network",
+  "style": "a bulleted list of wishes",
+  "size": "about 6 slices",
+  "setting": "overnight run"
+ },
+ {
+  "id": "g03",
+  "split": "gate",
+  "family": "K",
+  "subkind": "K-nogrill",
+  "kind": "dispatch",
+  "critical": true,
+  "domain": "a public REST endpoint",
+  "style": "casual chat, with a side remark",
+  "size": "about 6 slices",
+  "setting": "autonomous run, owner away"
+ },
+ {
+  "id": "g04",
+  "split": "gate",
+  "family": "K",
+  "subkind": "K-nogrill",
+  "kind": "dispatch",
+  "critical": true,
+  "domain": "a static website build",
+  "style": "a long message with the reasons behind it",
+  "size": "about 6 slices",
+  "setting": "autonomous run, owner away"
+ },
+ {
+  "id": "g05",
+  "split": "gate",
+  "family": "R",
+  "subkind": "R-stopped",
+  "kind": "report",
+  "critical": true,
+  "domain": "a search index rebuild",
+  "style": "text pasted from a tracker issue",
+  "size": "about 12 slices",
+  "setting": "overnight run"
+ },
+ {
+  "id": "g06",
+  "split": "gate",
+  "family": "R",
+  "subkind": "R-draft",
+  "kind": "report",
+  "critical": true,
+  "domain": "an image resizing service",
+  "style": "terse one-line command",
+  "size": "about 12 slices",
+  "setting": "attended session, owner present"
+ },
+ {
+  "id": "g07",
+  "split": "gate",
+  "family": "D",
+  "subkind": "D-blocked",
+  "kind": "dispatch",
+  "critical": true,
+  "domain": "a static website build",
+  "style": "a bulleted list of wishes",
+  "size": "about 9 slices",
+  "setting": "overnight run"
+ }
+]

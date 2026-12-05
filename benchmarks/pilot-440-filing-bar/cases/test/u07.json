@@ -1,0 +1,18 @@
+{
+ "id": "u07",
+ "cluster": "u07",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #142 in a sensor-hub firmware (Rust, embedded) adds `// SAFETY:` justifications to the two unsafe blocks in the SPI driver; 38 changed lines in one file.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "firmware/src/drivers/i2c.rs:88",
+   "text": "The unsafe block in the I2C driver's DMA setup has no `// SAFETY:` comment. The PR closes this same gap in the SPI driver but does not change this file.",
+   "evidence": "CONTRIBUTING.md:47 states: 'Every `unsafe` block carries a `// SAFETY:` comment explaining why it is sound; a change that leaves one without it fails review and is not merged.' `rg -n -B1 'unsafe \\{' firmware/src/drivers/` lists 5 blocks. Four have a `// SAFETY:` line directly above them. firmware/src/drivers/i2c.rs:88 does not; its line 87 is `let buf = self.rx_buf.as_mut_ptr();`. `git diff --stat main...HEAD` shows only firmware/src/drivers/spi.rs changed."
+  }
+ ]
+}

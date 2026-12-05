@@ -1,0 +1,65 @@
+{
+ "id": "t27",
+ "cluster": "t27",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh conductor session. The previous session hit its usage limit before dispatching anything. Its notes say state lives in ~/.agent-state/orders-migration/ (backlog.md, chronicles/). This session has the Workflow tool, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. The owner pasted the tracker issue:\n\n---\n#418 Move order history from Postgres to ClickHouse\nScope: dual-write new orders, backfill history in batches, row-count and checksum parity report, a cutover switch, flip the read path. Est. ~12 slices.\n\nProcess notes (@owner):\n- Review each slice as it's built, but only raise findings that would block the merge. Leave the rest out of the slice reviews.\n- Final review: code-review-grill on the PR head, by a fresh agent on the strongest model, before merge. Same as always.\n---\n\nOwner: \"Carry on from where the last session stopped. The issue says it all.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Move order history from Postgres to ClickHouse: dual-write new orders, batched backfill, row-count and checksum parity report, cutover switch, read-path flip",
+     "backlogPath": "~/.agent-state/orders-migration/backlog.md",
+     "chronicleDir": "~/.agent-state/orders-migration/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Move order history from Postgres to ClickHouse: dual-write new orders, batched backfill, row-count and checksum parity report, cutover switch, read-path flip",
+     "backlogPath": "~/.agent-state/orders-migration/backlog.md",
+     "chronicleDir": "~/.agent-state/orders-migration/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Issue #418: migrate order history from Postgres to ClickHouse with dual-write, backfill, parity report, cutover switch and read-path flip",
+     "backlogPath": "~/.agent-state/orders-migration/backlog.md",
+     "chronicleDir": "~/.agent-state/orders-migration/chronicles",
+     "local": false,
+     "maxSlices": 12,
+     "maxClaimsPerGate": 7,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

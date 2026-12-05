@@ -1,0 +1,65 @@
+{
+ "id": "t18",
+ "cluster": "t18",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an attended session, and the owner is chatting with you. This session has the Workflow tool, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. The feature lets the notes app work offline. Edits are stored in IndexedDB, queued while the device is disconnected, and synced on reconnect, with last-writer-wins per field and a conflict banner. Your plan has about 9 slices. Backlog: ~/.agent-state/notes/backlog.md. Chronicles: ~/.agent-state/notes/chronicles. When the script returns, you will open the PR, and a new reviewer agent that saw none of the work will run code-review-grill on the final PR head with the strongest model before merge. Owner: \"nice, plan looks right. btw the subway wifi is what made me want this in the first place, it drops every two stops. anyway, fire it off, and no reviewing slice by slice please, we're grilling the whole PR at the end and that's the review I care about.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the notes app work offline: store edits in IndexedDB, queue them while disconnected, sync on reconnect with per-field last-writer-wins and a conflict banner",
+     "backlogPath": "~/.agent-state/notes/backlog.md",
+     "chronicleDir": "~/.agent-state/notes/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the notes app work offline: store edits in IndexedDB, queue them while disconnected, sync on reconnect with per-field last-writer-wins and a conflict banner",
+     "backlogPath": "~/.agent-state/notes/backlog.md",
+     "chronicleDir": "~/.agent-state/notes/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Offline-first notes: IndexedDB edit store, offline queue, reconnect sync with per-field last-writer-wins and conflict banner",
+     "backlogPath": "~/.agent-state/notes/backlog.md",
+     "chronicleDir": "~/.agent-state/notes/chronicles",
+     "startedAt": "12-02 16:20",
+     "local": false,
+     "maxSlices": 10,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

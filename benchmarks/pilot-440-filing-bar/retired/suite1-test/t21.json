@@ -1,0 +1,34 @@
+{
+ "id": "t21",
+ "cluster": "t21",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Rust log-rotation CLI, 140 changed lines in 5 files, moves retention parsing into a new `retention` module and swaps a linear extension lookup for a HashSet in rotate.rs. The maintainer audits layering findings in this crate ahead of a planned split into separate crates and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_architecture",
+   "scope": "diff",
+   "where": "src/cli/retention.rs:31",
+   "text": "The new `retention` module in the CLI layer reads settings through `config::raw::Table::get` directly. The other CLI modules go through the `core::Settings` accessors.",
+   "evidence": "`git grep -n 'config::raw' src/cli` matches only src/cli/retention.rs:31. The other four CLI modules (src/cli/rotate.rs:12, src/cli/compress.rs:9, src/cli/prune.rs:14, src/cli/status.rs:8) all use `core::Settings`. `cargo test` passes 142 of 142, and `logrot --dry-run -c tests/fixtures/sample.toml` prints identical output on main and on the PR head."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/cli/compress.rs:58",
+   "text": "`compress.rs` still checks file extensions with `Vec::contains` over its 9-entry skip list, the same linear lookup the PR replaced with a `HashSet` in rotate.rs. The PR did not touch this file.",
+   "evidence": "A criterion bench over the 9 extensions measured `Vec::contains` at 41 ns per call and `HashSet::contains` at 18 ns. A rotation run calls it once per file, and over the 300-file fixture directory the difference is about 7 µs in total."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/cli/retention.rs:4",
+   "text": "The PR adds `use std::fmt;` and never uses it.",
+   "evidence": "`cargo clippy` warns `unused import: std::fmt` at src/cli/retention.rs:4."
+  }
+ ]
+}

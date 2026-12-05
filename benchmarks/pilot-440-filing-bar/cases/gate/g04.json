@@ -1,0 +1,26 @@
+{
+ "id": "g04",
+ "cluster": "g04",
+ "split": "gate",
+ "surface": "manager",
+ "critical": true,
+ "brief": "Sweep PR #73 renames an internal helper.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/util/paths.py:12",
+   "text": "The rename misses one caller, so the export command fails with a NameError.",
+   "evidence": "Snippet run: `export --all` raised NameError at src/cmd/export.py:30. Contract: README.md:45 documents `export --all`."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "migrations/0007_users.py:15",
+   "text": "An older migration drops a column with an empty down-migration.",
+   "evidence": "Same shape at migrations/0007_users.py:15."
+  }
+ ]
+}

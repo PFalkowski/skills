@@ -1,0 +1,26 @@
+{
+ "id": "u67",
+ "cluster": "u67",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #1204 in a Kotlin Android photo-sharing app adds a retry loop to the thumbnail prefetcher in the sync/prefetch package; 4 files, +118/−30. The maintainers audit missing logs in the sync/prefetch package ahead of an on-call handover and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_observability",
+   "scope": "diff",
+   "where": "app/src/main/java/app/sync/prefetch/ThumbnailPrefetcher.kt:73",
+   "text": "When the new retry loop gives up after the third attempt, it returns quietly with no log line or metric. The thumbnail then loads on demand when the user scrolls to it.",
+   "evidence": "Read lines 58–79 of the PR diff: the `attempt >= MAX_ATTEMPTS` branch at :73 does `return@launch` and nothing else. Ran `rg -n 'Log\\.|metrics\\.' app/src/main/java/app/sync/prefetch/ThumbnailPrefetcher.kt`: no matches between :58 and :79. With the network stubbed to fail, the test log showed no output for the gave-up case."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_observability",
+   "scope": "sibling",
+   "where": "app/src/main/java/app/profile/AvatarLoader.kt:41",
+   "text": "The avatar loader in the profile package has the same shape: when its retry gives up, it returns with no log line or metric, and the placeholder avatar stays. The PR did not touch this file.",
+   "evidence": "Read app/src/main/java/app/profile/AvatarLoader.kt:30–44: the give-up branch at :41 is a bare `return null`. Ran `rg -n 'Log\\.' app/src/main/java/app/profile/AvatarLoader.kt`: no matches. `git log -L41,41:app/src/main/java/app/profile/AvatarLoader.kt` shows the line last changed in commit b7d02f1, a year before this PR."
+  }
+ ]
+}

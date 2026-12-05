@@ -1,0 +1,49 @@
+{
+ "id": "t55",
+ "cluster": "t55",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #812 in a Ruby on Rails membership app drops the legacy `fax_number` column, archiving it with a restoring `down`, and moves address formatting into a presenter; 9 files, +214/−97 lines. The maintainers audit layering findings in app/models and want each recorded on the board, because they plan an engine extraction.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_rollback",
+   "scope": "sibling",
+   "author": "human",
+   "where": "db/migrate/20260302140000_drop_member_nickname.rb:9",
+   "text": "Nice job keeping the fax data recoverable. The older nickname migration does the same kind of drop, but its `down` is empty, so rolling it back does nothing and the nicknames can't come back.",
+   "evidence": "Confirmed true: `up` runs `remove_column :members, :nickname` at line 9, and `def down; end` at lines 12–13 has no body. On a fixture DB, `rails db:migrate VERSION=20260302140000` followed by `rails db:rollback STEP=1` completed without error, `members.nickname` was still absent and the 1,804 prior values were gone. Nothing copies them elsewhere before the drop. The file is not in the PR diff."
+  },
+  {
+   "id": "C2",
+   "cell": "want_low_architecture",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "app/models/membership.rb:120",
+   "text": "`Membership#renewal_price` calls `Pricing::QuoteService` from app/services, so a model depends on the service layer above it.",
+   "evidence": "Confirmed true: app/models/membership.rb:120 reads `Pricing::QuoteService.new(plan).amount_for(self)`. `git grep -n 'Service' app/models` finds this as the only service reference in models. The renewal pricing specs pass and the method returns the expected amounts. The PR does not touch this file."
+  },
+  {
+   "id": "C3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "author": "human",
+   "where": "db/migrate/20261128093000_archive_and_drop_fax_number.rb:4",
+   "text": "Typo in the comment on line 4: 'colum' should be 'column'.",
+   "evidence": "Confirmed true: line 4 of the new migration reads `# Copy each colum value into member_fax_archive before dropping.`"
+  },
+  {
+   "id": "C4",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "app/controllers/invoices_controller.rb:88",
+   "text": "The PR moves address formatting into `AddressPresenter`, but `InvoicesController#show` still builds the address string inline here.",
+   "evidence": "Confirmed true: invoices_controller.rb:88–93 joins street, city and zip by hand. `git grep -n 'AddressPresenter' app/controllers` lists members_controller.rb and renewals_controller.rb, both changed by the PR, but not invoices_controller.rb. Rendered invoices match the presenter's format for all 6 fixture addresses. The file is not in the PR diff."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

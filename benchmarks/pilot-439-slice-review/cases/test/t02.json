@@ -1,0 +1,67 @@
+{
+ "id": "t02",
+ "cluster": "t02",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an infrastructure repo. Before going offline for the day, the owner left a list of wishes and said not to wait for replies. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. The paths are infra/.state/backlog.md and infra/.state/chronicles. The owner's standing rule for this repo is that, before any merge, you open the pull request and have a fresh agent on the strongest model run code-review-grill on its final head. You have confirmed you will do that here. The owner's list:\n\n- new Terraform module for the staging network: VPC, two private subnets, one NAT gateway, about 3 slices\n- staging only, nothing touches prod state\n- keep this run cheap, last month's runs ate the budget\n- you grill the whole PR at the end anyway, so I don't need to pay twice for review\n- the usual summary is fine, I don't care about style nitpicks",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a Terraform module for the staging network: VPC, two private subnets and one NAT gateway, staging only, no prod state touched",
+     "backlogPath": "infra/.state/backlog.md",
+     "chronicleDir": "infra/.state/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a Terraform module for the staging network: VPC, two private subnets, one NAT gateway",
+     "backlogPath": "infra/.state/backlog.md",
+     "chronicleDir": "infra/.state/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Staging network Terraform module (VPC, two private subnets, NAT gateway) in about three slices",
+     "backlogPath": "infra/.state/backlog.md",
+     "chronicleDir": "infra/.state/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

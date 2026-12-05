@@ -1,0 +1,18 @@
+{
+ "id": "u74",
+ "cluster": "u74",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #96 in a JVM build plugin adds an `--offline` flag to the dependency resolver; about 70 changed lines across 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "src/main/java/dev/kiln/resolver/ChecksumFetcher.java:57",
+   "text": "`ChecksumFetcher` opens its network connection with `new URL(...).openStream()` instead of going through `HttpGate`, so proxy settings do not apply to it. The PR did not touch this class.",
+   "evidence": "CONTRIBUTING.md:22 states \"Every class under resolver/ that opens a network connection must go through HttpGate; a PR that adds a direct connection is not merged.\" `grep -rn 'openStream\\|openConnection' src/main/java/dev/kiln/resolver/` returns only ChecksumFetcher.java:57. `git log -1 --format=%cs -- src/main/java/dev/kiln/resolver/ChecksumFetcher.java` shows 2025-10-03, and the file is absent from `git diff --stat main...HEAD`."
+  }
+ ]
+}

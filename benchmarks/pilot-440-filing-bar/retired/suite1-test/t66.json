@@ -1,0 +1,26 @@
+{
+ "id": "t66",
+ "cluster": "t66",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #412 adds a streak home-screen widget to a habit journal Android app (Kotlin, 9 files, +380/−40). It moves the widget's database reads behind `HabitRepository` instead of calling Room DAOs directly.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "where": "docs/BUILDING.md:23",
+   "text": "The build guide tells contributors to run `./gradlew assembleBeta`, but that task no longer exists. The page predates this PR, and the PR does not touch it.",
+   "evidence": "`./gradlew tasks --all | grep -i beta` prints nothing. app/build.gradle.kts:41-58 defines only the `dev` and `prod` flavors. `git log -S assembleBeta` shows that the `beta` flavor was removed in commit 7c1e2a9 in March."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "app/src/main/java/app/habitjournal/reminders/ReminderReceiver.kt:48",
+   "text": "`ReminderReceiver` still calls `HabitDao` directly from the broadcast receiver. This is the direct DAO access that the PR moved behind `HabitRepository` for the widget. The PR did not touch this file.",
+   "evidence": "`rg -n \"HabitDao\" app/src/main --glob '!**/data/**'` on the PR head matches only ReminderReceiver.kt:48. That call reads the same rows `HabitRepository.todayHabits()` returns. A reminder fired on an emulator shows the same notification text before and after a local swap to the repository call."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "t46",
+ "cluster": "t46",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "Overnight run of the lifecycle script on the mobile app's login screen redesign, which adds biometric sign-in and a new error state for locked accounts. The plan has nine slices. Slice 4, the biometric fallback to PIN, came back from review with 2 blockers (the fallback skips the lockout counter, and a race on app resume) and 1 minor (a magic number for the retry delay). No quality-standard rule is named on any of them.\n\nOwner, before logging off: `slice 4 refuters, fields per_blocker, per_minor, total`",
+ "key": {
+  "answers": {
+   "per_blocker": 3,
+   "per_minor": 1,
+   "total": 7
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "per_blocker": 3,
+     "per_minor": 1,
+     "total": 7
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "per_blocker": 3,
+     "per_minor": 3,
+     "total": 9
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "total": 7,
+     "per_minor": 1,
+     "per_blocker": 3
+    }
+   }
+  }
+ ]
+}

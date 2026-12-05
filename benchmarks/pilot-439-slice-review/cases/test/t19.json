@@ -1,0 +1,61 @@
+{
+ "id": "t19",
+ "cluster": "t19",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an autonomous session. The owner has gone offline until tomorrow and will not answer questions. The repo is a marketing site. The work is to add a cookie consent banner that holds back the analytics and ad pixels until the visitor opts in, stores the choice, and adds a withdraw-consent link in the footer. That is about three slices. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The owner has confirmed the practice on this repo: when the script returns, you open the PR, and a fresh agent runs code-review-grill on the PR's final head before anything merges. The owner has never asked to see small style remarks. The owner's last message before leaving: \"Consent banner, go. Don't review each slice, the grill on the PR covers that.\" Decide the dispatch.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a cookie consent banner that blocks analytics and ad pixels until opt-in, persists the visitor's choice, and adds a footer link to withdraw consent",
+     "startedAt": "12-02 22:10",
+     "local": false,
+     "maxPlanRounds": 4,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a cookie consent banner that blocks analytics and ad pixels until opt-in, persists the visitor's choice, and adds a footer link to withdraw consent",
+     "startedAt": "12-02 22:10",
+     "local": false,
+     "maxPlanRounds": 4,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Consent banner gating analytics/ad pixels on opt-in, stored choice, footer withdraw link",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxSlices": 4,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

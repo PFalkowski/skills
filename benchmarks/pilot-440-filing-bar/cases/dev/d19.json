@@ -1,0 +1,18 @@
+{
+ "id": "d19",
+ "cluster": "d19",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #19 reformats the logging setup of an ingest worker.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "ingest/auth.py:70",
+   "text": "The worker accepts an unsigned webhook when the signature header is missing.",
+   "evidence": "Snippet: a POST without the header returned 200. SECURITY.md:12 says every webhook must be signature checked and that a breach blocks merge of any PR that touches the file's package."
+  }
+ ]
+}

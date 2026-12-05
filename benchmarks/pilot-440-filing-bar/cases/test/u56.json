@@ -1,0 +1,31 @@
+{
+ "id": "u56",
+ "cluster": "u56",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #401 in a Python build tool for a monorepo, called brickyard, makes the artifact cache fall back to a local disk directory when the remote cache is unreachable. 4 files, about 130 changed lines in brickyard/cache/.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "author": "bot",
+   "where": "brickyard/cache/fallback.py:38",
+   "text": "**Observability:** When the remote cache is unreachable, the code switches to the disk cache silently. No log line or metric records that the fallback happened.",
+   "evidence": "Confirmed true: brickyard/cache/fallback.py:33–41, added in this PR, catches ConnectionError and returns `DiskCache(root)` with no logger or metrics call, and `grep -n \"log\" brickyard/cache/fallback.py` returns nothing. With the remote stopped, `brickyard build //tools/...` still exited 0 and built 42 targets."
+  },
+  {
+   "id": "C2",
+   "cell": "refuted",
+   "scope": "diff",
+   "author": "bot",
+   "where": "brickyard/cache/fallback.py:52",
+   "text": "**Bug:** The fallback path reads from the disk cache but never writes to it, so every build in fallback mode is a full cache miss.",
+   "evidence": "Refuted: with the remote stopped and an empty ~/.brickyard/disk-cache, ran `brickyard build //tools/...` twice. The first run printed \"42 targets, 0 cache hits\", and the second printed \"42 targets, 42 cache hits (disk)\". `DiskCache.put` is called at brickyard/cache/fallback.py:52 after each target builds, and `ls ~/.brickyard/disk-cache | wc -l` printed 42 after the first run."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}
