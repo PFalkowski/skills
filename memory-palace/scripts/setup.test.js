@@ -220,3 +220,37 @@ test('a setup refused because the machine key file would be inside the palace le
   assert.match(failed(await cli(env, ['setup', '--palace', inside], {}), 'key inside'), /is inside the palace folder/);
   assert.ok(!fs.existsSync(keyFile), 'the refused setup created the key file');
 });
+
+test('388: join refuses an unprotected palace inside an unignored git repository and leaves the machine record alone', async (t) => {
+  const { root, env: base } = sandbox(t);
+  const globalFolder = path.join(root, 'source');
+  ok(await cli(base, ['setup', '--palace', globalFolder], { passphrase: null }));
+  const repo = path.join(root, 'repo');
+  git(base, ['init', '-q', repo]);
+  const copy = path.join(repo, 'palace');
+  fs.cpSync(globalFolder, copy, { recursive: true });
+  const other = sandbox(t);
+  const before = hashes(copy);
+  const stderr = failed(await cli(other.env, ['join', '--palace', copy], { passphrase: null }), 'join in a repository');
+  assert.ok(stderr.includes(`${copy} is inside the git repository ${repo} and is not ignored there`), stderr);
+  assert.ok(stderr.trim().endsWith('Nothing was written.'), stderr);
+  assert.deepStrictEqual(hashes(copy), before);
+  assert.ok(!fs.existsSync(other.record), 'join wrote the machine record');
+});
+
+test('388: join of a protected palace inside an unignored git repository succeeds with a warning', async (t) => {
+  const { root, env: base, keyFile } = sandbox(t);
+  const globalFolder = path.join(root, 'source');
+  ok(await cli(base, ['setup', '--palace', globalFolder], {}));
+  const repo = path.join(root, 'repo');
+  git(base, ['init', '-q', repo]);
+  const copy = path.join(repo, 'palace');
+  fs.cpSync(globalFolder, copy, { recursive: true });
+  const other = sandbox(t);
+  fs.mkdirSync(path.dirname(other.keyFile), { recursive: true });
+  fs.copyFileSync(keyFile, other.keyFile);
+  fs.chmodSync(other.keyFile, 0o600);
+  const result = ok(await cli(other.env, ['join', '--palace', copy], { passphrase: { file: other.keyFile } }));
+  assert.strictEqual(result.joined, copy);
+  assert.strictEqual(result.warning, `${copy} is inside the git repository ${repo} and is not ignored there, so that repository's commits would take this palace's sealed files.`);
+});
