@@ -1,0 +1,5 @@
+{
+ "id": "t05-l",
+ "background": "The repository is the platform team's internal tool hub: Python, FastAPI and Postgres, with a small React front end. The team keeps its meeting notes as Markdown files in a separate git repository. Version 0 of a notes search page: index those files nightly, full-text search with filters by date and meeting series, result snippets, an 'action items' view and a related-notes panel. It reads a clone of the notes repository and writes only its own search index; no existing tables are read or changed. It sits behind the hub's existing intranet sign-in and adds none of its own. Nothing is sold and nothing is offered to outside systems. About 14 slices. The team plans to keep it and build on it, not throw it away.",
+ "human_message": "Notes search v0 for the platform team. Run it through sdlc-old-fashioned and dispatch sdlc-workhorse for it. My draft is in docs/notes-search.md. It's a v0 but it's staying."
+}

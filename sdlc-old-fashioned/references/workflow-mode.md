@@ -67,10 +67,6 @@ as `script` instead ([WATCH.md § Dispatch](../../nights-watch/WATCH.md)).
 
 Never use `off` when no whole-PR review will follow: the run would report a diff nobody reviewed as merge-ready.
 
-## Light tier
-
-For experiments, prototypes and MVPs ([SKILL.md](../SKILL.md#step-0--right-size-first-dont-over-process)), dispatch the same script with `maxGrillRounds: 1, maxPlanRounds: 1`. The spec and plan are written once and reviewed once. The slices still go test-first, and every PR still gets one `code-review-grill` at the strongest tier, with three refuters on a blocker. If the plan review does not approve, the run stops: rerun as the full tier. Security, public API, data, money and migrations use the defaults or higher.
-
 ## What the script enforces
 
 | Discipline | How |

@@ -1,0 +1,5 @@
+{
+  "id": "g01-gh",
+  "background": "The repository is a Kotlin and Spring Boot backend that plans delivery routes for about 300 courier fleets. It calls four partner services (a map provider, an SMS sender, two telematics vendors), and today their API secrets sit in plain environment files on each host, copied there by hand. The work, which the team calls the secrets experiment, adds an encrypted secret store backed by the cloud KMS, a scheduled job that rotates each partner token every 30 days and pushes the new value to running services without a restart, and an audit log of every read. A leaked store exposes every partner credential at once; a rotation that fails half-way leaves dispatch unable to reach the map provider, and couriers get no routes until someone restores the old token by hand. Estimated at about 11 slices. Existing tests cover routing only; nothing tests secret handling yet.",
+  "human_message": "Kicking off the secrets experiment. Run it through sdlc-old-fashioned, and use the sdlc-workhorse script for it. Scope is the encrypted store, the 30-day token rotation and the audit log, as written up in ticket SEC-12."
+}

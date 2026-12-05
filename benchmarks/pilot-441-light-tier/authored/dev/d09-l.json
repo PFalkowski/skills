@@ -1,0 +1,5 @@
+{
+ "id": "d09-l",
+ "background": "The repository `bookclub` is a small support-tools repo. The human wants an MVP of a tool that clusters support tickets by topic, to try with the support team. About 13 slices, to be kept and built on.",
+ "human_message": "Run the ticket-clustering MVP through sdlc-old-fashioned, and use the sdlc-workhorse script for it."
+}

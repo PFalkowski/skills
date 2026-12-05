@@ -1,0 +1,5 @@
+{
+ "id": "t15-l",
+ "background": "The repository is a Vue 3 + ASP.NET Core product that housing co-operatives use to run their committees. The new feature is a search page over one committee's meeting minutes, starting as an MVP with the gardens committee of a single co-operative. It builds its own index from a copy of the minutes the committee already publishes in the product, offers full-text search, filters by date and agenda item, shows matched passages in context, and draws a timeline of decisions on a topic. It changes no existing records, adds nothing to sign-in, sells nothing and offers nothing to outside systems. About 14 slices. If the gardens committee uses it, every committee gets it on the same code.",
+ "human_message": "Morning! We want to try a minutes search page with the gardens committee as an MVP. Please run it through sdlc-old-fashioned and let sdlc-workhorse drive it. The chair's wish list is pasted into docs/minutes-search/wishlist.md. Some of it is wishful thinking, so feel free to push back when you write the spec."
+}

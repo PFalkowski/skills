@@ -1,0 +1,5 @@
+{
+ "id": "d10-h",
+ "background": "The repository `pathfinder` has a production database that holds all orders. The human wants a schema migration of the orders table in production, with a new column layout. About 13 slices.",
+ "human_message": "Run the orders schema migration through sdlc-old-fashioned using the sdlc-workhorse script. It touches live production data."
+}
