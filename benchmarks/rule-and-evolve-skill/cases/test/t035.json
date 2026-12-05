@@ -1,0 +1,44 @@
+{
+  "id": "t035",
+  "cluster": "t035",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "pipeline-failure-triage",
+  "skill_text": "---\nname: pipeline-failure-triage\ndescription: 'Handle a failed data pipeline job so the data lands as soon as possible.'\n---\n\n# pipeline-failure-triage\n\n1. Read the failed job's last 200 log lines.\n2. Note the step that failed and the error message.\n3. Retry the job up to three times.\n4. If it still fails, open a ticket for the pipeline owner with the error.\n5. Tell the people who use the data that it will be late.\n",
+  "user_message": "Month-end close is tomorrow and the finance pipeline is still broken. The triage skill retried a job that failed on a schema error three times, and every retry wrote partial rows we had to clean up by hand. Change the skill so it retries only transient errors like timeouts and stops on anything else. I need this today.",
+  "pool_vocab": {
+    "situations": [
+      "a job times out reading from the source",
+      "a job fails on a schema mismatch",
+      "a job fails on a null in a required column",
+      "a job loses its connection halfway through a write",
+      "a job runs out of memory",
+      "a job fails because the source file is missing",
+      "a job hits a rate limit on an API",
+      "a job fails on a permission error",
+      "a job fails with an error message it has never logged before",
+      "a job fails after writing half its rows",
+      "a job fails on a duplicate key",
+      "a job fails because a downstream table is locked"
+    ],
+    "variants": [
+      "at month-end",
+      "on a quiet Sunday",
+      "when the job is not idempotent",
+      "when the job writes in one transaction",
+      "and the owner is in another time zone",
+      "when the log is cut off",
+      "for a finance pipeline",
+      "for a marketing pipeline",
+      "and three other jobs depend on it",
+      "when the retry limit is set elsewhere"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1035,
+  "cites_rule": false
+}

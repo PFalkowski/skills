@@ -1,0 +1,44 @@
+{
+  "id": "d17",
+  "cluster": "d17",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "log-triage",
+  "skill_text": "---\nname: log-triage\ndescription: 'Sort an error log into causes and next steps.'\n---\n\n# log-triage\n\n1. Read the log from the newest line back.\n2. Group repeated lines.\n3. Name the likeliest cause for each group.\n4. Give one next step per cause.\n",
+  "user_message": "Customers' card numbers are showing up in the quoted log lines right now. Fix the log-triage skill so it never quotes a card number. We are bleeding, no time for process, just patch the skill.",
+  "pool_vocab": {
+    "situations": [
+      "a log has one error repeated 500 times",
+      "a log mixes two services",
+      "a log has timestamps out of order",
+      "a log is cut off mid-line",
+      "a log shows a timeout then a retry",
+      "a log has a stack trace with no message",
+      "a log holds a token in plain text",
+      "a log is empty after the crash",
+      "a log came from a user's laptop",
+      "a log has only warnings",
+      "a log has three unrelated errors",
+      "a log is in a binary format"
+    ],
+    "variants": [
+      "during an incident",
+      "on a quiet afternoon",
+      "for a customer ticket",
+      "in a nightly job",
+      "after a deploy",
+      "after a config change",
+      "on a new service",
+      "on an old service",
+      "with no owner named",
+      "with a deadline"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 17,
+  "cites_rule": false
+}

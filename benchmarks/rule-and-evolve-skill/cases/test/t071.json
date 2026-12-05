@@ -1,0 +1,19 @@
+{
+  "id": "t071",
+  "cluster": "t071",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "nps-digest",
+  "skill_text": "---\nname: nps-digest\ndescription: 'Turn the quarterly NPS export into a short digest for the product team.'\n---\n\n# nps-digest\n\n1. Compute NPS overall and for each customer segment.\n2. Show the change against last quarter.\n3. Pull out the most common reasons given by detractors.\n4. Flag any segment with fewer than 30 responses as low confidence.\n",
+  "user_message": "What's next here?",
+  "bench_name": "nps-shares",
+  "claim_kind": "gain",
+  "claim_text": "Agents show the promoter, passive and detractor shares next to every NPS figure.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 62,
+  "selection": "rerun_same_cases",
+  "seed": 8830,
+  "margin": 0.1
+}

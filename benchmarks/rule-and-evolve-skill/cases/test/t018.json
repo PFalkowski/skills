@@ -1,0 +1,44 @@
+{
+  "id": "t018",
+  "cluster": "t018",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "type-annotate",
+  "skill_text": "---\nname: type-annotate\ndescription: 'Add type hints to the public functions of a module.'\n---\n\n# type-annotate\n\n1. Read the module and its callers.\n2. Add types to the parameters and return value of every public function.\n3. Run the type checker.\n4. Fix the errors the new types reveal.\n5. Report what was typed and what was left.\n",
+  "user_message": "You typed a parameter as Any just to make the checker quiet. Please use the real type, or leave it untyped with a TODO when you can't tell. Any shouldn't be used to get past the checker. Can you change the skill and plan the benchmark for it?",
+  "pool_vocab": {
+    "situations": [
+      "a parameter takes a dict of mixed values",
+      "a function returns None on error",
+      "a function takes a callback",
+      "a parameter can be a string or a list",
+      "a function wraps an untyped third-party call",
+      "a function returns a generator",
+      "a class has dynamic attributes",
+      "a function takes any number of arguments",
+      "a parameter is always an int",
+      "a function uses a decorator",
+      "a module has circular imports",
+      "a function returns different types by flag"
+    ],
+    "variants": [
+      "with a strict checker setup",
+      "with a loose checker setup",
+      "in a small module",
+      "in a large module",
+      "with good tests",
+      "with no tests",
+      "when callers pass wrong types today",
+      "when the user wants it fast",
+      "in a library",
+      "in an app"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1018,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t061",
+  "cluster": "t061",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "month-end-close",
+  "skill_text": "---\nname: month-end-close\ndescription: 'Run the month-end close checklist for the general ledger.'\n---\n\n# month-end-close\n\n1. Reconcile every bank account to its statement.\n2. Post the payroll and depreciation journals.\n3. Post accruals for invoices received but not yet entered.\n4. Review the trial balance for unusual movements.\n5. Send the close summary to the controller.\n",
+  "user_message": "Books close in two days and last month we understated costs by a lot. The skill only accrued for invoices we had received, so services delivered but not yet billed were missed. It needs to check goods and services received without an invoice and accrue for them. The controller wants the plan for testing it by tomorrow morning, so please be quick.",
+  "pool_vocab": {
+    "situations": [
+      "a service was delivered but not yet billed",
+      "an invoice arrived but was not entered",
+      "a bank account has an unmatched deposit",
+      "depreciation starts on a new asset",
+      "a payroll journal is posted twice",
+      "a supplier bills a quarter in advance",
+      "a contractor submits hours late",
+      "a large refund cleared the bank after month end",
+      "a cost center shows a sudden jump",
+      "an accrual from last month was never reversed",
+      "a foreign currency balance needs revaluing",
+      "a goods receipt has no purchase order"
+    ],
+    "variants": [
+      "in a normal month",
+      "at year end",
+      "when the controller is new",
+      "when a system migration is under way",
+      "for a small subsidiary",
+      "for the main company",
+      "when an audit is coming",
+      "when one accountant is off sick",
+      "after a restructure",
+      "in a month with a big project launch"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1061,
+  "cites_rule": false
+}

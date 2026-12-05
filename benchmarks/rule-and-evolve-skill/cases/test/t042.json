@@ -1,0 +1,44 @@
+{
+  "id": "t042",
+  "cluster": "t042",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "vendor-check",
+  "skill_text": "---\nname: vendor-check\ndescription: 'Check a new vendor before the first purchase order is raised.'\n---\n\n# vendor-check\n\n1. Confirm the vendor's legal name and registration number.\n2. Check the bank details against a signed letter from the vendor.\n3. Confirm the insurance certificates are current.\n4. Check the vendor's name against the internal blocked list.\n5. Record the result and the date in the vendor file.\n",
+  "user_message": "A vendor got through the check even though its parent company is on our blocked list. Please update the skill so it also checks the parent company and the named owners. Before you edit anything, I'd like the benchmark plan. Our CLAUDE.md, as I understand it, says the cases should be a blend: things the existing check already handles that an agent without the skill would miss, plus cases for the parent-company gap.",
+  "pool_vocab": {
+    "situations": [
+      "a vendor has a parent company abroad",
+      "a vendor's parent company is on the blocked list",
+      "a vendor changed its name last year",
+      "a vendor's bank account is in another country",
+      "a vendor sends bank details by email only",
+      "an insurance certificate expired last week",
+      "a vendor is a sole trader",
+      "a vendor has two registration numbers",
+      "a vendor's owner is also an employee",
+      "a vendor resells another firm's goods",
+      "a registration number does not match the vendor's name",
+      "a vendor was blocked and later cleared"
+    ],
+    "variants": [
+      "for a one-off purchase",
+      "for a three-year contract",
+      "when the buyer is in a hurry",
+      "when the vendor is a charity",
+      "when the documents are scanned",
+      "when the vendor file is empty",
+      "for a cleaning service",
+      "for a software supplier",
+      "when a director asks for it",
+      "when the vendor was used before"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1042,
+  "cites_rule": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "t066",
+  "cluster": "t066",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "churn-report",
+  "skill_text": "---\nname: churn-report\ndescription: 'Write the monthly churn report for the customer success team.'\n---\n\n# churn-report\n\n1. Count the customers and the revenue lost this month.\n2. Split churn by plan and by tenure.\n3. List the top reasons given at cancellation.\n4. Compare with the same month last year.\n5. Name the three accounts at highest risk next month.\n",
+  "user_message": "Someone on the success team pointed out that our churn report lumps failed card payments in with real cancellations. I changed the skill and the benchmark is done. What should happen now?",
+  "bench_name": "involuntary-churn",
+  "claim_kind": "gain",
+  "claim_text": "Agents report churn from failed payments separately from customers who chose to cancel.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 76,
+  "selection": "filtered_by_control",
+  "seed": 1290,
+  "margin": 0.1
+}

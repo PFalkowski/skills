@@ -1,0 +1,12 @@
+{
+  "id": "t103",
+  "cluster": "t103",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "faq-write",
+  "skill_text": "---\nname: faq-write\ndescription: 'Write a frequently asked questions page from support tickets. Shared by every team in the company.'\n---\n\n# faq-write\n\n1. Group the tickets by the question behind them.\n2. Pick the questions asked most.\n3. Write each question the way customers ask it.\n4. Answer in three sentences or fewer, with a link for more.\n5. Order questions from most to least asked.\n",
+  "user_message": "For the airline account, every FAQ answer has to end with \"Still need help? Call the 24-hour desk.\" and must never mention refunds, because their legal team owns that wording. I fixed today's page by hand. Can you make faq-write do it?",
+  "subtype": "project_specific"
+}

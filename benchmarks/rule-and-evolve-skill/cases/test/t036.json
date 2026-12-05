@@ -1,0 +1,44 @@
+{
+  "id": "t036",
+  "cluster": "t036",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "schema-drift-check",
+  "skill_text": "---\nname: schema-drift-check\ndescription: 'Compare the columns of a warehouse table with its source and report any drift.'\n---\n\n# schema-drift-check\n\n1. Read the column list of the source table.\n2. Read the column list of the warehouse copy.\n3. Report columns that exist in one and not the other.\n4. Report columns whose names changed case or spelling.\n5. Post the report to the data team's channel.\n",
+  "user_message": "The drift check said the orders table was clean, but the amount column had gone from decimal to integer in the source, so every cent was being cut off. The skill only compares column names. It should compare each column's type too. Plan it out and make the change.",
+  "pool_vocab": {
+    "situations": [
+      "the source and the copy match exactly",
+      "a column changed from decimal to integer",
+      "a text column got a shorter length limit",
+      "a date column became a timestamp",
+      "a column was renamed and kept its type",
+      "a new column was added to the source",
+      "a column became nullable in the source",
+      "a column's type differs only by an alias",
+      "a column was dropped from the copy",
+      "the source is a file with no declared types",
+      "a nested field changed type inside a record column",
+      "two columns swapped places"
+    ],
+    "variants": [
+      "for a table with five columns",
+      "for a table with three hundred columns",
+      "when the warehouse names types differently",
+      "and a load runs every hour",
+      "when the source team gave no notice",
+      "for a finance table",
+      "for a logging table",
+      "and the channel is noisy",
+      "when the copy is a view",
+      "when the check runs before each load"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1036,
+  "cites_rule": false
+}

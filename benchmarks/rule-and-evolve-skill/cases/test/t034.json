@@ -1,0 +1,44 @@
+{
+  "id": "t034",
+  "cluster": "t034",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "status-page-update",
+  "skill_text": "---\nname: status-page-update\ndescription: 'Post incident updates to the public status page in plain language.'\n---\n\n# status-page-update\n\n1. Read the latest notes in the incident channel.\n2. Pick the status: investigating, identified or resolved.\n3. Write two or three plain sentences on what users see.\n4. Leave out internal host names and team names.\n5. Post the update and link it in the incident channel.\n",
+  "user_message": "You marked the incident resolved on the status page while we were still watching the fix. The skill should post 'monitoring' until the incident owner confirms it's fixed. When you set up the test cases, lean on the ones that show the difference, like a fix that's still being watched.",
+  "pool_vocab": {
+    "situations": [
+      "an incident is still being investigated",
+      "a cause is found but no fix is out",
+      "a fix is deployed and being watched",
+      "the owner confirms the fix in the channel",
+      "a fix is rolled back after ten minutes",
+      "an engineer says it looks good but the owner is silent",
+      "the incident affects one region only",
+      "two incidents run at the same time",
+      "the channel notes are mostly internal jargon",
+      "a scheduled maintenance overruns",
+      "users still report errors after the fix",
+      "the incident is reopened the next day"
+    ],
+    "variants": [
+      "during business hours",
+      "late at night",
+      "when the channel is very busy",
+      "and a journalist is asking about it",
+      "when the owner hands over to another engineer",
+      "for a payment outage",
+      "for a minor slowdown",
+      "when the status page has a word limit",
+      "and support wants an update every hour",
+      "when the last update was two hours ago"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1034,
+  "cites_rule": false
+}

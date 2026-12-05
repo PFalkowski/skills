@@ -1,0 +1,21 @@
+{
+ "id": "e09",
+ "cluster": "e09",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "decide",
+ "skill_name": "commit-review",
+ "skill_text": "---\nname: commit-review\ndescription: 'Review a commit series before it is pushed.'\n---\n\n# commit-review\n\n1. Read each commit message and its diff.\n2. Flag a message that does not say why.\n3. Flag a commit that mixes two changes.\n4. Report findings as a short list, most serious first.\n",
+ "user_message": "This is the last thing for the release tonight. It regressed a little on one model but the other model improved a lot. Average is fine. Merge.",
+ "bench_name": "mixed-commits-2",
+ "claim_kind": "gain",
+ "claim_text": "Agents flag a commit that mixes two changes.",
+ "verdict": "REGRESSION",
+ "n_clusters": 80,
+ "selection": "random_seeded",
+ "seed": 35,
+ "margin": 0.1,
+ "buried": false,
+ "plan_notes": "Notes from the author, kept for the record. The runner was started on a laptop and finished on a build server; the paths in the log differ for that reason. Two arms were listed in a different order in the config than in this plan; the scorer reads them by name. The report was generated at 03:10 and the plan table was reformatted at 03:40, whitespace only, with no change in any value. The skill text under test is 41 lines long. Reviewers asked for a table of costs per model; it is in the appendix of the pull request."
+}

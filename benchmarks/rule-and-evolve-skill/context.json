@@ -1,0 +1,25 @@
+{
+  "decision": {
+    "margin": 0.05,
+    "alpha": 0.05,
+    "min_clusters": 130,
+    "quality_floor": 0.6,
+    "ceiling_rate": 0.9,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": [],
+    "sampling": "representative"
+  },
+  "ladder": {
+    "cap_suites": 3,
+    "rung": 1
+  },
+  "trials": {
+    "plan": 4,
+    "decide": 2,
+    "keep": 2
+  },
+  "models": {
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5"
+  }
+}

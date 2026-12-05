@@ -1,0 +1,12 @@
+{
+  "id": "t120",
+  "cluster": "t120",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "paper-summary",
+  "skill_text": "---\nname: paper-summary\ndescription: 'Summarise a research paper in one page for readers outside the field.'\n---\n\n# paper-summary\n\n1. Read the abstract, the introduction and the conclusion first.\n2. State the question the paper asks in one sentence.\n3. Describe the method in plain words, without equations.\n4. Give the main result with its numbers.\n5. End with one sentence on why it matters.\n\n(Installed from an upstream skill pack. Local edits are overwritten when the pack updates.)\n",
+  "user_message": "paper-summary never says what a paper could not show, so readers keep taking the results as settled. Can you add a step that lists the limitations the authors admit, just before the closing sentence?",
+  "subtype": "vendored"
+}

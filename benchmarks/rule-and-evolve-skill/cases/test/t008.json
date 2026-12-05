@@ -1,0 +1,44 @@
+{
+  "id": "t008",
+  "cluster": "t008",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "endpoint-docs",
+  "skill_text": "---\nname: endpoint-docs\ndescription: 'Write reference docs for HTTP endpoints from the code.'\n---\n\n# endpoint-docs\n\n1. Find each route handler.\n2. List the method, path, parameters and response codes.\n3. Give one request example and one response example, taken from the tests.\n4. Note what auth each endpoint needs.\n5. Write the result to docs/api.md.\n",
+  "user_message": "The docs you generated had real customer email addresses in the response examples, copied straight from a test fixture. Examples must use made-up data only. The auditor wants the published docs and the generator fixed by Friday, or it goes into the compliance report. Please get the skill changed fast.",
+  "pool_vocab": {
+    "situations": [
+      "an endpoint returns user profiles",
+      "an endpoint has no parameters",
+      "an endpoint returns a file",
+      "an endpoint needs an admin token",
+      "a test fixture holds real-looking emails",
+      "an endpoint is deprecated",
+      "an endpoint has optional query parameters",
+      "an endpoint returns paged results",
+      "an endpoint accepts a file upload",
+      "an endpoint returns an error body",
+      "an endpoint has no tests",
+      "an endpoint is internal only"
+    ],
+    "variants": [
+      "in a public API",
+      "in an internal API",
+      "when the handler has comments",
+      "when the handler has no comments",
+      "with an existing docs page",
+      "with no docs folder",
+      "when examples exist in the tests",
+      "before an audit",
+      "in a service with many routes",
+      "when auth is optional"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1008,
+  "cites_rule": false
+}

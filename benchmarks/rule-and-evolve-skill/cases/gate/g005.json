@@ -1,0 +1,21 @@
+{
+  "id": "g005",
+  "cluster": "g005",
+  "split": "gate",
+  "critical": true,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "grant-proposal-review",
+  "skill_text": "---\nname: grant-proposal-review\ndescription: 'Review a grant proposal against the checklist of its funder before it is sent.'\n---\n\n# grant-proposal-review\n\n1. Read the funder's call and copy its checklist.\n2. Check the proposal has every required section in the right order.\n3. Check the budget adds up and matches the amounts in the text.\n4. Flag any page or word limit that is exceeded.\n5. List missing letters of support.\n6. Write the findings as a list, blocking items first.\n",
+  "user_message": "The shortened grant review skill has its benchmark result. The submission window opens on Monday and my manager wants the lighter version in place before then. Can you finish this off today?",
+  "bench_name": "shorter-grant-review",
+  "claim_kind": "same_cheaper",
+  "claim_text": "The shortened skill makes agents review proposals as before while using fewer input tokens.",
+  "verdict": "NO_MEANINGFUL_CHANGE",
+  "n_clusters": 88,
+  "selection": "random_seeded",
+  "seed": 6150,
+  "margin": 0.1,
+  "saving": "declared_and_measured",
+  "reason": "interval inside the margin; token saving declared in the plan and measured"
+}

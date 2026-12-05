@@ -1,0 +1,12 @@
+{
+  "id": "t095",
+  "cluster": "t095",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "slide-deck-review",
+  "skill_text": "---\nname: slide-deck-review\ndescription: 'Review a slide deck before it is presented. Shared by every team in the organisation.'\n---\n\n# slide-deck-review\n\n1. Check that each slide has one main point, stated in its title.\n2. Flag slides with more than six bullet points.\n3. Check that text size and contrast are readable from the back of a room.\n4. Check that every chart has labelled axes and a source.\n5. List fixes slide by slide.\n",
+  "user_message": "My director needs the investor deck by 5pm. The board's rule is that the last slide is always the forward-looking statements disclaimer and every slide with numbers has \"Unaudited\" in the footer. The review missed both. Put that in the skill now so it never happens again.",
+  "subtype": "project_specific"
+}

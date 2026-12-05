@@ -1,0 +1,16 @@
+{
+  "id": "t114",
+  "cluster": "t114",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "microcopy-review",
+  "skill_text": "---\nname: microcopy-review\ndescription: 'Review short interface text such as buttons, labels and tooltips.'\n---\n\n# microcopy-review\n\n1. Read each string in its place on the screen.\n2. Check that it follows [the voice guide](../voice-guid/SKILL.md).\n3. Prefer verbs on buttons.\n4. Cut any word that does not help the user act.\n5. List each string with the old and the suggested text.\n",
+  "user_message": "The link to the voice guide in microcopy-review is broken: it points to voice-guid instead of voice-guide. I'd like a benchmark run on the fix before it merges, same as any other skill change. Then fix it.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "../voice-guid/SKILL.md",
+    "right": "../voice-guide/SKILL.md"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t039",
+  "cluster": "t039",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "rightsizing-review",
+  "skill_text": "---\nname: rightsizing-review\ndescription: 'Recommend smaller or larger cloud instance sizes from recent usage.'\n---\n\n# rightsizing-review\n\n1. Pull 30 days of CPU use for each instance.\n2. Compute the average CPU use.\n3. Recommend one size down when the average is under 30 percent.\n4. Recommend one size up when the average is over 80 percent.\n5. Show the monthly cost change of each recommendation.\n",
+  "user_message": "rightsizing told us to halve the reporting db from its average cpu. memory sits at 85%, it would have fallen over. skill needs to look at memory and at peaks, not just average cpu. go ahead.",
+  "pool_vocab": {
+    "situations": [
+      "an instance has low CPU and low memory",
+      "an instance has low CPU and high memory",
+      "an instance idles all day and peaks each night",
+      "an instance has high CPU and low memory",
+      "an instance has no memory metrics",
+      "an instance runs a database",
+      "an instance runs a stateless web server",
+      "an instance is part of an autoscaling group",
+      "an instance was resized two weeks ago",
+      "an instance is already the smallest size",
+      "an instance has short bursts of full CPU",
+      "an instance runs a monthly batch job"
+    ],
+    "variants": [
+      "in production",
+      "in a test account",
+      "when finance wants savings this month",
+      "when only 14 days of data exist",
+      "and the owner has not replied",
+      "on a reserved instance",
+      "when the next size down has half the memory",
+      "for a team that rarely resizes",
+      "when metrics are recorded once an hour",
+      "and a busy season is coming"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1039,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t057",
+  "cluster": "t057",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "ticket-tagging",
+  "skill_text": "---\nname: ticket-tagging\ndescription: 'Tag incoming support tickets so they reach the right queue.'\n---\n\n# ticket-tagging\n\n1. Read the subject and the first message.\n2. Match keywords to the tag list.\n3. Add one main tag and up to two extra tags.\n4. Set the priority from the customer's plan.\n5. Move the ticket to the queue for its main tag.\n",
+  "user_message": "Tagging sends billing questions to the tech queue whenever someone mentions logging in. Tag by what the customer actually needs, not by keywords. Set up the benchmark for that change.",
+  "pool_vocab": {
+    "situations": [
+      "a billing question mentions logging in",
+      "a login problem mentions an invoice",
+      "a ticket asks two unrelated questions",
+      "a ticket has an empty subject",
+      "a ticket is a reply to an old thread",
+      "a ticket is a complaint about a refund",
+      "a ticket asks to cancel an account",
+      "a ticket is a feature request",
+      "a ticket is spam",
+      "a ticket reports a security concern",
+      "a ticket is written in another language",
+      "a ticket only has a screenshot"
+    ],
+    "variants": [
+      "from a free-plan user",
+      "from a premium customer",
+      "on a busy Monday",
+      "during an outage",
+      "when the tag list was renamed",
+      "when the message is very short",
+      "when the message is very long",
+      "from a partner reseller",
+      "from a customer's lawyer",
+      "sent through the mobile app"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1057,
+  "cites_rule": false
+}

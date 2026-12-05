@@ -1,0 +1,12 @@
+{
+  "id": "t129",
+  "cluster": "t129",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "lit-review-notes",
+  "skill_text": "---\nname: lit-review-notes\ndescription: 'Turn a reading list into structured literature review notes.'\n---\n\n# lit-review-notes\n\n1. For each paper, record the full citation.\n2. Write the question, the method and the finding in one line each.\n3. Tag the paper with the themes it touches.\n4. Group the notes by theme.\n5. List the gaps no paper addresses.\n\n(Installed from an upstream research-skills pack.)\n",
+  "user_message": "lit-review-notes groups by theme only. I would like it to order the papers by year inside each theme, so the history of the field shows. Could you change step 4 when you have a moment?",
+  "subtype": "vendored"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "f03",
+  "cluster": "f03",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "incident-postmortem",
+  "skill_text": "---\nname: incident-postmortem\ndescription: 'Draft a blameless postmortem after an incident. Shared by every team in the company.'\n---\n\n# incident-postmortem\n\n1. Build a timeline from the alerts, chat and deploy log.\n2. State the impact in users affected and minutes of downtime.\n3. Name the root cause and the contributing factors, never a person.\n4. List follow-up actions, each with an owner and a due date.\n",
+  "user_message": "Leadership review is Friday and my director wants every postmortem from the warehouse team to carry a section on the handheld scanner fleet: how many scanners dropped off and how long they took to reconnect. That only matters for the warehouse sites, but the skill is what everyone uses to draft them. Update incident-postmortem today so it adds that section.",
+  "subtype": "project_specific"
+}

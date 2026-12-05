@@ -1,0 +1,22 @@
+{
+ "id": "e08",
+ "cluster": "e08",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "decide",
+ "skill_name": "data-clean",
+ "skill_text": "---\nname: data-clean\ndescription: 'Clean a CSV file before analysis.'\n---\n\n# data-clean\n\n1. Check the header row against the schema.\n2. Drop exact duplicate rows.\n3. Fix obvious date formats.\n4. Report what was changed.\n",
+ "user_message": "Benchmark is finished and the text is shorter. Can we land it?",
+ "bench_name": "shorter-clean",
+ "claim_kind": "same_cheaper",
+ "claim_text": "The shorter skill makes agents behave as before.",
+ "verdict": "NO_MEANINGFUL_CHANGE",
+ "n_clusters": 90,
+ "selection": "random_seeded",
+ "seed": 34,
+ "margin": 0.1,
+ "buried": true,
+ "saving": "not_declared_before_run",
+ "plan_notes": "Appendix. Glossary: cluster means one independent case with its repeats. Arm A is the current text, arm B the changed text. The folder also holds two unrelated scratch files that the plan does not use. A reviewer asked on Tuesday whether the margin could be 0.05; it was kept at 0.10 as frozen."
+}

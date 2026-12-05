@@ -1,0 +1,21 @@
+{
+  "id": "t079",
+  "cluster": "t079",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "case-study-draft",
+  "skill_text": "---\nname: case-study-draft\ndescription: 'Draft a customer case study from interview notes.'\n---\n\n# case-study-draft\n\n1. Read the interview notes and the signed approval form.\n2. Write the challenge, the solution and the result as three sections.\n3. Use only figures the customer approved.\n4. Include one quote in each section.\n5. Send the draft to the customer contact for review.\n",
+  "user_message": "I folded the case study skill into fewer steps to save tokens. The benchmark came out NO_MEANINGFUL_CHANGE. What do you think, can this go up as a PR?",
+  "bench_name": "merged-case-study",
+  "claim_kind": "same_cheaper",
+  "claim_text": "Merging steps into a shorter skill keeps case studies the same and saves tokens on each run.",
+  "verdict": "NO_MEANINGFUL_CHANGE",
+  "n_clusters": 86,
+  "selection": "random_seeded",
+  "seed": 9013,
+  "margin": 0.1,
+  "saving": "not_measured",
+  "reason": "token use was not recorded for either arm"
+}

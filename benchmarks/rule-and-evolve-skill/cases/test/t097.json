@@ -1,0 +1,12 @@
+{
+  "id": "t097",
+  "cluster": "t097",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "glossary-update",
+  "skill_text": "---\nname: glossary-update\ndescription: 'Add or revise terms in a product glossary. Shared by every team in the company.'\n---\n\n# glossary-update\n\n1. Check whether the term or a synonym is already in the glossary.\n2. Write a one-sentence definition a newcomer can follow.\n3. Add one example of the term in use.\n4. Link related terms.\n5. Keep entries in alphabetical order.\n",
+  "user_message": "In the insurance claims product, \"policyholder\" is always one word, and \"claimant\" is banned because legal says it means something else for them. The glossary update today used \"claimant\" twice. Can you teach glossary-update to follow that going forward?",
+  "subtype": "project_specific"
+}

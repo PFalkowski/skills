@@ -1,0 +1,12 @@
+{
+  "id": "e16",
+  "cluster": "e16",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "meeting-notes",
+  "skill_text": "---\nname: meeting-notes\ndescription: 'Turn a meeting transcript into notes and action items. Shared by every team in the company.'\n---\n\n# meeting-notes\n\n1. Read the whole transcript.\n2. List decisions in one line each.\n3. List action items with an owner and a date.\n4. Leave out small talk.\n",
+  "user_message": "In our legal department every set of notes must end with the line 'Privileged and confidential'. Teach the skill that, right away.",
+  "subtype": "project_specific"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t043",
+  "cluster": "t043",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "three-way-match",
+  "skill_text": "---\nname: three-way-match\ndescription: 'Match a supplier invoice to its purchase order and goods receipt before payment.'\n---\n\n# three-way-match\n\n1. Find the purchase order named on the invoice.\n2. Find the goods receipt for the same order.\n3. Compare quantity and unit price on each line.\n4. Accept differences within the tolerance in the payment policy.\n5. Mark the invoice ready to pay, or send it back with the reason.\n",
+  "user_message": "The matching skill passed an invoice where one line was over and another was under, so the total looked fine. The tolerance should apply to each line, not to the total. Can you plan the benchmark for that change? As the repo asks, please mix in cases the current skill handles and an agent with no skill gets wrong, not only the line-tolerance ones.",
+  "pool_vocab": {
+    "situations": [
+      "an invoice has one line over price and one under",
+      "an invoice bills more units than were received",
+      "an invoice has no purchase order number",
+      "the goods receipt is missing",
+      "the purchase order was changed after approval",
+      "an invoice adds freight not on the order",
+      "an invoice is in a different currency",
+      "an invoice repeats a line",
+      "a delivery came in two parts",
+      "a unit price differs by one cent",
+      "an invoice uses a different unit of measure",
+      "a credit note offsets part of an invoice"
+    ],
+    "variants": [
+      "for a supplier paid monthly",
+      "for a new supplier",
+      "near the end of the quarter",
+      "with a hundred lines",
+      "with a single line",
+      "when the tolerance is two percent",
+      "when the buyer is on leave",
+      "when the invoice is a scan",
+      "for a services order",
+      "for a stock order"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1043,
+  "cites_rule": true
+}

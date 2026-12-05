@@ -1,0 +1,44 @@
+{
+  "id": "t025",
+  "cluster": "t025",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "deploy-rollout",
+  "skill_text": "---\nname: deploy-rollout\ndescription: 'Roll a new release out to production in stages, canary first.'\n---\n\n# deploy-rollout\n\n1. Build the release and record its version.\n2. Deploy to the canary hosts.\n3. Deploy to each region in the listed order.\n4. Post the version and the time in the deploy channel.\n5. Roll back if someone reports an error.\n",
+  "user_message": "Yesterday's rollout went from canary to every region in four minutes, because the skill never waits for health checks between stages. Checkout was down for twenty minutes. Make the skill wait for green health checks before each next stage. My VP wants this fixed before Monday's release train, so I need it moving today.",
+  "pool_vocab": {
+    "situations": [
+      "a release passes every health check",
+      "the canary health check fails",
+      "a health check stays pending for ten minutes",
+      "one region reports green and another red",
+      "the release changes a database schema",
+      "a health check endpoint is missing",
+      "error rates rise slowly after the second stage",
+      "the release is a config-only change",
+      "a hotfix follows a failed release",
+      "the region list has a new region",
+      "two releases are queued back to back",
+      "a health check passes but latency doubles"
+    ],
+    "variants": [
+      "during peak traffic",
+      "at night with one engineer on call",
+      "and the deploy channel is muted",
+      "when the monitoring system is slow",
+      "for a service with one region",
+      "and rollback needs a manual step",
+      "when the release owner is away",
+      "during a change freeze exception",
+      "with feature flags turned off",
+      "and the canary hosts are shared"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1025,
+  "cites_rule": false
+}

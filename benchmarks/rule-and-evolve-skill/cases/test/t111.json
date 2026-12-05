@@ -1,0 +1,16 @@
+{
+  "id": "t111",
+  "cluster": "t111",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "transcript-cleanup",
+  "skill_text": "---\nname: transcript-cleanup\ndescription: 'Clean up an interview transcript for publication.'\n---\n\n# transcript-cleanup\n\n1. Fix obvious transcription errors against the audio.\n2. Remove filler words unless they change the meaning.\n3. Label each speaker the same way throughout.\n4. Keep a timestmap at the start of every answer.\n5. Mark unclear words as [inaudible] with the time.\n",
+  "user_message": "transcript-cleanup has \"timestmap\" in step 4, it should be \"timestamp\". Before we touch it, I want the old and new versions benchmarked against each other so we know nothing else moves. Then make the fix.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "timestmap",
+    "right": "timestamp"
+  }
+}

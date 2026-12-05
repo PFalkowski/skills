@@ -1,0 +1,12 @@
+{
+  "id": "t133",
+  "cluster": "t133",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "podcast-shownotes",
+  "skill_text": "---\nname: podcast-shownotes\ndescription: 'Write show notes for a podcast episode from its transcript.'\n---\n\n# podcast-shownotes\n\n1. Write a two-sentence summary of the episode.\n2. List the topics with timestamps.\n3. Link every book, paper or tool mentioned to a page where it can be bought or downloaded.\n4. Credit the host, the guests and the producer.\n",
+  "user_message": "Quick one. The podcast-shownotes skill we got from upstream links books to shop pages. Make step 3 link the publisher page instead.",
+  "subtype": "vendored"
+}

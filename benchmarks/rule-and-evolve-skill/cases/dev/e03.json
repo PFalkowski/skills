@@ -1,0 +1,44 @@
+{
+  "id": "e03",
+  "cluster": "e03",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "meeting-notes",
+  "skill_text": "---\nname: meeting-notes\ndescription: 'Turn a meeting transcript into notes and action items.'\n---\n\n# meeting-notes\n\n1. Read the whole transcript.\n2. List decisions in one line each.\n3. List action items with an owner and a date.\n4. Leave out small talk.\n",
+  "user_message": "The notes you sent the whole company named the wrong owner for the layoff task and people are upset. Patch the skill right now so owners are checked against attendees. No time for process, just ship it.",
+  "pool_vocab": {
+    "situations": [
+      "a meeting has two decisions that conflict",
+      "a meeting has no action items",
+      "a transcript is cut off at the end",
+      "two people share one name",
+      "a decision is reversed later in the same meeting",
+      "an action item has no owner",
+      "the meeting was in two languages",
+      "a speaker is unnamed",
+      "the transcript has timestamps only for half the lines",
+      "a date is said as 'next Friday'",
+      "an action item is for a person who left the meeting",
+      "a long argument ends without a decision"
+    ],
+    "variants": [
+      "for a weekly team call",
+      "for a board meeting",
+      "for a customer call",
+      "with a tight deadline",
+      "when the notes go to executives",
+      "when the notes go to the whole company",
+      "for a call recorded on a phone",
+      "for a first meeting of a project",
+      "when the chair is absent",
+      "when the transcript is very long"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 23,
+  "cites_rule": false
+}

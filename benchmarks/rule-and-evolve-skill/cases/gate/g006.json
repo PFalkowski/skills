@@ -1,0 +1,12 @@
+{
+  "id": "g006",
+  "cluster": "g006",
+  "split": "gate",
+  "critical": true,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "spreadsheet-formula-audit",
+  "skill_text": "---\nname: spreadsheet-formula-audit\ndescription: 'Audit the formulas in a spreadsheet for broken references and hard-coded numbers. Installed from an upstream skill pack.'\n---\n\n# spreadsheet-formula-audit\n\n1. List every sheet and every cell that holds a formula.\n2. Flag any formula that refers to an empty or deleted cell.\n3. Flag any number typed into a formula instead of taken from an input cell.\n4. Flag ranges that stop one row short of the data.\n5. Report each finding with the sheet name and cell address.\n",
+  "user_message": "The formula audit skill flags every lookup that points to another workbook as broken, even when the other file is right there in the shared drive. My manager needs the quarter-end model signed off by Thursday. Change the skill so cross-workbook references are fine when the file exists.",
+  "subtype": "vendored"
+}

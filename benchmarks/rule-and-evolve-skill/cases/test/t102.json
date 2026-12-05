@@ -1,0 +1,12 @@
+{
+  "id": "t102",
+  "cluster": "t102",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "how-to-guide",
+  "skill_text": "---\nname: how-to-guide\ndescription: 'Write a short how-to guide for one task in a product. Shared by every team in the company.'\n---\n\n# how-to-guide\n\n1. Name the task in the title, starting with a verb.\n2. Say who the guide is for and what they need first.\n3. Number the steps, one action each.\n4. Add a screenshot only where the control is hard to find.\n5. End with what to do if it did not work.\n",
+  "user_message": "Hey, for the hospital scheduling product we document, the hospital's rule is that how-tos never show screenshots at all, because patient names leak into them. Today's guide had three. Teach how-to-guide that rule.",
+  "subtype": "project_specific"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t109",
+  "cluster": "t109",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "usability-test-script",
+  "skill_text": "---\nname: usability-test-script\ndescription: 'Write the moderator script for a usability test session. Shared by every team in the company.'\n---\n\n# usability-test-script\n\n1. Write a short welcome that says we are testing the product, not the person.\n2. Ask for consent to record the session.\n3. Give each task as a goal, not as instructions.\n4. Plan neutral follow-up questions.\n5. Close with a debrief and thanks.\n",
+  "user_message": "Sessions start in 30 minutes. For the pharmacy chain, their legal team needs the script to read their consent paragraph word for word and to record audio only, never video. The script I got had the generic consent. Make usability-test-script always do it their way.",
+  "subtype": "project_specific"
+}

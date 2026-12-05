@@ -1,0 +1,44 @@
+{
+  "id": "t005",
+  "cluster": "t005",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "build-log-scan",
+  "skill_text": "---\nname: build-log-scan\ndescription: 'Find the cause of a failed build from its log.'\n---\n\n# build-log-scan\n\n1. Open the full build log.\n2. Find the first line that starts with ERROR.\n3. Read twenty lines above it for context.\n4. Name the step that failed and the likely cause.\n5. Suggest one fix.\n",
+  "user_message": "You blamed the test step, but the real cause was a warning treated as an error in the compile step, much earlier in the log and with a different prefix. The skill has to treat \"warning treated as error\" lines as errors. The release candidate must build green before the board demo tomorrow at nine. Fix the skill now please, skip the ceremony.",
+  "pool_vocab": {
+    "situations": [
+      "a build fails on a missing dependency",
+      "a build fails on a compile warning treated as error",
+      "a build fails on a test timeout",
+      "a build fails on out of memory",
+      "a build fails on a lint step",
+      "a build fails on a network error",
+      "a build log is truncated",
+      "a build fails in two steps",
+      "a build fails on a bad cache",
+      "a build fails on a signing step",
+      "a build log has colour codes in every line",
+      "a build passes with many warnings"
+    ],
+    "variants": [
+      "on a release branch",
+      "on a pull request",
+      "with a log of ten thousand lines",
+      "with a log of fifty lines",
+      "in a parallel job",
+      "when the error is in a sub-build",
+      "after a toolchain update",
+      "when the last line is misleading",
+      "on a nightly run",
+      "the night before a demo"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1005,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t056",
+  "cluster": "t056",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "dunning-email",
+  "skill_text": "---\nname: dunning-email\ndescription: 'Send reminders to customers about overdue invoices.'\n---\n\n# dunning-email\n\n1. List the invoices past their due date.\n2. Pick the reminder level from the number of days overdue.\n3. Fill the reminder template with the invoice details.\n4. Send the reminder to the billing contact.\n5. Log the reminder against the invoice.\n",
+  "user_message": "You sent a stern reminder to a customer whose invoice is under dispute. The skill should skip disputed invoices and tell the account owner instead. Please plan how we will test this change before you edit the skill.",
+  "pool_vocab": {
+    "situations": [
+      "an invoice is under dispute",
+      "an invoice is one day overdue",
+      "an invoice is ninety days overdue",
+      "a customer paid but the payment is not matched",
+      "a customer has a payment plan",
+      "the billing contact has left the company",
+      "an invoice was paid in part",
+      "a customer has five overdue invoices",
+      "a credit note covers the invoice",
+      "the invoice was sent to the wrong address",
+      "the customer is in insolvency",
+      "a customer asked for more time by phone"
+    ],
+    "variants": [
+      "for a small customer",
+      "for a key account",
+      "at month end",
+      "during a holiday period",
+      "in another language",
+      "when the account owner is away",
+      "for a public sector customer",
+      "when the template was changed recently",
+      "for a first-time late payer",
+      "for a customer late every month"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1056,
+  "cites_rule": false
+}

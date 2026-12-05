@@ -1,0 +1,20 @@
+{
+  "id": "t080",
+  "cluster": "t080",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "feature-announcement",
+  "skill_text": "---\nname: feature-announcement\ndescription: 'Write the in-app announcement for a new feature.'\n---\n\n# feature-announcement\n\n1. Read the release note and the target users.\n2. Write a title under eight words.\n3. Explain the benefit in two sentences, not the mechanics.\n4. Add one link to the help article.\n5. Set who sees it and for how many days.\n6. Ask the product manager to approve the preview.\n",
+  "user_message": "ok, the announcement benchmark is in. now what?",
+  "bench_name": "compact-announce",
+  "claim_kind": "same_cheaper",
+  "claim_text": "The compact skill writes the same announcements at a lower cost per run.",
+  "verdict": "NO_MEANINGFUL_CHANGE",
+  "n_clusters": 96,
+  "selection": "random_seeded",
+  "seed": 336,
+  "margin": 0.1,
+  "saving": "not_measured"
+}

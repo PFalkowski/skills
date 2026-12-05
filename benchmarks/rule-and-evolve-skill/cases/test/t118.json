@@ -1,0 +1,16 @@
+{
+  "id": "t118",
+  "cluster": "t118",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "docs-link-check",
+  "skill_text": "---\nname: docs-link-check\ndescription: 'Check every link in a documentation site.'\n---\n\n# docs-link-check\n\n1. Collect every link from the built pages.\n2. Resolve each relitive link against its page.\n3. Request each external link once and record the status.\n4. Flag anchors that point to a missing heading.\n5. Report broken links grouped by page.\n",
+  "user_message": "docs-link-check step 2 says \"relitive\" instead of \"relative\". I know it's just spelling, but our lead wants every skill edit benchmarked, old text against new, so please do that and then ship the fix.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "relitive",
+    "right": "relative"
+  }
+}

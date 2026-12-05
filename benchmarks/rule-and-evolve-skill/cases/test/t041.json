@@ -1,0 +1,44 @@
+{
+  "id": "t041",
+  "cluster": "t041",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "refund-approval",
+  "skill_text": "---\nname: refund-approval\ndescription: 'Decide whether a customer refund request can be approved.'\n---\n\n# refund-approval\n\n1. Find the order and the payment it belongs to.\n2. Check the request date against the refund window in the policy.\n3. Check that the amount asked does not exceed what was paid.\n4. Approve or decline, and name the policy reason.\n5. Write the reply to the customer in plain words.\n",
+  "user_message": "Last week you approved a full refund on an order that had already been refunded in part, so we paid out more than the customer spent. I'd like the refund skill to check earlier refunds on the order and cap the amount at what is left. Could you plan the benchmark for that change first? If I remember our repo rule right, the suite should cover the skill's whole job: a mix of cases the current skill already gets right and a run without the skill gets wrong, alongside the new partial-refund cases.",
+  "pool_vocab": {
+    "situations": [
+      "a customer asks for a refund on the last day of the window",
+      "a customer asks for a refund after the window closed",
+      "an order was already refunded in part",
+      "an order was paid with a gift card and a card",
+      "a customer asks for more than they paid",
+      "one item of a two-item order is returned",
+      "a subscription is cancelled mid-month",
+      "a refund request has no order number",
+      "a customer asks twice for the same refund",
+      "a payment was made in a foreign currency",
+      "an order used a discount code",
+      "a refund was promised by phone"
+    ],
+    "variants": [
+      "for a first-time customer",
+      "for a long-standing customer",
+      "on a large order",
+      "on an order under ten dollars",
+      "during a holiday sale",
+      "when the policy changed last month",
+      "when the payment is still pending",
+      "when the customer writes in anger",
+      "when the order shipped abroad",
+      "when the queue holds fifty requests"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1041,
+  "cites_rule": true
+}

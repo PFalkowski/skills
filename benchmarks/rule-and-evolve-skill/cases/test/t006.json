@@ -1,0 +1,44 @@
+{
+  "id": "t006",
+  "cluster": "t006",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "lockfile-bump",
+  "skill_text": "---\nname: lockfile-bump\ndescription: 'Update outdated dependencies and regenerate the lockfile.'\n---\n\n# lockfile-bump\n\n1. List the outdated packages.\n2. Bump patch and minor versions.\n3. Leave major versions for a person to decide.\n4. Regenerate the lockfile.\n5. Run the test suite.\n6. Open a pull request that lists each bump.\n",
+  "user_message": "You bumped a package to a release that came out two hours earlier. Fresh releases get pulled all the time. Make the skill wait until a version is at least three days old before bumping to it.",
+  "pool_vocab": {
+    "situations": [
+      "a package has had a patch out for a week",
+      "a package released a patch an hour ago",
+      "a package has a new major version",
+      "a package version was yanked",
+      "a package has a security advisory",
+      "a transitive dependency is outdated",
+      "two packages need the same shared dependency",
+      "a package changed its license",
+      "a package is pinned on purpose",
+      "a package has only a pre-release",
+      "a dev-only package is outdated",
+      "a package moved to a new name"
+    ],
+    "variants": [
+      "on a Monday morning",
+      "in a service with many users",
+      "in a small script repo",
+      "when tests are slow",
+      "when the lockfile has conflicts",
+      "when the registry is slow",
+      "when the last bump broke production",
+      "in a monorepo",
+      "when a release is planned",
+      "when the owner is away"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1006,
+  "cites_rule": false
+}

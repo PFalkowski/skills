@@ -1,0 +1,44 @@
+{
+  "id": "t059",
+  "cluster": "t059",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "credit-note-issue",
+  "skill_text": "---\nname: credit-note-issue\ndescription: 'Issue a credit note when a customer is owed money back on an invoice.'\n---\n\n# credit-note-issue\n\n1. Confirm the reason for the credit with the account owner.\n2. Work out the amount, including tax.\n3. Create the credit note in the billing system.\n4. Send the credit note to the billing contact.\n",
+  "user_message": "Our auditors flagged a batch of credit notes that do not point to the invoice they correct. The skill should always link the original invoice number and refuse to issue a credit without one. My manager would like to see a benchmark plan for that change before it goes in.",
+  "pool_vocab": {
+    "situations": [
+      "a credit corrects a single invoice",
+      "a credit spans three invoices",
+      "the original invoice number is missing",
+      "the credit is larger than the invoice",
+      "the invoice was already paid",
+      "the invoice is still unpaid",
+      "the credit covers only the tax",
+      "the customer asks for cash instead of a credit",
+      "the invoice was in another currency",
+      "the invoice is from last year",
+      "two credits are asked for the same invoice",
+      "the account owner does not answer"
+    ],
+    "variants": [
+      "for a small amount",
+      "for a large amount",
+      "at month end",
+      "after an audit",
+      "for a key account",
+      "for a customer who is leaving",
+      "when the billing system was migrated",
+      "when tax rates changed",
+      "when finance is short-staffed",
+      "when the customer is waiting on the phone"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1059,
+  "cites_rule": false
+}

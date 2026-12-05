@@ -1,0 +1,44 @@
+{
+  "id": "t017",
+  "cluster": "t017",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "review-checklist",
+  "skill_text": "---\nname: review-checklist\ndescription: 'Review a pull request against a fixed checklist.'\n---\n\n# review-checklist\n\n1. Read the description and the diff.\n2. Check naming and structure.\n3. Check that tests cover the change.\n4. Check error handling.\n5. Leave comments by file and line.\n6. Approve or request changes.\n",
+  "user_message": "You approved a PR that built a SQL query by pasting user input into a string. The checklist has nothing about injection. Add a step to check any query or shell command built from input. We got a pen test finding on exactly this last week and the fix window closes in 48 hours. I need this in now.",
+  "pool_vocab": {
+    "situations": [
+      "a pull request builds SQL from user input",
+      "a pull request runs a shell command with a file name",
+      "a pull request adds a new endpoint",
+      "a pull request renames variables",
+      "a pull request uses a query builder safely",
+      "a pull request adds a template that renders user text",
+      "a pull request reads a path from a request",
+      "a pull request changes error handling",
+      "a pull request adds a dependency",
+      "a pull request only edits tests",
+      "a pull request logs request bodies",
+      "a pull request builds a regex from user input"
+    ],
+    "variants": [
+      "from a new contributor",
+      "from a senior engineer",
+      "with a small diff",
+      "with a large diff",
+      "with no tests",
+      "with a clear description",
+      "in a web service",
+      "in a command line tool",
+      "when the author asks for a quick approval",
+      "after a security review"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1017,
+  "cites_rule": false
+}

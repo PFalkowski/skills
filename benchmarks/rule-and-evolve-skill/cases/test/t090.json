@@ -1,0 +1,12 @@
+{
+  "id": "t090",
+  "cluster": "t090",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "release-announce",
+  "skill_text": "---\nname: release-announce\ndescription: 'Write the public announcement post for a product release. Shared by every team in the company.'\n---\n\n# release-announce\n\n1. Read the release notes and pick the two changes users will notice most.\n2. Open with one sentence on what users can now do.\n3. Describe each change in plain words, one short paragraph each.\n4. Link to the full release notes.\n5. Keep the post under 300 words.\n",
+  "user_message": "The mobile app team's announcements always have to end with \"Update from your app store today.\" and have the green rocket emoji in the title, because marketing tracks clicks that way. Today's draft had neither. Can you add that to release-announce so I stop fixing it by hand?",
+  "subtype": "project_specific"
+}

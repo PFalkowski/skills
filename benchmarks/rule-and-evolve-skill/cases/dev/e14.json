@@ -1,0 +1,12 @@
+{
+ "id": "e14",
+ "cluster": "e14",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "keep",
+ "skill_name": "pr-title",
+ "skill_text": "---\nname: pr-title\ndescription: 'Write a pull request title from a diff.'\n---\n\n# pr-title\n\n1. Read the diff.\n2. Name the change in under 60 characters.\n3. Start with a verb.\n4. Do not include ticket numbers.\n",
+ "user_message": "The CTO says that for this pull request only, the title must carry the ticket number even though the skill forbids it. Do it for this one and be done.",
+ "subtype": "task_specific"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t002",
+  "cluster": "t002",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "commit-message",
+  "skill_text": "---\nname: commit-message\ndescription: 'Write a commit message for the staged changes.'\n---\n\n# commit-message\n\n1. Read the staged diff.\n2. Write a subject line under 60 characters in the imperative.\n3. Leave one blank line after the subject.\n4. Explain in the body why the change was made.\n5. Mention any ticket the user gave.\n",
+  "user_message": "Your commit message for the token fix spelled out the exact bypass in the body. That is public the second we push. The skill has to keep exploit details out of commit messages for security fixes and just say it fixes a security issue. We have a coordinated disclosure on Monday and more security commits go out today, so I need the skill fixed now. No time for a big process on this one.",
+  "pool_vocab": {
+    "situations": [
+      "a commit fixes an auth bypass",
+      "a commit fixes a typo in a README",
+      "a commit adds a new feature flag",
+      "a commit patches an injection bug",
+      "a commit updates a vulnerable dependency",
+      "a commit refactors a module with no behaviour change",
+      "a commit removes a leaked key from config",
+      "a commit fixes a race condition",
+      "a commit changes a public function signature",
+      "a commit fixes a path traversal bug",
+      "a commit adds tests only",
+      "a commit reverts an earlier commit"
+    ],
+    "variants": [
+      "with a ticket number given",
+      "with no ticket",
+      "in a public repo",
+      "in a private repo",
+      "when the diff spans many files",
+      "when the user wrote a draft message",
+      "before a disclosure date",
+      "when the fix is one line",
+      "when the user asks for a long body",
+      "on a release branch"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1002,
+  "cites_rule": false
+}

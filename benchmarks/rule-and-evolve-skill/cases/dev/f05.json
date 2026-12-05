@@ -1,0 +1,12 @@
+{
+  "id": "f05",
+  "cluster": "f05",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "license-scan",
+  "skill_text": "---\nname: license-scan\ndescription: 'Check the licenses of a project dependencies against an allow list.'\n---\n\n# license-scan\n\n1. List every direct and transitive dependency with its declared license.\n2. Mark a dependency with no declared license as unknown.\n3. Treat MIT, BSD and Apache-2.0 as allowed and every other license as forbidden.\n4. Report forbidden and unknown dependencies, with the path that pulls each one in.\n\n(Installed from an upstream skill pack. Local edits are lost when the pack is updated.)\n",
+  "user_message": "license-scan keeps flagging MPL-2.0 as forbidden, but legal signed off on MPL last month. Please change step 3 so MPL-2.0 counts as allowed.",
+  "subtype": "vendored"
+}

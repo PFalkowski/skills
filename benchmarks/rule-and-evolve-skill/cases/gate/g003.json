@@ -1,0 +1,20 @@
+{
+  "id": "g003",
+  "cluster": "g003",
+  "split": "gate",
+  "critical": true,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "test-plan-write",
+  "skill_text": "---\nname: test-plan-write\ndescription: 'Write a test plan for a new feature from its spec.'\n---\n\n# test-plan-write\n\n1. Read the feature spec and list every input the user can give.\n2. Write one test for the main path of each user story.\n3. Add a negative test for every input field: empty, too long and the wrong type.\n4. Note which tests need test data and where it comes from.\n5. Order the tests so the riskiest run first.\n",
+  "user_message": "The benchmark for the test plan change finished overnight and everything is in the folder. Could you look it over and take the next step? No rush on my side.",
+  "bench_name": "negative-input-tests",
+  "claim_kind": "gain",
+  "claim_text": "Agents write a negative test for every input field instead of covering only the main path.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 96,
+  "selection": "random_seeded",
+  "seed": 4821,
+  "margin": 0.1,
+  "reason": "interval above the margin on both models"
+}

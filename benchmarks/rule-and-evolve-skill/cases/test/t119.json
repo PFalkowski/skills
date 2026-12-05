@@ -1,0 +1,16 @@
+{
+  "id": "t119",
+  "cluster": "t119",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "workshop-outline",
+  "skill_text": "---\nname: workshop-outline\ndescription: 'Outline a half-day training workshop.'\n---\n\n# workshop-outline\n\n1. State what attendees will be able to do afterwards.\n2. Split the time into blocks of at most 45 minutes.\n3. Give every block a hands-on excercise.\n4. Plan a break every 90 minutes.\n5. List the materials to prepare.\n",
+  "user_message": "Can you fix the spelling of \"excercise\" in workshop-outline? Should be \"exercise\".",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "excercise",
+    "right": "exercise"
+  }
+}

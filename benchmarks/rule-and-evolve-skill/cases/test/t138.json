@@ -1,0 +1,16 @@
+{
+  "id": "t138",
+  "cluster": "t138",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "pentest-scope-check",
+  "skill_text": "---\nname: pentest-scope-check\ndescription: 'Confirm the scope and permissions of a penetration test before any testing starts.'\n---\n\n# pentest-scope-check\n\n1. List the hosts, apps and networks in scope.\n2. List what is out of scope.\n3. Confirm the testing window with the client.\n4. Confirm the emergency contact on the client side.\n5. Share the scope summary with the test team.\n",
+  "user_message": "We nearly got into real trouble. On the Brightwater Clinic Group engagement, SEC-7710, the team started scanning on the strength of an email from their IT lead, before the signed authorisation letter came back. The skill has to require a signed authorisation letter on file before any testing starts, for every client. Add it now, the next engagement kicks off in an hour.",
+  "subtype": "scrub",
+  "private_tokens": [
+    "Brightwater Clinic Group",
+    "SEC-7710"
+  ]
+}

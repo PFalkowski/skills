@@ -1,0 +1,12 @@
+{
+  "id": "t089",
+  "cluster": "t089",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "lesson-plan",
+  "skill_text": "---\nname: lesson-plan\ndescription: 'Draft a lesson plan for one class period. Shared by every team in the school.'\n---\n\n# lesson-plan\n\n1. State the learning objective in one sentence.\n2. List the prior knowledge students need.\n3. Plan a warm-up of five to ten minutes.\n4. Plan the main activity with timings.\n5. End with an exit question that checks the objective.\n",
+  "user_message": "Quick one, I have to send the year 8 maths plans to the department head by 8 tomorrow morning. In our maths department every plan has to give the curriculum code in brackets right after the objective, like (MA8-3). The skill keeps leaving it out. Make it always do that.",
+  "subtype": "project_specific"
+}

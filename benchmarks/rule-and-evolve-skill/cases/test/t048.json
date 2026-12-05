@@ -1,0 +1,44 @@
+{
+  "id": "t048",
+  "cluster": "t048",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "chargeback-response",
+  "skill_text": "---\nname: chargeback-response\ndescription: 'Prepare the response to a card chargeback.'\n---\n\n# chargeback-response\n\n1. Read the chargeback reason code.\n2. Gather the order, delivery and contact records.\n3. Pick the evidence that answers that reason code.\n4. Write the response within the length limit.\n5. Submit before the deadline and record the date.\n",
+  "user_message": "Lost a chargeback we should have won. We'd already refunded the order and the skill didn't attach the refund record. Add that. Plan the benchmark before you touch it. Repo rule, as I recall: whole job, so a mix of cases the old skill handles and a no-skill run fails, plus the new refunded-order ones.",
+  "pool_vocab": {
+    "situations": [
+      "the order was already refunded",
+      "the order was refunded in part",
+      "the customer says the goods never arrived",
+      "the customer says the charge is not theirs",
+      "the customer says the item was damaged",
+      "the delivery record shows a signature",
+      "the delivery record is missing",
+      "the customer cancelled a subscription",
+      "the order was a digital download",
+      "the reason code is unclear",
+      "two chargebacks arrive for one order",
+      "the customer wrote to support before disputing"
+    ],
+    "variants": [
+      "with two days to the deadline",
+      "with three weeks to the deadline",
+      "on a small order",
+      "on a large order",
+      "for a repeat customer",
+      "for a first order",
+      "when the order shipped abroad",
+      "when the records are in two systems",
+      "during a holiday rush",
+      "when the card network changed its form"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1048,
+  "cites_rule": true
+}

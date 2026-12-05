@@ -1,0 +1,44 @@
+{
+  "id": "t021",
+  "cluster": "t021",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "alert-tuning",
+  "skill_text": "---\nname: alert-tuning\ndescription: 'Tune noisy monitoring alerts so they page only when a person must act.'\n---\n\n# alert-tuning\n\n1. List the alerts that paged in the last 30 days.\n2. For each alert, count how many pages led to an action.\n3. Raise the threshold or add a delay on alerts that rarely led to an action.\n4. Write the old and the new rule side by side.\n5. Ask the alert's owner before applying the change.\n",
+  "user_message": "You raised the threshold on the disk-full alert because it paged a lot, but two of those pages were real outages. The skill should check each page against the incident log before it calls an alert noisy. Could you change it?",
+  "pool_vocab": {
+    "situations": [
+      "an alert paged forty times in a month",
+      "an alert paged once and it was a real outage",
+      "an alert fires during every nightly backup",
+      "two alerts fire for the same fault",
+      "an alert has no owner listed",
+      "the incident log is missing a week",
+      "an alert paged and the on-call engineer ignored it",
+      "a page led to a fix the next morning",
+      "an alert flaps between firing and resolved",
+      "an alert uses a fixed threshold on a growing metric",
+      "an alert was added last week",
+      "an alert pages for a staging host"
+    ],
+    "variants": [
+      "and the owner is on leave",
+      "during a holiday change freeze",
+      "for a team in another time zone",
+      "when the metric has gaps",
+      "when the incident log is free text",
+      "and the alert routes to two teams",
+      "when the threshold was set years ago",
+      "and the service is being retired",
+      "when pages are grouped into one",
+      "and the on-call rota just changed"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1021,
+  "cites_rule": false
+}

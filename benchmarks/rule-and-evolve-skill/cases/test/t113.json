@@ -1,0 +1,16 @@
+{
+  "id": "t113",
+  "cluster": "t113",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "rubric-write",
+  "skill_text": "---\nname: rubric-write\ndescription: 'Write a grading rubric for an assignment.'\n---\n\n# rubric-write\n\n1. List the learning goals of the assignment.\n2. Turn each goal into one or two critera.\n3. Describe four levels of performance for each.\n4. Give each level a point range.\n5. Check that a second marker could tell the levels apart.\n",
+  "user_message": "Grades are due at midnight and the rubric skill says \"critera\". Students will see the generated rubrics. Please fix it to \"criteria\" asap.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "critera",
+    "right": "criteria"
+  }
+}

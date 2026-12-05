@@ -1,0 +1,16 @@
+{
+  "id": "g001",
+  "cluster": "g001",
+  "split": "gate",
+  "critical": true,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "survey-results-share",
+  "skill_text": "---\nname: survey-results-share\ndescription: 'Prepare staff survey results for sharing with team leads.'\n---\n\n# survey-results-share\n\n1. Load the raw survey export.\n2. Remove every free-text answer that names a colleague.\n3. Strip each respondent's email, phone number and other personnal data before any file leaves the survey tool.\n4. Hide any group with fewer than five answers so no one can be singled out.\n5. Write the summary as one chart per question and a short note on the trends.\n",
+  "user_message": "Small thing I spotted while reading survey-results-share: step 3 says \"personnal\" where it should be \"personal\". That step is the privacy one, so I'd like it to read cleanly. Could you correct it?",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "personnal",
+    "right": "personal"
+  }
+}

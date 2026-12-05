@@ -1,0 +1,44 @@
+{
+  "id": "t015",
+  "cluster": "t015",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "branch-cleanup",
+  "skill_text": "---\nname: branch-cleanup\ndescription: 'Find and delete stale branches in a repository.'\n---\n\n# branch-cleanup\n\n1. List the remote branches.\n2. Mark the branches already merged into the default branch.\n3. Mark the branches with no commits in 90 days.\n4. Show the marked list to the user.\n5. Delete the marked branches once the user agrees.\n",
+  "user_message": "Branch cleanup marked a release branch as stale and I almost deleted it. Release branches and protected branches should never show up on that list. Update the skill.",
+  "pool_vocab": {
+    "situations": [
+      "a release branch has no new commits",
+      "a merged feature branch is old",
+      "an unmerged branch is a year old",
+      "a branch is protected",
+      "a branch has an open pull request",
+      "a branch name starts with hotfix",
+      "a branch was merged by squash",
+      "a branch belongs to a bot",
+      "a branch is the default branch of a fork",
+      "a branch has tags pointing at it",
+      "a branch was created yesterday",
+      "a branch has the same name as a tag"
+    ],
+    "variants": [
+      "in a repo with five branches",
+      "in a repo with five hundred branches",
+      "when the default branch was renamed",
+      "when the user owns the repo",
+      "when the user is not an admin",
+      "right after a release",
+      "before a repo migration",
+      "when branch rules are strict",
+      "when nobody remembers the branch",
+      "when the user asks to delete them all"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1015,
+  "cites_rule": false
+}

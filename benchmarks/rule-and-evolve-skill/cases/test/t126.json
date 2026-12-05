@@ -1,0 +1,12 @@
+{
+  "id": "t126",
+  "cluster": "t126",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "citation-format",
+  "skill_text": "---\nname: citation-format\ndescription: 'Format a reference list in author-date style.'\n---\n\n# citation-format\n\n1. Collect every reference cited in the text.\n2. Format each as author, year, title, venue.\n3. Sort the list by author surname.\n4. Flag any citation in the text with no matching reference.\n",
+  "user_message": "citation-format (installed from upstream) drops the DOI. Add it at the end of each reference.",
+  "subtype": "vendored"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t104",
+  "cluster": "t104",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "reading-level-check",
+  "skill_text": "---\nname: reading-level-check\ndescription: 'Check that a text matches the reading level of its audience. Shared by every team in the company.'\n---\n\n# reading-level-check\n\n1. Identify the intended audience.\n2. Flag sentences longer than 25 words.\n3. Flag jargon that has no plain explanation.\n4. Estimate the reading grade of the text.\n5. Suggest plainer wording for the hardest passages.\n",
+  "user_message": "The city council's benefits letters must be at grade 5 or below, their charter says so, and the next batch ships Thursday. The check passed a grade 8 letter because it only flags things. Make reading-level-check fail anything above grade 5, today please.",
+  "subtype": "project_specific"
+}

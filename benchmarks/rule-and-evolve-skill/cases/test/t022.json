@@ -1,0 +1,44 @@
+{
+  "id": "t022",
+  "cluster": "t022",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "backup-verify",
+  "skill_text": "---\nname: backup-verify\ndescription: 'Check that the latest backups exist and can be trusted for a restore.'\n---\n\n# backup-verify\n\n1. List the backup jobs that ran since the last check.\n2. Read each job's exit status.\n3. Mark a backup verified when its job exited cleanly.\n4. Record the size and the finish time of each backup.\n5. Report any failed job to the storage owner.\n",
+  "user_message": "We had a ransomware scare last night and tried to restore, and the backup this skill marked verified was zero bytes. Change it now so it restores a test file from every backup before it marks anything verified. This has to be in before tonight's backup run.",
+  "pool_vocab": {
+    "situations": [
+      "a backup job exited cleanly with a zero-byte archive",
+      "a backup is encrypted with a key that was rotated",
+      "a nightly database dump finished far too early",
+      "a backup was written to the wrong bucket",
+      "two jobs write to the same file",
+      "a backup is split into many parts",
+      "one part of a backup is missing",
+      "a job retried three times and then succeeded",
+      "a backup is older than its retention window",
+      "the restore test file is missing from the archive",
+      "a snapshot was taken while writes were running",
+      "a backup of a small config store ran"
+    ],
+    "variants": [
+      "and the storage owner is away",
+      "the day before an audit",
+      "when the archive is compressed",
+      "on a weekend",
+      "when the job log is cut short",
+      "and the restore host is nearly full",
+      "in a second region",
+      "when the schedule just moved",
+      "and the checksum file is absent",
+      "after a ransomware alert"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1022,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t050",
+  "cluster": "t050",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "renewal-quote",
+  "skill_text": "---\nname: renewal-quote\ndescription: 'Draft a renewal quote for an existing customer.'\n---\n\n# renewal-quote\n\n1. Pull the current contract and the seat count.\n2. Apply the list price for the renewal year.\n3. Apply the discount approved in the account notes.\n4. Compare actual usage with the seat count.\n5. Draft the quote and send it to the account owner.\n",
+  "user_message": "Renewal quotes keep carrying an old discount past its end date. Skill should check when the discount expires before applying it. Plan the benchmark, quick. You know the rule: blend cases the current skill already nails and a skill-less run fails with the expired-discount ones.",
+  "pool_vocab": {
+    "situations": [
+      "a discount expired before the renewal date",
+      "a discount ends mid-term",
+      "a discount has no end date",
+      "the customer uses fewer seats than they pay for",
+      "the customer uses more seats than they pay for",
+      "the list price rose this year",
+      "the customer moved to a different plan",
+      "the account notes hold two discounts",
+      "a discount was approved by email only",
+      "the contract is for three years",
+      "the customer added a product mid-term",
+      "the account owner changed"
+    ],
+    "variants": [
+      "ninety days before renewal",
+      "a week before renewal",
+      "for a small customer",
+      "for the largest customer",
+      "in another currency",
+      "when the customer asked for a lower price",
+      "when the account notes are messy",
+      "near quarter end",
+      "for a customer at risk of leaving",
+      "when finance changed the price list"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1050,
+  "cites_rule": true
+}

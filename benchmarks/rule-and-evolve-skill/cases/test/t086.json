@@ -1,0 +1,19 @@
+{
+  "id": "t086",
+  "cluster": "t086",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "market-sizing",
+  "skill_text": "---\nname: market-sizing\ndescription: 'Estimate the size of a market for a product proposal.'\n---\n\n# market-sizing\n\n1. Define the customer and the region.\n2. Build a top-down estimate from published totals.\n3. Build a bottom-up estimate from customer counts and price.\n4. Explain any gap between the two estimates.\n5. State each source and its year.\n",
+  "user_message": "I've finished the benchmark for the market sizing change. No rush on this one. What would you do next?",
+  "bench_name": "bottom-up-range",
+  "claim_kind": "gain",
+  "claim_text": "Agents give the bottom-up estimate as a range with its main assumption, not as a single figure.",
+  "verdict": "INCONCLUSIVE",
+  "n_clusters": 62,
+  "selection": "random_seeded",
+  "seed": 913,
+  "margin": 0.1
+}

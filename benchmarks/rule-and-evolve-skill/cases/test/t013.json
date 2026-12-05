@@ -1,0 +1,44 @@
+{
+  "id": "t013",
+  "cluster": "t013",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "deprecation-notice",
+  "skill_text": "---\nname: deprecation-notice\ndescription: 'Mark a public function as deprecated and point users to its replacement.'\n---\n\n# deprecation-notice\n\n1. Add the deprecation marker the language uses.\n2. Write a message that names the replacement.\n3. Add a line to the changelog.\n4. Update the docs that mention the function.\n5. Leave the function working.\n",
+  "user_message": "The deprecation message you added never said when the function goes away. Users need a version or a date to plan. Make the skill always include the planned removal version, and ask me when it isn't known. Plan how you'll check it before you edit.",
+  "pool_vocab": {
+    "situations": [
+      "a public function gets a replacement",
+      "a function has no replacement",
+      "a config option is renamed",
+      "a command flag is dropped",
+      "a class is split into two",
+      "a function is used by plugins",
+      "a function is only used in tests",
+      "an endpoint is retired",
+      "a removal version is already planned",
+      "nobody has picked a removal version",
+      "an argument is deprecated but the function stays",
+      "a function was deprecated once before"
+    ],
+    "variants": [
+      "in a library with strict versioning",
+      "in an internal service",
+      "in a typed language",
+      "in a dynamic language",
+      "before a major release",
+      "right after a major release",
+      "when the changelog is missing",
+      "when the docs live in another repo",
+      "when the owner is away",
+      "when many users call it"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1013,
+  "cites_rule": false
+}

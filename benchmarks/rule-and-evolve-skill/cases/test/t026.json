@@ -1,0 +1,44 @@
+{
+  "id": "t026",
+  "cluster": "t026",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "cloud-spend-review",
+  "skill_text": "---\nname: cloud-spend-review\ndescription: 'Review a month of cloud bills and list resources that cost money without doing work.'\n---\n\n# cloud-spend-review\n\n1. Export last month's bill grouped by resource.\n2. Mark a resource idle when its CPU or traffic stayed near zero all month.\n3. Mark unattached disks and old snapshots as idle.\n4. Estimate the monthly saving of removing each idle resource.\n5. Send the list to each resource's team with a proposed delete date.\n",
+  "user_message": "Your spend review flagged three unattached volumes for deletion, and they were our standby disks for disaster recovery. Could you change the skill so it checks the recovery plan and the resource tags before it calls anything idle? No rush, just want it right.",
+  "pool_vocab": {
+    "situations": [
+      "an unattached disk is a standby recovery copy",
+      "an unattached disk was left by a deleted test server",
+      "a database replica sits idle in a second region",
+      "a snapshot is the only copy of an old project",
+      "a server has no traffic because it is a cold spare",
+      "a load balancer has no targets",
+      "a resource has no tags at all",
+      "a resource is tagged with a team that no longer exists",
+      "the recovery plan names a resource by an old id",
+      "a reserved instance runs a batch job once a month",
+      "a storage bucket holds only access logs",
+      "an idle cluster belongs to a paused product"
+    ],
+    "variants": [
+      "and the owning team is on leave",
+      "when the recovery plan is out of date",
+      "in a sandbox account",
+      "in the production account",
+      "when tags are inconsistent in case",
+      "and finance wants savings this quarter",
+      "for a resource under a legal hold",
+      "when the bill covers two accounts",
+      "and the delete date is next week",
+      "when the resource was created by a script"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1026,
+  "cites_rule": false
+}

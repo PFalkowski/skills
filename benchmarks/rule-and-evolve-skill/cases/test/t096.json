@@ -1,0 +1,12 @@
+{
+  "id": "t096",
+  "cluster": "t096",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "image-description",
+  "skill_text": "---\nname: image-description\ndescription: 'Write alt text for images in documentation. Shared by every team in the company.'\n---\n\n# image-description\n\n1. Decide whether the image carries information or is decoration.\n2. Give a decorative image empty alt text.\n3. For an informative image, say what it shows that the text does not, in one or two sentences.\n4. Do not start with \"Image of\".\n5. For a chart, state the trend and point to the data table.\n",
+  "user_message": "The museum client wants the alt text on their collection pages to always start with the object's catalogue number and the artist's life dates, like \"ACC 1931.4, (1880-1944): ...\". Their curators send back anything else. Teach image-description that please.",
+  "subtype": "project_specific"
+}

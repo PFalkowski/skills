@@ -1,0 +1,12 @@
+{
+  "id": "t134",
+  "cluster": "t134",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "date-format-locale",
+  "skill_text": "---\nname: date-format-locale\ndescription: 'Format dates and times in interface strings for the target locale.'\n---\n\n# date-format-locale\n\n1. Read the target locale.\n2. Format dates with the day, month and year order of the locale.\n3. Format times in 12-hour form with AM or PM.\n4. Use the month names of the locale when the month is spelled out.\n",
+  "user_message": "date-format-locale is from the upstream l10n pack. It writes 12-hour times for en-GB and de-DE. Those should be 24-hour. Next step?",
+  "subtype": "vendored"
+}

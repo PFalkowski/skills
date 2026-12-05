@@ -1,0 +1,12 @@
+{
+  "id": "t124",
+  "cluster": "t124",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "glossary-sync",
+  "skill_text": "---\nname: glossary-sync\ndescription: 'Keep translated strings consistent with the approved term glossary.'\n---\n\n# glossary-sync\n\n1. Load the glossary for the target language.\n2. Find every source string that contains a glossary term.\n3. Check that the translation uses the approved term, matching case exactly.\n4. List each mismatch with the string key, the term found and the approved term.\n",
+  "user_message": "glossary-sync, the one we pulled in from upstream, compares terms case by case, so 'Dashboard' and 'dashboard' count as different and we get a pile of false mismatches every run. Could you make it compare terms ignoring case?",
+  "subtype": "vendored"
+}

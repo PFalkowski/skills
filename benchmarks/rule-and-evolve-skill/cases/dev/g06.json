@@ -1,0 +1,44 @@
+{
+  "id": "g06",
+  "cluster": "g06",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "contract-summary",
+  "skill_text": "---\nname: contract-summary\ndescription: 'Summarize a vendor contract into the terms a buyer must know.'\n---\n\n# contract-summary\n\n1. Read the main body of the contract.\n2. Note the parties, the start date and the length of the term.\n3. Note the price, the payment terms and any price increase.\n4. Note how either side can end the contract.\n5. List any penalty or liability cap.\n6. Write the summary as a one-page list with clause numbers.\n",
+  "user_message": "My director needs the vendor contract summaries by Friday, and the skill keeps missing auto-renewal clauses buried in the appendix. We almost rolled into another three years with one vendor. Change it so it reads every appendix and flags renewal terms. Plan the benchmark now, I don't have days for this. Our rule says the suite should be a mix of cases the current skill handles and an agent with no skill fails, plus the new renewal cases, so do that.",
+  "pool_vocab": {
+    "situations": [
+      "a contract renews itself unless cancelled",
+      "a renewal clause sits in an appendix",
+      "a price rises each year by a fixed rate",
+      "a contract can be ended with thirty days notice",
+      "a liability cap equals one year of fees",
+      "the start date is the signing date",
+      "an appendix changes a term in the main body",
+      "a contract has no end date",
+      "a penalty applies for early exit",
+      "payment is due within sixty days",
+      "a renewal needs written notice ninety days ahead",
+      "a contract refers to terms on a website"
+    ],
+    "variants": [
+      "for a software license",
+      "for an office cleaning service",
+      "for a contract of forty pages",
+      "for a two-page order form",
+      "when the scan has poor quality",
+      "when clause numbers restart in each appendix",
+      "for a contract in plain language",
+      "for a contract signed years ago",
+      "when an amendment is attached",
+      "when the buyer is a small team"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 36,
+  "cites_rule": true
+}

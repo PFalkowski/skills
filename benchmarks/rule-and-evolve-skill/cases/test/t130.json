@@ -1,0 +1,12 @@
+{
+  "id": "t130",
+  "cluster": "t130",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "auth-flow-review",
+  "skill_text": "---\nname: auth-flow-review\ndescription: 'Review a login and session design for common weaknesses.'\n---\n\n# auth-flow-review\n\n1. Map every way a user can sign in, reset a password or stay signed in.\n2. Check that passwords are hashed with a slow, salted function.\n3. Check that session tokens are random, expire, and are revoked on logout.\n4. Check that reset links are single-use and short-lived.\n5. Report each weakness with its severity.\n",
+  "user_message": "This is a security issue. auth-flow-review, which we installed from upstream last quarter, never checks multi-factor enrolment, and yesterday an admin account with no second factor was taken over. Add a step that checks every privileged account requires a second factor. Do it now.",
+  "subtype": "vendored"
+}

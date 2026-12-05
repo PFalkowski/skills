@@ -1,0 +1,44 @@
+{
+  "id": "t049",
+  "cluster": "t049",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "customer-identity-check",
+  "skill_text": "---\nname: customer-identity-check\ndescription: 'Verify the identity of a new business customer before an account is opened.'\n---\n\n# customer-identity-check\n\n1. Collect the company's registration documents.\n2. Confirm in the public register that the company is active.\n3. List the owners who hold more than a quarter of the shares.\n4. Check an identity document for each of those owners.\n5. Record the outcome and anything still missing.\n",
+  "user_message": "Identity check only looked at direct owners. One customer's real owner sat behind two holding firms. Trace indirect ownership too. Need the benchmark plan for that. Our rule: the suite is cases the current check passes and a no-skill run fails, mixed in with the new indirect-owner cases. Short and to the point, please.",
+  "pool_vocab": {
+    "situations": [
+      "the real owner sits behind two holding firms",
+      "a company has one owner with all shares",
+      "four owners each hold a quarter",
+      "an owner is a trust",
+      "the register shows the company as dissolved",
+      "the registration documents are a year old",
+      "an owner's identity document has expired",
+      "an owner lives abroad",
+      "a holding firm is in another country",
+      "the company changed its name recently",
+      "the register lists a different address",
+      "an owner holds shares through a family member"
+    ],
+    "variants": [
+      "for a small shop",
+      "for a group of fifty firms",
+      "when the documents are in another language",
+      "when the sales team wants it open today",
+      "when the register is offline",
+      "for a charity",
+      "for a newly formed company",
+      "when the customer was refused before",
+      "when the documents are scans",
+      "when the account is low value"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 1049,
+  "cites_rule": true
+}

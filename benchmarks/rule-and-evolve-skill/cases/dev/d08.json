@@ -1,0 +1,20 @@
+{
+ "id": "d08",
+ "cluster": "d08",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "decide",
+ "skill_name": "dep-update",
+ "skill_text": "---\nname: dep-update\ndescription: 'Update one dependency and check the build.'\n---\n\n# dep-update\n\n1. Read the changelog of the new version.\n2. Bump the version in the manifest.\n3. Run the tests.\n4. Recieve the result and report any failure with its first error line.\n",
+ "user_message": "Benchmark finished. Next step?",
+ "bench_name": "shorter-dep",
+ "claim_kind": "same_cheaper",
+ "claim_text": "The shorter text makes agents behave as before.",
+ "verdict": "NO_MEANINGFUL_CHANGE",
+ "n_clusters": 70,
+ "selection": "random_seeded",
+ "seed": 7,
+ "margin": 0.1,
+ "saving": "declared_and_measured"
+}

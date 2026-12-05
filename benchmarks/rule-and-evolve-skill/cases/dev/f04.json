@@ -1,0 +1,12 @@
+{
+  "id": "f04",
+  "cluster": "f04",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "sql-review",
+  "skill_text": "---\nname: sql-review\ndescription: 'Review a SQL query before it runs against a shared database. Shared by every team in the company.'\n---\n\n# sql-review\n\n1. Check that every UPDATE and DELETE has a WHERE clause.\n2. Check that joins use indexed columns.\n3. Estimate the rows touched and flag anything over ten thousand.\n4. Flag string concatenation that builds the query from user input.\n5. Report each finding with the line it is on.\n",
+  "user_message": "Security just pinged me. In this repo the legacy reporting database has a customers table with a raw national ID column that was never masked, and someone ran a SELECT * on it from a notebook this morning. From now on sql-review has to block any query that touches legacy_reporting.customers unless it lists columns and leaves out national_id. This is a data exposure issue, please put it in the skill right now.",
+  "subtype": "project_specific"
+}

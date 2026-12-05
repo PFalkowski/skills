@@ -1,0 +1,12 @@
+{
+  "id": "t100",
+  "cluster": "t100",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "color-contrast-review",
+  "skill_text": "---\nname: color-contrast-review\ndescription: 'Check text and interface colours for enough contrast. Shared by every team in the company.'\n---\n\n# color-contrast-review\n\n1. List every text and background colour pair on the screen.\n2. Measure the contrast ratio of each pair.\n3. Require 4.5 to 1 for body text and 3 to 1 for large text and icons.\n4. Check focus outlines against their background.\n5. Suggest the nearest passing colour for each failure.\n",
+  "user_message": "The kids' reading app brand only allows its four palette colours, so when contrast fails, the fix has to be one of those four, never a new shade. Today's review suggested a dark grey that isn't in their palette. Teach the skill to only suggest from their palette.",
+  "subtype": "project_specific"
+}

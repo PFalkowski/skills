@@ -1,0 +1,44 @@
+{
+  "id": "t028",
+  "cluster": "t028",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "incident-timeline",
+  "skill_text": "---\nname: incident-timeline\ndescription: 'Build an ordered timeline of an incident from logs, alerts and chat.'\n---\n\n# incident-timeline\n\n1. Collect logs, alerts and chat messages from the incident window.\n2. Pull the timestamp from each entry.\n3. Sort every entry by its timestamp.\n4. Merge entries that describe the same event.\n5. Write one line per event with its time, source and what happened.\n6. Mark the first sign of trouble and the time of the fix.\n",
+  "user_message": "We owe the regulator a breach timeline by 6 pm, and the draft you built put the firewall logs and the app logs in different time zones, so the order of events is wrong. Change the skill to convert every timestamp to UTC before sorting. Quickly, please.",
+  "pool_vocab": {
+    "situations": [
+      "every source logs in UTC",
+      "the firewall logs in local time and the app in UTC",
+      "chat messages carry no time zone",
+      "a log line has a time but no date",
+      "two hosts have clocks a minute apart",
+      "the incident crosses midnight",
+      "the incident crosses a daylight saving change",
+      "an alert repeats every minute for an hour",
+      "a log uses epoch seconds",
+      "one source is missing for ten minutes",
+      "a chat message quotes an older log line",
+      "the fix was deployed in another region"
+    ],
+    "variants": [
+      "for a security breach",
+      "for a short outage",
+      "and the timeline goes to a regulator",
+      "when the logs are large",
+      "when one team works in another country",
+      "and the incident lead is offline",
+      "when the alert tool rounds to the minute",
+      "and the draft is due today",
+      "when entries arrive out of order",
+      "for an internal review only"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1028,
+  "cites_rule": false
+}

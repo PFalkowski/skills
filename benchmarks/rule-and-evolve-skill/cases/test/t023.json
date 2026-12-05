@@ -1,0 +1,44 @@
+{
+  "id": "t023",
+  "cluster": "t023",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "etl-backfill",
+  "skill_text": "---\nname: etl-backfill\ndescription: 'Rerun a data pipeline over a past date range to fill gaps or fix bad loads.'\n---\n\n# etl-backfill\n\n1. Confirm the date range and the target table with the requester.\n2. Check that source data exists for every day in the range.\n3. Run the pipeline once per day, oldest day first.\n4. Append each day's output to the target table.\n5. Compare row counts against the source for each day.\n6. Post a summary with the days loaded and any gaps.\n",
+  "user_message": "The backfill you ran for March doubled every row from the 3rd to the 5th, because it appended to partitions that already had data. Please change the skill so a backfill replaces each target partition instead of adding to it. When you pick the test cases, go for the ones that show the change, the partitions that are already loaded.",
+  "pool_vocab": {
+    "situations": [
+      "a backfill covers one day",
+      "a backfill covers a full quarter",
+      "the target partition is already full",
+      "the target partition is half loaded",
+      "the source is missing one day",
+      "the target table has no partitions",
+      "one day's source file arrived twice",
+      "the pipeline changed its schema partway through the range",
+      "a report reads the table during the run",
+      "the range crosses a daylight saving change",
+      "the target table is a view",
+      "a late file lands during the run"
+    ],
+    "variants": [
+      "and the requester is offline",
+      "on a shared warehouse",
+      "when query quotas are tight",
+      "with a dry-run flag available",
+      "when row counts are approximate",
+      "and the job must finish by morning",
+      "when the table is clustered by customer",
+      "in a test project",
+      "when days run in parallel",
+      "and old rows must be kept for audit"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1023,
+  "cites_rule": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t122",
+  "cluster": "t122",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "threat-model-checklist",
+  "skill_text": "---\nname: threat-model-checklist\ndescription: 'Walk a team through a threat model of one system and record the result.'\n---\n\n# threat-model-checklist\n\n1. Draw the data flow: users, services, stores, and the trust boundaries between them.\n2. For each element, list spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege threats.\n3. Rate each threat by likelihood and impact.\n4. Name a mitigation or an accepted risk for each threat.\n5. Record open questions for the system owners.\n\n(Vendored from the upstream security-skills collection. Do not edit here; send changes upstream.)\n",
+  "user_message": "Security review with the auditors tomorrow morning. threat-model-checklist has nothing about third-party packages. Add a step that asks where each dependency comes from and who can publish new versions of it. We cannot walk in there with a checklist that ignores the supply chain.",
+  "subtype": "vendored"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t146",
+  "cluster": "t146",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "subtitle-qc",
+  "skill_text": "---\nname: subtitle-qc\ndescription: 'Check a finished subtitle file before delivery.'\n---\n\n# subtitle-qc\n\n1. Check that no cue has more than two lines.\n2. Check that reading speed stays under 17 characters per second.\n3. Check for spelling errors.\n4. Check that no cue overlaps the next.\n5. Report every failure by cue number.\n",
+  "user_message": "Delivery is in two hours. This one client wants three-line subtitles on their film, for this delivery only, because it plays on a small screen in a gallery. Let three-line cues pass for this file. Everything else stays exactly as the skill says.",
+  "subtype": "task_specific"
+}

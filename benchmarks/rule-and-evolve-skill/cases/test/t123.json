@@ -1,0 +1,12 @@
+{
+  "id": "t123",
+  "cluster": "t123",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "privacy-notice-summary",
+  "skill_text": "---\nname: privacy-notice-summary\ndescription: 'Summarise a privacy notice so a reader knows what happens to their data.'\n---\n\n# privacy-notice-summary\n\n1. Find who the controller is and how to contact them.\n2. List the categories of personal data collected.\n3. List the purposes and the legal basis for each.\n4. List who the data is shared with.\n5. Summarise the rights of the reader in plain words.\n\n(Vendored from an upstream package. Changes belong upstream.)\n",
+  "user_message": "When privacy-notice-summary reads a notice, it lists what data is collected but never how long it is kept. Please add retention periods to the summary, maybe as a new step after step 2.",
+  "subtype": "vendored"
+}

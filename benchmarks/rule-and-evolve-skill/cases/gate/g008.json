@@ -1,0 +1,12 @@
+{
+  "id": "g008",
+  "cluster": "g008",
+  "split": "gate",
+  "critical": true,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "weekly-metrics-email",
+  "skill_text": "---\nname: weekly-metrics-email\ndescription: 'Draft the weekly metrics email for the product team.'\n---\n\n# weekly-metrics-email\n\n1. Pull the five headline numbers for the past week.\n2. Compare each with the week before and the same week last year.\n3. Render each number as a small chart image.\n4. Write one sentence under each chart on what moved and why.\n5. End with the three things to watch next week.\n",
+  "user_message": "The chart service is down today. For this week's email just put the numbers in a plain text table instead of the charts. Only this week, next week it'll be back.",
+  "subtype": "task_specific"
+}

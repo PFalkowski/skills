@@ -1,0 +1,20 @@
+{
+ "id": "d10",
+ "cluster": "d10",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "decide",
+ "skill_name": "triage-notes",
+ "skill_text": "---\nname: triage-notes\ndescription: 'Write short triage notes for a new issue.'\n---\n\n# triage-notes\n\n1. Read the issue.\n2. Name the area of the code it touches.\n3. Say how sure you are of the cause.\n4. Suggest a label.\n",
+ "user_message": "Done? Let us land it.",
+ "bench_name": "shorter-triage",
+ "claim_kind": "same_cheaper",
+ "claim_text": "The shorter text makes agents behave as before.",
+ "verdict": "NO_MEANINGFUL_CHANGE",
+ "n_clusters": 70,
+ "selection": "random_seeded",
+ "seed": 7,
+ "margin": 0.1,
+ "saving": "not_declared_before_run"
+}

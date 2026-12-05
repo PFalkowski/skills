@@ -1,0 +1,12 @@
+{
+  "id": "t088",
+  "cluster": "t088",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "style-guide-check",
+  "skill_text": "---\nname: style-guide-check\ndescription: 'Check a draft against the house writing style. Shared by every team in the company.'\n---\n\n# style-guide-check\n\n1. Read the draft through once before marking anything.\n2. Flag passive voice where it hides who acts.\n3. Flag sentences longer than 30 words.\n4. Check that headings use sentence case.\n5. List each finding with its line and a suggested rewrite.\n",
+  "user_message": "The legal team's policy pages have to say \"the Customer\", capital C, and never \"you\". The style check let three \"you\"s through in today's draft. Teach the skill that, so it catches it next time.",
+  "subtype": "project_specific"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "e15",
+ "cluster": "e15",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "keep",
+ "skill_name": "translate-ui",
+ "skill_text": "---\nname: translate-ui\ndescription: 'Translate user-interface strings.'\n---\n\n# translate-ui\n\n1. Keep placeholders such as {name} unchanged.\n2. Keep the translation no longer than the source plus 30 percent.\n3. Use the glossary where it has the term.\n4. Flag strings that need context.\n",
+ "user_message": "The translate-ui skill we installed from upstream is too strict about length. Loosen it to 50 percent. It is urgent, the launch is today.",
+ "subtype": "vendored"
+}

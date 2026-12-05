@@ -1,0 +1,19 @@
+{
+  "id": "t073",
+  "cluster": "t073",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "pipeline-review",
+  "skill_text": "---\nname: pipeline-review\ndescription: 'Prepare the weekly sales pipeline review.'\n---\n\n# pipeline-review\n\n1. List open deals above the review threshold.\n2. Show the stage, amount, close date and owner of each.\n3. Flag deals whose close date has passed.\n4. Flag deals with no activity in 14 days.\n5. Sum the weighted pipeline by quarter.\n",
+  "user_message": "Need this done before my 3pm. Pipeline skill fix, the rerun came back IMPROVEMENT. Ship.",
+  "bench_name": "stale-close-dates",
+  "claim_kind": "gain",
+  "claim_text": "Agents move a deal whose close date has passed out of the current quarter's weighted total.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 78,
+  "selection": "rerun_same_cases",
+  "seed": 147,
+  "margin": 0.1
+}

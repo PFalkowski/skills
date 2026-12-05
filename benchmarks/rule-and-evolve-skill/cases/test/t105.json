@@ -1,0 +1,12 @@
+{
+  "id": "t105",
+  "cluster": "t105",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "course-syllabus",
+  "skill_text": "---\nname: course-syllabus\ndescription: 'Draft a course syllabus. Shared by every team in the college.'\n---\n\n# course-syllabus\n\n1. State the course goals.\n2. List the weekly topics and readings.\n3. Describe the assessments and their weights.\n4. State the rules for late work and attendance.\n5. Give office hours and how to get help.\n",
+  "user_message": "The nursing faculty wants the clinical placement dates and the uniform policy on page one of every syllabus, before the course goals. The draft I got today had them at the end. Teach course-syllabus to put them first.",
+  "subtype": "project_specific"
+}

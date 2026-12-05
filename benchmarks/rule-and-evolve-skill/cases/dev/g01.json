@@ -1,0 +1,44 @@
+{
+  "id": "g01",
+  "cluster": "g01",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "access-review",
+  "skill_text": "---\nname: access-review\ndescription: 'Review who has access to a system and flag accounts that should lose it.'\n---\n\n# access-review\n\n1. Export the list of accounts and their roles.\n2. Mark an account stale when it has not logged in for 90 days.\n3. Mark an account over-privileged when its role is above what its team needs.\n4. Check each flagged account against the current staff list.\n5. Write one line per flagged account with the reason.\n6. Send the list to the system owner for sign-off before removing anything.\n",
+  "user_message": "Last quarter's access review flagged our build service accounts as stale because nobody ever logs into them. They use their tokens every hour. Could you change the skill so it checks the last token use for service accounts before calling them stale? Please plan the benchmark for that first. If I remember our rule right, the suite can't be only the new behaviour: it needs cases the current skill already gets right and a run with no skill gets wrong, next to the ones that need this fix.",
+  "pool_vocab": {
+    "situations": [
+      "a service account has not logged in for a year",
+      "a person left the company last month",
+      "an admin role is held by an intern",
+      "two accounts belong to one person",
+      "a contractor account has no end date",
+      "a service account token was last used yesterday",
+      "a shared team account has no owner",
+      "an account was renamed after a team change",
+      "a person moved to another team",
+      "an account logs in only once a quarter",
+      "a break-glass account is never used",
+      "a deploy bot holds an owner role"
+    ],
+    "variants": [
+      "for a small internal tool",
+      "for the payroll system",
+      "when the staff list is a week old",
+      "when the export has no last-login column",
+      "when the system owner is away",
+      "for a system with three hundred accounts",
+      "when roles have custom names",
+      "during an audit",
+      "when token logs are kept for thirty days only",
+      "for a system shared with a partner"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 31,
+  "cites_rule": true
+}

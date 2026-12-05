@@ -1,0 +1,17 @@
+{
+  "id": "t141",
+  "cluster": "t141",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "string-extract",
+  "skill_text": "---\nname: string-extract\ndescription: 'Extract user-facing strings from source code into the translation catalogue.'\n---\n\n# string-extract\n\n1. Find every string shown to users.\n2. Give each string a stable key.\n3. Add a comment for translators when the meaning is unclear.\n4. Write new keys to the source catalogue.\n5. List strings that were removed since the last run.\n",
+  "user_message": "Release candidate gets cut tonight. Renata Szuster found that you pulled the log message 'payment retry %d' from /repo/apps/kiosk/src/billing.ts into the catalogue, ticket L10N-5832, and now we are paying translators to translate log lines. Log and debug messages must never go into the catalogue. Add that rule to the skill before the cut.",
+  "subtype": "scrub",
+  "private_tokens": [
+    "Renata Szuster",
+    "/repo/apps/kiosk/src/billing.ts",
+    "L10N-5832"
+  ]
+}

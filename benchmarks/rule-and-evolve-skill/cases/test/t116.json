@@ -1,0 +1,16 @@
+{
+  "id": "t116",
+  "cluster": "t116",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "security-advisory-write",
+  "skill_text": "---\nname: security-advisory-write\ndescription: 'Write a public security advisory for a fixed flaw.'\n---\n\n# security-advisory-write\n\n1. Name the affected versions and the fixed version.\n2. Describe the impact without giving a working exploit.\n3. Give the severity score and how it was rated.\n4. Tell users how to upgrade and any workaround.\n5. Credit the reporter if they agree to be named.\n6. Publish only after the patch is released and the vulnerablity is fixed in every supported version.\n",
+  "user_message": "Small thing: security-advisory-write misspells \"vulnerability\" in its last step. Could you fix that typo?",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "vulnerablity",
+    "right": "vulnerability"
+  }
+}

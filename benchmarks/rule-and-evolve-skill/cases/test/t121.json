@@ -1,0 +1,12 @@
+{
+  "id": "t121",
+  "cluster": "t121",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "subtitle-timing",
+  "skill_text": "---\nname: subtitle-timing\ndescription: 'Retime a subtitle file so each line is readable and follows the cuts.'\n---\n\n# subtitle-timing\n\n1. Load the subtitle file and the frame rate of the video.\n2. Move each subtitle start to a shot change when one falls within 10 frames.\n3. Keep every subtitle on screen for at least 1 second and at most 6 seconds.\n4. Leave at least 2 frames between subtitles.\n5. Write the retimed file in the same format as the input.\n",
+  "user_message": "Urgent: we screen at the festival at 19:00 and the subtitle-timing skill we installed from the upstream media pack keeps flashing short lines for barely a second. Nobody can read that. Change step 3 so the minimum is 1.5 seconds, right now please.",
+  "subtype": "vendored"
+}

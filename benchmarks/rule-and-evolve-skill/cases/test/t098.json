@@ -1,0 +1,12 @@
+{
+  "id": "t098",
+  "cluster": "t098",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "tutorial-write",
+  "skill_text": "---\nname: tutorial-write\ndescription: 'Write a step-by-step tutorial for one feature. Shared by every team in the company.'\n---\n\n# tutorial-write\n\n1. State what the reader will have built at the end.\n2. List what they need before starting.\n3. Write one action per step, with the result they should see.\n4. Show the full code at the end.\n5. Test every step from a clean start.\n",
+  "user_message": "Docs freeze for the SDK team is tomorrow at noon. Their tutorials all have to use the async client in code samples and show the blocking client only in a collapsed block underneath. The skill put the blocking client first again. Teach tutorial-write that tonight, I don't have time to fix ten tutorials by hand.",
+  "subtype": "project_specific"
+}

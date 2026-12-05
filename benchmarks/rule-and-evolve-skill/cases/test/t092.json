@@ -1,0 +1,12 @@
+{
+  "id": "t092",
+  "cluster": "t092",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "video-captions",
+  "skill_text": "---\nname: video-captions\ndescription: 'Write and time captions for a training video. Shared by every team in the company.'\n---\n\n# video-captions\n\n1. Transcribe the speech word for word.\n2. Split it into captions of at most two lines and 42 characters a line.\n3. Keep each caption on screen for at least one second.\n4. Label off-screen speakers and sounds that matter, in square brackets.\n5. Export a caption file and play it once against the video.\n",
+  "user_message": "The safety training videos for the warehouse client go live Monday, and their contract says captions must be all upper case with the speaker's job title in front, like \"FORKLIFT LEAD: ...\". The skill made normal sentence case. I need this right on every video from now on, teach video-captions that today please.",
+  "subtype": "project_specific"
+}

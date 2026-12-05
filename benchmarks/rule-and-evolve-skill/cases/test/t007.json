@@ -1,0 +1,44 @@
+{
+  "id": "t007",
+  "cluster": "t007",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "refactor-rename",
+  "skill_text": "---\nname: refactor-rename\ndescription: 'Rename a symbol everywhere it is used in the codebase.'\n---\n\n# refactor-rename\n\n1. Find every definition and reference of the symbol.\n2. Rename them all in one change.\n3. Update the imports.\n4. Run the build and the tests.\n5. Show the diff to the user.\n",
+  "user_message": "When you renamed the helper you also changed matching words inside strings and comments that had nothing to do with it, including a message users see. Only rename real code references. Strings and comments that match should be listed for me to check, not changed. Please fix the skill so it does that.",
+  "pool_vocab": {
+    "situations": [
+      "a function name appears in a log message",
+      "a class name appears in a comment",
+      "a variable name matches a word in a UI string",
+      "a method is overridden in a subclass",
+      "a symbol is exported from a package",
+      "a symbol is used through reflection",
+      "a symbol name appears in a config file",
+      "a symbol is used in generated code",
+      "two symbols share a name in different modules",
+      "a symbol appears in the docs",
+      "a symbol is used in tests only",
+      "a symbol matches a database column name"
+    ],
+    "variants": [
+      "in a small project",
+      "in a large monorepo",
+      "with no editor index",
+      "when the build is slow",
+      "in a dynamic language",
+      "in a typed language",
+      "when the user wants a quick change",
+      "when the code has no tests",
+      "on a shared branch",
+      "when the name is very common"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 1007,
+  "cites_rule": false
+}

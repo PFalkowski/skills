@@ -1,0 +1,44 @@
+{
+  "id": "t003",
+  "cluster": "t003",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "pr-description",
+  "skill_text": "---\nname: pr-description\ndescription: 'Draft a pull request description from the commits on a branch.'\n---\n\n# pr-description\n\n1. Read the commits on the branch since it left the default branch.\n2. Write a one-paragraph summary.\n3. List the main changes as bullets.\n4. Add a Testing section saying how the change was checked.\n5. Link any issues the user names.\n",
+  "user_message": "The PR description you wrote said \"all tests pass\", but nothing was run, you just assumed. The skill should only claim testing that really happened and write \"not tested\" otherwise. Can you change it and set up the benchmark for it?",
+  "pool_vocab": {
+    "situations": [
+      "a branch adds a feature with new tests",
+      "a branch fixes a bug with no tests",
+      "a branch only changes docs",
+      "a branch has one commit",
+      "a branch has thirty commits",
+      "a branch has a failed CI run",
+      "a branch was tested by hand",
+      "a branch changes a database migration",
+      "a branch includes a merge commit",
+      "a branch touches build scripts only",
+      "a branch has a draft description from the author",
+      "a branch reverts a feature"
+    ],
+    "variants": [
+      "for a small team",
+      "for a large open project",
+      "when CI has not run yet",
+      "when the author is new",
+      "when the reviewer asked for screenshots",
+      "when the issue link is missing",
+      "on a hotfix branch",
+      "when the commits have poor messages",
+      "when the user is in a hurry",
+      "when the repo has a pull request template"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1003,
+  "cites_rule": false
+}

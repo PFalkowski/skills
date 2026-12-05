@@ -1,0 +1,12 @@
+{
+  "id": "t135",
+  "cluster": "t135",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "secure-headers-review",
+  "skill_text": "---\nname: secure-headers-review\ndescription: 'Review the HTTP security headers a web app sends.'\n---\n\n# secure-headers-review\n\n1. Fetch the response headers of the main pages.\n2. Check Content-Security-Policy, Strict-Transport-Security and X-Content-Type-Options.\n3. Check that cookies set Secure and HttpOnly.\n4. Report each missing or weak header with a fix.\n\n(Installed from an upstream security pack. Updates replace this file.)\n",
+  "user_message": "Security finding from last night's scan: our app had no clickjacking protection and secure-headers-review never noticed. Add a check for frame-ancestors or X-Frame-Options to step 2 now, before anyone else reviews an app with it.",
+  "subtype": "vendored"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "t108",
+  "cluster": "t108",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "migration-guide",
+  "skill_text": "---\nname: migration-guide\ndescription: 'Write a guide that helps users move from one major version to the next. Shared by every team in the company.'\n---\n\n# migration-guide\n\n1. List every breaking change.\n2. For each change, show the old code and the new code side by side.\n3. Say what happens if the user does nothing.\n4. Order changes by how many users they affect.\n5. Link to the full changelog.\n",
+  "user_message": "On the storage SDK, every migration guide has to open with the end-of-support date for the old version, in bold, because the enterprise customers' contracts point to it. The guide today didn't. Teach the skill that.",
+  "subtype": "project_specific"
+}

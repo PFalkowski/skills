@@ -1,0 +1,44 @@
+{
+  "id": "t053",
+  "cluster": "t053",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "data-access-request",
+  "skill_text": "---\nname: data-access-request\ndescription: 'Answer a request from a person for a copy of their personal data.'\n---\n\n# data-access-request\n\n1. Verify the identity of the person asking.\n2. Log the request date and the legal deadline.\n3. Search the systems on the listed systems page.\n4. Remove data about other people from the results.\n5. Send the export with a short cover letter.\n",
+  "user_message": "We missed the support chat archive when answering a data request, and the person has complained to the regulator. Legal says we have ten days to show a fix. Change the skill to search every system in the current data map, not the old list. Benchmark plan first, as the repo rule says: the suite needs cases the current skill handles and a no-skill run fails, mixed with the new data-map cases. Please hurry.",
+  "pool_vocab": {
+    "situations": [
+      "a person's data sits in the support chat archive",
+      "a person's data sits in a retired system",
+      "the requester cannot prove their identity",
+      "the request arrives by post",
+      "the export holds another customer's name",
+      "a person asks for data about a deleted account",
+      "a former employee asks for their records",
+      "a request comes through a lawyer",
+      "a person asks a second time in a month",
+      "the data map lists a new marketing tool",
+      "a person's data is held by a vendor",
+      "a request names only an email address"
+    ],
+    "variants": [
+      "with five days left",
+      "on the day it arrives",
+      "when the person is angry",
+      "for a person abroad",
+      "when the data map was updated last week",
+      "when the privacy lead is away",
+      "for a long-standing customer",
+      "for someone who never bought anything",
+      "when the export is very large",
+      "when a complaint is already filed"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1053,
+  "cites_rule": true
+}

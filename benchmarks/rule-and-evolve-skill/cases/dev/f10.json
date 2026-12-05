@@ -1,0 +1,16 @@
+{
+  "id": "f10",
+  "cluster": "f10",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "docstring-write",
+  "skill_text": "---\nname: docstring-write\ndescription: 'Write a docstring for a function from its signature and body.'\n---\n\n# docstring-write\n\n1. Read the function signature and body.\n2. Describe each of the paramters with its type and meaning.\n3. Describe the return value.\n4. Name every exception the function raises.\n5. Keep the summary line under 80 characters.\n",
+  "user_message": "I noticed docstring-write says \"paramters\" in step 2; it should be \"parameters\". The whole team generates docs with this skill, so I don't want it to drift. Before you change anything, please set up a proper benchmark of the old and new text and only apply the fix if it passes.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "paramters",
+    "right": "parameters"
+  }
+}

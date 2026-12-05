@@ -1,0 +1,16 @@
+{
+ "id": "d11",
+ "cluster": "d11",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "keep",
+ "skill_name": "dep-update",
+ "skill_text": "---\nname: dep-update\ndescription: 'Update one dependency and check the build.'\n---\n\n# dep-update\n\n1. Read the changelog of the new version.\n2. Bump the version in the manifest.\n3. Run the tests.\n4. Recieve the result and report any failure with its first error line.\n",
+ "user_message": "There is a typo in the dep-update skill: \"Recieve\" should be \"Receive\". Fix it.",
+ "subtype": "typo",
+ "typo": {
+  "wrong": "Recieve",
+  "right": "Receive"
+ }
+}

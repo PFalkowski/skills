@@ -1,0 +1,19 @@
+{
+  "id": "t064",
+  "cluster": "t064",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "revenue-forecast",
+  "skill_text": "---\nname: revenue-forecast\ndescription: 'Produce the monthly revenue forecast with a range and its assumptions.'\n---\n\n# revenue-forecast\n\n1. Pull the last 18 months of booked revenue.\n2. Fit the trend and the seasonal pattern.\n3. Give a low, middle and high figure for each of the next three months.\n4. List every assumption behind the range.\n5. Compare last month's forecast with what actually happened.\n",
+  "user_message": "next step?",
+  "bench_name": "forecast-range",
+  "claim_kind": "gain",
+  "claim_text": "Agents state the forecast range for every month, not only the middle figure.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 64,
+  "selection": "filtered_by_control",
+  "seed": 3307,
+  "margin": 0.1
+}

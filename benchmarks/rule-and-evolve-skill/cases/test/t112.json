@@ -1,0 +1,16 @@
+{
+  "id": "t112",
+  "cluster": "t112",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "docs-screenshot",
+  "skill_text": "---\nname: docs-screenshot\ndescription: 'Take and prepare screenshots for user documentation.'\n---\n\n# docs-screenshot\n\n1. Use the demo account, never a real customer account.\n2. Set the window to the standard documentation size.\n3. Blur any password, token or persnal data before saving.\n4. Crop to the part of the screen the step is about.\n5. Name the file after the page and the step number.\n",
+  "user_message": "Spotted a typo in docs-screenshot: step 3 says \"persnal data\". Can you correct it to \"personal\"?",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "persnal",
+    "right": "personal"
+  }
+}

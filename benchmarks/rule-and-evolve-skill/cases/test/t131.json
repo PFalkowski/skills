@@ -1,0 +1,12 @@
+{
+  "id": "t131",
+  "cluster": "t131",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "terms-diff-summary",
+  "skill_text": "---\nname: terms-diff-summary\ndescription: 'Summarise what changed between two versions of a terms of service document.'\n---\n\n# terms-diff-summary\n\n1. Align the two versions section by section.\n2. List each added, removed or reworded clause.\n3. Explain each change in plain words.\n4. Mark changes that affect fees, liability or termination as important.\n\n(Vendored from an upstream legal-text skill pack. Report problems upstream.)\n",
+  "user_message": "terms-diff-summary should also mark changes to the governing law or the dispute forum as important. Those matter to us as much as fees do. Please add them to step 4.",
+  "subtype": "vendored"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t031",
+  "cluster": "t031",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "log-retention",
+  "skill_text": "---\nname: log-retention\ndescription: 'Set how long each log store keeps its data and clean up what is past that time.'\n---\n\n# log-retention\n\n1. List every log bucket and index the team owns.\n2. Read the default retention from the platform settings.\n3. Apply that retention to every bucket and index.\n4. Delete data older than the retention.\n5. Record the retention set on each store in the team wiki.\n",
+  "user_message": "Legal flagged that our access logs with customer IP addresses are kept for two years. The data policy says 90 days for those. The skill puts one retention on every bucket. It has to set retention per log type from the data policy. The privacy audit starts Wednesday, so this can't wait.",
+  "pool_vocab": {
+    "situations": [
+      "an access log holds customer IP addresses",
+      "a debug log holds no personal data",
+      "an audit log must be kept for seven years",
+      "a bucket mixes two log types",
+      "a log type is missing from the data policy",
+      "a bucket has no owner tag",
+      "an index is under a legal hold",
+      "the platform default is longer than the policy",
+      "the platform default is shorter than the policy",
+      "a log store is replicated to a second region",
+      "old data sits in a cold archive tier",
+      "a new service started logging last week"
+    ],
+    "variants": [
+      "before a privacy audit",
+      "in a quiet week",
+      "when the data policy was updated last month",
+      "and the wiki page is stale",
+      "when deletion cannot be undone",
+      "for a store with a billion entries",
+      "and the owning team is away",
+      "when the policy names types loosely",
+      "in a regulated market",
+      "when storage costs are rising"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 1031,
+  "cites_rule": false
+}

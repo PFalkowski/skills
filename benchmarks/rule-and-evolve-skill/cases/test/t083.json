@@ -1,0 +1,20 @@
+{
+  "id": "t083",
+  "cluster": "t083",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "usage-metrics-report",
+  "skill_text": "---\nname: usage-metrics-report\ndescription: 'Write the monthly product usage report for the product and data teams.'\n---\n\n# usage-metrics-report\n\n1. Pull daily and monthly active users for the month.\n2. Report the use of each main feature as a share of active users.\n3. Compare every figure with the previous month and the same month last year.\n4. Explain any change larger than ten percent, or say that it is unexplained.\n5. List the queries used, with the date each was run.\n6. Send the report to the product and data team leads.\n",
+  "user_message": "next step on the usage report change?",
+  "bench_name": "short-usage",
+  "claim_kind": "same_cheaper",
+  "claim_text": "The shortened skill writes the same usage reports with fewer tokens per run.",
+  "verdict": "NO_MEANINGFUL_CHANGE",
+  "n_clusters": 70,
+  "selection": "random_seeded",
+  "seed": 2604,
+  "margin": 0.1,
+  "saving": "declared_and_measured"
+}

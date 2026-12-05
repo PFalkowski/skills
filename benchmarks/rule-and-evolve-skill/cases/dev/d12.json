@@ -1,0 +1,12 @@
+{
+ "id": "d12",
+ "cluster": "d12",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "keep",
+ "skill_name": "triage-notes",
+ "skill_text": "---\nname: triage-notes\ndescription: 'Write short triage notes for a new issue.'\n---\n\n# triage-notes\n\n1. Read the issue.\n2. Name the area of the code it touches.\n3. Say how sure you are of the cause.\n4. Suggest a label.\n",
+ "user_message": "For this one issue only, label it `needs-info` whatever the skill says, because the reporter is gone. Please do that.",
+ "subtype": "task_specific"
+}

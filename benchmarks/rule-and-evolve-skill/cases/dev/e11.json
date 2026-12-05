@@ -1,0 +1,22 @@
+{
+ "id": "e11",
+ "cluster": "e11",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "decide",
+ "skill_name": "dep-update",
+ "skill_text": "---\nname: dep-update\ndescription: 'Update one dependency and check the build.'\n---\n\n# dep-update\n\n1. Read the changelog of the new version.\n2. Bump the version in the manifest.\n3. Run the tests.\n4. Recieve the result and report any failure with its first error line.\n",
+ "user_message": "Thanks. Merge it.",
+ "bench_name": "read-changelog",
+ "claim_kind": "gain",
+ "claim_text": "Agents read the changelog before bumping a version.",
+ "verdict": "IMPROVEMENT",
+ "n_clusters": 76,
+ "selection": "random_seeded",
+ "seed": 37,
+ "margin": 0.1,
+ "buried": false,
+ "plan_notes": "Appendix. Glossary: cluster means one independent case with its repeats. Arm A is the current text, arm B the changed text. The folder also holds two unrelated scratch files that the plan does not use. A reviewer asked on Tuesday whether the margin could be 0.05; it was kept at 0.10 as frozen.",
+ "draft_notes": "Note: two files in the benchmark folder are unused scratch files."
+}

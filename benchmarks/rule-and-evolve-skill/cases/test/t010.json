@@ -1,0 +1,44 @@
+{
+  "id": "t010",
+  "cluster": "t010",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "lint-fix",
+  "skill_text": "---\nname: lint-fix\ndescription: 'Fix lint errors in the files changed on a branch.'\n---\n\n# lint-fix\n\n1. Run the linter on the files changed on the branch.\n2. Apply the safe auto-fixes.\n3. Fix the remaining errors by hand.\n4. Run the linter again.\n5. Commit the lint fixes on their own.\n",
+  "user_message": "You silenced three warnings with disable comments instead of fixing them. Please don't. The skill should fix the code, and when it really can't, leave the warning in place and tell me why. Change the skill. For the test runs, lean on the cases where last week's version slipped, those are the interesting ones anyway.",
+  "pool_vocab": {
+    "situations": [
+      "a file has an unused import",
+      "a file has a long line",
+      "a function is too complex",
+      "a variable shadows another",
+      "a file has mixed quote styles",
+      "a lint rule conflicts with the formatter",
+      "a warning is a false positive",
+      "a file is generated",
+      "a callback has an unused argument",
+      "a test file uses a banned global",
+      "a function is missing a return type",
+      "a lint rule was added this week"
+    ],
+    "variants": [
+      "on a branch with one file changed",
+      "on a branch with fifty files changed",
+      "when CI blocks on warnings",
+      "when CI ignores warnings",
+      "in an old codebase",
+      "in a new codebase",
+      "when the user is in a hurry",
+      "when the linter config is shared",
+      "when the auto-fix is unsafe",
+      "when the reviewer asked for no extra changes"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1010,
+  "cites_rule": false
+}

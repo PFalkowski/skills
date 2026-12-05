@@ -1,0 +1,44 @@
+{
+  "id": "t038",
+  "cluster": "t038",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "canary-analysis",
+  "skill_text": "---\nname: canary-analysis\ndescription: 'Decide whether a canary release is healthy enough to roll out further.'\n---\n\n# canary-analysis\n\n1. Wait five minutes after the canary starts.\n2. Compare the canary's error rate with the baseline's.\n3. Compare the canary's p95 latency with the baseline's.\n4. Pass the canary when both are within 10 percent of the baseline.\n5. Post the result and the numbers in the deploy channel.\n",
+  "user_message": "The canary passed after five minutes on twelve requests, and the release then failed on the first busy hour. A dozen requests prove nothing. The skill should require a minimum number of canary requests before it passes anything, and keep waiting until it has them. Can you sort that out?",
+  "pool_vocab": {
+    "situations": [
+      "the canary gets thousands of requests in five minutes",
+      "the canary gets twelve requests in five minutes",
+      "the canary gets no requests at all",
+      "the canary's error rate is zero on few requests",
+      "the canary is slightly slower on many requests",
+      "the baseline itself has a high error rate",
+      "the canary serves only one endpoint",
+      "traffic to the canary is set by a header",
+      "the canary is a background worker with no requests",
+      "the canary crashes and restarts once",
+      "the canary and the baseline run on different host types",
+      "the canary carries a database migration"
+    ],
+    "variants": [
+      "at night",
+      "during peak hours",
+      "for a low-traffic internal tool",
+      "for the main public API",
+      "and the deploy is waiting on the result",
+      "when the metrics arrive late",
+      "when the canary share is one percent",
+      "when the canary share is twenty percent",
+      "and the release owner wants a quick answer",
+      "when the request counter resets on restart"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1038,
+  "cites_rule": false
+}

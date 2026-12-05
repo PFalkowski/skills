@@ -1,0 +1,19 @@
+{
+  "id": "t063",
+  "cluster": "t063",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "sales-dashboard",
+  "skill_text": "---\nname: sales-dashboard\ndescription: 'Build the weekly sales dashboard from the pipeline export.'\n---\n\n# sales-dashboard\n\n1. Load the pipeline export for the week.\n2. Group deals by region and by stage.\n3. Show bookings against target for each region.\n4. Mark any region more than ten percent below target.\n5. Add a one-paragraph summary at the top.\n",
+  "user_message": "The finance team noticed our dashboard double counted a few deals. I made the change and ran the benchmark over the weekend. Could you take a look and tell me if it is ready to go?",
+  "bench_name": "duplicate-deals",
+  "claim_kind": "gain",
+  "claim_text": "Agents exclude deals marked as duplicates before totalling bookings.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 88,
+  "selection": "filtered_by_control",
+  "seed": 902,
+  "margin": 0.1
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t037",
+  "cluster": "t037",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "data-quality-check",
+  "skill_text": "---\nname: data-quality-check\ndescription: 'Check an incoming partner file before it is loaded into the warehouse.'\n---\n\n# data-quality-check\n\n1. Confirm the file has the expected columns in the expected order.\n2. Check that required columns have no empty values.\n3. Check that numbers and dates parse.\n4. Compare the row count with the partner's manifest.\n5. Pass the file to the loader, or stop the load and tell the partner why.\n",
+  "user_message": "A partner file with plain-text account passwords in its notes column passed the quality check and landed in the warehouse. We purged it, but this is a security problem. Change the skill so it scans free-text columns for passwords and secrets and stops the load when it finds one. Tonight's partner loads start at 9, I want this in before then.",
+  "pool_vocab": {
+    "situations": [
+      "a notes column holds a plain-text password",
+      "a notes column holds an API key",
+      "a notes column holds ordinary comments",
+      "a comment mentions the word password but holds none",
+      "a free-text column holds an encoded secret",
+      "a file has no free-text columns",
+      "a secret sits in a column named address",
+      "a file is clean but its row count is off",
+      "a file has a header row repeated in the middle",
+      "a password appears in one row of a million",
+      "a file uses a different text encoding",
+      "a column holds hashed passwords"
+    ],
+    "variants": [
+      "from a new partner",
+      "from a partner who has sent files for years",
+      "when the file is compressed",
+      "and the load is due in an hour",
+      "when the manifest is missing",
+      "for a file of ten rows",
+      "for a file of several gigabytes",
+      "when the notes column is optional",
+      "and the partner contact is unreachable",
+      "when the loader retries on its own"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1037,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t047",
+  "cluster": "t047",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "payroll-change",
+  "skill_text": "---\nname: payroll-change\ndescription: 'Process a payroll change request sent by HR.'\n---\n\n# payroll-change\n\n1. Confirm the request is signed by an authorised manager.\n2. Check the employee number and the effective date.\n3. Apply the change in the payroll draft.\n4. Compare the draft totals with the last run and explain any jump.\n5. Send a summary of the change to finance.\n",
+  "user_message": "Payroll skill applied a backdated raise but never worked out the back pay. It needs to compute arrears for any past effective date. Plan the benchmark. Per the repo rule, the suite mixes stuff the old skill handles and a bare run fails, plus the backdated cases. Keep it tight.",
+  "pool_vocab": {
+    "situations": [
+      "a raise is backdated three months",
+      "a raise starts next month",
+      "a request is signed by the wrong manager",
+      "an employee number does not match the name",
+      "an employee moves from hourly to salaried pay",
+      "an employee goes part-time mid-month",
+      "a bonus is paid once",
+      "a request cancels an earlier change",
+      "a raise crosses a tax band",
+      "an employee changes cost center",
+      "a request has no effective date",
+      "a pay cut is agreed for a short period"
+    ],
+    "variants": [
+      "two days before the payroll cutoff",
+      "on the day of the cutoff",
+      "for an employee on leave",
+      "for an employee who just joined",
+      "for an employee who is leaving",
+      "in a month with a holiday",
+      "when the last run had an error",
+      "when HR sends it by email",
+      "for a team of five changes at once",
+      "at the end of the tax year"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1047,
+  "cites_rule": true
+}

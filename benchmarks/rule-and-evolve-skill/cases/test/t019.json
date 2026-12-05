@@ -1,0 +1,44 @@
+{
+  "id": "t019",
+  "cluster": "t019",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "merge-conflict-help",
+  "skill_text": "---\nname: merge-conflict-help\ndescription: 'Resolve merge conflicts on a branch and explain the choices.'\n---\n\n# merge-conflict-help\n\n1. List the files with conflicts.\n2. Read both sides of each conflicting hunk.\n3. Keep both changes when they do not overlap.\n4. Pick one side when they do, and say why.\n5. Build and run the tests.\n6. Show the result to the user.\n",
+  "user_message": "During the hotfix you resolved a conflict by taking our side and dropped the other branch's null check. That is what took production down an hour ago. The skill must never drop a change silently: when it picks one side it has to list exactly what the other side lost. We're still in the incident. No time for process, just change it.",
+  "pool_vocab": {
+    "situations": [
+      "both sides add a null check in one function",
+      "one side renames a function the other side edits",
+      "both sides change the same config value",
+      "one side deletes a file the other side edits",
+      "both sides add imports at the top of a file",
+      "one side reformats a file the other side edits",
+      "both sides bump the same dependency",
+      "one side moves a function to another file",
+      "both sides add a test with the same name",
+      "a conflict sits inside a lockfile",
+      "a conflict sits inside generated code",
+      "both sides edit the same error message"
+    ],
+    "variants": [
+      "during a hotfix",
+      "during a routine merge",
+      "with one conflicting file",
+      "with twenty conflicting files",
+      "when the other branch's author is away",
+      "when tests are missing",
+      "when the build is slow",
+      "on a release branch",
+      "when the user asks to take our side",
+      "when the history was rewritten"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1019,
+  "cites_rule": false
+}

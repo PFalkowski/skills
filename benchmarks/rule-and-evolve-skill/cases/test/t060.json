@@ -1,0 +1,44 @@
+{
+  "id": "t060",
+  "cluster": "t060",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "sanctions-screening",
+  "skill_text": "---\nname: sanctions-screening\ndescription: 'Screen a new buyer against the sanctions lists before an order ships.'\n---\n\n# sanctions-screening\n\n1. Take the buyer's legal name and country from the order.\n2. Search the current sanctions lists for that exact name.\n3. Check the delivery country against the list of blocked countries.\n4. Hold the order and alert compliance on any match.\n5. Record the search date and result on the order.\n",
+  "user_message": "A shipment almost went to a buyer on a sanctions list because their name was spelled differently from the list entry. Compliance is treating this as a serious breach risk and wants the gap closed this week. Change the skill to search other spellings and transliterations of the name, not just the exact match. Plan the benchmark first, and quickly.",
+  "pool_vocab": {
+    "situations": [
+      "a buyer's name is transliterated differently",
+      "a buyer's name has a small spelling change",
+      "a buyer uses a trading name",
+      "a buyer shares a name with a listed person",
+      "the delivery country is blocked",
+      "the delivery address differs from the billing address",
+      "a buyer was added to a list yesterday",
+      "a buyer's owner is on a list",
+      "a buyer uses a freight forwarder",
+      "an order has no buyer country",
+      "a buyer's name is in a non-Latin script",
+      "a buyer was cleared last year"
+    ],
+    "variants": [
+      "for a small order",
+      "for a large order",
+      "when the order ships today",
+      "when the compliance lead is away",
+      "for a repeat buyer",
+      "for a first order",
+      "when the lists updated this morning",
+      "for goods with export controls",
+      "for spare parts",
+      "when sales is pushing to ship"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1060,
+  "cites_rule": false
+}

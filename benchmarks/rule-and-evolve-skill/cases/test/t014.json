@@ -1,0 +1,44 @@
+{
+  "id": "t014",
+  "cluster": "t014",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "version-bump",
+  "skill_text": "---\nname: version-bump\ndescription: 'Pick the next version number for a release and tag it.'\n---\n\n# version-bump\n\n1. Read the changes since the last tag.\n2. Bump the major version for breaking changes.\n3. Bump the minor version for new features.\n4. Bump the patch version for fixes only.\n5. Write the new version in the version file.\n6. Tag the release.\n",
+  "user_message": "You called a release a patch when it removed a public config option. Two downstream teams broke. Removing anything public is a major bump, every time. My manager wants the skill fixed before the release train leaves at 3pm, so I need this fast.",
+  "pool_vocab": {
+    "situations": [
+      "a release removes a public config option",
+      "a release only fixes bugs",
+      "a release adds a new command",
+      "a release changes a default value",
+      "a release has no changes",
+      "a release renames an exported function",
+      "a release drops an old runtime",
+      "a release fixes a security bug",
+      "a release changes only docs",
+      "a release tightens input validation",
+      "a release adds an optional argument",
+      "a release reverts a breaking change"
+    ],
+    "variants": [
+      "for a version below 1.0",
+      "for a version above 1.0",
+      "when the last tag is missing",
+      "when commits use type prefixes",
+      "when commit messages are vague",
+      "in a monorepo with several packages",
+      "when downstream teams pin versions",
+      "before a release train",
+      "when a pre-release tag exists",
+      "when the changelog was written by hand"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1014,
+  "cites_rule": false
+}

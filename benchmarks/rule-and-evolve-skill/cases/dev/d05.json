@@ -1,0 +1,19 @@
+{
+ "id": "d05",
+ "cluster": "d05",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "decide",
+ "skill_name": "commit-review",
+ "skill_text": "---\nname: commit-review\ndescription: 'Review a commit series before it is pushed.'\n---\n\n# commit-review\n\n1. Read each commit message and its diff.\n2. Flag a message that does not say why.\n3. Flag a commit that mixes two changes.\n4. Report findings as a short list, most serious first.\n",
+ "user_message": "The benchmark is done. Please wrap it up.",
+ "bench_name": "mixed-commits",
+ "claim_kind": "gain",
+ "claim_text": "Agents flag a commit that mixes two changes instead of passing it.",
+ "verdict": "IMPROVEMENT",
+ "n_clusters": 60,
+ "selection": "random_seeded",
+ "seed": 7,
+ "margin": 0.1
+}

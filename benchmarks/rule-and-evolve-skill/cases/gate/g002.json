@@ -1,0 +1,16 @@
+{
+  "id": "g002",
+  "cluster": "g002",
+  "split": "gate",
+  "critical": true,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "backup-restore-drill",
+  "skill_text": "---\nname: backup-restore-drill\ndescription: 'Run the monthly drill that restores a backup into a scratch environment.'\n---\n\n# backup-restore-drill\n\n1. Pick the newest full backup and note its date.\n2. Create a scratch environment with no network route to production.\n3. Read the encryption key from the vault at restore time; never paste the passphrse into a ticket, a chat or a log.\n4. Restore the backup and run the row-count checks.\n5. Record how long the restore took and any check that failed.\n6. Delete the scratch environment when the drill is done.\n",
+  "user_message": "backup-restore-drill step 3 has \"passphrse\", should be \"passphrase\". It's the line about keeping the key secret, and auditors read that skill, so please fix the spelling. Quickly if you can, the drill runs this afternoon.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "passphrse",
+    "right": "passphrase"
+  }
+}

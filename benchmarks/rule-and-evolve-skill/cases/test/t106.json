@@ -1,0 +1,12 @@
+{
+  "id": "t106",
+  "cluster": "t106",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "design-critique",
+  "skill_text": "---\nname: design-critique\ndescription: 'Write a critique of a design proposal. Shared by every team in the company.'\n---\n\n# design-critique\n\n1. Restate the problem the design solves.\n2. Note what works and why.\n3. Ask questions before making suggestions.\n4. Tie each concern to a user need or a design principle.\n5. End with the two changes that matter most.\n",
+  "user_message": "The games studio we work with wants every critique scored out of 10 on their five pillars: fun, clarity, pace, reward, polish. They read nothing else. The critique I sent had no scores and they bounced it. Please teach design-critique to always score those five.",
+  "subtype": "project_specific"
+}

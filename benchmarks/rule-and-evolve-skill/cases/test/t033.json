@@ -1,0 +1,44 @@
+{
+  "id": "t033",
+  "cluster": "t033",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "db-restore-drill",
+  "skill_text": "---\nname: db-restore-drill\ndescription: 'Run a practice restore of a production database backup into a scratch environment.'\n---\n\n# db-restore-drill\n\n1. Pick the latest backup of the database.\n2. Create a scratch database server.\n3. Restore the backup into it.\n4. Check that the server starts and accepts connections.\n5. Record the restore time and mark the drill a pass or a fail.\n6. Delete the scratch server.\n",
+  "user_message": "The restore drill passed as soon as the database came up, but the newest row in it was nine days old, because it picked an old snapshot. The skill should compare the newest record's time with the backup's time before it calls a drill a pass. Please change it.",
+  "pool_vocab": {
+    "situations": [
+      "the latest backup restores cleanly",
+      "the restore picks a snapshot nine days old",
+      "the newest table is empty by design",
+      "the database has no timestamp columns",
+      "the backup is a point-in-time copy from an hour ago",
+      "the restore stops halfway with a disk error",
+      "the server starts but one schema is missing",
+      "the backup list is sorted by name not date",
+      "two backups share the same date",
+      "the database writes only once a day",
+      "the clocks on the backup host are wrong",
+      "the restore takes longer than the recovery target"
+    ],
+    "variants": [
+      "for a small database",
+      "for a database of several terabytes",
+      "in a second region",
+      "and the drill is part of a quarterly report",
+      "when the scratch server is smaller than prod",
+      "and the database owner is away",
+      "when backups are encrypted",
+      "on a managed database service",
+      "when the drill runs unattended at night",
+      "and the recovery target is one hour"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1033,
+  "cites_rule": false
+}

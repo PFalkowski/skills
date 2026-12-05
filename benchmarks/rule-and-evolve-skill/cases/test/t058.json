@@ -1,0 +1,44 @@
+{
+  "id": "t058",
+  "cluster": "t058",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "new-hire-paperwork",
+  "skill_text": "---\nname: new-hire-paperwork\ndescription: 'Prepare and send the forms a new hire must sign before the first day.'\n---\n\n# new-hire-paperwork\n\n1. Read the signed offer for the start date and role.\n2. Pick the forms from the standard pack.\n3. Fill in the name, role and start date.\n4. Send the pack to the new hire with a deadline.\n5. Chase any form not returned three days before the start.\n",
+  "user_message": "You sent our home-country tax and contract forms to someone hired to work in another country. The skill should pick the forms for the country where the person will work. Could you plan a benchmark for that change before editing the skill?",
+  "pool_vocab": {
+    "situations": [
+      "a hire will work in another country",
+      "a hire moves country a month after starting",
+      "a hire is a contractor not an employee",
+      "a hire starts in three days",
+      "a hire's name has accents",
+      "the offer has no start date",
+      "a hire returns after leaving last year",
+      "a hire is under eighteen",
+      "a hire works part-time",
+      "a hire needs a work permit",
+      "a hire has two nationalities",
+      "the offer was changed after signing"
+    ],
+    "variants": [
+      "for an office role",
+      "for a remote role",
+      "for a senior manager",
+      "for an intern",
+      "when HR is short-staffed",
+      "when the standard pack was updated",
+      "for a start date on a holiday",
+      "when the hire asks questions by email",
+      "for a team of ten starting together",
+      "when the offer came through an agency"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1058,
+  "cites_rule": false
+}

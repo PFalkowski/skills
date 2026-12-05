@@ -1,0 +1,12 @@
+{
+  "id": "t148",
+  "cluster": "t148",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "research-digest",
+  "skill_text": "---\nname: research-digest\ndescription: 'Compile a weekly digest of new papers in one research area.'\n---\n\n# research-digest\n\n1. Search the journals on the watch list for papers from the past week.\n2. Keep only peer-reviewed papers.\n3. Write a three-line summary of each.\n4. Order the digest by relevance to the group.\n5. Send the digest on Monday.\n",
+  "user_message": "This week only, put the two preprints from the conference everyone is talking about into the digest, marked clearly as preprints. Next week we go back to peer-reviewed papers only.",
+  "subtype": "task_specific"
+}

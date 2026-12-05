@@ -1,0 +1,20 @@
+{
+  "id": "t075",
+  "cluster": "t075",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "landing-page-copy",
+  "skill_text": "---\nname: landing-page-copy\ndescription: 'Write landing page copy for a new feature or offer.'\n---\n\n# landing-page-copy\n\n1. Read the offer brief and the audience.\n2. Write a headline under ten words.\n3. Write three benefit lines, each tied to a feature.\n4. Add one call to action and one line of social proof.\n5. Check the reading level and remove jargon.\n6. List the claims that need approval.\n",
+  "user_message": "I rewrote the landing page skill to be shorter. The benchmark came back IMPROVEMENT, which is a nice bonus on top of it being leaner. Could you check everything and tell me if it can go in?",
+  "bench_name": "lean-landing",
+  "claim_kind": "same_cheaper",
+  "claim_text": "The rewritten skill writes the same landing pages with shorter runs.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 80,
+  "selection": "random_seeded",
+  "seed": 6604,
+  "margin": 0.1,
+  "saving": "not_declared_before_run"
+}

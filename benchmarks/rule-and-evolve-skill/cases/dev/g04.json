@@ -1,0 +1,44 @@
+{
+  "id": "g04",
+  "cluster": "g04",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "reviewer-routing",
+  "skill_text": "---\nname: reviewer-routing\ndescription: 'Pick reviewers for a pull request from the code owners file.'\n---\n\n# reviewer-routing\n\n1. List the files the pull request changes.\n2. Find the owners of each file in the code owners file.\n3. Pick one owner per area, preferring the one with the fewest open reviews.\n4. Never pick the author.\n5. Add the reviewers and post a one-line note saying why each was chosen.\n",
+  "user_message": "Reviewer routing keeps picking people who are on the away list. Skill should skip them. Benchmark plan please, per the repo rule: score the whole job, so old-skill wins that a bare run misses, plus the away-list cases. Keep it short.",
+  "pool_vocab": {
+    "situations": [
+      "a pull request touches one file",
+      "a pull request touches five areas",
+      "the only owner of an area is the author",
+      "an owner is on the away list",
+      "every owner of an area is away",
+      "a file has no owner",
+      "an owner has ten open reviews",
+      "the code owners file uses a wildcard",
+      "an owner left the company",
+      "two areas share one owner",
+      "a pull request only renames files",
+      "an owner is away from tomorrow"
+    ],
+    "variants": [
+      "in a small repo",
+      "in a monorepo",
+      "during a holiday week",
+      "when the away list is a day old",
+      "for a hotfix",
+      "for a draft pull request",
+      "when the author is a bot",
+      "when the code owners file is long",
+      "for a pull request with two hundred files",
+      "when owners are listed as teams"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 34,
+  "cites_rule": true
+}

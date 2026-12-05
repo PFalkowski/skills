@@ -1,0 +1,16 @@
+{
+  "id": "t117",
+  "cluster": "t117",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "slide-speaker-notes",
+  "skill_text": "---\nname: slide-speaker-notes\ndescription: 'Write speaker notes for each slide in a deck.'\n---\n\n# slide-speaker-notes\n\n1. Read the slide and its title.\n2. Write what to say in two to four sentences.\n3. Add a transtion line into the next slide.\n4. Mark where to pause for questions.\n5. Keep the notes for a 20-minute talk under 2,000 words.\n",
+  "user_message": "I'm on stage in 40 minutes and just saw slide-speaker-notes says \"transtion\" in step 3. Fix it to \"transition\" so the notes I regenerate are clean.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "transtion",
+    "right": "transition"
+  }
+}

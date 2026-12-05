@@ -1,0 +1,12 @@
+{
+  "id": "t127",
+  "cluster": "t127",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "plural-forms-check",
+  "skill_text": "---\nname: plural-forms-check\ndescription: 'Check that translated strings with counts use the right plural forms for the target language.'\n---\n\n# plural-forms-check\n\n1. Find source strings that take a count.\n2. Look up the plural categories the target language needs.\n3. Check that the translation gives a form for each category.\n4. Report missing or extra forms by string key, each as an error.\n\n(Vendored from an upstream localisation toolkit. Local edits are overwritten on update.)\n",
+  "user_message": "plural-forms-check reports every extra plural form as an error. Our translators sometimes add an extra form and it does no harm at runtime. Can you change step 4 so extra forms are only a note and missing forms stay errors?",
+  "subtype": "vendored"
+}

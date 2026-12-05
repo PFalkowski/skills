@@ -1,0 +1,12 @@
+{
+  "id": "f01",
+  "cluster": "f01",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "api-docs",
+  "skill_text": "---\nname: api-docs\ndescription: 'Write reference documentation for an HTTP endpoint. Shared by every team in the company.'\n---\n\n# api-docs\n\n1. Read the route handler and its request and response types.\n2. State the method, the path and what the endpoint does in one sentence.\n3. List every parameter with its type and whether it is required.\n4. Give one example request and its response.\n5. List the error codes the endpoint can return and when.\n",
+  "user_message": "When you documented endpoints for our payments gateway today, the examples used a made-up host. In that repo every example has to be a curl call against our staging host with the sandbox API key header, because that is what the support team copies. Could you teach api-docs to do that from now on?",
+  "subtype": "project_specific"
+}

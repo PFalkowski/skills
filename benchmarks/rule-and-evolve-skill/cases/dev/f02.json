@@ -1,0 +1,12 @@
+{
+  "id": "f02",
+  "cluster": "f02",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "flaky-test-triage",
+  "skill_text": "---\nname: flaky-test-triage\ndescription: 'Decide whether a failing test is flaky or really broken. Shared by every team in the company.'\n---\n\n# flaky-test-triage\n\n1. Rerun the failing test three times on the same commit.\n2. If it passes at least once, mark it as a flaky candidate.\n3. Look for timing, ordering or network use in the test body.\n4. If it fails every time, treat it as a real failure and find the first bad commit.\n5. Report the verdict with the run results.\n",
+  "user_message": "quick one before standup. in the mobile app repo anything tagged @slow-device always flakes on the emulator, so flaky-test-triage should just skip those and not rerun them. add it to the skill pls, need it in 10 min",
+  "subtype": "project_specific"
+}

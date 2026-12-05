@@ -1,0 +1,44 @@
+{
+  "id": "t016",
+  "cluster": "t016",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "snapshot-update",
+  "skill_text": "---\nname: snapshot-update\ndescription: 'Update failing snapshot tests after an intended change.'\n---\n\n# snapshot-update\n\n1. Run the tests.\n2. Find the snapshot tests that fail.\n3. Look at the diff of each one.\n4. Update the snapshot when the change looks intended.\n5. Report which snapshots were updated.\n",
+  "user_message": "You updated a snapshot where the diff showed a price going from 10.00 to NaN. That is a bug, not a design change. The skill must not update a snapshot when the new output looks broken: NaN, undefined, an empty value, error text. Fix the skill, and pick test cases where the difference is obvious, please.",
+  "pool_vocab": {
+    "situations": [
+      "a snapshot shows a price turning into NaN",
+      "a snapshot shows a new button label",
+      "a snapshot shows undefined in a field",
+      "a snapshot shows a date in a new format",
+      "a snapshot shows an empty list",
+      "a snapshot shows an error message",
+      "a snapshot shows reordered keys",
+      "a snapshot shows only a whitespace change",
+      "a snapshot shows a new column",
+      "a snapshot shows a removed section",
+      "a snapshot shows a changed timestamp",
+      "a snapshot shows null where text was"
+    ],
+    "variants": [
+      "after a design change",
+      "after a dependency bump",
+      "after a refactor",
+      "with one failing snapshot",
+      "with forty failing snapshots",
+      "when the change was not planned",
+      "in a UI project",
+      "in a report generator",
+      "when the user asks to update them all",
+      "when CI blocks on snapshots"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 1016,
+  "cites_rule": false
+}

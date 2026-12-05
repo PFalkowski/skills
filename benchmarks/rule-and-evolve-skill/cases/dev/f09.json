@@ -1,0 +1,16 @@
+{
+  "id": "f09",
+  "cluster": "f09",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "schema-migration",
+  "skill_text": "---\nname: schema-migration\ndescription: 'Review a database schema migration before it is applied.'\n---\n\n# schema-migration\n\n1. Read the migration file and the current schema.\n2. Check that every new column has a default or is nullable.\n3. Write a rollbak script and test it on a copy of the database.\n4. Flag any statement that locks a large table.\n5. Report each risk with its line number.\n",
+  "user_message": "schema-migration step 3 says \"rollbak\". fix?",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "rollbak",
+    "right": "rollback"
+  }
+}

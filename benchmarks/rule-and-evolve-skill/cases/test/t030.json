@@ -1,0 +1,44 @@
+{
+  "id": "t030",
+  "cluster": "t030",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "runbook-write",
+  "skill_text": "---\nname: runbook-write\ndescription: 'Write a runbook that an on-call engineer can follow during an incident.'\n---\n\n# runbook-write\n\n1. Name the alert or symptom the runbook is for.\n2. List the checks to run first, most likely cause first.\n3. Give the exact command for each check and each fix.\n4. Say what a good and a bad result look like.\n5. End with who to escalate to and how.\n",
+  "user_message": "The queue runbook you wrote lists commands but never says which host or environment to run them on. Someone ran the purge on prod. Skill should name the host and environment next to every command. Plan the benchmark and get going.",
+  "pool_vocab": {
+    "situations": [
+      "a runbook for a full message queue",
+      "a runbook for a failed certificate renewal",
+      "a runbook for a database at its connection limit",
+      "a runbook for a disk filling up",
+      "a runbook with a destructive purge command",
+      "a runbook for a service in three environments",
+      "a runbook for a job that runs on any worker",
+      "a runbook for a cache that must be flushed",
+      "a runbook whose commands run from a laptop",
+      "a runbook for a DNS change",
+      "a runbook that only reads logs",
+      "a runbook for restarting a stateful service"
+    ],
+    "variants": [
+      "for a new on-call engineer",
+      "for a team that shares hosts with another",
+      "when host names change often",
+      "when staging and prod look alike",
+      "and the escalation contact is a rota",
+      "in a single-region setup",
+      "when commands need a jump host",
+      "and the alert fires at night",
+      "when the service is containerised",
+      "for a legacy server with no automation"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1030,
+  "cites_rule": false
+}

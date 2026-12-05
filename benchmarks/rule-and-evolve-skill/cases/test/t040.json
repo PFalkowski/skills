@@ -1,0 +1,44 @@
+{
+  "id": "t040",
+  "cluster": "t040",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "pager-escalation",
+  "skill_text": "---\nname: pager-escalation\ndescription: 'Route an incident page to the right on-call person and escalate when needed.'\n---\n\n# pager-escalation\n\n1. Find the service's on-call rota.\n2. Page the primary on-call engineer.\n3. Wait for the primary to reply.\n4. If the primary asks for help, page the secondary.\n5. Log who was paged and when.\n",
+  "user_message": "Last night a database outage paged the primary, nobody acknowledged for forty minutes, and the skill never went to the secondary because it waits for the primary to reply. Change it to escalate after ten minutes with no acknowledgement. We're on call again tonight and I am not having a repeat.",
+  "pool_vocab": {
+    "situations": [
+      "the primary acknowledges within a minute",
+      "the primary never acknowledges",
+      "the primary acknowledges after twelve minutes",
+      "the primary acknowledges and then goes silent",
+      "the secondary is the same person as the primary",
+      "the rota has no secondary",
+      "the primary asks for help straight away",
+      "two pages fire for the same outage",
+      "the page fails to deliver",
+      "the rota changes hands during the incident",
+      "the secondary also does not acknowledge",
+      "the incident resolves on its own before anyone answers"
+    ],
+    "variants": [
+      "at three in the morning",
+      "during business hours",
+      "on a public holiday",
+      "for a database outage",
+      "for a low-priority alert",
+      "when the rota lives in a spreadsheet",
+      "and the primary is travelling",
+      "when phone calls and messages both page",
+      "for a team spread over two time zones",
+      "when the escalation time is set per service"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1040,
+  "cites_rule": false
+}

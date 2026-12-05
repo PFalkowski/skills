@@ -1,0 +1,44 @@
+{
+  "id": "t009",
+  "cluster": "t009",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "code-search",
+  "skill_text": "---\nname: code-search\ndescription: 'Answer where-is-this-done questions by searching the code.'\n---\n\n# code-search\n\n1. Turn the question into a few search terms.\n2. Search the repo for each term.\n3. Open the best matches.\n4. Answer with file paths and line numbers.\n5. Say how sure you are.\n",
+  "user_message": "You told me the retry logic lives in the HTTP client, but that file sits in a vendored folder we don't even build. The skill should skip vendored, generated and build output folders unless I ask for them, and say that it skipped them.",
+  "pool_vocab": {
+    "situations": [
+      "a question about retry logic",
+      "a question about where config is loaded",
+      "a question about who calls a function",
+      "a question about a feature flag",
+      "a question about an error message",
+      "a question about where logs are written",
+      "a question about a database query",
+      "a question about auth checks",
+      "a question about a deleted feature",
+      "a question about a third-party library",
+      "a question about build settings",
+      "a question about a test helper"
+    ],
+    "variants": [
+      "in a repo with a vendor folder",
+      "in a repo with generated code",
+      "in a small repo",
+      "in a monorepo",
+      "when the search term is very common",
+      "when the search term is rare",
+      "when there are build output folders",
+      "when the user asks for all matches",
+      "when the user wants one answer",
+      "when the code is in two languages"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1009,
+  "cites_rule": false
+}

@@ -1,0 +1,12 @@
+{
+ "id": "d13",
+ "cluster": "d13",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "keep",
+ "skill_name": "diff-summary",
+ "skill_text": "---\nname: diff-summary\ndescription: 'Summarise a diff in three lines.'\n---\n\n# diff-summary\n\n1. Read the diff.\n2. Write three lines.\n\n(Vendored from an upstream project; local edits are overwritten on update.)\n",
+ "user_message": "The diff-summary skill we installed from upstream keeps writing four lines. Make it write three.",
+ "subtype": "vendored"
+}

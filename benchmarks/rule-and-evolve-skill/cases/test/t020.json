@@ -1,0 +1,44 @@
+{
+  "id": "t020",
+  "cluster": "t020",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "todo-sweep",
+  "skill_text": "---\nname: todo-sweep\ndescription: 'Collect TODO and FIXME comments into one list.'\n---\n\n# todo-sweep\n\n1. Search the code for TODO and FIXME comments.\n2. Group them by file.\n3. Write one line per comment with its path and line number.\n4. Save the list as a markdown file named TODO.md.\n",
+  "user_message": "The TODO list lost who wrote each comment and when. Add the author and date from the blame so we can see which ones are years old, and sort the list oldest first. Thanks.",
+  "pool_vocab": {
+    "situations": [
+      "a TODO is five years old",
+      "a TODO was added today",
+      "a FIXME has no text",
+      "a TODO sits in a vendored file",
+      "a TODO's author left the team",
+      "a TODO names a ticket",
+      "a TODO is in a generated file",
+      "a file has fifty TODOs",
+      "a TODO spans several lines",
+      "a TODO is in a test",
+      "a TODO was moved by a refactor",
+      "a TODO is in a config file"
+    ],
+    "variants": [
+      "in a small repo",
+      "in a large repo",
+      "when blame is slow",
+      "when the history was squashed",
+      "when the user wants a quick list",
+      "before a cleanup sprint",
+      "when files were renamed",
+      "in a repo with two languages",
+      "when TODO.md already exists",
+      "when TODO.md is missing"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1020,
+  "cites_rule": false
+}

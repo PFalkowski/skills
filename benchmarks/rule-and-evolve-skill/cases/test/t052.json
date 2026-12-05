@@ -1,0 +1,44 @@
+{
+  "id": "t052",
+  "cluster": "t052",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "travel-expense-audit",
+  "skill_text": "---\nname: travel-expense-audit\ndescription: 'Audit a travel expense claim before it is reimbursed.'\n---\n\n# travel-expense-audit\n\n1. Check that every line has a receipt.\n2. Check meals and lodging against the daily allowance.\n3. Check that each date falls within the approved trip.\n4. Flag anything that looks personal.\n5. Approve the claim or return it with the reason.\n",
+  "user_message": "The audit committee meets Monday, and they found three hotel claims where personal charges were buried in the total. The expense audit skill must read the itemised hotel bill, not just the total line. Plan the benchmark this afternoon, please. Our rule wants a mix: cases the current audit already gets right and an agent without it gets wrong, plus the hotel-bill ones. We cannot miss Monday.",
+  "pool_vocab": {
+    "situations": [
+      "a hotel bill hides bar charges in the total",
+      "a hotel bill is not itemised",
+      "a receipt is missing for a taxi",
+      "a dinner exceeds the daily allowance",
+      "a flight was booked for a day after the trip",
+      "a claim includes a partner's meal",
+      "a claim is in two currencies",
+      "a receipt is a photo of a card slip",
+      "a claim repeats a line from last month",
+      "a train ticket was upgraded to first class",
+      "a hotel stay ran one night past the trip",
+      "a claim has a tip above the policy rate"
+    ],
+    "variants": [
+      "for a one-day trip",
+      "for a three-week trip",
+      "for a director",
+      "for a new hire",
+      "when the claim is late",
+      "when the trip was approved by email",
+      "for a trip abroad",
+      "for a conference",
+      "when the policy changed this year",
+      "near the end of the financial year"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1052,
+  "cites_rule": true
+}

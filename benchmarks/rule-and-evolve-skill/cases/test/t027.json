@@ -1,0 +1,44 @@
+{
+  "id": "t027",
+  "cluster": "t027",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "slow-query-triage",
+  "skill_text": "---\nname: slow-query-triage\ndescription: 'Find why a database query is slow and suggest a fix.'\n---\n\n# slow-query-triage\n\n1. Get the query text and its recent run times.\n2. Read the query plan.\n3. Find the step that reads the most rows.\n4. Suggest an index that would let that step read fewer rows.\n5. Estimate the new run time and post the suggestion to the table's owner.\n",
+  "user_message": "When you looked at the slow order lookup, you suggested a new index on a table that takes thousands of writes a second. The skill should weigh the table's write load before it suggests an index. Can you change that? For the test cases, choose the ones where the index advice actually goes wrong, so the difference shows up clearly.",
+  "pool_vocab": {
+    "situations": [
+      "a query scans a read-only lookup table",
+      "a query scans a table that takes thousands of writes a second",
+      "a query joins two large tables on an unindexed column",
+      "a query sorts a million rows to return ten",
+      "the table already has eleven indexes",
+      "a query wraps its lookup column in a function",
+      "a slow query runs once a night",
+      "a slow query runs on every page load",
+      "the query plan changes from run to run",
+      "the table is partitioned by month",
+      "a query is slow only on the replica",
+      "a query waits on a lock rather than reading rows"
+    ],
+    "variants": [
+      "on a small database",
+      "on a database near its disk limit",
+      "and the owner is away",
+      "during a sale weekend",
+      "when statistics are stale",
+      "when the write load is unknown",
+      "on a managed database with limited settings",
+      "and the table is about to be split",
+      "when the query comes from a report tool",
+      "with a migration window tonight"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1027,
+  "cites_rule": false
+}

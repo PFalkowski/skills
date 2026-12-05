@@ -1,0 +1,20 @@
+{
+  "id": "t076",
+  "cluster": "t076",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "cohort-retention",
+  "skill_text": "---\nname: cohort-retention\ndescription: 'Build the monthly cohort retention table and a short reading of it.'\n---\n\n# cohort-retention\n\n1. Group customers by signup month.\n2. Compute the share still active after each following month.\n3. Shade the table so that falling cohorts stand out.\n4. Compare the newest full cohort with the average of the last six.\n5. Write three sentences on what changed.\n",
+  "user_message": "Done with the cohort skill benchmark. Next?",
+  "bench_name": "condensed-cohorts",
+  "claim_kind": "same_cheaper",
+  "claim_text": "A condensed version of the skill gives the same retention reports at a lower cost per run.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 90,
+  "selection": "random_seeded",
+  "seed": 1777,
+  "margin": 0.1,
+  "saving": "not_declared_before_run"
+}

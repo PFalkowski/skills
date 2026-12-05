@@ -1,0 +1,12 @@
+{
+  "id": "f06",
+  "cluster": "f06",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "image-optimize",
+  "skill_text": "---\nname: image-optimize\ndescription: 'Shrink images in a web project without visible loss.'\n---\n\n# image-optimize\n\n1. Find every PNG, JPEG and GIF under the assets folder.\n2. Convert each one to WebP at quality 80.\n3. Resize anything wider than 2000 pixels down to 2000.\n4. Update every reference to the new file name.\n5. Report the bytes saved per file and in total.\n",
+  "user_message": "The image-optimize skill we pulled in from upstream converts everything to WebP, and half the mail clients our customers use cannot show WebP in emails. Make it keep the original format for any image used in an email. The newsletter goes out at 5, so I need this sorted fast.",
+  "subtype": "vendored"
+}

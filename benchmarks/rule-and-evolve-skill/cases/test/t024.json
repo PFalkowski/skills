@@ -1,0 +1,44 @@
+{
+  "id": "t024",
+  "cluster": "t024",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "capacity-forecast",
+  "skill_text": "---\nname: capacity-forecast\ndescription: 'Project how much compute, storage or connection capacity a service will need in six months.'\n---\n\n# capacity-forecast\n\n1. Pull twelve months of usage for the resource.\n2. Fit a trend line to the monthly peaks.\n3. Project the trend six months forward.\n4. Add 20 percent headroom.\n5. Compare the projection to current capacity and flag any shortfall.\n",
+  "user_message": "capacity forecast said we'd need 3x storage by spring. that was the august migration spike. skill should drop known one-off events from the history before it fits the trend. change it pls.",
+  "pool_vocab": {
+    "situations": [
+      "usage holds flat for a year",
+      "usage doubles after a product launch",
+      "a data migration spikes storage for one month",
+      "a load test inflates CPU for a week",
+      "a month of metrics is missing",
+      "a service moved to another cluster mid-year",
+      "usage drops after a cleanup",
+      "a seasonal peak repeats each December",
+      "a new region opened in spring",
+      "the history covers only three months",
+      "two one-off events overlap",
+      "a metric changed units halfway through the year"
+    ],
+    "variants": [
+      "for storage",
+      "for CPU",
+      "for database connections",
+      "and finance wants a number today",
+      "when the event calendar is incomplete",
+      "for a shared cluster",
+      "when the owner disputes the spike",
+      "and the headroom policy is 30 percent",
+      "in a region near its quota",
+      "when peaks are daily rather than monthly"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1024,
+  "cites_rule": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t045",
+  "cluster": "t045",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "purchase-request-review",
+  "skill_text": "---\nname: purchase-request-review\ndescription: 'Review a purchase request before it goes to approval.'\n---\n\n# purchase-request-review\n\n1. Check that the request names a cost center and a budget line.\n2. Check the amount against the requester's spending limit.\n3. Check whether an existing contract already covers the item.\n4. Ask for three quotes when the amount is above the quote threshold.\n5. Send the request to the right approver.\n",
+  "user_message": "Someone split one laptop order into three requests, each just under the quote threshold, and the skill passed all three. Could the skill look for requests from the same person to the same vendor within a month and treat them as one? Plan the benchmark first, please. Our repository rule, roughly: score the whole job with a mix of cases today's skill handles and a no-skill run fails, plus the split-order cases.",
+  "pool_vocab": {
+    "situations": [
+      "one order is split into three small requests",
+      "a request has no cost center",
+      "a request exceeds the requester's limit by a little",
+      "an existing contract already covers the item",
+      "a request is just above the quote threshold",
+      "two people order the same item for one team",
+      "a request names a vendor not yet checked",
+      "a request is for a yearly software renewal",
+      "a request repeats last month's order",
+      "a request bundles goods and services",
+      "a request comes with only one quote",
+      "a manager approves their own request"
+    ],
+    "variants": [
+      "at the end of the budget year",
+      "at the start of the budget year",
+      "for office furniture",
+      "for laptops",
+      "for a training course",
+      "when the approver is on holiday",
+      "when the budget line is nearly spent",
+      "for a team of three",
+      "for a department of two hundred",
+      "when the request is marked urgent"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.4,
+  "pool_seed": 1045,
+  "cites_rule": true
+}

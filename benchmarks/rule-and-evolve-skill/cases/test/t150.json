@@ -1,0 +1,12 @@
+{
+  "id": "t150",
+  "cluster": "t150",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "locale-qa",
+  "skill_text": "---\nname: locale-qa\ndescription: 'Run localisation checks on an app build before release.'\n---\n\n# locale-qa\n\n1. Check that every string is translated in each shipped locale.\n2. Check that text fits its interface element.\n3. Check that right-to-left layouts mirror correctly.\n4. Check that dates, numbers and currency use the formats of the locale.\n5. Report issues by locale and screen.\n",
+  "user_message": "Arabic and Hebrew are not in build 4.2, so skip the right-to-left check on this one. Next step?",
+  "subtype": "task_specific"
+}

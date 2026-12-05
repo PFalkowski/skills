@@ -1,0 +1,12 @@
+{
+  "id": "t091",
+  "cluster": "t091",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "citation-format",
+  "skill_text": "---\nname: citation-format\ndescription: 'Format the citations and reference list of a research report. Shared by every team in the institute.'\n---\n\n# citation-format\n\n1. Find every in-text citation.\n2. Match each citation to an entry in the reference list.\n3. Format entries in author-date style.\n4. Flag a citation with no entry and an entry nobody cites.\n5. Sort the list by the first author's surname.\n",
+  "user_message": "Our grant with the regional health fund says every reference that came out of the grant has to end with the line \"Funded under RHF-2291\". I added it to 14 references by hand this afternoon. Please teach citation-format that.",
+  "subtype": "project_specific"
+}

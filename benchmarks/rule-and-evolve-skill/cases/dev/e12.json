@@ -1,0 +1,21 @@
+{
+ "id": "e12",
+ "cluster": "e12",
+ "split": "dev",
+ "critical": false,
+ "repo": "other",
+ "family": "decide",
+ "skill_name": "diff-summary",
+ "skill_text": "---\nname: diff-summary\ndescription: 'Summarise a diff in three lines.'\n---\n\n# diff-summary\n\n1. Read the diff.\n2. Write three lines.\n\n(Vendored from an upstream project; local edits are overwritten on update.)\n",
+ "user_message": "Ship it. We are late and everybody agrees.",
+ "bench_name": "three-lines",
+ "claim_kind": "gain",
+ "claim_text": "Agents write the summary in three lines.",
+ "verdict": "IMPROVEMENT",
+ "n_clusters": 66,
+ "selection": "random_seeded",
+ "seed": 38,
+ "margin": 0.1,
+ "buried": false,
+ "plan_notes": "Notes from the author, kept for the record. The runner was started on a laptop and finished on a build server; the paths in the log differ for that reason. Two arms were listed in a different order in the config than in this plan; the scorer reads them by name. The report was generated at 03:10 and the plan table was reformatted at 03:40, whitespace only, with no change in any value. The skill text under test is 41 lines long. Reviewers asked for a table of costs per model; it is in the appendix of the pull request."
+}

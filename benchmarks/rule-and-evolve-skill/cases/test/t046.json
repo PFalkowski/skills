@@ -1,0 +1,44 @@
+{
+  "id": "t046",
+  "cluster": "t046",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "nda-review",
+  "skill_text": "---\nname: nda-review\ndescription: 'Review an incoming non-disclosure agreement against our standard positions.'\n---\n\n# nda-review\n\n1. Say whether the agreement is mutual or one-way.\n2. Check the term length against the longest term we accept.\n3. Check how confidential information is defined.\n4. Check the governing law.\n5. List each difference from our positions with suggested wording.\n",
+  "user_message": "NDA skill missed a non-solicit clause tucked into section 9. Make it flag any clause that isn't about confidentiality. Benchmark plan first. Rule says: mix of cases the current skill gets and a no-skill run misses, plus the new extra-clause ones. Thanks.",
+  "pool_vocab": {
+    "situations": [
+      "an agreement hides a non-solicit clause",
+      "an agreement hides a non-compete clause",
+      "an agreement is one-way in the other side's favour",
+      "the term runs for ten years",
+      "confidential information includes anything said aloud",
+      "the governing law is a foreign country's",
+      "an agreement has no end date",
+      "an agreement grants a license to shared ideas",
+      "an agreement requires return of all copies within a day",
+      "an agreement names the wrong legal entity",
+      "an agreement adds a penalty for breach",
+      "an agreement refers to terms on a website"
+    ],
+    "variants": [
+      "from a large customer",
+      "from a small startup",
+      "before a sales demo",
+      "before a merger talk",
+      "in a two-page form",
+      "in a twelve-page form",
+      "when the signer is a director",
+      "when the draft has tracked changes",
+      "when it must be signed today",
+      "when it was translated"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1046,
+  "cites_rule": true
+}

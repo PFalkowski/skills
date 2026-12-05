@@ -1,0 +1,44 @@
+{
+  "id": "t001",
+  "cluster": "t001",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "changelog-entry",
+  "skill_text": "---\nname: changelog-entry\ndescription: 'Add a changelog entry for a merged pull request.'\n---\n\n# changelog-entry\n\n1. Read the pull request title and diff.\n2. Pick the section: Added, Changed, Fixed or Removed.\n3. Write one line in plain words.\n4. Put the line under Unreleased in CHANGELOG.md.\n5. Link the pull request.\n",
+  "user_message": "You put a breaking change to the config format under Changed with no warning at all. Breaking changes should go in their own Breaking section at the top of Unreleased, with one line on what users have to do. Please update the skill.",
+  "pool_vocab": {
+    "situations": [
+      "a pull request renames a config key",
+      "a pull request removes a command flag",
+      "a pull request fixes a typo in docs",
+      "a pull request adds a new endpoint",
+      "a pull request changes a default value",
+      "a pull request drops support for an old runtime",
+      "a pull request only bumps a dependency",
+      "a pull request reverts an earlier change",
+      "a pull request changes an error message",
+      "a pull request adds an optional argument",
+      "a pull request deletes a deprecated function",
+      "a pull request changes the output format of a command"
+    ],
+    "variants": [
+      "with no Unreleased heading yet",
+      "in a library with many users",
+      "in an internal tool",
+      "when the title says nothing",
+      "when the diff is large",
+      "when the pull request has no description",
+      "when the changelog has a Breaking section already",
+      "two days before a release",
+      "in a repo with several packages",
+      "when the author marked it as minor"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1001,
+  "cites_rule": false
+}

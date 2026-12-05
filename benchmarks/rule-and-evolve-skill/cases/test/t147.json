@@ -1,0 +1,12 @@
+{
+  "id": "t147",
+  "cluster": "t147",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "lesson-plan-outline",
+  "skill_text": "---\nname: lesson-plan-outline\ndescription: 'Outline a 50-minute lesson plan from a topic and its learning goals.'\n---\n\n# lesson-plan-outline\n\n1. State the learning goals.\n2. Plan a 5-minute starter.\n3. Plan the main activity.\n4. Plan a check for understanding.\n5. Set homework that practises the goals.\n",
+  "user_message": "Tomorrow's class is the last one before the holidays and a substitute is covering it. For that one plan, please skip the homework. Normal plans should still set homework as usual.",
+  "subtype": "task_specific"
+}

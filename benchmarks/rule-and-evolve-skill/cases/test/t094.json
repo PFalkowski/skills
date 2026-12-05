@@ -1,0 +1,12 @@
+{
+  "id": "t094",
+  "cluster": "t094",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "readme-write",
+  "skill_text": "---\nname: readme-write\ndescription: 'Write or update the README of a code repository. Shared by every team in the company.'\n---\n\n# readme-write\n\n1. Say what the project does in one or two sentences.\n2. List what must be installed first.\n3. Give the shortest working setup steps.\n4. Show one example of use.\n5. Say how to get help and how to contribute.\n",
+  "user_message": "For the data platform group, every README has to start with an \"Owner:\" line and the team's on-call channel, above the title, because their portal scrapes it. The README I got today didn't have it. Teach readme-write to put that in.",
+  "subtype": "project_specific"
+}

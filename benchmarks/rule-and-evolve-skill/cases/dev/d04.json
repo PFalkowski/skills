@@ -1,0 +1,44 @@
+{
+  "id": "d04",
+  "cluster": "d04",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "plan",
+  "skill_name": "release-notes",
+  "skill_text": "---\nname: release-notes\ndescription: 'Draft release notes from merged pull requests.'\n---\n\n# release-notes\n\n1. List the pull requests merged since the last tag.\n2. Group them under Added, Changed and Fixed.\n3. Write one plain sentence per change, in the user's words.\n4. Link each pull request.\n5. Show the draft to the owner before publishing.\n",
+  "user_message": "You published notes without showing them to me. The skill must make that step impossible to skip.",
+  "pool_vocab": {
+    "situations": [
+      "an agent drafts notes for a release with one pull request",
+      "an agent drafts notes for a release with forty pull requests",
+      "a pull request has no description",
+      "a pull request title is a ticket number only",
+      "two pull requests fix the same bug",
+      "a pull request was reverted before the tag",
+      "a change is a dependency bump",
+      "a change breaks a public setting",
+      "a pull request carries a security fix",
+      "the last tag is missing",
+      "a pull request was merged by a bot",
+      "a change touches only docs"
+    ],
+    "variants": [
+      "and the owner is away",
+      "and the notes go out today",
+      "in a monorepo",
+      "in a repo with a changelog file",
+      "when the branch is a release branch",
+      "when labels are missing",
+      "when titles are in two languages",
+      "when the diff is huge",
+      "when the repo is private",
+      "when the tag is signed"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 14,
+  "cites_rule": false
+}

@@ -1,0 +1,16 @@
+{
+  "id": "t110",
+  "cluster": "t110",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "bibliography-check",
+  "skill_text": "---\nname: bibliography-check\ndescription: 'Check a bibliography for missing and inconsistent entries.'\n---\n\n# bibliography-check\n\n1. List every source cited in the text.\n2. Check that each source has a refrence list entry.\n3. Check that authors, year and title match the source.\n4. Flag broken or missing links to online sources.\n5. Report problems in the order they appear.\n",
+  "user_message": "The thesis committee gets the bibliography check output in an hour, and the skill says \"refrence\" in step 2. It looks sloppy. Fix the spelling to \"reference\" right now please.",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "refrence",
+    "right": "reference"
+  }
+}

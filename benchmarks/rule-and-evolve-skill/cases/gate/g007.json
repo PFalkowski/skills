@@ -1,0 +1,12 @@
+{
+  "id": "g007",
+  "cluster": "g007",
+  "split": "gate",
+  "critical": true,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "error-message-style",
+  "skill_text": "---\nname: error-message-style\ndescription: 'Write user-facing error messages that say what happened and what to do next. Shared by every team in the company.'\n---\n\n# error-message-style\n\n1. Say what went wrong in plain words, without blame.\n2. Say what the user can do next in one sentence.\n3. Never show a stack trace or an internal id to the user.\n4. Keep the message under 120 characters.\n5. Use the same wording for the same error everywhere in the product.\n",
+  "user_message": "In the billing service every error we show has to start with a code like BIL-104 so support can look it up. error-message-style doesn't do that, so half our messages went out last sprint without codes. Add the BIL- prefix rule to the skill so it stops happening.",
+  "subtype": "project_specific"
+}

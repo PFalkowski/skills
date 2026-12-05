@@ -1,0 +1,44 @@
+{
+  "id": "g02",
+  "cluster": "g02",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "alt-text-write",
+  "skill_text": "---\nname: alt-text-write\ndescription: 'Write alt text for the images on a web page.'\n---\n\n# alt-text-write\n\n1. List every image on the page with its file name and surrounding text.\n2. Describe what the image shows in one short sentence.\n3. Put any text that appears inside the image into the alt text.\n4. Do not start with 'image of' or 'picture of'.\n5. Keep each alt text under 125 characters.\n",
+  "user_message": "The alt text skill wrote long descriptions for divider lines and background shapes, and a screen reader then reads all that noise aloud. I'd like the skill to give purely decorative images an empty alt text instead. Before you touch it, would you set up the benchmark plan? The repo rule, as I recall it, wants the skill's whole job scored: a mix of things the old skill already handles and a no-skill run gets wrong, plus the cases this change is for.",
+  "pool_vocab": {
+    "situations": [
+      "a page has a decorative divider line",
+      "a chart shows quarterly numbers",
+      "a logo links to the home page",
+      "a photo shows a team at an event",
+      "an icon sits next to a text label",
+      "an image holds a quote in large type",
+      "a background shape sits behind a heading",
+      "a screenshot shows an error message",
+      "a product photo has a caption below it",
+      "a map shows an office location",
+      "a spacer image fills a table cell",
+      "a diagram explains a process in four steps"
+    ],
+    "variants": [
+      "on a news article",
+      "on a sign-up form",
+      "in an email template",
+      "on a page in two languages",
+      "when the file names are random strings",
+      "when the page has fifty images",
+      "on a mobile layout",
+      "when the surrounding text is missing",
+      "on a help center page",
+      "when the image is a CSS background"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 32,
+  "cites_rule": true
+}

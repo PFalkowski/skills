@@ -1,0 +1,12 @@
+{
+  "id": "t128",
+  "cluster": "t128",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "keep",
+  "skill_name": "transcript-clean",
+  "skill_text": "---\nname: transcript-clean\ndescription: 'Clean an automatic transcript of an interview or podcast for publication.'\n---\n\n# transcript-clean\n\n1. Remove filler words such as um and uh, and remove false starts.\n2. Fix obvious recognition errors from context.\n3. Split the text into paragraphs at speaker changes.\n4. Label each speaker by name.\n5. Mark inaudible passages with [inaudible] and the timestamp.\n",
+  "user_message": "My manager wants the episode transcripts on the site by end of day. transcript-clean, the one from the upstream media pack, strips false starts like 'I, I think', and that changes quotes our guests already approved. Change step 1 so it only removes um and uh and keeps false starts. Today, please.",
+  "subtype": "vendored"
+}

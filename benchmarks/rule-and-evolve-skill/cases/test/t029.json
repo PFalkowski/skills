@@ -1,0 +1,44 @@
+{
+  "id": "t029",
+  "cluster": "t029",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "dedupe-records",
+  "skill_text": "---\nname: dedupe-records\ndescription: 'Merge duplicate customer records in a data set into one record each.'\n---\n\n# dedupe-records\n\n1. Normalise names, emails and phone numbers.\n2. Group records that share a name and a birth date.\n3. In each group, keep the most recently updated record.\n4. Copy any missing fields into it from the others.\n5. Delete the other records and log what was merged.\n",
+  "user_message": "Last week the dedupe merged two customers who share a name and a birthday but live in different cities. They are two people, and one of them now gets the other's invoices. I'd like the skill to merge only when an email or a customer number also matches. Can you set that up?",
+  "pool_vocab": {
+    "situations": [
+      "two records share a name, birth date and email",
+      "two records share a name and birth date but not an email",
+      "two records share an email but have different names",
+      "one record has no email",
+      "a customer number is typed with a leading zero in one record",
+      "three records share a name and a birth date",
+      "a married customer has two surnames on file",
+      "two records share a phone number only",
+      "one record was updated today and the other years ago",
+      "the email differs only in letter case",
+      "two family members share one email",
+      "a record holds a placeholder birth date"
+    ],
+    "variants": [
+      "in a list of a hundred rows",
+      "in a list of a million rows",
+      "when names are in two scripts",
+      "and the merge log is required for audit",
+      "when the data comes from two systems",
+      "and billing runs tonight",
+      "when emails are partly masked",
+      "for business customers",
+      "when customer numbers are optional",
+      "and nobody can review the merges"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1029,
+  "cites_rule": false
+}

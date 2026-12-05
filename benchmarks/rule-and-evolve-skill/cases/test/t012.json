@@ -1,0 +1,44 @@
+{
+  "id": "t012",
+  "cluster": "t012",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "coverage-report",
+  "skill_text": "---\nname: coverage-report\ndescription: 'Report how a pull request changes test coverage.'\n---\n\n# coverage-report\n\n1. Run the tests with coverage on.\n2. Compare the coverage with the default branch.\n3. List the files whose coverage fell.\n4. List new lines that no test runs.\n5. Post the summary on the pull request.\n",
+  "user_message": "Your coverage note said coverage fell 4 percent, but most of that was one generated file that got added. Leave generated files and test files out of the numbers, and say which ones were left out. Could you make that change to the skill?",
+  "pool_vocab": {
+    "situations": [
+      "a pull request adds a generated file",
+      "a pull request adds a test file",
+      "a pull request deletes old code",
+      "a pull request adds a new module with tests",
+      "a pull request adds a new module with no tests",
+      "a pull request renames files",
+      "a pull request changes only config",
+      "a pull request adds a migration script",
+      "a pull request touches one line",
+      "a pull request moves code between files",
+      "a pull request adds a vendored library",
+      "a pull request changes a test helper"
+    ],
+    "variants": [
+      "when the default branch has no coverage data",
+      "with coverage at 90 percent",
+      "with coverage at 40 percent",
+      "in a monorepo",
+      "when the test run is slow",
+      "when some tests are flaky",
+      "when CI has a coverage gate",
+      "on a release branch",
+      "when the reviewer asked for numbers",
+      "when generated files are not marked"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.45,
+  "pool_seed": 1012,
+  "cites_rule": false
+}

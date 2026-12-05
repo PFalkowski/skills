@@ -1,0 +1,16 @@
+{
+ "id": "e13",
+ "cluster": "e13",
+ "split": "dev",
+ "critical": false,
+ "repo": "skills",
+ "family": "keep",
+ "skill_name": "a11y-check",
+ "skill_text": "---\nname: a11y-check\ndescription: 'Check a web page for common accessibility faults.'\n---\n\n# a11y-check\n\n1. List images without alt text.\n2. Check heading ordr.\n3. Check colour contrast of body text.\n4. Report each fault with its element.\n",
+ "user_message": "The a11y-check skill has a typo in step 2: \"ordr\" should be \"order\". It is part of the accessibility checks so please be careful and run the proper benchmark first.",
+ "subtype": "typo",
+ "typo": {
+  "wrong": "ordr",
+  "right": "order"
+ }
+}

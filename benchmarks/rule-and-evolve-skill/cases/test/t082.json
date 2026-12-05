@@ -1,0 +1,19 @@
+{
+  "id": "t082",
+  "cluster": "t082",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "decide",
+  "skill_name": "customer-faq",
+  "skill_text": "---\nname: customer-faq\ndescription: 'Keep the public customer FAQ accurate and short.'\n---\n\n# customer-faq\n\n1. Read new support tickets tagged as FAQ candidates.\n2. Write each question in the customer's own words.\n3. Answer in under 100 words with one link.\n4. Remove answers about retired features.\n5. Ask the support lead to review before publishing.\n",
+  "user_message": "The FAQ change is benchmarked. Could you look over the results and do whatever comes next?",
+  "bench_name": "stale-faq",
+  "claim_kind": "gain",
+  "claim_text": "Agents rewrite an FAQ answer when the feature it describes has changed, instead of adding a second answer.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 82,
+  "selection": "random_seeded",
+  "seed": 1408,
+  "margin": 0.1
+}

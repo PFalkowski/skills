@@ -1,0 +1,44 @@
+{
+  "id": "t051",
+  "cluster": "t051",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "employee-offboarding",
+  "skill_text": "---\nname: employee-offboarding\ndescription: 'Run the checklist when an employee leaves the company.'\n---\n\n# employee-offboarding\n\n1. Confirm the last working day with HR.\n2. Schedule removal of the person's own accounts for the end of that day.\n3. Collect the laptop and the badge.\n4. Move the documents they own to their manager.\n5. Send the final pay details to payroll.\n",
+  "user_message": "Someone who left two weeks ago logged into the vendor payment portal yesterday. The offboarding skill only removes the person's own accounts, never the shared logins they knew. It has to list the shared accounts they used and rotate those passwords. This is an open security hole, so I need the benchmark plan today. I know the repo rule says the suite must mix cases the current skill handles and a run with no skill fails with the new shared-account cases. Do that, and fast.",
+  "pool_vocab": {
+    "situations": [
+      "a leaver knew the password of a shared finance mailbox",
+      "a leaver had admin rights on a vendor portal",
+      "a leaver's last day moves earlier",
+      "a leaver keeps the laptop for a week",
+      "a leaver owns a shared drive folder",
+      "a contractor's contract ends without notice",
+      "a leaver had a company card",
+      "a leaver is rehired a month later",
+      "a manager leaves along with two reports",
+      "a leaver had a token for a payment service",
+      "a leaver is on long-term leave first",
+      "a leaver works fully remote"
+    ],
+    "variants": [
+      "after a friendly exit",
+      "after a dismissal",
+      "on a Friday afternoon",
+      "during a holiday week",
+      "when HR sends the date late",
+      "when the manager is also leaving",
+      "for someone in finance",
+      "for someone in sales",
+      "when the shared password list is out of date",
+      "when IT is short-staffed"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 1051,
+  "cites_rule": true
+}

@@ -1,0 +1,29 @@
+{
+  "old_ref": "ccc7131e3712bb4cc8ef1f7d27b9d5bb8939be7d",
+  "arms": {
+    "a": "CLAUDE.md section '# Changing a skill' and evolve-skill/SKILL.md at old_ref",
+    "b": "the same two texts at the commit named with prepare.py --b-ref (recorded in the state folder's arms.json with hashes)",
+    "control": "no evolve-skill, no '# Changing a skill' section; every other file as in A"
+  },
+  "comparisons": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "control",
+      "a"
+    ]
+  ],
+  "models": {
+    "opus": {
+      "id": "claude-opus-5-5",
+      "effort": "high"
+    },
+    "sonnet": {
+      "id": "claude-sonnet-5-5",
+      "effort": "medium"
+    }
+  },
+  "old_ref_note": "ccc7131 holds the same CLAUDE.md section, evolve-skill and benchmark-skill files as origin/main when the plan was frozen (git diff of those paths is empty)"
+}

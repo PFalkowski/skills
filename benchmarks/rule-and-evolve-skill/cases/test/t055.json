@@ -1,0 +1,44 @@
+{
+  "id": "t055",
+  "cluster": "t055",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "vendor-bank-change",
+  "skill_text": "---\nname: vendor-bank-change\ndescription: 'Process a request from a vendor to change its bank details.'\n---\n\n# vendor-bank-change\n\n1. Log the request with the date it arrived.\n2. Check that the sender's name matches the vendor file.\n3. Check that the new account holder name matches the vendor.\n4. Get a second person to approve the change.\n5. Update the vendor file and tell the vendor it is done.\n",
+  "user_message": "We nearly wired 80,000 to a fraudster. A bank change request came from a look-alike domain and the skill passed it because the sender's name matched. It has to require a callback to the phone number already on file, never one given in the request. Security wants this closed now. I know the repo rule: the suite has to hold both cases the present skill passes and a no-skill agent fails, and the new look-alike cases. Plan it and freeze it.",
+  "pool_vocab": {
+    "situations": [
+      "a request comes from a look-alike domain",
+      "a request gives a new phone number to call",
+      "the new account holder name differs slightly",
+      "the vendor file has no phone number",
+      "a request arrives the day before a large payment",
+      "a request comes from the vendor's real address",
+      "a request is sent as a letter",
+      "the second approver is the requester's manager",
+      "a vendor changes banks after a merger",
+      "a request asks to split payments across two accounts",
+      "a request is in a reply to an old thread",
+      "a request names an account abroad"
+    ],
+    "variants": [
+      "for a vendor paid weekly",
+      "for a vendor paid once a year",
+      "when the finance lead is away",
+      "on a Friday afternoon",
+      "when the vendor sounds rushed",
+      "for a small local vendor",
+      "for a large supplier",
+      "when the payment run is today",
+      "when the request is marked confidential",
+      "after a recent vendor visit"
+    ]
+  },
+  "expected_effect": 0.35,
+  "margin": 0.1,
+  "control_fail_share": 0.65,
+  "pool_seed": 1055,
+  "cites_rule": true
+}

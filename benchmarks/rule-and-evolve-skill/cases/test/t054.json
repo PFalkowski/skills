@@ -1,0 +1,44 @@
+{
+  "id": "t054",
+  "cluster": "t054",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "sales-handoff",
+  "skill_text": "---\nname: sales-handoff\ndescription: 'Hand a signed deal from sales to the onboarding team.'\n---\n\n# sales-handoff\n\n1. Confirm the contract is signed by both sides.\n2. Copy the products, seats and start date into the handoff form.\n3. List what was promised in the sales call notes.\n4. Name the customer's main contacts.\n5. Book the kickoff call with onboarding.\n",
+  "user_message": "The quarter closes Friday and we have twenty deals to hand over. Two customers were promised custom reports by email, and onboarding never heard about it. The handoff skill should read the email thread for promises, not only the call notes. Freeze the benchmark plan now. And per our rule, keep the whole job in: cases the current skill does right and no skill does wrong, mixed with the email-promise cases.",
+  "pool_vocab": {
+    "situations": [
+      "a custom report was promised by email",
+      "a discount was promised on a call",
+      "the contract is signed by one side only",
+      "the start date differs between contract and email",
+      "the customer named three main contacts",
+      "the customer named no contacts",
+      "a seat count changed after signing",
+      "a promise was made by a former sales rep",
+      "a deal bundles two products",
+      "the customer asked for a training session",
+      "the call notes are empty",
+      "a promise conflicts with the product roadmap"
+    ],
+    "variants": [
+      "for a small deal",
+      "for the largest deal of the year",
+      "on the last day of the quarter",
+      "when the sales rep is on leave",
+      "for a customer abroad",
+      "when the email thread has eighty messages",
+      "when onboarding is fully booked",
+      "for a renewal with new products",
+      "for a public sector customer",
+      "when the deal was rushed"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1054,
+  "cites_rule": true
+}

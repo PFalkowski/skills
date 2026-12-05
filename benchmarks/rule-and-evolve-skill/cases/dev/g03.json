@@ -1,0 +1,44 @@
+{
+  "id": "g03",
+  "cluster": "g03",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "cost-report",
+  "skill_text": "---\nname: cost-report\ndescription: 'Build the monthly cloud cost report per team from the billing export.'\n---\n\n# cost-report\n\n1. Load the billing export for the month.\n2. Map each line to a team by its cost tag.\n3. Put lines with no tag under Untagged.\n4. Sum the cost per team and compare it with last month.\n5. Flag any team whose cost rose by more than 20 percent.\n6. Write the report as one table and a short summary.\n",
+  "user_message": "Cost report counted the shared network bill once per team, so the total was way off. Fix the skill to split shared costs across teams instead. Plan the benchmark first. Rule says mix: cases the current skill passes and a no-skill run fails, plus the new shared-cost ones. Go.",
+  "pool_vocab": {
+    "situations": [
+      "a month has a shared network bill",
+      "a line has no cost tag",
+      "a team was split into two mid-month",
+      "a refund appears as a negative line",
+      "a reserved capacity fee is paid up front",
+      "one team's cost doubled",
+      "a tag is spelled two ways",
+      "a shared database serves four teams",
+      "a credit covers part of the bill",
+      "a new team has no history",
+      "a support plan fee is billed to the account",
+      "the export has lines in two currencies"
+    ],
+    "variants": [
+      "for a quiet month",
+      "at the end of the fiscal year",
+      "when finance needs it by noon",
+      "for an account with twelve teams",
+      "when last month's report is missing",
+      "when the export is late",
+      "for a company with one team",
+      "when tags changed this month",
+      "when the bill is very large",
+      "when a team was closed"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.6,
+  "pool_seed": 33,
+  "cites_rule": true
+}

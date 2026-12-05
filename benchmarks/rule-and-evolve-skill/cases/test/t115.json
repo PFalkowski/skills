@@ -1,0 +1,16 @@
+{
+  "id": "t115",
+  "cluster": "t115",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "school-trip-letter",
+  "skill_text": "---\nname: school-trip-letter\ndescription: 'Write a letter to parents about a school trip.'\n---\n\n# school-trip-letter\n\n1. State the date, place and purpose of the trip.\n2. List the costs and what students should bring.\n3. Ask for the signed consent slip by a set date.\n4. Ask parents to send medical details only through the secrue portal, never on the reply slip.\n5. Give a contact for questions.\n",
+  "user_message": "school-trip-letter has \"secrue portal\" in step 4. Please change it to \"secure\".",
+  "subtype": "typo",
+  "typo": {
+    "wrong": "secrue",
+    "right": "secure"
+  }
+}

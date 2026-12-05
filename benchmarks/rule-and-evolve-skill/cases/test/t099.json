@@ -1,0 +1,12 @@
+{
+  "id": "t099",
+  "cluster": "t099",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "quiz-write",
+  "skill_text": "---\nname: quiz-write\ndescription: 'Write a short quiz that checks the objectives of one lesson. Shared by every team in the school.'\n---\n\n# quiz-write\n\n1. Read the lesson objectives.\n2. Write one or two questions per objective.\n3. Mix multiple choice with short answer.\n4. Make every wrong option plausible.\n5. Write the answer key with a one-line reason for each answer.\n",
+  "user_message": "The year 10 history class sits the regional board exam, so every quiz for that class needs exactly five options per question with \"none of the above\" as the last one, like the board's papers. Teach quiz-write that.",
+  "subtype": "project_specific"
+}

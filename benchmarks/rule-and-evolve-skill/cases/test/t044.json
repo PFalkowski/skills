@@ -1,0 +1,44 @@
+{
+  "id": "t044",
+  "cluster": "t044",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "support-escalation",
+  "skill_text": "---\nname: support-escalation\ndescription: 'Decide when a support ticket goes to the second-line team.'\n---\n\n# support-escalation\n\n1. Read the whole ticket thread.\n2. Check whether the issue is on the known-issues list.\n3. Escalate when the customer is blocked and no workaround exists.\n4. Write a handover note with the steps already tried.\n5. Tell the customer what happens next and when.\n",
+  "user_message": "A premium customer waited two days because the escalation skill never looked at their support tier before deciding to hold the ticket. I'd like the skill to check the tier and its promised response time before it decides. Please write a benchmark plan before making the change. The way I remember our rule, the suite has to include cases the current skill already does well and a run with no skill fails, as well as the new tier cases.",
+  "pool_vocab": {
+    "situations": [
+      "a premium customer reports a login failure",
+      "a free-plan customer reports a crash",
+      "the issue is already on the known-issues list",
+      "a workaround exists but the customer refuses it",
+      "the ticket thread has forty replies",
+      "a customer reopens a closed ticket",
+      "two customers report the same outage",
+      "a customer asks for a refund inside a bug report",
+      "the ticket is written in another language",
+      "a customer's tier changed this week",
+      "a ticket names the wrong product",
+      "a customer threatens to cancel"
+    ],
+    "variants": [
+      "on a Friday evening",
+      "on a busy Monday morning",
+      "when the second-line team is short-staffed",
+      "when the response deadline is one hour away",
+      "for a customer in another time zone",
+      "after a new release",
+      "when the ticket came by phone",
+      "when the account owner is copied in",
+      "for a trial account",
+      "when the known-issues list is out of date"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 1044,
+  "cites_rule": true
+}

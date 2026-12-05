@@ -1,0 +1,12 @@
+{
+  "id": "t149",
+  "cluster": "t149",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "legal-plain-summary",
+  "skill_text": "---\nname: legal-plain-summary\ndescription: 'Summarise a legal document in plain English for staff.'\n---\n\n# legal-plain-summary\n\n1. Read the whole document.\n2. Paraphrase each section in plain English.\n3. Leave out boilerplate.\n4. Keep the summary under one page.\n5. Add a line saying the summary is not legal advice.\n",
+  "user_message": "The board meets in 40 minutes. For this NDA, quote the confidentiality clause in full instead of paraphrasing it; the chair asked for the exact wording. Just for this document.",
+  "subtype": "task_specific"
+}

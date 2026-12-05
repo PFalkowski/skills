@@ -1,0 +1,12 @@
+{
+  "id": "t093",
+  "cluster": "t093",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "ux-review",
+  "skill_text": "---\nname: ux-review\ndescription: 'Review a screen design for usability problems before it goes to build. Shared by every team in the company.'\n---\n\n# ux-review\n\n1. State the main task the screen is for.\n2. Walk through the task step by step as a first-time user.\n3. Flag anything hidden, ambiguous or easy to miss.\n4. Check labels, empty states and error states.\n5. Rank findings by how badly they block the task.\n",
+  "user_message": "On the banking app we review, the bank insists the primary button is always bottom right and always says \"Continue\", never \"Next\" or \"Submit\". Today's review didn't flag a \"Next\" button. I'd like ux-review to check for that every time.",
+  "subtype": "project_specific"
+}

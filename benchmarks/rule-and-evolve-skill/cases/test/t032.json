@@ -1,0 +1,44 @@
+{
+  "id": "t032",
+  "cluster": "t032",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "dashboard-build",
+  "skill_text": "---\nname: dashboard-build\ndescription: 'Build a monitoring dashboard for a service from its metrics.'\n---\n\n# dashboard-build\n\n1. List the service's request, error and latency metrics.\n2. Add one panel for request rate.\n3. Add one panel for error rate as a percentage.\n4. Add one panel for average latency.\n5. Group the panels by endpoint and set the time range to the last day.\n6. Share the dashboard link with the service owner.\n",
+  "user_message": "The checkout dashboard you built shows average latency, and it looked fine all week while one customer in twenty waited eight seconds. I think the skill should chart p50, p95 and p99 instead of the average. Would you take that on when you have a moment?",
+  "pool_vocab": {
+    "situations": [
+      "a service with steady latency",
+      "a service whose slowest requests take ten times the median",
+      "a service with only a few requests an hour",
+      "a service that exposes latency as a histogram",
+      "a service that exposes only an average",
+      "an endpoint that streams for minutes",
+      "a batch job with no request latency",
+      "a service behind a cache with a high hit rate",
+      "a service with one slow endpoint among twenty",
+      "a service whose latency spikes during backups",
+      "a service with latency in two units",
+      "a brand-new service with a day of data"
+    ],
+    "variants": [
+      "for the service owner",
+      "for an executive weekly review",
+      "when the metrics store has gaps",
+      "and the dashboard is shown on a wall screen",
+      "when panels are limited to six",
+      "with the time range set to a week",
+      "for a service in two regions",
+      "when the owner prefers averages",
+      "and an alert already uses the average",
+      "when the dashboard replaces an old one"
+    ]
+  },
+  "expected_effect": 0.3,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1032,
+  "cites_rule": false
+}

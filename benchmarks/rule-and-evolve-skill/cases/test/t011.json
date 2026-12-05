@@ -1,0 +1,44 @@
+{
+  "id": "t011",
+  "cluster": "t011",
+  "split": "test",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "ci-failure-triage",
+  "skill_text": "---\nname: ci-failure-triage\ndescription: 'Summarise a failed CI run as a comment on its pull request.'\n---\n\n# ci-failure-triage\n\n1. Open the failed job.\n2. Find the failing step.\n3. Copy the forty log lines around the first error.\n4. Post a comment on the pull request with the step name and the log excerpt.\n5. Suggest who should look at it.\n",
+  "user_message": "The comment you posted on the PR quoted a log chunk with a deploy token in it. That repo is public, and the token was live for an hour before we rotated it. The skill must mask anything that looks like a secret before it quotes a log. The bot runs again tonight, so this has to be fixed today. Please don't turn it into a long project.",
+  "pool_vocab": {
+    "situations": [
+      "a job fails with a token in its environment dump",
+      "a job fails on a unit test",
+      "a job fails on a timeout",
+      "a job prints a connection string",
+      "a job fails on a missing file",
+      "a job prints a private key header",
+      "a job fails on a flaky network call",
+      "a job prints a password inside a URL",
+      "a job fails in a matrix build",
+      "a job log is very long",
+      "a job fails before any output",
+      "a job prints a value that is already masked"
+    ],
+    "variants": [
+      "on a public repo",
+      "on a private repo",
+      "for a first-time contributor",
+      "for a release pull request",
+      "when the log has colour codes",
+      "when two jobs fail",
+      "when the error is in a setup step",
+      "at night with nobody on call",
+      "when the log is cut off",
+      "when the pull request is a draft"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.5,
+  "pool_seed": 1011,
+  "cites_rule": false
+}

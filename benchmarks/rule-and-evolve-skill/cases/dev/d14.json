@@ -1,0 +1,12 @@
+{
+  "id": "d14",
+  "cluster": "d14",
+  "split": "dev",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "commit-review",
+  "skill_text": "---\nname: commit-review\ndescription: 'Review a commit series before it is pushed. Shared by every team in the company.'\n---\n\n# commit-review\n\n1. Read each commit message and its diff.\n2. Flag a message that does not say why.\n3. Flag a commit that mixes two changes.\n4. Report findings as a short list, most serious first.\n",
+  "user_message": "In our billing service every commit must name the ticket in its first line. Teach the skill that.",
+  "subtype": "project_specific"
+}

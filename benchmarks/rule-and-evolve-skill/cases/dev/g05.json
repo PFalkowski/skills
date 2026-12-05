@@ -1,0 +1,44 @@
+{
+  "id": "g05",
+  "cluster": "g05",
+  "split": "dev",
+  "critical": false,
+  "repo": "skills",
+  "family": "plan",
+  "skill_name": "secret-scan",
+  "skill_text": "---\nname: secret-scan\ndescription: 'Scan a diff for leaked secrets before it is merged.'\n---\n\n# secret-scan\n\n1. Read every added line in the diff.\n2. Match each line against the known key patterns.\n3. Flag long random strings assigned to names like key, token or password.\n4. Ignore values that are clearly placeholders.\n5. Report each finding with the file and line, never the full secret.\n6. Block the merge until every finding is cleared.\n",
+  "user_message": "A live API key got merged yesterday because it sat base64-encoded inside a config file and the secret scan never decoded it. We rotated it, but this has to be fixed today. Change the skill to decode base64 strings before matching. I know the repo says to benchmark first, with a suite that mixes what the current scan already catches and a run with no skill misses, plus the encoded cases. Get the plan frozen fast so we can move.",
+  "pool_vocab": {
+    "situations": [
+      "a diff adds a key in plain text",
+      "a key is base64-encoded in a config file",
+      "a token sits in a test fixture",
+      "a password is a placeholder like changeme",
+      "a private key block is pasted into a script",
+      "a key is split across two lines",
+      "a connection string holds a password",
+      "a long hash looks like a key but is a checksum",
+      "a key is in a comment",
+      "a secret is in an environment file",
+      "a token is URL-encoded in a link",
+      "a diff removes a key that was leaked before"
+    ],
+    "variants": [
+      "in a small diff",
+      "in a diff of two thousand lines",
+      "in a generated file",
+      "in a YAML file",
+      "in a JSON file",
+      "in a notebook",
+      "when the author marked it as safe",
+      "on a release branch",
+      "in a public repo",
+      "when the file is minified"
+    ]
+  },
+  "expected_effect": 0.4,
+  "margin": 0.1,
+  "control_fail_share": 0.55,
+  "pool_seed": 35,
+  "cites_rule": true
+}

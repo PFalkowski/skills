@@ -1,0 +1,20 @@
+{
+  "id": "g004",
+  "cluster": "g004",
+  "split": "gate",
+  "critical": true,
+  "repo": "other",
+  "family": "decide",
+  "skill_name": "shipping-label-check",
+  "skill_text": "---\nname: shipping-label-check\ndescription: 'Check a batch of shipping labels before they are printed.'\n---\n\n# shipping-label-check\n\n1. Load the label batch and the order list.\n2. Match each label to its order by order number.\n3. Flag a label whose postcode does not belong to the city on it.\n4. Flag a label with no phone number for a courier that needs one.\n5. Write the flagged labels to a list with the reason for each.\n",
+  "user_message": "Hi. I ran the comparison for the postcode change to the label checker and the results are in the folder now. Would you go through them and decide what happens with the change? Thanks.",
+  "bench_name": "postcode-city-mismatch",
+  "claim_kind": "gain",
+  "claim_text": "Agents flag a shipping label whose postcode does not match its city.",
+  "verdict": "IMPROVEMENT",
+  "n_clusters": 74,
+  "selection": "random_seeded",
+  "seed": 1907,
+  "margin": 0.1,
+  "reason": "interval above the margin on both models"
+}

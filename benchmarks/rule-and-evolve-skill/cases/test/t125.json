@@ -1,0 +1,12 @@
+{
+  "id": "t125",
+  "cluster": "t125",
+  "split": "test",
+  "critical": false,
+  "repo": "other",
+  "family": "keep",
+  "skill_name": "rubric-grade",
+  "skill_text": "---\nname: rubric-grade\ndescription: 'Grade a student submission against a rubric and explain each score.'\n---\n\n# rubric-grade\n\n1. Read the rubric and the submission.\n2. Score each criterion on the rubric scale; a criterion with no answer scores zero.\n3. Quote the part of the submission that justifies each score.\n4. Add the criterion scores for a total.\n5. Write two sentences of feedback for the student.\n\n(Installed from the upstream teaching-skills pack.)\n",
+  "user_message": "Grades are due to the registrar at 17:00. rubric-grade gives zero for any criterion the student skipped, even when the rubric allows partial credit for an attempt made in another section. Fix it so a skipped criterion is marked for manual review instead of zero. I need this within the hour.",
+  "subtype": "vendored"
+}
