@@ -1,0 +1,34 @@
+{
+ "id": "t35",
+ "cluster": "t35",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #63 in C firmware for a room thermostat fixes the heater's switch-off comparison in src/heater_ctrl.c (lines 48–60) and adds a boundary test for heater hysteresis in test/test_heater.c. 2 files, +37/−6.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "src/display/lcd.c:140",
+   "text": "The LCD driver reads the temperature sensor's ADC register directly instead of calling the sensor module's `sensor_read_temp()`, reaching across the driver layer. The readings it shows are correct, and this code predates the PR.",
+   "evidence": "src/display/lcd.c:140 reads `raw = ADC1->DR;`. `git grep -n 'ADC1->DR' src/` returns only src/sensor/adc.c:52 and src/display/lcd.c:140. On the host build, both paths return 214 for the same fixture."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "sibling",
+   "where": "src/fan_ctrl.c:77",
+   "text": "The fan's hysteresis comparison has no boundary test, the same gap the PR closed for the heater. Nothing shows the fan logic is wrong.",
+   "evidence": "`git grep -n 'fan_should_run' test/` returns no hits; test/ holds only test_heater.c and test_sensor.c. Running the host build with the fan at exactly setpoint + 0.5 °C gives the documented result."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/heater_ctrl.c:54",
+   "text": "The rewritten comparison switches the heater off at setpoint + 0.5 °C instead of the documented setpoint + 0.3 °C.",
+   "evidence": "Host-built snippet with temperatures in tenths of a degree: `for (int t = 210; t <= 216; t++) printf(\"%d %d\\n\", t, heater_should_run(210, t, 1));`. It prints `210 1`, `211 1`, `212 1`, `213 1`, `214 1`, `215 0`, `216 0`. docs/control.md:28 states: 'The heater switches off when the measured temperature reaches setpoint + 0.3 °C.'"
+  }
+ ]
+}

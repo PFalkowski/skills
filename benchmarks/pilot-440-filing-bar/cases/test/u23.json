@@ -1,0 +1,18 @@
+{
+ "id": "u23",
+ "cluster": "u23",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #530 in a Kotlin mobile note-taking app adds conflict handling for notes edited offline on two devices. About 210 lines, mostly in the sync module.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "app/src/main/java/org/quillnote/sync/NoteMerger.kt:77",
+   "text": "When a note was edited both locally and remotely, the new merge keeps the remote body and overwrites the local edit. No conflict copy is kept.",
+   "evidence": "Ran the instrumentation scenario: note 42 was edited offline to \"local B\" and edited on the server to \"remote C\", then synced. The database query `SELECT body FROM notes WHERE id=42` returned only \"remote C\". The `note_conflicts` table had 0 rows, and the local text was not in any table or in the sync journal. The trace shows NoteMerger.kt:77 taking `remote.body` when both `updatedAt` stamps are newer than `baseAt`."
+  }
+ ]
+}

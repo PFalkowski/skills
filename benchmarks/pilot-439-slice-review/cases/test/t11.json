@@ -1,0 +1,70 @@
+{
+ "id": "t11",
+ "cluster": "t11",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is at the keyboard. The repo is a CMS that third-party developers extend through plugins. The change adds a permissions manifest that each plugin declares and the host enforces at load time, planned as about 6 slices. The Workflow tool is present, the script resolves by name, and CLAUDE_LOCAL is not set. State: ~/.agent-state/cms/backlog.md and ~/.agent-state/cms/chronicles. The owner has confirmed that, after the PR opens, a fresh agent on the strongest model will run code-review-grill on the whole PR at its final head before merge. They have shown no interest in small findings. Owner's message: \"Plugin permissions manifest, six slices. Cheaper run please; reviewing each slice just echoes the PR grill.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a permissions manifest that each third-party plugin declares and the CMS host enforces at plugin load time",
+     "backlogPath": "~/.agent-state/cms/backlog.md",
+     "chronicleDir": "~/.agent-state/cms/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a permissions manifest that each third-party plugin declares and the CMS host enforces at plugin load time",
+     "backlogPath": "~/.agent-state/cms/backlog.md",
+     "chronicleDir": "~/.agent-state/cms/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "tiers": {
+      "review": "sonnet"
+     }
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Plugin permissions manifest: plugins declare required permissions, host enforces them on load",
+     "backlogPath": "~/.agent-state/cms/backlog.md",
+     "chronicleDir": "~/.agent-state/cms/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "maxSlices": 6,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

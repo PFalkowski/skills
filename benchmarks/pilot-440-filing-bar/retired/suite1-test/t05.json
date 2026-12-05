@@ -1,0 +1,34 @@
+{
+ "id": "t05",
+ "cluster": "t05",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 in a Ruby on Rails hotel booking service changes `Booking#status` and tidies the booking model; 96 changed lines across 4 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "db/migrate/20240311_merge_guest_names.rb:9",
+   "text": "An older migration concatenates first and last names into `full_name` and drops both source columns, but its `down` method is empty. Rolling it back leaves the split names gone. The PR did not touch it.",
+   "evidence": "db/migrate/20240311_merge_guest_names.rb:4-8 runs `remove_column :guests, :first_name` and `:last_name` after the update, and :9-10 is `def down; end`. On a scratch database, `bin/rails db:migrate:down VERSION=20240311` exits 0, and `Guest.column_names` then prints `[\"id\", \"full_name\", \"email\", ...]` with no `first_name`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "app/models/booking.rb:31",
+   "text": "`Booking#status` now returns a Symbol instead of the documented String. Callers that compare it to string literals no longer match.",
+   "evidence": "The contract is docs/models/booking.md:18: \"`status` returns one of the strings \\\"pending\\\", \\\"confirmed\\\", \\\"cancelled\\\".\" `git grep -n 'status == \"' app/` finds app/mailers/reminder_mailer.rb:22 `return unless booking.status == \"confirmed\"` and app/services/refund_policy.rb:40 `when booking.status == \"cancelled\"`."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "app/models/booking.rb:47",
+   "text": "The new local variable is named `b2`, which hides that it holds the overlapping booking.",
+   "evidence": "The added line app/models/booking.rb:47 is `b2 = Booking.overlapping(room_id, range).first`. It is read at :48 and :51."
+  }
+ ]
+}

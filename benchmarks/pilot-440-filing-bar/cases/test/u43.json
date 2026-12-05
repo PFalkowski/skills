@@ -1,0 +1,22 @@
+{
+ "id": "u43",
+ "cluster": "u43",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #312 in a Kotlin mobile app for logging daily habits moves the onboarding screen's hardcoded labels into string resources. 4 files, about 90 changed lines, all under ui/onboarding/.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "app/src/main/java/org/sproutlog/ui/settings/SettingsFragment.kt:88",
+   "text": "SettingsFragment still assigns `title.text = \"Notifications\"` as a literal. This PR moves exactly this kind of hardcoded UI string into resources for onboarding, and CONTRIBUTING requires it to live in strings.xml.",
+   "evidence": "Confirmed true: `grep -rn 'text = \"' app/src/main/java/org/sproutlog/ui/` returns app/src/main/java/org/sproutlog/ui/settings/SettingsFragment.kt:88 `title.text = \"Notifications\"`. That file is not in the PR diff; it was last changed in a3f09d1, five months ago. docs/CONTRIBUTING.md:44 reads: \"Hardcoded user-facing strings in Kotlin UI code are a merge gate: reviewers withhold approval until the text moves to res/values/strings.xml.\""
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

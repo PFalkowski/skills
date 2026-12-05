@@ -1,0 +1,34 @@
+{
+ "id": "u32",
+ "cluster": "u32",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #58 in a Rust command-line tool that finds duplicate photos adds a `scan --since` option and an all-black-image test for the perceptual hash. 160 changed lines in 6 files. The maintainers audit layering breaches in the CLI crate before splitting it into a library, and want each one recorded on the project board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "sibling",
+   "where": "src/hash/dhash.rs:30",
+   "text": "The difference hash has no test for an all-black image, the edge case the PR added a test for in the perceptual hash. The PR did not touch this file.",
+   "evidence": "At the PR head, `git grep -n 'black' src/hash/ tests/` returns only the new test, tests/phash_edge.rs:12. Running `dhash` by hand on an 8×8 all-black PNG returns `0x0000000000000000`, as the module comment says it should. No test exercises that case."
+  },
+  {
+   "id": "F2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "src/cli/scan.rs:71",
+   "text": "The new local that holds the parsed `--since` cutoff is named `tmp2`, which hides that it is a timestamp.",
+   "evidence": "src/cli/scan.rs:71 reads `let tmp2 = parse_since(&args.since)?;`, and the variable is used at :74 and :90. `cargo clippy` reports nothing for it."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_architecture",
+   "scope": "diff",
+   "where": "src/cli/scan.rs:83",
+   "text": "The new `--since` filter calls the on-disk store's internal `rows_after()` directly instead of going through the `Store` trait that the rest of the CLI uses.",
+   "evidence": "src/cli/scan.rs:83 calls `crate::store::disk_impl::rows_after(&conn, cutoff)`. `git grep -n 'disk_impl::' src/cli/` returns only this line; all other CLI code calls `Store` methods. On the 3,400-photo test library, the scan output is identical to filtering through `Store::list()`, and all tests pass."
+  }
+ ]
+}

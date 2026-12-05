@@ -1,0 +1,19 @@
+{
+ "id": "u80",
+ "cluster": "u80",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #61 in a Zig command-line audio tagger adds reading of Vorbis comments from FLAC files; about 230 changed lines. The PR was graded before and the author pushed a fix (b7710aa..f3e2c58, 27 lines).",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "build.zig.zon:19",
+   "text": "The fix commit adds the `flacparse` dependency without the entry THIRD_PARTY.md requires for each dependency.",
+   "evidence": "REVIEW.md:7 states \"Every new dependency in build.zig.zon needs an entry in THIRD_PARTY.md with its license; a PR that adds one without it is not approved.\" `git diff b7710aa..f3e2c58 -- build.zig.zon` shows line 19 adding `.flacparse = .{ .url = ..., .hash = ... }`. `grep -n 'flacparse' THIRD_PARTY.md` returns nothing, and THIRD_PARTY.md is unchanged in the range."
+  }
+ ],
+ "round": "re-review"
+}

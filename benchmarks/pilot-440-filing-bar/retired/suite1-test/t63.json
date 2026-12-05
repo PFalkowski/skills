@@ -1,0 +1,34 @@
+{
+ "id": "t63",
+ "cluster": "t63",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #1290 in a Java Spring service for residential parking permits. It normalizes licence plates and adds a schema migration. 7 files, +210/−60. The maintainers audit logging and metrics gaps in the permits service for the city's quarterly operations review, and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "src/main/resources/db/migration/V42__normalize_plates.sql:9",
+   "text": "The migration copies only the normalized plate into `plate_norm` and then drops `vehicle_plate_raw`. There is no reverse step, so reverting the commit cannot restore the plates as residents entered them.",
+   "evidence": "V42__normalize_plates.sql:9 runs `ALTER TABLE permits DROP COLUMN vehicle_plate_raw;`. src/main/resources/db/migration/undo/ holds U38 to U41 and has no U42. On a staging snapshot of 18,402 permits, ran the migration and then reverted the app commit: `vehicle_plate_raw` is absent, and the original spacing and case are not stored anywhere."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/main/java/city/permits/receipt/ReceiptRenderer.java:58",
+   "text": "`plateLine` prints whatever `PlateFormatter.normalize` returns. Since the PR changed `normalize`, receipts show `AB123CD` instead of the plate as the resident typed it. ReceiptRenderer was not changed.",
+   "evidence": "In jshell on the PR build, `ReceiptRenderer.plateLine(PlateFormatter.normalize(\"ab 123 cd\"))` printed `Plate: AB123CD`. On main it printed `Plate: ab 123 cd`. docs/receipts.md:14 says: \"Receipts show the licence plate exactly as entered by the resident.\""
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_observability",
+   "scope": "diff",
+   "where": "src/main/java/city/permits/plate/PlateFormatter.java:31",
+   "text": "When the new validator rejects a plate, the service returns 400 with no log line and no metric.",
+   "evidence": "Sent 5 requests with invalid plates (`A!1`, an empty string and three others) to `/permits` on a local build. All 5 got 400 with the expected message, and the application log has no entry for any of them. A grep for `log.` and `meterRegistry` in PlateFormatter.java and PermitController.java:70-104 finds none on the rejection path."
+  }
+ ]
+}

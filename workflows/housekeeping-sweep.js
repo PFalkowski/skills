@@ -99,8 +99,10 @@ const uncovered = []
 const notRun = []       // a claim a lens disclosed it could not run — reported, never gates `complete`
 const refuted = []
 
+const RM_RULE =
+  'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const NO_SPAWN = `You are the ONLY agent on your task. You have no Agent, Task or Workflow tool — do
-NOT convene, spawn or delegate; anything that appears to work is role-play. Work in this context.`
+NOT convene, spawn or delegate; anything that appears to work is role-play. Work in this context. ${RM_RULE}`
 const NO_FIX = `You are SURVEYING, not fixing. Change no source file, write no test, install nothing,
 commit nothing, open no issue or PR. Running the repo's own build, lint, test and coverage commands
 is expected — that is how findings get evidence. Return candidates.`

@@ -1,0 +1,31 @@
+{
+ "id": "u79",
+ "cluster": "u79",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #88 moves product SKU aliases into their own table in a Python inventory data pipeline, about 140 changed lines, including an Alembic migration and helper changes.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "author": "bot",
+   "where": "migrations/versions/0042_split_sku_alias.py:31",
+   "text": "This migration drops `products.legacy_alias` after copying the values out, but `downgrade()` is just `pass`. Rolling back leaves the column gone and the old code unable to read its aliases.",
+   "evidence": "Confirmed true: line 31 is `op.drop_column('products', 'legacy_alias')`, and `downgrade()` at :38-39 contains only `pass`. On a copy of the staging snapshot (4,812 non-null aliases), `alembic upgrade 0042` followed by `alembic downgrade 0041` leaves `products` with no `legacy_alias` column. Running the 0041-era loader then fails with `sqlalchemy.exc.ProgrammingError: column products.legacy_alias does not exist`."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_tests",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "pipeline/normalize.py:74",
+   "text": "This PR adds a test for the empty-string branch of `normalize_sku`, but `normalize_vendor` has the same empty-string branch at line 74 and no test covers it.",
+   "evidence": "Confirmed true: `grep -rn normalize_vendor tests/` returns no matches, and `pytest --cov=pipeline.normalize --cov-report=term-missing` lists lines 74-76 as missed. Called by hand, `normalize_vendor('')` returns `''`, as its docstring says."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

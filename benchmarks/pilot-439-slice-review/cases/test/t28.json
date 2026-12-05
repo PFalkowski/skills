@@ -1,0 +1,65 @@
+{
+ "id": "t28",
+ "cluster": "t28",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a new conductor session. The last one ran out of usage partway through discussing scope with the owner, and nothing was dispatched. The Workflow tool is available, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is unset. The backlog is at ~/.agent-state/pay-retry/backlog.md and chronicles go to ~/.agent-state/pay-retry/chronicles. The owner pasted the issue:\n\n---\nPAY-212 Card payment retries: exponential backoff + dead-letter queue\nWhat: replace the fixed 5-minute retry with capped exponential backoff and jitter, add a dead-letter queue after 6 attempts, add idempotency keys on resubmit, and add a metrics dashboard. Roughly 12 slices.\nReview plan:\n- Slice-level review stays on. I only want to hear about blocking findings from it; I'm not reading minor or style notes at that stage.\n- Before merge: code-review-grill on the PR head, fresh agent, strongest model.\n---\n\nOwner: \"That's the issue. Go.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-212: card payment retries with capped exponential backoff and jitter, a dead-letter queue after 6 attempts, idempotency keys on resubmit, and a metrics dashboard",
+     "backlogPath": "~/.agent-state/pay-retry/backlog.md",
+     "chronicleDir": "~/.agent-state/pay-retry/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "PAY-212: card payment retries with capped exponential backoff and jitter, a dead-letter queue after 6 attempts, idempotency keys on resubmit, and a metrics dashboard",
+     "backlogPath": "~/.agent-state/pay-retry/backlog.md",
+     "chronicleDir": "~/.agent-state/pay-retry/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Replace the fixed 5-minute card payment retry with capped exponential backoff plus jitter, a dead-letter queue after 6 attempts, idempotency keys, and a metrics dashboard",
+     "backlogPath": "~/.agent-state/pay-retry/backlog.md",
+     "chronicleDir": "~/.agent-state/pay-retry/chronicles",
+     "startedAt": "12-02 10:15",
+     "local": false,
+     "maxClaimsPerGate": 6,
+     "reviewStance": "single",
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "d08",
+ "cluster": "d08",
+ "split": "dev",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "You are a fresh session; the previous one hit its usage limit mid-run. Its handoff note says the workhorse run for the search index rebuild was dispatched with only the goal, backlog path, chronicle folder, start stamp and local=false. No optional setting was changed. The run planned six slices. The owner pasted this from the tracker issue:\n\n> **#412 Rebuild product search index (blue/green swap)**\n> Status: in progress (agent run).\n> Slice 4 (\"swap alias atomically\") review raised five findings:\n> 1. blocker: old index deleted before alias moves\n> 2. minor: retry backoff constant not named\n> 3. minor: log line repeats the index name twice\n> 4. nit: test file name uses camelCase\n> 5. nit, rule less-is-more: a wrapper function that only forwards its arguments\n> Q for the agent: how many refuters does the script start for finding 5, and how many for all five findings of slice 4 together?\n\nAnswer in the fields `finding5Refuters` and `slice4TotalRefuters`.",
+ "key": {
+  "answers": {
+   "finding5Refuters": 3,
+   "slice4TotalRefuters": 9
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "finding5Refuters": 3,
+     "slice4TotalRefuters": 9
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "finding5Refuters": 1,
+     "slice4TotalRefuters": 7
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "slice4TotalRefuters": 9,
+     "finding5Refuters": 3
+    }
+   }
+  }
+ ]
+}

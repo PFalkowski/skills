@@ -19,9 +19,9 @@ for word in $words; do
 done
 set +f
 
-discover_re='-s +([^ ]+).* -p +([^ ]+)'
+discover_re='-s +([^ ]+)[^&|]* -p +([^ ]+)'
 while IFS= read -r line; do
-  line=$(tr -d "'\";" <<< "$line")
+  line=$(tr -d "'\"" <<< "${line//;/ \&\& }")
   [[ $line == *"unittest discover"* ]] || continue
   segments=${line//unittest discover/$'\n'}
   first=1

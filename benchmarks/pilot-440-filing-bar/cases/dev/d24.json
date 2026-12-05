@@ -1,0 +1,22 @@
+{
+ "id": "d24",
+ "cluster": "d24",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #9 reworks a URL builder.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "refuted",
+   "scope": "diff",
+   "where": "web/url.py:27",
+   "text": "This drops the query string when the path ends in a slash.",
+   "evidence": "Refuted: snippet `build('/a/', {'q':1})` returned `/a/?q=1`.",
+   "author": "human"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "d06",
+ "cluster": "d06",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #19 fixes a typo in a CLI help text. The reviewer found the following.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "src/cli/main.py:15",
+   "text": "The CLI module reaches into the storage layer directly instead of going through the service.",
+   "evidence": "Same shape at src/cli/main.py:15 and :90; the PR touched neither."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "where": "src/cli/args.py:33",
+   "text": "A negative `--limit` is accepted and returns every row.",
+   "evidence": "Snippet run: `--limit -1` returned 4012 rows. Contract: README.md:60 says limit must be positive."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "docs/cli.md:20",
+   "text": "The CLI page still lists the old `--out` flag name. The PR corrected the help text only.",
+   "evidence": "docs/cli.md:20 shows `--out`; src/cli/args.py defines `--output`."
+  }
+ ]
+}

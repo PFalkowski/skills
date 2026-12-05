@@ -92,8 +92,8 @@ test('place: parsePlace refuses each invalid form', () => {
 });
 
 test('place: NFC and NFD spellings give one key', () => {
-  assert.strictEqual(parsePlace('wing/café'), parsePlace('wing/café'));
-  assert.strictEqual(showPlace(parsePlace('wing/café')), 'wing/café');
+  assert.strictEqual(parsePlace('wing/caf\u00e9'), parsePlace('wing/cafe\u0301'));
+  assert.strictEqual(showPlace(parsePlace('wing/cafe\u0301')), 'wing/caf\u00e9');
 });
 
 test('place: checkLimits names the field and the limit', () => {

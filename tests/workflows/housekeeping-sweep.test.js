@@ -198,6 +198,17 @@ console.log('stamped output:')
     () => r2.logs.length > 0 && r2.logs.every(m => !m.startsWith('[')))
 }
 
+console.log('')
+console.log('rm targets must be guarded:')
+{
+  const r = await run({ args: baseArgs(), agentFn: mkAgent() })
+  const labels = new Set(r.dispatched.map(d => d.opts.label.split(':')[0]))
+  const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
+  await t('the run reached the house-rules, lens, verify and plan prompts',
+    () => ['house-rules', 'lens', 'verify', 'plan'].every(l => labels.has(l)))
+  await t('every dispatched prompt carries the rm rule', () => r.dispatched.every(d => RULE.test(d.prompt)))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()

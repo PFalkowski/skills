@@ -1,0 +1,22 @@
+{
+ "id": "d25",
+ "cluster": "d25",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #73 changes pagination in an orders API.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "api/orders.py:140",
+   "text": "The delete handler removes the order row before it archives the order, so a crash in between loses the order.",
+   "evidence": "Confirmed true: snippet that raises after delete left no row and no archive.",
+   "author": "human"
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "u05",
+ "cluster": "u05",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #318 in a municipal library loans service (Kotlin, Spring, Flyway): \"Merge borrower phone fields into one contact column\". It changes 9 files and about 260 lines, including a new forward and undo migration pair and a switch of one borrower write in BorrowerRepository to the AuditedJdbc wrapper.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/main/resources/db/migration/V42__merge_borrower_contact.sql:7",
+   "text": "This migration copies only `phone_mobile` into `contact_phone` and then drops both `phone_home` and `phone_mobile`. The undo script is empty, so rolling back gives you the old columns back with nothing in them, and every home-only number is gone for good.",
+   "evidence": "Confirmed true: src/main/resources/db/migration/U42__merge_borrower_contact.sql in the PR is 0 bytes. V42 line 7 runs `UPDATE borrower SET contact_phone = phone_mobile;`, and lines 9-10 run `ALTER TABLE borrower DROP COLUMN phone_home, DROP COLUMN phone_mobile;`. Ran `./gradlew flywayMigrate` and then `flywayUndo` against a restored copy of the staging dump (9,880 borrowers, 1,214 of them with only `phone_home` set). After migrate, those 1,214 rows have `contact_phone IS NULL`. After undo, `\\d borrower` shows `phone_home` and `phone_mobile` back, and `SELECT 1 FROM borrower WHERE phone_home IS NOT NULL OR phone_mobile IS NOT NULL LIMIT 1` returns 0 rows. Reverting commit a91c3e0 removes the migration files but leaves the schema and data as V42 left them."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "author": "human",
+   "where": "src/main/kotlin/org/citylib/loans/hold/HoldRepository.kt:77",
+   "text": "You moved the borrower write in BorrowerRepository onto AuditedJdbc, but HoldRepository still writes `borrower.hold_limit` with a bare `jdbcTemplate.update`. Our contributing guide says that fails review. This PR doesn't touch that file.",
+   "evidence": "Confirmed true: docs/CONTRIBUTING.md:31 reads \"All writes to borrower* tables go through AuditedJdbc. A change containing a direct jdbcTemplate write to a borrower* table fails review and is not merged.\" `git grep -n 'jdbcTemplate.update' -- src/main/kotlin | grep -i borrower` returns src/main/kotlin/org/citylib/loans/hold/HoldRepository.kt:77: `jdbcTemplate.update(\"UPDATE borrower SET hold_limit = ? WHERE id = ?\", limit, id)`. `git diff origin/main...HEAD --stat` does not list HoldRepository.kt. The same command on main also showed BorrowerRepository.kt:54, which this PR replaced with `auditedJdbc.update(...)`."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

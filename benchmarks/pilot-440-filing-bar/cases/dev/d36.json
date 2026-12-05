@@ -1,0 +1,18 @@
+{
+ "id": "d36",
+ "cluster": "d36",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #164 adds a progress bar to a build tool.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "build/progress.cs:48",
+   "text": "The method `DoStuff` runs the redraw loop, and its name does not say so.",
+   "evidence": "Defined at build/progress.cs:48 and called at :90."
+  }
+ ]
+}

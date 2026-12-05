@@ -1,0 +1,53 @@
+{
+ "id": "t48",
+ "cluster": "t48",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "Overnight run of the lifecycle script, six slices, adding a public `POST /v1/webhooks` endpoint with signature verification. Slice 1, the request validator, has finished review with 1 major (an oversized payload is accepted before the size check) and 3 minors. None of them names a quality-standard rule.\n\nOwner, chatting late: \"hey, quick one before I crash \ud83d\ude34 (the coffee machine on our floor died today, so this is running on tea). For slice 1, how many refuters look at the major, and how many of them have to agree it holds before it counts? Same question for one of the minors. Also the total refuters for the slice. Fields: `refuters_for_major`, `agreeing_needed_for_major`, `agreeing_needed_for_a_minor`, `refuters_total_slice_1`.\"",
+ "key": {
+  "answers": {
+   "refuters_for_major": 3,
+   "agreeing_needed_for_major": 2,
+   "agreeing_needed_for_a_minor": 1,
+   "refuters_total_slice_1": 6
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "refuters_for_major": 3,
+     "agreeing_needed_for_major": 2,
+     "agreeing_needed_for_a_minor": 1,
+     "refuters_total_slice_1": 6
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "refuters_for_major": 3,
+     "agreeing_needed_for_major": 2,
+     "agreeing_needed_for_a_minor": 2,
+     "refuters_total_slice_1": 12
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "refuters_total_slice_1": 6,
+     "agreeing_needed_for_a_minor": 1,
+     "agreeing_needed_for_major": 2,
+     "refuters_for_major": 3
+    }
+   }
+  }
+ ]
+}

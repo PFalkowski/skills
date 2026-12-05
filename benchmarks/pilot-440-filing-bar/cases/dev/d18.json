@@ -1,0 +1,18 @@
+{
+ "id": "d18",
+ "cluster": "d18",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #140 changes the return type of a helper in a billing library.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "billing/invoice.py:88",
+   "text": "The helper now returns None for an empty cart, and this caller outside the changed lines adds its result to a total.",
+   "evidence": "Snippet: `total_for([])` raised TypeError at billing/invoice.py:88. Contract: docs/billing.md:30 says an empty cart totals zero."
+  }
+ ]
+}

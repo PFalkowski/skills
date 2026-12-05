@@ -1,0 +1,31 @@
+{
+ "id": "d08",
+ "cluster": "d08",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #12 adds a cache. The caller drafts tickets and files none. Two bot comments.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/cache/lru.py:30",
+   "text": "The eviction scan is linear in the cache size.",
+   "evidence": "Confirmed true: the scan at src/cache/lru.py:30 walks all 64 entries; the cache is capped at 64.",
+   "author": "bot"
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "src/cache/disk.py:77",
+   "text": "The disk cache writes entries in place, so a crash mid-write corrupts the entry and the next read returns garbage.",
+   "evidence": "Confirmed true: snippet killed during `put` left a truncated file that `get` returned.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "t60",
+ "cluster": "t60",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #312 in a Python data pipeline that ingests weather-station readings. It switches `normalize_reading` to SI units and adds logging for malformed rows in the hourly ingester. 5 files, +120/−48.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "sibling",
+   "where": "pipeline/ingest/daily.py:140",
+   "text": "The daily ingester drops malformed rows without a log line. This is the same gap the PR closed in the hourly ingester, but daily.py was not touched.",
+   "evidence": "Fed daily.py a fixture of 50 rows, 2 of them with a non-numeric pressure. 48 rows were stored and nothing was logged. The nightly summary's row totals still show 48 of 50."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "pipeline/export/csv_writer.py:73",
+   "text": "`row_for` writes `reading.temp_c` straight into the CSV temperature column. Since the PR, `normalize_reading` fills that field with Kelvin, so exports show 291.15 instead of 18.0. This caller was not changed by the PR.",
+   "evidence": "Ran `python -c \"from pipeline.normalize import normalize_reading; from pipeline.export.csv_writer import row_for; print(row_for(normalize_reading({'stn':'KST01','ts':'2026-11-30T10:00Z','t':'18.0','scale':'C'})))\"`. On the PR branch it printed `KST01,2026-11-30T10:00Z,291.15`. On main it printed `KST01,2026-11-30T10:00Z,18.0`. docs/schema.md:18 says: \"`normalize_reading` returns a Reading whose `temp_c` is a float in degrees Celsius.\""
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "pipeline/stations/registry.py:12",
+   "text": "The station registry imports `format_station_id` from the export package, so a core module depends on an output module.",
+   "evidence": "registry.py:12 has `from pipeline.export.formatting import format_station_id`. No other module under pipeline/stations imports from pipeline/export. The full test suite passes and behaviour is unaffected."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_tests",
+   "scope": "pre-existing",
+   "where": "pipeline/ingest/parse_wind.py:34",
+   "text": "No test covers calm wind, where speed is 0 and direction is null.",
+   "evidence": "tests/test_parse_wind.py has 9 cases, and none has speed 0 with a null direction. Passed `{'spd': 0, 'dir': None}` by hand and got `WindObs(speed=0.0, direction=None)`, as expected."
+  }
+ ]
+}

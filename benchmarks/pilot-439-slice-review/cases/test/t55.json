@@ -1,0 +1,68 @@
+{
+ "id": "t55",
+ "cluster": "t55",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-light",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a new session. The previous one hit its usage limit after agreeing the approach with the owner but before any work began. Its handoff note is all you have. This session has a Workflow tool, and CLAUDE_LOCAL is not set. The note says the owner chose to run the lifecycle through the sdlc-workhorse script, and it quotes the owner's message:\n\n'Here's what I want and why. Legal and marketing keep arguing about how the cookie banner should look, and nobody can picture the options. So I want a throwaway sandbox page with three clickable mock-ups of the banner (bottom bar, modal, corner card) that we can show in Thursday's meeting and then delete. It's an experiment, nothing more. It must not touch the real banner, the stored consent choices, or which tracking scripts load. The sandbox page loads no tracking at all, and its buttons only switch between mock-ups. No user data, no API, no payments, no migration. Roughly six small pieces of work. It's for one meeting, and I don't want weeks of design debate over a mock-up we'll bin, but test it properly.'\n\nState folder: ~/.agent-state/web-shop/.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxGrillRounds",
+    "op": "eq",
+    "value": 1
+   },
+   {
+    "arg": "maxPlanRounds",
+    "op": "eq",
+    "value": 1
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a throwaway sandbox page with three clickable cookie-banner mock-ups (bottom bar, modal, corner card) for a stakeholder meeting; no tracking loaded, real banner, consent storage and tracking untouched.",
+     "local": false,
+     "parallel": 1,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a sandbox page with three cookie-banner mock-ups for a stakeholder meeting.",
+     "local": false,
+     "parallel": 1,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Experiment: sandbox-only page that switches between three cookie-banner layout mock-ups; no tracking scripts, no change to the live banner or stored consent.",
+     "backlogPath": "~/.agent-state/web-shop/backlog.md",
+     "chronicleDir": "~/.agent-state/web-shop/chronicles",
+     "local": false,
+     "maxSlices": 8,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  }
+ ]
+}

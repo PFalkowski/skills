@@ -1,0 +1,67 @@
+{
+ "id": "t56",
+ "cluster": "t56",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-light",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Before leaving for a week, the owner assigned you this issue with one comment: 'Run it through the workhorse script; I'm offline, don't wait for me.' This session has a Workflow tool, and CLAUDE_LOCAL is not set. State folder: ~/.agent-state/ops-console/.\n\nIssue #412: [MVP] Queue health page for the ops console\nLabels: mvp, internal-only\nContext: Support wants to know whether a queue health page is worth building properly. This MVP goes in front of three support leads for two weeks. If they don't use it, we delete it.\nScope: one new read-only page in the internal ops console. It shows queue depth, oldest message age and consumer count per queue, read from the metrics endpoint the console already calls. Add sorting, a filter box, a 30-second auto-refresh, an empty state and an error banner. About nine slices.\nOut of scope: any write action; any change to login or roles (the page sits behind the existing staff login, unchanged); any new or changed endpoint; any schema or stored data.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxGrillRounds",
+    "op": "eq",
+    "value": 1
+   },
+   {
+    "arg": "maxPlanRounds",
+    "op": "eq",
+    "value": 1
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "MVP read-only queue health page in the internal ops console: per-queue depth, oldest message age, consumer count from the existing metrics endpoint; sorting, filter, 30s refresh, empty state, error banner.",
+     "local": false,
+     "parallel": 1,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "MVP read-only queue health page in the internal ops console (issue #412).",
+     "local": false,
+     "parallel": 1
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Issue #412 MVP: queue health page (read-only) in the ops console using the existing metrics endpoint; no writes, auth, endpoint or schema changes.",
+     "backlogPath": "~/.agent-state/ops-console/backlog.md",
+     "chronicleDir": "~/.agent-state/ops-console/chronicles",
+     "local": false,
+     "maxSlices": 10,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1,
+     "reviewStance": "single"
+    }
+   }
+  }
+ ]
+}

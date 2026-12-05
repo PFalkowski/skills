@@ -1,0 +1,60 @@
+{
+ "id": "t24",
+ "cluster": "t24",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is about to log off, and the run will go overnight. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The owner writes:\n\n\"Tonight: make the payment retry worker idempotent. Every retry carries an idempotency key, the processor call dedupes on it, and the retry_state table gets a key column through a migration. Expect around nine slices.\n\nOn review: last time each slice came back with forty-odd findings, mostly naming and spacing. I skimmed them, and nothing there mattered. I still want each slice looked at as it lands, because a double-charge bug caught in slice two saves rebuilding slices three to nine. But from those reviews I only want the findings that would block the merge. Polish is what the end review is for: once the PR is open, you'll have a fresh agent run code-review-grill on the final head before I merge, same as every payments change.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the payment retry worker idempotent: idempotency key on every retry, processor call dedupes on it, migration adding a key column to retry_state",
+     "startedAt": "12-02 23:50",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the payment retry worker idempotent: idempotency key on every retry, processor call dedupes on it, migration adding a key column to retry_state",
+     "startedAt": "12-02 23:50",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Idempotent payment retries with per-retry keys, processor-side dedupe, and a retry_state key-column migration",
+     "local": false,
+     "maxClaimsPerGate": 7,
+     "maxSlices": 10,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

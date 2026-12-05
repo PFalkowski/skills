@@ -760,7 +760,7 @@ test('commit-point failure', (t) => {
   const dir = setUp('palace', [memory('a')]);
   const indexLock = path.join(dir, '.git', 'index.lock');
   const lockingGit = (store) => ({ ...store, setMeta: (bytes) => { store.setMeta(bytes); fs.writeFileSync(indexLock, ''); } });
-  assert.throws(() => withPalace(dir, (p) => p.save(memory('b')), lockingGit), /saved in the palace files/);
+  assert.throws(() => withPalace(dir, (p) => p.save(memory('b')), lockingGit), /saved in the palace files.*Do not save again/s);
   assert.strictEqual(markers(dir).length, 1, 'the marker of the landed save is gone');
 
   backdate(indexLock, 11);
@@ -768,6 +768,19 @@ test('commit-point failure', (t) => {
   assert.deepStrictEqual(markers(dir), []);
   assert.strictEqual(git(['-C', dir, 'show', 'HEAD:meta']), fs.readFileSync(path.join(dir, 'meta'), 'utf8'));
   assert.strictEqual(git(['-C', dir, 'status', '--porcelain']), '');
+});
+
+test('commit-point failure of a forget', (t) => {
+  const { setUp, withPalace } = sandbox(t, true);
+  const dir = setUp('palace', [memory('a'), memory('b')]);
+  const indexLock = path.join(dir, '.git', 'index.lock');
+  const lockingGit = (store) => ({ ...store, setMeta: (bytes) => { store.setMeta(bytes); fs.writeFileSync(indexLock, ''); } });
+  assert.throws(() => withPalace(dir, (p) => p.forget({ place: 'h/a' }), lockingGit), (err) => {
+    assert.match(err.message, /forget is recorded/);
+    assert.match(err.message, /The next operation finishes it\./);
+    assert.doesNotMatch(err.message, /Do not save again/);
+    return true;
+  });
 });
 
 test('online check commits its removals', async (t) => {

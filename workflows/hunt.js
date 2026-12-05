@@ -20,6 +20,7 @@ if (typeof args === 'string') args = JSON.parse(args)
 // is also the only honest one — a per-line time is not available to be
 // printed, so it must not be implied.
 // ---------------------------------------------------------------------------
+const RM_RULE = 'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
 const startedAt = args.startedAt || ''
 const say = (m) => log(startedAt ? `[${startedAt}] ${m}` : m)
 
@@ -144,7 +145,7 @@ const refute = async f => {
        a plausible story is not evidence. If you can produce a real repro, do so and set
        refuted:false with the repro and your own severity call.
        If the code it describes is GONE — fixed or deleted since — refute it and say so plainly in
-       your reason: that is a fix, not a bad finding.`,
+       your reason: that is a fix, not a bad finding. ${RM_RULE}`,
       { label: `refute:${String(f.id).slice(0, 24)}`, phase: 'Refuters',
         model: args.tiers?.refute ?? 'opus', isolation: 'worktree', schema: VERDICT })))).filter(Boolean)
     // Every refuter agent died — infrastructure, not a verdict. Defer it: an unrefuted candidate
@@ -232,7 +233,7 @@ const hunted = await pipeline(
          tooling, or code that is never deployed: say so and drop it, or report it at the severity its
          real reachability earns.
          A finding needs a FAILURE PATH: the inputs/conditions, and the bad outcome they cause.
-         "Looks unsafe" is not a finding. You fix NOTHING — no edits, branches, or commits to the repo.
+         "Looks unsafe" is not a finding. You fix NOTHING — no edits, branches, or commits to the repo. ${RM_RULE}
          Identity fields — these are an IDENTITY, not a description. The same defect must produce the
          same values from any hunter, in any month:
            file    — repo-relative, exactly as \`git ls-files\` prints it. You are in a temporary

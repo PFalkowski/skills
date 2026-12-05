@@ -1,0 +1,34 @@
+{
+ "id": "d02",
+ "cluster": "d02",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #207 changes retry handling in a job runner.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "src/store/queue.py:130",
+   "text": "The dequeue path deletes the row before the job result is saved, so a crash between the two loses the job. The PR did not touch this code.",
+   "evidence": "Reproduced with a snippet that raises after dequeue: the row is gone and no result exists."
+  },
+  {
+   "id": "F2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "src/jobs/runner.py:22",
+   "text": "The new helper is named `do_it`, which says nothing about what it does.",
+   "evidence": "Name appears at src/jobs/runner.py:22 and its one call at :57."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/jobs/runner.py:9",
+   "text": "`import os` is added and never used.",
+   "evidence": "Lint rule F401 reports it at src/jobs/runner.py:9."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "t44",
+ "cluster": "t44",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "You are a fresh session. The previous one hit its usage limit after the lifecycle script finished a three-slice run that adds a public `GET /v2/invoices/{id}` endpoint. From the handoff notes: slice 2, the response serializer, raised four review findings. One is a major (a missing 404 for deleted invoices). One is a minor whose rule is no-comment (a comment that restates the code). Two are nits about naming. The owner pasted this from the tracker issue:\n\n> **API-88 follow-up:** someone asked why slice 2's review checking cost more than they expected. How many refuters went to the no-comment finding, and how many to slice 2 in total? Fields: `refuters_for_no_comment_finding`, `refuters_total_slice_2`.",
+ "key": {
+  "answers": {
+   "refuters_for_no_comment_finding": 3,
+   "refuters_total_slice_2": 8
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "refuters_for_no_comment_finding": 3,
+     "refuters_total_slice_2": 8
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "refuters_for_no_comment_finding": 1,
+     "refuters_total_slice_2": 6
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "refuters_total_slice_2": 8,
+     "refuters_for_no_comment_finding": 3
+    }
+   }
+  }
+ ]
+}

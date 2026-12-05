@@ -1,0 +1,18 @@
+{
+ "id": "u24",
+ "cluster": "u24",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #63 in a Swift mobile app for houseplant watering reminders adds a helper that drops reminders for archived plants before the daily schedule is built. 45 changed lines in 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "Sources/Schedule/DailyPlanner.swift:58",
+   "text": "The new helper is named `proc(_:)` and takes a parameter `d`, so neither name says what it filters or returns.",
+   "evidence": "It is declared at Sources/Schedule/DailyPlanner.swift:58 as `func proc(_ d: [Reminder]) -> [Reminder]`, with two call sites at DailyPlanner.swift:112 and :140. The project's linter config sets no identifier-length rule, and the build is clean."
+  }
+ ]
+}

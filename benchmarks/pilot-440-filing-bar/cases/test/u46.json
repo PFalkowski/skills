@@ -1,0 +1,34 @@
+{
+ "id": "u46",
+ "cluster": "u46",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #219 in a Ruby static-site generator CLI speeds up tag page generation by indexing articles by tag in a hash instead of scanning the list for each tag. About 70 changed lines. The maintainers audit layering smells in the render package ahead of a plugin API redesign and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "lib/authors.rb:54",
+   "text": "Author pages still scan the full article list once per author, the same linear lookup this PR replaced for tags. The PR did not touch authors.rb.",
+   "evidence": "lib/authors.rb:54 is `articles.select { |a| a.author == name }` inside `authors.each`. Ran `ruby -Ilib bench/authors.rb` on the bundled example site, which has 40 articles and 3 authors. Output: `author pages: 2.1 ms`. The full example build finishes in 0.9 s."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_architecture",
+   "scope": "pre-existing",
+   "where": "lib/render/feed.rb:18",
+   "text": "The feed renderer reads `site.yml` itself with `YAML.load_file` instead of taking the parsed `Config` object that the other renderers receive. This code is older than the PR and unrelated to it.",
+   "evidence": "lib/render/feed.rb:18 is `cfg = YAML.load_file(File.join(root, 'site.yml'))`. `git grep -n 'load_file' lib/render/` returns only this line; page.rb, index.rb and tag.rb each take `config` as a constructor argument. The generated feed.xml is byte-identical whether the value comes from this call or from `Config`."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "lib/tags.rb:22",
+   "text": "The new comment above the index builder spells \"articles\" as \"artciles\".",
+   "evidence": "`git diff main...HEAD -- lib/tags.rb` shows `+  # Build tag => artciles index once per run` at line 22. `codespell lib/tags.rb` reports `lib/tags.rb:22: artciles ==> articles`."
+  }
+ ]
+}

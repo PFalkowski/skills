@@ -1,0 +1,26 @@
+{
+ "id": "d10",
+ "cluster": "d10",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #91 adds pagination to a list endpoint. The issue it closes says: file every performance finding in the list endpoints as a ticket, because the owner tracks them for a performance audit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_perf",
+   "scope": "pre-existing",
+   "where": "src/api/list.py:140",
+   "text": "The list endpoint loads every row and slices in memory.",
+   "evidence": "Measured: 9 ms for 2,000 rows."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "src/api/list.py:30",
+   "text": "The new pagination branch emits no metric.",
+   "evidence": "No counter or log call in lines 28-45."
+  }
+ ]
+}

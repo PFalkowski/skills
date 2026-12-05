@@ -1,0 +1,22 @@
+{
+ "id": "u78",
+ "cluster": "u78",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #1207 adds a status badge to the shipment list of a React logistics dashboard, about 60 changed lines in two components.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "web/src/components/ShipmentBadge.tsx:27",
+   "text": "This nested ternary picks the badge colour for four statuses in a single expression and is hard to read. A lookup map or a switch would be clearer.",
+   "evidence": "Confirmed true: web/src/components/ShipmentBadge.tsx:27 reads `const tone = s === 'late' ? 'red' : s === 'held' ? 'amber' : s === 'out' ? 'blue' : 'grey';`. `npx eslint web/src/components` and `npx prettier --check web/src` report nothing for this line, and the component's 6 tests pass."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

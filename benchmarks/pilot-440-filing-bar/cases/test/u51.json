@@ -1,0 +1,40 @@
+{
+ "id": "u51",
+ "cluster": "u51",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #77 in a TypeScript booking API for climbing gyms adds a waitlist for full classes that reports each member's place in line. 6 files, about 240 changed lines under src/bookings/.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/bookings/waitlist.ts:31",
+   "text": "**Readability:** `const wl = await repo.load(classId)` uses a name that is hard to read at the five later uses. Consider `waitlist`.",
+   "evidence": "Confirmed true: `wl` is declared at src/bookings/waitlist.ts:31, added in this PR, and used at lines 34, 40, 47, 58 and 63 of the same function."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "migrations/0019_merge_member_names.ts:34",
+   "text": "**Rollback:** Migration 0019 merges `first_name` and `last_name` into `full_name` and drops the old columns, but its `down()` is empty, so rolling it back cannot restore the split names.",
+   "evidence": "Confirmed true: migrations/0019_merge_member_names.ts:12–27 (`up`) writes full_name and then drops first_name and last_name. Line 34 is `async down() {}`. On a scratch database, `npm run migrate:down -- --to 0018` exited 0, and the members table afterwards still had full_name and no first_name or last_name columns. The file is not in this PR's diff and was last changed 14 months ago."
+  },
+  {
+   "id": "C3",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/bookings/waitlist.ts:58",
+   "text": "The first person on the waitlist gets place 0. The API doc says places are 1-based, so the app is going to show \"you are #0 in line\".",
+   "evidence": "Confirmed true: ran `npx ts-node scripts/try-waitlist.ts`, which fills a 2-spot class and then books members m1 and m2. Output: `{ memberId: 'm1', waitlistPlace: 0 }` and `{ memberId: 'm2', waitlistPlace: 1 }`. docs/api/bookings.md:48 reads: \"`waitlistPlace` is 1-based: the first member waiting has place 1.\""
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

@@ -195,6 +195,17 @@ console.log('stamped output — every line says which run it belongs to:')
     () => r2.logs.length > 0 && r2.logs.every(m => !m.startsWith('[')))
 }
 
+console.log('')
+console.log('rm targets must be guarded:')
+{
+  const r = await run({ args: baseArgs({ externals: [{ name: 'Confluence', how: 'mcp' }] }), agentFn: mkAgent() })
+  const labels = new Set(r.dispatched.map(d => d.opts.label.split(':')[0]))
+  const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
+  await t('the run reached the inventory, external, audit, verify and consolidate prompts',
+    () => ['inventory', 'external', 'audit', 'verify', 'consolidate'].every(l => labels.has(l)))
+  await t('every dispatched prompt carries the rm rule', () => r.dispatched.every(d => RULE.test(d.prompt)))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()
