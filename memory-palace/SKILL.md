@@ -60,7 +60,7 @@ Kinds and moments are stored in clear: never secrets. A palace that already exis
 
 ## Using the palace
 
-- **"Remember this"**, when a palace exists, goes to the palace only, not to the harness's memory. Tell the user the place and scope you saved it at.
+- **"Remember this"**, when a palace exists, goes to the palace only, not to the harness's memory. Say the place and scope you saved it at.
 - **Which scope:** save with `--scope project` what is true only of this project, when a project palace exists; with `--scope session` only what the user says is for this session, and tell them once: "kept for this session only; it is lost at `/clear`, at logout, and possibly when the session is resumed"; otherwise save without options (global). To replace or forget a memory, pass the scope `recall` reported for it.
 - **When to save:** only at the recorded moments, and only things of the recorded kinds, unless the user asks.
 - **When to read:** when the user asks what is remembered, or the task touches a subject the palace holds. Run `list` or `browse` to find places, then `recall` the ones you need.
@@ -129,14 +129,14 @@ Match the error's opening words below. A read or `status` without options starts
 
 **Folders**
 
-- **"this session has saved no session memories"**: tell the user; nothing is there to read.
-- **"a session palace has no remote"**: tell the user; `remote` works on a global or project palace.
+- **"this session has saved no session memories"**: say so; nothing is there to read.
+- **"a session palace has no remote"**: say so; `remote` works on a global or project palace.
 - **"no global palace on this machine"** or **"no project palace for <root>"**: offer the setup above for that scope, or save to another scope. A moved project: see [REFERENCE.md](REFERENCE.md).
-- **"the session scope needs a session id"** or **"... is not a private folder of the current user"**: tell the user, and save to another scope only if they agree.
+- **"the session scope needs a session id"** or **"... is not a private folder of the current user"**: say so, and save to another scope only if they agree.
 - **"no palace at <dir>"** (a palace's folder moved): ask the user where the palace is now, then `join --scope <its scope> --palace <its folder>` with its passphrase source, or `null`, and the palace's remote URL as `remote` (`null` if it has none; leave it out if the folder has no `.git`). Never set up a new palace in its place.
 - **A refused setup**: show the message and ask the user to choose again.
-- **"<dir> is a SQLite palace, which this version no longer reads"**: show the message and offer to move the memories. Say first that each memory passes through the conversation and is dated at the move. Set up a global palace, replacing the default (one confirmation; bare `status` refuses, so take `proposed` from `status --scope project`; add `--palace <new folder>` if it is in the default one), move the memories one at a time with the v1 scripts the message names, and never delete `palace.db`.
-- **A leftover `.<name>.setup-<hex>` folder** beside the palace is a killed `setup` or `join`. Tell the user to delete it.
+- **"<dir> is a SQLite palace, which this version no longer reads"**: show the message and offer to move the memories. Say first that each memory passes through the conversation and is dated at the move. Set up a global palace, replacing the default (one confirmation; bare `status` refuses, so use `status --scope project`, with line 1 `Scope: global` and line 2 the folder (a new `--palace <folder>` if the default one holds it)), move the memories one at a time with the v1 scripts the message names, and never delete `palace.db`.
+- **A leftover `.<name>.setup-<hex>` folder** beside the palace is a killed `setup` or `join`. Tell them to delete it.
 
 ## What protection covers
 
