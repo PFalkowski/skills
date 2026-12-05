@@ -777,7 +777,7 @@ test('commit-point failure of a forget', (t) => {
   const lockingGit = (store) => ({ ...store, setMeta: (bytes) => { store.setMeta(bytes); fs.writeFileSync(indexLock, ''); } });
   assert.throws(() => withPalace(dir, (p) => p.forget({ place: 'h/a' }), lockingGit), (err) => {
     assert.match(err.message, /forget is recorded/);
-    assert.match(err.message, /old pages are removed by the next command/);
+    assert.match(err.message, /The next operation finishes it\./);
     assert.doesNotMatch(err.message, /Do not save again/);
     return true;
   });

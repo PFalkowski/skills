@@ -721,7 +721,7 @@ function open(ctx) {
         const result = commit(store, tree, codec, () => {
           tree.del(key);
           return { result: { forgot: showPlace(key), found: true }, freed: [old.text] };
-        }, record, 'the forget is recorded in the palace files', 'Its old pages are removed by the next command.');
+        }, record, 'the forget is recorded in the palace files', 'The next operation finishes it.');
         if (!online) return result;
         const { warnings } = unsynced(online);
         return { ...result, note: 'git history still holds earlier versions of this palace.', warnings };
