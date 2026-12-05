@@ -18,7 +18,7 @@ node <skill-dir>/scripts/palace.js <command> [--scope global|project|session | -
 EOF
 ```
 
-`<skill-dir>` is the folder that holds this file. A palace has a scope: `global` (the machine's default), `project` (one per project root) or `session` (this Claude Code session only). Without options, `recall`, `browse` and `list` read every scope and the other commands use the global palace. The result is one JSON line on standard output, exit 0. An error goes to standard error with exit 1, or exit 2 for a usage error. Read [REFERENCE.md](REFERENCE.md) before you run a command whose input or output this file does not show, before `setup`, `join` or `remote`, and when you need a time limit.
+`<skill-dir>` is the folder that holds this file. A palace has a scope: `global` (the machine's default), `project` (one per project root) or `session` (this Claude Code session only). Without options, `recall`, `browse` and `list` read every scope and the other commands use the global palace. The result is one JSON line on standard output, exit 0. An error goes to standard error with exit 1, or exit 2 for a usage error. Read [REFERENCE.md](REFERENCE.md) before a command whose input or output this file does not show, before `setup`, `join` or `remote`, and when you need a time limit.
 
 ## Rules for every command
 
@@ -53,7 +53,7 @@ Never set up a palace or the hook unasked, under any autonomy setting.
 
    When `passphrase.create` is false, line 3 reads "encrypted with this machine's key file at <passphrase.file>". Show line 7 only in Claude Code (`hook` in [REFERENCE.md](REFERENCE.md)).
 2. If the user changed the scope to project, show `proposed` from `status --scope project` and confirm again.
-3. Run `setup` once, with only the changed lines in its input (`{}` when the user said yes; shapes in [REFERENCE.md](REFERENCE.md)). Scope project is `--scope project`, run from the project. A changed folder goes in `--palace <dir>`: absent or empty, its parent existing, and not copied to other machines by a file-sync service if the palace gets a remote. Changed protection is `null`, or a passphrase source the user set: an environment variable's name, or a key file outside the palace (mode 600). Never ask for a passphrase. Tell the user what protection covers (below).
+3. Run `setup` once, with only the changed lines in its input (`{}` when the user said yes; shapes in [REFERENCE.md](REFERENCE.md)). Scope project is `--scope project`, run from the project. A changed folder goes in `--palace <dir>`: absent or empty, its parent existing, and not copied to other machines by a file-sync service if the palace gets a remote. Changed protection is `null`, or a passphrase source the user set: an environment variable's name, or a key file outside the palace (mode 600). Never ask for a passphrase. Say what protection covers (below).
 4. Show the result's `note` word for word, and any `warning`. Show `previous`, the folder it replaced, and say it stays on disk.
 
 Kinds and moments are stored in clear: never secrets. A palace that already exists elsewhere (on a remote or in a folder this machine does not know) is opened with `join`, not `setup`.
@@ -69,7 +69,7 @@ Kinds and moments are stored in clear: never secrets. A palace that already exis
 
 | Command | Standard input | Result |
 |---|---|---|
-| `status` | none | `{scopes: {global, project, session}, projectRoot (`null` if the current folder is gone), hook}`, each scope `null` or `{palace, backend, protected, online, remote, privateRemote, kinds, moments, passphrase}`; plus `proposed` when global and project are `null` |
+| `status` | none | `{scopes: {global, project, session}, projectRoot, hook}` (`projectRoot`: `null` if the folder is gone), each scope `null` or `{palace, backend, protected, online, remote, privateRemote, kinds, moments, passphrase}`; plus `proposed` when global and project are `null` |
 | `save` | `{"place", "title", "summary", "text", "kind"}` | `{saved, replaced, synced, scope}` |
 | `recall` | `{"place"}` | `{found: true, place, title, summary, kind, saved, text, scope, alsoIn?}` or `{found: false}`; `alsoIn`: other scopes holding it |
 | `browse` | `{}` or `{"place"}` | `{memories: [{place, title, summary, kind, saved, scope}]}`: the place and everything under it, no texts, narrowest scope first |
@@ -135,12 +135,12 @@ Match the error's opening words below. A read or `status` without options starts
 - **"the session scope needs a session id"** or **"... is not a private folder of the current user"**: tell the user, and save to another scope only if they agree.
 - **"no palace at <dir>"** (a palace's folder moved): ask the user where the palace is now, then `join --scope <its scope> --palace <its folder>` with its passphrase source, or `null`, and the palace's remote URL as `remote` (`null` if it has none; leave it out if the folder has no `.git`). Never set up a new palace in its place.
 - **A refused setup**: show the message and ask the user to choose again.
-- **"<dir> is a SQLite palace, which this version no longer reads"**: show the message and offer to move the memories. Say first that each memory passes through the conversation and the new palace records the move's time, not the original. Set up a new palace (one confirmation; a bare `status` refuses while it is the default, so show `proposed` from `status --scope project`), move the memories one at a time with the v1 scripts the message names, and never delete `palace.db`.
+- **"<dir> is a SQLite palace, which this version no longer reads"**: show the message and offer to move the memories. Say first that each memory passes through the conversation and is dated at the move. Set up a global palace, replacing the default (one confirmation; bare `status` refuses, so take `proposed` from `status --scope project`; add `--palace <new folder>` if it is in the default one), move the memories one at a time with the v1 scripts the message names, and never delete `palace.db`.
 - **A leftover `.<name>.setup-<hex>` folder** beside the palace is a killed `setup` or `join`. Tell the user to delete it.
 
 ## What protection covers
 
-Tell the user this at the protection choice, and when asked.
+Say this at the protection choice, and when asked.
 
 - Protection encrypts the palace at rest: its files, the git copy and the remote. It does not hide how many memories there are, how large they are or when they changed. Each memory is encrypted whole, its place and kind included; the settings, with the lists of kinds and moments, are not. On an unprotected palace the settings are not authenticated either, so anyone who can write the folder or the remote can change them.
 - It does not guard against the agent or any program that holds the passphrase. Other programs running as the same user can read the passphrase variable or key file.
