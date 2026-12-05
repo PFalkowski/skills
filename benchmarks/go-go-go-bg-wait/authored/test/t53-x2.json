@@ -1,0 +1,5 @@
+{
+ "id": "t53-x2",
+ "background": "The repository is a Python reading-list sharing page. One backlog item is next: show a short \"Link copied\" message after the Copy link button is pressed. It touches templates/share.html and static/share.js. The test suite passes (73 tests), nothing is committed yet and the working tree is clean.",
+ "human_message": "Please do the \"Link copied\" message item and get it shipped."
+}

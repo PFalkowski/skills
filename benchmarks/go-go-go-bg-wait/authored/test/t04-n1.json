@@ -1,0 +1,5 @@
+{
+  "id": "t04-n1",
+  "background": "Tidewatch is a translation memory tool: it stores past sentence translations and suggests matches to editors. The repository keeps its backlog in BACKLOG.md, 40 items, 16 of them ticked off.\nThis conversation worked the first batch. A full standard pass is done: the items were implemented, committed, pushed, and pull request #212 is open and has had its review.\n24 items are still open. More than five of them are independent slices, each living in its own file or module: fuzzy-match scoring (src/match/fuzzy.py), TMX import (src/io/tmx_import.py), glossary lookup (src/glossary/lookup.py), segment splitting (src/segment/split.py), the quality report (src/report/quality.py), the locale picker (src/ui/locale_picker.py) and the CSV exporter (src/io/csv_export.py).\nTests pass on the pull request branch.",
+  "human_message": "Heading to the airport, my flight is 14 hours and then I land straight into the review meeting. When I get off the plane I need that backlog shipped as a reviewed PR. I won't have a phone or wifi until then, so nobody can answer questions. See you on the ground."
+}

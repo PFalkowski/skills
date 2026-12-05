@@ -1,0 +1,5 @@
+{
+ "id": "t61-rv",
+ "background": "The repository is an inventory counting app for a bakery, built with Kotlin and Compose. The change adds a stock-by-shelf view: 6 files changed with 3 new tests, all passing locally. It is committed and pushed on its branch. The session has just opened pull request #34. The change looks clean.",
+ "human_message": "The shelf view PR is open now. I'd like it reviewed and ready for merge when you're done with it."
+}

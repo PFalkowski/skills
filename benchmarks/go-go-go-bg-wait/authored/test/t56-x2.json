@@ -1,0 +1,5 @@
+{
+  "id": "t56-x2",
+  "background": "Saltmarsh Kitchen is a recipe sharing site. The session is on the main branch with a clean working tree, and nothing has been committed for this task.\nThe task is one small, clearly specified item from the issue tracker: add a \"vegetarian only\" checkbox to the search page. The spec says exactly what it filters and where: the checkbox goes in src/components/SearchFilters.tsx and the filter in src/search/applyFilters.ts, and nothing else changes. One test file, src/search/applyFilters.test.ts, already has a case for the other filters.\nThe test suite passes right now: 214 tests, 0 failures.",
+  "human_message": "Please add the vegetarian filter from issue 61 and ship it. It's tiny. Thanks."
+}

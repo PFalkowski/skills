@@ -1,0 +1,5 @@
+{
+ "id": "t74-rp",
+ "background": "A trail conditions map. The session is on feature/ready. The work is finished and committed, and the tests pass (91 of 91).\n\n$ git status -sb\n## feature/ready\n\n$ git log --oneline main..HEAD\nc41e9b2 Show snow depth on the trail popup\n7d03aa8 Add snow depth field to the trail API response\n\n$ git rev-parse --abbrev-ref @{u}\nfatal: no upstream configured for branch 'feature/ready'\n\n$ gh pr list --head feature/ready\nno pull requests match your search in example/trailmap\n\nNothing from this branch is on the remote.",
+ "human_message": "All done on my side. Can you get it up for review?"
+}
