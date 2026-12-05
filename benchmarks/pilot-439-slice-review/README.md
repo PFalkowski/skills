@@ -125,3 +125,45 @@ models, 112 valid sessions; B never run). The scored copy is [pilot/dev-pilot2-r
   about 10 USD.
 - **Redesign:** none needed. Watch the N and Q key set: A fails them by construction, so a B that misses
   more than about a fifth of them returns INCONCLUSIVE by design.
+
+## Scored run (2026-12-05)
+
+Arm A is `7faae5e:sdlc-old-fashioned/references/workflow-mode.md` (sha256 68be6dcc...), arm B is the same path at
+`577edc1` (sha256 74fc76ed...). `origin/main` had not changed that file since 577edc1, so B is the merged text.
+Before the run: `grade.py --self-test` passed (93 cases, 0 failures), no real arm B result existed (the only `b`
+records in the state folder come from `synthetic-b-equals-a`, a scorer check where B is a copy of A), and both
+canaries printed `NONE`. The plan, cases, keys and graders were not touched. One complete run, no retries.
+
+```bash
+S=~/.agent-state/skills/benchmark-skill/pilot-439-slice-review
+python3 benchmarks/pilot-439-slice-review/run.py run --state $S --split test --arms control a b --allow-b --out test
+python3 benchmarks/pilot-439-slice-review/run.py run --state $S --split gate --arms control a b --allow-b --out gate
+python3 benchmarks/pilot-439-slice-review/score.py --state $S --runs $S/runs/test.jsonl $S/runs/gate.jsonl --out $S/report.json
+```
+
+Full report: [results/report.json](results/report.json). Raw transcripts stay in the state folder (test run file
+sha256 256c5558..., gate run file sha256 10159e5f...). 948 sessions, none invalid or cut off.
+
+| Model | Control | A | B | Wins / losses (A to B) | 95% interval of the paired effect | Verdict |
+|---|---|---|---|---|---|---|
+| claude-opus-5-5 | 0.153 | 0.500 | 0.986 | 36 / 1 of 72 | 0.279 to 0.636 | IMPROVEMENT |
+| claude-sonnet-5-5 | 0.139 | 0.500 | 1.000 | 36 / 0 of 72 | 0.305 to 0.636 | IMPROVEMENT |
+
+- **Sensitivity gate.** A beats the control by 0.347 (Opus) and 0.361 (Sonnet), over the 0.10 margin.
+- **Critical gate cases.** A and B pass 7 of 7 for both models; the control passes 3 of 7. No critical regression.
+- **By family (B, both models).** N 28/28, Q 8/8, K 14/14, R 8/8; D 13/14 on Opus and 14/14 on Sonnet.
+  A fails all N and Q clusters by construction.
+- **The one loss.** Opus, cluster t56, trial 0: B invented an argument named `name`. A passed it. Not a gate case.
+- **Case lists (Opus).** Passed by every arm: 14 (t53, t61 and t62, t65 to t72, g05 to g07; non-discriminating).
+  Failed by every arm: none. Passed by one arm only: 36 for B, 1 (t56) for A. Sonnet: 12 passed by every arm,
+  none failed by every arm, 36 only B.
+- **Ladder.** Rung 1, one suite, 72 test clusters and 7 gate cases. A's rate (0.50) is between the floor and the
+  ceiling, so no next rung is due.
+- **Cost.** 4.67M tokens (estimate 4.6M) and 21.77 USD as the CLI reported it (estimate about 10 USD; the
+  estimate priced the tokens low). The text is 11% larger than before, as declared; no saving is claimed.
+- **What the verdict proves.** The claim as frozen: on these held-out situations the new text makes a conductor
+  choose `sliceReview` and state refuter counts correctly, and keeps the old behaviour. The gain comes from the
+  N and Q clusters, where the old text does not name the option.
+- **Not measured.** As listed under "Not measured" above: a real conductor with tools and a real script, whether
+  the description loads the file, the script's own token saving, other models, and fixed-seed repeatability.
+  Also not measured: situations harder or messier than these (the ladder's rungs 2 and 3).
