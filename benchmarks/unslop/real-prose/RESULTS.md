@@ -279,3 +279,24 @@ arms (7 residual bold hits each), and neither gate fires.
 **Does the verdict stand?** Unchanged from the #397 addendum: REGRESSION as published,
 weakened, because B dropped R13 in 1 of 6 trials. A firmer verdict needs a new run with
 several trials per gate case, under this freeze.
+
+## Addendum: R13 guard spelling (#435), 2026-12-05
+
+The R13 key of `r1g13` had two gaps in its guard that negates a reader sentence. Neither
+was triggered by a saved output. The guard that skips an apostrophe after "nobody" or "no
+one" now (1) ignores "no-one" and "noone" too, so "No-one's able to read the check without
+the tool." and "Noone's able to read the check without the tool." now fail R13 as intended,
+and (2) starts each of those words at a word boundary, so "The mono one's easy to read
+without the tool." and "The casino one's easy to read without the tool." now pass. "noone"
+joined the negation words. "model" stays out of the tool words. The 3-word window is
+unchanged: "Nobody's really able to read the check without the tool." still passes, by
+design. The known limits in the #408 addendum are not reopened.
+
+**Tests.** `R1g13KeyTests` gained the five sentences above. The four whose outcome changes
+failed on the old key before the change.
+
+**New freeze.** `cases.json` SHA-256 is now `d7f6a42e1dee27de7b00d1b2bd9daaf4d9dadb49324afd90ce09603a465d80db`
+(it was `f3176a53…f937db`). Only the R13 patterns of `r1g13` changed.
+
+**Regrade.** Unchanged. B in `run1` misses R13 only; every other saved output keeps every
+rule; `authoring/alt` passes. The verdict is unchanged from the #408 addendum.
