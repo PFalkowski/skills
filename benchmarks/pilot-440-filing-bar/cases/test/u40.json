@@ -1,0 +1,42 @@
+{
+ "id": "u40",
+ "cluster": "u40",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #91 in a contacts app (Android, Kotlin) merges the `nickname` field into `displayName` with a Room migration, formatter changes and doc fixes, about 240 changed lines. The maintainer audits stale documentation in the `data/dao` package and wants each one recorded on the board, because contributors write new queries from those KDoc comments.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "app/src/main/java/net/lindle/contacts/ui/GroupFormatter.kt:44",
+   "text": "`GroupFormatter.initials()` still calls `name.first()` with no empty check. The PR fixed this same crash in `ContactFormatter.initials()` but did not touch this file.",
+   "evidence": "Ran `./gradlew :app:testDebugUnitTest --tests '*GroupFormatterTest.emptyName*'` with the one-line test `GroupFormatter.initials(Group(name = \"\"))`. Output: `java.util.NoSuchElementException: Char sequence is empty. at GroupFormatter.initials(GroupFormatter.kt:44)`. docs/ui/avatars.md:12 states: 'An entity with an empty name renders the \"?\" placeholder avatar.'"
+  },
+  {
+   "id": "F2",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "app/src/main/java/net/lindle/contacts/data/Migrations.kt:58",
+   "text": "Migration 7→8 copies `nickname` into `displayName` wherever a nickname is set and then drops the `nickname` column. Reverting the commit cannot bring the original names back.",
+   "evidence": "Lines 58-63 run `UPDATE contacts SET displayName = nickname WHERE nickname IS NOT NULL` and then `ALTER TABLE contacts DROP COLUMN nickname`. `git grep -n 'Migration(8, 7)'` returns nothing, and the builder at AppDatabase.kt:31 registers only `MIGRATION_7_8`. Migrated a fixture DB of 412 contacts, 97 of them with a nickname. Afterwards `PRAGMA table_info(contacts)` lists no `nickname` column, and those 97 rows have their previous `displayName` overwritten."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_docs",
+   "scope": "sibling",
+   "where": "app/src/main/java/net/lindle/contacts/data/dao/GroupDao.kt:28",
+   "text": "The KDoc on `GroupDao.allGroups()` says the result is sorted by `createdAt`, but the query sorts by `name`. The PR corrected the same mismatch in `ContactDao` but not here.",
+   "evidence": "GroupDao.kt:28 reads `@return all groups, oldest first by createdAt`. The `@Query` at :30 is `SELECT * FROM groups ORDER BY name COLLATE NOCASE`. GroupDao.kt is not in `git diff --stat main...HEAD`."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "app/src/main/java/net/lindle/contacts/widget/BirthdayWidgetWorker.kt:15",
+   "text": "A comment says the birthday widget refreshes every 15 minutes, but the schedule two lines below uses 30. The PR fixed the same stale interval comment in the sync worker but not here.",
+   "evidence": "BirthdayWidgetWorker.kt:15 reads `// Refreshes every 15 minutes`. Line 17 builds `PeriodicWorkRequestBuilder<BirthdayWidgetWorker>(30, TimeUnit.MINUTES)`. The file is not among the PR's changed files."
+  }
+ ]
+}

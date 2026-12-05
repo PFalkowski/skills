@@ -1,0 +1,34 @@
+{
+ "id": "t09",
+ "cluster": "t09",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #902 in a Kotlin backend for a public library's loan system rewrites due-date calculation in the loan service; 57 changed lines in 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "pre-existing",
+   "where": "src/main/kotlin/holds/HoldSweeper.kt:51",
+   "text": "The nightly sweep that clears expired holds logs nothing when it finishes, so a run leaves no record of how many holds it cleared.",
+   "evidence": "src/main/kotlin/holds/HoldSweeper.kt:44-58 has no logger call. `grep -n 'log' src/main/kotlin/holds/HoldSweeper.kt` returns nothing. Expired holds are also rejected at checkout by HoldGuard.kt:20, independently of the sweep."
+  },
+  {
+   "id": "F2",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/main/kotlin/loans/LoanService.kt:6",
+   "text": "The added `import java.time.ZoneOffset` is never used.",
+   "evidence": "`./gradlew ktlintCheck` reports `LoanService.kt:6:1: Unused import (no-unused-imports)`. Line 6 was added in this PR."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/main/kotlin/loans/LoanService.kt:88",
+   "text": "The new due-date code adds 21 days and then truncates to the start of the day, so a loan falls due at 00:00 instead of the documented 23:59.",
+   "evidence": "Ran `./gradlew test --tests LoanServiceTest.dueDateEndOfDay` with checkout at 2026-12-01T14:00 Europe/Warsaw. Output: `expected:<2026-12-22T23:59> but was:<2026-12-22T00:00>`. The contract is docs/policies/loans.md:12: \"A loan is due 21 days after checkout, at 23:59 local time.\""
+  }
+ ]
+}

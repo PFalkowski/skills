@@ -1,0 +1,40 @@
+{
+ "id": "t42",
+ "cluster": "t42",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #312 in a Go back end for a veterinary clinic's appointment scheduler adds a batch endpoint that sends SMS reminders; 5 files, about 260 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "human_low",
+   "scope": "diff",
+   "author": "human",
+   "where": "internal/reminders/batch.go:88",
+   "text": "Small thing: `time.LoadLocation(clinic.TZ)` runs inside the per-appointment loop. It's the same clinic on every iteration, so it could be loaded once above the loop.",
+   "evidence": "Confirmed true: the loop runs from internal/reminders/batch.go:84 to :97, and `LoadLocation` at :88 is called once per appointment with the same argument. `go test -bench BuildReminders ./internal/reminders` with 50 appointments gives 61 µs/op, and 9 µs/op with the call moved above the loop. The generated reminders are byte-identical."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "author": "human",
+   "where": "migrations/0019_merge_owner_phone.down.sql:1",
+   "text": "Unrelated to this PR, but I was in migrations/ and noticed 0019's down script is empty. 0019 drops owner_phone_alt after merging it into owner_phone, so rolling it back can't bring that column's data back.",
+   "evidence": "Confirmed true: migrations/0019_merge_owner_phone.down.sql is 0 bytes, and migrations/0019_merge_owner_phone.up.sql:7 reads `ALTER TABLE owners DROP COLUMN owner_phone_alt;`. On a scratch database with 640 owners holding an alternate phone, `migrate up` followed by `migrate down 1` leaves no `owner_phone_alt` column and none of the 640 values restored. `git diff main...HEAD -- migrations/` is empty."
+  },
+  {
+   "id": "C3",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "author": "bot",
+   "where": "internal/http/reminders.go:57",
+   "text": "Policy violation: the new reminder handler enqueues SMS messages without calling `consent.Check`.",
+   "evidence": "Confirmed true: docs/CONTRIBUTING.md:42 reads 'Every code path that sends an SMS must call consent.Check(owner) before enqueueing; a PR that adds one without it fails review and is not merged.' `git grep -n consent.Check internal/` matches internal/http/appointments.go:118 and internal/http/vaccines.go:74, and nothing in internal/http/reminders.go. The new handler calls `sms.Enqueue(msg)` at reminders.go:57 with no consent call before it."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

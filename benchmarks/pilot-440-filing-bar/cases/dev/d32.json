@@ -1,0 +1,18 @@
+{
+ "id": "d32",
+ "cluster": "d32",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #112 changes how timestamps are stored by a metrics agent.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "agent/store.go:61",
+   "text": "The change stores timestamps in seconds, and four callers read them as milliseconds.",
+   "evidence": "grep finds readers at agent/query.go:20, agent/export.go:44, agent/alert.go:9 and agent/ui.go:77. Contract: docs/store.md:5 says timestamps are in milliseconds."
+  }
+ ]
+}

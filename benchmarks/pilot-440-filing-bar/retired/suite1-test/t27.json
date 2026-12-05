@@ -1,0 +1,26 @@
+{
+ "id": "t27",
+ "cluster": "t27",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #19 in the C firmware for a smart thermostat, 210 changed lines in 6 files, moves the humidity sensor's I2C register access behind the hardware abstraction layer.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "drivers/light_sensor.c:73",
+   "text": "`light_sensor.c` still writes the I2C peripheral registers directly instead of calling the abstraction layer. The PR removed the same shortcut from the humidity driver but did not touch this file.",
+   "evidence": "`git grep -n 'I2C1->' drivers/` matches only drivers/light_sensor.c:73 and :81. On the bench unit, lux readings match the reference meter within 2% both before and after the PR."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "hal/i2c_hal.c:40",
+   "text": "The only test for the new `hal_i2c_read_reg` reads a register successfully; no test covers the NACK return path.",
+   "evidence": "tests/test_i2c_hal.c has one case, `test_read_reg_ok`, and `gcovr` shows hal/i2c_hal.c lines 52–55 (the NACK branch) unexecuted. Read by eye, that branch returns `HAL_ERR_NACK`, as the header comment at hal/i2c_hal.h:22 documents."
+  }
+ ]
+}

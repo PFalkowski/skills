@@ -1,0 +1,18 @@
+{
+ "id": "d13",
+ "cluster": "d13",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #12 adds a flag parser to a command-line tool.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "cli/flags.go:31",
+   "text": "The new variable `tmp2` holds the parsed verbosity level, and the name says nothing about that.",
+   "evidence": "Declared at cli/flags.go:31 and read at :44 and :52."
+  }
+ ]
+}

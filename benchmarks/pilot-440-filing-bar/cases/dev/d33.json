@@ -1,0 +1,18 @@
+{
+ "id": "d33",
+ "cluster": "d33",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #95 adds a retry to a sync client for a notes app.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "sync/push.py:55",
+   "text": "The push path sends a note without checking the user's consent flag, as the pull path now does.",
+   "evidence": "Snippet: a user with consent=false had a note pushed. PRIVACY.md:20 says every sync path must check consent and that a PR leaving one unchecked cannot merge."
+  }
+ ]
+}

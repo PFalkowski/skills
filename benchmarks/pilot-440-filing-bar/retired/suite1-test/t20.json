@@ -1,0 +1,42 @@
+{
+ "id": "t20",
+ "cluster": "t20",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #502 in a C# web API for school timetabling adds an endpoint that lists free rooms and documents the new term parameter on the timetable service. 6 files, 180 changed lines. The maintainers audit stale API comments in the Services folder before a new contributor cohort starts and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_docs",
+   "scope": "sibling",
+   "where": "src/Timetabler.Api/Services/ExamService.cs:30",
+   "text": "The XML doc comment on `ExamService.Build` still describes the old `year` parameter, which was renamed to `term`. The PR fixes the same stale comment on `TimetableService.Build` but not this one.",
+   "evidence": "ExamService.cs:30 reads `/// <param name=\"year\">The academic year.</param>`, while the signature at :33 is `Build(TermId term)`. ExamService.cs is not in the diff. The PR's edit at TimetableService.cs:41 replaces the same line there."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "src/Timetabler.Domain/Lesson.cs:12",
+   "text": "The domain `Lesson` class imports the API project's DTO namespace, so the domain layer depends on the web layer. This predates the PR.",
+   "evidence": "Lesson.cs:12 is `using Timetabler.Api.Dtos;`. It is used for one constant, `LessonDto.MaxTitleLength`, at :48. All 214 tests pass on the PR head."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "src/Timetabler.Api/Services/ReportCardScheduler.cs:71",
+   "text": "The report-card scheduler reads `DateTime.Now` directly instead of using the injected `IClock`. This code predates the PR.",
+   "evidence": "CONTRIBUTING.md:52 reads: 'All current-time reads go through IClock. A pull request with a direct DateTime.Now or DateTime.UtcNow call is not merged.' `git grep -n 'DateTime\\.Now'` returns ReportCardScheduler.cs:71 only, and `git blame` dates that line to March 2025."
+  },
+  {
+   "id": "F4",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "src/Timetabler.Api/Controllers/RoomsController.cs:58",
+   "text": "The new `GetFreeRooms` action carries neither `[Authorize]` nor `[AllowAnonymous]`.",
+   "evidence": "docs/adr/0009-endpoint-auth.md:14 reads: 'Every controller action carries [Authorize] or [AllowAnonymous] with a reason comment. A pull request adding an action without one fails review and is not merged.' RoomsController.cs:52-58 shows `[HttpGet(\"free\")]` followed by `public IActionResult GetFreeRooms(...)` with no auth attribute. The class declaration at :14 has none either."
+  }
+ ]
+}

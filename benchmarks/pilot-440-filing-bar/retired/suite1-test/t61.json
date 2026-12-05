@@ -1,0 +1,26 @@
+{
+ "id": "t61",
+ "cluster": "t61",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #74 in a Kotlin Android notes app. It moves sync paging into `SyncClient` and adds a sort helper. 6 files, +150/−92.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "app/src/main/java/notes/sync/SyncClient.kt:44",
+   "text": "`fetchSince` now returns notes newest first. The documented order is oldest first, and callers take the last element as the next sync cursor.",
+   "evidence": "SyncClient.kt:44 now orders by `updatedAt DESC`; on main it was `ASC`. docs/sync.md:27 says: \"fetchSince returns notes in ascending updatedAt order; the last element is the cursor for the next call.\" A repo search for `fetchSince(` finds 3 callers that use `.last().updatedAt` as the cursor: SyncWorker.kt:61, WidgetRefresher.kt:39 and ShareImporter.kt:88."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "diff",
+   "where": "app/src/main/java/notes/ui/common/SortUtils.kt:8",
+   "text": "The new `sortByUpdated` helper sits in the UI module but is called from the data layer, so the data layer now depends on a UI package.",
+   "evidence": "SyncClient.kt:12 imports `notes.ui.common.SortUtils`. No other file under notes/sync imports from notes/ui. The build and all tests pass, and the helper returns correctly sorted lists in the existing tests."
+  }
+ ]
+}

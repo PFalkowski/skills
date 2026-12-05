@@ -1,0 +1,18 @@
+{
+ "id": "u61",
+ "cluster": "u61",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #57 in the C firmware of a wall thermostat adds hysteresis to the heating relay control; 45 changed lines across 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "firmware/src/relay.c:23",
+   "text": "The new constant `HYS_X` does not say that it is the hysteresis band, nor that its unit is tenths of a degree, so its uses read as magic arithmetic.",
+   "evidence": "`HYS_X` is defined at firmware/src/relay.c:23 as `#define HYS_X 5` and used at :118 and :124 in the switch-on and switch-off comparisons; no comment or name elsewhere states its unit."
+  }
+ ]
+}

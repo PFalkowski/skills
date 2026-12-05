@@ -1,0 +1,22 @@
+{
+ "id": "d34",
+ "cluster": "d34",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #17 adds caching to a pricing service.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "pricing/audit.py:33",
+   "text": "The audit hook is skipped when the price is zero.",
+   "evidence": "Confirmed true: snippet with price 0 wrote no audit row. COMPLIANCE.md:8 says every price write must be audited and that a breach blocks merge of the package.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

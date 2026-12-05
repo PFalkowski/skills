@@ -1,0 +1,40 @@
+{
+ "id": "u38",
+ "cluster": "u38",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #902 in an Elixir chat service: chat-room archive writes are now batched. About 230 changed lines in 6 files. The maintainers audit test gaps in the archive module for a data-retention review and want each one recorded on the project board.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/archive/writer.ex:57",
+   "text": "Automated review: `terminate/2` in the new batched writer does not flush the partial batch, so messages still buffered at shutdown never reach the archive.",
+   "evidence": "Confirmed true: in a dev shell, with batch size 50, sent 105 messages to room `r1` and then stopped the writer with `GenServer.stop/1`. `SELECT id FROM archived_messages WHERE room = 'r1'` returned 100 rows, and messages 101–105 were gone. writer.ex:57 reads `def terminate(_reason, _state), do: :ok`."
+  },
+  {
+   "id": "C2",
+   "cell": "want_low_tests",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/archive/writer.ex:71",
+   "text": "Automated review: no test covers the empty-batch branch of `flush/1`, which runs when the timer fires with nothing buffered.",
+   "evidence": "Confirmed true: `grep -rn 'flush' test/archive/` finds writer_test.exs:20 and :34, and both use a non-empty buffer. Coverage shows writer.ex:71–72 with 0 hits. The branch returns the state unchanged, as written."
+  },
+  {
+   "id": "C3",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "author": "bot",
+   "where": "lib/archive.ex:33",
+   "text": "Automated review: `Archive.fetch/2` now orders by `inserted_at` descending, but its contract is oldest first and callers depend on that order.",
+   "evidence": "Confirmed true: docs/archive.md:18 states: \"`fetch/2` returns a room's messages oldest first.\" lib/archive.ex:33 now reads `order_by: [desc: :inserted_at]`. `grep -rn 'Archive.fetch' lib/` finds two callers. lib/chat_web/export_controller.ex:44 reads `[first | _] = Archive.fetch(room, opts)` and uses `first` as `started_at` at :45. lib/chat/digest.ex:19 calls `Archive.fetch(room, limit: 20)` under the heading \"first 20 messages\"."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

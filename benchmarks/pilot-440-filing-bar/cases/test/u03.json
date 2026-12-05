@@ -1,0 +1,31 @@
+{
+ "id": "u03",
+ "cluster": "u03",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #88 in a Python subtitle-editing CLI: adds a `--shift` option to `subcli retime` that moves every cue by a signed millisecond offset. About 120 changed lines in 3 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "author": "bot",
+   "where": "subcli/retime.py:3",
+   "text": "Automated review: `import re`, added at line 3, is never used.",
+   "evidence": "Confirmed true: `make lint` reports `subcli/retime.py:3:1: F401 're' imported but unused`, and nothing else in the file refers to `re`."
+  },
+  {
+   "id": "C2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "author": "human",
+   "where": "subcli/retime.py:41",
+   "text": "If I shift by -2s and the first cue starts at 00:00:00,500, the output has a negative timestamp. I thought we clamp at zero?",
+   "evidence": "Confirmed true: ran `python -m subcli retime --shift -2000 tests/data/short.srt`, where the first cue starts at 00:00:00,500. The timing line of cue 1 in the output was `-00:00:01,500 --> 00:00:00,200`. docs/usage.md:57 states: \"Shifted cues never start before 00:00:00,000; earlier times are clamped to zero.\""
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

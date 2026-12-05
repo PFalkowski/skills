@@ -1,0 +1,26 @@
+{
+ "id": "t25",
+ "cluster": "t25",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #233 in a TypeScript desktop notes app, 120 changed lines in 4 files, adds renaming a note from the sidebar and moves the rename's file handling out of the sidebar component and into the vault service.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/vault/rename.ts:47",
+   "text": "After writing the renamed note, `renameNote` unlinks `${oldSlug.toLowerCase()}.md` instead of the original file name. On a case-sensitive disk this deletes a different note that shares the lowercase name, and leaves the original in place.",
+   "evidence": "On ext4, the vault held `Ideas.md` (3 lines) and `ideas.md` (212 lines). Ran `npx tsx scripts/repro-rename.ts Ideas Ideas-2026`. Afterwards `ls vault/` shows `Ideas.md` and `Ideas-2026.md`; `ideas.md` is gone, and it is not in `vault/.trash/` either."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "src/ui/NoteMenu.tsx:12",
+   "text": "`NoteMenu.tsx` still imports `fs/promises` and unlinks note files itself. This is the same UI-to-disk coupling the PR removed from the sidebar for renames, and the PR did not touch this file.",
+   "evidence": "`git grep -n \"fs/promises\" src/ui` matches only src/ui/NoteMenu.tsx:12. The delete-note tests in tests/ui/NoteMenu.test.tsx pass 5 of 5, and deleting through the menu removes exactly the chosen file."
+  }
+ ]
+}

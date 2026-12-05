@@ -1,0 +1,19 @@
+{
+ "id": "d39",
+ "cluster": "d39",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #301 was graded before and the author pushed a fix commit. Re-review of the delta.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "pkg/lock.toml:5",
+   "text": "The fix changes a pinned dependency to a floating range.",
+   "evidence": "CONTRIBUTING.md:30 says every dependency must be pinned and that a PR with a floating range cannot merge. Line 5 reads `lib = \">=2.0\"`."
+  }
+ ],
+ "round": "re-review"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "u76",
+ "cluster": "u76",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #145 in a Lua game engine's asset build tool adds a `--strip-metadata` flag to the PNG packer, with a test for its value clamp and an updated docs/packers/png.md; 4 files, +96/−9. The maintainers audit stale pages under docs/packers/ before the 3.0 docs freeze and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "sibling",
+   "where": "tools/packers/jpeg.lua:47",
+   "text": "The JPEG packer clamps `--quality` to the range 1–100, but no test exercises the clamp, unlike the PNG flag the PR added. The PR did not touch this file.",
+   "evidence": "Read tools/packers/jpeg.lua:45–49: `quality = math.max(1, math.min(100, quality))` at :47. Ran `rg -n 'quality' spec/`: one match, spec/jpeg_spec.lua:22, which passes `--quality 85` only. Coverage from `busted --coverage` shows line 47 executed but never with a value outside 1–100."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_docs",
+   "scope": "sibling",
+   "where": "docs/packers/audio.md:28",
+   "text": "The audio packer page lists the default for `--channels` as `2`, but the packer has defaulted to `1` since an earlier release. The PR did not touch this page.",
+   "evidence": "docs/packers/audio.md:28 reads \"`--channels` (default `2`)\". tools/packers/audio.lua:19 reads `local channels = opts.channels or 1`. `git log -L19,19:tools/packers/audio.lua` shows the default changed from 2 to 1 in commit 9c3f0ad, tagged v2.6; the docs page was last edited before that tag."
+  }
+ ]
+}

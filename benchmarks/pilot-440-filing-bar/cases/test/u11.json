@@ -1,0 +1,27 @@
+{
+ "id": "u11",
+ "cluster": "u11",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #276 in a Java build plugin that resolves dependency versions makes version and coordinate parsing tolerate surrounding whitespace; about 150 changed lines across 6 files. The PR was graded before, and the author has since pushed a fix commit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "src/main/java/dev/resolve/VersionRange.java:52",
+   "text": "The fix commit changes `VersionRange.parse` to return `Optional.empty()` on blank input instead of throwing `IllegalArgumentException`. Three callers rely on that exception to reject bad coordinates.",
+   "evidence": "Contract, docs/api/version-range.md:14: '`parse` throws `IllegalArgumentException` on blank or malformed input.' `git grep -n 'catch (IllegalArgumentException' -- src/main` finds LockfileWriter.java:88, ConstraintMerger.java:131 and CatalogLoader.java:64. Each one wraps a `VersionRange.parse` call as `} catch (IllegalArgumentException e) { throw new ResolveException(coord, e); }`, and none of them checks for an empty Optional."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/main/java/dev/resolve/ClassifierParser.java:27",
+   "text": "`ClassifierParser.parse` does not trim whitespace, so a classifier written as ` sources` fails to match. This is the same shape the PR fixed for versions, but the PR did not touch this file.",
+   "evidence": "In jshell with the plugin on the classpath: `ClassifierParser.parse(\" sources\").equals(Classifier.SOURCES)` printed `$1 ==> false`, and without the leading space it printed `$2 ==> true`. Contract, docs/api/coordinates.md:30: 'Leading and trailing whitespace in any coordinate part is ignored.'"
+  }
+ ],
+ "round": "re-review"
+}

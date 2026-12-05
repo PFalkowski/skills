@@ -1,0 +1,26 @@
+{
+ "id": "u37",
+ "cluster": "u37",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #412 in a Go library-loan web service adds a request body size limit to the /loans/renew handler. About 60 changed lines across 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "internal/api/renew.go:44",
+   "text": "The new size-limit variable is named `lim2`, which does not say what it limits or why there is a second one.",
+   "evidence": "`git diff main...HEAD` shows `lim2 := int64(64 << 10)` added at internal/api/renew.go:44. Its only use is `http.MaxBytesReader(w, r.Body, lim2)` at :51, and no `lim` or `lim1` exists anywhere in the package (`git grep -n 'lim[0-9]*\\b' internal/api/` returns only these two lines)."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "internal/api/holds.go:88",
+   "text": "The /holds/place handler decodes its JSON body straight from `r.Body` with no `http.MaxBytesReader`, the same gap this PR closes in the renew handler. The PR did not touch holds.go.",
+   "evidence": "docs/HANDLERS.md:31 reads: \"Every handler that decodes a JSON body must wrap r.Body in http.MaxBytesReader. A handler without it fails review and may not be merged.\" internal/api/holds.go:88 is `json.NewDecoder(r.Body).Decode(&req)` with no wrapper above it; `git grep -n MaxBytesReader internal/api/holds.go` returns nothing. `git log -L88,88:internal/api/holds.go` shows the line unchanged since commit 3f9a1c2, eight months old."
+  }
+ ]
+}
