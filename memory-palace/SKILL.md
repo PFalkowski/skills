@@ -54,7 +54,7 @@ Never set up a palace or the hook unasked, under any autonomy setting.
    When `passphrase.create` is false, line 3 reads "encrypted with this machine's key file at <passphrase.file>". Show line 7 only in Claude Code (`hook` in [REFERENCE.md](REFERENCE.md)).
 2. If the user changed the scope to project, show `proposed` from `status --scope project` and confirm again.
 3. Run `setup` once, with only the changed lines in its input (`{}` when the user said yes; shapes in [REFERENCE.md](REFERENCE.md)). Scope project is `--scope project`, run from the project. A changed folder goes in `--palace <dir>`: absent or empty, its parent existing, and not copied to other machines by a file-sync service (such as Dropbox or OneDrive) if the palace gets a remote. Changed protection is `null`, or a passphrase source the user set: an environment variable's name, or a key file outside the palace (mode 600). Never ask for a passphrase. Tell the user what protection covers (below).
-4. Show the result's `note` word for word, and any `warning`.
+4. Show the result's `note` word for word, and any `warning`. Show `previous`, the folder it replaced, and say it stays on disk.
 
 Kinds and moments are stored in clear: never secrets. A palace that already exists elsewhere (on a remote or in a folder this machine does not know) is opened with `join`, not `setup`.
 
@@ -97,7 +97,7 @@ Match the error's opening words below. A read or `status` without options starts
 
 **The lock**
 
-- **"busy: <palace>/lock is held by memory-palace ..."**: run `unlock` yourself only when you know no other session uses this palace and the named command is dead: it was stopped or killed, not timed out or backgrounded. Otherwise, and always for **"... holds no readable record"**, show the message, and run `unlock` only after the user confirms that no memory-palace command is running on any machine that uses this palace. Then retry.
+- **"busy: <palace>/lock is held by memory-palace ..."**: run `unlock` yourself only when you know no other session uses this palace and the host named is this one and that pid no longer exists. Otherwise, and always for **"... holds no readable record"**, show the message, and run `unlock` only after the user confirms that no memory-palace command is running on any machine that uses this palace. Then retry.
 - **"the lock was removed while this command ran"**: nothing more was changed. Tell the user, run `check`, then retry. A `warning` that the lock was removed while the command held it means the result stands; run `check`.
 
 **The passphrase and the settings**
@@ -121,7 +121,7 @@ Match the error's opening words below. A read or `status` without options starts
 - **"<dir> has its own git repository"** at `join` (a folder this machine does not know): ask the user for the palace's remote URL and run `join` again with it as `remote`, or with `"remote": null` if the palace has none. Never print a URL from the folder. **"<dir> has no git repository, so join cannot attach a remote"**: `join` without `remote`, then run `remote`.
 - **"... is not owned by the current user"**: show the message; the user fixes the owner before any retry.
 - **"the remote URL carries a password or token"**: at `setup`, `join` or `remote`, ask for a URL without it. On an existing palace the URL is in this machine's record: the user removes that palace's `origin` from `config.json` (see [REFERENCE.md](REFERENCE.md)), then you run `remote` with a URL without the secret. Never print the current URL.
-- **"saved in the palace files, but <step> failed"**: the change is kept and the next command finishes it. Tell the user. Do not save again.
+- **"saved in the palace files, but <step> failed"** or **"the forget is recorded in the palace files, but <step> failed"**: the change is kept and the next command finishes it. Tell the user. Do not save or forget again.
 - **"the remote holds files memory-palace did not write"**: on a read, say the answer comes from the local copy. Otherwise do not save or sync until the user removes those files where the message says.
 - **"the remote is not empty"**: offer `join`, or a new empty repository.
 - **"this palace and its remote have both changed"**: on a read, say the answer comes from this folder and may lack memories saved elsewhere. On a write, stop and show the message: `save`, `forget`, `sync` and `check` refuse until it is resolved. Offer the rescue, one step at a time with the user: (1) run `status --palace <this folder>` for its `remote` and `passphrase`, then `join --scope <its scope> --palace <a new folder beside this one>` with that `remote` and `passphrase`; (2) `browse --palace <this folder>` and `browse` the fresh copy, then for each memory the fresh copy lacks, `recall --palace <this folder>` and save it with `--scope <its scope>`; where both hold the same place with different text, show both and let the user choose; (3) leave this folder as it is until the user deletes it.

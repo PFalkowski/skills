@@ -269,6 +269,16 @@ console.log('stamped output — every line says which run it belongs to:')
   await t('with NO stamp supplied, lines are unprefixed — never "[undefined]"',
     () => r2.logs.length > 0 && r2.logs.every(m => !m.startsWith('[')))
 }
+{
+  mkAgent.i = -1
+  const seen = []
+  const inner = mkAgent({ findings: [F()] })
+  const r = await runHunt({ args: baseArgs(), agentFn: async (p, o) => { seen.push({ p, o }); return inner(p, o) } })
+  const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
+  await t('hunter and refuter prompts carry the rm rule',
+    () => seen.some(s => s.o.label.startsWith('hunter:')) && seen.some(s => s.o.label.startsWith('refute:')) &&
+          seen.every(s => RULE.test(s.p)))
+}
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

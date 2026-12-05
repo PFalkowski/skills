@@ -168,6 +168,13 @@ console.log('stamped output — every line says which run it belongs to:')
   await t('with NO stamp supplied, lines are unprefixed — never "[undefined]"',
     () => r2.logs.length > 0 && r2.logs.every(m => !m.startsWith('[')))
 }
+{
+  const r = await runGrill({ args: baseArgs(), agentFn: mkAgent({ findings: [F()] }) })
+  const RULE = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
+  await t('the reviewer and the verifier prompts carry the rm rule',
+    () => r.dispatched.filter(d => /^(grill|verify)/.test(d.opts.label)).length >= 2 &&
+          r.dispatched.filter(d => /^(grill|verify)/.test(d.opts.label)).every(d => RULE.test(d.prompt)))
+}
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

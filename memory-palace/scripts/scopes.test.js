@@ -387,6 +387,16 @@ test('355-9: a session folder that is a link or open to others is refused, namin
   }
 });
 
+test('391: a regular file in place of the session folder is refused, naming it', { skip: process.platform === 'win32' }, async (t) => {
+  const box = sandbox(t);
+  const env = withSession(box.env, 'first');
+  ok(await cli(env, ['save', '--scope', 'session'], memoryAt('wing/room', 'x')));
+  const file = box.sessionFolder('plain');
+  fs.writeFileSync(file, '', { mode: 0o600 });
+  assert.strictEqual(failed(await cli(withSession(box.env, 'plain'), ['save', '--scope', 'session'], memoryAt('wing/room', 'x')), 'file'), `${file}${NOT_PRIVATE}`);
+  assert.ok(fs.statSync(file).isFile());
+});
+
 test('355-10: two session ids give two palaces', async (t) => {
   const box = sandbox(t);
   const one = withSession(box.env, 'one');
@@ -535,4 +545,51 @@ test('with no passwd entry for the user, the session scope falls back to the num
   assert.strictEqual(ok(await cli(env, ['status'])).scopes.session, null);
   ok(await cli(env, ['save', '--scope', 'session'], memoryAt('wing/room', 'session text')));
   assert.ok(fs.existsSync(path.join(env.TMPDIR, `memory-palace-${process.getuid()}`, 'sessions', 'abc', 'palace.json')));
+});
+
+function scratchFolder(box) {
+  const folder = path.join(box.root, 'scratch');
+  fs.mkdirSync(folder);
+  return folder;
+}
+
+test('389: a relative XDG_CONFIG_HOME is ignored: nothing is created in the current folder and the default under HOME is used', async (t) => {
+  const box = sandbox(t);
+  const scratch = scratchFolder(box);
+  const env = { ...box.env, XDG_CONFIG_HOME: 'relative-dir' };
+  ok(await cli(env, ['setup'], UNPROTECTED, { cwd: scratch }));
+  assert.deepStrictEqual(fs.readdirSync(scratch), []);
+  assert.ok(fs.existsSync(path.join(env.HOME, '.config', 'memory-palace', 'config.json')));
+});
+
+test('389: a relative XDG_DATA_HOME is ignored: nothing is created in the current folder and the default under HOME is used', async (t) => {
+  const box = sandbox(t);
+  const scratch = scratchFolder(box);
+  const env = { ...box.env, XDG_DATA_HOME: 'relative-dir' };
+  ok(await cli(env, ['setup'], UNPROTECTED, { cwd: scratch }));
+  assert.deepStrictEqual(fs.readdirSync(scratch), []);
+  assert.ok(fs.existsSync(path.join(env.HOME, '.local', 'share', 'memory-palace', 'global', 'palace.json')));
+});
+
+test('389: a relative XDG_RUNTIME_DIR is ignored: the session palace goes to the temporary fallback', async (t) => {
+  const box = sandbox(t);
+  const scratch = scratchFolder(box);
+  const env = { ...withSession(box.env, 'abc'), XDG_RUNTIME_DIR: 'relative-dir' };
+  ok(await cli(env, ['save', '--scope', 'session'], memoryAt('wing/room', 'text'), { cwd: scratch }));
+  assert.deepStrictEqual(fs.readdirSync(scratch), []);
+  assert.ok(fs.existsSync(path.join(env.TMPDIR, `memory-palace-${os.userInfo().username}`, 'sessions', 'abc', 'palace.json')));
+});
+
+test('389: a relative HOME is ignored: nothing is created in the current folder and the account home folder is used', { skip: process.platform === 'win32' }, async (t) => {
+  const box = sandbox(t);
+  const scratch = scratchFolder(box);
+  const accountHome = path.join(box.root, 'account-home');
+  const preload = path.join(box.root, 'account-home.js');
+  fs.writeFileSync(preload, `const os = require('node:os');\nconst real = os.userInfo;\nos.userInfo = (...args) => ({ ...real(...args), homedir: ${JSON.stringify(accountHome)} });\n`);
+  const { XDG_CONFIG_HOME: _c, XDG_DATA_HOME: _d, ...rest } = box.env;
+  const env = { ...rest, HOME: 'relative-home', NODE_OPTIONS: `--require=${preload}` };
+  ok(await cli(env, ['setup'], UNPROTECTED, { cwd: scratch }));
+  assert.deepStrictEqual(fs.readdirSync(scratch), []);
+  assert.ok(fs.existsSync(path.join(accountHome, '.config', 'memory-palace', 'config.json')));
+  assert.ok(fs.existsSync(path.join(accountHome, '.local', 'share', 'memory-palace', 'global', 'palace.json')));
 });
