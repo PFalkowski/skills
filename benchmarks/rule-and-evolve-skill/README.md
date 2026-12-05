@@ -99,8 +99,10 @@ won and none lost, or 23 won and one lost, give `IMPROVEMENT`. An all-tied suite
 `NO_MEANINGFUL_CHANGE` is reachable when the change did nothing here; it blocks a claimed gain. Anything between is
 `INCONCLUSIVE`, by design: the change does not ship. If Sonnet's old text already passes too much of S1, Sonnet will show a
 ceiling or an `INCONCLUSIVE`; that is the honest answer for that model, not a flaw to tune away.
-Expected cost: 150 clusters, 55 of them plan at four trials, three arms, two models is about 1,890 cells at about
-0.14 dollars each, plus 120 gate cells.
+Expected cost: 150 clusters, 61 of them plan at four trials and 89 at two, is 422 trials per arm and model; three arms and
+two models make 2,532 cells, plus about 120 gate cells, at about 0.14 dollars each (pilot 7: 51.58 dollars for 360 cells), so
+about 380 dollars. Pilot 7 measured about 43,000 tokens per Sonnet cell and 71,000 per Opus cell (mostly cached input, about
+3,000 and 6,000 output), so the full run is about 150 million tokens in about 2,650 subject sessions.
 
 ### Ladder, rung cap and calibration
 
