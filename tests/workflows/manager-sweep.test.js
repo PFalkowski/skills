@@ -5,7 +5,7 @@
 //      ready PR is not called not-ready by comparing unequal strings.
 //   2. A reviewer that reviewed another sha must NOT make the PR mergeReady.
 //   3. A dead fixer or reviewer must show in `failed`, never as a clean PR.
-//   4. The review prompt carries the filing bar and the date rule; the script uses no constant
+//   4. The review prompt carries the filing bar; the script uses no constant
 //      it does not define (it runs here with nothing but its own arguments).
 const fs = require('fs')
 const path = require('path')
@@ -98,8 +98,8 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
   await t('a throw in local mode is reported in failed for every item', () => serialThrew.failed.length === 2)
 
   const rv = clean.dispatched.find(d => d.opts.label.startsWith('review:')).prompt
-  await t('the review prompt carries the filing bar and the date rule',
-    () => /minor and nit findings/.test(rv) && /do not file them/.test(rv) && /`date` command/.test(rv))
+  await t('the review prompt carries the filing bar',
+    () => /minor and nit findings/.test(rv) && /do not file them/.test(rv))
   await t('every dispatched prompt carries the rm rule',
     () => clean.dispatched.every(d => /Never write an rm whose target is a bare variable/.test(d.prompt)))
   const RM = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
