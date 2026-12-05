@@ -387,6 +387,16 @@ test('355-9: a session folder that is a link or open to others is refused, namin
   }
 });
 
+test('391: a regular file in place of the session folder is refused, naming it', { skip: process.platform === 'win32' }, async (t) => {
+  const box = sandbox(t);
+  const env = withSession(box.env, 'first');
+  ok(await cli(env, ['save', '--scope', 'session'], memoryAt('wing/room', 'x')));
+  const file = box.sessionFolder('plain');
+  fs.writeFileSync(file, '', { mode: 0o600 });
+  assert.strictEqual(failed(await cli(withSession(box.env, 'plain'), ['save', '--scope', 'session'], memoryAt('wing/room', 'x')), 'file'), `${file}${NOT_PRIVATE}`);
+  assert.ok(fs.statSync(file).isFile());
+});
+
 test('355-10: two session ids give two palaces', async (t) => {
   const box = sandbox(t);
   const one = withSession(box.env, 'one');
