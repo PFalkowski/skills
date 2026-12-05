@@ -565,7 +565,7 @@ function unlock(ctx) {
   return { removed: lock.remove(dir) };
 }
 
-function commit(store, tree, codec, change, record) {
+function commit(store, tree, codec, change, record, kept, advice) {
   const seed = randomHex(16);
   let next = 0;
   const write = (page) => {
@@ -590,7 +590,7 @@ function commit(store, tree, codec, change, record) {
     return changed.result;
   } catch (err) {
     if (!store.abort()) throw err;
-    throw new PalaceError(`saved in the palace files, but ${step} failed: ${err.message}. The next operation finishes it. Do not save again.`);
+    throw new PalaceError(`${kept}, but ${step} failed: ${err.message}. ${advice}`);
   }
 }
 
@@ -689,7 +689,7 @@ function open(ctx) {
           const { title, summary, kind } = memory;
           const old = tree.put(key, { title, summary, kind, saved: new Date().toISOString(), text });
           return { result: { saved: showPlace(key), replaced: Boolean(old) }, freed: old ? [old.text] : [] };
-        }, record);
+        }, record, 'saved in the palace files', 'The next operation finishes it. Do not save again.');
         return { ...result, ...unsynced(online) };
       });
     },
@@ -721,7 +721,7 @@ function open(ctx) {
         const result = commit(store, tree, codec, () => {
           tree.del(key);
           return { result: { forgot: showPlace(key), found: true }, freed: [old.text] };
-        }, record);
+        }, record, 'the forget is recorded in the palace files', 'Its old pages are removed by the next command.');
         if (!online) return result;
         const { warnings } = unsynced(online);
         return { ...result, note: 'git history still holds earlier versions of this palace.', warnings };

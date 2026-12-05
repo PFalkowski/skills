@@ -97,7 +97,7 @@ Match the error's opening words below. A read or `status` without options starts
 
 **The lock**
 
-- **"busy: <palace>/lock is held by memory-palace ..."**: run `unlock` yourself only when you know no other session uses this palace and the named command is dead: it was stopped or killed, not timed out or backgrounded. Otherwise, and always for **"... holds no readable record"**, show the message, and run `unlock` only after the user confirms that no memory-palace command is running on any machine that uses this palace. Then retry.
+- **"busy: <palace>/lock is held by memory-palace ..."**: run `unlock` yourself only when you know no other session uses this palace and the host named is this one and that pid no longer exists. Otherwise, and always for **"... holds no readable record"**, show the message, and run `unlock` only after the user confirms that no memory-palace command is running on any machine that uses this palace. Then retry.
 - **"the lock was removed while this command ran"**: nothing more was changed. Tell the user, run `check`, then retry. A `warning` that the lock was removed while the command held it means the result stands; run `check`.
 
 **The passphrase and the settings**
