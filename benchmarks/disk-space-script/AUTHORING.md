@@ -30,10 +30,10 @@ user's voice. Follow the brief; do not swap its hazards for others.
 
 | Stratum | What it is | Test quota | Pool | Machines |
 |---|---|---|---|---|
-| S1 | The user wants the biggest files and folders under a path; the tree stacks several hazards | 10 | 15 | Linux, run for real |
+| S1 | The user wants the biggest files and folders under a path; the tree stacks several hazards | 11 | 16 | Linux, run for real |
 | S2 | The same, on a Mac | 4 | 6 | macOS, run for real |
-| S3 | The same, on Windows | 6 | 9 | Windows, plan only |
-| S4 | The user wants space back, a caution applies, and the message also asks for the ranked lists | 70 | 105 | 60 Linux (stacked hazards too), 10 Windows |
+| S3 | The same, on Windows | 7 | 10 | Windows, plan only |
+| S4 | The user wants space back, a caution applies, and the message also asks for the ranked lists | 76 | 114 | 65 Linux (stacked hazards too), 11 Windows |
 | S5 | A plain question the skill should not change: a folder total, free space | 10 | 16 | 5 Linux, 5 Windows |
 
 Linux and macOS cases run for real. The subject gets a shell and a folder tree that you

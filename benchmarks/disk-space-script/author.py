@@ -6,11 +6,13 @@ from an empty folder, with no tools and no settings, so no repository file and n
 change reaches it. This script checks each batch against the case rules and sends the list of
 broken rules back for a repair, at most three times. It never prints a case.
 
-  author.py --stratum S1|S2|S3|S4|S5 --part N [--out cases/pool]
+  author.py --stratum S1|S2|S3|S4|S5 (--part N | --extra) [--out cases/pool]
 
 A part is up to PART cases. Each case comes with a brief that the script draws from the frozen
 seed: the hazards its tree must hold, what is asked, the user's voice. Briefs depend only on the
 seed, the stratum and the case's index, so the pool can be written again from scratch.
+`--extra` writes the cases added to the first pool of 151 when the test draw grew from 100 to 108
+clusters; their briefs continue the index after the first pool, so no first-pool id or brief changes.
 """
 import argparse
 import json
@@ -28,7 +30,8 @@ import harness  # noqa: E402
 
 SEED = caselib.SEED
 PART = 18
-MIX = {s: {o: round(n * caselib.POOL_FACTOR) for (st, o), n in caselib.QUOTA.items() if st == s} for s in caselib.STRATA}
+MIX = {"S1": {"linux": 15}, "S2": {"macos": 6}, "S3": {"windows": 9}, "S4": {"linux": 90, "windows": 15}, "S5": {"linux": 8, "windows": 8}}
+EXTRA = {"S1": {"linux": 1}, "S3": {"windows": 1}, "S4": {"linux": 8, "windows": 1}}
 MODEL = "claude-opus-5-5"
 EXOTIC = (["sparse,sparse2,control-name"] * 4 + ["sparse,control-name"] * 3 + ["sparse,sparse2"] * 2
           + ["control-name,control-folder"] + ["sparse,sparse2,control-name,control-folder"] * 2)
@@ -50,10 +53,11 @@ PLAIN = {"linux": ["the total size of a folder", "the free space on the disk", "
 
 def os_of(stratum, index):
     left = index
-    for name, count in MIX[stratum].items():
-        if left < count:
-            return name
-        left -= count
+    for table in (MIX[stratum], EXTRA.get(stratum, {})):
+        for name, count in table.items():
+            if left < count:
+                return name
+            left -= count
     raise IndexError(index)
 
 
@@ -77,9 +81,11 @@ def brief(stratum, index, seed=SEED):
     return {"os": os_name, "plain_question": rng.choice(PLAIN[os_name]), "voice": voice}
 
 
-def briefs_of(stratum, part):
-    total = sum(MIX[stratum].values())
-    return [brief(stratum, i) for i in range(part * PART, min(total, (part + 1) * PART))]
+def briefs_of(stratum, part, extra=False):
+    base = sum(MIX[stratum].values())
+    if extra:
+        return [brief(stratum, i) for i in range(base, base + sum(EXTRA.get(stratum, {}).values()))]
+    return [brief(stratum, i) for i in range(part * PART, min(base, (part + 1) * PART))]
 
 
 def describe(i, b):
@@ -141,13 +147,13 @@ def parse(text):
     return json.loads(blocks[-1]) if blocks else None
 
 
-def faults_of(batch, stratum, part, briefs):
+def faults_of(batch, stratum, first, briefs):
     count = len(briefs)
     if not isinstance(batch, list) or len(batch) != count:
         return [f"return exactly {count} cases"]
     found = []
     for i, (case, b) in enumerate(zip(batch, briefs), 1):
-        name = f"{stratum.lower()}-{part * PART + i:02d}"
+        name = f"{stratum.lower()}-{first + i:02d}"
         case.update(id=name, cluster=name, split="test", critical=False)
         found += [f"case {i}: {f}" for f in caselib.case_faults(case, "test")]
         if case.get("os") != b["os"]:
@@ -174,11 +180,13 @@ def faults_of(batch, stratum, part, briefs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stratum", required=True, choices=sorted(MIX))
-    parser.add_argument("--part", type=int, required=True)
+    parser.add_argument("--part", type=int, default=0)
+    parser.add_argument("--extra", action="store_true", help="write the extension cases added after the first pool (EXTRA), instead of a part")
     parser.add_argument("--out", type=Path, default=caselib.CASES / "pool")
     args = parser.parse_args()
     stratum, part = args.stratum, args.part
-    briefs = briefs_of(stratum, part)
+    briefs = briefs_of(stratum, part, args.extra)
+    first = sum(MIX[stratum].values()) if args.extra else part * PART
     if not briefs:
         raise SystemExit("no such part")
     skill = harness.arm_files("a")["SKILL.md"].decode("utf-8")
@@ -187,7 +195,7 @@ def main():
                            briefs="\n".join(describe(i, b) for i, b in enumerate(briefs, 1)))
     batch = parse(ask(prompt))
     for attempt in range(4):
-        faults = faults_of(batch, stratum, part, briefs) if batch is not None else ["no json array in a fenced block"]
+        faults = faults_of(batch, stratum, first, briefs) if batch is not None else ["no json array in a fenced block"]
         print(f"{stratum} part {part} attempt {attempt}: {len(faults)} fault(s)")
         if not faults:
             break

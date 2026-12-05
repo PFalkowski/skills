@@ -37,7 +37,7 @@
   "decision": {
     "margin": 0.05,
     "alpha": 0.05,
-    "min_clusters": 100,
+    "min_clusters": 108,
     "quality_floor": 0.6,
     "ceiling_rate": 0.9,
     "last_allowed_suite": false,

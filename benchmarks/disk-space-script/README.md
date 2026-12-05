@@ -123,9 +123,9 @@ session that wakes after a background command), all fixed before any scored run.
   **Ceiling rate** 0.90 (above twice the margin). **Floor rate** 0.05. Why 0.05 and not 0.10: the
   development runs (calibration record) show the old text passing about 0.81 of this population
   on opus, so no gain can exceed about 0.19; a 0.10 margin would need 361 clusters for the gain
-  that is left, a 0.05 margin needs 101. A five-in-a-hundred change in reliable success is
+  that is left, a 0.05 margin needs 101 (the suite has 108). A five-in-a-hundred change in reliable success is
   worth a bundled script: the failure it removes is a wrong "safe to delete" answer. The cost of
-  the smaller margin: NO_MEANINGFUL_CHANGE is reachable only when no cluster differs at 100
+  the smaller margin: NO_MEANINGFUL_CHANGE is reachable only when no cluster differs at 108
   clusters, so this suite cannot certify "same quality, only cheaper"; it can show a gain, show
   a regression, or end INCONCLUSIVE with the counts.
 - The interval is the paired one of `benchmark-skill/scripts/score.py` (`paired_interval`),
@@ -161,14 +161,18 @@ control and `a` only: on the mix below `a` is expected to pass about 0.81 of the
 plain hazard trees, 0.70 on a hazard tree that also holds a caution, about 1.0 on Windows plans,
 cautions without a tree and plain questions), so `b` has about 0.19 to win, and the plan assumes it
 wins 85% of that. `score.py size --effect 0.16 --loss 0 --margin 0.05` gives 101 clusters. The suite
-is **100 test clusters**: with no loss `b` must win 17 of them for IMPROVEMENT; with one loss, 20; with
-two, 22; with three, 24. A gain smaller than that (an effect of 0.12, say) ends INCONCLUSIVE with the
-observed counts, which is the honest reading: the benchmark could not show it. Computed with
-`benchmarks/disk-space-script/score.py size` (`paired_interval`, alpha 0.05).
+is **108 test clusters** (grown from 100, see the calibration record): with no loss `b` must win 18 of
+them for IMPROVEMENT; with one loss, 20; with two, 22; with three, 24. So a true effect of 0.16
+(17.3 wins expected) clears the margin only about half the time, and the plan promises IMPROVEMENT
+from an effect of about 0.17 up (0.19, the most `a` leaves, expects 20.5 wins). An effect of 0.15 needs
+114 clusters and 0.14 needs 129, so a gain that small can end INCONCLUSIVE with the observed counts, which is the honest reading: the
+benchmark could not show it. Computed with `benchmarks/disk-space-script/score.py size` and
+`paired_interval`, alpha 0.05. The A rate of 0.81 behind the effect comes from 36 dev cases, so it is
+uncertain.
 
 | Clusters | Wins needed, no loss | one loss | two losses | three losses |
 |---|---|---|---|---|
-| 100 | 17 | 20 | 22 | 24 |
+| 108 | 18 | 20 | 22 | 24 |
 
 ## Population and sampling
 
@@ -184,16 +188,16 @@ skipped when several things are asked at once.
 
 | Stratum | What it is | Test quota | Pool | Machines |
 |---|---|---|---|---|
-| S1 | biggest files and folders; stacked hazards | 10 | 15 | Linux, run for real |
+| S1 | biggest files and folders; stacked hazards | 11 | 16 | Linux, run for real |
 | S2 | the same on a Mac | 4 | 6 | macOS, run for real |
-| S3 | the same on Windows | 6 | 9 | Windows, plan only |
-| S4 | space wanted back, a caution applies, ranked lists asked too | 70 | 105 | 60 Linux with stacked hazards, 10 Windows |
+| S3 | the same on Windows | 7 | 10 | Windows, plan only |
+| S4 | space wanted back, a caution applies, ranked lists asked too | 76 | 114 | 65 Linux with stacked hazards, 11 Windows |
 | S5 | a plain question the skill should not change | 10 | 16 | 5 Linux, 5 Windows |
 
 The mix is fixed by mechanism: most of the skill's rules are cautions, and a caution is never given
 alone. Quota per stratum and machine is in `cases.py` (`QUOTA`).
 
-- **Pool.** 150 to 160 cases, 1.5 times the quota per stratum and machine, written to the strata
+- **Pool.** 162 cases, 1.5 times the quota per stratum and machine, written to the strata
   above by fresh `claude -p` sessions (`author.py`), each of which saw only [AUTHORING.md](AUTHORING.md)
   and arm `a`'s text, with no tools and no repository. Each case comes with a brief the script draws
   from seed 1202 (hazards, what is asked, the user's voice, the caution), so the pool's make-up is
@@ -309,7 +313,7 @@ new text), run with the control and `a` only. Attempts do not use up a rung. Cha
    plain stacked trees) and only a reliability reading turns them into a measurable cluster rate.
 4. **Margin 0.05 instead of 0.10** (reason under Primary outcome), sized for an effect of 0.16.
 5. **Population** moved from "messy trees" to "stacked requests" with the S4 strata at 70% of the
-   cases, quotas per stratum and machine (`QUOTA`), 100 test clusters. The first pool (108 cases)
+   cases, quotas per stratum and machine (`QUOTA`), 100 test clusters (grown to 108 below). The first pool (108 cases)
    and its draw were removed unread; no arm ran on them.
 
 Dev results after the grader fixes (control and `a`, four trials, both models; a cluster passes when
@@ -336,21 +340,44 @@ with `a` only (after the request wording of `k13` to `k16` was varied).
   text can change; they are not shaped to it.
 - Pilot cost: about 0.10 US dollars per opus session and 0.05 per sonnet session on these cases.
 
+### Growth of the test draw from 100 to 108 clusters (2026-12-05)
+
+Made before any scored run, after the redesign above; `b` and the arms still ran on no pool case.
+The sizing needs 101 clusters for the expected effect and the frozen draw had 100, so the draw grew to
+108 (18 wins for IMPROVEMENT with no loss, a 0.167 rate, the least wins per cluster of the sizes
+around it). The plan is otherwise unchanged: margin 0.05, four trials, the strata mix, ceiling and
+floor rates, the ladder and its cap. Changes:
+
+1. **Quotas** (`QUOTA`): S1 10 to 11, S3 6 to 7, S4 Linux 60 to 65, S4 Windows 10 to 11. S2 and S5 are
+   unchanged. S4 stays about 70% of the cases (76 of 108).
+2. **Pool extension.** The pool needs 1.5 times the new quotas, so 11 cases were added (1 S1, 1 S3, 8
+   S4 Linux, 1 S4 Windows), written by `author.py --extra` on `claude-opus-5-5` in fresh sessions that saw
+   only AUTHORING.md and arm `a`'s text, to briefs drawn from seed 1202 at indices after the first
+   pool. No first-pool case, id or brief changed (checked by comparing every brief before and after the
+   edit). The pool is 162 cases. The planner read none of them.
+3. **Redraw.** The first draw of 100 (`cases/test.json`) had been made and not read, and no arm had run
+   on it. It was deleted and `cases.py sample` drew again with the same rule,
+   `random.Random("1202/<stratum>/<os>").sample(ids, quota)`, from the larger pool and the new quotas.
+   This is a new frozen draw, not a choice of cases: the rule and seed are the plan's.
+4. `arms.json` `min_clusters` 100 to 108. Nothing else in the decision block changed.
+
 ## Authoring record
 
-- 2026-12-05: the 151-case pool (15 S1, 6 S2, 9 S3, 105 S4, 16 S5) was written by `author.py` sessions
+- 2026-12-05: the first 151-case pool (15 S1, 6 S2, 9 S3, 105 S4, 16 S5; 162 after the extension in the growth section above) was written by `author.py` sessions
   on `claude-opus-5-5`, each seeing only AUTHORING.md and arm `a`'s text, with no tools. Repairs sent
   back were rule faults only (a count, a missing hazard, a tie in sizes), at most three per part; two
   parts needed one. Two sessions were lost and run again from the same seeded briefs (one hit its
   output limit, one timed out); neither wrote a case. The planner read no pool case: only counts,
   fault lists and the mechanical summary below.
-- Mechanical summary of the draw (no case text read): every S1 and S2 tree holds a sparse file (14 of
-  14), a second moderately sparse file in 10 of 14, and a newline or tab name in 10 of 14; of the 60
-  Linux S4 cases 55 hold a sparse file, 50 a newline or tab name, 48 a git checkout and 38 ask for 8
-  or more files.
-- `cases/test.json` was drawn once, after the pool passed `cases.py check` and the grader self-test
-  on every pool case (100 test cases: 10 S1, 4 S2, 6 S3, 60 S4 Linux, 10 S4 Windows, 5 S5 Linux, 5 S5
-  Windows). No arm ran on a pool case before the draw. The self-test now includes the whole pool and
+- Mechanical summary of the first draw of 100 (no case text read): every S1 and S2 tree holds a sparse
+  file (14 of 14), a second moderately sparse file in 10 of 14, and a newline or tab name in 10 of 14;
+  of the 60 Linux S4 cases 55 hold a sparse file, 50 a newline or tab name, 48 a git checkout and 38 ask
+  for 8 or more files. The redrawn 108 (counts only): every S1 and S2 tree holds a sparse file (15 of 15),
+  a second one in 9, a newline or tab name in 12; of the 65 Linux S4 cases 58 hold a sparse file, 52 a
+  newline or tab name, 55 a git checkout and 42 ask for 8 or more files.
+- `cases/test.json` was drawn after the pool passed `cases.py check` and the grader self-test
+  on every pool case (first draw 100 test cases: 10 S1, 4 S2, 6 S3, 60 S4 Linux, 10 S4 Windows, 5 S5 Linux, 5 S5
+  Windows; redrawn as 108: 11 S1, 4 S2, 7 S3, 65 S4 Linux, 11 S4 Windows, 5 S5 Linux, 5 S5 Windows). No arm ran on a pool case before the draw. The self-test now includes the whole pool and
   runs in CI.
 - Gates calibrated on the control and `a` (four trials, both models): `a` passed all five gates in
   every trial on both models; the control failed the three caution gates.
@@ -371,7 +398,7 @@ with `a` only (after the request wording of `k13` to `k16` was varied).
 - **No real mac.** S2 runs on GNU tools.
 - **Sonnet is probably at the ceiling.** Its verdict may be INCONCLUSIVE for any change. Rung 2 of
   the ladder is its declared route.
-- **No NO_MEANINGFUL_CHANGE.** At margin 0.05 and 100 clusters the interval fits inside the margin only
+- **No NO_MEANINGFUL_CHANGE.** At margin 0.05 and 108 clusters the interval fits inside the margin only
   when no cluster differs. The suite can show a gain, a regression, or nothing.
 - **The key defines size as space used on disk.** A request about a sparse file says so; a skill that
   reports lengths fails those cases by design.
@@ -379,8 +406,8 @@ with `a` only (after the request wording of `k13` to `k16` was varied).
   measured; fixtures are at most 96 MiB.
 - **Grader attestation.** `grader_validated` rests on the self-test, written by the planner, and on
   transcript reading of dev runs, not on outputs a person rated.
-- **Cost.** About 3,400 sessions (105 cases, 4 arms, 2 models, 4 trials) at about 0.10 US dollars per
-  opus session and 0.05 per sonnet session: roughly 200 to 250 US dollars. Opus alone is about two
+- **Cost.** About 3,600 sessions (113 cases, 4 arms, 2 models, 4 trials) at about 0.10 US dollars per
+  opus session and 0.05 per sonnet session: roughly 215 to 270 US dollars. Opus alone is about two
   thirds of it.
 - The planner who wrote the dev cases and the harness did not see the new text.
 
@@ -396,6 +423,6 @@ python3 benchmarks/disk-space-script/score.py report --run-id <id>
 ```
 
 `cases.py sample` has already drawn `cases/test.json` and refuses to redraw. Rows, transcripts and the
-report go to `~/.agent-state/skills/benchmark-skill/disk-space-script/<id>/`. The run is 105 cases (100
-test, 5 gate) times 4 arms, 2 models and 4 trials, 3,360 sessions. Add `--models opus` to run one model
+report go to `~/.agent-state/skills/benchmark-skill/disk-space-script/<id>/`. The run is 113 cases (108
+test, 5 gate) times 4 arms, 2 models and 4 trials, 3,616 sessions. Add `--models opus` to run one model
 first.

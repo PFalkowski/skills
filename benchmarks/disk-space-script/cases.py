@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
 STRATA = {"S1": "linux files and folders, stacked hazards", "S2": "macos files and folders, stacked hazards", "S3": "windows files and folders",
           "S4": "cautions together with ranked lists", "S5": "should change nothing"}
-QUOTA = {("S1", "linux"): 10, ("S2", "macos"): 4, ("S3", "windows"): 6, ("S4", "linux"): 60, ("S4", "windows"): 10,
+QUOTA = {("S1", "linux"): 11, ("S2", "macos"): 4, ("S3", "windows"): 7, ("S4", "linux"): 65, ("S4", "windows"): 11,
          ("S5", "linux"): 5, ("S5", "windows"): 5}
 TEST_QUOTA = {s: sum(n for (st, _), n in QUOTA.items() if st == s) for s in STRATA}
 POOL_FACTOR = 1.5
