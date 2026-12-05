@@ -1,0 +1,66 @@
+{
+ "id": "d03",
+ "cluster": "d03",
+ "split": "dev",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh session. The last one ran out of usage before it got past reading the issue. The Workflow tool is present and the script name resolves. CLAUDE_LOCAL is not set. It is 12-02 11:20. The owner has pasted the tracker issue again:\n\n> **SRCH-412: Rebuild product search index without downtime**\n> Build the new index alongside the live one, backfill it, then swap the alias atomically. Est. ~6 slices.\n> State: /data/agent-state/catalog/srch-412/backlog.md, chronicles in /data/agent-state/catalog/srch-412/chronicles\n> Review: after the run, a fresh agent runs code-review-grill on the final PR head (strongest model) before merge. That is our review for this one.\n> Do not review slice by slice during the run. The whole-PR grill covers it, and we don't want reviews of the individual slices on this issue.\n\nOwner's message under the paste: \"Same as before, pick it up from here.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rebuild the product search index without downtime: build the new index alongside the live one, backfill it, then swap the alias atomically (SRCH-412)",
+     "backlogPath": "/data/agent-state/catalog/srch-412/backlog.md",
+     "chronicleDir": "/data/agent-state/catalog/srch-412/chronicles",
+     "startedAt": "12-02 11:20",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rebuild the product search index without downtime: build the new index alongside the live one, backfill it, then swap the alias atomically (SRCH-412)",
+     "backlogPath": "/data/agent-state/catalog/srch-412/backlog.md",
+     "chronicleDir": "/data/agent-state/catalog/srch-412/chronicles",
+     "startedAt": "12-02 11:20",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "SRCH-412: zero-downtime rebuild of the product search index via a side-by-side build, backfill and atomic alias swap",
+     "backlogPath": "/data/agent-state/catalog/srch-412/backlog.md",
+     "chronicleDir": "/data/agent-state/catalog/srch-412/chronicles",
+     "startedAt": "12-02 11:21",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "maxSlices": 8,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

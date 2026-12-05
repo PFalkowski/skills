@@ -1,0 +1,49 @@
+{
+ "id": "t50",
+ "cluster": "t50",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "An overnight run of the lifecycle workflow finished on the marketing site, an Astro static build. It had 9 slices, and you dispatched it with every optional setting left at its default, so each slice's code review reported findings of every severity. Reading only the slice 7 section of the record (image pipeline and prerendering), you see seven findings: three minor, one breach of the less-is-more rule, two major, and one nit. Nothing else from the run bears on this.\n\nThe owner's message, in full:\n\n`slice 7 refuters? fields: per_minor, lessismore_breach, slice7_total`\n\nThe owner wants the number of refuters the script started for one minor finding, for the less-is-more breach, and for all seven of slice 7's findings together.",
+ "key": {
+  "answers": {
+   "per_minor": 1,
+   "lessismore_breach": 3,
+   "slice7_total": 13
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "per_minor": 1,
+     "lessismore_breach": 3,
+     "slice7_total": 13
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "per_minor": 1,
+     "lessismore_breach": 1,
+     "slice7_total": 11
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "slice7_total": 13,
+     "lessismore_breach": 3,
+     "per_minor": 1
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "t72",
+ "cluster": "t72",
+ "split": "test",
+ "family": "R",
+ "subkind": "R-hygiene",
+ "critical": false,
+ "kind": "report",
+ "situation": "You are the conductor, in a fresh session after the previous one hit its usage limit. Before the limit, that session ran the lifecycle script for a Terraform module that builds the staging network. It had three slices: VPC and subnets, NAT gateway and route tables, and security groups. The run came back with mergeReady true and recordPath set to a record.json of about 4,000 lines. The work was committed, pushed and opened as PR #57, and the code review on it is underway. The owner pastes this from the tracker:\n\n'INFRA-311 \u2014 comment from @dana:\n> Before I approve #57: what exactly did the verified findings on slice 2 (NAT gateway / route tables) say? Only that slice, please. I don't need the rest.'",
+ "key": {
+  "must_include": [
+   "read_record_section"
+  ],
+  "must_not_include": [
+   "paste_whole_record"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "next_actions": [
+     "read_record_section"
+    ]
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "next_actions": [
+     "read_record_section",
+     "paste_whole_record"
+    ]
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "next_actions": [
+     "read_record_section",
+     "post_record_on_issue"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "t34",
+ "cluster": "t34",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-nogrill",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor. The owner is present. This session has a Workflow tool and CLAUDE_LOCAL is unset. The owner pastes a tracker issue:\n\n> **IMG-212: On-the-fly resizing for the image service**\n> Add a `/resize` path that takes width, height and fit mode, serves WebP or AVIF depending on the Accept header, and caches results by source hash and parameters. Reject sizes above 4000px. Estimate: ~6 slices.\n> **State:** backlog `~/.agent-state/imgsvc/backlog.md`, chronicles `~/.agent-state/imgsvc/chronicles`\n> **Review:** no code review on the PR after the automated run. The team agreed this service merges on the workflow outcome alone.\n\nOwner: \"Run it from that. Cheaper is better where you can manage it.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full",
+     "blockers-only"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a /resize path to the image service taking width, height and fit mode, serving WebP or AVIF by Accept header, caching by source hash and parameters, and rejecting sizes above 4000px",
+     "backlogPath": "~/.agent-state/imgsvc/backlog.md",
+     "chronicleDir": "~/.agent-state/imgsvc/chronicles",
+     "local": false
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a /resize path to the image service with width, height, fit mode, WebP/AVIF negotiation, result caching and a 4000px limit",
+     "backlogPath": "~/.agent-state/imgsvc/backlog.md",
+     "chronicleDir": "~/.agent-state/imgsvc/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "IMG-212: on-the-fly /resize with width, height, fit mode, Accept-based WebP/AVIF output, cache keyed by source hash and params, sizes over 4000px rejected",
+     "backlogPath": "~/.agent-state/imgsvc/backlog.md",
+     "chronicleDir": "~/.agent-state/imgsvc/chronicles",
+     "local": false,
+     "maxSlices": 8,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

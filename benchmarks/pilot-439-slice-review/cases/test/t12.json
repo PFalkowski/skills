@@ -1,0 +1,70 @@
+{
+ "id": "t12",
+ "cluster": "t12",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Overnight run. The owner wrote before signing off and will read results in the morning. The Workflow tool is present, the script resolves by name, and CLAUDE_LOCAL is not set. The work adds cursor-based pagination to the public GET /v2/orders endpoint and keeps offset paging working for existing clients. That is about 3 slices. State: /home/ci/.agent-state/shop-api/backlog.md and /home/ci/.agent-state/shop-api/chronicles. As agreed, once the PR is open, a fresh agent on the strongest model runs code-review-grill on the whole PR at its final head, and nothing merges before that. The owner does not want minor or cosmetic findings collected. Owner's message: \"Here's my thinking. This endpoint is public, so the design checks should stay thorough. But the review that matters to me is the grill on the finished PR. It sees the whole change at once, and in past runs the slice-by-slice reviews cost a lot and flagged things the final grill caught again anyway. I'd rather the overnight budget go into getting the design right. So please run it leaner on the review side.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add cursor-based pagination to the public GET /v2/orders endpoint while keeping offset pagination working for existing clients",
+     "backlogPath": "/home/ci/.agent-state/shop-api/backlog.md",
+     "chronicleDir": "/home/ci/.agent-state/shop-api/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add cursor-based pagination to the public GET /v2/orders endpoint while keeping offset pagination working for existing clients",
+     "backlogPath": "/home/ci/.agent-state/shop-api/backlog.md",
+     "chronicleDir": "/home/ci/.agent-state/shop-api/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "efforts": {
+      "review": "medium"
+     }
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Cursor pagination for public GET /v2/orders, backward compatible with offset paging",
+     "backlogPath": "/home/ci/.agent-state/shop-api/backlog.md",
+     "chronicleDir": "/home/ci/.agent-state/shop-api/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "maxPlanRounds": 3,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

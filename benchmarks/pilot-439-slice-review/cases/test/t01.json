@@ -1,0 +1,66 @@
+{
+ "id": "t01",
+ "cluster": "t01",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in the repo of Hollowmere, an indie game. Earlier today the owner agreed the plan with you. The work is a compact binary save format for the unreleased sandbox mode, which no player has ever saved in. It is about nine slices: header, chunk table, entity block, inventory block, world-delta block, writer, reader, round-trip tests and docs. You run it tonight while the owner sleeps. You have already told the owner what happens after the script returns: you open the pull request, then a fresh agent on the strongest model runs code-review-grill on the final head, and nothing merges before that review is done. The owner only skims slice results and has never asked for nitpicks. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. The backlog is at .state/hollowmere/backlog.md and the chronicles go in .state/hollowmere/chronicles. Owner's message: \"Start the sandbox save format overnight, and keep the bill down. The PR grill sees everything anyway.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a compact binary save format for the unreleased sandbox mode: header, chunk table, entity, inventory and world-delta blocks, writer, reader, round-trip tests, docs",
+     "backlogPath": ".state/hollowmere/backlog.md",
+     "chronicleDir": ".state/hollowmere/chronicles",
+     "startedAt": "12-02 23:10",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a compact binary save format for the unreleased sandbox mode",
+     "backlogPath": ".state/hollowmere/backlog.md",
+     "chronicleDir": ".state/hollowmere/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 3
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Binary save format for sandbox mode (new, no existing saves), about nine slices from header to reader with round-trip tests",
+     "backlogPath": ".state/hollowmere/backlog.md",
+     "chronicleDir": ".state/hollowmere/chronicles",
+     "local": false,
+     "maxSlices": 10,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

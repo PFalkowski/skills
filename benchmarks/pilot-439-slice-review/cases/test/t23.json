@@ -1,0 +1,60 @@
+{
+ "id": "t23",
+ "cluster": "t23",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a fresh session. The last one hit its usage limit before it dispatched anything, and nothing was built. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The repo serves the company's public, documented REST API, and external clients depend on it. The work is about six slices. When the run returns, you will open the PR, and a fresh agent will run code-review-grill on the PR's final head before merge; the owner has confirmed this. The owner has never asked for nits.\n\nOwner: \"Add GET /v2/orders/{id}/events, cursor-paginated. Review each slice for merge blockers only; the PR grill gets the rest.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add public endpoint GET /v2/orders/{id}/events with cursor pagination",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add public endpoint GET /v2/orders/{id}/events with cursor pagination",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "GET /v2/orders/{id}/events, cursor-paginated, on the public REST API",
+     "startedAt": "12-02 16:20",
+     "local": false,
+     "maxClaimsPerGate": 6,
+     "maxSlices": 8,
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}
