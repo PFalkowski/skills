@@ -525,7 +525,7 @@ function join(target, options, ctx) {
       throw new PalaceError(`${dir} has no git repository, so join cannot attach a remote. Join without "remote", then run the remote command. Nothing was written.`);
     } else if (origin !== null) checkUrl(origin);
     const online = checkJoined(dir, palace, options.passphrase, ctx, known ? null : origin);
-    warning = checkRepo(palace, readSettings(dir).protected, ctx.env);
+    if (!git.hasRepo(dir)) warning = checkRepo(palace,readSettings(dir).protected, ctx.env);
     if (online && !known) git.unlink(ctx.env, dir);
   } else {
     checkUrl(options.remote);

@@ -254,3 +254,20 @@ test('388: join of a protected palace inside an unignored git repository succeed
   assert.strictEqual(result.joined, copy);
   assert.strictEqual(result.warning, `${copy} is inside the git repository ${repo} and is not ignored there, so that repository's commits would take this palace's sealed files.`);
 });
+
+test('388: join of an unprotected palace that has its own git repository inside an unignored repository succeeds', async (t) => {
+  const { root, env: base } = sandbox(t);
+  const globalFolder = path.join(root, 'source');
+  ok(await cli(base, ['setup', '--palace', globalFolder], { passphrase: null }));
+  const repo = path.join(root, 'repo');
+  git(base, ['init', '-q', repo]);
+  const copy = path.join(repo, 'palace');
+  fs.cpSync(globalFolder, copy, { recursive: true });
+  git(base, ['init', '-q', '-b', 'main', copy]);
+  git(base, ['-C', copy, 'add', '-A']);
+  git(base, ['-C', copy, 'commit', '-q', '-m', 'palace']);
+  const other = sandbox(t);
+  const result = ok(await cli(other.env, ['join', '--palace', copy], { passphrase: null, remote: null }));
+  assert.strictEqual(result.joined, copy);
+  assert.strictEqual(result.warning, undefined);
+});
