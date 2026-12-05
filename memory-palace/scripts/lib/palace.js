@@ -494,8 +494,10 @@ function setup(target, input, ctx) {
   options.passphrase = absoluteSource(options.passphrase);
   const dir = path.resolve(target ?? defaultFolder(scope, ctx.env, root));
   const { palace, protection, warning, keyFile, source } = build(dir, target === undefined, options, ctx);
+  const before = readMachine(ctx.env);
+  const old = scope === 'global' ? before.default : before.projects[root];
   const machineDefault = bind(ctx.env, scope, palace, { passphrase: source, protected: Boolean(protection), origin: options.remote }, root);
-  const result = { palace, scope, default: machineDefault, ...(warning && { warning }), ...(keyFile && { keyFile, note: keyNote(keyFile) }) };
+  const result = { palace, scope, default: machineDefault, ...(old && old !== palace && fs.existsSync(path.join(old, 'palace.json')) && { previous: old }), ...(warning && { warning }), ...(keyFile && { keyFile, note: keyNote(keyFile) }) };
   if (options.remote === null) return result;
   try {
     open({ ...ctx, palace }).sync();
