@@ -54,7 +54,7 @@ Never set up a palace or the hook unasked, under any autonomy setting.
    When `passphrase.create` is false, line 3 reads "encrypted with this machine's key file at <passphrase.file>". Show line 7 only in Claude Code (`hook` in [REFERENCE.md](REFERENCE.md)).
 2. If the user changed the scope to project, show `proposed` from `status --scope project` and confirm again.
 3. Run `setup` once, with only the changed lines in its input (`{}` when the user said yes; shapes in [REFERENCE.md](REFERENCE.md)). Scope project is `--scope project`, run from the project. A changed folder goes in `--palace <dir>`: absent or empty, its parent existing, and not copied to other machines by a file-sync service (such as Dropbox or OneDrive) if the palace gets a remote. Changed protection is `null`, or a passphrase source the user set: an environment variable's name, or a key file outside the palace (mode 600). Never ask for a passphrase. Tell the user what protection covers (below).
-4. Show the result's `note` word for word, and any `warning`.
+4. Show the result's `note` word for word, and any `warning`. Show `previous`, the folder it replaced, and say it stays on disk.
 
 Kinds and moments are stored in clear: never secrets. A palace that already exists elsewhere (on a remote or in a folder this machine does not know) is opened with `join`, not `setup`.
 

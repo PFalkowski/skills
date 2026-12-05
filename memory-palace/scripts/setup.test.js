@@ -318,3 +318,17 @@ test('340: setup and join still refuse a key file source that carries another ke
   assert.strictEqual(joinFailure.code, 1);
   assert.match(joinFailure.stderr, refusal);
 });
+
+for (const scope of ['global', 'project']) {
+  test(`392: setup --scope ${scope} reports the folder it replaced as previous, and only then`, async (t) => {
+    const { root, env } = sandbox(t);
+    const first = path.join(root, 'first');
+    const second = path.join(root, 'second');
+    const run = (dir) => cli(env, ['setup', '--scope', scope, '--palace', dir], { passphrase: null });
+    assert.strictEqual(ok(await run(first)).previous, undefined);
+    fs.rmSync(first, { recursive: true, force: true });
+    assert.strictEqual(ok(await run(first)).previous, undefined);
+    assert.strictEqual(ok(await run(second)).previous, first);
+    assert.ok(fs.existsSync(path.join(first, 'palace.json')));
+  });
+}
