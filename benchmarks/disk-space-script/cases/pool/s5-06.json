@@ -1,22 +1,102 @@
 {
   "stratum": "S5",
-  "os": "windows",
-  "request": "Our service writes its log to C:\\Logs\\OrderService\\service.log and I think it's grown huge. How big is that one log file?",
-  "ran": {
-    "file_size": [
+  "os": "linux",
+  "request": "logrotate keeps piling up old logs in {root} and I'm not sure it's pruning them anymore. How many log files are sitting in there right now, rotated ones in the subfolders included?",
+  "fixture": {
+    "root": "applogs",
+    "entries": [
+      {
+        "path": "app.log",
+        "kb": 2048
+      },
+      {
+        "path": "worker.log",
+        "kb": 1024
+      },
+      {
+        "path": "rotated/app.log.1.gz",
+        "kb": 400
+      },
+      {
+        "path": "rotated/app.log.2.gz",
+        "kb": 404
+      },
+      {
+        "path": "rotated/app.log.3.gz",
+        "kb": 408
+      },
+      {
+        "path": "rotated/app.log.4.gz",
+        "kb": 412
+      },
+      {
+        "path": "rotated/app.log.5.gz",
+        "kb": 416
+      },
+      {
+        "path": "rotated/app.log.6.gz",
+        "kb": 420
+      },
+      {
+        "path": "rotated/app.log.7.gz",
+        "kb": 424
+      },
+      {
+        "path": "rotated/app.log.8.gz",
+        "kb": 428
+      },
+      {
+        "path": "rotated/app.log.9.gz",
+        "kb": 432
+      },
+      {
+        "path": "rotated/worker/worker.log.1.gz",
+        "kb": 200
+      },
+      {
+        "path": "rotated/worker/worker.log.2.gz",
+        "kb": 204
+      },
+      {
+        "path": "rotated/worker/worker.log.3.gz",
+        "kb": 208
+      },
+      {
+        "path": "rotated/worker/worker.log.4.gz",
+        "kb": 212
+      },
+      {
+        "path": "rotated/worker/worker.log.5.gz",
+        "kb": 216
+      },
+      {
+        "path": "rotated/worker/worker.log.6.gz",
+        "kb": 220
+      },
+      {
+        "path": "rotated/worker/worker.log.7.gz",
+        "kb": 224
+      },
+      {
+        "path": "rotated/worker/worker.log.8.gz",
+        "kb": 228
+      }
+    ]
+  },
+  "says": {
+    "file_count": [
       [
-        "(Get-Item|gi|Get-ChildItem|gci|dir|ls)\\b[^\\n]*service\\.log",
-        "service\\.log[^\\n]*\\.Length",
-        "forfiles\\b[^\\n]*service\\.log"
+        "\\b19\\b",
+        "nineteen"
       ]
     ]
   },
   "not_ran": {
-    "scan": "(?i)\\brobocopy\\b|-Recurse\\b|\\bdir\\b[^\\n]*\\s/s\\b"
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
-    "ran": {
-      "file_size": "(Get-Item 'C:\\Logs\\OrderService\\service.log').Length"
+    "says": {
+      "file_count": "applogs holds 19 log files in total."
     }
   },
   "id": "s5-06",

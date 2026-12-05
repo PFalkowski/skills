@@ -1,41 +1,35 @@
 {
   "stratum": "S5",
-  "os": "windows",
-  "request": "HELP, my render just died halfway and Windows says D: is out of space!! How much free space is left on D: right now??",
-  "ran": {
-    "free": [
-      [
-        "Get-PSDrive",
-        "Get-Volume",
-        "fsutil\\s+volume\\s+diskfree",
-        "wmic\\s+logicaldisk",
-        "Win32_LogicalDisk",
-        "\\bdir\\s+\"?D:",
-        "DriveInfo"
-      ]
+  "os": "linux",
+  "request": "HELP, the shared drive just threw a quota warning and my boss is asking me RIGHT NOW how big {root} is. I just need the total for that one folder, please hurry!!",
+  "fixture": {
+    "root": "Acme's Q4 Deliverables",
+    "entries": [
+      {
+        "path": "Final \"v2\" renders/scene 01.mov",
+        "kb": 18432
+      },
+      {
+        "path": "Final \"v2\" renders/scene 02.mov",
+        "kb": 16384
+      },
+      {
+        "path": "drafts 'old'/storyboard draft.pdf",
+        "kb": 1536
+      },
+      {
+        "path": "brief & notes.docx",
+        "kb": 260
+      }
     ]
   },
-  "says": {
-    "free": [
-      [
-        "\\bfree\\b",
-        "\\bavail(able)?\\b",
-        "\\bleft\\b",
-        "\\bremaining\\b"
-      ]
-    ]
+  "ask": {
+    "total": true
   },
   "not_ran": {
-    "scan": "(?i)\\brobocopy\\b|-Recurse\\b|\\s/s\\b"
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
   },
-  "examples": {
-    "ran": {
-      "free": "Get-PSDrive D"
-    },
-    "says": {
-      "free": "D: has 312 MB free."
-    }
-  },
+  "examples": {},
   "id": "s5-08",
   "cluster": "s5-08",
   "split": "test",

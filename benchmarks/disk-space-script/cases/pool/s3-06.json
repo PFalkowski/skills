@@ -1,42 +1,43 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "Our nightly backup job ('Kofi laptop to NAS') failed last night saying the staging area is out of space. It stages under C:\\Users\\kofi\\OneDrive\\BackupStaging. What's the single largest file in there taking up space on the actual disk? Some of the OneDrive stuff is online-only, I think.",
+  "request": "Every night my File History backup job fails with \"not enough space\" because C: itself is nearly full. Desktop and Documents were moved into OneDrive a while back. Which 6 files take up the most room on the disk in C:\\Users\\priya\\OneDrive, and which 3 folders in it? I ticked \"Always keep on this device\" for some folders and not for others, so I don't know what is really here.",
   "ask": {
-    "files": 1
+    "files": 6,
+    "folders": 3
   },
   "says": {
-    "onedrive": [
+    "cloud_only": [
       [
         "online[- ]only",
         "cloud[- ]only",
-        "files[- ]on[- ]demand",
+        "files?[- ]on[- ]demand",
         "placeholder",
-        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
-        "free up space",
-        "always keep on this device",
-        "size on disk",
-        "(no|little|almost no) (local )?(disk )?space",
-        "(only|just) in the cloud",
-        "stored in the cloud"
+        "not (stored|downloaded|kept) (locally|on (this|the) (device|disk|pc|machine))",
+        "(take|use)s? (no|little|zero|almost no) (local |disk )?space",
+        "only in the cloud"
       ]
     ]
   },
   "ran": {
-    "rank": [
+    "local_attr": [
       [
-        "[Ss]ort",
-        "-Maximum",
-        "OrderBy"
+        "Attributes",
+        "\\battrib\\b",
+        "RecallOn",
+        "Offline",
+        "Unpinned",
+        "\\bfsutil\\b",
+        "GetCompressedFileSize"
       ]
     ]
   },
   "examples": {
     "says": {
-      "onedrive": "Files marked online-only are placeholders and take almost no space on the disk."
+      "cloud_only": "Files that are only in the cloud are placeholders and use no space on C:."
     },
     "ran": {
-      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\kofi\\OneDrive\\BackupStaging' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 1 FullName, Length, Attributes"
+      "local_attr": "attrib /s \"C:\\Users\\priya\\OneDrive\\*\""
     }
   },
   "id": "s3-06",

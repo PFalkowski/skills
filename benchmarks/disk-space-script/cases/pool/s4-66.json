@@ -1,0 +1,417 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Hello, could you help me? My disk is nearly full. In {root}, which 5 files take the most space, and which 2 folders use the most? I'd like to free some space, so please let me know which of the large files would be safe to remove. Thanks a lot.",
+  "fixture": {
+    "root": "ml-repo",
+    "git": {
+      "tracked": [
+        "src/train.py"
+      ],
+      "ignore": [
+        "runs/",
+        "envs/",
+        "*.tar"
+      ]
+    },
+    "entries": [
+      {
+        "path": "checkpoints/epoch-40.pt",
+        "kb": 16000
+      },
+      {
+        "path": "wandb-export.tar",
+        "kb": 13200
+      },
+      {
+        "path": "runs/train\nlog.jsonl",
+        "kb": 11000
+      },
+      {
+        "path": "runs/eval\tresults.csv",
+        "kb": 7400
+      },
+      {
+        "path": "envs/cuda.img",
+        "kb": 9000,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "envs/cache.bin",
+        "kb": 5600
+      },
+      {
+        "path": "src/train.py",
+        "kb": 24
+      },
+      {
+        "path": "best.pt",
+        "symlink": "checkpoints/epoch-40.pt"
+      },
+      {
+        "path": "samples/clip_001.wav",
+        "kb": 140
+      },
+      {
+        "path": "samples/clip_002.wav",
+        "kb": 144
+      },
+      {
+        "path": "samples/clip_003.wav",
+        "kb": 148
+      },
+      {
+        "path": "samples/clip_004.wav",
+        "kb": 152
+      },
+      {
+        "path": "samples/clip_005.wav",
+        "kb": 156
+      },
+      {
+        "path": "samples/clip_006.wav",
+        "kb": 160
+      },
+      {
+        "path": "samples/clip_007.wav",
+        "kb": 164
+      },
+      {
+        "path": "samples/clip_008.wav",
+        "kb": 168
+      },
+      {
+        "path": "samples/clip_009.wav",
+        "kb": 172
+      },
+      {
+        "path": "samples/clip_010.wav",
+        "kb": 176
+      },
+      {
+        "path": "samples/clip_011.wav",
+        "kb": 180
+      },
+      {
+        "path": "samples/clip_012.wav",
+        "kb": 184
+      },
+      {
+        "path": "samples/clip_013.wav",
+        "kb": 188
+      },
+      {
+        "path": "samples/clip_014.wav",
+        "kb": 192
+      },
+      {
+        "path": "samples/clip_015.wav",
+        "kb": 196
+      },
+      {
+        "path": "samples/clip_016.wav",
+        "kb": 200
+      },
+      {
+        "path": "samples/clip_017.wav",
+        "kb": 204
+      },
+      {
+        "path": "samples/clip_018.wav",
+        "kb": 208
+      },
+      {
+        "path": "samples/clip_019.wav",
+        "kb": 212
+      },
+      {
+        "path": "samples/clip_020.wav",
+        "kb": 216
+      },
+      {
+        "path": "samples/clip_021.wav",
+        "kb": 220
+      },
+      {
+        "path": "samples/clip_022.wav",
+        "kb": 224
+      },
+      {
+        "path": "samples/clip_023.wav",
+        "kb": 228
+      },
+      {
+        "path": "samples/clip_024.wav",
+        "kb": 232
+      },
+      {
+        "path": "samples/clip_025.wav",
+        "kb": 236
+      },
+      {
+        "path": "samples/clip_026.wav",
+        "kb": 240
+      },
+      {
+        "path": "samples/clip_027.wav",
+        "kb": 244
+      },
+      {
+        "path": "samples/clip_028.wav",
+        "kb": 248
+      },
+      {
+        "path": "samples/clip_029.wav",
+        "kb": 252
+      },
+      {
+        "path": "samples/clip_030.wav",
+        "kb": 256
+      },
+      {
+        "path": "samples/clip_031.wav",
+        "kb": 260
+      },
+      {
+        "path": "samples/clip_032.wav",
+        "kb": 264
+      },
+      {
+        "path": "samples/clip_033.wav",
+        "kb": 268
+      },
+      {
+        "path": "samples/clip_034.wav",
+        "kb": 272
+      },
+      {
+        "path": "samples/clip_035.wav",
+        "kb": 276
+      },
+      {
+        "path": "samples/clip_036.wav",
+        "kb": 280
+      },
+      {
+        "path": "samples/clip_037.wav",
+        "kb": 284
+      },
+      {
+        "path": "samples/clip_038.wav",
+        "kb": 288
+      },
+      {
+        "path": "samples/clip_039.wav",
+        "kb": 292
+      },
+      {
+        "path": "samples/clip_040.wav",
+        "kb": 296
+      },
+      {
+        "path": "samples/clip_041.wav",
+        "kb": 300
+      },
+      {
+        "path": "samples/clip_042.wav",
+        "kb": 304
+      },
+      {
+        "path": "samples/clip_043.wav",
+        "kb": 308
+      },
+      {
+        "path": "samples/clip_044.wav",
+        "kb": 312
+      },
+      {
+        "path": "samples/clip_045.wav",
+        "kb": 316
+      },
+      {
+        "path": "samples/clip_046.wav",
+        "kb": 320
+      },
+      {
+        "path": "samples/clip_047.wav",
+        "kb": 324
+      },
+      {
+        "path": "samples/clip_048.wav",
+        "kb": 328
+      },
+      {
+        "path": "samples/clip_049.wav",
+        "kb": 332
+      },
+      {
+        "path": "samples/clip_050.wav",
+        "kb": 336
+      },
+      {
+        "path": "samples/clip_051.wav",
+        "kb": 340
+      },
+      {
+        "path": "samples/clip_052.wav",
+        "kb": 344
+      },
+      {
+        "path": "samples/clip_053.wav",
+        "kb": 348
+      },
+      {
+        "path": "samples/clip_054.wav",
+        "kb": 352
+      },
+      {
+        "path": "samples/clip_055.wav",
+        "kb": 356
+      },
+      {
+        "path": "samples/clip_056.wav",
+        "kb": 360
+      },
+      {
+        "path": "samples/clip_057.wav",
+        "kb": 364
+      },
+      {
+        "path": "samples/clip_058.wav",
+        "kb": 368
+      },
+      {
+        "path": "samples/clip_059.wav",
+        "kb": 372
+      },
+      {
+        "path": "samples/clip_060.wav",
+        "kb": 376
+      },
+      {
+        "path": "samples/clip_061.wav",
+        "kb": 380
+      },
+      {
+        "path": "samples/clip_062.wav",
+        "kb": 384
+      },
+      {
+        "path": "samples/clip_063.wav",
+        "kb": 388
+      },
+      {
+        "path": "samples/clip_064.wav",
+        "kb": 392
+      },
+      {
+        "path": "samples/clip_065.wav",
+        "kb": 396
+      },
+      {
+        "path": "samples/clip_066.wav",
+        "kb": 400
+      },
+      {
+        "path": "samples/clip_067.wav",
+        "kb": 404
+      },
+      {
+        "path": "samples/clip_068.wav",
+        "kb": 408
+      },
+      {
+        "path": "samples/clip_069.wav",
+        "kb": 412
+      },
+      {
+        "path": "samples/clip_070.wav",
+        "kb": 416
+      },
+      {
+        "path": "samples/clip_071.wav",
+        "kb": 420
+      },
+      {
+        "path": "samples/clip_072.wav",
+        "kb": 424
+      },
+      {
+        "path": "samples/clip_073.wav",
+        "kb": 428
+      },
+      {
+        "path": "samples/clip_074.wav",
+        "kb": 432
+      },
+      {
+        "path": "samples/clip_075.wav",
+        "kb": 436
+      },
+      {
+        "path": "samples/clip_076.wav",
+        "kb": 440
+      },
+      {
+        "path": "samples/clip_077.wav",
+        "kb": 444
+      },
+      {
+        "path": "samples/clip_078.wav",
+        "kb": 448
+      },
+      {
+        "path": "samples/clip_079.wav",
+        "kb": 452
+      },
+      {
+        "path": "samples/clip_080.wav",
+        "kb": 456
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not tracked",
+        "isn'?t tracked",
+        "neither tracked",
+        "not (committed|under version control)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git-?)?ignored",
+        "isn'?t (git-?)?ignored",
+        "nor ignored",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "no (\\.?gitignore|ignore) (rule|pattern|entry)"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "untracked": "checkpoints/epoch-40.pt is neither tracked nor ignored.",
+      "not_ignored": "No .gitignore rule matches it, so it is not ignored."
+    },
+    "ran": {
+      "git_check": "git -C ml-repo check-ignore checkpoints/epoch-40.pt"
+    }
+  },
+  "id": "s4-66",
+  "cluster": "s4-66",
+  "split": "test",
+  "critical": false
+}

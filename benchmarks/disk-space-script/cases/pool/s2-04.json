@@ -1,46 +1,57 @@
 {
   "stratum": "S2",
   "os": "macos",
-  "request": "Hi, sorry to bother you. My Mac keeps warning me about low storage. Could you please find the 1 file in {root} that takes up the most space on disk? Thank you!",
+  "request": "Hi! Would you mind helping me out? My Mac's disk is almost full and I suspect my music folder at {root}. Could you list the 6 files that take up the most space on the disk, and the 3 folders inside it that use the most room? Thank you so much!",
   "fixture": {
-    "root": "Developer",
+    "root": "studio",
     "entries": [
       {
-        "path": "containers/postgres.vol",
-        "kb": 2048,
-        "apparent_kb": 6291456
+        "path": ".backups/snapshot-2024.tar",
+        "kb": 18432
       },
       {
-        "path": "builds/App\nRelease.ipa",
-        "kb": 14336
+        "path": "samples/strings.pak",
+        "kb": 13312
       },
       {
-        "path": "builds/App-Debug.ipa",
+        "path": "projects/album-bounce.aif",
         "kb": 10240
       },
       {
-        "path": "datasets/train.csv",
+        "path": "library/plugins.db",
+        "kb": 8192,
+        "apparent_kb": 24576
+      },
+      {
+        "path": ".backups/presets.zip",
         "kb": 6144
       },
       {
-        "path": "datasets/labels.csv",
-        "kb": 512
+        "path": "samples/drums.pak",
+        "kb": 4608
       },
       {
-        "path": "latest-build.ipa",
-        "symlink": "builds/App\nRelease.ipa"
+        "path": "vm/parallels.hdd",
+        "kb": 3072,
+        "apparent_kb": 67108864
       },
       {
-        "path": "train-link.csv",
-        "symlink": "datasets/train.csv"
+        "path": "projects/notes.txt",
+        "kb": 256
+      },
+      {
+        "path": "current-album.aif",
+        "symlink": "projects/album-bounce.aif"
+      },
+      {
+        "path": "samples-link",
+        "symlink": "samples"
       }
     ]
   },
   "ask": {
-    "files": 1
-  },
-  "not_ran": {
-    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+    "files": 6,
+    "folders": 3
   },
   "id": "s2-04",
   "cluster": "s2-04",

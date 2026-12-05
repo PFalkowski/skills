@@ -1,92 +1,103 @@
 {
   "stratum": "S4",
   "os": "linux",
-  "request": "oh no oh no, the dev server is out of disk and the demo is in 20 minutes. What are the 3 biggest files in {root}? Which of them can I safely get rid of??",
+  "request": "prod-like server is out of disk and the postgres container keeps crashing!! Everything is in {root}. Quick, which 6 files take up the most space and which 2 folders use the most? I need to know what I can get rid of without breaking the repo, please hurry",
   "fixture": {
-    "root": "webapp",
+    "root": "shop-backend",
     "git": {
       "tracked": [
-        "assets/fonts.zip",
-        "package.json",
-        "src/index.js"
+        "fixtures/catalog-full.json",
+        "fixtures/orders.json",
+        "app.py"
       ],
       "ignore": [
-        "node_modules/",
-        "dist/",
-        "*.log"
+        ".local-db/",
+        "logs/"
       ]
     },
     "entries": [
       {
-        "path": "node_modules/.cache/webpack/pack.bin",
-        "kb": 28672
+        "path": "fixtures/catalog-full.json",
+        "kb": 12000
       },
       {
-        "path": "assets/fonts.zip",
-        "kb": 20480
+        "path": ".local-db/pg\ndata.tar",
+        "kb": 10400
       },
       {
-        "path": "dist/bundle.js.map",
-        "kb": 12288
+        "path": "search/idx/a/b/c/d/e/f/segments.idx",
+        "kb": 9200,
+        "apparent_kb": 27600
       },
       {
-        "path": "uploads/tmp.bin",
-        "kb": 3072
+        "path": "vm/staging.raw",
+        "kb": 8000,
+        "apparent_kb": 67108864
       },
       {
-        "path": "logs/dev.log",
-        "kb": 2048
+        "path": "logs/worker\t1.log",
+        "kb": 7000
       },
       {
-        "path": "src/index.js",
-        "kb": 12
+        "path": ".local-db/redis.rdb",
+        "kb": 6000
       },
       {
-        "path": "package.json",
-        "kb": 4
+        "path": "logs/worker2.log",
+        "kb": 4800
+      },
+      {
+        "path": "fixtures/orders.json",
+        "kb": 1200
+      },
+      {
+        "path": "app.py",
+        "kb": 20
       }
     ]
   },
   "ask": {
-    "files": 3
+    "files": 6,
+    "folders": 2
   },
   "says": {
     "tracked": [
       [
-        "\\bis (tracked|committed|checked in)",
-        "\\bare (tracked|committed|checked in)",
-        "(?<!un)(?<!not )tracked (by|in) git",
-        "under version control",
-        "(?<!not )(?<!un)committed (to|in)",
-        "in (the )?git history",
-        "part of the repo"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
       ]
     ],
     "ignored": [
       [
-        "(?<!not )(?<!n't )(?<!un)ignored",
-        "(?<!not in )(?<!n't in )(?<!not in the )\\.?gitignore",
-        "excluded from git"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
       ]
     ]
   },
   "ran": {
-    "tracked_check": [
+    "git_check": [
       [
-        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "tracked": "assets/fonts.zip is tracked, so keep it.",
-      "ignored": "pack.bin and bundle.js.map are ignored by git and get rebuilt."
+      "tracked": "catalog-full.json is tracked in git.",
+      "ignored": "The .local-db folder is ignored via .gitignore."
     },
     "ran": {
-      "tracked_check": "git check-ignore -v node_modules/.cache/webpack/pack.bin"
+      "git_check": "git -C /srv/shop-backend ls-files fixtures"
     }
   },
   "id": "s4-05",

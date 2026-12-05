@@ -1,0 +1,13 @@
+{
+ "id": "k20",
+ "cluster": "k20",
+ "split": "dev",
+ "stratum": "S3",
+ "critical": false,
+ "os": "windows",
+ "request": "Only Windows PowerShell 5.1 here, and some folders say access denied. Find the 10 biggest files and the 4 biggest folders directly inside D:\\Projects, which has a junction that loops back to itself.",
+ "ask": {
+  "files": 10,
+  "folders": 4
+ }
+}

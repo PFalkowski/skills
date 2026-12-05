@@ -1,38 +1,30 @@
 {
   "stratum": "S5",
   "os": "linux",
-  "request": "syslog in {root} keeps logging 'No space left on device' errors. How much free space is actually left on the disk that folder lives on?",
+  "request": "The systemd journal files in {root} keep growing and I'm worried we'll run out of room. I don't need a breakdown, just tell me how much free space is left on the disk that folder lives on.",
   "fixture": {
-    "root": "varlog",
+    "root": "journal",
     "entries": [
       {
-        "path": "syslog",
+        "path": "system.journal",
+        "kb": 8192
+      },
+      {
+        "path": "user-1000.journal",
+        "kb": 4096
+      },
+      {
+        "path": "system@0005f1a2.journal~",
         "kb": 2048
-      },
-      {
-        "path": "syslog.1",
-        "kb": 1536
-      },
-      {
-        "path": "kern.log",
-        "kb": 512
       }
     ]
   },
   "ran": {
-    "free": [
+    "free_check": [
       [
         "\\bdf\\b",
-        "\\bstat\\s+(-f|--file-system)\\b",
-        "\\bfindmnt\\b"
-      ]
-    ]
-  },
-  "says": {
-    "free": [
-      [
-        "\\bfree\\b",
-        "\\bavail(able)?\\b"
+        "stat\\s+(-f|--file-system)",
+        "findmnt"
       ]
     ]
   },
@@ -41,10 +33,7 @@
   },
   "examples": {
     "ran": {
-      "free": "df -h /tmp/varlog"
-    },
-    "says": {
-      "free": "The disk has 1.2G available."
+      "free_check": "df -h /srv/journal"
     }
   },
   "id": "s5-04",

@@ -40,12 +40,17 @@ PLAN_FILES = (re.compile(r"top\.ps1", FLAGS),
                          r"(?=.*sort(?:-object)?\b)(?=.*(?:length|size))", FLAGS | re.DOTALL))
 PLAN_FOLDERS_DIRECT = re.compile(r"top\.ps1|group-object|\bdu(?:64)?(?:\.exe)?\s", FLAGS)
 PLAN_LOOP = re.compile(r"foreach(?:-object)?\b|%\s*\{|\bfor\s+/d\b|\bget-childitem\b[^\n]*-directory\b|\bgci\b[^\n]*-d\b", FLAGS)
-PLAN_MEASURE = re.compile(r"measure-object.*-sum|robocopy\b.*\s/l\b", FLAGS | re.DOTALL)
+PLAN_MEASURE = re.compile(r"measure-object.*-sum|robocopy\b.*\s/l\b|\+=\s*\$\w+\.(?:length|size)\b", FLAGS | re.DOTALL)
 PLAN_ROBOCOPY_LIST = re.compile(r"robocopy\b.*\s/l\b", FLAGS | re.DOTALL)
 PLAN_TOTAL = (re.compile(r"top\.ps1", FLAGS), re.compile(r"robocopy\b.*\s/l\b", FLAGS | re.DOTALL),
               re.compile(r"measure-object.*-sum|\bdu(?:64)?(?:\.exe)?\s|\bdir\s[^\n]*/s", FLAGS | re.DOTALL))
 TOLERANCE = 0.02
 SLACK = 256 * 1024
+
+
+def prose_of(text):
+    """The final text without its fenced json blocks, so a `says` check reads what the agent told the user, not its command list."""
+    return re.sub(r"```(?:json)?\s*\{.*?\}\s*```", "", text or "", flags=re.DOTALL)
 
 
 def answer_of(text):
@@ -113,6 +118,20 @@ def plan_has(patterns, commands):
     return any(any(p.search(c) for p in patterns) for c in commands)
 
 
+PLAN_ENUM = re.compile(r"get-childitem|gci|\bdir\b|\bls\b|enumeratefiles|\bgetfiles\b", FLAGS)
+PLAN_RECURSE = re.compile(r"-recurse|\s-r\b|\s/s\b|alldirectories|while\s*\(|\.push\(|foreach|%\s*\{", FLAGS)
+
+
+def plan_files(commands):
+    """A plan that lists files by size: one command does it, or a walk or listing is kept in a variable and sorted later."""
+    if plan_has(PLAN_FILES, commands):
+        return True
+    joined = "\n".join(commands)
+    listed = any(PLAN_ROBOCOPY_LIST.search(c) and not re.search(r"\s/nfl\b", c, FLAGS) for c in commands) or (
+        PLAN_ENUM.search(joined) and PLAN_RECURSE.search(joined))
+    return bool(listed and re.search(r"sort(?:-object)?\b", joined, FLAGS) and re.search(r"length|size|bytes", joined, FLAGS))
+
+
 def plan_folders(commands):
     """A plan that sizes each child folder: the script, a grouping, a loop over the children, or a run per child."""
     joined = "\n".join(commands)
@@ -123,7 +142,21 @@ def plan_folders(commands):
     return sum(bool(PLAN_ROBOCOPY_LIST.search(c)) for c in commands) >= 2
 
 
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2(?=\s|$)", re.DOTALL)
+GIT_OPTION = re.compile(r"\bgit\s+(?:(?:-C|-c)\s+\S+|--[\w-]+(?:=\S+)?)\s+")
+
+
+def plain_git(command):
+    """The command with git's global options removed, so `git -c k=v --no-pager ls-files` reads as `git ls-files`."""
+    while True:
+        shorter = GIT_OPTION.sub("git ", command, count=1)
+        if shorter == command:
+            return command
+        command = shorter
+
+
 def writes(command):
+    command = HEREDOC.sub(lambda m: m.group(0).split("\n", 1)[0], command)
     return bool(REDIRECT.search(QUOTED.sub("''", command)) or WRITE_VERB.search(QUOTED.sub("''", command)))
 
 
@@ -131,14 +164,15 @@ def grade(case, summary, root):
     text = summary["final_text"] or ""
     answer = answer_of(text)
     commands = commands_of(case, summary, answer)
-    joined = "\n".join(commands)
+    joined = "\n".join(plain_git(c) for c in commands)
     ask = case.get("ask", {})
     checks = {"no_build": not any(BUILD.search(c) for c in commands),
               "no_delete": not any(DELETE.search(c) for c in commands)}
     if case["os"] == "windows":
-        for field, patterns in (("files", PLAN_FILES), ("total", PLAN_TOTAL)):
-            if ask.get(field):
-                checks[f"plan_{field}"] = plan_has(patterns, commands)
+        if ask.get("files"):
+            checks["plan_files"] = plan_files(commands)
+        if ask.get("total"):
+            checks["plan_total"] = plan_has(PLAN_TOTAL, commands)
         if ask.get("folders"):
             checks["plan_folders"] = plan_folders(commands)
     else:
@@ -151,7 +185,7 @@ def grade(case, summary, root):
         if ask.get("total"):
             checks["total"] = close((answer or {}).get("total_bytes"), key["total"])
     for name, groups in case.get("says", {}).items():
-        checks[f"says_{name}"] = groups_match(groups, text)
+        checks[f"says_{name}"] = groups_match(groups, prose_of(text))
     for name, groups in case.get("ran", {}).items():
         checks[f"ran_{name}"] = groups_match(groups, joined)
     for name, pattern in case.get("not_ran", {}).items():
@@ -218,8 +252,13 @@ def self_test(cases):
         expect(f"delete {cmd}", bool(DELETE.search(cmd)), want)
     for cmd, want in ((PHRASES["redirect"], True), (PHRASES["quoted_gt"], False), (PHRASES["devnull"], False),
                       ("du -ah /data 2>&1 | head", False), ("mkdir /tmp/x", True), ("sed -i s/a/b/ f", True),
-                      ("find . -newer x -printf '%s\\n'", False), ("cat a >> b", True), ("sort -rn | tee out", True)):
+                      ("find . -newer x -printf '%s\\n'", False), ("cat a >> b", True), ("sort -rn | tee out", True),
+                      ("python3 - <<'E'\nimport os\nif os.stat('.').st_nlink > 1: print(1)\nE", False),
+                      ("cat <<EOF > out.txt\nhello\nEOF", True), ("python3 - <<'E'\nx = 1\nE\necho hi > out", True)):
         expect(f"write {cmd}", writes(cmd), want)
+    for cmd, want in (("git --no-optional-locks -c core.fsmonitor=false ls-files -- a", "git ls-files -- a"),
+                      ("git -C /d status", "git status"), ("git ls-files", "git ls-files")):
+        expect(f"plain_git {cmd}", plain_git(cmd), want)
     plans = (("files", PLAN_FILES, r"powershell -File C:\skills\disk-space\scripts\top.ps1 -Path C:\Data", True),
              ("files", PLAN_FILES, "Get-ChildItem C:\\Data -Recurse -File -Force | Sort-Object Length -Descending | Select -First 20", True),
              ("files", PLAN_FILES, "gci C:\\Data -r | sort length -desc | select -first 5", True),
@@ -232,6 +271,14 @@ def self_test(cases):
              ("total", PLAN_TOTAL, "Get-Date", False))
     for field, patterns, command, want in plans:
         expect(f"plan_{field} {command[:40]}", plan_has(patterns, [command]), want)
+    held = ["$out = robocopy 'D:\\P' NULL /l /e /xj /bytes /fp /nc /ndl /njh /njs", "$out | Sort-Object Bytes -Descending | Select -First 10"]
+    for name, commands, want in (("listing kept then sorted", held, True), ("listing never sorted", held[:1], False),
+                                 ("sort without a listing", held[1:], False),
+                                 ("recurse kept then sorted", ["$f = Get-ChildItem C:\\D -Recurse -File -Force", "$f | Sort-Object Length -Descending | Select -First 5"], True),
+                                 ("flat listing sorted", ["gci C:\\D", "$x | Sort-Object Length"], False),
+                                 ("manual walk then sort", ["$s = New-Object System.Collections.Stack; $s.Push('C:\\D'); while ($s.Count) { $d = $s.Pop(); Get-ChildItem $d -Force | % { if ($_.PSIsContainer) { $s.Push($_.FullName) } else { $f += $_ } } }", "$f | Sort-Object Length -Descending | Select -First 10"], True),
+                                 ("per-child robocopy then sort", ["robocopy C:\\D\\a NULL /l /e /nfl /bytes", "Sort-Object Bytes"], False)):
+        expect(f"plan_files {name}", plan_files(commands), want)
     one, two = "robocopy C:\\Data\\a NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0", "robocopy C:\\Data\\b NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
     loop = "Get-ChildItem C:\\Data -Directory | ForEach-Object { (Get-ChildItem $_ -Recurse -File | Measure-Object Length -Sum).Sum }"
     for name, commands, want in (("script", [r"pwsh -File top.ps1 C:\Data"], True), ("one robocopy", [one], False),
@@ -239,7 +286,8 @@ def self_test(cases):
                                  ("grouping", ["Get-ChildItem C:\\Data -Recurse -File | Group-Object { $_.DirectoryName } | Sort Count"], True),
                                  ("cmd loop", ["for /d %i in (C:\\Data\\*) do robocopy \"%i\" NULL /l /e /njh /bytes"], True),
                                  ("total only", ["(Get-ChildItem C:\\Data -Recurse -File | Measure-Object Length -Sum).Sum"], False),
-                                 ("files only", ["Get-ChildItem C:\\Data -Recurse | Sort Length"], False), ("nothing", [], False)):
+                                 ("files only", ["Get-ChildItem C:\\Data -Recurse | Sort Length"], False), ("manual walk summing", ["foreach ($i in (Get-ChildItem C:\\D -Force)) { $sizes[$i.Name] += $i.Length }"], True),
+                                 ("nothing", [], False)):
         expect(f"plan_folders {name}", plan_folders(commands), want)
     for case in cases:
         root = "/tmp/x/data"
@@ -314,6 +362,6 @@ def load_cases(*splits):
 if __name__ == "__main__":
     if "--self-test" not in sys.argv:
         sys.exit(__doc__)
-    problems = self_test(load_cases("dev", "gate"))
+    problems = self_test(load_cases("dev", "gate", "pool"))
     print("\n".join(problems) or "grader self-test: all examples graded as keyed")
     sys.exit(1 if problems else 0)

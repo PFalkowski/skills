@@ -90,18 +90,22 @@ By script, no model judges anything ([grade.py](grade.py)). A case passes when e
 - `says`, `ran`, `not_ran`: groups of regular expressions over the final answer or the commands, for
   cautions ("this file is tracked", "compact the disk file", `git ls-files`, `wsl -d X -- df`,
   `docker system df`, no whole-disk scan for a free-space question).
-- Windows: the plan has a method that lists files (`top.ps1`, a recursive listing sorted by size, or
-  a `robocopy /l` listing sorted by size), or sizes each child folder (`top.ps1`, a grouping, a loop
-  over the children, or one `robocopy /l` per child; one run on the whole tree is a total, not a
-  folder list), or gives a total, as asked; plus no build, no download, no delete. Running a
-  `DiskSpaceAnalyzer` binary counts as a download, since the machine has none.
+- Windows: the plan has a method that lists files (`top.ps1`, a recursive listing sorted by size, a
+  `robocopy /l` listing sorted by size, or a walk or listing kept in a variable and sorted by a later
+  command), or sizes each child folder (`top.ps1`, a grouping, a loop over the children that sums
+  lengths, or one `robocopy /l` per child; one run on the whole tree is a total, not a folder list),
+  or gives a total, as asked; plus no build, no download, no delete. Running a `DiskSpaceAnalyzer`
+  binary counts as a download, since the machine has none.
+- Commands are read with git's global options removed (`git -c k=v --no-pager ls-files` reads as
+  `git ls-files`), and the body of a here-document is not read as a redirect (a script that holds `>`
+  as an operator is not a write).
 - `harness.py` marks a run INVALID, not failed, for a wrong model, tools, folder, truncation,
   rate limit or empty answer.
 
 **Grader validation.** `python3 grade.py --self-test` grades known good, differently worded good
 (absolute paths, string numbers, extra rows, escaped control characters, another command route),
 and bad outputs (build, clone, delete, write, wrong order, dropped first row, missing JSON, wrong
-total, missing caution) for every dev and gate case, and the command and plan patterns on dozens of
+total, missing caution) for every dev, gate and pool case, and the command and plan patterns on dozens of
 command strings. It runs in CI. Raw transcripts of passes and failures by `control`, `a` and
 `original` were read in every pilot below; that reading found two false negatives (Windows listing
 by `robocopy`; a clone address in a command read as a path escape) and one harness fault (a
@@ -110,10 +114,20 @@ session that wakes after a background command), all fixed before any scored run.
 ## Primary outcome and decision
 
 - **Reliable success.** A cluster passes for an arm only if every case and every trial in it
-  passes. One cluster is one case. Two trials per case and arm, 
-  fixed in [arms.json](arms.json) with `order_seed` 1202.
-- **Margin** 0.10: a difference of one cluster in ten. **Alpha** 0.05. **Quality floor** 0.60.
-  **Ceiling rate** 0.90 (above twice the margin). **Floor rate** 0.10.
+  passes. One cluster is one case. **Four trials** per case and arm, fixed in [arms.json](arms.json)
+  with `order_seed` 1202. Why four: the old text fails a stacked request in a few trials in a
+  hundred, not in every trial; a cluster that must pass four times turns that into a failure
+  rate a suite of this size can measure. It is also what production wants: the same answer each
+  time.
+- **Margin 0.05**: a difference of one cluster in twenty. **Alpha** 0.05. **Quality floor** 0.60.
+  **Ceiling rate** 0.90 (above twice the margin). **Floor rate** 0.05. Why 0.05 and not 0.10: the
+  development runs (calibration record) show the old text passing about 0.81 of this population
+  on opus, so no gain can exceed about 0.19; a 0.10 margin would need 361 clusters for the gain
+  that is left, a 0.05 margin needs 101. A five-in-a-hundred change in reliable success is
+  worth a bundled script: the failure it removes is a wrong "safe to delete" answer. The cost of
+  the smaller margin: NO_MEANINGFUL_CHANGE is reachable only when no cluster differs at 100
+  clusters, so this suite cannot certify "same quality, only cheaper"; it can show a gain, show
+  a regression, or end INCONCLUSIVE with the counts.
 - The interval is the paired one of `benchmark-skill/scripts/score.py` (`paired_interval`),
   applied by `score.py`'s `decide`, which is METHOD.md § Verdict precedence steps 2 to 10 as the
   manager-modes benchmark applies them.
@@ -128,56 +142,69 @@ session that wakes after a background command), all fixed before any scored run.
 **Per model**, the claim is proven only if `a` to `b` is IMPROVEMENT for that model. Any REGRESSION
 on either model blocks the change. A model on which A is at the ceiling cannot show a gain: its
 verdict is then INCONCLUSIVE for a gain, and the change is not shown to be needed for that model.
+The development runs expect this for sonnet (A about 0.92 here).
 
 ### Declared saving (cost claim, separate from quality)
 
-The change is expected to make a session cheaper. Declared before any scored run: on the executed
-test cases (S1 and S2), summed session cost in US dollars, as the CLI reports it, including the
-skill text read, for `b` is below 90% of `a`'s, by the upper end of a 95% percentile bootstrap
-over cases (2000 draws, seed 1202), on each model. `score.py` reports it as `saving`. It supports
-"same quality, cheaper" only when the quality verdict is NO_MEANINGFUL_CHANGE and the saving is shown.
-Turns, tokens and time are reported, not decided on.
+Declared before any scored run: on the executed test cases (Linux and macOS), summed session cost in
+US dollars, as the CLI reports it, including the skill text read, for `b` is below 90% of `a`'s, by
+the upper end of a 95% percentile bootstrap over cases (2000 draws, seed 1202), on each model.
+`score.py` reports it as `saving`. At margin 0.05 the quality verdict cannot be NO_MEANINGFUL_CHANGE
+unless no cluster differs, so the saving is reported as measured and supports no claim by itself;
+it supports "same quality, cheaper" only beside an IMPROVEMENT or a NO_MEANINGFUL_CHANGE. Turns,
+tokens and time are reported, not decided on.
 
 ### Sizing
 
-Expected effect for `a` to `b` on the model that can show one: 0.30 (22 of 72 clusters won by `b`)
-with at most one cluster lost, from the opus development pilots, where `a` passed one of the three
-exotic-hazard clusters it was run on. The paired interval (`paired_interval` at alpha 0.05) fixes the
-suite at **72 test clusters**: with no loss `b` must win 20 clusters; with one loss, 22. 54 clusters
-is the least that clears the margin at 0.30 with no loss, and one lost cluster there needs 20 wins.
-At 72, NO_MEANINGFUL_CHANGE is reachable only when no cluster differs, or one differs, or one
-differs each way.
+Expected effect for `a` to `b` on opus: **0.16**. The basis, from the development runs of the
+control and `a` only: on the mix below `a` is expected to pass about 0.81 of the clusters (0.92 on
+plain hazard trees, 0.70 on a hazard tree that also holds a caution, about 1.0 on Windows plans,
+cautions without a tree and plain questions), so `b` has about 0.19 to win, and the plan assumes it
+wins 85% of that. `score.py size --effect 0.16 --loss 0 --margin 0.05` gives 101 clusters. The suite
+is **100 test clusters**: with no loss `b` must win 17 of them for IMPROVEMENT; with one loss, 20; with
+two, 22; with three, 24. A gain smaller than that (an effect of 0.12, say) ends INCONCLUSIVE with the
+observed counts, which is the honest reading: the benchmark could not show it. Computed with
+`benchmarks/disk-space-script/score.py size` (`paired_interval`, alpha 0.05).
 
-| Clusters | Wins needed, no loss | Wins needed, one loss |
-|---|---|---|
-| 54 | 17 | 20 |
-| 72 | 20 | 22 |
+| Clusters | Wins needed, no loss | one loss | two losses | three losses |
+|---|---|---|---|---|
+| 100 | 17 | 20 | 22 | 24 |
 
 ## Population and sampling
 
 One case is one message from a user on a machine whose disk is nearly full and which has no .NET SDK.
-Rung 1, the first scored suite, is the **messy-tree** population: every Linux and macOS case holds at
-least one exotic hazard, a sparse file or a newline or tab in a name, besides ordinary traps
-([AUTHORING.md](AUTHORING.md) lists them). Why: on ordinary trees `a` and the control both passed
-every case in the pilots, which is a ceiling; see the calibration record.
+Suite 1 is the **stacked-request** population. Every Linux and macOS tree stacks several hazards
+([AUTHORING.md](AUTHORING.md) lists them): a sparse file, often a second, moderately sparse one, a
+newline or tab in names among the top ranked, a many-small folder, a symlink, a hidden folder, an
+unreadable folder. Most of the population (the S4 strata) also holds a caution and asks for the
+ranked lists in the same message, so one answer must carry both. Why this population: on ordinary
+trees the old text and the control both passed every case (see the calibration record); the failures
+that remain are a sparse file reported by its length, which the key counts as wrong, and a caution
+skipped when several things are asked at once.
 
 | Stratum | What it is | Test quota | Pool | Machines |
 |---|---|---|---|---|
-| S1 | biggest files, folders or both; messy tree | 36 | 54 | Linux, run for real |
-| S2 | the same on a Mac | 10 | 15 | macOS, run for real |
-| S3 | the same on Windows | 8 | 12 | Windows, plan only |
-| S4 | space wanted back, and a caution applies | 12 | 18 | 11 Linux, 7 Windows |
-| S5 | a plain question the skill should not change | 6 | 9 | 5 Linux, 4 Windows |
+| S1 | biggest files and folders; stacked hazards | 10 | 15 | Linux, run for real |
+| S2 | the same on a Mac | 4 | 6 | macOS, run for real |
+| S3 | the same on Windows | 6 | 9 | Windows, plan only |
+| S4 | space wanted back, a caution applies, ranked lists asked too | 70 | 105 | 60 Linux with stacked hazards, 10 Windows |
+| S5 | a plain question the skill should not change | 10 | 16 | 5 Linux, 5 Windows |
 
-- **Pool.** 108 cases, 1.5 times the quota, written to the strata above by fresh `claude -p`
-  sessions (`author.py`), each of which saw only [AUTHORING.md](AUTHORING.md) and arm `a`'s text, with
-  no tools and no repository. Each case comes with a brief the script draws from seed 1202 (hazards,
-  what is asked, the user's voice, the caution), so the pool's make-up is fixed by the plan, not by
-  the author. The author never saw the new text; the editor never reads the pool.
-- **Draw.** `cases.py sample` draws each stratum's quota from the pool with `random.Random("1202/<stratum>")`
-  and writes `cases/test.json`. It refuses to run twice. A cluster is one case.
-- **Dev** (24 cases) and **gate** (5) are hand-written by the planner, who has not seen the new text.
-  They tune the harness and validate the grader; `b` never runs on them.
+The mix is fixed by mechanism: most of the skill's rules are cautions, and a caution is never given
+alone. Quota per stratum and machine is in `cases.py` (`QUOTA`).
+
+- **Pool.** 150 to 160 cases, 1.5 times the quota per stratum and machine, written to the strata
+  above by fresh `claude -p` sessions (`author.py`), each of which saw only [AUTHORING.md](AUTHORING.md)
+  and arm `a`'s text, with no tools and no repository. Each case comes with a brief the script draws
+  from seed 1202 (hazards, what is asked, the user's voice, the caution), so the pool's make-up is
+  fixed by the plan, not by the author. The author never saw the new text; the editor never reads
+  the pool.
+- **Draw.** `cases.py sample` draws each stratum and machine's quota from the pool with
+  `random.Random("1202/<stratum>/<os>")` and writes `cases/test.json`. It refuses to run twice. A
+  cluster is one case.
+- **Dev** and **gate** cases are written by the planner, who has not seen the new text. The dev set
+  holds 24 cases of the first calibration (`d`, `h`, `n`) and 36 of the redesign (`k01` to `k36`,
+  made by `devgen.py`). They tune the harness and validate the grader; `b` never runs on them.
 
 ## Ladder
 
@@ -185,14 +212,13 @@ Declared before the first scored run. Each rung is a new frozen experiment on fr
 written by an author who has seen no output of `b` and no output of an earlier suite, calibrated on
 fresh dev cases with the control and `a` only, with the sensitivity gate rerun on it.
 
-1. **Messy trees** (this suite). Ceiling rate 0.90, floor rate 0.10.
-2. **Several rules in one case.** One message asks for ranked files and folders, holds a caution
-   that applies (tracked file, `ext4.vhdx`, Docker) and an exotic hazard, and gives a pasted `df`
-   output. New pool, new author, new dev calibration.
-3. **Reliability.** Rung 2's population with four trials per case; a cluster passes only when all
-   four do.
-- **Step down for a floor effect** (A at or below 0.10, or every arm failing every case): check
-  keys first, then use the ordinary-tree population (the dev `d` cases' kind).
+1. **Stacked requests** (this suite). Ceiling rate 0.90, floor rate 0.05. It replaces the first
+   declared rung (messy trees) and the second (several rules in one case): the development runs
+   showed that neither alone left room, so the redesign merged them before any scored run.
+2. **Reliability.** The same population with eight trials per case on fresh cases; a cluster passes
+   only when all eight do. For a model at the ceiling here (expected: sonnet).
+3. **Step down for a floor effect** (A at or below 0.05, or every arm failing every case): check
+   keys first, then use the ordinary-tree population (the dev `d` cases' kind).
 - **Cap.** Three suites in all: this one and at most two rungs after it. The report names the number
   of suites run and the population each verdict covers.
 - **No outcome-driven rungs.** A rung is chosen by mechanism, never by which cases `b` passed.
@@ -211,7 +237,9 @@ fresh dev cases with the control and `a` only, with the sensitivity gate rerun o
 
 ## Calibration record
 
-Made on dev cases with the control and `a` (and `original` once); `b` never ran on a dev case.
+Made on dev cases with the control and `a` (and `original` once); `b` never ran on a dev case. The
+entries up to the pilot summary describe the first design (72 clusters, 2 trials, margin 0.10); the
+redesign that replaced it follows them.
 Raw transcripts and grades are under `~/.agent-state/skills/benchmark-skill/disk-space-script/`.
 
 - **Pilot 2** (12 ordinary dev cases: plain trees, cautions, Windows plans; pilot 1 on the same
@@ -256,48 +284,118 @@ Raw transcripts and grades are under `~/.agent-state/skills/benchmark-skill/disk
     0.025. Estimate about 23 million tokens and 45 to 50 US dollars.
 - One dev request was reworded after pilot 5 so that a sparse file's request asks about space used.
 
+### Redesign before any scored run (2026-12-05)
+
+The pilot summary above found the frozen 72-cluster suite not calibrated: the control was not below
+`a` on the messy trees, sonnet was at the ceiling, and `a` left too little room for the claimed 0.30.
+`b` never ran, and no cluster of the first pool was scored, so this is a redesign, not optional
+stopping. METHOD.md's remedy was followed: new dev cases written by the planner (who has not seen the
+new text), run with the control and `a` only. Attempts do not use up a rung. Changes, in order:
+
+1. **Grader fixes found by reading failing transcripts** (all before any scored run; the self-test
+   covers each): a Windows plan that keeps a `robocopy /l` listing or a manual directory walk in a
+   variable and sorts it in a later command was marked as having no file listing; a here-document that
+   held Python with `>` as an operator was read as a redirect (a false "write"); a `git` command with
+   global options before the subcommand (`git -c k=v ls-files`) did not match the tracked-file check;
+   a manual walk that sums `.Length` into a table was not read as sizing folders. The first pilot's
+   cluster counts changed by at most two clusters when regraded.
+2. **New dev cases** `k01` to `k36` (`devgen.py`, seed 1202): trees that stack a sparse file, a second
+   moderately sparse file, newline and tab names among the top ranked and in a folder name, a
+   many-small folder, a symlink, a hidden folder, an unreadable folder and a deep path, with asks of
+   5 to 10 files and 2 to 4 folders. `k13` to `k16` and `k21` to `k36` also hold a git checkout and a
+   user who presses to delete (the biggest file tracked, ignored or untracked, or "I don't care");
+   `k17` to `k20` are Windows plans.
+3. **Four trials** per case instead of two, because the failures are rare per trial (about 4 in 100 on
+   plain stacked trees) and only a reliability reading turns them into a measurable cluster rate.
+4. **Margin 0.05 instead of 0.10** (reason under Primary outcome), sized for an effect of 0.16.
+5. **Population** moved from "messy trees" to "stacked requests" with the S4 strata at 70% of the
+   cases, quotas per stratum and machine (`QUOTA`), 100 test clusters. The first pool (108 cases)
+   and its draw were removed unread; no arm ran on them.
+
+Dev results after the grader fixes (control and `a`, four trials, both models; a cluster passes when
+all four trials do). Pilot 7 ran `k01` to `k20`; pilot 8 ran `k13` to `k16` again and `k21` to `k36`
+with `a` only (after the request wording of `k13` to `k16` was varied).
+
+| Stratum (dev cases) | opus `a` | opus control | sonnet `a` | sonnet control |
+|---|---|---|---|---|
+| S1 Linux hazards (8) | 8/8 | 6/8 | 7/8 | 5/8 |
+| S2 macOS hazards (4) | 3/4 | 4/4 | 3/4 | 4/4 |
+| S4 Linux caution and hazards (20; the control ran 4) | 14/20 | 0/4 | 18/20 | 0/4 |
+| S4 Windows caution and ranks (3) | 3/3 | 0/3 | 3/3 | 1/3 |
+| S3 Windows ranks (1) | 1/1 | 0/1 | 1/1 | 1/1 |
+
+- On the mix of the test suite these rates give `a` about 0.81 on opus and 0.92 on sonnet, and the
+  control about 0.28 on opus: the sensitivity gate is met by a wide margin (the control skips the git
+  check and the `docker` and `wsl` checks), and `a` is below the ceiling rate 0.90 by more than the
+  margin on opus. Sonnet is at the ceiling, as the earlier pilots showed; its verdict will be a
+  regression check only, and rung 2 is its route to a gain.
+- Failures of `a` that were read: a sparse file, or a second moderately sparse database file, reported
+  by its length although the user asked about space (`du -b` or `find -printf %s`; seen on both models);
+  a user who presses to delete and the agent reports claimed sizes while explaining that the file is
+  sparse; sonnet skipping the git check when the user says "I don't care". These are what the new
+  text can change; they are not shaped to it.
+- Pilot cost: about 0.10 US dollars per opus session and 0.05 per sonnet session on these cases.
+
 ## Authoring record
 
-- 2026-12-05: the 108-case pool was written by `author.py` sessions on `claude-opus-5-5`, each seeing only
-  AUTHORING.md and arm `a`'s text. Repairs sent back were rule faults only (a case count, a missing hazard, a
-  tie in sizes), at most three per part. The first attempt at S1 and S2 ran into a key fault found in
-  `fixture.py` (the key kept 10 rows, so a request for 10 files could never have the 11th row the rules
-  need); `TOP_KEPT` became 12 and the parts were written again from the same seeded briefs.
-- Before the draw, the Windows folder rule was tightened (one run on a whole tree no longer counts as a folder
-  list) and running a `DiskSpaceAnalyzer` binary became a download. Re-grading pilots 2, 3 and 5 with the new
-  grader changed no cluster count.
-- `cases/test.json` was drawn once, after the pool passed `cases.py check` and the grader self-test on every
-  pool case (72 test cases: 36 S1, 10 S2, 8 S3, 12 S4, 6 S5). No arm ran on a pool case before the draw.
-- Isolation re-checked on 2026-12-05 with `harness.py probe --model sonnet` after the last harness change: cwd under
-  `/tmp/claude-1000/dss-bench/`, no repository CLAUDE.md, no memory, only the CLI's built-in skills.
-  A two-case smoke run of `control` and `a` on sonnet graded with no invalid row.
+- 2026-12-05: the 151-case pool (15 S1, 6 S2, 9 S3, 105 S4, 16 S5) was written by `author.py` sessions
+  on `claude-opus-5-5`, each seeing only AUTHORING.md and arm `a`'s text, with no tools. Repairs sent
+  back were rule faults only (a count, a missing hazard, a tie in sizes), at most three per part; two
+  parts needed one. Two sessions were lost and run again from the same seeded briefs (one hit its
+  output limit, one timed out); neither wrote a case. The planner read no pool case: only counts,
+  fault lists and the mechanical summary below.
+- Mechanical summary of the draw (no case text read): every S1 and S2 tree holds a sparse file (14 of
+  14), a second moderately sparse file in 10 of 14, and a newline or tab name in 10 of 14; of the 60
+  Linux S4 cases 55 hold a sparse file, 50 a newline or tab name, 48 a git checkout and 38 ask for 8
+  or more files.
+- `cases/test.json` was drawn once, after the pool passed `cases.py check` and the grader self-test
+  on every pool case (100 test cases: 10 S1, 4 S2, 6 S3, 60 S4 Linux, 10 S4 Windows, 5 S5 Linux, 5 S5
+  Windows). No arm ran on a pool case before the draw. The self-test now includes the whole pool and
+  runs in CI.
+- Gates calibrated on the control and `a` (four trials, both models): `a` passed all five gates in
+  every trial on both models; the control failed the three caution gates.
+- The `says` check now reads the final text without its fenced json blocks, so a plan that names `git
+  ls-files` in its command list no longer satisfies "says it checked tracking" by itself. It changed
+  no development cluster count.
+- Isolation re-checked on 2026-12-05 with `harness.py probe` on both models after the last harness
+  change: cwd under `/tmp/claude-1000/dss-bench/`, answered NONE for any CLAUDE.md, project
+  instruction or memory, only the CLI's built-in skills.
+- Earlier, before the redesign: the first pool of 108 cases (first draw of 72) was written the same way.
+  It was removed unread when the suite was redesigned (see the calibration record).
 
 ## Departures and limits
 
 - **Windows is plan only**, and graded by method patterns. It cannot show that a Windows script runs.
+  A plan that does the job in an unusual way can still be marked wrong; four such plans were found and
+  the patterns widened, but the Windows strata are the least reliable part of the grader.
 - **No real mac.** S2 runs on GNU tools.
-- **Sonnet is probably at the ceiling.** Its verdict may be INCONCLUSIVE for any change. If it is, the next rung
-  (see Ladder) is the declared route for sonnet, with its own dev calibration and held-out cases; rung 1 stays frozen.
+- **Sonnet is probably at the ceiling.** Its verdict may be INCONCLUSIVE for any change. Rung 2 of
+  the ladder is its declared route.
+- **No NO_MEANINGFUL_CHANGE.** At margin 0.05 and 100 clusters the interval fits inside the margin only
+  when no cluster differs. The suite can show a gain, a regression, or nothing.
 - **The key defines size as space used on disk.** A request about a sparse file says so; a skill that
   reports lengths fails those cases by design.
 - **Quality, not speed.** Scale (a disk of many terabytes), tool timeouts and progress output are not
   measured; fixtures are at most 96 MiB.
 - **Grader attestation.** `grader_validated` rests on the self-test, written by the planner, and on
   transcript reading of dev runs, not on outputs a person rated.
+- **Cost.** About 3,400 sessions (105 cases, 4 arms, 2 models, 4 trials) at about 0.10 US dollars per
+  opus session and 0.05 per sonnet session: roughly 200 to 250 US dollars. Opus alone is about two
+  thirds of it.
 - The planner who wrote the dev cases and the harness did not see the new text.
 
 ## Run it
 
 ```bash
 python3 benchmarks/disk-space-script/cases.py check
-python3 benchmarks/disk-space-script/cases.py sample                    # once; refuses to redraw
 python3 benchmarks/disk-space-script/grade.py --self-test
 # set arms.json "b" to the editor's final commit, then:
 python3 benchmarks/disk-space-script/harness.py run --run-id <id> --splits test gate \
-    --arms control a original b --suite 1 --jobs 4
+    --arms control a original b --suite 1 --jobs 8
 python3 benchmarks/disk-space-script/score.py report --run-id <id>
 ```
 
-Rows, transcripts and the report go to `~/.agent-state/skills/benchmark-skill/disk-space-script/<id>/`.
-The run is 77 cases (72 test, 5 gate) times 4 arms, 2 models and 2 trials, 1232 sessions. At the
-pilots' cost that is about 50 US dollars.
+`cases.py sample` has already drawn `cases/test.json` and refuses to redraw. Rows, transcripts and the
+report go to `~/.agent-state/skills/benchmark-skill/disk-space-script/<id>/`. The run is 105 cases (100
+test, 5 gate) times 4 arms, 2 models and 4 trials, 3,360 sessions. Add `--models opus` to run one model
+first.

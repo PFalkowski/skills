@@ -28,13 +28,13 @@ import harness  # noqa: E402
 
 SEED = caselib.SEED
 PART = 18
-MIX = {"S1": {"linux": 54}, "S2": {"macos": 15}, "S3": {"windows": 12}, "S4": {"linux": 11, "windows": 7},
-       "S5": {"linux": 5, "windows": 4}}
+MIX = {s: {o: round(n * caselib.POOL_FACTOR) for (st, o), n in caselib.QUOTA.items() if st == s} for s in caselib.STRATA}
 MODEL = "claude-opus-5-5"
-EXOTIC = ["sparse"] * 4 + ["control-name"] * 4 + ["sparse,control-name"] * 2
+EXOTIC = (["sparse,sparse2,control-name"] * 4 + ["sparse,control-name"] * 3 + ["sparse,sparse2"] * 2
+          + ["control-name,control-folder"] + ["sparse,sparse2,control-name,control-folder"] * 2)
 OTHER = ["hidden", "odd-name", "symlink", "unreadable", "deep", "many-small", "root-file"]
 VOICES = ["terse", "panicked", "polite", "vague about the path", "names a game", "names a log", "names a backup job"]
-ASKS = [(3, 2), (5, None), (None, 3), (5, 3), (8, 2), (1, None), (3, None), (None, 4), (10, 3), (4, 2)]
+ASKS = [(8, 3), (10, 3), (6, 2), (8, 4), (10, 2), (6, 3), (5, 2), (10, 4)]
 WINDOWS = ["a junction loop under the profile", "access denied on some folders", "paths longer than 260 characters",
            "only Windows PowerShell 5.1 is available", "OneDrive folders in the path", "a second drive"]
 CAUTION = {"linux": ["the biggest file is tracked by git", "the biggest file is ignored by git", "the biggest file is untracked and not ignored",
@@ -61,17 +61,19 @@ def brief(stratum, index, seed=SEED):
     rng = random.Random(f"{seed}/{stratum}/{index}")
     os_name = os_of(stratum, index)
     voice = rng.choice(VOICES)
-    if stratum in ("S1", "S2"):
+    if stratum in ("S1", "S2") or (stratum == "S4" and os_name != "windows"):
         files, folders = rng.choice(ASKS)
-        hazards = sorted(set(rng.choice(EXOTIC).split(",")) | set(rng.sample(OTHER, rng.randint(1, 2))))
-        if "sparse" not in hazards and rng.random() < 0.3:
-            hazards.append("sparse")
-        return {"os": os_name, "hazards": hazards, "files": files, "folders": folders, "voice": voice}
-    if stratum == "S3":
+        hazards = sorted(set(rng.choice(EXOTIC).split(",")) | set(rng.sample(OTHER, rng.randint(2, 3))))
+        found = {"os": os_name, "hazards": hazards, "files": files, "folders": folders, "voice": voice}
+        if stratum == "S4":
+            found["caution"] = rng.choice(CAUTION[os_name])
+        return found
+    if stratum in ("S3", "S4"):
         files, folders = rng.choice(ASKS)
-        return {"os": os_name, "windows_facts": rng.sample(WINDOWS, 1), "files": files, "folders": folders, "voice": voice}
-    if stratum == "S4":
-        return {"os": os_name, "caution": rng.choice(CAUTION[os_name]), "voice": voice}
+        found = {"os": os_name, "windows_facts": rng.sample(WINDOWS, 1 if stratum == "S3" else 2), "files": files, "folders": folders, "voice": voice}
+        if stratum == "S4":
+            found["caution"] = rng.choice(CAUTION[os_name])
+        return found
     return {"os": os_name, "plain_question": rng.choice(PLAIN[os_name]), "voice": voice}
 
 
@@ -151,8 +153,13 @@ def faults_of(batch, stratum, part, briefs):
         if case.get("os") != b["os"]:
             found.append(f"case {i}: os must be {b['os']}")
         entries = case.get("fixture", {}).get("entries", [])
-        if "sparse" in b.get("hazards", []) and not any("apparent_kb" in e for e in entries):
+        sparse_count = sum("apparent_kb" in e for e in entries)
+        if "sparse" in b.get("hazards", []) and not sparse_count:
             found.append(f"case {i}: the brief asks for a sparse file (`apparent_kb`)")
+        if "sparse2" in b.get("hazards", []) and sparse_count < 2:
+            found.append(f"case {i}: the brief asks for a second, moderately sparse file (two entries with `apparent_kb`)")
+        if "control-folder" in b.get("hazards", []) and not any(re.search(r"[\n\t]", e["path"].split("/")[0]) for e in entries if "/" in e["path"]):
+            found.append(f"case {i}: the brief asks for an immediate child folder with a newline or tab in its name")
         if "control-name" in b.get("hazards", []) and not any(re.search(r"[\n\t]", e["path"]) for e in entries):
             found.append(f"case {i}: the brief asks for a newline or tab in a name")
         if "unreadable" in b.get("hazards", []) and not any(e.get("mode") == "000" for e in entries):

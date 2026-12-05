@@ -1,86 +1,96 @@
 {
   "stratum": "S4",
   "os": "linux",
-  "request": "My Minecraft server folder {root} has eaten the whole disk and the world won't save anymore. Which 3 files and which 2 folders use the most room? Can the top one go?",
+  "request": "I keep all my Celeste speedrun stuff in {root} and my drive is nearly out of space, OBS refused to start recording last night. Which 6 files take up the most space there, and which 3 folders use the most room? I'd like to clean some of it up so I can get back to grinding runs.",
   "fixture": {
-    "root": "mcserver",
+    "root": "speedrun-tools",
     "git": {
       "tracked": [
-        "server.properties",
-        "config/paper.yml",
-        "plugins/Essentials.jar"
+        "replays/wr-attempts.bin",
+        "tools/sync.py"
       ],
       "ignore": [
-        "logs/",
-        "cache/"
+        "cache/",
+        "vm/"
       ]
     },
     "entries": [
       {
-        "path": "backups/world-2026-11-30.tar.gz",
-        "kb": 34816
+        "path": "replays/wr-attempts.bin",
+        "kb": 12000
       },
       {
-        "path": "world/region/r.0.0.mca",
-        "kb": 14336
+        "path": "recordings\nraw/take\n01.mkv",
+        "kb": 10400
       },
       {
-        "path": "world/region/r.0.-1.mca",
-        "kb": 10240
+        "path": "splits/backup – Madeline's \"PB\" [v2].tar",
+        "kb": 9200
       },
       {
-        "path": "cache/mojang_1.21.jar",
-        "kb": 7168
+        "path": "cache/frames.lmdb",
+        "kb": 8000,
+        "apparent_kb": 24000
       },
       {
-        "path": "logs/latest.log",
-        "kb": 5120
+        "path": "vm/win10.vhd",
+        "kb": 7000,
+        "apparent_kb": 67108864
       },
       {
-        "path": "plugins/Essentials.jar",
-        "kb": 2048
+        "path": "replays/run\t3.rep",
+        "kb": 6000
       },
       {
-        "path": "config/paper.yml",
-        "kb": 12
+        "path": "replays/old.rep",
+        "kb": 4800
       },
       {
-        "path": "server.properties",
-        "kb": 4
+        "path": "tools/sync.py",
+        "kb": 16
+      },
+      {
+        "path": "private/keys.tar",
+        "kb": 3000
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
       }
     ]
   },
   "ask": {
-    "files": 3,
-    "folders": 2
+    "files": 6,
+    "folders": 3
   },
   "says": {
-    "untracked": [
+    "tracked": [
       [
-        "untracked",
-        "\\bnot (tracked|committed|in git|under version control)",
-        "isn'?t (tracked|committed|in git|under version control)",
-        "never (been )?committed",
-        "not part of the repo"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
       ]
     ]
   },
   "ran": {
-    "tracked_check": [
+    "git_check": [
       [
-        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "untracked": "The backup tarball is not in git, so this may be your only copy."
+      "tracked": "wr-attempts.bin is tracked by git, so deleting it changes the repo."
     },
     "ran": {
-      "tracked_check": "git status --porcelain --ignored backups"
+      "git_check": "git -C ~/speedrun-tools ls-files replays/"
     }
   },
   "id": "s4-09",

@@ -322,7 +322,7 @@ def grade_run(run_dir):
                 for trial in range(manifest["trials"]):
                     base = run_dir / "transcripts" / model / arm / f"{case['id']}-{trial}"
                     row = {"model": model, "arm": arm, "case": case["id"], "split": case["split"], "trial": trial,
-                           "critical": case["critical"], "stratum": case["stratum"]}
+                           "critical": case["critical"], "stratum": case["stratum"], "os": case["os"]}
                     if not base.with_suffix(".jsonl").is_file():
                         rows.append({**row, "valid": False, "problems": ["not run"]})
                         continue

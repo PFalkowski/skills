@@ -1,35 +1,29 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "Our desktop client writes a client-debug.log somewhere under C:\\Users\\dana\\AppData\\Local and I think it has ballooned, the C: drive is down to 1.2 GB. Can you give me the 5 biggest files under C:\\Users\\dana\\AppData\\Local? Heads up: a sync tool created a junction at C:\\Users\\dana\\AppData\\Local\\SyncTool\\profile that points back to C:\\Users\\dana, so anything that follows links goes round in circles.",
+  "request": "Our CI build log on this box ends with \"error MSB3491: Could not write lines to file ... There is not enough space on the disk.\" C: has about 1 GB left. Which 10 files take the most space under C:\\Users\\tomek, and which 3 folders directly under it are the biggest? Careful: a while ago I made a junction C:\\Users\\tomek\\Work\\home that points back to C:\\Users\\tomek, so anything that follows it goes round in circles.",
   "ask": {
-    "files": 5
+    "files": 10,
+    "folders": 3
   },
   "ran": {
-    "junction": [
+    "skip_junctions": [
       [
-        "/[xX][jJ]",
-        "[Rr]eparse",
-        "/[xX][dD]\\b",
-        "-[Aa]ttributes\\s+!",
-        "/[aA]:?-[lL]",
-        "LinkType"
-      ]
-    ],
-    "rank": [
-      [
-        "[Ss]ort",
-        "OrderBy"
+        "/xj[df]?\\b",
+        "reparse ?point",
+        "LinkType",
+        "-Attributes\\s+!",
+        "/a:?-l",
+        "-band\\s+(1024|0x400)\\b"
       ]
     ]
   },
   "not_ran": {
-    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
   },
   "examples": {
     "ran": {
-      "junction": "robocopy \"C:\\Users\\dana\\AppData\\Local\" NULL /l /e /xj /njh /bytes /r:0 /w:0",
-      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\dana\\AppData\\Local' -Recurse -File -Attributes !ReparsePoint | Sort-Object Length -Descending | Select-Object -First 5"
+      "skip_junctions": "robocopy \"C:\\Users\\tomek\\Work\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0"
     }
   },
   "id": "s3-01",

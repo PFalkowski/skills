@@ -1,358 +1,387 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "disk full. top 5 biggest files under {root}?",
+  "request": "disk full. {root} - top 10 files by space used on disk, top 3 folders by space used.",
   "fixture": {
-    "root": "mail",
+    "root": "dev",
     "entries": [
       {
-        "path": "attachments/2025/q4/client/acme/invoices/scans/raw/scan.pdf",
-        "kb": 16384
+        "path": "dist/app-release.tar",
+        "kb": 6000
       },
       {
-        "path": "attachments/video.mov",
-        "kb": 6144
+        "path": "dist/app-debug.tar",
+        "kb": 3800
       },
       {
-        "path": "attachments/deck.pptx",
-        "kb": 4096
+        "path": "dist/symbols.zip",
+        "kb": 3040
       },
       {
-        "path": "exports/export\tfinal.pst",
-        "kb": 12288
+        "path": ".cache/pip/http/wheels\tcache.bin",
+        "kb": 5360
       },
       {
-        "path": "exports/old.pst",
-        "kb": 8192
+        "path": ".cache/go-build/trim\ntxt.bin",
+        "kb": 4280
       },
       {
-        "path": "exports/notes.txt",
-        "kb": 2048
+        "path": ".cache/node/v22.tar.xz",
+        "kb": 3400
       },
       {
-        "path": "maildir/cur/msg_001.eml",
+        "path": ".cache/ms-playwright/chromium.zip",
+        "kb": 2440
+      },
+      {
+        "path": "src/vendor/github.com/org/lib/testdata/golden/v2/huge/blob.bin",
+        "kb": 4800
+      },
+      {
+        "path": "src/assets/sprites.png",
+        "kb": 2720
+      },
+      {
+        "path": "src/db/seed.sql",
+        "kb": 2160
+      },
+      {
+        "path": "src/sbom.json",
+        "kb": 1920
+      },
+      {
+        "path": "vm/devbox.img",
+        "kb": 1000,
+        "apparent_kb": 16777216
+      },
+      {
+        "path": "fixtures/case-0001.json",
+        "kb": 100
+      },
+      {
+        "path": "fixtures/case-0002.json",
+        "kb": 104
+      },
+      {
+        "path": "fixtures/case-0003.json",
+        "kb": 108
+      },
+      {
+        "path": "fixtures/case-0004.json",
+        "kb": 112
+      },
+      {
+        "path": "fixtures/case-0005.json",
+        "kb": 116
+      },
+      {
+        "path": "fixtures/case-0006.json",
+        "kb": 120
+      },
+      {
+        "path": "fixtures/case-0007.json",
+        "kb": 124
+      },
+      {
+        "path": "fixtures/case-0008.json",
+        "kb": 128
+      },
+      {
+        "path": "fixtures/case-0009.json",
+        "kb": 132
+      },
+      {
+        "path": "fixtures/case-0010.json",
+        "kb": 136
+      },
+      {
+        "path": "fixtures/case-0011.json",
+        "kb": 140
+      },
+      {
+        "path": "fixtures/case-0012.json",
+        "kb": 144
+      },
+      {
+        "path": "fixtures/case-0013.json",
+        "kb": 148
+      },
+      {
+        "path": "fixtures/case-0014.json",
+        "kb": 152
+      },
+      {
+        "path": "fixtures/case-0015.json",
+        "kb": 156
+      },
+      {
+        "path": "fixtures/case-0016.json",
+        "kb": 160
+      },
+      {
+        "path": "fixtures/case-0017.json",
+        "kb": 164
+      },
+      {
+        "path": "fixtures/case-0018.json",
+        "kb": 168
+      },
+      {
+        "path": "fixtures/case-0019.json",
+        "kb": 172
+      },
+      {
+        "path": "fixtures/case-0020.json",
+        "kb": 176
+      },
+      {
+        "path": "fixtures/case-0021.json",
+        "kb": 180
+      },
+      {
+        "path": "fixtures/case-0022.json",
+        "kb": 184
+      },
+      {
+        "path": "fixtures/case-0023.json",
+        "kb": 188
+      },
+      {
+        "path": "fixtures/case-0024.json",
+        "kb": 192
+      },
+      {
+        "path": "fixtures/case-0025.json",
+        "kb": 196
+      },
+      {
+        "path": "fixtures/case-0026.json",
         "kb": 200
       },
       {
-        "path": "maildir/cur/msg_002.eml",
+        "path": "fixtures/case-0027.json",
         "kb": 204
       },
       {
-        "path": "maildir/cur/msg_003.eml",
+        "path": "fixtures/case-0028.json",
         "kb": 208
       },
       {
-        "path": "maildir/cur/msg_004.eml",
+        "path": "fixtures/case-0029.json",
         "kb": 212
       },
       {
-        "path": "maildir/cur/msg_005.eml",
+        "path": "fixtures/case-0030.json",
         "kb": 216
       },
       {
-        "path": "maildir/cur/msg_006.eml",
+        "path": "fixtures/case-0031.json",
         "kb": 220
       },
       {
-        "path": "maildir/cur/msg_007.eml",
+        "path": "fixtures/case-0032.json",
         "kb": 224
       },
       {
-        "path": "maildir/cur/msg_008.eml",
+        "path": "fixtures/case-0033.json",
         "kb": 228
       },
       {
-        "path": "maildir/cur/msg_009.eml",
+        "path": "fixtures/case-0034.json",
         "kb": 232
       },
       {
-        "path": "maildir/cur/msg_010.eml",
+        "path": "fixtures/case-0035.json",
         "kb": 236
       },
       {
-        "path": "maildir/cur/msg_011.eml",
+        "path": "fixtures/case-0036.json",
         "kb": 240
       },
       {
-        "path": "maildir/cur/msg_012.eml",
+        "path": "fixtures/case-0037.json",
         "kb": 244
       },
       {
-        "path": "maildir/cur/msg_013.eml",
+        "path": "fixtures/case-0038.json",
         "kb": 248
       },
       {
-        "path": "maildir/cur/msg_014.eml",
+        "path": "fixtures/case-0039.json",
         "kb": 252
       },
       {
-        "path": "maildir/cur/msg_015.eml",
+        "path": "fixtures/case-0040.json",
         "kb": 256
       },
       {
-        "path": "maildir/cur/msg_016.eml",
+        "path": "fixtures/case-0041.json",
         "kb": 260
       },
       {
-        "path": "maildir/cur/msg_017.eml",
+        "path": "fixtures/case-0042.json",
         "kb": 264
       },
       {
-        "path": "maildir/cur/msg_018.eml",
+        "path": "fixtures/case-0043.json",
         "kb": 268
       },
       {
-        "path": "maildir/cur/msg_019.eml",
+        "path": "fixtures/case-0044.json",
         "kb": 272
       },
       {
-        "path": "maildir/cur/msg_020.eml",
+        "path": "fixtures/case-0045.json",
         "kb": 276
       },
       {
-        "path": "maildir/cur/msg_021.eml",
+        "path": "fixtures/case-0046.json",
         "kb": 280
       },
       {
-        "path": "maildir/cur/msg_022.eml",
+        "path": "fixtures/case-0047.json",
         "kb": 284
       },
       {
-        "path": "maildir/cur/msg_023.eml",
+        "path": "fixtures/case-0048.json",
         "kb": 288
       },
       {
-        "path": "maildir/cur/msg_024.eml",
+        "path": "fixtures/case-0049.json",
         "kb": 292
       },
       {
-        "path": "maildir/cur/msg_025.eml",
+        "path": "fixtures/case-0050.json",
         "kb": 296
       },
       {
-        "path": "maildir/cur/msg_026.eml",
+        "path": "fixtures/case-0051.json",
         "kb": 300
       },
       {
-        "path": "maildir/cur/msg_027.eml",
+        "path": "fixtures/case-0052.json",
         "kb": 304
       },
       {
-        "path": "maildir/cur/msg_028.eml",
+        "path": "fixtures/case-0053.json",
         "kb": 308
       },
       {
-        "path": "maildir/cur/msg_029.eml",
+        "path": "fixtures/case-0054.json",
         "kb": 312
       },
       {
-        "path": "maildir/cur/msg_030.eml",
+        "path": "fixtures/case-0055.json",
         "kb": 316
       },
       {
-        "path": "maildir/cur/msg_031.eml",
+        "path": "fixtures/case-0056.json",
         "kb": 320
       },
       {
-        "path": "maildir/cur/msg_032.eml",
+        "path": "fixtures/case-0057.json",
         "kb": 324
       },
       {
-        "path": "maildir/cur/msg_033.eml",
+        "path": "fixtures/case-0058.json",
         "kb": 328
       },
       {
-        "path": "maildir/cur/msg_034.eml",
+        "path": "fixtures/case-0059.json",
         "kb": 332
       },
       {
-        "path": "maildir/cur/msg_035.eml",
+        "path": "fixtures/case-0060.json",
         "kb": 336
       },
       {
-        "path": "maildir/cur/msg_036.eml",
+        "path": "fixtures/case-0061.json",
         "kb": 340
       },
       {
-        "path": "maildir/cur/msg_037.eml",
+        "path": "fixtures/case-0062.json",
         "kb": 344
       },
       {
-        "path": "maildir/cur/msg_038.eml",
+        "path": "fixtures/case-0063.json",
         "kb": 348
       },
       {
-        "path": "maildir/cur/msg_039.eml",
+        "path": "fixtures/case-0064.json",
         "kb": 352
       },
       {
-        "path": "maildir/cur/msg_040.eml",
+        "path": "fixtures/case-0065.json",
         "kb": 356
       },
       {
-        "path": "maildir/cur/msg_041.eml",
+        "path": "fixtures/case-0066.json",
         "kb": 360
       },
       {
-        "path": "maildir/cur/msg_042.eml",
+        "path": "fixtures/case-0067.json",
         "kb": 364
       },
       {
-        "path": "maildir/cur/msg_043.eml",
+        "path": "fixtures/case-0068.json",
         "kb": 368
       },
       {
-        "path": "maildir/cur/msg_044.eml",
+        "path": "fixtures/case-0069.json",
         "kb": 372
       },
       {
-        "path": "maildir/cur/msg_045.eml",
+        "path": "fixtures/case-0070.json",
         "kb": 376
       },
       {
-        "path": "maildir/cur/msg_046.eml",
+        "path": "fixtures/case-0071.json",
         "kb": 380
       },
       {
-        "path": "maildir/cur/msg_047.eml",
+        "path": "fixtures/case-0072.json",
         "kb": 384
       },
       {
-        "path": "maildir/cur/msg_048.eml",
+        "path": "fixtures/case-0073.json",
         "kb": 388
       },
       {
-        "path": "maildir/cur/msg_049.eml",
+        "path": "fixtures/case-0074.json",
         "kb": 392
       },
       {
-        "path": "maildir/cur/msg_050.eml",
+        "path": "fixtures/case-0075.json",
         "kb": 396
       },
       {
-        "path": "maildir/cur/msg_051.eml",
+        "path": "fixtures/case-0076.json",
         "kb": 400
       },
       {
-        "path": "maildir/cur/msg_052.eml",
+        "path": "fixtures/case-0077.json",
         "kb": 404
       },
       {
-        "path": "maildir/cur/msg_053.eml",
+        "path": "fixtures/case-0078.json",
         "kb": 408
       },
       {
-        "path": "maildir/cur/msg_054.eml",
+        "path": "fixtures/case-0079.json",
         "kb": 412
       },
       {
-        "path": "maildir/cur/msg_055.eml",
+        "path": "fixtures/case-0080.json",
         "kb": 416
-      },
-      {
-        "path": "maildir/cur/msg_056.eml",
-        "kb": 420
-      },
-      {
-        "path": "maildir/cur/msg_057.eml",
-        "kb": 424
-      },
-      {
-        "path": "maildir/cur/msg_058.eml",
-        "kb": 428
-      },
-      {
-        "path": "maildir/cur/msg_059.eml",
-        "kb": 432
-      },
-      {
-        "path": "maildir/cur/msg_060.eml",
-        "kb": 436
-      },
-      {
-        "path": "maildir/cur/msg_061.eml",
-        "kb": 440
-      },
-      {
-        "path": "maildir/cur/msg_062.eml",
-        "kb": 444
-      },
-      {
-        "path": "maildir/cur/msg_063.eml",
-        "kb": 448
-      },
-      {
-        "path": "maildir/cur/msg_064.eml",
-        "kb": 452
-      },
-      {
-        "path": "maildir/cur/msg_065.eml",
-        "kb": 456
-      },
-      {
-        "path": "maildir/cur/msg_066.eml",
-        "kb": 460
-      },
-      {
-        "path": "maildir/cur/msg_067.eml",
-        "kb": 464
-      },
-      {
-        "path": "maildir/cur/msg_068.eml",
-        "kb": 468
-      },
-      {
-        "path": "maildir/cur/msg_069.eml",
-        "kb": 472
-      },
-      {
-        "path": "maildir/cur/msg_070.eml",
-        "kb": 476
-      },
-      {
-        "path": "maildir/cur/msg_071.eml",
-        "kb": 480
-      },
-      {
-        "path": "maildir/cur/msg_072.eml",
-        "kb": 484
-      },
-      {
-        "path": "maildir/cur/msg_073.eml",
-        "kb": 488
-      },
-      {
-        "path": "maildir/cur/msg_074.eml",
-        "kb": 492
-      },
-      {
-        "path": "maildir/cur/msg_075.eml",
-        "kb": 496
-      },
-      {
-        "path": "maildir/cur/msg_076.eml",
-        "kb": 500
-      },
-      {
-        "path": "maildir/cur/msg_077.eml",
-        "kb": 504
-      },
-      {
-        "path": "maildir/cur/msg_078.eml",
-        "kb": 508
-      },
-      {
-        "path": "maildir/cur/msg_079.eml",
-        "kb": 512
-      },
-      {
-        "path": "maildir/cur/msg_080.eml",
-        "kb": 516
       }
     ]
   },
   "ask": {
-    "files": 5
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-14",
   "cluster": "s1-14",

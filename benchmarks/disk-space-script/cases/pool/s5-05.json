@@ -3,27 +3,27 @@
   "os": "linux",
   "request": "total size of {root}?",
   "fixture": {
-    "root": "photos",
+    "root": "Mom's Photos 2019",
     "entries": [
       {
-        "path": "Kid's party/cake 1.jpg",
-        "kb": 2048
-      },
-      {
-        "path": "Kid's party/cake 2.jpg",
-        "kb": 2056
-      },
-      {
-        "path": "Summer \"2025\"/beach day.jpg",
+        "path": "Day 1 \"Beach\"/IMG 0001.jpg",
         "kb": 3072
       },
       {
-        "path": "Summer \"2025\"/sunset \"final\".jpg",
-        "kb": 1536
+        "path": "Day 1 \"Beach\"/IMG 0002.jpg",
+        "kb": 2816
       },
       {
-        "path": "cover page.png",
-        "kb": 512
+        "path": "Day 2 'Old Town'/IMG 0101.jpg",
+        "kb": 4100
+      },
+      {
+        "path": "Day 2 'Old Town'/clip \"sunset\".mp4",
+        "kb": 12288
+      },
+      {
+        "path": "best of.zip",
+        "kb": 6144
       }
     ]
   },

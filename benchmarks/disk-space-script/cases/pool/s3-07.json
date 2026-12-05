@@ -1,43 +1,24 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "The weekly backup job on our file server stopped at 94% with 'disk full' on E:. The source is E:\\Shares\\Engineering and a bunch of CAD project trees in there have paths well past 260 characters. Could you find the 10 biggest files under E:\\Shares\\Engineering and the 3 biggest folders directly inside it?",
+  "request": "Our Veeam Agent backup job writes to the second drive and last night it failed with \"There is not enough space on the disk\" for D:\\VeeamBackup. C: is fine, leave it alone. Which 6 files use the most space in D:\\VeeamBackup, and which 3 folders in it?",
   "ask": {
-    "files": 10,
+    "files": 6,
     "folders": 3
   },
   "ran": {
-    "long_path": [
+    "scans_target": [
       [
-        "robocopy",
-        "\\?\\\\",
-        "\\bsubst\\b",
-        "LongPaths"
-      ]
-    ],
-    "rank": [
-      [
-        "[Ss]ort",
-        "OrderBy"
-      ]
-    ],
-    "folder_sizes": [
-      [
-        "robocopy",
-        "Measure-Object",
-        "\\bmeasure\\b",
-        "[Ss]um\\b"
+        "D:\\\\VeeamBackup"
       ]
     ]
   },
   "not_ran": {
-    "root_scan": "\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b(?=[^\\n]*(\\s/[eEsS]\\b|\\s-[rR]))[^\\n]*\\s['\"]?[A-Za-z]:\\\\?['\"]?(\\s|$)"
+    "other_scope": "\\b[CD]:\\\\[\"']?(\\s|$)"
   },
   "examples": {
     "ran": {
-      "long_path": "Get-ChildItem -LiteralPath '\\\\?\\E:\\Shares\\Engineering' -Recurse -File",
-      "rank": "Get-ChildItem -LiteralPath '\\\\?\\E:\\Shares\\Engineering' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 10",
-      "folder_sizes": "robocopy \"E:\\Shares\\Engineering\\Mech\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+      "scans_target": "robocopy \"D:\\VeeamBackup\\Job1\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
     }
   },
   "id": "s3-07",

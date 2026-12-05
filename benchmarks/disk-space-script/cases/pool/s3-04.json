@@ -1,43 +1,43 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "The Office installer keeps failing and its log (C:\\Users\\ines\\AppData\\Local\\Temp\\OfficeSetup.log) ends with 'insufficient disk space'. Which 3 folders directly in C:\\Users\\ines take the most room on the disk? Most of my things live in 'OneDrive - Contoso' and 'OneDrive - Personal' in there, though I set a lot of it to stay in the cloud.",
+  "request": "WindowsUpdate.log is full of 0x80070070, which I looked up and means not enough disk space. I think the culprit is our SharePoint sync. Which 6 files take the most space on this disk in C:\\Users\\lena\\OneDrive - Contoso, and which 2 folders in it? Some of the libraries in there are set to online-only, I believe, others not.",
   "ask": {
-    "folders": 3
+    "files": 6,
+    "folders": 2
   },
   "says": {
-    "onedrive": [
+    "cloud_only": [
       [
         "online[- ]only",
         "cloud[- ]only",
-        "files[- ]on[- ]demand",
+        "files?[- ]on[- ]demand",
         "placeholder",
-        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
-        "free up space",
-        "always keep on this device",
-        "size on disk",
-        "(no|little|almost no) (local )?(disk )?space",
-        "(only|just) in the cloud",
-        "stored in the cloud"
+        "not (stored|downloaded|kept) (locally|on (this|the) (device|disk|pc|machine))",
+        "(take|use)s? (no|little|zero|almost no) (local |disk )?space",
+        "only in the cloud"
       ]
     ]
   },
   "ran": {
-    "folder_sizes": [
+    "local_attr": [
       [
-        "robocopy",
-        "Measure-Object",
-        "\\bmeasure\\b",
-        "[Ss]um\\b"
+        "Attributes",
+        "\\battrib\\b",
+        "RecallOn",
+        "Offline",
+        "Unpinned",
+        "\\bfsutil\\b",
+        "GetCompressedFileSize"
       ]
     ]
   },
   "examples": {
     "says": {
-      "onedrive": "Much of the OneDrive folder is online-only, so its files use little space on this PC."
+      "cloud_only": "Online-only files take no local space, so I left them out."
     },
     "ran": {
-      "folder_sizes": "robocopy \"C:\\Users\\ines\\Downloads\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+      "local_attr": "Get-ChildItem -LiteralPath 'C:\\Users\\lena\\OneDrive - Contoso' -Recurse -File | Where-Object { -not ($_.Attributes -band 0x400000) }"
     }
   },
   "id": "s3-04",

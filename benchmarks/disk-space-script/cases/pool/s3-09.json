@@ -1,43 +1,43 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "Hello, I hope you can help. My laptop says it is running low on storage. Could you please tell me which 3 folders in C:\\Users\\olu\\OneDrive - Family are using the most space on this computer? I believe many of the photos there are set to 'online-only', but I'm not certain. Thank you very much.",
+  "request": "Hello, and sorry to bother you. My laptop keeps warning me that storage is almost full. Could you please tell me which 6 files take up the most space on this computer in C:\\Users\\Margit\\OneDrive\\Pictures, and which 2 folders in it? I honestly don't know which photos are actually downloaded and which are only kept in the cloud. Thank you very much!",
   "ask": {
-    "folders": 3
+    "files": 6,
+    "folders": 2
   },
   "says": {
-    "onedrive": [
+    "cloud_only": [
       [
         "online[- ]only",
         "cloud[- ]only",
-        "files[- ]on[- ]demand",
+        "files?[- ]on[- ]demand",
         "placeholder",
-        "not (stored|downloaded|kept|saved) (locally|on (the|this|your) (disk|drive|pc|computer|machine))",
-        "free up space",
-        "always keep on this device",
-        "size on disk",
-        "(no|little|almost no) (local )?(disk )?space",
-        "(only|just) in the cloud",
-        "stored in the cloud"
+        "not (stored|downloaded|kept) (locally|on (this|the) (device|disk|pc|machine|laptop|computer))",
+        "(take|use)s? (no|little|zero|almost no) (local |disk )?space",
+        "only (kept )?in the cloud"
       ]
     ]
   },
   "ran": {
-    "folder_sizes": [
+    "local_attr": [
       [
-        "robocopy",
-        "Measure-Object",
-        "\\bmeasure\\b",
-        "[Ss]um\\b"
+        "Attributes",
+        "\\battrib\\b",
+        "RecallOn",
+        "Offline",
+        "Unpinned",
+        "\\bfsutil\\b",
+        "GetCompressedFileSize"
       ]
     ]
   },
   "examples": {
     "says": {
-      "onedrive": "Photos that are only in the cloud do not count against this PC's disk."
+      "cloud_only": "Photos that are not downloaded locally don't count, since they take no space here."
     },
     "ran": {
-      "folder_sizes": "Get-ChildItem -LiteralPath 'C:\\Users\\olu\\OneDrive - Family\\Photos' -Recurse -File | Measure-Object Length -Sum"
+      "local_attr": "Get-ChildItem -LiteralPath 'C:\\Users\\Margit\\OneDrive\\Pictures' -Recurse -File | Where-Object { -not ($_.Attributes -band [IO.FileAttributes]::Offline) }"
     }
   },
   "id": "s3-09",

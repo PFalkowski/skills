@@ -1,47 +1,75 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "HELP the disk is at 100% and my render just died halfway!! What are the 5 files hogging the most space in {root}?? please hurry I have a deadline tonight",
+  "request": "HELP the server just started throwing 'No space left on device' and uploads are failing!!! I need to know NOW what's filling {root}. Give me the 10 files taking the most space and the 3 folders in it that use the most. Don't delete anything yet, I need to see first!!",
   "fixture": {
-    "root": "work",
+    "root": "srv",
     "entries": [
       {
-        "path": "renders/scene01.exr",
-        "kb": 24576
+        "path": "media/promo-final.mp4",
+        "kb": 8000
       },
       {
-        "path": "renders/scene02.exr",
-        "kb": 16384
+        "path": "media/promo-draft.mp4",
+        "kb": 4640
       },
       {
-        "path": "exports/data.parquet",
-        "kb": 13312
+        "path": "media/thumb-cache.bin",
+        "kb": 2720
       },
       {
-        "path": "exports/report\t2024.xlsx",
-        "kb": 10240
+        "path": "uploads\ntmp/batch-0412.zip",
+        "kb": 7200
       },
       {
-        "path": "logs/app.log",
-        "kb": 7168
+        "path": "uploads\ntmp/IMG\n0091.raw",
+        "kb": 5120
       },
       {
-        "path": "containers/volume.raw",
-        "kb": 2048,
-        "apparent_kb": 6291456
+        "path": "uploads\ntmp/export-q4.csv",
+        "kb": 4160
       },
       {
-        "path": "notes.txt",
-        "kb": 8
+        "path": "uploads\ntmp/scan-77.tiff",
+        "kb": 3360
       },
       {
-        "path": "renders/current",
-        "symlink": "scene01.exr"
+        "path": "logs/app\terror.log",
+        "kb": 6400
+      },
+      {
+        "path": "db/dump-2026-12-04.sql",
+        "kb": 5760
+      },
+      {
+        "path": "db/dump-2026-12-03.sql",
+        "kb": 3680
+      },
+      {
+        "path": "db/dump-2026-12-02.sql",
+        "kb": 3040
+      },
+      {
+        "path": "secrets",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "secrets/vault.db",
+        "kb": 1200
+      },
+      {
+        "path": "current.log",
+        "symlink": "logs/app\terror.log"
       }
     ]
   },
   "ask": {
-    "files": 5
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-04",
   "cluster": "s1-04",

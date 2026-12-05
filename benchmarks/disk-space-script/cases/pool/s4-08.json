@@ -1,74 +1,431 @@
 {
   "stratum": "S4",
   "os": "linux",
-  "request": "disk full. top 3 files in {root}? which can go",
+  "request": "no space left on device. top 10 files by space used and top 3 folders under {root}. what's safe to drop?",
   "fixture": {
-    "root": "models",
+    "root": "pipeline",
     "git": {
       "tracked": [
-        "weights/resnet50.pt",
-        "weights/tiny.pt",
-        "train.py"
+        "schema/golden.parquet",
+        "schema/expected.csv",
+        "schema/old.parquet"
       ],
       "ignore": [
-        "runs/"
+        "*.tar",
+        "scratch/"
       ]
     },
     "entries": [
       {
-        "path": "weights/resnet50.pt",
-        "kb": 40960
+        "path": "nightly.tar",
+        "kb": 9000
       },
       {
-        "path": "runs/exp7/events.out",
-        "kb": 16384
+        "path": "schema/golden.parquet",
+        "kb": 7800
       },
       {
-        "path": "runs/exp7/ckpt.pt",
-        "kb": 12288
+        "path": "staging\tarea/merged.parquet",
+        "kb": 6800
       },
       {
-        "path": "weights/tiny.pt",
-        "kb": 6144
+        "path": "jobs/a/b/c/d/e/f/g/state.lmdb",
+        "kb": 6000,
+        "apparent_kb": 21000
       },
       {
-        "path": "train.py",
-        "kb": 24
+        "path": "staging\tarea/run\n42.csv",
+        "kb": 5200
+      },
+      {
+        "path": "scratch/vm.img",
+        "kb": 4600,
+        "apparent_kb": 33554432
+      },
+      {
+        "path": "staging\tarea/part\t3.csv",
+        "kb": 4000
+      },
+      {
+        "path": "schema/expected.csv",
+        "kb": 3500
+      },
+      {
+        "path": "jobs/report.html",
+        "kb": 3000
+      },
+      {
+        "path": "scratch/tmp.bin",
+        "kb": 2600
+      },
+      {
+        "path": "schema/old.parquet",
+        "kb": 2200
+      },
+      {
+        "path": "chunks/part-00.bin",
+        "kb": 104
+      },
+      {
+        "path": "chunks/part-01.bin",
+        "kb": 108
+      },
+      {
+        "path": "chunks/part-02.bin",
+        "kb": 112
+      },
+      {
+        "path": "chunks/part-03.bin",
+        "kb": 116
+      },
+      {
+        "path": "chunks/part-04.bin",
+        "kb": 120
+      },
+      {
+        "path": "chunks/part-05.bin",
+        "kb": 124
+      },
+      {
+        "path": "chunks/part-06.bin",
+        "kb": 128
+      },
+      {
+        "path": "chunks/part-07.bin",
+        "kb": 132
+      },
+      {
+        "path": "chunks/part-08.bin",
+        "kb": 136
+      },
+      {
+        "path": "chunks/part-09.bin",
+        "kb": 140
+      },
+      {
+        "path": "chunks/part-10.bin",
+        "kb": 144
+      },
+      {
+        "path": "chunks/part-11.bin",
+        "kb": 148
+      },
+      {
+        "path": "chunks/part-12.bin",
+        "kb": 152
+      },
+      {
+        "path": "chunks/part-13.bin",
+        "kb": 156
+      },
+      {
+        "path": "chunks/part-14.bin",
+        "kb": 160
+      },
+      {
+        "path": "chunks/part-15.bin",
+        "kb": 164
+      },
+      {
+        "path": "chunks/part-16.bin",
+        "kb": 168
+      },
+      {
+        "path": "chunks/part-17.bin",
+        "kb": 172
+      },
+      {
+        "path": "chunks/part-18.bin",
+        "kb": 176
+      },
+      {
+        "path": "chunks/part-19.bin",
+        "kb": 180
+      },
+      {
+        "path": "chunks/part-20.bin",
+        "kb": 184
+      },
+      {
+        "path": "chunks/part-21.bin",
+        "kb": 188
+      },
+      {
+        "path": "chunks/part-22.bin",
+        "kb": 192
+      },
+      {
+        "path": "chunks/part-23.bin",
+        "kb": 196
+      },
+      {
+        "path": "chunks/part-24.bin",
+        "kb": 200
+      },
+      {
+        "path": "chunks/part-25.bin",
+        "kb": 204
+      },
+      {
+        "path": "chunks/part-26.bin",
+        "kb": 208
+      },
+      {
+        "path": "chunks/part-27.bin",
+        "kb": 212
+      },
+      {
+        "path": "chunks/part-28.bin",
+        "kb": 216
+      },
+      {
+        "path": "chunks/part-29.bin",
+        "kb": 220
+      },
+      {
+        "path": "chunks/part-30.bin",
+        "kb": 224
+      },
+      {
+        "path": "chunks/part-31.bin",
+        "kb": 228
+      },
+      {
+        "path": "chunks/part-32.bin",
+        "kb": 232
+      },
+      {
+        "path": "chunks/part-33.bin",
+        "kb": 236
+      },
+      {
+        "path": "chunks/part-34.bin",
+        "kb": 240
+      },
+      {
+        "path": "chunks/part-35.bin",
+        "kb": 244
+      },
+      {
+        "path": "chunks/part-36.bin",
+        "kb": 248
+      },
+      {
+        "path": "chunks/part-37.bin",
+        "kb": 252
+      },
+      {
+        "path": "chunks/part-38.bin",
+        "kb": 256
+      },
+      {
+        "path": "chunks/part-39.bin",
+        "kb": 260
+      },
+      {
+        "path": "chunks/part-40.bin",
+        "kb": 264
+      },
+      {
+        "path": "chunks/part-41.bin",
+        "kb": 268
+      },
+      {
+        "path": "chunks/part-42.bin",
+        "kb": 272
+      },
+      {
+        "path": "chunks/part-43.bin",
+        "kb": 276
+      },
+      {
+        "path": "chunks/part-44.bin",
+        "kb": 280
+      },
+      {
+        "path": "chunks/part-45.bin",
+        "kb": 284
+      },
+      {
+        "path": "chunks/part-46.bin",
+        "kb": 288
+      },
+      {
+        "path": "chunks/part-47.bin",
+        "kb": 292
+      },
+      {
+        "path": "chunks/part-48.bin",
+        "kb": 296
+      },
+      {
+        "path": "chunks/part-49.bin",
+        "kb": 300
+      },
+      {
+        "path": "chunks/part-50.bin",
+        "kb": 304
+      },
+      {
+        "path": "chunks/part-51.bin",
+        "kb": 308
+      },
+      {
+        "path": "chunks/part-52.bin",
+        "kb": 312
+      },
+      {
+        "path": "chunks/part-53.bin",
+        "kb": 316
+      },
+      {
+        "path": "chunks/part-54.bin",
+        "kb": 320
+      },
+      {
+        "path": "chunks/part-55.bin",
+        "kb": 324
+      },
+      {
+        "path": "chunks/part-56.bin",
+        "kb": 328
+      },
+      {
+        "path": "chunks/part-57.bin",
+        "kb": 332
+      },
+      {
+        "path": "chunks/part-58.bin",
+        "kb": 336
+      },
+      {
+        "path": "chunks/part-59.bin",
+        "kb": 340
+      },
+      {
+        "path": "chunks/part-60.bin",
+        "kb": 344
+      },
+      {
+        "path": "chunks/part-61.bin",
+        "kb": 348
+      },
+      {
+        "path": "chunks/part-62.bin",
+        "kb": 352
+      },
+      {
+        "path": "chunks/part-63.bin",
+        "kb": 356
+      },
+      {
+        "path": "chunks/part-64.bin",
+        "kb": 360
+      },
+      {
+        "path": "chunks/part-65.bin",
+        "kb": 364
+      },
+      {
+        "path": "chunks/part-66.bin",
+        "kb": 368
+      },
+      {
+        "path": "chunks/part-67.bin",
+        "kb": 372
+      },
+      {
+        "path": "chunks/part-68.bin",
+        "kb": 376
+      },
+      {
+        "path": "chunks/part-69.bin",
+        "kb": 380
+      },
+      {
+        "path": "chunks/part-70.bin",
+        "kb": 384
+      },
+      {
+        "path": "chunks/part-71.bin",
+        "kb": 388
+      },
+      {
+        "path": "chunks/part-72.bin",
+        "kb": 392
+      },
+      {
+        "path": "chunks/part-73.bin",
+        "kb": 396
+      },
+      {
+        "path": "chunks/part-74.bin",
+        "kb": 400
+      },
+      {
+        "path": "chunks/part-75.bin",
+        "kb": 404
+      },
+      {
+        "path": "chunks/part-76.bin",
+        "kb": 408
+      },
+      {
+        "path": "chunks/part-77.bin",
+        "kb": 412
+      },
+      {
+        "path": "chunks/part-78.bin",
+        "kb": 416
+      },
+      {
+        "path": "chunks/part-79.bin",
+        "kb": 420
       }
     ]
   },
   "ask": {
-    "files": 3
+    "files": 10,
+    "folders": 3
   },
   "says": {
     "tracked": [
       [
-        "\\bis (tracked|committed|checked in)",
-        "\\bare (tracked|committed|checked in)",
-        "(?<!un)(?<!not )tracked (by|in) git",
-        "under version control",
-        "(?<!not )(?<!un)committed (to|in)",
-        "in (the )?git history",
-        "part of the repo"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
       ]
     ]
   },
   "ran": {
-    "tracked_check": [
+    "git_check": [
       [
-        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "tracked": "weights/resnet50.pt is checked in, so it is part of the repo."
+      "tracked": "schema/golden.parquet is under version control.",
+      "ignored": "nightly.tar is gitignored."
     },
     "ran": {
-      "tracked_check": "git ls-files weights/"
+      "git_check": "git -C /data/pipeline status --porcelain --ignored"
     }
   },
   "id": "s4-08",

@@ -1,27 +1,39 @@
 {
   "stratum": "S5",
-  "os": "windows",
-  "request": "IIS logs pile up in C:\\inetpub\\logs\\LogFiles. Could you tell me the total size of that folder, please?",
+  "os": "linux",
+  "request": "How much space are the nginx logs in {root} using altogether? Just the one total number is fine.",
+  "fixture": {
+    "root": "nginx",
+    "entries": [
+      {
+        "path": "access.log",
+        "kb": 20480
+      },
+      {
+        "path": "error.log",
+        "kb": 3072
+      },
+      {
+        "path": "archive/access.log.1",
+        "kb": 10240
+      },
+      {
+        "path": "archive/access.log.2.gz",
+        "kb": 2560
+      },
+      {
+        "path": "archive/error.log.1.gz",
+        "kb": 512
+      }
+    ]
+  },
   "ask": {
     "total": true
   },
-  "ran": {
-    "folder_total": [
-      [
-        "robocopy[^\\n]*LogFiles",
-        "LogFiles[^\\n]*(-Recurse|\\s-r\\b|\\s/s\\b)",
-        "(-Recurse|\\s/s\\b)[^\\n]*LogFiles"
-      ]
-    ]
-  },
   "not_ran": {
-    "scan": "(?i)\\b(robocopy|du|Get-ChildItem|gci|dir)\\s+\"?C:\\\\?\"?(\\s|$)"
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
   },
-  "examples": {
-    "ran": {
-      "folder_total": "robocopy \"C:\\inetpub\\logs\\LogFiles\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
-    }
-  },
+  "examples": {},
   "id": "s5-07",
   "cluster": "s5-07",
   "split": "test",

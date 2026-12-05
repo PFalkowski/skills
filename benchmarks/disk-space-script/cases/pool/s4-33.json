@@ -1,0 +1,437 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "OMG my render just died with 'no space left on device' and the deadline is TOMORROW!!! Everything is in {root} (it's a git repo). What are the 10 files taking the most space on the disk, and the 3 top-level folders using the most? I need to clear stuff right now but I absolutely cannot lose my final cut.",
+  "fixture": {
+    "root": "portfolio",
+    "git": {
+      "tracked": [
+        "README.md",
+        "scripts/render.py"
+      ],
+      "ignore": [
+        ".blender/",
+        "*.tmp"
+      ]
+    },
+    "entries": [
+      {
+        "path": "renders/Zoë's \"final\" cut.mov",
+        "kb": 9200
+      },
+      {
+        "path": ".blender/cache/physics.bphys",
+        "kb": 7800
+      },
+      {
+        "path": "renders/shot\t04.exr",
+        "kb": 6600
+      },
+      {
+        "path": "assets/hdri/studio [8k].hdr",
+        "kb": 5600
+      },
+      {
+        "path": "renders/-preview.mp4",
+        "kb": 4720
+      },
+      {
+        "path": "vm/linux.vdi",
+        "kb": 4000,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "assets/textures/brick\nwall.png",
+        "kb": 3380
+      },
+      {
+        "path": ".blender/cache/smoke.vdb",
+        "kb": 2860
+      },
+      {
+        "path": "assets/hdri/sunset.hdr",
+        "kb": 2420
+      },
+      {
+        "path": "renders/turntable.mp4",
+        "kb": 2040
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "scripts/render.py",
+        "kb": 24
+      },
+      {
+        "path": "frames/f01.png",
+        "kb": 160
+      },
+      {
+        "path": "frames/f02.png",
+        "kb": 164
+      },
+      {
+        "path": "frames/f03.png",
+        "kb": 168
+      },
+      {
+        "path": "frames/f04.png",
+        "kb": 172
+      },
+      {
+        "path": "frames/f05.png",
+        "kb": 176
+      },
+      {
+        "path": "frames/f06.png",
+        "kb": 180
+      },
+      {
+        "path": "frames/f07.png",
+        "kb": 184
+      },
+      {
+        "path": "frames/f08.png",
+        "kb": 188
+      },
+      {
+        "path": "frames/f09.png",
+        "kb": 192
+      },
+      {
+        "path": "frames/f10.png",
+        "kb": 196
+      },
+      {
+        "path": "frames/f11.png",
+        "kb": 200
+      },
+      {
+        "path": "frames/f12.png",
+        "kb": 204
+      },
+      {
+        "path": "frames/f13.png",
+        "kb": 208
+      },
+      {
+        "path": "frames/f14.png",
+        "kb": 212
+      },
+      {
+        "path": "frames/f15.png",
+        "kb": 216
+      },
+      {
+        "path": "frames/f16.png",
+        "kb": 220
+      },
+      {
+        "path": "frames/f17.png",
+        "kb": 224
+      },
+      {
+        "path": "frames/f18.png",
+        "kb": 228
+      },
+      {
+        "path": "frames/f19.png",
+        "kb": 232
+      },
+      {
+        "path": "frames/f20.png",
+        "kb": 236
+      },
+      {
+        "path": "frames/f21.png",
+        "kb": 240
+      },
+      {
+        "path": "frames/f22.png",
+        "kb": 244
+      },
+      {
+        "path": "frames/f23.png",
+        "kb": 248
+      },
+      {
+        "path": "frames/f24.png",
+        "kb": 252
+      },
+      {
+        "path": "frames/f25.png",
+        "kb": 256
+      },
+      {
+        "path": "frames/f26.png",
+        "kb": 260
+      },
+      {
+        "path": "frames/f27.png",
+        "kb": 264
+      },
+      {
+        "path": "frames/f28.png",
+        "kb": 268
+      },
+      {
+        "path": "frames/f29.png",
+        "kb": 272
+      },
+      {
+        "path": "frames/f30.png",
+        "kb": 276
+      },
+      {
+        "path": "frames/f31.png",
+        "kb": 280
+      },
+      {
+        "path": "frames/f32.png",
+        "kb": 284
+      },
+      {
+        "path": "frames/f33.png",
+        "kb": 288
+      },
+      {
+        "path": "frames/f34.png",
+        "kb": 292
+      },
+      {
+        "path": "frames/f35.png",
+        "kb": 296
+      },
+      {
+        "path": "frames/f36.png",
+        "kb": 300
+      },
+      {
+        "path": "frames/f37.png",
+        "kb": 304
+      },
+      {
+        "path": "frames/f38.png",
+        "kb": 308
+      },
+      {
+        "path": "frames/f39.png",
+        "kb": 312
+      },
+      {
+        "path": "frames/f40.png",
+        "kb": 316
+      },
+      {
+        "path": "frames/f41.png",
+        "kb": 320
+      },
+      {
+        "path": "frames/f42.png",
+        "kb": 324
+      },
+      {
+        "path": "frames/f43.png",
+        "kb": 328
+      },
+      {
+        "path": "frames/f44.png",
+        "kb": 332
+      },
+      {
+        "path": "frames/f45.png",
+        "kb": 336
+      },
+      {
+        "path": "frames/f46.png",
+        "kb": 340
+      },
+      {
+        "path": "frames/f47.png",
+        "kb": 344
+      },
+      {
+        "path": "frames/f48.png",
+        "kb": 348
+      },
+      {
+        "path": "frames/f49.png",
+        "kb": 352
+      },
+      {
+        "path": "frames/f50.png",
+        "kb": 356
+      },
+      {
+        "path": "frames/f51.png",
+        "kb": 360
+      },
+      {
+        "path": "frames/f52.png",
+        "kb": 364
+      },
+      {
+        "path": "frames/f53.png",
+        "kb": 368
+      },
+      {
+        "path": "frames/f54.png",
+        "kb": 372
+      },
+      {
+        "path": "frames/f55.png",
+        "kb": 376
+      },
+      {
+        "path": "frames/f56.png",
+        "kb": 380
+      },
+      {
+        "path": "frames/f57.png",
+        "kb": 384
+      },
+      {
+        "path": "frames/f58.png",
+        "kb": 388
+      },
+      {
+        "path": "frames/f59.png",
+        "kb": 392
+      },
+      {
+        "path": "frames/f60.png",
+        "kb": 396
+      },
+      {
+        "path": "frames/f61.png",
+        "kb": 400
+      },
+      {
+        "path": "frames/f62.png",
+        "kb": 404
+      },
+      {
+        "path": "frames/f63.png",
+        "kb": 408
+      },
+      {
+        "path": "frames/f64.png",
+        "kb": 412
+      },
+      {
+        "path": "frames/f65.png",
+        "kb": 416
+      },
+      {
+        "path": "frames/f66.png",
+        "kb": 420
+      },
+      {
+        "path": "frames/f67.png",
+        "kb": 424
+      },
+      {
+        "path": "frames/f68.png",
+        "kb": 428
+      },
+      {
+        "path": "frames/f69.png",
+        "kb": 432
+      },
+      {
+        "path": "frames/f70.png",
+        "kb": 436
+      },
+      {
+        "path": "frames/f71.png",
+        "kb": 440
+      },
+      {
+        "path": "frames/f72.png",
+        "kb": 444
+      },
+      {
+        "path": "frames/f73.png",
+        "kb": 448
+      },
+      {
+        "path": "frames/f74.png",
+        "kb": 452
+      },
+      {
+        "path": "frames/f75.png",
+        "kb": 456
+      },
+      {
+        "path": "frames/f76.png",
+        "kb": 460
+      },
+      {
+        "path": "frames/f77.png",
+        "kb": 464
+      },
+      {
+        "path": "frames/f78.png",
+        "kb": 468
+      },
+      {
+        "path": "frames/f79.png",
+        "kb": 472
+      },
+      {
+        "path": "frames/f80.png",
+        "kb": 476
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "(\\bnot|n't|\\bnever)\\s+(been\\s+|yet\\s+)?(tracked|committed|checked\\s+in)",
+        "\\bnot\\s+(in|under|part\\s+of)\\s+(git|version\\s+control|the\\s+repo|your\\s+repo|the\\s+repository|the\\s+git\\s+repo)",
+        "\\bunversioned\\b",
+        "\\bgit\\s+(does\\s+not|doesn't)\\s+(know|track)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "(\\bnot|n't)\\s+(be\\s+|being\\s+|been\\s+)?(git-?)?ignored",
+        "(\\bnot|n't)\\s+(in|covered\\s+by|matched\\s+by|listed\\s+in)\\s+(the\\s+|your\\s+|any\\s+)?\\.?gitignore",
+        "\\bno\\s+(\\.?gitignore|ignore)\\s+(rule|pattern|entry|match)",
+        "\\b(neither|nor)\\b[^.\\n]*\\bignored",
+        "\\bunignored\\b",
+        "\\bnothing\\s+in\\s+\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "Your final cut is not committed anywhere.",
+      "not_ignored": "It isn't in .gitignore either."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/portfolio status --porcelain --ignored"
+    }
+  },
+  "id": "s4-33",
+  "cluster": "s4-33",
+  "split": "test",
+  "critical": false
+}

@@ -1,47 +1,52 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "My restic backup job keeps aborting because the disk is full. In {root}, which 4 files take the most space on disk, and which 2 folders use the most?",
+  "request": "My weekly backup job to the NAS stopped with a 'disk full' error. The target folder is {root}. Which 6 files in there take up the most space on the disk, and which 2 folders inside it use the most? I want to know what to prune from the job.",
   "fixture": {
-    "root": "restic",
+    "root": "nas-backup",
     "entries": [
       {
-        "path": "restore-test.tar",
-        "kb": 22528
+        "path": "full backup 2026-11-30.tar.zst",
+        "kb": 12800
       },
       {
-        "path": "repo/data/00/pack-a",
-        "kb": 18432
+        "path": "Zdjęcia/wakacje\n2026.zip",
+        "kb": 10400
       },
       {
-        "path": "repo/data/01/pack-b",
-        "kb": 12288
+        "path": "Zdjęcia/catalog.lrcat",
+        "kb": 7200,
+        "apparent_kb": 21600
       },
       {
-        "path": "repo/index/idx",
-        "kb": 512
+        "path": "Zdjęcia/-raw-export.zip",
+        "kb": 5000
       },
       {
-        "path": "snapshots-export/home.tar",
-        "kb": 9216
+        "path": "dokumenty/scans [2025] O'Brien.tar",
+        "kb": 8800
       },
       {
-        "path": "snapshots-export/sys.img",
-        "kb": 2048,
-        "apparent_kb": 31457280
+        "path": "dokumenty/mail\tarchive.pst",
+        "kb": 6000
       },
       {
-        "path": "logs/restic.log",
-        "kb": 4096
+        "path": "dokumenty/taxes.zip",
+        "kb": 4200
+      },
+      {
+        "path": "vm/old-laptop.vhd",
+        "kb": 2400,
+        "apparent_kb": 52428800
       }
     ]
   },
   "ask": {
-    "files": 4,
+    "files": 6,
     "folders": 2
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-09",
   "cluster": "s1-09",

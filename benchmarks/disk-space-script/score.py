@@ -99,18 +99,17 @@ def analyze(config, rows, model, test_ids, gate_ids):
             "failed_by_check": failed_checks(rows, model)}
 
 
-SAVING_STRATA = ("S1", "S2")
 SAVING_RATIO = 0.90
 BOOTSTRAP = 2000
 
 
 def savings(rows, model, a, b, seed=1202):
-    """Cost of B against A on the executed test cases (S1, S2): the ratio of summed session cost, with a
+    """Cost of B against A on the executed test cases (Linux and macOS): the ratio of summed session cost, with a
     percentile bootstrap over cases. The saving is shown when the upper bound of the ratio is below SAVING_RATIO."""
     import random
     per = defaultdict(lambda: defaultdict(list))
     for r in rows:
-        if r["model"] == model and r.get("split") == "test" and r.get("stratum") in SAVING_STRATA and r["arm"] in (a, b):
+        if r["model"] == model and r.get("split") == "test" and r.get("os") in ("linux", "macos") and r["arm"] in (a, b):
             per[r["case"]][r["arm"]].append(r.get("cost_usd", 0.0))
     cases = sorted(c for c, arms in per.items() if a in arms and b in arms)
     if not cases:

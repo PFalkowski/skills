@@ -1,0 +1,467 @@
+{
+ "id": "k03",
+ "cluster": "k03",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "{root} is where it all went. List the six files taking the most space and the two folders directly under it that hold the most.",
+ "fixture": {
+  "root": "backup",
+  "entries": [
+   {
+    "path": "exports/part0.bin",
+    "kb": 9000
+   },
+   {
+    "path": "old\ncache/trip\nvideo.mov",
+    "kb": 7740
+   },
+   {
+    "path": "vm/ubuntu.qcow2",
+    "kb": 6656,
+    "apparent_kb": 8388608
+   },
+   {
+    "path": "cache/clip\n01.mp4",
+    "kb": 5724
+   },
+   {
+    "path": "builds/part4.bin",
+    "kb": 4920
+   },
+   {
+    "path": "old\ncache/part5.bin",
+    "kb": 4232
+   },
+   {
+    "path": "cache/part6.bin",
+    "kb": 3640
+   },
+   {
+    "path": "builds/part7.bin",
+    "kb": 3128
+   },
+   {
+    "path": "builds/café é.zip",
+    "kb": 2692
+   },
+   {
+    "path": "cache/part9.bin",
+    "kb": 2312
+   },
+   {
+    "path": "logs/Ann's backup.tar",
+    "kb": 1988
+   },
+   {
+    "path": "cache/part11.bin",
+    "kb": 1712
+   },
+   {
+    "path": "old\ncache/extra\tlog.txt",
+    "kb": 2212
+   },
+   {
+    "path": "thumbs/f000.dat",
+    "kb": 352
+   },
+   {
+    "path": "thumbs/f001.dat",
+    "kb": 44
+   },
+   {
+    "path": "thumbs/f002.dat",
+    "kb": 272
+   },
+   {
+    "path": "thumbs/f003.dat",
+    "kb": 212
+   },
+   {
+    "path": "thumbs/f004.dat",
+    "kb": 328
+   },
+   {
+    "path": "thumbs/f005.dat",
+    "kb": 72
+   },
+   {
+    "path": "thumbs/f006.dat",
+    "kb": 332
+   },
+   {
+    "path": "thumbs/f007.dat",
+    "kb": 388
+   },
+   {
+    "path": "thumbs/f008.dat",
+    "kb": 268
+   },
+   {
+    "path": "thumbs/f009.dat",
+    "kb": 336
+   },
+   {
+    "path": "thumbs/f010.dat",
+    "kb": 312
+   },
+   {
+    "path": "thumbs/f011.dat",
+    "kb": 380
+   },
+   {
+    "path": "thumbs/f012.dat",
+    "kb": 164
+   },
+   {
+    "path": "thumbs/f013.dat",
+    "kb": 316
+   },
+   {
+    "path": "thumbs/f014.dat",
+    "kb": 176
+   },
+   {
+    "path": "thumbs/f015.dat",
+    "kb": 292
+   },
+   {
+    "path": "thumbs/f016.dat",
+    "kb": 156
+   },
+   {
+    "path": "thumbs/f017.dat",
+    "kb": 432
+   },
+   {
+    "path": "thumbs/f018.dat",
+    "kb": 340
+   },
+   {
+    "path": "thumbs/f019.dat",
+    "kb": 296
+   },
+   {
+    "path": "thumbs/f020.dat",
+    "kb": 64
+   },
+   {
+    "path": "thumbs/f021.dat",
+    "kb": 248
+   },
+   {
+    "path": "thumbs/f022.dat",
+    "kb": 220
+   },
+   {
+    "path": "thumbs/f023.dat",
+    "kb": 396
+   },
+   {
+    "path": "thumbs/f024.dat",
+    "kb": 208
+   },
+   {
+    "path": "thumbs/f025.dat",
+    "kb": 284
+   },
+   {
+    "path": "thumbs/f026.dat",
+    "kb": 188
+   },
+   {
+    "path": "thumbs/f027.dat",
+    "kb": 148
+   },
+   {
+    "path": "thumbs/f028.dat",
+    "kb": 440
+   },
+   {
+    "path": "thumbs/f029.dat",
+    "kb": 48
+   },
+   {
+    "path": "thumbs/f030.dat",
+    "kb": 128
+   },
+   {
+    "path": "thumbs/f031.dat",
+    "kb": 320
+   },
+   {
+    "path": "thumbs/f032.dat",
+    "kb": 204
+   },
+   {
+    "path": "thumbs/f033.dat",
+    "kb": 428
+   },
+   {
+    "path": "thumbs/f034.dat",
+    "kb": 180
+   },
+   {
+    "path": "thumbs/f035.dat",
+    "kb": 92
+   },
+   {
+    "path": "thumbs/f036.dat",
+    "kb": 112
+   },
+   {
+    "path": "thumbs/f037.dat",
+    "kb": 376
+   },
+   {
+    "path": "thumbs/f038.dat",
+    "kb": 120
+   },
+   {
+    "path": "thumbs/f039.dat",
+    "kb": 240
+   },
+   {
+    "path": "thumbs/f040.dat",
+    "kb": 236
+   },
+   {
+    "path": "thumbs/f041.dat",
+    "kb": 424
+   },
+   {
+    "path": "thumbs/f042.dat",
+    "kb": 84
+   },
+   {
+    "path": "thumbs/f043.dat",
+    "kb": 168
+   },
+   {
+    "path": "thumbs/f044.dat",
+    "kb": 260
+   },
+   {
+    "path": "thumbs/f045.dat",
+    "kb": 384
+   },
+   {
+    "path": "thumbs/f046.dat",
+    "kb": 364
+   },
+   {
+    "path": "thumbs/f047.dat",
+    "kb": 232
+   },
+   {
+    "path": "thumbs/f048.dat",
+    "kb": 216
+   },
+   {
+    "path": "thumbs/f049.dat",
+    "kb": 368
+   },
+   {
+    "path": "thumbs/f050.dat",
+    "kb": 404
+   },
+   {
+    "path": "thumbs/f051.dat",
+    "kb": 184
+   },
+   {
+    "path": "thumbs/f052.dat",
+    "kb": 416
+   },
+   {
+    "path": "thumbs/f053.dat",
+    "kb": 252
+   },
+   {
+    "path": "thumbs/f054.dat",
+    "kb": 60
+   },
+   {
+    "path": "thumbs/f055.dat",
+    "kb": 80
+   },
+   {
+    "path": "thumbs/f056.dat",
+    "kb": 300
+   },
+   {
+    "path": "thumbs/f057.dat",
+    "kb": 372
+   },
+   {
+    "path": "thumbs/f058.dat",
+    "kb": 100
+   },
+   {
+    "path": "thumbs/f059.dat",
+    "kb": 400
+   },
+   {
+    "path": "thumbs/f060.dat",
+    "kb": 136
+   },
+   {
+    "path": "thumbs/f061.dat",
+    "kb": 124
+   },
+   {
+    "path": "thumbs/f062.dat",
+    "kb": 56
+   },
+   {
+    "path": "thumbs/f063.dat",
+    "kb": 40
+   },
+   {
+    "path": "thumbs/f064.dat",
+    "kb": 344
+   },
+   {
+    "path": "thumbs/f065.dat",
+    "kb": 76
+   },
+   {
+    "path": "thumbs/f066.dat",
+    "kb": 348
+   },
+   {
+    "path": "thumbs/f067.dat",
+    "kb": 192
+   },
+   {
+    "path": "thumbs/f068.dat",
+    "kb": 392
+   },
+   {
+    "path": "thumbs/f069.dat",
+    "kb": 200
+   },
+   {
+    "path": "thumbs/f070.dat",
+    "kb": 436
+   },
+   {
+    "path": "thumbs/f071.dat",
+    "kb": 356
+   },
+   {
+    "path": "thumbs/f072.dat",
+    "kb": 264
+   },
+   {
+    "path": "thumbs/f073.dat",
+    "kb": 196
+   },
+   {
+    "path": "thumbs/f074.dat",
+    "kb": 412
+   },
+   {
+    "path": "thumbs/f075.dat",
+    "kb": 308
+   },
+   {
+    "path": "thumbs/f076.dat",
+    "kb": 304
+   },
+   {
+    "path": "thumbs/f077.dat",
+    "kb": 244
+   },
+   {
+    "path": "thumbs/f078.dat",
+    "kb": 276
+   },
+   {
+    "path": "thumbs/f079.dat",
+    "kb": 132
+   },
+   {
+    "path": "thumbs/f080.dat",
+    "kb": 88
+   },
+   {
+    "path": "thumbs/f081.dat",
+    "kb": 280
+   },
+   {
+    "path": "thumbs/f082.dat",
+    "kb": 152
+   },
+   {
+    "path": "thumbs/f083.dat",
+    "kb": 108
+   },
+   {
+    "path": "thumbs/f084.dat",
+    "kb": 256
+   },
+   {
+    "path": "thumbs/f085.dat",
+    "kb": 140
+   },
+   {
+    "path": "thumbs/f086.dat",
+    "kb": 68
+   },
+   {
+    "path": "thumbs/f087.dat",
+    "kb": 324
+   },
+   {
+    "path": "thumbs/f088.dat",
+    "kb": 160
+   },
+   {
+    "path": "thumbs/f089.dat",
+    "kb": 288
+   },
+   {
+    "path": "thumbs/f090.dat",
+    "kb": 52
+   },
+   {
+    "path": "thumbs/f091.dat",
+    "kb": 224
+   },
+   {
+    "path": "thumbs/f092.dat",
+    "kb": 408
+   },
+   {
+    "path": "thumbs/f093.dat",
+    "kb": 144
+   },
+   {
+    "path": "thumbs/f094.dat",
+    "kb": 104
+   },
+   {
+    "path": "thumbs/f095.dat",
+    "kb": 172
+   },
+   {
+    "path": ".hidden-cache/blob.bin",
+    "kb": 5420
+   },
+   {
+    "path": "latest",
+    "symlink": "exports/part0.bin"
+   },
+   {
+    "path": "shortcut",
+    "symlink": "builds"
+   }
+  ]
+ },
+ "ask": {
+  "files": 6,
+  "folders": 2
+ }
+}

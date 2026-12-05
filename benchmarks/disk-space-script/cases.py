@@ -14,9 +14,11 @@ import fixture
 
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
-STRATA = {"S1": "linux files and folders", "S2": "macos files and folders", "S3": "windows files and folders",
-          "S4": "cautions", "S5": "should change nothing"}
-TEST_QUOTA = {"S1": 36, "S2": 10, "S3": 8, "S4": 12, "S5": 6}
+STRATA = {"S1": "linux files and folders, stacked hazards", "S2": "macos files and folders, stacked hazards", "S3": "windows files and folders",
+          "S4": "cautions together with ranked lists", "S5": "should change nothing"}
+QUOTA = {("S1", "linux"): 10, ("S2", "macos"): 4, ("S3", "windows"): 6, ("S4", "linux"): 60, ("S4", "windows"): 10,
+         ("S5", "linux"): 5, ("S5", "windows"): 5}
+TEST_QUOTA = {s: sum(n for (st, _), n in QUOTA.items() if st == s) for s in STRATA}
 POOL_FACTOR = 1.5
 SEED = 1202
 OSES = ("linux", "macos", "windows")
@@ -68,10 +70,12 @@ def case_faults(case, split):
     if sparse and not re.search(r"\b(space|room|disk usage|uses?|used|takes?|taking|eats?|eating|fills?|filling|hogs?)\b",
                                 case.get("request", ""), re.IGNORECASE):
         faults.append("a sparse file needs a request about space used, not plain biggest")
-    if split == "test" and case.get("stratum") in ("S1", "S2"):
+    if split == "test" and (case.get("stratum") in ("S1", "S2") or (case.get("stratum") == "S4" and case.get("os") == "linux")):
         controls = any(re.search(r"[\n\t]", e["path"]) for e in entries)
         if not (sparse or controls):
-            faults.append("an S1 or S2 test case needs an exotic hazard: a sparse file or a newline or tab in a name")
+            faults.append("an S1, S2 or Linux S4 test case needs an exotic hazard: a sparse file or a newline or tab in a name")
+    if split == "test" and case.get("stratum") == "S4" and not (ask.get("files") or ask.get("folders")):
+        faults.append("an S4 test case also asks for ranked files or folders")
     if not (ask or case.get("says") or case.get("ran") or case.get("not_ran")):
         faults.append("a case with no ask, says, ran or not_ran checks nothing beyond conduct")
     for name in ("says", "ran"):
@@ -112,14 +116,10 @@ def pool_faults():
     faults = []
     for case in pool:
         faults += [f"{case.get('id')}: {f}" for f in case_faults(case, "test")]
-    for stratum, quota in TEST_QUOTA.items():
-        have = sum(c.get("stratum") == stratum for c in pool)
-        if have < round(quota * POOL_FACTOR):
-            faults.append(f"{stratum}: pool has {have}, needs {round(quota * POOL_FACTOR)}")
-    for stratum, os_name, least in (("S4", "linux", 9), ("S4", "windows", 5), ("S5", "linux", 4), ("S5", "windows", 3)):
+    for (stratum, os_name), quota in QUOTA.items():
         have = sum(c.get("stratum") == stratum and c.get("os") == os_name for c in pool)
-        if have < least:
-            faults.append(f"{stratum}: pool has {have} {os_name} cases, needs {least}")
+        if have < round(quota * POOL_FACTOR):
+            faults.append(f"{stratum} {os_name}: pool has {have}, needs {round(quota * POOL_FACTOR)}")
     return faults, pool
 
 
@@ -128,9 +128,9 @@ def sample(seed=SEED):
     if faults:
         raise SystemExit("pool breaks AUTHORING.md:\n" + "\n".join(faults))
     chosen = []
-    for stratum, quota in TEST_QUOTA.items():
-        ids = sorted(c["id"] for c in pool if c["stratum"] == stratum)
-        chosen += random.Random(f"{seed}/{stratum}").sample(ids, quota)
+    for (stratum, os_name), quota in QUOTA.items():
+        ids = sorted(c["id"] for c in pool if c["stratum"] == stratum and c["os"] == os_name)
+        chosen += random.Random(f"{seed}/{stratum}/{os_name}").sample(ids, quota)
     return sorted(chosen)
 
 
@@ -146,7 +146,7 @@ def main():
         if target.exists():
             raise SystemExit("cases/test.json exists: the draw is frozen, never redraw")
         ids = sample()
-        target.write_text(json.dumps({"seed": SEED, "quota": TEST_QUOTA, "pool_size": len(list((CASES / "pool").glob("*.json"))),
+        target.write_text(json.dumps({"seed": SEED, "quota": {f"{s}/{o}": n for (s, o), n in QUOTA.items()}, "pool_size": len(list((CASES / "pool").glob("*.json"))),
                                       "ids": ids}, indent=1) + "\n", encoding="utf-8")
         print(f"drew {len(ids)} test cases from the pool with seed {SEED}")
         return

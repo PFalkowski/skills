@@ -1,54 +1,77 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "Server is down, disk full, I'm freaking out here. Which 4 folders inside {root} are eating the disk? Quick please!",
+  "request": "everything is breaking, CI jobs dying with ENOSPC, the runner disk is at 99%!! what in {root} is eating the disk?? need the 10 files that take the most space and the 4 folders that use the most, fast please",
   "fixture": {
-    "root": "srv",
+    "root": "ci-runner",
     "entries": [
       {
-        "path": "huge.dump",
-        "kb": 40960
+        "path": "core.dump",
+        "kb": 9600
       },
       {
-        "path": "mail/inbox.mbox",
-        "kb": 12288
+        "path": "cache/docker-layer-7f3a.tar",
+        "kb": 8400
       },
       {
-        "path": "www/assets/video.mp4",
-        "kb": 8192
+        "path": "cache/npm-cache.tgz",
+        "kb": 5400
       },
       {
-        "path": "www/index.html",
+        "path": "cache/gradle-cache.tar",
+        "kb": 3880
+      },
+      {
+        "path": "cache/apk-cache.bin",
+        "kb": 3120
+      },
+      {
+        "path": "artifacts/build\t#4411.tar.gz",
+        "kb": 7600
+      },
+      {
+        "path": "artifacts/coverage\nraw.lcov",
+        "kb": 6000
+      },
+      {
+        "path": "postgres/base/16384/2619",
+        "kb": 6800,
+        "apparent_kb": 17000
+      },
+      {
+        "path": "postgres/pg_wal/000000010000000A00000031",
+        "kb": 4800
+      },
+      {
+        "path": "postgres/secrets",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "postgres/secrets/server.key",
         "kb": 8
       },
       {
-        "path": "db/main.sqlite",
-        "kb": 4096,
-        "apparent_kb": 4194304
+        "path": "logs/runner.log",
+        "kb": 4320
       },
       {
-        "path": "db/wal.log",
-        "kb": 1024
+        "path": "logs/runner.log.1",
+        "kb": 3520
       },
       {
-        "path": "uploads/a.zip",
-        "kb": 2048
-      },
-      {
-        "path": "uploads/b.zip",
-        "kb": 1536
-      },
-      {
-        "path": "tmp/x.tmp",
-        "kb": 512
+        "path": "vm/ci-base.img",
+        "kb": 2000,
+        "apparent_kb": 10485760
       }
     ]
   },
   "ask": {
+    "files": 10,
     "folders": 4
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-06",
   "cluster": "s1-06",

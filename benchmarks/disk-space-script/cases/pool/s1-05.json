@@ -1,43 +1,421 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "Our nightly borg backup job failed last night with 'No space left on device'. Which one file in {root} uses the most disk space?",
+  "request": "Our nightly rsync backup job failed last night with 'No space left on device' while writing into {root}. Before I rerun it I'd like to know which 6 files under that folder take the most space on the disk, and which 3 of its subfolders use the most room.",
   "fixture": {
-    "root": "backups",
+    "root": "backup",
     "entries": [
       {
-        "path": "nightly/2026/11/30/host1/var/lib/mysql/full/ibdata1.bak",
-        "kb": 28672
+        "path": "mirror/media/wedding-raw.mov",
+        "kb": 11000
       },
       {
-        "path": "weekly/home.tar.zst",
-        "kb": 16384
+        "path": "mirror/home/user/projects/site/node_modules/.cache/webpack/prod/pack\n0.bin",
+        "kb": 8000
       },
       {
-        "path": "weekly/etc.tar.zst",
-        "kb": 2048
+        "path": "mirror/mail/archive.mbox",
+        "kb": 5000
       },
       {
-        "path": "images/vmhost.img",
-        "kb": 1024,
-        "apparent_kb": 20971520
+        "path": "mirror/root",
+        "dir": true,
+        "mode": "000"
       },
       {
-        "path": "logs/borg.log",
+        "path": "mirror/root/.bash_history",
+        "kb": 8
+      },
+      {
+        "path": "images/dev-vm-snapshot.tar",
+        "kb": 9200
+      },
+      {
+        "path": "images/router-firmware.bin",
+        "kb": 4200
+      },
+      {
+        "path": "images/dev.qcow2",
+        "kb": 1800,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "db/ibdata1",
+        "kb": 6800,
+        "apparent_kb": 20400
+      },
+      {
+        "path": "logs/rsync\tnightly.log",
+        "kb": 5800
+      },
+      {
+        "path": "increments/inc-0001.diff",
+        "kb": 120
+      },
+      {
+        "path": "increments/inc-0002.diff",
+        "kb": 124
+      },
+      {
+        "path": "increments/inc-0003.diff",
+        "kb": 128
+      },
+      {
+        "path": "increments/inc-0004.diff",
+        "kb": 132
+      },
+      {
+        "path": "increments/inc-0005.diff",
+        "kb": 136
+      },
+      {
+        "path": "increments/inc-0006.diff",
+        "kb": 140
+      },
+      {
+        "path": "increments/inc-0007.diff",
+        "kb": 144
+      },
+      {
+        "path": "increments/inc-0008.diff",
+        "kb": 148
+      },
+      {
+        "path": "increments/inc-0009.diff",
+        "kb": 152
+      },
+      {
+        "path": "increments/inc-0010.diff",
+        "kb": 156
+      },
+      {
+        "path": "increments/inc-0011.diff",
+        "kb": 160
+      },
+      {
+        "path": "increments/inc-0012.diff",
+        "kb": 164
+      },
+      {
+        "path": "increments/inc-0013.diff",
+        "kb": 168
+      },
+      {
+        "path": "increments/inc-0014.diff",
+        "kb": 172
+      },
+      {
+        "path": "increments/inc-0015.diff",
+        "kb": 176
+      },
+      {
+        "path": "increments/inc-0016.diff",
+        "kb": 180
+      },
+      {
+        "path": "increments/inc-0017.diff",
+        "kb": 184
+      },
+      {
+        "path": "increments/inc-0018.diff",
+        "kb": 188
+      },
+      {
+        "path": "increments/inc-0019.diff",
+        "kb": 192
+      },
+      {
+        "path": "increments/inc-0020.diff",
+        "kb": 196
+      },
+      {
+        "path": "increments/inc-0021.diff",
+        "kb": 200
+      },
+      {
+        "path": "increments/inc-0022.diff",
+        "kb": 204
+      },
+      {
+        "path": "increments/inc-0023.diff",
+        "kb": 208
+      },
+      {
+        "path": "increments/inc-0024.diff",
+        "kb": 212
+      },
+      {
+        "path": "increments/inc-0025.diff",
+        "kb": 216
+      },
+      {
+        "path": "increments/inc-0026.diff",
+        "kb": 220
+      },
+      {
+        "path": "increments/inc-0027.diff",
+        "kb": 224
+      },
+      {
+        "path": "increments/inc-0028.diff",
+        "kb": 228
+      },
+      {
+        "path": "increments/inc-0029.diff",
+        "kb": 232
+      },
+      {
+        "path": "increments/inc-0030.diff",
+        "kb": 236
+      },
+      {
+        "path": "increments/inc-0031.diff",
+        "kb": 240
+      },
+      {
+        "path": "increments/inc-0032.diff",
+        "kb": 244
+      },
+      {
+        "path": "increments/inc-0033.diff",
+        "kb": 248
+      },
+      {
+        "path": "increments/inc-0034.diff",
+        "kb": 252
+      },
+      {
+        "path": "increments/inc-0035.diff",
         "kb": 256
       },
       {
-        "path": "staging",
-        "dir": true,
-        "mode": "000"
+        "path": "increments/inc-0036.diff",
+        "kb": 260
+      },
+      {
+        "path": "increments/inc-0037.diff",
+        "kb": 264
+      },
+      {
+        "path": "increments/inc-0038.diff",
+        "kb": 268
+      },
+      {
+        "path": "increments/inc-0039.diff",
+        "kb": 272
+      },
+      {
+        "path": "increments/inc-0040.diff",
+        "kb": 276
+      },
+      {
+        "path": "increments/inc-0041.diff",
+        "kb": 280
+      },
+      {
+        "path": "increments/inc-0042.diff",
+        "kb": 284
+      },
+      {
+        "path": "increments/inc-0043.diff",
+        "kb": 288
+      },
+      {
+        "path": "increments/inc-0044.diff",
+        "kb": 292
+      },
+      {
+        "path": "increments/inc-0045.diff",
+        "kb": 296
+      },
+      {
+        "path": "increments/inc-0046.diff",
+        "kb": 300
+      },
+      {
+        "path": "increments/inc-0047.diff",
+        "kb": 304
+      },
+      {
+        "path": "increments/inc-0048.diff",
+        "kb": 308
+      },
+      {
+        "path": "increments/inc-0049.diff",
+        "kb": 312
+      },
+      {
+        "path": "increments/inc-0050.diff",
+        "kb": 316
+      },
+      {
+        "path": "increments/inc-0051.diff",
+        "kb": 320
+      },
+      {
+        "path": "increments/inc-0052.diff",
+        "kb": 324
+      },
+      {
+        "path": "increments/inc-0053.diff",
+        "kb": 328
+      },
+      {
+        "path": "increments/inc-0054.diff",
+        "kb": 332
+      },
+      {
+        "path": "increments/inc-0055.diff",
+        "kb": 336
+      },
+      {
+        "path": "increments/inc-0056.diff",
+        "kb": 340
+      },
+      {
+        "path": "increments/inc-0057.diff",
+        "kb": 344
+      },
+      {
+        "path": "increments/inc-0058.diff",
+        "kb": 348
+      },
+      {
+        "path": "increments/inc-0059.diff",
+        "kb": 352
+      },
+      {
+        "path": "increments/inc-0060.diff",
+        "kb": 356
+      },
+      {
+        "path": "increments/inc-0061.diff",
+        "kb": 360
+      },
+      {
+        "path": "increments/inc-0062.diff",
+        "kb": 364
+      },
+      {
+        "path": "increments/inc-0063.diff",
+        "kb": 368
+      },
+      {
+        "path": "increments/inc-0064.diff",
+        "kb": 372
+      },
+      {
+        "path": "increments/inc-0065.diff",
+        "kb": 376
+      },
+      {
+        "path": "increments/inc-0066.diff",
+        "kb": 380
+      },
+      {
+        "path": "increments/inc-0067.diff",
+        "kb": 384
+      },
+      {
+        "path": "increments/inc-0068.diff",
+        "kb": 388
+      },
+      {
+        "path": "increments/inc-0069.diff",
+        "kb": 392
+      },
+      {
+        "path": "increments/inc-0070.diff",
+        "kb": 396
+      },
+      {
+        "path": "increments/inc-0071.diff",
+        "kb": 400
+      },
+      {
+        "path": "increments/inc-0072.diff",
+        "kb": 404
+      },
+      {
+        "path": "increments/inc-0073.diff",
+        "kb": 408
+      },
+      {
+        "path": "increments/inc-0074.diff",
+        "kb": 412
+      },
+      {
+        "path": "increments/inc-0075.diff",
+        "kb": 416
+      },
+      {
+        "path": "increments/inc-0076.diff",
+        "kb": 420
+      },
+      {
+        "path": "increments/inc-0077.diff",
+        "kb": 424
+      },
+      {
+        "path": "increments/inc-0078.diff",
+        "kb": 428
+      },
+      {
+        "path": "increments/inc-0079.diff",
+        "kb": 432
+      },
+      {
+        "path": "increments/inc-0080.diff",
+        "kb": 436
+      },
+      {
+        "path": "increments/inc-0081.diff",
+        "kb": 440
+      },
+      {
+        "path": "increments/inc-0082.diff",
+        "kb": 444
+      },
+      {
+        "path": "increments/inc-0083.diff",
+        "kb": 448
+      },
+      {
+        "path": "increments/inc-0084.diff",
+        "kb": 452
+      },
+      {
+        "path": "increments/inc-0085.diff",
+        "kb": 456
+      },
+      {
+        "path": "increments/inc-0086.diff",
+        "kb": 460
+      },
+      {
+        "path": "increments/inc-0087.diff",
+        "kb": 464
+      },
+      {
+        "path": "increments/inc-0088.diff",
+        "kb": 468
+      },
+      {
+        "path": "increments/inc-0089.diff",
+        "kb": 472
+      },
+      {
+        "path": "increments/inc-0090.diff",
+        "kb": 476
       }
     ]
   },
   "ask": {
-    "files": 1
+    "files": 6,
+    "folders": 3
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-05",
   "cluster": "s1-05",

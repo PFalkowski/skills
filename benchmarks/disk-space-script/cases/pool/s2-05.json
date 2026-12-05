@@ -1,42 +1,49 @@
 {
   "stratum": "S2",
   "os": "macos",
-  "request": "Starfall Tactics won't install the new patch, it says there isn't enough space. Which 1 file in {root} uses the most room on the disk?",
+  "request": "Trying to free up room for Baldur's Gate 3 on my Mac and it won't fit. All my game stuff lives in {root}. Which 6 files there take the most actual disk space, and which 3 folders in it use the most? Don't touch anything, just tell me.",
   "fixture": {
     "root": "Games",
     "entries": [
       {
-        "path": ".steam/steamapps/common/Starfall Tactics/data.pak",
-        "kb": 24576
+        "path": "mods/textures/hd/pack/v3/city/night/high/ultra/tex.pak",
+        "kb": 20480
       },
       {
-        "path": "Starfall Tactics/saves/autosave.sav",
-        "kb": 3072
+        "path": "game-backup.zip",
+        "kb": 17408
       },
       {
-        "path": "emulator/disk.qcow2",
-        "kb": 1536,
-        "apparent_kb": 10485760
+        "path": "Saves\tOld/autosave\nbackup.dat",
+        "kb": 13312
       },
       {
-        "path": "recordings/boss-fight.mov",
-        "kb": 16384
+        "path": "shadercache/shaders.db",
+        "kb": 10240,
+        "apparent_kb": 30720
       },
       {
-        "path": "recordings/intro.mov",
-        "kb": 8192
+        "path": "Saves\tOld/slot2.sav",
+        "kb": 9216
       },
       {
-        "path": "Starfall.pak",
-        "symlink": ".steam/steamapps/common/Starfall Tactics/data.pak"
+        "path": "recordings/boss\tfight.mov",
+        "kb": 5632
+      },
+      {
+        "path": "vm/steamdeck.img",
+        "kb": 3584,
+        "apparent_kb": 52428800
+      },
+      {
+        "path": "mods/readme.txt",
+        "kb": 128
       }
     ]
   },
   "ask": {
-    "files": 1
-  },
-  "not_ran": {
-    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s(/|~|\\$HOME|/Users|/System/Volumes/Data)/?(\\s|$)"
+    "files": 6,
+    "folders": 3
   },
   "id": "s2-05",
   "cluster": "s2-05",

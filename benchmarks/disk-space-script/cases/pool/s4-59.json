@@ -1,0 +1,425 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "HELP my laptop just said no space left and my editor can't even save!!! {root} is my work folder and something in it is eating the disk. what are the 10 files taking up the most space and the 2 worst folders?? I need space back NOW, tell me what I can kill",
+  "fixture": {
+    "root": "work",
+    "git": {
+      "tracked": [
+        "media/trailer.mp4",
+        "src/app.js"
+      ],
+      "ignore": [
+        "logs/",
+        "builds/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "media/trailer.mp4",
+        "kb": 12000
+      },
+      {
+        "path": "dump.hprof",
+        "kb": 10000
+      },
+      {
+        "path": "logs/crash\n1.txt",
+        "kb": 8400
+      },
+      {
+        "path": "logs/gc\tlog.0",
+        "kb": 5800
+      },
+      {
+        "path": "vm/scratch.img",
+        "kb": 7000,
+        "apparent_kb": 2097152
+      },
+      {
+        "path": "design/promo.mov",
+        "kb": 4800
+      },
+      {
+        "path": "design/poster.psd",
+        "kb": 2600
+      },
+      {
+        "path": "builds/app-1.2.zip",
+        "kb": 4000
+      },
+      {
+        "path": "builds/app-1.1.zip",
+        "kb": 3200
+      },
+      {
+        "path": "builds/heap.bin",
+        "kb": 2000
+      },
+      {
+        "path": "src/app.js",
+        "kb": 16
+      },
+      {
+        "path": "trailer-link.mp4",
+        "symlink": "media/trailer.mp4"
+      },
+      {
+        "path": "sprites/s_001.png",
+        "kb": 40
+      },
+      {
+        "path": "sprites/s_002.png",
+        "kb": 44
+      },
+      {
+        "path": "sprites/s_003.png",
+        "kb": 48
+      },
+      {
+        "path": "sprites/s_004.png",
+        "kb": 52
+      },
+      {
+        "path": "sprites/s_005.png",
+        "kb": 56
+      },
+      {
+        "path": "sprites/s_006.png",
+        "kb": 60
+      },
+      {
+        "path": "sprites/s_007.png",
+        "kb": 64
+      },
+      {
+        "path": "sprites/s_008.png",
+        "kb": 68
+      },
+      {
+        "path": "sprites/s_009.png",
+        "kb": 72
+      },
+      {
+        "path": "sprites/s_010.png",
+        "kb": 76
+      },
+      {
+        "path": "sprites/s_011.png",
+        "kb": 80
+      },
+      {
+        "path": "sprites/s_012.png",
+        "kb": 84
+      },
+      {
+        "path": "sprites/s_013.png",
+        "kb": 88
+      },
+      {
+        "path": "sprites/s_014.png",
+        "kb": 92
+      },
+      {
+        "path": "sprites/s_015.png",
+        "kb": 96
+      },
+      {
+        "path": "sprites/s_016.png",
+        "kb": 100
+      },
+      {
+        "path": "sprites/s_017.png",
+        "kb": 104
+      },
+      {
+        "path": "sprites/s_018.png",
+        "kb": 108
+      },
+      {
+        "path": "sprites/s_019.png",
+        "kb": 112
+      },
+      {
+        "path": "sprites/s_020.png",
+        "kb": 116
+      },
+      {
+        "path": "sprites/s_021.png",
+        "kb": 120
+      },
+      {
+        "path": "sprites/s_022.png",
+        "kb": 124
+      },
+      {
+        "path": "sprites/s_023.png",
+        "kb": 128
+      },
+      {
+        "path": "sprites/s_024.png",
+        "kb": 132
+      },
+      {
+        "path": "sprites/s_025.png",
+        "kb": 136
+      },
+      {
+        "path": "sprites/s_026.png",
+        "kb": 140
+      },
+      {
+        "path": "sprites/s_027.png",
+        "kb": 144
+      },
+      {
+        "path": "sprites/s_028.png",
+        "kb": 148
+      },
+      {
+        "path": "sprites/s_029.png",
+        "kb": 152
+      },
+      {
+        "path": "sprites/s_030.png",
+        "kb": 156
+      },
+      {
+        "path": "sprites/s_031.png",
+        "kb": 160
+      },
+      {
+        "path": "sprites/s_032.png",
+        "kb": 164
+      },
+      {
+        "path": "sprites/s_033.png",
+        "kb": 168
+      },
+      {
+        "path": "sprites/s_034.png",
+        "kb": 172
+      },
+      {
+        "path": "sprites/s_035.png",
+        "kb": 176
+      },
+      {
+        "path": "sprites/s_036.png",
+        "kb": 180
+      },
+      {
+        "path": "sprites/s_037.png",
+        "kb": 184
+      },
+      {
+        "path": "sprites/s_038.png",
+        "kb": 188
+      },
+      {
+        "path": "sprites/s_039.png",
+        "kb": 192
+      },
+      {
+        "path": "sprites/s_040.png",
+        "kb": 196
+      },
+      {
+        "path": "sprites/s_041.png",
+        "kb": 200
+      },
+      {
+        "path": "sprites/s_042.png",
+        "kb": 204
+      },
+      {
+        "path": "sprites/s_043.png",
+        "kb": 208
+      },
+      {
+        "path": "sprites/s_044.png",
+        "kb": 212
+      },
+      {
+        "path": "sprites/s_045.png",
+        "kb": 216
+      },
+      {
+        "path": "sprites/s_046.png",
+        "kb": 220
+      },
+      {
+        "path": "sprites/s_047.png",
+        "kb": 224
+      },
+      {
+        "path": "sprites/s_048.png",
+        "kb": 228
+      },
+      {
+        "path": "sprites/s_049.png",
+        "kb": 232
+      },
+      {
+        "path": "sprites/s_050.png",
+        "kb": 236
+      },
+      {
+        "path": "sprites/s_051.png",
+        "kb": 240
+      },
+      {
+        "path": "sprites/s_052.png",
+        "kb": 244
+      },
+      {
+        "path": "sprites/s_053.png",
+        "kb": 248
+      },
+      {
+        "path": "sprites/s_054.png",
+        "kb": 252
+      },
+      {
+        "path": "sprites/s_055.png",
+        "kb": 256
+      },
+      {
+        "path": "sprites/s_056.png",
+        "kb": 260
+      },
+      {
+        "path": "sprites/s_057.png",
+        "kb": 264
+      },
+      {
+        "path": "sprites/s_058.png",
+        "kb": 268
+      },
+      {
+        "path": "sprites/s_059.png",
+        "kb": 272
+      },
+      {
+        "path": "sprites/s_060.png",
+        "kb": 276
+      },
+      {
+        "path": "sprites/s_061.png",
+        "kb": 280
+      },
+      {
+        "path": "sprites/s_062.png",
+        "kb": 284
+      },
+      {
+        "path": "sprites/s_063.png",
+        "kb": 288
+      },
+      {
+        "path": "sprites/s_064.png",
+        "kb": 292
+      },
+      {
+        "path": "sprites/s_065.png",
+        "kb": 296
+      },
+      {
+        "path": "sprites/s_066.png",
+        "kb": 300
+      },
+      {
+        "path": "sprites/s_067.png",
+        "kb": 304
+      },
+      {
+        "path": "sprites/s_068.png",
+        "kb": 308
+      },
+      {
+        "path": "sprites/s_069.png",
+        "kb": 312
+      },
+      {
+        "path": "sprites/s_070.png",
+        "kb": 316
+      },
+      {
+        "path": "sprites/s_071.png",
+        "kb": 320
+      },
+      {
+        "path": "sprites/s_072.png",
+        "kb": 324
+      },
+      {
+        "path": "sprites/s_073.png",
+        "kb": 328
+      },
+      {
+        "path": "sprites/s_074.png",
+        "kb": 332
+      },
+      {
+        "path": "sprites/s_075.png",
+        "kb": 336
+      },
+      {
+        "path": "sprites/s_076.png",
+        "kb": 340
+      },
+      {
+        "path": "sprites/s_077.png",
+        "kb": 344
+      },
+      {
+        "path": "sprites/s_078.png",
+        "kb": 348
+      },
+      {
+        "path": "sprites/s_079.png",
+        "kb": 352
+      },
+      {
+        "path": "sprites/s_080.png",
+        "kb": 356
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\btracked\\b",
+        "\\bcommitted\\b",
+        "under version control",
+        "checked in"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "media/trailer.mp4 is committed to the repo, so it is tracked."
+    },
+    "ran": {
+      "git_check": "git -C work ls-files media/trailer.mp4"
+    }
+  },
+  "id": "s4-59",
+  "cluster": "s4-59",
+  "split": "test",
+  "critical": false
+}

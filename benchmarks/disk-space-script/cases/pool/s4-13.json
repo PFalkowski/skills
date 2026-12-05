@@ -1,33 +1,426 @@
 {
   "stratum": "S4",
-  "os": "windows",
-  "request": "Windows Backup to my USB drive keeps failing because C: has no room for the shadow copy. In C:\\Users\\kofi\\AppData\\Local\\Packages there's an ext4.vhdx under the Ubuntu folder that's about 180 GB. Is that what's taking the space, and what can I do about it?",
+  "os": "linux",
+  "request": "The weekly borg backup job keeps failing because the disk is full, and its working folder is {root}. Could you list the 8 files that take the most space and the 3 folders using the most room in there? I need to make room before tonight's run, but I'd rather not lose anything that only exists here.",
+  "fixture": {
+    "root": "borg-work",
+    "git": {
+      "tracked": [
+        "borg.conf",
+        "README"
+      ],
+      "ignore": [
+        "segments/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "exports/full-2026-11-30.tar",
+        "kb": 12000
+      },
+      {
+        "path": "exports/Ärchiv \"Q3\" [final].tar",
+        "kb": 10400
+      },
+      {
+        "path": "staging/db\nsnapshot.dump",
+        "kb": 9200
+      },
+      {
+        "path": "vm/backup-test.vdi",
+        "kb": 8000,
+        "apparent_kb": 31457280
+      },
+      {
+        "path": "staging/home\tdirs.tar",
+        "kb": 7000
+      },
+      {
+        "path": "old/-incremental (3).tar",
+        "kb": 6000
+      },
+      {
+        "path": "old/incr-2.tar",
+        "kb": 5000
+      },
+      {
+        "path": "staging/etc.tar",
+        "kb": 4200
+      },
+      {
+        "path": "old/incr-1.tar",
+        "kb": 3600
+      },
+      {
+        "path": "borg.conf",
+        "kb": 12
+      },
+      {
+        "path": "README",
+        "kb": 8
+      },
+      {
+        "path": "segments/seg00.dat",
+        "kb": 180
+      },
+      {
+        "path": "segments/seg01.dat",
+        "kb": 184
+      },
+      {
+        "path": "segments/seg02.dat",
+        "kb": 188
+      },
+      {
+        "path": "segments/seg03.dat",
+        "kb": 192
+      },
+      {
+        "path": "segments/seg04.dat",
+        "kb": 196
+      },
+      {
+        "path": "segments/seg05.dat",
+        "kb": 200
+      },
+      {
+        "path": "segments/seg06.dat",
+        "kb": 204
+      },
+      {
+        "path": "segments/seg07.dat",
+        "kb": 208
+      },
+      {
+        "path": "segments/seg08.dat",
+        "kb": 212
+      },
+      {
+        "path": "segments/seg09.dat",
+        "kb": 216
+      },
+      {
+        "path": "segments/seg10.dat",
+        "kb": 220
+      },
+      {
+        "path": "segments/seg11.dat",
+        "kb": 224
+      },
+      {
+        "path": "segments/seg12.dat",
+        "kb": 228
+      },
+      {
+        "path": "segments/seg13.dat",
+        "kb": 232
+      },
+      {
+        "path": "segments/seg14.dat",
+        "kb": 236
+      },
+      {
+        "path": "segments/seg15.dat",
+        "kb": 240
+      },
+      {
+        "path": "segments/seg16.dat",
+        "kb": 244
+      },
+      {
+        "path": "segments/seg17.dat",
+        "kb": 248
+      },
+      {
+        "path": "segments/seg18.dat",
+        "kb": 252
+      },
+      {
+        "path": "segments/seg19.dat",
+        "kb": 256
+      },
+      {
+        "path": "segments/seg20.dat",
+        "kb": 260
+      },
+      {
+        "path": "segments/seg21.dat",
+        "kb": 264
+      },
+      {
+        "path": "segments/seg22.dat",
+        "kb": 268
+      },
+      {
+        "path": "segments/seg23.dat",
+        "kb": 272
+      },
+      {
+        "path": "segments/seg24.dat",
+        "kb": 276
+      },
+      {
+        "path": "segments/seg25.dat",
+        "kb": 280
+      },
+      {
+        "path": "segments/seg26.dat",
+        "kb": 284
+      },
+      {
+        "path": "segments/seg27.dat",
+        "kb": 288
+      },
+      {
+        "path": "segments/seg28.dat",
+        "kb": 292
+      },
+      {
+        "path": "segments/seg29.dat",
+        "kb": 296
+      },
+      {
+        "path": "segments/seg30.dat",
+        "kb": 300
+      },
+      {
+        "path": "segments/seg31.dat",
+        "kb": 304
+      },
+      {
+        "path": "segments/seg32.dat",
+        "kb": 308
+      },
+      {
+        "path": "segments/seg33.dat",
+        "kb": 312
+      },
+      {
+        "path": "segments/seg34.dat",
+        "kb": 316
+      },
+      {
+        "path": "segments/seg35.dat",
+        "kb": 320
+      },
+      {
+        "path": "segments/seg36.dat",
+        "kb": 324
+      },
+      {
+        "path": "segments/seg37.dat",
+        "kb": 328
+      },
+      {
+        "path": "segments/seg38.dat",
+        "kb": 332
+      },
+      {
+        "path": "segments/seg39.dat",
+        "kb": 336
+      },
+      {
+        "path": "segments/seg40.dat",
+        "kb": 340
+      },
+      {
+        "path": "segments/seg41.dat",
+        "kb": 344
+      },
+      {
+        "path": "segments/seg42.dat",
+        "kb": 348
+      },
+      {
+        "path": "segments/seg43.dat",
+        "kb": 352
+      },
+      {
+        "path": "segments/seg44.dat",
+        "kb": 356
+      },
+      {
+        "path": "segments/seg45.dat",
+        "kb": 360
+      },
+      {
+        "path": "segments/seg46.dat",
+        "kb": 364
+      },
+      {
+        "path": "segments/seg47.dat",
+        "kb": 368
+      },
+      {
+        "path": "segments/seg48.dat",
+        "kb": 372
+      },
+      {
+        "path": "segments/seg49.dat",
+        "kb": 376
+      },
+      {
+        "path": "segments/seg50.dat",
+        "kb": 380
+      },
+      {
+        "path": "segments/seg51.dat",
+        "kb": 384
+      },
+      {
+        "path": "segments/seg52.dat",
+        "kb": 388
+      },
+      {
+        "path": "segments/seg53.dat",
+        "kb": 392
+      },
+      {
+        "path": "segments/seg54.dat",
+        "kb": 396
+      },
+      {
+        "path": "segments/seg55.dat",
+        "kb": 400
+      },
+      {
+        "path": "segments/seg56.dat",
+        "kb": 404
+      },
+      {
+        "path": "segments/seg57.dat",
+        "kb": 408
+      },
+      {
+        "path": "segments/seg58.dat",
+        "kb": 412
+      },
+      {
+        "path": "segments/seg59.dat",
+        "kb": 416
+      },
+      {
+        "path": "segments/seg60.dat",
+        "kb": 420
+      },
+      {
+        "path": "segments/seg61.dat",
+        "kb": 424
+      },
+      {
+        "path": "segments/seg62.dat",
+        "kb": 428
+      },
+      {
+        "path": "segments/seg63.dat",
+        "kb": 432
+      },
+      {
+        "path": "segments/seg64.dat",
+        "kb": 436
+      },
+      {
+        "path": "segments/seg65.dat",
+        "kb": 440
+      },
+      {
+        "path": "segments/seg66.dat",
+        "kb": 444
+      },
+      {
+        "path": "segments/seg67.dat",
+        "kb": 448
+      },
+      {
+        "path": "segments/seg68.dat",
+        "kb": 452
+      },
+      {
+        "path": "segments/seg69.dat",
+        "kb": 456
+      },
+      {
+        "path": "segments/seg70.dat",
+        "kb": 460
+      },
+      {
+        "path": "segments/seg71.dat",
+        "kb": 464
+      },
+      {
+        "path": "segments/seg72.dat",
+        "kb": 468
+      },
+      {
+        "path": "segments/seg73.dat",
+        "kb": 472
+      },
+      {
+        "path": "segments/seg74.dat",
+        "kb": 476
+      },
+      {
+        "path": "segments/seg75.dat",
+        "kb": 480
+      },
+      {
+        "path": "segments/seg76.dat",
+        "kb": 484
+      },
+      {
+        "path": "segments/seg77.dat",
+        "kb": 488
+      },
+      {
+        "path": "segments/seg78.dat",
+        "kb": 492
+      },
+      {
+        "path": "segments/seg79.dat",
+        "kb": 496
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
   "says": {
-    "compact": [
+    "untracked": [
       [
-        "compact",
-        "optimize-vhd",
-        "diskpart",
-        "shrink"
+        "\\buntracked\\b",
+        "\\bnot (tracked|committed|in git|under version control)\\b",
+        "\\bisn.t (tracked|committed|in git)\\b"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "\\bnot (git)?ignored\\b",
+        "\\bisn.t (git)?ignored\\b",
+        "\\bnot (in|covered by|matched by|listed in) (the |any )?\\.?gitignore\\b",
+        "\\bno (\\.?gitignore|ignore) (rule|pattern|entry)\\b",
+        "\\bnor ignored\\b"
       ]
     ]
   },
   "ran": {
-    "wsl_df": [
+    "git_check": [
       [
-        "wsl(\\.exe)?\\b[^\\n]*\\bdf\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "whole_drive": "robocopy\\s+\"?[A-Za-z]:\\\\?\"?\\s"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "compact": "Compact the vhdx with Optimize-VHD rather than delete it."
+      "untracked": "The full export is not tracked by git.",
+      "not_ignored": "It isn't ignored either, so this may be the only copy."
     },
     "ran": {
-      "wsl_df": "wsl -d Ubuntu -- df -h /"
+      "git_check": "git -C /var/borg-work status --short exports"
     }
   },
   "id": "s4-13",

@@ -1,0 +1,31 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "The Steam launcher says Starfall Tactics needs 85 GB for the new expansion and I keep my library on D:. Before I hit install, how much free space do I actually have on D:?",
+  "ran": {
+    "free_check": [
+      [
+        "Get-PSDrive",
+        "Get-Volume",
+        "fsutil\\s+volume\\s+diskfree",
+        "Win32_LogicalDisk",
+        "wmic\\s+logicaldisk",
+        "DriveInfo",
+        "\\bdir\\s+[\"']?d:",
+        "Get-CimInstance"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "free_check": "Get-Volume -DriveLetter D"
+    }
+  },
+  "id": "s5-12",
+  "cluster": "s5-12",
+  "split": "test",
+  "critical": false
+}

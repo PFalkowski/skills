@@ -1,54 +1,67 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "Not sure exactly where the junk is, maybe {root} or around there. Which 4 folders in it take the most space on disk?",
+  "request": "Somewhere under {root}, I think, there's a pile of old junk filling my disk. Could you list the 10 files that take up the most space and the 4 folders in there that use the most room?",
   "fixture": {
-    "root": "var",
+    "root": "box",
     "entries": [
       {
-        "path": "core.12345",
-        "kb": 20480
+        "path": "disk-image-backup.dd.gz",
+        "kb": 7600
       },
       {
-        "path": "log\nold/syslog.1",
-        "kb": 10240
+        "path": ".local/share/Trash/files/old\tproject.tar",
+        "kb": 6800
       },
       {
-        "path": "log\nold/kern.log.1",
-        "kb": 3072
+        "path": ".local/share/Steam/logs/content_log.txt",
+        "kb": 4880
       },
       {
-        "path": "cache/apt/archives.tar",
-        "kb": 8192
+        "path": "music/album\nrip.flac",
+        "kb": 6080
       },
       {
-        "path": "cache/fonts.cache",
-        "kb": 512
+        "path": "music/live set.wav",
+        "kb": 3880
       },
       {
-        "path": "lib/apt/lists.bin",
-        "kb": 6144
+        "path": "videos/talk-recording.mp4",
+        "kb": 5440
       },
       {
-        "path": "lib/docker/volumes/pg/data.img",
-        "kb": 1024,
+        "path": "videos/screen cast.webm",
+        "kb": 4360
+      },
+      {
+        "path": "videos/clip.mov",
+        "kb": 3120
+      },
+      {
+        "path": "books/manuals.zip",
+        "kb": 3480
+      },
+      {
+        "path": "books/scans.pdf",
+        "kb": 2800
+      },
+      {
+        "path": "books/podcast-transcripts.zip",
+        "kb": 2480
+      },
+      {
+        "path": "vms/test.qcow2",
+        "kb": 1600,
         "apparent_kb": 20971520
-      },
-      {
-        "path": "spool/mail.mbox",
-        "kb": 4096
-      },
-      {
-        "path": "tmp/x",
-        "kb": 1536
       }
     ]
   },
   "ask": {
+    "files": 10,
     "folders": 4
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-15",
   "cluster": "s1-15",

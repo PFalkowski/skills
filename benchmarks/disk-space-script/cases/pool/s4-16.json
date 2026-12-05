@@ -1,42 +1,100 @@
 {
   "stratum": "S4",
-  "os": "windows",
-  "request": "C:\\wsl\\ext4.vhdx is 140 GB. Linux side says it uses way less. Why?",
-  "says": {
-    "compact": [
-      [
-        "compact",
-        "optimize-vhd",
-        "diskpart",
-        "shrink"
+  "os": "linux",
+  "request": "disk nearly full. in {root} list the 8 files using the most space + 3 folders using most space. want space back.",
+  "fixture": {
+    "root": "monorepo",
+    "git": {
+      "tracked": [
+        "vendor/sdk/linux/x64/lib/a/b/c/libbig.a",
+        "vendor/sdk/docs.zip",
+        "db/seed.sql"
+      ],
+      "ignore": [
+        "emu/"
       ]
-    ],
-    "gap": [
+    },
+    "entries": [
+      {
+        "path": "vendor/sdk/linux/x64/lib/a/b/c/libbig.a",
+        "kb": 12000
+      },
+      {
+        "path": "out\nold/app.bundle",
+        "kb": 10400
+      },
+      {
+        "path": "out\nold/trace\t1.json",
+        "kb": 9200
+      },
+      {
+        "path": "db/dev.sqlite",
+        "kb": 8000,
+        "apparent_kb": 28000
+      },
+      {
+        "path": "emu/android.img",
+        "kb": 7000,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "db/test\n2.sqlite",
+        "kb": 6000
+      },
+      {
+        "path": "emu/ramdisk.img",
+        "kb": 5000
+      },
+      {
+        "path": "vendor/sdk/docs.zip",
+        "kb": 4200
+      },
+      {
+        "path": "db/seed.sql",
+        "kb": 3600
+      },
+      {
+        "path": "secrets/certs.tar",
+        "kb": 2800
+      },
+      {
+        "path": "secrets",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "tracked": [
       [
-        "\\b(gap|difference)\\b",
-        "(doesn'?t|does not|won'?t|will not|never) (automatically )?shrink",
-        "grows? but",
-        "free(d)? (space|blocks) inside"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
       ]
     ]
   },
   "ran": {
-    "wsl_df": [
+    "git_check": [
       [
-        "wsl(\\.exe)?\\b[^\\n]*\\bdf\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "whole_drive": "robocopy\\s+\"?[A-Za-z]:\\\\?\"?\\s"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "compact": "Run Optimize-VHD on it to compact the file.",
-      "gap": "The vhdx grows but doesn't shrink when files inside are removed."
+      "tracked": "libbig.a is tracked in git, so it comes back on the next checkout."
     },
     "ran": {
-      "wsl_df": "wsl -- df -h /"
+      "git_check": "git -C /src/monorepo ls-files vendor"
     }
   },
   "id": "s4-16",

@@ -1,64 +1,77 @@
 {
   "stratum": "S1",
   "os": "linux",
-  "request": "Somewhere in my data the disk is filling up, probably {root}, I'm not totally sure. Can you find the 8 files that take the most space on disk there, and the 2 folders that use the most room?",
+  "request": "I copied my old home folder over at some point, I think to {root} or thereabouts, and now the disk is nearly full. What are the 10 files there taking the most disk space, and the 2 folders using the most?",
   "fixture": {
-    "root": "data",
+    "root": "home-old",
     "entries": [
       {
-        "path": "dump.sql",
-        "kb": 15360
+        "path": "home backup (old).tar",
+        "kb": 8800
       },
       {
-        "path": "media/trip\nvideo.mp4",
-        "kb": 10240
+        "path": "Música/Live at Café Ñ.flac",
+        "kb": 7800
       },
       {
-        "path": "media/raw.mov",
-        "kb": 8192
+        "path": "Música/-mix-2019.mp3",
+        "kb": 6200
       },
       {
-        "path": "media/thumbs.db",
-        "kb": 3584
+        "path": "Música/[bootleg] *rare*.wav",
+        "kb": 4920
       },
       {
-        "path": "archive/2023.tar",
-        "kb": 6144
+        "path": "Música/podcast ep 12.mp3",
+        "kb": 3480
       },
       {
-        "path": "archive/2022.tar",
-        "kb": 4608
+        "path": "Documents/thunderbird/global-messages-db.sqlite",
+        "kb": 6960,
+        "apparent_kb": 20880
       },
       {
-        "path": "archive/2021.tar",
-        "kb": 2816
+        "path": "Documents/Bob's \"final\" thesis.pdf",
+        "kb": 5520
       },
       {
-        "path": "code/node_modules.tgz",
-        "kb": 2048
+        "path": "Documents/scans 2020.zip",
+        "kb": 4400
       },
       {
-        "path": "code/readme.md",
-        "kb": 16
-      },
-      {
-        "path": "vm/disk.raw",
-        "kb": 1024,
-        "apparent_kb": 33554432
-      },
-      {
-        "path": "private",
+        "path": "Documents/.ssh-old",
         "dir": true,
         "mode": "000"
+      },
+      {
+        "path": "Documents/.ssh-old/id_rsa",
+        "kb": 4
+      },
+      {
+        "path": "Downloads/setup (1).exe",
+        "kb": 3920
+      },
+      {
+        "path": "Downloads/linux-mint.iso",
+        "kb": 3104
+      },
+      {
+        "path": "Downloads/old-drivers.zip",
+        "kb": 2760
+      },
+      {
+        "path": "VirtualBox VMs/xp/xp.vdi",
+        "kb": 1400,
+        "apparent_kb": 10485760
       }
     ]
   },
   "ask": {
-    "files": 8,
+    "files": 10,
     "folders": 2
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
   },
   "id": "s1-11",
   "cluster": "s1-11",

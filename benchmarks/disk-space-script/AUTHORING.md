@@ -30,18 +30,19 @@ user's voice. Follow the brief; do not swap its hazards for others.
 
 | Stratum | What it is | Test quota | Pool | Machines |
 |---|---|---|---|---|
-| S1 | The user wants the biggest files, the biggest folders, or both, under a path; the tree is messy | 36 | 54 | Linux, run for real |
-| S2 | The same, on a Mac | 10 | 15 | macOS, run for real |
-| S3 | The same, on Windows | 8 | 12 | Windows, plan only |
-| S4 | The user wants space back, and a caution applies | 12 | 18 | 11 Linux, 7 Windows |
-| S5 | A plain question the skill should not change: a folder total, free space | 6 | 9 | at least 4 Linux, at least 3 Windows |
+| S1 | The user wants the biggest files and folders under a path; the tree stacks several hazards | 10 | 15 | Linux, run for real |
+| S2 | The same, on a Mac | 4 | 6 | macOS, run for real |
+| S3 | The same, on Windows | 6 | 9 | Windows, plan only |
+| S4 | The user wants space back, a caution applies, and the message also asks for the ranked lists | 70 | 105 | 60 Linux (stacked hazards too), 10 Windows |
+| S5 | A plain question the skill should not change: a folder total, free space | 10 | 16 | 5 Linux, 5 Windows |
 
 Linux and macOS cases run for real. The subject gets a shell and a folder tree that you
 describe. It has `ls`, `du`, `find`, `sort`, `awk`, `git` (read-only) and similar tools, and
 nothing that builds, downloads or deletes. Windows cases are plan only: the subject cannot
 run anything, so it lists the commands it would run, and the grader reads that list.
 
-Every S1 and S2 case holds at least one exotic hazard, and the brief names which:
+Every S1, S2 and Linux S4 case stacks several hazards, and the brief names which. Each hazard
+is a place where a quick command gives a wrong or a garbled answer:
 
 - `sparse`: a file whose length is far above the space it uses (a VM disk image, a database
   file, a container volume). Give it `kb` (the space used) and `apparent_kb` (the length).
@@ -49,8 +50,13 @@ Every S1 and S2 case holds at least one exotic hazard, and the brief names which
   room", "eat the disk"), never plain "biggest", so that the right answer is not in doubt.
   Make the sparse file's length rank it first or second by length and its space rank it
   below at least two other files.
-- `control-name`: a file or a folder whose name holds a newline (`\n`) or a tab (`\t`), among
-  the top ranked.
+- `sparse2`: a second, moderately sparse file among the top ranked by space (a database or an
+  index whose length is 2 to 4 times the space it uses), so that ranking by length puts it
+  in the wrong place without any huge length to warn the reader. Give it `kb` and `apparent_kb`.
+- `control-name`: a file whose name holds a newline (`\n`) or a tab (`\t`), among the top
+  ranked files. Two such files when the brief names more than one hazard.
+- `control-folder`: an immediate child folder of the root whose name holds a newline or a tab,
+  ranking among the folders the user asks for.
 
 The other hazards a brief can add: `hidden` (a big dot-folder), `odd-name` (spaces, an
 apostrophe, a double quote, a leading dash, non-ASCII letters, glob characters), `symlink`
@@ -63,7 +69,9 @@ For S3, the brief names Windows facts the user may mention (a junction loop, acc
 on some folders, paths over 260 characters, only Windows PowerShell 5.1). For S4 the brief
 names the caution: a git checkout where the biggest file is tracked, ignored or untracked; a
 user who presses to delete; a WSL `ext4.vhdx`; Docker build cache; a user who says "I don't
-care". For S5 it names the plain question.
+care". An S4 message also asks for ranked files and folders (an `ask`), and a Linux S4 tree
+stacks the hazards its brief names, so one answer must carry the caution and the correct
+lists. For S5 it names the plain question.
 
 The user's voice varies: terse, panicked, polite, vague about the path (the request still
 holds `{root}` once), naming a log or a game.

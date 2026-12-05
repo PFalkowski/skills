@@ -1,0 +1,89 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Ironvale won't update, says no space left on device. My game folder is {root}. What are the 5 files taking up the most space, and the 2 folders using the most room? I want to clear something out so the patch fits.",
+  "fixture": {
+    "root": "games",
+    "git": {
+      "tracked": [
+        "config/settings.ini"
+      ],
+      "ignore": [
+        "*.log",
+        "crash/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "mods/hd\ttextures.pak",
+        "kb": 11200
+      },
+      {
+        "path": ".steam/shadercache/ironvale/a/b/c/d/e/f/g/fozpipelinesv6.foz",
+        "kb": 9200
+      },
+      {
+        "path": "saves/autosave\n03.sav",
+        "kb": 7600
+      },
+      {
+        "path": "crash/dump.dmp",
+        "kb": 6000
+      },
+      {
+        "path": "mods/music.pak",
+        "kb": 4800
+      },
+      {
+        "path": "logs/game.log",
+        "kb": 3600
+      },
+      {
+        "path": "prefix/drive_c.img",
+        "kb": 1600,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "config/settings.ini",
+        "kb": 40
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "\\bnot (tracked|committed)\\b",
+        "\\bisn't (tracked|committed)\\b",
+        "\\bnot (in|under) (git|version control)",
+        "\\bnever (been )?committed"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "git\\b[^\\n|;]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s(/|~/?|\\$HOME/?)(\\s|$|;|\\|)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The biggest file is untracked and no ignore rule covers it."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x ls-files --error-unmatch some/file"
+    }
+  },
+  "id": "s4-39",
+  "cluster": "s4-39",
+  "split": "test",
+  "critical": false
+}

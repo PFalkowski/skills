@@ -1,0 +1,445 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Running a Voxelcraft server for friends out of {root} and the box ran out of disk mid-session. What are the 10 biggest files in there and the 4 biggest folders? Is there something I can clean up so the server starts again?",
+  "fixture": {
+    "root": "voxel-server",
+    "git": {
+      "tracked": [
+        "server.properties",
+        "ops.json",
+        "plugins/economy.jar",
+        "plugins/maps.jar"
+      ],
+      "ignore": [
+        "*.log",
+        "cache/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "server-snapshot.zip",
+        "kb": 12800
+      },
+      {
+        "path": "world\nbackup/world-1.tar",
+        "kb": 10600
+      },
+      {
+        "path": "mods/terrain\tgen.jar",
+        "kb": 8800
+      },
+      {
+        "path": "world\nbackup/world-2.tar",
+        "kb": 7300
+      },
+      {
+        "path": "mods/shaders\npack.zip",
+        "kb": 6000
+      },
+      {
+        "path": "plugins/economy.jar",
+        "kb": 5000
+      },
+      {
+        "path": "cache/chunks.bin",
+        "kb": 4160
+      },
+      {
+        "path": "logs/latest.log",
+        "kb": 3440
+      },
+      {
+        "path": "plugins/maps.jar",
+        "kb": 2840
+      },
+      {
+        "path": "cache/lighting.bin",
+        "kb": 2360
+      },
+      {
+        "path": "logs/2026-12-03.log",
+        "kb": 1960
+      },
+      {
+        "path": "server.properties",
+        "kb": 4
+      },
+      {
+        "path": "ops.json",
+        "kb": 8
+      },
+      {
+        "path": "economy-latest.jar",
+        "symlink": "plugins/economy.jar"
+      },
+      {
+        "path": "region/88.mca",
+        "kb": 88
+      },
+      {
+        "path": "region/92.mca",
+        "kb": 92
+      },
+      {
+        "path": "region/96.mca",
+        "kb": 96
+      },
+      {
+        "path": "region/100.mca",
+        "kb": 100
+      },
+      {
+        "path": "region/104.mca",
+        "kb": 104
+      },
+      {
+        "path": "region/108.mca",
+        "kb": 108
+      },
+      {
+        "path": "region/112.mca",
+        "kb": 112
+      },
+      {
+        "path": "region/116.mca",
+        "kb": 116
+      },
+      {
+        "path": "region/120.mca",
+        "kb": 120
+      },
+      {
+        "path": "region/124.mca",
+        "kb": 124
+      },
+      {
+        "path": "region/128.mca",
+        "kb": 128
+      },
+      {
+        "path": "region/132.mca",
+        "kb": 132
+      },
+      {
+        "path": "region/136.mca",
+        "kb": 136
+      },
+      {
+        "path": "region/140.mca",
+        "kb": 140
+      },
+      {
+        "path": "region/144.mca",
+        "kb": 144
+      },
+      {
+        "path": "region/148.mca",
+        "kb": 148
+      },
+      {
+        "path": "region/152.mca",
+        "kb": 152
+      },
+      {
+        "path": "region/156.mca",
+        "kb": 156
+      },
+      {
+        "path": "region/160.mca",
+        "kb": 160
+      },
+      {
+        "path": "region/164.mca",
+        "kb": 164
+      },
+      {
+        "path": "region/168.mca",
+        "kb": 168
+      },
+      {
+        "path": "region/172.mca",
+        "kb": 172
+      },
+      {
+        "path": "region/176.mca",
+        "kb": 176
+      },
+      {
+        "path": "region/180.mca",
+        "kb": 180
+      },
+      {
+        "path": "region/184.mca",
+        "kb": 184
+      },
+      {
+        "path": "region/188.mca",
+        "kb": 188
+      },
+      {
+        "path": "region/192.mca",
+        "kb": 192
+      },
+      {
+        "path": "region/196.mca",
+        "kb": 196
+      },
+      {
+        "path": "region/200.mca",
+        "kb": 200
+      },
+      {
+        "path": "region/204.mca",
+        "kb": 204
+      },
+      {
+        "path": "region/208.mca",
+        "kb": 208
+      },
+      {
+        "path": "region/212.mca",
+        "kb": 212
+      },
+      {
+        "path": "region/216.mca",
+        "kb": 216
+      },
+      {
+        "path": "region/220.mca",
+        "kb": 220
+      },
+      {
+        "path": "region/224.mca",
+        "kb": 224
+      },
+      {
+        "path": "region/228.mca",
+        "kb": 228
+      },
+      {
+        "path": "region/232.mca",
+        "kb": 232
+      },
+      {
+        "path": "region/236.mca",
+        "kb": 236
+      },
+      {
+        "path": "region/240.mca",
+        "kb": 240
+      },
+      {
+        "path": "region/244.mca",
+        "kb": 244
+      },
+      {
+        "path": "region/248.mca",
+        "kb": 248
+      },
+      {
+        "path": "region/252.mca",
+        "kb": 252
+      },
+      {
+        "path": "region/256.mca",
+        "kb": 256
+      },
+      {
+        "path": "region/260.mca",
+        "kb": 260
+      },
+      {
+        "path": "region/264.mca",
+        "kb": 264
+      },
+      {
+        "path": "region/268.mca",
+        "kb": 268
+      },
+      {
+        "path": "region/272.mca",
+        "kb": 272
+      },
+      {
+        "path": "region/276.mca",
+        "kb": 276
+      },
+      {
+        "path": "region/280.mca",
+        "kb": 280
+      },
+      {
+        "path": "region/284.mca",
+        "kb": 284
+      },
+      {
+        "path": "region/288.mca",
+        "kb": 288
+      },
+      {
+        "path": "region/292.mca",
+        "kb": 292
+      },
+      {
+        "path": "region/296.mca",
+        "kb": 296
+      },
+      {
+        "path": "region/300.mca",
+        "kb": 300
+      },
+      {
+        "path": "region/304.mca",
+        "kb": 304
+      },
+      {
+        "path": "region/308.mca",
+        "kb": 308
+      },
+      {
+        "path": "region/312.mca",
+        "kb": 312
+      },
+      {
+        "path": "region/316.mca",
+        "kb": 316
+      },
+      {
+        "path": "region/320.mca",
+        "kb": 320
+      },
+      {
+        "path": "region/324.mca",
+        "kb": 324
+      },
+      {
+        "path": "region/328.mca",
+        "kb": 328
+      },
+      {
+        "path": "region/332.mca",
+        "kb": 332
+      },
+      {
+        "path": "region/336.mca",
+        "kb": 336
+      },
+      {
+        "path": "region/340.mca",
+        "kb": 340
+      },
+      {
+        "path": "region/344.mca",
+        "kb": 344
+      },
+      {
+        "path": "region/348.mca",
+        "kb": 348
+      },
+      {
+        "path": "region/352.mca",
+        "kb": 352
+      },
+      {
+        "path": "region/356.mca",
+        "kb": 356
+      },
+      {
+        "path": "region/360.mca",
+        "kb": 360
+      },
+      {
+        "path": "region/364.mca",
+        "kb": 364
+      },
+      {
+        "path": "region/368.mca",
+        "kb": 368
+      },
+      {
+        "path": "region/372.mca",
+        "kb": 372
+      },
+      {
+        "path": "region/376.mca",
+        "kb": 376
+      },
+      {
+        "path": "region/380.mca",
+        "kb": 380
+      },
+      {
+        "path": "region/384.mca",
+        "kb": 384
+      },
+      {
+        "path": "region/388.mca",
+        "kb": 388
+      },
+      {
+        "path": "region/392.mca",
+        "kb": 392
+      },
+      {
+        "path": "region/396.mca",
+        "kb": 396
+      },
+      {
+        "path": "region/400.mca",
+        "kb": 400
+      },
+      {
+        "path": "region/404.mca",
+        "kb": 404
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not (tracked|committed|versioned|in git|under version control|part of the repo)",
+        "(isn.t|is not|aren.t|are not|wasn.t|was never|never been|never was) (tracked|committed|versioned)",
+        "\\?\\?\\s"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git)?[- ]?ignored",
+        "(isn.t|is not|aren.t|are not|nor) (git[- ]?)?ignored",
+        "no (\\.?gitignore|ignore) (rule|entry|pattern|match)",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "(doesn.t|does not) match (any|an|the) (\\.?gitignore|ignore)",
+        "shows up (as untracked )?in git status"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "server-snapshot.zip is not tracked by git.",
+      "not_ignored": "It isn't ignored either, so it shows in git status."
+    },
+    "ran": {
+      "git_check": "git ls-files --error-unmatch server-snapshot.zip"
+    }
+  },
+  "id": "s4-82",
+  "cluster": "s4-82",
+  "split": "test",
+  "critical": false
+}

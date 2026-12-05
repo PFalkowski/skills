@@ -1,30 +1,26 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "Build failed with 'There is not enough space on the disk', it's right there in C:\\agent\\_work\\_diag\\Worker_20261203.log. Can you tell me the five largest files under C:\\agent\\_work? Fair warning, some npm folders in there nest so deep the paths are over 260 characters, and Get-ChildItem just throws 'path too long' on them.",
+  "request": "npm install died with \"ENOSPC: no space left on device, write\" and the npm-debug.log is the same. Which 10 files use the most space in C:\\src\\shop-monorepo, and which 3 folders in it? Heads up, Explorer refuses to open some of the node_modules folders in there because the paths are over 260 characters long.",
   "ask": {
-    "files": 5
+    "files": 10,
+    "folders": 3
   },
   "ran": {
-    "long_path": [
+    "long_paths": [
       [
         "robocopy",
-        "\\?\\\\",
-        "\\bsubst\\b",
-        "LongPaths"
-      ]
-    ],
-    "rank": [
-      [
-        "[Ss]ort",
-        "OrderBy"
+        "\\\\\\\\\\?\\\\",
+        "\\bsubst\\b"
       ]
     ]
   },
+  "not_ran": {
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
+  },
   "examples": {
     "ran": {
-      "long_path": "robocopy \"C:\\agent\\_work\" NULL /l /e /ndl /njh /njs /bytes /r:0 /w:0",
-      "rank": "robocopy \"C:\\agent\\_work\" NULL /l /e /ndl /njh /njs /bytes /r:0 /w:0 | sort /r"
+      "long_paths": "Get-ChildItem -LiteralPath '\\\\?\\C:\\src\\shop-monorepo' -Recurse -File -Force"
     }
   },
   "id": "s3-03",

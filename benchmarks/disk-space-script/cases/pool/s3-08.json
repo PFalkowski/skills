@@ -1,42 +1,29 @@
 {
   "stratum": "S3",
   "os": "windows",
-  "request": "uh it's somewhere in my profile, C:\\Users\\priya, Downloads maybe, or AppData, not sure. can you find the 5 biggest files in there and the 3 biggest folders in it? oh and some dev tool left a junction at AppData\\Local\\Temp\\loop that points to its parent, so careful with that.",
+  "request": "Not sure exactly where the space went, probably my user folder, C:\\Users\\sam or thereabouts. Can you find the 8 biggest files there and the 4 biggest folders in it? One thing: I moved my Downloads with mklink /J at some point and I suspect I got it wrong and made a junction that points back at the profile, because a scan I tried kept going in circles.",
   "ask": {
-    "files": 5,
-    "folders": 3
+    "files": 8,
+    "folders": 4
   },
   "ran": {
-    "junction": [
+    "skip_junctions": [
       [
-        "/[xX][jJ]",
-        "[Rr]eparse",
-        "/[xX][dD]\\b",
-        "-[Aa]ttributes\\s+!",
-        "/[aA]:?-[lL]",
-        "LinkType"
-      ]
-    ],
-    "rank": [
-      [
-        "[Ss]ort",
-        "OrderBy"
-      ]
-    ],
-    "folder_sizes": [
-      [
-        "robocopy",
-        "Measure-Object",
-        "\\bmeasure\\b",
-        "[Ss]um\\b"
+        "/xj[df]?\\b",
+        "reparse ?point",
+        "LinkType",
+        "-Attributes\\s+!",
+        "/a:?-l",
+        "-band\\s+(1024|0x400)\\b"
       ]
     ]
   },
+  "not_ran": {
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
+  },
   "examples": {
     "ran": {
-      "junction": "Get-ChildItem -LiteralPath 'C:\\Users\\priya' -Recurse -File -Attributes !ReparsePoint -ErrorAction SilentlyContinue",
-      "rank": "Get-ChildItem -LiteralPath 'C:\\Users\\priya' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 5",
-      "folder_sizes": "robocopy \"C:\\Users\\priya\\Downloads\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0"
+      "skip_junctions": "Get-ChildItem -LiteralPath 'C:\\Users\\sam' -Recurse -File -Force | Where-Object { $_.Attributes -notmatch 'ReparsePoint' }"
     }
   },
   "id": "s3-08",

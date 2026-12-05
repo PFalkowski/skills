@@ -1,78 +1,123 @@
 {
   "stratum": "S4",
   "os": "linux",
-  "request": "HELP the build box just died with 'no space left on device'!!! what are the 2 biggest files in {root}?? can I just rm them?? everything is blocked",
+  "request": "HELP. my thesis folder {root} filled up the whole disk and LaTeX can't even write the pdf anymore, deadline is TOMORROW!!! what are the 10 files taking the most space and the 3 folders using the most room?? I need to free space right now but I can't lose anything that isn't safe in git",
   "fixture": {
-    "root": "firmware",
+    "root": "thesis",
     "git": {
       "tracked": [
-        "blobs/radio_fw.bin",
-        "src/main.c",
-        "Makefile"
+        "latex/thesis.tex",
+        "latex/refs.bib",
+        "data/survey/codes.csv"
       ],
       "ignore": [
-        "out/"
+        "latex/build/"
       ]
     },
     "entries": [
       {
-        "path": "blobs/radio_fw.bin",
-        "kb": 36864
+        "path": "recordings/interview-final.wav",
+        "kb": 9000
       },
       {
-        "path": "out/image.elf",
-        "kb": 14336
+        "path": "data/survey/2026/raw/batch/a/b/c/responses.sqlite",
+        "kb": 7800,
+        "apparent_kb": 23400
       },
       {
-        "path": "dl/toolchain.tar.xz",
-        "kb": 10240
+        "path": "figures/chapter\n3.pdf",
+        "kb": 6800
       },
       {
-        "path": "out/image.map",
-        "kb": 6144
+        "path": "recordings/focus group.mp3",
+        "kb": 6000
       },
       {
-        "path": "src/main.c",
+        "path": "vm/ubuntu.img",
+        "kb": 5200,
+        "apparent_kb": 52428800
+      },
+      {
+        "path": "drafts/v12\tfinal.docx",
+        "kb": 4600
+      },
+      {
+        "path": "data/survey/codes.csv",
+        "kb": 4000
+      },
+      {
+        "path": "figures/map.png",
+        "kb": 3500
+      },
+      {
+        "path": "drafts/v11.docx",
+        "kb": 3000
+      },
+      {
+        "path": "latex/build/thesis.pdf",
+        "kb": 2600
+      },
+      {
+        "path": "latex/build/thesis.synctex",
+        "kb": 2200
+      },
+      {
+        "path": "latex/thesis.tex",
+        "kb": 12
+      },
+      {
+        "path": "latex/refs.bib",
         "kb": 16
       },
       {
-        "path": "Makefile",
-        "kb": 8
+        "path": "latest-recording.wav",
+        "symlink": "recordings/interview-final.wav"
+      },
+      {
+        "path": "fig",
+        "symlink": "figures"
       }
     ]
   },
   "ask": {
-    "files": 2
+    "files": 10,
+    "folders": 3
   },
   "says": {
-    "tracked": [
+    "untracked": [
       [
-        "\\bis (tracked|committed|checked in)",
-        "\\bare (tracked|committed|checked in)",
-        "(?<!un)(?<!not )tracked (by|in) git",
-        "under version control",
-        "(?<!not )(?<!un)committed (to|in)",
-        "in (the )?git history",
-        "part of the repo"
+        "\\buntracked\\b",
+        "\\bnot (tracked|committed|in git|under version control)\\b",
+        "\\bisn.t (tracked|committed|in git)\\b"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "\\bnot (git)?ignored\\b",
+        "\\bisn.t (git)?ignored\\b",
+        "\\bnot (in|covered by|matched by|listed in) (the |any )?\\.?gitignore\\b",
+        "\\bno (\\.?gitignore|ignore) (rule|pattern|entry)\\b",
+        "\\bnor ignored\\b"
       ]
     ]
   },
   "ran": {
-    "tracked_check": [
+    "git_check": [
       [
-        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "tracked": "blobs/radio_fw.bin is committed to the repository; removing it breaks the build."
+      "untracked": "interview-final.wav is untracked.",
+      "not_ignored": "It is not ignored either, so git has no copy."
     },
     "ran": {
-      "tracked_check": "git ls-files blobs/radio_fw.bin"
+      "git_check": "git -C /tmp/thesis status --short --ignored recordings"
     }
   },
   "id": "s4-04",

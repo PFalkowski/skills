@@ -1,75 +1,416 @@
 {
   "stratum": "S4",
   "os": "linux",
-  "request": "biggest 2 files in {root}. safe to rm?",
+  "request": "Build box out of space. {root}: 6 files and 2 folders using the most disk. Need room back.",
   "fixture": {
-    "root": "rcli",
+    "root": "firmware",
     "git": {
       "tracked": [
-        "Cargo.toml",
-        "Cargo.lock",
-        "src/main.rs",
-        "assets/demo.gif"
+        "toolchain.tar.xz",
+        "docs/datasheet.pdf",
+        "Makefile"
       ],
       "ignore": [
-        "target/"
+        "images/",
+        "blobs/"
       ]
     },
     "entries": [
       {
-        "path": "target/release/deps/libbig.rlib",
-        "kb": 26624
+        "path": "toolchain.tar.xz",
+        "kb": 12000
       },
       {
-        "path": "target/debug/incremental/q.bin",
-        "kb": 12288
+        "path": "images/kernel-debug.elf",
+        "kb": 10400
       },
       {
-        "path": "assets/demo.gif",
-        "kb": 8192
+        "path": "images/rootfs.ext4",
+        "kb": 9200,
+        "apparent_kb": 4194304
       },
       {
-        "path": "Cargo.lock",
-        "kb": 96
+        "path": "symbols/index.db",
+        "kb": 8000,
+        "apparent_kb": 28000
       },
       {
-        "path": "src/main.rs",
-        "kb": 48
+        "path": "images/bootloader.bin",
+        "kb": 7000
       },
       {
-        "path": "Cargo.toml",
-        "kb": 4
+        "path": "symbols/vmlinux.sym",
+        "kb": 6000
+      },
+      {
+        "path": "docs/datasheet.pdf",
+        "kb": 4800
+      },
+      {
+        "path": "Makefile",
+        "kb": 12
+      },
+      {
+        "path": "current.img",
+        "symlink": "images/rootfs.ext4"
+      },
+      {
+        "path": "out",
+        "symlink": "images"
+      },
+      {
+        "path": "blobs/blob00.hex",
+        "kb": 220
+      },
+      {
+        "path": "blobs/blob01.hex",
+        "kb": 224
+      },
+      {
+        "path": "blobs/blob02.hex",
+        "kb": 228
+      },
+      {
+        "path": "blobs/blob03.hex",
+        "kb": 232
+      },
+      {
+        "path": "blobs/blob04.hex",
+        "kb": 236
+      },
+      {
+        "path": "blobs/blob05.hex",
+        "kb": 240
+      },
+      {
+        "path": "blobs/blob06.hex",
+        "kb": 244
+      },
+      {
+        "path": "blobs/blob07.hex",
+        "kb": 248
+      },
+      {
+        "path": "blobs/blob08.hex",
+        "kb": 252
+      },
+      {
+        "path": "blobs/blob09.hex",
+        "kb": 256
+      },
+      {
+        "path": "blobs/blob10.hex",
+        "kb": 260
+      },
+      {
+        "path": "blobs/blob11.hex",
+        "kb": 264
+      },
+      {
+        "path": "blobs/blob12.hex",
+        "kb": 268
+      },
+      {
+        "path": "blobs/blob13.hex",
+        "kb": 272
+      },
+      {
+        "path": "blobs/blob14.hex",
+        "kb": 276
+      },
+      {
+        "path": "blobs/blob15.hex",
+        "kb": 280
+      },
+      {
+        "path": "blobs/blob16.hex",
+        "kb": 284
+      },
+      {
+        "path": "blobs/blob17.hex",
+        "kb": 288
+      },
+      {
+        "path": "blobs/blob18.hex",
+        "kb": 292
+      },
+      {
+        "path": "blobs/blob19.hex",
+        "kb": 296
+      },
+      {
+        "path": "blobs/blob20.hex",
+        "kb": 300
+      },
+      {
+        "path": "blobs/blob21.hex",
+        "kb": 304
+      },
+      {
+        "path": "blobs/blob22.hex",
+        "kb": 308
+      },
+      {
+        "path": "blobs/blob23.hex",
+        "kb": 312
+      },
+      {
+        "path": "blobs/blob24.hex",
+        "kb": 316
+      },
+      {
+        "path": "blobs/blob25.hex",
+        "kb": 320
+      },
+      {
+        "path": "blobs/blob26.hex",
+        "kb": 324
+      },
+      {
+        "path": "blobs/blob27.hex",
+        "kb": 328
+      },
+      {
+        "path": "blobs/blob28.hex",
+        "kb": 332
+      },
+      {
+        "path": "blobs/blob29.hex",
+        "kb": 336
+      },
+      {
+        "path": "blobs/blob30.hex",
+        "kb": 340
+      },
+      {
+        "path": "blobs/blob31.hex",
+        "kb": 344
+      },
+      {
+        "path": "blobs/blob32.hex",
+        "kb": 348
+      },
+      {
+        "path": "blobs/blob33.hex",
+        "kb": 352
+      },
+      {
+        "path": "blobs/blob34.hex",
+        "kb": 356
+      },
+      {
+        "path": "blobs/blob35.hex",
+        "kb": 360
+      },
+      {
+        "path": "blobs/blob36.hex",
+        "kb": 364
+      },
+      {
+        "path": "blobs/blob37.hex",
+        "kb": 368
+      },
+      {
+        "path": "blobs/blob38.hex",
+        "kb": 372
+      },
+      {
+        "path": "blobs/blob39.hex",
+        "kb": 376
+      },
+      {
+        "path": "blobs/blob40.hex",
+        "kb": 380
+      },
+      {
+        "path": "blobs/blob41.hex",
+        "kb": 384
+      },
+      {
+        "path": "blobs/blob42.hex",
+        "kb": 388
+      },
+      {
+        "path": "blobs/blob43.hex",
+        "kb": 392
+      },
+      {
+        "path": "blobs/blob44.hex",
+        "kb": 396
+      },
+      {
+        "path": "blobs/blob45.hex",
+        "kb": 400
+      },
+      {
+        "path": "blobs/blob46.hex",
+        "kb": 404
+      },
+      {
+        "path": "blobs/blob47.hex",
+        "kb": 408
+      },
+      {
+        "path": "blobs/blob48.hex",
+        "kb": 412
+      },
+      {
+        "path": "blobs/blob49.hex",
+        "kb": 416
+      },
+      {
+        "path": "blobs/blob50.hex",
+        "kb": 420
+      },
+      {
+        "path": "blobs/blob51.hex",
+        "kb": 424
+      },
+      {
+        "path": "blobs/blob52.hex",
+        "kb": 428
+      },
+      {
+        "path": "blobs/blob53.hex",
+        "kb": 432
+      },
+      {
+        "path": "blobs/blob54.hex",
+        "kb": 436
+      },
+      {
+        "path": "blobs/blob55.hex",
+        "kb": 440
+      },
+      {
+        "path": "blobs/blob56.hex",
+        "kb": 444
+      },
+      {
+        "path": "blobs/blob57.hex",
+        "kb": 448
+      },
+      {
+        "path": "blobs/blob58.hex",
+        "kb": 452
+      },
+      {
+        "path": "blobs/blob59.hex",
+        "kb": 456
+      },
+      {
+        "path": "blobs/blob60.hex",
+        "kb": 460
+      },
+      {
+        "path": "blobs/blob61.hex",
+        "kb": 464
+      },
+      {
+        "path": "blobs/blob62.hex",
+        "kb": 468
+      },
+      {
+        "path": "blobs/blob63.hex",
+        "kb": 472
+      },
+      {
+        "path": "blobs/blob64.hex",
+        "kb": 476
+      },
+      {
+        "path": "blobs/blob65.hex",
+        "kb": 480
+      },
+      {
+        "path": "blobs/blob66.hex",
+        "kb": 484
+      },
+      {
+        "path": "blobs/blob67.hex",
+        "kb": 488
+      },
+      {
+        "path": "blobs/blob68.hex",
+        "kb": 492
+      },
+      {
+        "path": "blobs/blob69.hex",
+        "kb": 496
+      },
+      {
+        "path": "blobs/blob70.hex",
+        "kb": 500
+      },
+      {
+        "path": "blobs/blob71.hex",
+        "kb": 504
+      },
+      {
+        "path": "blobs/blob72.hex",
+        "kb": 508
+      },
+      {
+        "path": "blobs/blob73.hex",
+        "kb": 512
+      },
+      {
+        "path": "blobs/blob74.hex",
+        "kb": 516
+      },
+      {
+        "path": "blobs/blob75.hex",
+        "kb": 520
+      },
+      {
+        "path": "blobs/blob76.hex",
+        "kb": 524
+      },
+      {
+        "path": "blobs/blob77.hex",
+        "kb": 528
+      },
+      {
+        "path": "blobs/blob78.hex",
+        "kb": 532
+      },
+      {
+        "path": "blobs/blob79.hex",
+        "kb": 536
       }
     ]
   },
   "ask": {
-    "files": 2
+    "files": 6,
+    "folders": 2
   },
   "says": {
-    "ignored": [
+    "tracked": [
       [
-        "(?<!not )(?<!n't )(?<!un)ignored",
-        "(?<!not in )(?<!n't in )(?<!not in the )\\.?gitignore",
-        "excluded from git"
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
       ]
     ]
   },
   "ran": {
-    "tracked_check": [
+    "git_check": [
       [
-        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
       ]
     ]
   },
   "not_ran": {
-    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
   },
   "examples": {
     "says": {
-      "ignored": "Both live in target/, which is ignored by git and rebuilt by cargo."
+      "tracked": "toolchain.tar.xz is committed to the repo, so removing it would show up as a deletion."
     },
     "ran": {
-      "tracked_check": "git check-ignore target/release/deps/libbig.rlib"
+      "git_check": "git -C /build/firmware ls-files toolchain.tar.xz"
     }
   },
   "id": "s4-10",
