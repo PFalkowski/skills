@@ -432,7 +432,7 @@ test('remote with private: true stops when the fetch after the switch fails', as
     'if [ "$n" -ge 3 ]; then echo "test transport: connection $n refused" >&2; exit 1; fi',
     'exec sh -c "$2"',
   ].join('\n'));
-  const state = () => ({ settings: readFile(path.join(dir, 'palace.json')), head: headOf(box.env, dir) });
+  const state = () => ({ settings: readFile(path.join(dir, 'palace.json')), head: headOf(box.env, dir), origin: recordedOf(box.env, dir) });
   const before = state();
   const env = { ...box.env, GIT_SSH_COMMAND: serveTwice };
   const stderr = failed(await cli(env, ['remote', '--palace', dir], { url: `ssh://example.invalid${remote}`, private: true }), 'remote');

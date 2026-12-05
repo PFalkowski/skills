@@ -724,17 +724,24 @@ function open(ctx) {
         git.checkRemote(env, existing, input.url, gitTimeout(ctx, true));
         if (!existing) git.init(env, dir);
         else if (input.url !== origin) git.dropTracking(env, dir);
+        const previous = origin;
         recordOrigin(env, palace, input.url);
         origin = input.url;
-        const pulled = pull(store, dir, false, true);
-        if (pulled && input.private === true) throw new PalaceError(pulled);
-        if (input.private === true) {
-          settings = withCheck({ ...settings, privateRemote: input.url }, keys);
-          writeSettings(dir, settings);
+        try {
+          const pulled = pull(store, dir, false, true);
+          if (pulled && input.private === true) throw new PalaceError(pulled);
+          if (input.private === true) {
+            settings = withCheck({ ...settings, privateRemote: input.url }, keys);
+            writeSettings(dir, settings);
+          }
+          git.commit(env, dir);
+          const why = pushed(dir, true);
+          return { remote: input.url, synced: !why, warnings: [pulled, why && notSynced(why)] };
+        } catch (err) {
+          origin = previous;
+          recordOrigin(env, palace, previous);
+          throw err;
         }
-        git.commit(env, dir);
-        const why = pushed(dir, true);
-        return { remote: input.url, synced: !why, warnings: [pulled, why && notSynced(why)] };
       }, { pulls: false });
     },
     check() {
