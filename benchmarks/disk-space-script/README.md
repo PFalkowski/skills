@@ -232,6 +232,28 @@ Raw transcripts and grades are under `~/.agent-state/skills/benchmark-skill/disk
   Sonnet: 6 of 6 and 6 of 6. For opus the target is met: `a` below 0.90 by more than the margin
   and above 0.10, the control below `a` by more than the margin. For sonnet it is missed. Rung 1 is
   therefore the messy-tree population; sonnet's verdict will probably be at the ceiling.
+- **Pilot summary and calibration decision** (2026-12-05; pilots 2, 3 and 5 pooled, all 24 dev cases run with the
+  control and `a`, 2 trials, on both production models; raw rows and transcripts in the state folder named above).
+  - Ordinary dev cases (pilot 2, 12 clusters): opus `a` 12, control 10; sonnet `a` 12, control 9. The control fails
+    only cautions and one Windows plan.
+  - Messy dev cases (pilots 3 and 5, 12 distinct clusters): opus `a` 10 of 12, control 11 of 12; sonnet `a` 12, control 12.
+  - Transcripts read: the opus `a` failures (for example a macOS tree with a 2 GiB sparse `Docker.raw`) are real. `a`
+    ranked by length in the JSON and only warned in prose that the file uses little space; it also used `du -b`.
+    The control fails the same way, so the skill text `a` does not help there.
+  - **Decision: NOT calibrated.** Opus `a` is below the ceiling (0.83 on messy cases), but (1) the control is not
+    below `a` by more than the margin on the messy cases (it is above, 11 against 10), so the sensitivity gate fails
+    for the population of rung 1; the control is below `a` only on the caution and Windows strata (about 0.17 on
+    ordinary dev cases), which are 30 of the 72 test cases at most; (2) sonnet is at the ceiling (`a` 24 of 24 on
+    ordinary and messy cases); (3) `a` fails only on the sparse-plus-odd-name cases, so on the whole 72-cluster mix its
+    expected rate is about 0.85 to 0.9 on opus. The claimed gain of 0.30 would need `a` to fail 22 of 72
+    clusters (rate 0.69 or less) to leave room. The pilots do not show that headroom.
+  - **Sizing.** `score.py size`, margin 0.10, alpha 0.05, paired interval: effect 0.30 needs 54 clusters (17 wins, no
+    loss) or 72 (22 wins, one loss); 0.25 needs 77 (no loss) or 97 (one loss); 0.20 needs 136 (no loss) or 191 (one
+    loss); 0.15 needs 361. At the 0.15 to 0.20 effect the pilots allow, the frozen 72 clusters cannot reach
+    IMPROVEMENT; the verdict would be INCONCLUSIVE.
+  - **Cost of the full scored run** (control, `a`, `original`, `b` on 72 test and 5 gate cases, 2 trials, 2 models): 1232
+    sessions. Pilot means per session: opus 17.7k input and 1.3k output tokens, 0.048 US dollars; sonnet 17.7k and 1.3k,
+    0.025. Estimate about 23 million tokens and 45 to 50 US dollars.
 - One dev request was reworded after pilot 5 so that a sparse file's request asks about space used.
 
 ## Authoring record
