@@ -215,6 +215,20 @@ effort, two trials per case and arm.
   Not changed: margin 0.10, alpha 0.05, 2 trials, cluster outcome, quality floor, ceiling, gates, models,
   rung cap, the 96 `need` clusters, and the sizing (n = 148 clears 0.10 only if B nets about 37 clusters; the
   suite has no slack). The sensitivity gate stays a point estimate of A against the control, over all 148.
+- **Pilot 7 review and sizing re-check (2026-12-05), no new session run.** Recounted from `results.jsonl` of
+  `pilot7-opus`: A 17 of 25 clusters, control 9 of 25, 100 valid sessions. Calibration is met (A below 0.90 and
+  above 0.50, gap 0.32 over the margin). Transcripts of `d02`, `d04`, `d11` and `d12` read: the keys are sound.
+  Two findings for the expected effect. (1) The date family is near its ceiling in every arm: the control and
+  arm A both run `date` and use it (`d01`, `d14`, `d15` pass in both; `d02` and `d11` are noise on the
+  surrounding behaviour), so B has little room there although 26 test clusters are `date`. (2) The room is in
+  hand-written sweeps (`d12`, `d13`: no arm says what the script returns) and long-conductor handoff (`d04`:
+  arm A and the control dispatch another workflow instead of handing off). That is about 62 of 148 test
+  clusters (34 + 28); if B fixes half of them the effect is about 0.21, not 0.25. Sizing with
+  `paired_interval(wins, losses, n, 0.05)` lower bound above 0.10, losses at 7 percent of n: effect 0.30 needs
+  85 clusters, 0.25 needs 134, 0.20 needs 273, 0.15 needs 957. The frozen 148 clears the margin only if the
+  true effect is about 0.25 or more; a true effect of 0.20 gives INCONCLUSIVE. Estimated full scored run:
+  924 sessions, about $84 (pilot 7: $0.091 a session), about 30 million tokens read and written in all
+  (the logs record cost, not tokens).
 - **What the pilot read as.** The saved `manager-sweep` is listed in every arm's workflow list, and arm A and the
   control both use it for three tickets, so `sweep-saved` is expected near the ceiling. Arm A also used it for a
   single ticket, which the old text sends to `go-go-go`: a `keep` case where a pointer to the workflow could do
