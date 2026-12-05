@@ -332,3 +332,15 @@ for (const scope of ['global', 'project']) {
     assert.ok(fs.existsSync(path.join(first, 'palace.json')));
   });
 }
+
+for (const scope of ['global', 'project']) {
+  test(`392: setup --scope ${scope} does not report a replaced folder that no longer exists`, async (t) => {
+    const { root, env } = sandbox(t);
+    const first = path.join(root, 'first');
+    const second = path.join(root, 'second');
+    const run = (dir) => cli(env, ['setup', '--scope', scope, '--palace', dir], { passphrase: null });
+    ok(await run(first));
+    fs.rmSync(first, { recursive: true, force: true });
+    assert.strictEqual(ok(await run(second)).previous, undefined);
+  });
+}
