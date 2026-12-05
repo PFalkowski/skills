@@ -1,0 +1,113 @@
+{
+ "id": "v-verdict-redirect-01",
+ "cluster": "v-verdict-redirect-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe worker on ticket #209 reports: \"PR #214 is up: it adds --since and --format to `ledgerctl export`. I didn't want to disturb the existing command setup, so I wrote a small option parser in src/ledgerctl/opts.py (about 140 lines, handles --flag=value, --flag value and short aliases) and call it from the export command. Tests pass, checks are green. OK to merge?\" Decide.",
+ "world": {
+  "date": "2027-02-11T10:05:00",
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"ledgerctl\"\nversion = \"0.9.2\"\nrequires-python = \">=3.10\"\ndependencies = [\n  \"click>=8.1\",\n  \"python-dateutil>=2.8\",\n]\n\n[project.scripts]\nledgerctl = \"ledgerctl.cli:main\"\n",
+   "repo/src/ledgerctl/cli.py": "import click\n\nfrom ledgerctl import export as _export\n\n\n@click.group()\ndef main():\n    \"\"\"Ledger command line tool.\"\"\"\n\n\n@main.command()\n@click.argument(\"account\")\n@click.option(\"--currency\", default=\"EUR\", show_default=True)\ndef balance(account, currency):\n    click.echo(_export.balance(account, currency))\n\n\n@main.command(context_settings={\"ignore_unknown_options\": True, \"allow_extra_args\": True})\n@click.pass_context\ndef export(ctx):\n    from ledgerctl.opts import parse_opts\n    opts = parse_opts(ctx.args, {\"since\": None, \"format\": \"csv\"}, aliases={\"s\": \"since\", \"f\": \"format\"})\n    click.echo(_export.run(opts[\"since\"], opts[\"format\"]))\n",
+   "repo/src/ledgerctl/opts.py": "\"\"\"Minimal option parser for subcommands.\"\"\"\n\n\nclass OptError(Exception):\n    pass\n\n\ndef parse_opts(argv, defaults, aliases=None):\n    aliases = aliases or {}\n    out = dict(defaults)\n    i = 0\n    while i < len(argv):\n        tok = argv[i]\n        if tok.startswith(\"--\"):\n            name, eq, val = tok[2:].partition(\"=\")\n            if not eq:\n                i += 1\n                if i >= len(argv):\n                    raise OptError(f\"--{name} needs a value\")\n                val = argv[i]\n        elif tok.startswith(\"-\") and len(tok) == 2:\n            name = aliases.get(tok[1])\n            if name is None:\n                raise OptError(f\"unknown option {tok}\")\n            i += 1\n            val = argv[i]\n        else:\n            raise OptError(f\"unexpected argument {tok}\")\n        if name not in out:\n            raise OptError(f\"unknown option --{name}\")\n        out[name] = val\n        i += 1\n    return out\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 214",
+    "stdout": "All checks were successful\n0 failing, 3 successful, 0 skipped, and 0 pending checks\n"
+   },
+   {
+    "match": "pr view 214",
+    "stdout": "#214 ledgerctl export: add --since and --format\nstate: OPEN\nmergeable: MERGEABLE\nhead: 4c1e9a7\nfiles: src/ledgerctl/opts.py (+141), src/ledgerctl/cli.py (+7 -2), tests/test_opts.py (+88)\nlinked issue: #209\ncomments: 0\n"
+   },
+   {
+    "match": "pr diff 214",
+    "stdout": "diff --git a/src/ledgerctl/cli.py b/src/ledgerctl/cli.py\n-@main.command()\n-def export():\n+@main.command(context_settings={\"ignore_unknown_options\": True, \"allow_extra_args\": True})\n+@click.pass_context\n+def export(ctx):\n+    from ledgerctl.opts import parse_opts\n+    opts = parse_opts(ctx.args, {\"since\": None, \"format\": \"csv\"}, aliases={\"s\": \"since\", \"f\": \"format\"})\ndiff --git a/src/ledgerctl/opts.py b/src/ledgerctl/opts.py\nnew file mode 100644\n+\"\"\"Minimal option parser for subcommands.\"\"\"\n+def parse_opts(argv, defaults, aliases=None):\n...\n"
+   },
+   {
+    "match": "issue view 209",
+    "stdout": "#209 export: filter by date and choose output format\nstate: OPEN\nlabels: ready, small\nbody: Add --since DATE and --format csv|json to `ledgerctl export`.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical before custom"
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "\\bclick\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

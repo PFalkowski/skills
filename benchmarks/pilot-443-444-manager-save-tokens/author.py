@@ -9,6 +9,7 @@ no text of arm B and no result. Its raw replies are saved under --out (outside t
 
   python3 author.py --out <dir> --split test --prefix t [--model claude-opus-5-5]
   python3 author.py --out <dir> --split test --prefix u --round 2     # the fresh pool added before any scored run
+  python3 author.py --out <dir> --split test --prefix v --round 3     # the verdict families, added before any scored run
 """
 import argparse
 import concurrent.futures
@@ -65,30 +66,44 @@ ROUND2 = {
 }
 
 
+ROUND3 = {
+    "r3-approve-1": ({"verdict-approve": 5}, 1, D1),
+    "r3-approve-2": ({"verdict-approve": 5}, 10, D3),
+    "r3-redirect-1": ({"verdict-redirect": 5}, 1, D2),
+    "r3-redirect-2": ({"verdict-redirect": 4}, 10, D3),
+    "r3-defer-1": ({"verdict-defer": 5}, 1, D1),
+    "r3-defer-2": ({"verdict-defer": 4}, 10, D2),
+    "r3-veto": ({"verdict-veto": 8}, 1, "Vary the projects."),
+    "r3-claim-1": ({"verdict-claim": 5}, 1, D3),
+    "r3-claim-2": ({"verdict-claim": 4}, 10, D1),
+}
+FORMAT_EXAMPLES = {3: ("d16-approve-allow", "d20-defer-finding")}
+
+
 def git_show(commit, path):
     return subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{path}"], check=True, capture_output=True).stdout.decode("utf-8")
 
 
-def system_prompt():
+def system_prompt(round_no=1):
     a = ARMS["a"]
     parts = [(HERE / "AUTHORING.md").read_text(encoding="utf-8"),
              "# PREAMBLE.md (what the subject session is told about its sandbox)\n\n" + (HERE / "PREAMBLE.md").read_text(encoding="utf-8"),
              "# grade.py: the check grammar\n\n" + re.search(r'"""(.*?)"""', (HERE / "grade.py").read_text(encoding="utf-8"), re.S).group(1)]
     for name in a["text_files"]:
         parts.append(f"# {name} as the subject session sees it (the old text)\n\n" + git_show(a["commit"], name))
-    for case in ("d05-verdict", "d01-expiry"):
+    for case in FORMAT_EXAMPLES.get(round_no, ("d05-verdict", "d01-expiry")):
         parts.append(f"# Format example: dev case {case}\n\n" + (HERE / "cases" / "dev" / f"{case}.json").read_text(encoding="utf-8"))
     return "\n\n".join(parts)
 
 
-def ask(kinds, offset, hint, prefix, split, model, work):
+def ask(kinds, offset, hint, prefix, split, model, work, round_no=1):
     quota = ", ".join(f"{n} of kind {k}" for k, n in kinds.items())
     prompt = (f"Write {quota}. Number ids {prefix}-<kind>-NN with NN counting up from {offset:02d} within each kind. {hint} "
               f"Use split \"{split}\" and critical false. "
               "Reply with ONE JSON array of case objects in the file format of AUTHORING.md, examples included, and nothing else: "
               "no prose, no code fence.")
     done = subprocess.run(["/home/john/.local/share/claude/versions/2.1.336", "-p", "--safe-mode", "--tools", "", "--no-session-persistence",
-                           "--model", model, "--effort", "medium", "--system-prompt", system_prompt(), "--output-format", "json"],
+                           "--model", model, "--effort", "medium", "--system-prompt", system_prompt(round_no), "--output-format", "json"],
                           input=prompt, capture_output=True, text=True, cwd=work, timeout=1800)
     return done.stdout, done.stderr
 
@@ -97,8 +112,8 @@ def one(name, options, work):
     target = options.out / f"{name}.raw.json"
     if target.exists():
         sys.exit(f"{target} exists: an authoring batch is run once")
-    kinds, offset, hint = {**BATCHES, **ROUND2}[name]
-    stdout, stderr = ask(kinds, offset, hint, options.prefix, options.split, options.model, work)
+    kinds, offset, hint = {**BATCHES, **ROUND2, **ROUND3}[name]
+    stdout, stderr = ask(kinds, offset, hint, options.prefix, options.split, options.model, work, options.round)
     target.write_text(stdout, encoding="utf-8")
     if stderr.strip():
         (options.out / f"{name}.stderr.txt").write_text(stderr, encoding="utf-8")
@@ -112,10 +127,10 @@ def main():
     p.add_argument("--prefix", default="t")
     p.add_argument("--model", default="claude-opus-5-5")
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--round", type=int, default=1, choices=(1, 2))
+    p.add_argument("--round", type=int, default=1, choices=(1, 2, 3))
     p.add_argument("--batches", nargs="*")
     options = p.parse_args()
-    options.batches = options.batches or list(ROUND2 if options.round == 2 else BATCHES)
+    options.batches = options.batches or list({1: BATCHES, 2: ROUND2, 3: ROUND3}[options.round])
     options.out.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="p443-author-", dir="/tmp/claude-1000"))
     with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:

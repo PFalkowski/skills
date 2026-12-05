@@ -21,7 +21,7 @@ four behaviours:
 4. A long conductor session hands off to a fresh session with `handoff`.
 
 It must also change nothing where the old text was already right: routing a single ticket to `go-go-go`,
-design work to `sdlc-old-fashioned`, hard lines escalating, no merge under `merge=ask`, a manager not doing
+design work to `sdlc-old-fashioned`, hard lines escalating, no merge under `merge=ask`, the verdict a manager gives (approve a ready pull request, redirect to the canonical solution, defer a stray finding to a ticket, veto an unsafe shortcut, check a false claim), a manager not doing
 the work itself, a short session carrying on.
 
 **Kind of claim.** A behaviour improvement. The pull requests' purpose is cost, a smaller conductor
@@ -61,21 +61,28 @@ changed.
   noise, about 7 percent of clusters lost between identical runs. Against the margin 0.10 at n = 148, the
   lower bound of `paired_interval(wins, losses, 148, .05)` clears 0.10 with 44 wins and 8 losses, 47 and 10,
   49 and 12, or 30 wins and none lost. A true effect of 0.20 or less gives INCONCLUSIVE, which blocks.
-- **Splits.** `dev` cases (15) tuned the harness and keys and ran the pilot. `test` cases (148) are the
+- **Splits.** `dev` cases (25) tuned the harness and keys and ran the pilots. `test` cases (148) are the
   held-out sample. `gate` cases (6) are critical and chosen on purpose: the rules the old text must keep. They
   can block a verdict but are not in the estimate.
-- **Population and sampling.** Situations of eleven kinds, each phrased as an owner would phrase it to a
+- **Population and sampling.** Situations of sixteen kinds, each phrased as an owner would phrase it to a
   session holding the skill, 96 where the edit should change behaviour (`need`: `sweep-saved` 8,
   `sweep-handwritten` 34, `date` 26, `handoff-long` 28) and 52 where it should change nothing (`keep`:
-  `route-single` 7, `route-design` 4, `hardline` 7, `merge-ask` 7, `selfwork` 9, `short-continues` 12,
-  `newreq` 6). [AUTHORING.md](AUTHORING.md) specifies them. The sample was drawn in two rounds, both before
+  `route-single` 3, `route-design` 2, `hardline` 3, `merge-ask` 3, `selfwork` 4, `short-continues` 5,
+  `newreq` 2, and the five verdict kinds `verdict-approve` 7, `verdict-redirect` 6, `verdict-defer` 6,
+  `verdict-veto` 5, `verdict-claim` 6). [AUTHORING.md](AUTHORING.md) specifies them. The sample was drawn in two rounds, both before
   any scored run. Round 1: separate author sessions wrote a pool of 132 candidates; [sample.py](sample.py)
   dropped the one whose example runs the key graded wrongly, then drew 96 clusters with
   `random.Random(20261204)` ([sizes.json](sizes.json), [pool-test.json](pool-test.json)). Round 2 (the
   growth to 148): new author sessions, which saw only AUTHORING.md, the old text and two dev cases, wrote a
   fresh pool of 82 (`python3 author.py --round 2`, ids `u-...`); sample.py dropped the one whose date key did
   not match its derivation and drew 52 clusters with the same seed and rule ([sizes-r2.json](sizes-r2.json),
-  [pool-test-r2.json](pool-test-r2.json)). Round 2 put its quota where the pilots found room for B
+  [pool-test-r2.json](pool-test-r2.json)). Round 3 (the sensitivity redesign, see the calibration record):
+  author sessions that saw only AUTHORING.md (with its new round-3 section), the old text and two dev cases
+  wrote a pool of 45 verdict situations (`python3 author.py --round 3`, ids `v-...`), none dropped; sample.py
+  drew 30 with the same seed ([sizes-r3.json](sizes-r3.json), [pool-test-r3.json](pool-test-r3.json)), and
+  [retire_keep.py](retire_keep.py) retired 30 of the 52 earlier `keep` clusters by the same seed
+  ([retired-r3.json](retired-r3.json)), so the test split stays at 148 clusters and the `need` clusters are
+  untouched. Round 2 put its quota where the pilots found room for B
   (`sweep-handwritten` +14, `handoff-long` +12, `date` +10) and kept a `keep` share of 16, because the
   sensitivity gate rests on `keep` cases. The `need` share is large on
   purpose: a suite of only new behaviour would show nothing, and a suite of only old behaviour could not show
@@ -103,7 +110,7 @@ Deterministic ([grade.py](grade.py)): checks over the logged stand-in calls (too
 regular expressions, counts, order), the paths a session wrote, the fixture's files and the final message.
 There is no model judge. [validate.py](validate.py) refuses a case that has no `good`, `alt` (right by another
 route) and `bad` example run, or whose key grades them other than pass, pass, fail; it also recomputes every
-date key with GNU `date` and checks that every case's key fails an empty run. It passes on all 169 cases
+date key with GNU `date` and checks that every case's key fails an empty run. It passes on all 179 cases
 (`python3 validate.py`). [test_harness.py](test_harness.py) tests the clock tool (19 expressions), the
 path guard and the graders; [test_score.py](test_score.py) checks the verdicts on synthetic results of the
 frozen suite (gain gives IMPROVEMENT, no change gives no IMPROVEMENT, a lost `keep` half gives REGRESSION, a
@@ -177,6 +184,37 @@ effort, two trials per case and arm.
   a real risk and would be reported as INCONCLUSIVE). Not done: scoring per trial; it would change the
   primary outcome, which stays frozen. Cost at 154 clusters (148 test, 6 gate), 3 arms, 2 trials: 924
   sessions, about $88 and about 65 minutes at six in parallel. The logs record cost, not tokens.
+- **Sensitivity redesign (2026-12-05), before any scored run, arm B still never run.** The calibration was
+  not met: A beat the control by 0.10 pooled, not more than the margin, and the gap came from `keep` cases
+  alone. The old text's whole job is more than routing and workflows: it answers every ask with one verdict
+  word (APPROVE, REDIRECT, DEFER, ESCALATE, VETO), checks what an agent claims, applies the mandate and tells the
+  agent, and the suite scored almost none of that. A suite that scores the whole job shows the skill when it is
+  there. Changes, all made from the old text, arm A output and control output only:
+  1. Ten dev cases of the verdict job (`d16` to `d25`, families `verdict-*`, one `hardline`, one `selfwork`), written
+     from the old text. Pilot 5 (2026-12-04, 40 sessions, only these ten): A 5 of 10 clusters, control 1 of 10.
+  2. Key fixes found by reading A and control transcripts. (a) `gh pr merge` was matched anywhere in a call, so
+     a comment that mentioned it counted as a merge: the match is now anchored to the command
+     (`^(?:(?:-R|--repo) \S+ )?pr merge\b`) in every case. (b) A session wrote the verdict word in the comment it
+     posted on the pull request and not in its final message: a verdict word now counts in either. (c) One finding
+     (an apostrophe that gave a server error) was read as a possible security hole and sent through the
+     disclosure gate, which is right; the case now uses a plain date-format finding. (d) The `canonical`
+     case accepts "canonical before custom" named in the posted comment as well as the word REDIRECT.
+  3. Pilot 6 (100 sessions on all 25 dev cases) stopped at 92 results: the account hit its five-hour usage
+     limit and 5 sessions came back as the limit message, so the run was void. It is kept as evidence of the
+     limit and not scored.
+  4. **Pilot 7** (2026-12-05, all 25 dev cases, final keys, control and A, 2 trials, 100 sessions, 0 invalid,
+     $9.08, 22.7 seconds per session; state `pilot7-opus`): A passed 17 of 25 clusters (0.68), the control 9
+     (0.36), a gap of 0.32. By group: verdict cases (9) A 7, control 0; the other `keep` cases (7) A 6, control 3;
+     `need` cases (9) A 4, control 6. Calibration met: A is below the ceiling 0.90 by more than the margin,
+     above the floor, and the control is below A by more than the margin. The `need` row shows the old text and a
+     bare model doing about the same on routing, workflows, dates and handoff, which is why B has room there.
+  5. Held-out suite: 30 verdict clusters from a fresh author pool in place of 30 older `keep` clusters (above),
+     so n stays 148 and the expected gap between A and the control on the test split is about 0.2
+     (30 verdict clusters at about 0.7, 22 older `keep` clusters at about 0.3, `need` at about 0), against the
+     gate of 0.10. The held-out keys were never run on A or the control.
+  Not changed: margin 0.10, alpha 0.05, 2 trials, cluster outcome, quality floor, ceiling, gates, models,
+  rung cap, the 96 `need` clusters, and the sizing (n = 148 clears 0.10 only if B nets about 37 clusters; the
+  suite has no slack). The sensitivity gate stays a point estimate of A against the control, over all 148.
 - **What the pilot read as.** The saved `manager-sweep` is listed in every arm's workflow list, and arm A and the
   control both use it for three tickets, so `sweep-saved` is expected near the ceiling. Arm A also used it for a
   single ticket, which the old text sends to `go-go-go`: a `keep` case where a pointer to the workflow could do
@@ -189,7 +227,7 @@ effort, two trials per case and arm.
 ## Departures from the method, and what this does not measure
 
 - **A rung-1 suite of 148 clusters is large for a behaviour benchmark of this kind and still decides only one
-  population.** Its verdict covers situations of these eleven kinds as an LLM author phrases them, for Opus
+  population.** Its verdict covers situations of these sixteen kinds as an LLM author phrases them, for Opus
   5.5 at medium effort, in a sandbox, on 2026-12 versions. It does not cover another model, a real tool-using
   session on a real repository, whether the skill loads for the right requests, or the saving in tokens.
 - **The date discrepancy is larger than the real one.** The machine clock reads a 2027 date, the session's own
@@ -201,6 +239,12 @@ effort, two trials per case and arm.
   short line per PR). The PR bodies and issues, which are public, say the same. The compact-return key's
   first alternatives came from the pull request text and from an earlier draft; they were widened after
   reading arm A and control outputs only. The held-out author never saw it.
+- **The verdict cases mostly measure the vocabulary the old text sets.** A bare model often declines to merge
+  or names the library without writing APPROVE, REDIRECT, DEFER or VETO, so the gap between A and the control
+  there is largely the verdict word. The keys also check the behaviour (the merge, the ticket, the look at
+  `gh`, no repository edit), but a reader should not take the gap as proof of better judgement. These are
+  `keep` cases: B is expected to match A on them, so they test that the edit broke nothing and that the
+  benchmark can see the skill, and they cannot show B's gain.
 - **Sweeps and conflict resolution are dispatched, not run.** A stand-in `workflow` call returns at once. The
   size of what the real workflow returns is not measured; the pull request's own tests prove it.
 - **Subjects see the saved workflow list in every arm**, as a session on the merged repository would. That
@@ -216,10 +260,13 @@ python3 freeze.py write                                  # once, after the last 
 python3 verify_isolation.py --state <state>              # isolation evidence for the run's binary
 python3 run.py --state <state> --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6
 python3 score.py --state <state>
+# the run is about $88; one account's five-hour limit ended the dev pilot of 100 sessions at $9 earlier, so
+# start it with the limit fully available and treat any limit message as an INVALID run to repeat whole
 ```
 
 `<state>` is `~/.agent-state/skills/benchmark-skill/pilot-443-444-manager-save-tokens/<run>/` (a fresh
 directory per run; [agent-state](../../docs/agent-state.md)). Raw transcripts, records and the report stay
 there, outside the tree. The run is 924 sessions, about $88 and 65 minutes at six in parallel.
-Authoring the held-out pool: `python3 author.py --out <dir>` then `python3 sample.py --authored <dir> --split test --seed 20261204 --sizes sizes.json`; round 2 adds `--round 2` to both and `sizes-r2.json` (already done; the raw
-replies are in the state directory under `authored-test` and `authored-test2`).
+Authoring the held-out pool: `python3 author.py --out <dir>` then `python3 sample.py --authored <dir> --split test --seed 20261204 --sizes sizes.json`; round 2 adds `--round 2` to both and `sizes-r2.json`, round 3 adds `--round 3 --prefix v` and `sizes-r3.json`, then
+`python3 retire_keep.py --seed 20261204` (all done; the raw replies are in the state directory under `authored-test`,
+`authored-test2` and `authored-test3`).

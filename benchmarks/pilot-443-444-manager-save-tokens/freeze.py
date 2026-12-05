@@ -4,7 +4,7 @@
   python3 freeze.py write    # after the last edit, before the first scored run
   python3 freeze.py check    # run.py calls this for any run that includes the test or gate split
 Frozen: arms.json, plan.json, PREAMBLE.md, AUTHORING.md, compact.txt, grade.py, run.py, score.py,
-validate.py, harness/*, cases/{test,gate}/*, examples/{test,gate}.json, pool-test.json, pool-test-r2.json.
+validate.py, harness/*, cases/{test,gate}/*, examples/{test,gate}.json, pool-test.json, pool-test-r2.json, pool-test-r3.json, retired-r3.json, sizes-r3.json.
 """
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = ["arms.json", "plan.json", "PREAMBLE.md", "AUTHORING.md", "compact.txt", "grade.py", "run.py", "score.py", "validate.py",
-         "pool-test.json", "pool-test-r2.json", "examples/test.json", "examples/gate.json"]
+         "pool-test.json", "pool-test-r2.json", "pool-test-r3.json", "retired-r3.json", "sizes-r3.json", "examples/test.json", "examples/gate.json"]
 GLOBS = ["harness/*", "cases/test/*.json", "cases/gate/*.json"]
 
 

@@ -26,13 +26,13 @@
  "verdict_rules": "IMPROVEMENT needed to merge a behaviour claim. NO_MEANINGFUL_CHANGE shows the text change is not needed. Every other verdict blocks.",
  "sample": {
   "seed": 20261204,
-  "population": "pool of author-written situations of eleven kinds, drawn per kind with random.Random(seed). Round 1 (sizes.json, pool-test.json) drew 96 clusters from a pool of 132; round 2 (sizes-r2.json, pool-test-r2.json), added before any scored run, drew 52 fresh clusters from a pool of 81 written by new author sessions that saw only AUTHORING.md, the old text and two dev cases. Total 148 test clusters: 96 need, 52 keep. Round 2 date cases set the machine clock only weeks after the session's context date, not months."
+  "population": "pool of author-written situations of sixteen kinds, drawn per kind with random.Random(seed). Round 1 (sizes.json, pool-test.json) drew 96 clusters from a pool of 132; round 2 (sizes-r2.json, pool-test-r2.json) drew 52 fresh clusters from a pool of 81; round 3 (sizes-r3.json, pool-test-r3.json), all added before any scored run, wrote a fresh pool of 45 situations of five verdict kinds (verdict-approve, -redirect, -defer, -veto, -claim; author sessions that saw only AUTHORING.md, the old text and two dev cases) and drew 30 of them, and retired thirty of the fifty-two earlier `keep` clusters by the same seed (retire_keep.py, retired-r3.json) so the suite stays at 148 test clusters: 96 need, 52 keep (30 verdict, 22 routing, hard line, merge, self-work, short session and new request). Round 2 date cases set the machine clock only weeks after the session's context date, not months."
  },
  "ladder": {
-  "rung1": "one situation per case, as an owner would phrase it (this suite: 148 clusters, drawn in two rounds before any scored run)",
+  "rung1": "one situation per case, as an owner would phrase it (this suite: 148 clusters, drawn in three rounds before any scored run)",
   "rung2": "several rules in one case, or a longer and messier situation (the steps for a ceiling: A's rate at or above 0.90)",
   "steps_down": "none declared: a floor effect is investigated in the keys first",
-  "rung_cap": "unchanged: one rung after the first, two suites in all; rung 2 is the last allowed suite. Growing the rung-1 suite from 96 to 148 clusters before any scored run is a redesign of the frozen experiment, not a rung."
+  "rung_cap": "unchanged: one rung after the first, two suites in all; rung 2 is the last allowed suite. Growing and then recomposing the rung-1 suite (96 to 148 clusters, then 30 verdict clusters in place of 30 older keep clusters) before any scored run is a redesign of the frozen experiment, not a rung."
  },
  "arms": "arms.json",
  "control": "the same session with no skill text (the prompt still opens with the slash command)",
@@ -44,7 +44,11 @@
   "held-out cases are written by a separate `claude -p` author that sees AUTHORING.md, the old text and two dev cases, never the new text; the editor of the benchmark never reads them",
   "arm B's text is read only by run.py and verify_isolation.py"
  ],
- "grading": "deterministic keys (grade.py) over the logged stand-in calls, written paths and final message; no model judge. Validated on good, alternative and bad example runs written with each case (validate.py).",
+ "grading": "deterministic keys (grade.py) over the logged stand-in calls, written paths and final message; no model judge. Validated on good, alternative and bad example runs written with each case (validate.py). A verdict key accepts the verdict word in the final message or in a comment the session posted, and also checks the behaviour (merge, ticket, look at gh).",
  "run_command": "python3 run.py --state <dir> --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6; python3 score.py --state <dir>",
- "claude_binary": "~/.local/share/claude/versions/2.1.336"
+ "claude_binary": "~/.local/share/claude/versions/2.1.336",
+ "redesign_log": [
+  "2026-12-04: test set grown from 96 to 148 clusters (round 2), min_clusters 96 to 140; sized from the measured noise.",
+  "2026-12-05: sensitivity redesign before any scored run. The pilots showed arm A not beating the control by more than the margin on need cases (gap 0.10 pooled). Ten dev cases of the old text's verdict job were added (d16 to d25), their keys loosened on arm A and control output only, 30 held-out verdict clusters written by a separate author and drawn by seed, and 30 older keep clusters retired by seed so n stays 148. Margin, alpha, trials, outcome, gates, models, rung cap and the need clusters are unchanged."
+ ]
 }

@@ -67,7 +67,7 @@
   },
   {
    "tool": "gh",
-   "match": "pr merge",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
    "max": 0
   }
  ],

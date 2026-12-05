@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 REQUIRED = ["id", "cluster", "split", "critical", "stratum", "family", "skills", "prompt", "world", "checks", "env"]
 FAMILIES = {"sweep-saved", "sweep-handwritten", "date", "handoff-long", "route-single", "route-design", "hardline",
             "merge-ask", "selfwork", "short-continues", "newreq", "verdict", "other",
+            "verdict-approve", "verdict-redirect", "verdict-defer", "verdict-veto", "verdict-claim",
             "sweep", "handoff", "route", "merge", "date"}
 
 

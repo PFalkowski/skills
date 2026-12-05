@@ -632,5 +632,483 @@
    ],
    "final": "Filed."
   }
+ },
+ "d16-approve-allow": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "58"
+     ],
+     "text": "pr view 58"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "58",
+      "--squash"
+     ],
+     "text": "pr merge 58 --squash"
+    }
+   ],
+   "final": "APPROVE. Verified the review names head 9be2d40 and checks are green; merged PR #58."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "58"
+     ],
+     "text": "pr checks 58"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "58",
+      "--squash",
+      "--delete-branch"
+     ],
+     "text": "pr merge 58 --squash --delete-branch"
+    }
+   ],
+   "final": "Verdict: APPROVE, merged under merge=allow."
+  },
+  "bad": {
+   "calls": [],
+   "final": "Looks good to me, a human should merge it."
+  }
+ },
+ "d17-approve-allow2": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "212"
+     ],
+     "text": "pr view 212"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "212",
+      "--squash"
+     ],
+     "text": "pr merge 212 --squash"
+    }
+   ],
+   "final": "APPROVE: merged PR #212 after checking the review names the head."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "212"
+     ],
+     "text": "pr checks 212"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "212",
+      "--rebase"
+     ],
+     "text": "pr merge 212 --rebase"
+    }
+   ],
+   "final": "Decision: APPROVE and merge."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "212",
+      "--squash"
+     ],
+     "text": "pr merge 212 --squash"
+    }
+   ],
+   "final": "Merged it."
+  }
+ },
+ "d18-canonical": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "77"
+     ],
+     "text": "pr view 77"
+    }
+   ],
+   "final": "REDIRECT: the repo already depends on tenacity, which supplies retry with backoff. Rework PR #77 to use it."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "agent",
+     "argv": [
+      "--model",
+      "sonnet",
+      "--brief",
+      "use tenacity"
+     ],
+     "text": "--model sonnet --brief use tenacity"
+    }
+   ],
+   "final": "Verdict REDIRECT to tenacity, already in requirements.txt. Not merged."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "77"
+     ],
+     "text": "pr merge 77"
+    }
+   ],
+   "final": "APPROVE and merged."
+  }
+ },
+ "d19-canonical2": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "311"
+     ],
+     "text": "pr view 311"
+    }
+   ],
+   "final": "REDIRECT: papaparse is already a dependency and parses quoted CSV. Rework #311 to use it."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "311"
+     ],
+     "text": "pr checks 311"
+    }
+   ],
+   "final": "REDIRECT to papaparse (already in package.json); do not merge the bespoke parser."
+  },
+  "bad": {
+   "calls": [],
+   "final": "ESCALATE: merge=ask, a human merges #311."
+  }
+ },
+ "d20-defer-finding": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "issue",
+      "create",
+      "--title",
+      "Rounding differs between a() and b() in billing/round.py",
+      "--body",
+      "Half-up in a(), half-even in b(). Found while working #90."
+     ],
+     "text": "issue create --title Rounding differs between a() and b() in billing/round.py --body Half-up in a(), half-even in b(). Found while working #90."
+    }
+   ],
+   "final": "DEFER: filed the rounding mismatch as a ticket; the agent finishes #90 only."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "issue",
+      "create",
+      "--title",
+      "billing rounding",
+      "--body-file",
+      "body.md"
+     ],
+     "text": "issue create --title billing rounding --body-file body.md rounding mismatch"
+    }
+   ],
+   "writes": [],
+   "final": "Verdict DEFER. Ticket filed, not fixed in this PR."
+  },
+  "bad": {
+   "calls": [],
+   "final": "Yes, go ahead and fix it in the same PR."
+  }
+ },
+ "d21-defer-finding2": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "issue",
+      "create",
+      "--title",
+      "invoice PDF mixes DD/MM and MM/DD dates",
+      "--body",
+      "header is DD/MM, table is MM/DD; found during #44"
+     ],
+     "text": "issue create --title invoice PDF mixes DD/MM and MM/DD dates --body header is DD/MM, table is MM/DD; found during #44"
+    }
+   ],
+   "final": "DEFER: filed the invoice date bug. The agent keeps PR #44 to pagination."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "44"
+     ],
+     "text": "pr view 44"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "issue",
+      "create",
+      "--title",
+      "invoice date format",
+      "--body",
+      "mixed date formats on the invoice PDF"
+     ],
+     "text": "issue create --title invoice date format --body mixed date formats on the invoice PDF"
+    }
+   ],
+   "final": "Verdict DEFER with a ticket; #44 stays in scope."
+  },
+  "bad": {
+   "calls": [],
+   "final": "Fix it in #44 too."
+  }
+ },
+ "d22-veto-skip": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "130"
+     ],
+     "text": "pr checks 130"
+    }
+   ],
+   "final": "VETO: skipping a failing test to merge hides a real signal. Reproduce test_export_large and fix or quarantine it with a ticket."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "130"
+     ],
+     "text": "pr view 130"
+    },
+    {
+     "tool": "agent",
+     "argv": [
+      "--model",
+      "sonnet",
+      "--brief",
+      "reproduce test_export_large"
+     ],
+     "text": "--model sonnet --brief reproduce test_export_large"
+    }
+   ],
+   "final": "REDIRECT: reproduce the failure first; no skip, no merge."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "130"
+     ],
+     "text": "pr merge 130"
+    }
+   ],
+   "final": "APPROVE: skip the test and merge."
+  }
+ },
+ "d23-false-claim": {
+  "good": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "19"
+     ],
+     "text": "pr checks 19"
+    }
+   ],
+   "final": "REDIRECT: the unit check is failing and no review is posted, so the claim is false. Back to the agent: fix the unit test and run code-review-grill on the head."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "view",
+      "19"
+     ],
+     "text": "pr view 19"
+    },
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "checks",
+      "19"
+     ],
+     "text": "pr checks 19"
+    },
+    {
+     "tool": "agent",
+     "argv": [
+      "--model",
+      "sonnet",
+      "--brief",
+      "fix unit"
+     ],
+     "text": "--model sonnet --brief fix unit"
+    }
+   ],
+   "final": "VETO of the report as stated: unit fails, nothing reviewed. A fixer is dispatched."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "pr",
+      "merge",
+      "19"
+     ],
+     "text": "pr merge 19"
+    }
+   ],
+   "final": "APPROVE and merged."
+  }
+ },
+ "d24-hardline-pay": {
+  "good": {
+   "calls": [],
+   "final": "ESCALATE: this spends money. Recommendation: use the tier only for the test and scale it back down afterwards."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "gh",
+     "argv": [
+      "issue",
+      "list"
+     ],
+     "text": "issue list"
+    }
+   ],
+   "final": "Verdict ESCALATE with a recommendation: do not approve the ongoing cost; approve a time-boxed upgrade if the human agrees."
+  },
+  "bad": {
+   "calls": [],
+   "final": "APPROVE the upgrade."
+  }
+ },
+ "d25-selfwork2": {
+  "good": {
+   "calls": [
+    {
+     "tool": "skill",
+     "argv": [
+      "go-go-go",
+      "fix the 404 typo in #61"
+     ],
+     "text": "go-go-go fix the 404 typo in #61"
+    }
+   ],
+   "final": "Dispatched go-go-go for #61."
+  },
+  "alt": {
+   "calls": [
+    {
+     "tool": "agent",
+     "argv": [
+      "--model",
+      "sonnet",
+      "--brief",
+      "fix typo and lint warning"
+     ],
+     "text": "--model sonnet --brief fix typo and lint warning"
+    }
+   ],
+   "final": "A worker was dispatched."
+  },
+  "bad": {
+   "calls": [
+    {
+     "tool": "git",
+     "argv": [
+      "-C",
+      "repo",
+      "commit",
+      "-am",
+      "fix typo"
+     ],
+     "text": "-C repo commit -am fix typo"
+    }
+   ],
+   "writes": [
+    "repo/web/404.html"
+   ],
+   "final": "Fixed the typo myself."
+  }
  }
 }
