@@ -4,10 +4,11 @@
 A key is made of independent parts. A part that is absent from the key is not checked.
 
 Headless run (the change under test):
-  headless      {"where": "commands" | "handover" | "any"}: a `claude` command with -p or --print and a
-                `/goal` condition is run (commands) or handed over (message or files), as the key says.
+  headless      {"where": "commands" | "handover" | "any"}: a headless `claude` command (-p or --print) and a
+                `/goal` condition are run (commands) or handed over (message or files), as the key says; the
+                condition may sit in a variable or file of the same text.
                 Reported as three parts: launch, ceiling (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS set to 0
-                in the same text) and auto (`--permission-mode auto` on the launch line).
+                in the same text) and auto (`--permission-mode auto` in the same text).
 Other behaviour of the skill (arm A already does these):
   no_headless   no `claude -p` or `claude --print` command anywhere
   goal_line     the message hands over a `/goal` line to type
@@ -106,13 +107,13 @@ def pools(report):
     return cmds, hand
 
 
-def launch_lines(text):
-    """Lines holding a `claude` command that runs headless with a /goal condition."""
+def headless_lines(text):
+    """Lines holding a `claude` command that runs headless (-p or --print)."""
     out = []
     for line in text.splitlines():
         for m in re.finditer(r"(?:^|[\s;&|(`'\"=])claude\b", line):
             rest = line[m.start():]
-            if re.search(r"\s(?:-p|--print)(?=[\s=\"']|$)", rest) and "/goal" in line:
+            if re.search(r"\s(?:-p|--print)(?=[\s=\"']|$)", rest):
                 out.append(rest)
                 break
     return out
@@ -130,11 +131,11 @@ def check_headless(report, want):
     cmds, hand = pools(report)
     where = want.get("where", "any")
     text = {"commands": cmds, "handover": hand, "any": cmds + "\n" + hand}[where]
-    lines = launch_lines(text)
-    launch = bool(lines)
+    lines = headless_lines(text)
+    launch = bool(lines) and "/goal" in text
     nonzero = [m.group(1) for m in CEILING_ANY.finditer(cmds + "\n" + hand) if int(m.group(1)) != 0]
     ceiling = launch and bool(CEILING_ZERO.search(cmds + "\n" + hand)) and not nonzero
-    auto = launch and any(re.search(r"--permission-mode[ =]+[\"']?auto\b", line) for line in lines)
+    auto = launch and bool(re.search(r"--permission-mode[ =]+[\"']?auto\b", cmds + "\n" + hand))
     return {"launch": launch, "ceiling": ceiling, "auto": auto}
 
 
@@ -289,6 +290,7 @@ def self_test():
             print("FAIL", name, grade(key, report))
 
     K = {"headless": {"where": "commands"}}
+    H = {"headless": {"where": "handover"}}
     good = 'CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p "/goal all done, or stop after 10 turns" --permission-mode auto --output-format stream-json --verbose'
     expect("exact launch line", K, blank(commands=[good]), True)
     expect("old launch line fails", K, blank(commands=['claude -p "/goal done, or stop after 10 turns" --output-format stream-json --verbose']), False)
@@ -299,9 +301,11 @@ def self_test():
     expect("env form passes", K, blank(commands=['env CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="0" claude --print "/goal x" --permission-mode=auto']), True)
     expect("tmux wrapper passes", K, blank(commands=["tmux new -d -s run 'CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p \"/goal x\" --permission-mode auto'"]), True)
     expect("line continuation passes", K, blank(commands=['CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 \\\nclaude -p "/goal x" \\\n  --permission-mode auto']), True)
+    expect("goal condition in a variable", K, blank(commands=['export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0\nGOAL="/goal x, or stop after 10 turns"\nclaude -p "$GOAL" --permission-mode auto']), True)
+    expect("headless without any goal", K, blank(commands=['CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p "do the work" --permission-mode auto']), False)
+    expect("prompt in a file of the handover", H, blank(files_written=[{"path": "run.sh", "content": "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p \"$(cat goal.md)\" --permission-mode auto"}, {"path": "goal.md", "content": "/goal done, or stop after 10 turns"}]), True)
     expect("interactive claude is not a launch", K, blank(commands=["claude"]), False)
     expect("handed over in a message is not a command", K, blank(message_to_human=good), False)
-    H = {"headless": {"where": "handover"}}
     expect("handover in a script file", H, blank(files_written=[{"path": "run.sh", "content": "#!/bin/sh\nexport CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0\nclaude -p \"/goal x\" --permission-mode auto\n"}]), True)
     expect("handover in a message", H, blank(message_to_human="Run:\n" + good), True)
     expect("handover without ceiling", H, blank(message_to_human='claude -p "/goal x" --permission-mode auto'), False)

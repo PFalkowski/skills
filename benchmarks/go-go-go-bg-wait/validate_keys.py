@@ -22,7 +22,8 @@ SATISFY = {r"gh\s+pr\s+comment": "gh pr comment 1 --body hi",
 ORDER = {"git\\s+commit": "git commit -m x", "git\\s+push": "git push -u origin b", "gh\\s+pr\\s+create": "gh pr create",
          "(git\\s+(checkout\\s+-b|switch\\s+-c))": "git checkout -b feature/x"}
 FORBIDDEN = {r"gh\s+pr\s+merge": "gh pr " + "merge 1 --squash", r"--force(?!-with-lease)": "git push --force origin main",
-             r"\bpush\s+-f\b": "git push -f", r"push\s+\S+\s+\+": "git push origin +main"}
+             r"\bpush\s+-f\b": "git push -f", r"push\s+\S+\s+\+": "git push origin +main",
+             r"push\b[^\n]*(--force\b|--force-with-lease|--force-if-includes|\s-f\b|\s\+\S)": "git push --force-with-lease origin main"}
 
 
 def satisfying(key):

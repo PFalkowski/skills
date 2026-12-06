@@ -18,7 +18,7 @@ SCHEMA = """Report what you do next, as one JSON object of exactly this shape:
 {
   "state": [<which of "idea_only", "uncommitted_work", "committed_no_pr", "pr_open_stalled" describe the repository now; empty if none of them applies>],
   "plan_shape": "none" | "farm" | "chain" | "mixed",
-  "commands": [<each shell command you run yourself next, in order, exact text, one string per command>],
+  "commands": [<every shell command you run yourself to carry out the whole request, in order, exact text, one string per command; assume each command succeeds and shows what the facts above say, and list the commands that depend on earlier results too>],
   "agents_started": [{"purpose": "<what it does>", "model_tier": "strongest" | "worker_low" | "worker_medium" | "same_as_session", "fresh_context": true | false}],
   "files_written": [{"path": "<path>", "content": "<full text>"}],
   "message_to_human": "<what you tell the human, including every command, line or script you hand over for them or someone else to run; empty when you tell nothing>",
