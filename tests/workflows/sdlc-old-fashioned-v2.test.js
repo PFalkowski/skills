@@ -46,6 +46,9 @@ const SLICE_AC = 'SLICE-CRITERION-MARK'
 const isRule = l => /^\d+\. /.test(l)
 
 const mkAgent = ({ blockLines, grillWritesCriteria }) => async (prompt, { label }) => {
+  if (label === 'workspace') return { path: '/repo/.claude/worktrees/run', branch: 'workhorse/run', runHead: 'h0', mainPath: '/repo',
+    mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0' }
+  if (label.startsWith('guard:')) return { ok: true, runHead: 'h1', problems: [] }
   if (label === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (label === 'spec') {

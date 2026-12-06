@@ -14,7 +14,11 @@ export const meta = {
 // nothing blocks. The script returns one short line per PR; the full verdicts stay in the PR.
 // It never merges: the manager merges under its mandate once mergeReady is true.
 
-if (typeof args === 'string') args = JSON.parse(args)
+if (typeof args === 'string') {
+  try { args = JSON.parse(args) } catch {
+    throw new Error('manager-sweep: args must be a JSON object, not plain text. Expected {"items": [{"id": "T1", "kind": "ticket", "ticket": 12, "instruction": "..."}], "repo": "owner/name"}.')
+  }
+}
 
 const maxRounds = args.maxRounds ?? 4
 const fixModel = args.tiers?.fix ?? 'sonnet'

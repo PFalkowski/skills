@@ -51,8 +51,13 @@ async function runWorkhorse ({ args, agentFn, budget }) {
 
 // A stub that carries every phase to the review stage and stops fighting us there.
 // `reviews` maps a concern name (or '_single') to the findings that reviewer returns.
+const WORKSPACE = { path: '/repo/.claude/worktrees/run', branch: 'workhorse/run', runHead: 'h0', mainPath: '/repo',
+  mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0' }
+let heads = 0
 const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts) => {
   const L = opts.label
+  if (L === 'workspace') return WORKSPACE
+  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [] }
   if (L === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (L === 'spec') return { problem: 'p', goal: 'g', scope: ['s'], nonGoals: ['n'], successCriteria: ['c'] }
@@ -748,7 +753,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
   }
   const r = await everyKind(baseArgs())
   const KINDS = ['baseline', 'spec', 'grill', 'plan', 'plan-review', 'claims', 'quotes', 'refute', 'slice',
-    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer', 'record']
+    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer', 'record', 'workspace', 'guard']
   await t('the run reaches every kind of step', () => KINDS.every(k => r.calls.some(c => kindOf(c) === k)))
   const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
   await t(`...and the script has no agent() call site beyond those kinds (${callSites} call sites, ${KINDS.length} kinds)`,
@@ -760,7 +765,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
   })
   await t('defaults: planning, review and verification high; claims medium; quotes low; build at the slice effort',
     () => JSON.stringify(effortsByKind(r)) === JSON.stringify(Object.fromEntries(Object.entries({
-      baseline: 'low', spec: 'high', claims: 'medium', quotes: 'low', refute: 'high', grill: 'high', plan: 'high',
+      workspace: 'low', guard: 'low', baseline: 'low', spec: 'high', claims: 'medium', quotes: 'low', refute: 'high', grill: 'high', plan: 'high',
       'plan-review': 'high', slice: 'medium', red: 'low', 'red-check': 'high', green: 'low', review: 'high',
       document: 'medium', retro: 'medium', decompose: 'high', 'split-check': 'high', answer: 'high', record: 'low' }).sort())))
   const o = effortsByKind(await everyKind(baseArgs({ efforts: { review: 'max', verify: 'xhigh', quotes: 'medium', plan: 'max' } })))
@@ -768,6 +773,50 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
     () => o.review === 'max' && o.refute === 'xhigh' && o['red-check'] === 'xhigh' && o.quotes === 'medium' && o.spec === 'high' &&
       o.decompose === 'xhigh' && o['split-check'] === 'xhigh' && o.answer === 'max')
   await t('an unknown effort value throws', () => rejects(baseArgs({ efforts: { plan: 'extreme' } }), /efforts\.plan is 'extreme'/))
+}
+
+console.log('\none run worktree — every agent is told where to work, and a slice whose commits land elsewhere fails:')
+{
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding()] } }) })
+  const others = r.calls.filter(c => c.opts.label !== 'workspace')
+  const first = r.calls[0]
+  await t('the workspace step is the first dispatch', () => first.opts.label === 'workspace')
+  await t('...and no agent runs before the worktree is known', () => r.calls.indexOf(first) === 0 && others.length === r.calls.length - 1)
+  await t('every later prompt names the run worktree and its branch',
+    () => others.every(c => c.prompt.includes(WORKSPACE.path) && c.prompt.includes(WORKSPACE.branch)))
+  await t('...and the builders are told to commit', () => /commit the test/i.test(promptFor(r, 'red:s1')) && /Commit the change/.test(promptFor(r, 'green:s1')))
+  await t('no prompt tells an agent to commit on "the branch you were started on"', () => !r.calls.some(c => /started on/.test(c.prompt)))
+  await t('a guard follows the red step and the green step of the slice',
+    () => ['guard:s1:red', 'guard:s1:green'].every(l => r.calls.some(c => c.opts.label === l)))
+  await t('the green guard is told the branch head the red step left', () => /h1/.test(promptFor(r, 'guard:s1:green')))
+  await t('the guard checks the main checkout and the run branch', () => {
+    const p = promptFor(r, 'guard:s1:green')
+    return p.includes(`git -C ${WORKSPACE.mainPath} rev-parse HEAD`) && p.includes(`must print ${WORKSPACE.mainHead}`) && p.includes('merge-base --is-ancestor')
+  })
+  await t('the result names the worktree and branch, so the dispatcher can open the PR', () => r.compact.worktree === WORKSPACE.path && r.compact.branch === WORKSPACE.branch)
+  await t('the dispatcher can name the worktree and branch', async () => {
+    const named = await runWorkhorse({ args: baseArgs({ worktree: '/w/x', branch: 'feat/x' }), agentFn: mkAgent() })
+    return /\/w\/x/.test(promptFor(named, 'workspace')) && /feat\/x/.test(promptFor(named, 'workspace'))
+  })
+
+  const stray = (step) => async (p, o) => o.label === `guard:s1:${step}`
+    ? { ok: false, runHead: 'h0', problems: ['git -C /repo rev-parse HEAD printed e6822a75, expected m0'] } : mkAgent()(p, o)
+  const redStray = await runWorkhorse({ args: baseArgs(), agentFn: stray('red') })
+  await t('red commits that land in the main checkout skip the slice, name the cause, and stop the merge',
+    () => redStray.slices[0].skipped.includes('did not land only on') && redStray.slices[0].skipped.includes('e6822a75') &&
+      redStray.mergeReady === false && !redStray.calls.some(c => c.opts.label === 'green:s1'))
+  const greenStray = await runWorkhorse({ args: baseArgs(), agentFn: stray('green') })
+  await t('green commits that land elsewhere fail the slice even though its test passed',
+    () => greenStray.slices[0].green === false && /did not land only on/.test(greenStray.slices[0].skipped) && greenStray.mergeReady === false)
+  const noGuard = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label.startsWith('guard:') ? null : mkAgent()(p, o) })
+  await t('a guard that returns nothing fails the slice rather than passing it', () => noGuard.slices[0].skipped && noGuard.mergeReady === false)
+
+  const died = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, path: '' } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('no worktree: the run throws before building anything', () => died && /no run worktree/.test(died.message))
+  const inMain = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, path: WORKSPACE.mainPath } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('a worktree that is the main checkout is refused', () => inMain && /Refusing to build there/.test(inMain.message))
+  const onDefault = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, branch: 'master' } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('a run branch that is the default branch is refused', () => onDefault && /Refusing to build there/.test(onDefault.message))
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')

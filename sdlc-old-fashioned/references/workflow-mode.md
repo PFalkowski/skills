@@ -24,6 +24,8 @@ Workflow({
     startedAt: '<MM-dd HH:mm>',            // stamps every log line with the run
     local: false,                          // set true when the session has CLAUDE_LOCAL=1: the workflow cannot read the environment, so this is the switch; true refuses to start
     // optional, defaults shown
+    worktree: null,                        // absolute path of the run's worktree; the script makes it when this is absent or the path does not exist yet
+    branch: null,                          // the run branch; defaults to workhorse/<run id>
     parallel: 1,                           // only 1 is supported; a higher value throws until each slice gets its own worktree
     maxSlices: 12,
     maxGrillRounds: 3,                     // then unresolved questions defer with their defaults logged
@@ -71,6 +73,7 @@ Never use `off` when no whole-PR review will follow: the run would report a diff
 
 | Discipline | How |
 |---|---|
+| Every agent works in the run's one worktree | The first step makes (or adopts) one worktree and branch, and every prompt names its path and branch, so no agent commits in the main checkout. After each RED and GREEN step a read-only check requires the run branch head to have moved and the main checkout's HEAD and the local default branch not to have; otherwise the slice is skipped and named in `mergeBlockedBy`. The script passes no `isolation` option: a worktree per call would hide each slice from the next. A human committing in the main checkout while a run is in flight trips that check. |
 | Never build on a red baseline | Phase 1 runs the repo's checks and throws if any fail. |
 | No phase gets skipped | The phases are the script; documentation cannot be dropped for running long. |
 | The author never grades their own work | Every grill is a separate agent handed the artifact as text. |
@@ -92,7 +95,7 @@ Never use `off` when no whole-PR review will follow: the run would report a diff
 
 ## Reading the report
 
-The script writes its full record to `<state folder>/record.json` and returns only a short result, so the conductor's context stays small: `goal`, `mergeReady`, `mergeBlockedBy`, `stoppedAt` (when set), `slices` (`id`, `green`, `skipped`), `findingsBySeverity`, and `recordPath`. If `recordPath` is null the record agent failed and `recordNote` says so; the findings below are then lost, so say so in the PR. Read the fields below from the file at `recordPath`, only the part you need, and never paste the whole file into the conversation.
+The script writes its full record to `<state folder>/record.json` and returns only a short result, so the conductor's context stays small: `goal`, `mergeReady`, `mergeBlockedBy`, `stoppedAt` (when set), `worktree` and `branch` (where the run's commits are), `slices` (`id`, `green`, `skipped`), `findingsBySeverity`, and `recordPath`. If `recordPath` is null the record agent failed and `recordNote` says so; the findings below are then lost, so say so in the PR. Read the fields below from the file at `recordPath`, only the part you need, and never paste the whole file into the conversation.
 
 - `mergeReady` — every planned slice built and green, every gate ran, no blockers, no verified blocker/major or
   quality-standard finding, baseline still green. When false, `mergeBlockedBy` says why; report it unsoftened.
@@ -102,9 +105,9 @@ The script writes its full record to `<state folder>/record.json` and returns on
 - `blockers` / `deferred` — each plan claim left unsettled or refuted is its own blocker, `plan claim <status>: <claim>`, whose detail holds every vote, atom and answer. Otherwise, what needs a human, and what was parked in the backlog with a default chosen.
 - `retro`, `reproduction` — lessons, and enough to pick the run up cold.
 
-The script never commits, pushes or touches a PR. When it returns, the conductor, in order:
+The script itself never pushes or touches a PR; its agents commit only on the run's branch. When it returns, the conductor, in order:
 
-1. commits the run's work on the run's branch;
+1. commits any remaining run work on the run's `branch` in its `worktree` (never in the main checkout);
 2. pushes and opens the PR with the manual-testing notes Phase 8 asks for, as a draft with `mergeBlockedBy` in its body when `mergeReady` is false;
 3. posts the record's `spec`, `plan`, each slice's `verifiedFindings` (severity, rule, summary, evidence), and `retro` on the PR ([SKILL.md](../SKILL.md), Step 0.7);
 4. runs Phase 9 onward: `code-review-grill` on the PR head, Phase 10, the Phase 12 merge gate, Phase 13.
