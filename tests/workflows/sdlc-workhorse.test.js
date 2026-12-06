@@ -52,12 +52,12 @@ async function runWorkhorse ({ args, agentFn, budget }) {
 // A stub that carries every phase to the review stage and stops fighting us there.
 // `reviews` maps a concern name (or '_single') to the findings that reviewer returns.
 const WORKSPACE = { path: '/repo/.claude/worktrees/run', branch: 'workhorse/run', runHead: 'h0', mainPath: '/repo',
-  mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0', unpushed: ['a1'] }
+  mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0', reflogCount: 7 }
 let heads = 0
 const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts) => {
   const L = opts.label
   if (L === 'workspace') return WORKSPACE
-  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], unpushed: ['a1'] }
+  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [] }
   if (L === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (L === 'spec') return { problem: 'p', goal: 'g', scope: ['s'], nonGoals: ['n'], successCriteria: ['c'] }
@@ -888,7 +888,7 @@ console.log('\nrun checkout choices — in place, cloud, resume, commit range, u
 
 console.log('\nF3 — in place the prompts name the run checkout, and never forbid it; in a worktree they still forbid the main one:')
 {
-  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', unpushed: [] }
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', reflogCount: 0 }
   const ran = async args => runWorkhorse({ args, agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : mkAgent({ reviews: { _single: [finding()] } })(p, o) })
   const place = await ran(baseArgs({ inPlace: true }))
   const worktree = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding()] } }) })
@@ -907,32 +907,52 @@ console.log('\nF3 — in place the prompts name the run checkout, and never forb
     () => /not in the main checkout \/repo/.test(promptFor(worktree, 'review:s1')))
 }
 
-console.log('\nQ3 — stray commits into the main checkout are caught by the set of unpushed commits:')
+console.log('\nQ3 — stray commits into the main checkout are caught by new commit entries in its HEAD reflog:')
 {
-  const UNPUSHED = 'rev-list HEAD refs/heads/master --not --remotes'
+  const REFLOG = "reflog --format='%H %gs' HEAD"
   const plain = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
   const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x' }
   const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : mkAgent()(p, o) })
-  await t('Q3: the workspace step records the main checkout\'s unpushed commits', () => promptFor(plain, 'workspace').includes('rev-list HEAD refs/heads/<default> --not --remotes'))
-  await t('Q3: each guard lists them again, with the same command', () => ['red', 'green'].every(s => promptFor(plain, 'guard:s1:' + s).includes(UNPUSHED)))
-  await t('Q3: in place there is no separate main checkout, so neither prompt asks', () => !promptFor(place, 'workspace').includes('--remotes') && !promptFor(place, 'guard:s1:red').includes('--remotes'))
-  const guardSays = (step, unpushed) => async (p, o) => o.label === 'guard:s1:' + step
-    ? { ok: true, runHead: 'h' + (++heads), problems: [], ...(unpushed ? { unpushed } : {}) } : mkAgent()(p, o)
-  const same = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', ['a1']) })
-  await t('Q3: the same unpushed commits at the end of the step do not trip the guard', () => !same.slices[0].skipped && same.calls.some(c => c.opts.label === 'green:s1'))
-  const gone = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label.startsWith('guard:') ? { ok: true, runHead: 'h' + (++heads), problems: [], unpushed: [] } : mkAgent()(p, o) })
-  await t('Q3: fewer unpushed commits (someone pushed them) do not trip it either', () => !gone.slices[0].skipped)
-  const stray = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', ['a1', 'e6822a75']) })
-  await t('Q3: a new unpushed commit in the main checkout skips the slice, names it, and stops the merge',
-    () => /did not land only on/.test(stray.slices[0].skipped) && stray.slices[0].skipped.includes('e6822a75') && stray.mergeReady === false && !stray.calls.some(c => c.opts.label === 'green:s1'))
-  const strayGreen = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('green', ['a1', 'f00d']) })
-  await t('Q3: ...in the green step too', () => /f00d/.test(strayGreen.slices[0].skipped) && strayGreen.mergeReady === false)
+  await t('Q3: the workspace step records the length of the main checkout\'s HEAD reflog', () => promptFor(plain, 'workspace').includes(REFLOG) && /reflogCount/.test(promptFor(plain, 'workspace')))
+  await t('Q3: each guard lists the entries added since, from the same command', () => ['red', 'green'].every(s => promptFor(plain, 'guard:s1:' + s).includes(REFLOG)))
+  await t('Q3: the guard prompt says exactly what is caught: new commit entries, not pulls, rebases, checkouts or resets', () => {
+    const p = promptFor(plain, 'guard:s1:red')
+    return /subject starts with commit/.test(p) && /pull, rebase, checkout, reset and merge entries are not strays/.test(p) && !/--remotes/.test(p)
+  })
+  await t('Q3: in place there is no separate main checkout, so neither prompt asks', () => !promptFor(place, 'workspace').includes('reflog --format') && !promptFor(place, 'guard:s1:red').includes('reflog --format'))
+  const G = 'abc1234'
+  const guardSays = (step, reflog, count) => async (p, o) => o.label === 'guard:s1:' + step
+    ? { ok: true, runHead: 'h' + (++heads), problems: [], ...(reflog ? { reflog, reflogCount: count === undefined ? 7 + reflog.length : count } : {}) } : mkAgent()(p, o)
+  const quiet = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', []) })
+  await t('Q3: no new reflog entry does not trip the guard', () => !quiet.slices[0].skipped && quiet.calls.some(c => c.opts.label === 'green:s1'))
+  for (const [name, entries] of [
+    ['a pull --rebase', [G + ' pull --rebase (finish): returning to refs/heads/master', G + ' pull --rebase (pick): wip', G + ' pull --rebase (start): checkout abc']],
+    ['a switch to a local-only branch', [G + ' checkout: moving from master to feat']],
+    ['a pull --no-rebase', [G + " pull --no-rebase: Merge made by the 'ort' strategy."]],
+    ['a fast-forward pull', [G + ' pull: Fast-forward']],
+    ['a reset', [G + ' reset: moving to HEAD~1']]]) {
+    const r = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:green'
+      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [] } : guardSays('red', entries)(p, o) })
+    await t('Q3/F4: ' + name + ' in the main checkout does not trip the guard', () => !r.slices[0].skipped && r.calls.some(c => c.opts.label === 'green:s1'))
+  }
+  for (const subject of ['commit: stray', 'commit (amend): stray', 'commit (merge): stray', 'commit (initial): stray']) {
+    const r = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', [G + ' ' + subject]) })
+    await t('Q3: a new "' + subject.split(':')[0] + '" entry skips the slice, names it, and stops the merge',
+      () => /did not land only on/.test(r.slices[0].skipped) && r.slices[0].skipped.includes(subject) && r.mergeReady === false && !r.calls.some(c => c.opts.label === 'green:s1'))
+  }
+  const mixed = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('green', [G + ' commit: stray', G + ' pull: Fast-forward']) })
+  await t('Q3: ...in the green step too, among entries that are not strays', () => /commit: stray/.test(mixed.slices[0].skipped) && !/Fast-forward/.test(mixed.slices[0].skipped) && mixed.mergeReady === false)
+  const twoSteps = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:red' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [G + ' pull: Fast-forward'] }
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [] } : mkAgent()(p, o) })
+  await t('Q3: each guard counts from the length the previous one reported', () => !twoSteps.slices[0].skipped)
   const silent = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', null) })
-  await t('Q3: a guard that does not report the list fails the slice rather than passing it', () => !!silent.slices[0].skipped && silent.mergeReady === false)
-  const noBase = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, unpushed: undefined } : mkAgent()(p, o) }).then(() => null, e => e)
-  await t('Q3: a workspace step that does not report the list throws before building', () => noBase && /unpushed/.test(noBase.message))
+  await t('Q3: a guard that does not report the reflog fails the slice rather than passing it', () => !!silent.slices[0].skipped && silent.mergeReady === false)
+  const odd = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', [], 9) })
+  await t('Q3: a guard whose count and entries disagree fails the slice', () => !!odd.slices[0].skipped && odd.mergeReady === false)
+  const noBase = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, reflogCount: undefined } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('Q3: a workspace step that does not report the reflog length throws before building', () => noBase && /reflogCount/.test(noBase.message))
   const placeNone = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : guardSays('red', null)(p, o) })
-  await t('Q3: in place the list is not needed', () => !placeNone.slices[0].skipped)
+  await t('Q3: in place the reflog is not needed', () => !placeNone.slices[0].skipped)
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')

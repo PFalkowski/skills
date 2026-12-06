@@ -205,7 +205,7 @@ const WORKSPACE_SCHEMA = {
     mainPath: { type: 'string', description: 'Absolute path of the main checkout (first entry of git worktree list).' },
     mainBranch: { type: 'string', description: 'The branch checked out in the main checkout, or "" when detached.' },
     defaultBranch: { type: 'string', description: "origin's default branch, e.g. main or master." },
-    unpushed: { type: 'array', items: { type: 'string' }, description: 'Full shas printed by the unpushed-commits command in the main checkout; [] in place.' },
+    reflogCount: { type: 'integer', description: "Number of lines the HEAD-reflog command printed in the main checkout; 0 in place." },
   },
 }
 const wsBranch = cfg.branch || `workhorse/${runId}`
@@ -226,8 +226,8 @@ const workspace = await agent(
       `\`git worktree add <path> ${wsBranch}\` and merge origin's default branch into it. Otherwise run ` +
       `\`git worktree add -b ${wsBranch} <path> origin/<default>\`.\n`) +
   (inPlace
-    ? `4. Report the checkout's absolute path, its branch and its HEAD sha, and report unpushed as []. If you cannot, report an empty path.\n\n`
-    : `4. In the main checkout, run \`git -C <main checkout> rev-list HEAD refs/heads/<default> --not --remotes\` (leave refs/heads/<default> out when no such local branch exists) and report every sha it prints, in full, as unpushed: the commits on the main checkout's HEAD or the local default branch that are on no remote.\n` +
+    ? `4. Report the checkout's absolute path, its branch and its HEAD sha, and report reflogCount as 0. If you cannot, report an empty path.\n\n`
+    : `4. In the main checkout, run \`git -C <main checkout> reflog --format='%H %gs' HEAD\` and report the number of lines it prints as reflogCount. Change nothing in the main checkout.\n` +
       `5. Report the checkout's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
       `back to the main checkout, and do NOT switch branches there.\n\n`) +
   `Change nothing else. ${RM_RULE}`,
@@ -242,10 +242,10 @@ const mainAllowed = inMain && (inPlace || cfg.worktree === workspace.path)
 if ((inMain && !mainAllowed) || workspace.branch === workspace.defaultBranch || (!inMain && workspace.branch === workspace.mainBranch)) {
   throw new Error(`sdlc-workhorse: the run worktree ${workspace.path} (${workspace.branch}) is the main checkout ${workspace.mainPath} (${workspace.mainBranch}) or its branch. Refusing to build there.`)
 }
-if (!inMain && !Array.isArray(workspace.unpushed)) {
-  throw new Error('sdlc-workhorse: the workspace step did not report the main checkout\'s unpushed commits (unpushed), so a commit strayed into it could not be told from one already there.')
+if (!inMain && !Number.isInteger(workspace.reflogCount)) {
+  throw new Error('sdlc-workhorse: the workspace step did not report the length of the main checkout\'s HEAD reflog (reflogCount), so a commit strayed into it could not be told from the entries already there.')
 }
-let strayBase = new Set(workspace.unpushed || [])   // unpushed commits of the main checkout as of the last checked step
+let reflogBase = workspace.reflogCount || 0   // length of the main checkout's HEAD reflog as of the last checked step
 say(`Workspace: ${workspace.path} on ${workspace.branch}${inMain ? " (the dispatcher's own checkout)" : `; main checkout ${workspace.mainPath} is left alone`}`)
 let runHead = workspace.runHead   // the run branch head after the last step that was checked
 const WORKTREE_RULE =
@@ -1331,9 +1331,11 @@ phase('Build')
 
 // After each build step a read-only agent checks where the commits went. The run branch moved on from where the
 // step started, and none of the step's commits is reachable from the main checkout's HEAD or the local default
-// branch. It also lists the commits that are on the main checkout's HEAD or the local default branch and on no
-// remote (unpushed): any that the run did not already have at the last check is a stray commit, so the step
-// fails. Another session moving the main checkout from origin adds no unpushed commit, so it cannot trip this.
+// branch. It also lists the entries added to the main checkout's HEAD reflog since the last check, and the step
+// fails on any whose subject starts with "commit" (commit:, commit (amend):, commit (merge):, commit (initial):):
+// a commit made in the main checkout. Pull, rebase, checkout, reset and merge entries are not strays, so another
+// session syncing the main checkout with origin or switching its branch cannot trip this. A commit that reaches
+// the local default branch without a HEAD reflog entry in the main checkout is caught by the first check only.
 // In place there is no separate main checkout, and only the default-branch check applies. A step whose commits
 // landed anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
 const LANDED_SCHEMA = {
@@ -1343,7 +1345,8 @@ const LANDED_SCHEMA = {
     ok: { type: 'boolean' },
     runHead: { type: 'string', description: 'git rev-parse HEAD in the run worktree, now.' },
     problems: { type: 'array', items: { type: 'string' }, description: 'Each failed check, with the command and its actual output.' },
-    unpushed: { type: 'array', items: { type: 'string' }, description: 'Full shas printed by check 4, now; [] in place.' },
+    reflogCount: { type: 'integer', description: 'Number of lines the check 4 command prints now; 0 in place.' },
+    reflog: { type: 'array', items: { type: 'string' }, description: 'The first (reflogCount minus the earlier length) lines of check 4, newest first, exactly as printed.' },
   },
 }
 async function landed(slice, step) {
@@ -1359,19 +1362,26 @@ async function landed(slice, step) {
     `Leave refs/heads/${workspace.defaultBranch} out when no such local branch exists. Do NOT compare ${inMain ? 'the default branch' : "the main checkout's HEAD or the default branch"} with a value read earlier: another session may have moved ${inMain ? 'it' : 'them'}, and that is not this run's doing.\n` +
     (inMain
       ? ''
-      : `4. Run \`git -C ${workspace.mainPath} rev-list HEAD refs/heads/${workspace.defaultBranch} --not --remotes\` (the same leave-out applies) and report every sha it prints, in full, as unpushed. Do not judge them: the script compares the list with the one it holds.\n`) +
+      : `4. Run \`git -C ${workspace.mainPath} reflog --format='%H %gs' HEAD\`. It printed ${reflogBase} lines at the last check. Report the number of lines it prints now as reflogCount, and the first (reflogCount minus ${reflogBase}) lines as reflog, exactly as printed. ` +
+        `Do not judge them: the script flags an entry only when its subject starts with commit; pull, rebase, checkout, reset and merge entries are not strays. Another session may have synced or switched the main checkout, and that is not this run's doing.\n`) +
     `\nReport ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
     READ_ONLY_RULE,
     { label: `guard:${slice.id}:${step}`, phase: 'Build', model: tiers.guard, effort: efforts.guard, schema: LANDED_SCHEMA }
   )
   if (!check) return { ok: false, why: 'the guard agent returned nothing' }
-  if (!check.ok) return { ok: false, why: check.problems.join('; ') || 'a landing check failed' }
+  const why = []
+  if (!check.ok) why.push(check.problems.join('; ') || 'a landing check failed')
   if (!inMain) {
-    if (!Array.isArray(check.unpushed)) return { ok: false, why: 'the guard did not report the main checkout\'s unpushed commits' }
-    const stray = check.unpushed.filter(sha => !strayBase.has(sha))
-    strayBase = new Set(check.unpushed)
-    if (stray.length) return { ok: false, why: `commit ${stray.join(', ')} is now on the main checkout's HEAD or the local ${workspace.defaultBranch} and on no remote` }
+    const added = Array.isArray(check.reflog) ? check.reflog : null
+    if (!added || !Number.isInteger(check.reflogCount) || check.reflogCount < reflogBase || added.length !== check.reflogCount - reflogBase) {
+      why.push('the guard did not report a consistent HEAD reflog for the main checkout')
+    } else {
+      reflogBase = check.reflogCount
+      const strays = added.filter(e => /^\S+ commit\b/.test(e))
+      if (strays.length) why.push(`commits made in the main checkout ${workspace.mainPath} during the step: ${strays.join('; ')}`)
+    }
   }
+  if (why.length) return { ok: false, why: why.join('; ') }
   runHead = check.runHead
   return { ok: true }
 }
