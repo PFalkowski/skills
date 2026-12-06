@@ -119,6 +119,15 @@ not run on anything yet.
 
 ## Departures from the method
 
+- **The jail was hardened after the first two scored attempts, with no case or key changed.** Run 1 was stopped
+  by the account's usage limit and is void. Run 2 completed with two cells flagged invalid, so the frozen rules
+  made it void too. One flagged a session of arm A that reached the user's real checkout of the shared skills
+  repository through a mounted drive under `/mnt`, which the jail had not hidden; the other flagged a read of
+  the session's own task output, because the harness compared a sandbox name with a path in which Claude Code
+  had replaced underscores with dashes. The jail now hides `/mnt`, `/media` and `/run/media`, the command rule
+  also flags those paths, and the read rule compares both spellings of the name. Run 3 is the first scored run
+  on that harness; the frozen hashes were updated for `harness.py` only. No other mounted path held skill text
+  in any earlier transcript (a search of every pilot and run 2 transcript for `/mnt/` found the one cell).
 - **The batch is one suite, not several.** The three merged changes and the documentation fixes are measured as
   one arm B against one arm A. Per-claim counts are reported, not tested; a case in one claim is not a
   separate sample from the others, since variants of a situation share an author and a fixture style.

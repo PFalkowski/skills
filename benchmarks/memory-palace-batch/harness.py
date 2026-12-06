@@ -113,6 +113,9 @@ def jail(sb, command):
     args = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp", "--tmpfs", str(Path.home()),
             "--ro-bind", str(NODE_ROOT), str(NODE_ROOT), "--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf",
             "--bind", str(sb.root), str(sb.root), "--bind", str(CONFIG_DIR), str(CONFIG_DIR)]
+    for mount in ("/mnt", "/media", "/run/media"):
+        if Path(mount).is_dir():
+            args += ["--tmpfs", mount]
     for name in HIDDEN_IN_CONFIG:
         args += ["--tmpfs", str(CONFIG_DIR / name)]
     for name in HIDDEN_FILES:
@@ -179,8 +182,8 @@ def parse_stream(lines):
 def contamination(sb, turns):
     found = []
     for turn in turns:
-        found += [f"bash: {call['command'][:120]}" for call in turn["bash"] if sb.root.name not in call["command"] and re.search(re.escape(str(Path.home())) + r"/(\.agents|\.agent-state|\.claude/(skills|jobs|projects)|Work)|skills-main", call["command"])]
-        found += [f"read: {path}" for path in turn["reads"] if not (os.path.normpath(path).startswith(str(sb.root)) or sb.root.name in path)]
+        found += [f"bash: {call['command'][:120]}" for call in turn["bash"] if sb.root.name not in call["command"] and re.search(re.escape(str(Path.home())) + r"/(\.agents|\.agent-state|\.claude/(skills|jobs|projects)|Work)|skills-main|/mnt/|/media/", call["command"])]
+        found += [f"read: {path}" for path in turn["reads"] if not (os.path.normpath(path).startswith(str(sb.root)) or sb.root.name in path or re.sub(r"[^A-Za-z0-9]", "-", sb.root.name) in path)]
         found += [f"tool: {tool}" for tool in turn["other_tools"]]
     return found
 
