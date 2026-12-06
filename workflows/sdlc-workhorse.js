@@ -205,6 +205,7 @@ const WORKSPACE_SCHEMA = {
     mainPath: { type: 'string', description: 'Absolute path of the main checkout (first entry of git worktree list).' },
     mainBranch: { type: 'string', description: 'The branch checked out in the main checkout, or "" when detached.' },
     defaultBranch: { type: 'string', description: "origin's default branch, e.g. main or master." },
+    unpushed: { type: 'array', items: { type: 'string' }, description: 'Full shas printed by the unpushed-commits command in the main checkout; [] in place.' },
   },
 }
 const wsBranch = cfg.branch || `workhorse/${runId}`
@@ -224,8 +225,11 @@ const workspace = await agent(
       `\`git worktree add\` again. If it does not exist and branch ${wsBranch} already exists but is checked out nowhere, run ` +
       `\`git worktree add <path> ${wsBranch}\` and merge origin's default branch into it. Otherwise run ` +
       `\`git worktree add -b ${wsBranch} <path> origin/<default>\`.\n`) +
-  `4. Report the checkout's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
-  `back to the main checkout, and do NOT switch branches there.\n\n` +
+  (inPlace
+    ? `4. Report the checkout's absolute path, its branch and its HEAD sha, and report unpushed as []. If you cannot, report an empty path.\n\n`
+    : `4. In the main checkout, run \`git -C <main checkout> rev-list HEAD refs/heads/<default> --not --remotes\` (leave refs/heads/<default> out when no such local branch exists) and report every sha it prints, in full, as unpushed: the commits on the main checkout's HEAD or the local default branch that are on no remote.\n` +
+      `5. Report the checkout's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
+      `back to the main checkout, and do NOT switch branches there.\n\n`) +
   `Change nothing else. ${RM_RULE}`,
   { label: 'workspace', phase: 'Workspace', model: tiers.workspace, effort: efforts.workspace, schema: WORKSPACE_SCHEMA }
 )
@@ -238,11 +242,19 @@ const mainAllowed = inMain && (inPlace || cfg.worktree === workspace.path)
 if ((inMain && !mainAllowed) || workspace.branch === workspace.defaultBranch || (!inMain && workspace.branch === workspace.mainBranch)) {
   throw new Error(`sdlc-workhorse: the run worktree ${workspace.path} (${workspace.branch}) is the main checkout ${workspace.mainPath} (${workspace.mainBranch}) or its branch. Refusing to build there.`)
 }
+if (!inMain && !Array.isArray(workspace.unpushed)) {
+  throw new Error('sdlc-workhorse: the workspace step did not report the main checkout\'s unpushed commits (unpushed), so a commit strayed into it could not be told from one already there.')
+}
+let strayBase = new Set(workspace.unpushed || [])   // unpushed commits of the main checkout as of the last checked step
 say(`Workspace: ${workspace.path} on ${workspace.branch}${inMain ? " (the dispatcher's own checkout)" : `; main checkout ${workspace.mainPath} is left alone`}`)
 let runHead = workspace.runHead   // the run branch head after the last step that was checked
 const WORKTREE_RULE =
-  `WHERE TO WORK: this run has ONE worktree, ${workspace.path}, on branch ${workspace.branch}. Your shell may start in the main ` +
-  `checkout ${workspace.mainPath}: it is not yours, so never edit, build, test or commit there. Your working directory can reset ` +
+  (inMain
+    ? `WHERE TO WORK: this run works in ONE checkout, the run's checkout ${workspace.path}, on branch ${workspace.branch}. Work and commit there, ` +
+      `and never commit on ${workspace.defaultBranch}. `
+    : `WHERE TO WORK: this run has ONE worktree, ${workspace.path}, on branch ${workspace.branch}. Your shell may start in the main ` +
+      `checkout ${workspace.mainPath}: it is not yours, so never edit, build, test or commit there. `) +
+  `Your working directory can reset ` +
   `between commands, so begin each command from the worktree (cd ${workspace.path} && ..., or git -C ${workspace.path} ...) and use paths ` +
   `under it. Before you commit, confirm git -C ${workspace.path} branch --show-current prints ${workspace.branch}. If you cannot work there, or a ` +
   `commit lands anywhere else, stop and report a blocker; do not move the work yourself. The script checks after each build step.`
@@ -259,7 +271,7 @@ const BACKLOG_RULE =
   OUTWARD_RULE
 const READ_ONLY_RULE =
   `The working tree ${workspace.path} (branch ${workspace.branch}) is READ-ONLY for you and shared with other agents: read the code ` +
-  `there, not in the main checkout ${workspace.mainPath}; put any scratch file outside it, and never ` +
+  (inMain ? `there; ` : `there, not in the main checkout ${workspace.mainPath}; `) + `put any scratch file outside it, and never ` +
   `run git checkout, git switch, git stash, git reset, git clean, git commit, or git worktree add/remove. ${RM_RULE}`
 
 // The premise phases (spec, grill, plan) do not merely *permit* fact-checking —
@@ -1317,9 +1329,13 @@ note('Slice', `${slices.length} tracer bullet(s): ${slices.map(s => `${s.id}[${s
 // ---------------------------------------------------------------------------
 phase('Build')
 
-// After each build step a read-only agent checks where the commits went: the run branch moved on from where the
-// step started, and the main checkout and the local default branch did not move. A step whose commits landed
-// anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
+// After each build step a read-only agent checks where the commits went. The run branch moved on from where the
+// step started, and none of the step's commits is reachable from the main checkout's HEAD or the local default
+// branch. It also lists the commits that are on the main checkout's HEAD or the local default branch and on no
+// remote (unpushed): any that the run did not already have at the last check is a stray commit, so the step
+// fails. Another session moving the main checkout from origin adds no unpushed commit, so it cannot trip this.
+// In place there is no separate main checkout, and only the default-branch check applies. A step whose commits
+// landed anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
 const LANDED_SCHEMA = {
   type: 'object',
   required: ['ok', 'runHead', 'problems'],
@@ -1327,6 +1343,7 @@ const LANDED_SCHEMA = {
     ok: { type: 'boolean' },
     runHead: { type: 'string', description: 'git rev-parse HEAD in the run worktree, now.' },
     problems: { type: 'array', items: { type: 'string' }, description: 'Each failed check, with the command and its actual output.' },
+    unpushed: { type: 'array', items: { type: 'string' }, description: 'Full shas printed by check 4, now; [] in place.' },
   },
 }
 async function landed(slice, step) {
@@ -1339,13 +1356,22 @@ async function landed(slice, step) {
     (inMain
       ? `Run \`git -C ${workspace.path} rev-list ${runHead}..<new head> --not refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the local default branch. `
       : `Run \`git -C ${workspace.mainPath} rev-list ${runHead}..<new head> --not HEAD refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the main checkout's HEAD or the local default branch. `) +
-    `Leave refs/heads/${workspace.defaultBranch} out when no such local branch exists. Do NOT compare the main checkout's HEAD or the default branch with a value read earlier: another session may have moved the main checkout or the default branch, and that is not this run's doing.\n\n` +
-    `Report ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
+    `Leave refs/heads/${workspace.defaultBranch} out when no such local branch exists. Do NOT compare ${inMain ? 'the default branch' : "the main checkout's HEAD or the default branch"} with a value read earlier: another session may have moved ${inMain ? 'it' : 'them'}, and that is not this run's doing.\n` +
+    (inMain
+      ? ''
+      : `4. Run \`git -C ${workspace.mainPath} rev-list HEAD refs/heads/${workspace.defaultBranch} --not --remotes\` (the same leave-out applies) and report every sha it prints, in full, as unpushed. Do not judge them: the script compares the list with the one it holds.\n`) +
+    `\nReport ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
     READ_ONLY_RULE,
     { label: `guard:${slice.id}:${step}`, phase: 'Build', model: tiers.guard, effort: efforts.guard, schema: LANDED_SCHEMA }
   )
   if (!check) return { ok: false, why: 'the guard agent returned nothing' }
   if (!check.ok) return { ok: false, why: check.problems.join('; ') || 'a landing check failed' }
+  if (!inMain) {
+    if (!Array.isArray(check.unpushed)) return { ok: false, why: 'the guard did not report the main checkout\'s unpushed commits' }
+    const stray = check.unpushed.filter(sha => !strayBase.has(sha))
+    strayBase = new Set(check.unpushed)
+    if (stray.length) return { ok: false, why: `commit ${stray.join(', ')} is now on the main checkout's HEAD or the local ${workspace.defaultBranch} and on no remote` }
+  }
   runHead = check.runHead
   return { ok: true }
 }
