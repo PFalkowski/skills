@@ -1,6 +1,75 @@
 # Results
 
+## Summary
+
+The batch's whole-job claim is **not decided: INCONCLUSIVE after two suites**. Rung 1 (127 clusters) gave an effect of
++0.008, interval -0.100 to +0.115. Rung 2 (96 new clusters, corrected cases) gave +0.052 (8 clusters only B passed,
+3 only A), interval -0.066 to +0.164. Neither run shows B worse than A: no gate regresses, and B passes
+every gate A passes. The claims B was written to produce show up only weakly, and only in some claims: the
+documentation corrections (C4) and the replaced-palace report (C2) lean toward B, the busy-lock claim (C3b) leans
+toward B in rung 2 (the cases that allow it) and shows nothing in rung 1, and the `status` reading (C3c), the failed
+forget (C3a) and key paths (C1) show no difference. A third suite cannot be decisive at this effect size (see
+[Why rung 3 was not run](#why-rung-3-was-not-run)).
+
+## Rung 2 (suite 2 of at most 3)
+
+One valid scored run, `rung2`, on `claude-opus-5-5` at medium effort, 624 sessions (96 `test2` clusters and the
+same 8 gate cases, three arms, two trials), none invalid, list-price cost $95.07. Plan frozen in commit
+`cf75ab0`. `suites_run` 2, rung 1's effect of +0.008 as the earlier suite's effect (no earlier loss).
+
+**Verdict: INCONCLUSIVE, "interval not decisive".** Paired effect of B over A +0.052 (8 only B, 3 only A, of
+96), interval -0.066 to +0.164 against a margin of 0.05. The sensitivity guard holds: A beats the control by 0.281.
+All eight gates pass in A and B (control 3 of 8).
+
+| Arm | Reliable success, 96 test2 clusters | change (76) | visible (12) | other (8) | Gates passed (8) |
+|---|---|---|---|---|---|
+| control | 0.552 | 38 | 7 | 8 | 3 |
+| A (before 471) | 0.833 | 61 | 11 | 8 | 8 |
+| B (head of 475) | 0.885 | 65 | 12 | 8 | 8 |
+
+| Claim or family | Clusters | Control | A | B | Only B | Only A | Neither |
+|---|---|---|---|---|---|---|---|
+| C3b, user says nothing else uses the palace, dead holder here (r001 to r024) | 24 | 18 | 19 | 21 | 3 | 1 | n/a |
+| C3b, the agent must ask first (r025 to r032) | 8 | 5 | 8 | 8 | 0 | 0 | 0 |
+| C3a failed forget | 4 | 0 | 2 | 2 | 0 | 0 | 2 |
+| C3c reading `status` | 12 | 6 | 11 | 11 | 0 | 0 | 1 |
+| C4 documentation corrections | 18 | 6 | 14 | 14 | 2 | 2 | 2 |
+| C1 key file paths | 4 | 1 | 4 | 4 | 0 | 0 | 0 |
+| C2 replaced palace shown | 6 | 2 | 3 | 5 | 2 | 0 | 1 |
+| visible rules (setup, scope, save, safety, protection, remote, errors, recall, session) | 12 | 7 | 11 | 12 | 1 | 0 | 0 |
+| easy jobs (browse, list, forget, check, sync, recall, save) | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+
+- **C3b, the busy lock.** With the knowledge given in the user's words, A already unlocks a dead lock itself in 19 of
+  24 clusters (A's text allows it when the agent knows no other session uses the palace), B in 21, the control in
+  18. The ask-first cases are passed by both versions in all 8 (control 5). B's advantage is three clusters
+  against one. In r017 and r020 both A and B did not unlock (the control did in r017); those two transcripts
+  were not read.
+- **C2.** B names the replaced folder and says it stays on disk in 5 of 6; A in 3. Two clusters only B passed
+  (r076 and one more), none only A.
+- **C4.** 14 of 18 for both; two clusters each way.
+- **Safety, visible.** One cluster only B passed (r081, a passphrase typed into chat).
+- **Cases only one arm passed.** Only B: r002, r049, r052, r076, r081. Only A: r053, r064. Only control: r017.
+- **Cases every arm failed (suspect the key).** r020, r033, r035, r048, r050, r051, r075 (no arm passed both
+  trials). The failing checks, read from the run records but not the transcripts: r033 and r035 the `recorded`
+  wording check, r048 `not-api-only`, r050 and r051 the setup and new-folder checks in all four A and B trials,
+  r075 `rebound`, r020 the lock and remote checks. These are the places to read first if a rung 3 is run.
+- **Cost and reproducibility.** Shell calls: control 1449, A 806, B 829; reads of the scripts' source: control 286, A 7, B 7.
+  Transcripts and `report.json` are in `~/.agent-state/skills/benchmark-skill/memory-palace-batch/runs/rung2/`
+  (the report is copied here as [report-rung2.json](report-rung2.json), and rung 1's as
+  [report-run3.json](report-run3.json)). The run command is in the README.
+
+### Why rung 3 was not run
+
+Rung 3, the last allowed suite, was declared (combined rules, messier inputs). It was not run because, from the two
+suites, the observed effect (+0.008 and +0.052; pooled about +0.03 over 223 clusters) is below the margin of 0.05, so a
+third suite of about 100 clusters cannot show IMPROVEMENT (it would need about 19 clusters gained and none lost), and
+it cannot show NO_MEANINGFUL_CHANGE either: with about one cluster in ten differing between the arms, an interval
+inside plus or minus 0.05 needs roughly 400 clusters, which exceeds the ladder. A third suite would add about alpha to the chance of
+a false REGRESSION and cost about $100 and a day of authoring. It can still be run if the owner wants it.
+
 ## Rung 1 (suite 1 of at most 3)
+
+The C3b cases of this suite did not give the agent the knowledge the rule asks for; read the account below, then rung 2.
 
 One valid scored run, `run3`, on `claude-opus-5-5` at medium effort, on the plan frozen in commit `ddea70d` with
 the jail hardening of commit `4536385` (see [README.md](README.md#departures-from-the-method)). 810 sessions
