@@ -789,9 +789,10 @@ console.log('\none run worktree — every agent is told where to work, and a sli
   await t('a guard follows the red step and the green step of the slice',
     () => ['guard:s1:red', 'guard:s1:green'].every(l => r.calls.some(c => c.opts.label === l)))
   await t('the green guard is told the branch head the red step left', () => /h1/.test(promptFor(r, 'guard:s1:green')))
-  await t('the guard checks the main checkout and the run branch', () => {
+  await t('the guard checks the slice commits against the main checkout, not a snapshot of its head', () => {
     const p = promptFor(r, 'guard:s1:green')
-    return p.includes(`git -C ${WORKSPACE.mainPath} rev-parse HEAD`) && p.includes(`must print ${WORKSPACE.mainHead}`) && p.includes('merge-base --is-ancestor')
+    return p.includes('merge-base --is-ancestor') && p.includes(`git -C ${WORKSPACE.mainPath} rev-list`) &&
+      p.includes('--not HEAD refs/heads/master') && !p.includes(WORKSPACE.mainHead) && !/must print m\d/.test(p)
   })
   await t('the result names the worktree and branch, so the dispatcher can open the PR', () => r.compact.worktree === WORKSPACE.path && r.compact.branch === WORKSPACE.branch)
   await t('the dispatcher can name the worktree and branch', async () => {
@@ -817,6 +818,72 @@ console.log('\none run worktree — every agent is told where to work, and a sli
   await t('a worktree that is the main checkout is refused', () => inMain && /Refusing to build there/.test(inMain.message))
   const onDefault = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, branch: 'master' } : mkAgent()(p, o) }).then(() => null, e => e)
   await t('a run branch that is the default branch is refused', () => onDefault && /Refusing to build there/.test(onDefault.message))
+}
+
+console.log('\nrun checkout choices — in place, cloud, resume, commit range, unrelated movement:')
+{
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x' }
+  const withWs = ws => async (p, o) => o.label === 'workspace' ? ws : mkAgent()(p, o)
+  const ran = (args, ws) => runWorkhorse({ args, agentFn: withWs(ws) }).then(r => ({ r }), e => ({ e }))
+  const plain = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
+  const namedRun = await runWorkhorse({ args: baseArgs({ worktree: '/w/x', branch: 'feat/x' }), agentFn: mkAgent() })
+
+  const inPlace = await ran(baseArgs({ inPlace: true }), inPlaceWs)
+  await t('F1: inPlace runs in the dispatcher\'s own checkout on its own branch',
+    () => inPlace.r && inPlace.r.compact.worktree === '/clone' && inPlace.r.compact.branch === 'claude/session-x')
+  await t('F1: ...the workspace step is told to create neither a worktree nor a branch', () => {
+    const p = promptFor(inPlace.r, 'workspace')
+    return /do not create a worktree or a branch/i.test(p) && !/worktree add/.test(p)
+  })
+  await t('F1: ...and the guard drops the main-checkout check but keeps the default-branch one', () => {
+    const p = promptFor(inPlace.r, 'guard:s1:green')
+    return !p.includes('--not HEAD') && p.includes('--not refs/heads/master') && p.includes('merge-base --is-ancestor')
+  })
+  await t('F1: without the flag the workspace step still makes a worktree', () => /worktree add/.test(promptFor(plain, 'workspace')))
+  const onDefault = await ran(baseArgs({ inPlace: true }), { ...inPlaceWs, branch: 'master', mainBranch: 'master' })
+  await t('F1: in place on the default branch is still refused', () => onDefault.e && /Refusing to build there/.test(onDefault.e.message))
+  const detached = await ran(baseArgs({ inPlace: true }), { ...inPlaceWs, branch: '' })
+  await t('F1: in place on a detached HEAD is refused', () => detached.e && /no run worktree/.test(detached.e.message))
+  const viaPath = await ran(baseArgs({ worktree: '/clone' }), inPlaceWs)
+  await t('F1: a dispatcher that names the main checkout as the worktree is accepted', () => viaPath.r && viaPath.r.compact.worktree === '/clone')
+  const stranger = await ran(baseArgs(), inPlaceWs)
+  await t('F1: without the flag or a cloud session, the main checkout is still refused',
+    () => stranger.e && /Refusing to build there/.test(stranger.e.message))
+  process.env.CLAUDE_CODE_REMOTE = 'true'
+  const cloud = await ran(baseArgs(), inPlaceWs)
+  delete process.env.CLAUDE_CODE_REMOTE
+  await t('F1: a cloud session (CLAUDE_CODE_REMOTE=true) runs in place with no args',
+    () => cloud.r && cloud.r.compact.branch === 'claude/session-x')
+
+  const p0 = promptFor(plain, 'workspace')
+  await t('F2: a re-run adopts the worktree that already exists at the default path',
+    () => /already exists/.test(p0) && /adopt/i.test(p0) && /clean/.test(p0))
+  await t('F2: ...and does not make it a second time', () => /do not run .git worktree add. again/i.test(p0))
+  await t('F2: ...the same adoption step is given when the dispatcher names the worktree',
+    () => /already exists/.test(promptFor(namedRun, 'workspace')) && /adopt/i.test(promptFor(namedRun, 'workspace')))
+
+  const rangeRun = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding({ severity: 'blocker' })] } }) })
+  const rangeHead = 'h' + heads
+  const RANGE = `${WORKSPACE.runHead}..${rangeHead}`
+  await t('Q2: the review prompt names the slice\'s exact commit range',
+    () => promptFor(rangeRun, 'review:s1').includes(RANGE) && promptFor(rangeRun, 'review:s1').includes(`git -C ${WORKSPACE.path} diff ${WORKSPACE.runHead} ${rangeHead}`))
+  const refuters = rangeRun.calls.filter(c => /^refute:/.test(c.opts.label))
+  await t('Q2: the run reaches the refuters, so the check below cannot pass on an empty list', () => refuters.length > 0)
+  await t('Q2: every refuter prompt names the same range', () => refuters.every(c => c.prompt.includes(RANGE)))
+  const base = mkAgent()
+  const two = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'slice'
+    ? { slices: [{ id: 's1', title: 'S1', acceptanceCriterion: 'A1', effort: 'low' }, { id: 's2', title: 'S2', acceptanceCriterion: 'A2', effort: 'low' }] }
+    : base(p, o) })
+  const range = label => (promptFor(two, label).match(/(\w+)\.\.(\w+)/) || [])
+  await t('Q2: the second slice is reviewed against its own range, which starts where the first ended',
+    () => range('review:s1')[1] === WORKSPACE.runHead && range('review:s2')[1] === range('review:s1')[2] && range('review:s2')[2] !== range('review:s1')[2])
+
+  await t('Q1: the guard stores no head of the main checkout, so another session moving master cannot trip it', () => {
+    const p = promptFor(plain, 'guard:s1:red')
+    return !p.includes(WORKSPACE.mainHead) && !/must print m\d/.test(p)
+  })
+  await t('Q1: ...it asks that none of the slice commits is reachable from the main checkout HEAD or the default branch',
+    () => promptFor(plain, 'guard:s1:red').includes('rev-list h0..<new head> --not HEAD refs/heads/master'))
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')

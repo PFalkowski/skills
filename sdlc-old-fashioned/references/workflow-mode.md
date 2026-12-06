@@ -26,6 +26,7 @@ Workflow({
     // optional, defaults shown
     worktree: null,                        // absolute path of the run's worktree; the script makes it when this is absent or the path does not exist yet
     branch: null,                          // the run branch; defaults to workhorse/<run id>
+    inPlace: false,                        // true for "work in place" and for a cloud session (CLAUDE_CODE_REMOTE=true also sets it): run in the checkout you are in, on its branch, with no worktree or new branch made; refused on the default branch
     parallel: 1,                           // only 1 is supported; a higher value throws until each slice gets its own worktree
     maxSlices: 12,
     maxGrillRounds: 3,                     // then unresolved questions defer with their defaults logged
@@ -73,7 +74,7 @@ Never use `off` when no whole-PR review will follow: the run would report a diff
 
 | Discipline | How |
 |---|---|
-| Every agent works in the run's one worktree | The first step makes (or adopts) one worktree and branch, and every prompt names its path and branch, so no agent commits in the main checkout. After each RED and GREEN step a read-only check requires the run branch head to have moved and the main checkout's HEAD and the local default branch not to have; otherwise the slice is skipped and named in `mergeBlockedBy`. The script passes no `isolation` option: a worktree per call would hide each slice from the next. A human committing in the main checkout while a run is in flight trips that check. |
+| Every agent works in the run's one checkout | The first step makes (or adopts, when a resumed run finds it already there) one worktree and branch, or with `inPlace` uses the dispatcher's own checkout and branch. Every prompt names its path and branch, so no agent commits in the main checkout. After each RED and GREEN step a read-only check requires the run branch head to have moved and that step's new commits to be reachable from neither the main checkout's HEAD nor the local default branch; unrelated movement of either does not trip it. Reviewers and refuters are given the slice's exact `base..head` commit range, because the builders commit and a plain `git diff` is empty. The script passes no `isolation` option: a worktree per call would hide each slice from the next. |
 | Never build on a red baseline | Phase 1 runs the repo's checks and throws if any fail. |
 | No phase gets skipped | The phases are the script; documentation cannot be dropped for running long. |
 | The author never grades their own work | Every grill is a separate agent handed the artifact as text. |

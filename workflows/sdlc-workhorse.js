@@ -50,6 +50,9 @@ if ((cfg.parallel ?? 1) > 1) {
   throw new Error('sdlc-workhorse: parallel > 1 is not supported yet. Each builder call got its own worktree, so GREEN never saw the RED test and the reviewers read a tree without the slice. Run with parallel: 1 (the default).')
 }
 
+// "Work in place" (sdlc-old-fashioned Step 0.7) and a cloud session both run in the dispatcher's own checkout on the branch it
+// already has, instead of in a worktree of their own.
+const inPlace = cfg.inPlace === true || (typeof process !== 'undefined' && process.env && process.env.CLAUDE_CODE_REMOTE === 'true')
 const localSession = cfg.local === true || (typeof process !== 'undefined' && process.env && process.env.CLAUDE_LOCAL === '1')
 if (localSession) {
   throw new Error('sdlc-workhorse: refusing to start in a local-model session (CLAUDE_LOCAL=1 or args.local). Each local GPU answers one request at a time and this workflow fans agents out in parallel. Run the lifecycle phase by phase instead.')
@@ -194,31 +197,34 @@ const RM_RULE =
 phase('Workspace')
 const WORKSPACE_SCHEMA = {
   type: 'object',
-  required: ['path', 'branch', 'runHead', 'mainPath', 'mainBranch', 'mainHead', 'defaultBranch', 'defaultHead'],
+  required: ['path', 'branch', 'runHead', 'mainPath', 'mainBranch', 'defaultBranch'],
   properties: {
     path: { type: 'string', description: 'Absolute path of the run worktree; "" when it could not be made.' },
     branch: { type: 'string', description: 'The branch checked out in it.' },
     runHead: { type: 'string', description: 'git rev-parse HEAD in the run worktree.' },
     mainPath: { type: 'string', description: 'Absolute path of the main checkout (first entry of git worktree list).' },
     mainBranch: { type: 'string', description: 'The branch checked out in the main checkout, or "" when detached.' },
-    mainHead: { type: 'string', description: 'git rev-parse HEAD in the main checkout, read before any change.' },
     defaultBranch: { type: 'string', description: "origin's default branch, e.g. main or master." },
-    defaultHead: { type: 'string', description: 'git rev-parse of the LOCAL default branch, or "" when there is none.' },
   },
 }
+const wsBranch = cfg.branch || `workhorse/${runId}`
+const wsPath = cfg.worktree || `<main checkout>/.claude/worktrees/${runId}`
+const wsOnBranch = cfg.branch || !cfg.worktree ? `branch ${wsBranch}` : "a branch other than origin's default"
 const workspace = await agent(
-  `Set up the ONE git worktree this whole run works in, before anything is built.\n\n` +
+  `Set up the ONE git checkout this whole run works in, before anything is built.\n\n` +
   `1. Find the main checkout: the first entry of \`git worktree list\`, run from the directory you start in. Record its path, its ` +
-  `checked-out branch, \`git rev-parse HEAD\` there, origin's default branch (\`git symbolic-ref refs/remotes/origin/HEAD\`) and the sha of the ` +
-  `LOCAL default branch ("" when there is none). The run is checked against these facts later, so read them BEFORE any change.\n` +
+  `checked-out branch and origin's default branch (\`git symbolic-ref refs/remotes/origin/HEAD\`).\n` +
   `2. \`git fetch origin\`.\n` +
-  (cfg.worktree
-    ? `3. The worktree is ${cfg.worktree}${cfg.branch ? ` on branch ${cfg.branch}` : ''}. If it exists, check that \`git worktree list\` shows it on that branch ` +
-      `and that it is clean, then merge origin's default branch into it. If it does not exist, create it with ` +
-      `\`git worktree add -b <branch> <path> origin/<default>\` (branch: ${cfg.branch || `workhorse/${runId}`}).\n`
-    : `3. Create the worktree: \`git worktree add -b ${cfg.branch || `workhorse/${runId}`} <main checkout>/.claude/worktrees/${runId} origin/<default>\`. ` +
-      `If that branch already exists and is checked out nowhere, use it instead (\`git worktree add <path> <branch>\`) and merge origin's default branch into it.\n`) +
-  `4. Report the worktree's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
+  (inPlace
+    ? `3. Do not create a worktree or a branch, and do not change branches: the run works in the checkout you start in, on the branch it ` +
+      `already has. Report \`git rev-parse --show-toplevel\` as the path and \`git branch --show-current\` as the branch ("" when HEAD is detached). ` +
+      `Change nothing.\n`
+    : `3. The run worktree is ${wsPath} on ${wsOnBranch}. If that path already exists (an earlier run of this step made it), check that ` +
+      `\`git worktree list\` shows it on ${wsOnBranch} and that it is clean, merge origin's default branch into it and adopt it: do not run ` +
+      `\`git worktree add\` again. If it does not exist and branch ${wsBranch} already exists but is checked out nowhere, run ` +
+      `\`git worktree add <path> ${wsBranch}\` and merge origin's default branch into it. Otherwise run ` +
+      `\`git worktree add -b ${wsBranch} <path> origin/<default>\`.\n`) +
+  `4. Report the checkout's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
   `back to the main checkout, and do NOT switch branches there.\n\n` +
   `Change nothing else. ${RM_RULE}`,
   { label: 'workspace', phase: 'Workspace', model: tiers.workspace, effort: efforts.workspace, schema: WORKSPACE_SCHEMA }
@@ -226,10 +232,13 @@ const workspace = await agent(
 if (!workspace || !workspace.path || !workspace.branch) {
   throw new Error('sdlc-workhorse: no run worktree could be made, so nothing was built. Agents must never work in the main checkout.')
 }
-if (workspace.path === workspace.mainPath || workspace.branch === workspace.defaultBranch || workspace.branch === workspace.mainBranch) {
+// The dispatcher's own checkout is allowed only when the dispatcher said so: in place, a cloud session, or a worktree arg naming it.
+const inMain = workspace.path === workspace.mainPath
+const mainAllowed = inMain && (inPlace || cfg.worktree === workspace.path)
+if ((inMain && !mainAllowed) || workspace.branch === workspace.defaultBranch || (!inMain && workspace.branch === workspace.mainBranch)) {
   throw new Error(`sdlc-workhorse: the run worktree ${workspace.path} (${workspace.branch}) is the main checkout ${workspace.mainPath} (${workspace.mainBranch}) or its branch. Refusing to build there.`)
 }
-say(`Workspace: ${workspace.path} on ${workspace.branch}; main checkout ${workspace.mainPath} stays at ${String(workspace.mainHead).slice(0, 8)}`)
+say(`Workspace: ${workspace.path} on ${workspace.branch}${inMain ? " (the dispatcher's own checkout)" : `; main checkout ${workspace.mainPath} is left alone`}`)
 let runHead = workspace.runHead   // the run branch head after the last step that was checked
 const WORKTREE_RULE =
   `WHERE TO WORK: this run has ONE worktree, ${workspace.path}, on branch ${workspace.branch}. Your shell may start in the main ` +
@@ -1326,8 +1335,11 @@ async function landed(slice, step) {
     `1. \`git -C ${workspace.path} branch --show-current\` must print ${workspace.branch}.\n` +
     `2. \`git -C ${workspace.path} rev-parse HEAD\` must differ from ${runHead} (the branch head before this step), and ` +
     `\`git -C ${workspace.path} merge-base --is-ancestor ${runHead} HEAD\` must succeed.\n` +
-    `3. \`git -C ${workspace.mainPath} rev-parse HEAD\` must print ${workspace.mainHead}` +
-    `${workspace.defaultHead ? `, and \`git -C ${workspace.mainPath} rev-parse refs/heads/${workspace.defaultBranch}\` must print ${workspace.defaultHead}` : ''}.\n\n` +
+    `3. The new commits are ${runHead}..<new head>, where <new head> is the sha from check 2. They must be on the run branch only. ` +
+    (inMain
+      ? `Run \`git -C ${workspace.path} rev-list ${runHead}..<new head> --not refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the local default branch. `
+      : `Run \`git -C ${workspace.mainPath} rev-list ${runHead}..<new head> --not HEAD refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the main checkout's HEAD or the local default branch. `) +
+    `Leave refs/heads/${workspace.defaultBranch} out when no such local branch exists. Do NOT compare the main checkout's HEAD or the default branch with a value read earlier: another session may have moved the main checkout or the default branch, and that is not this run's doing.\n\n` +
     `Report ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
     READ_ONLY_RULE,
     { label: `guard:${slice.id}:${step}`, phase: 'Build', model: tiers.guard, effort: efforts.guard, schema: LANDED_SCHEMA }
@@ -1337,6 +1349,11 @@ async function landed(slice, step) {
   runHead = check.runHead
   return { ok: true }
 }
+// Builders commit, so a plain git diff in the worktree is empty. Reviewers and refuters get the slice's exact range.
+const rangeNote = (range) =>
+  `THE SLICE'S COMMITS are ${range.base}..${range.head} in ${workspace.path}: read them with \`git -C ${workspace.path} diff ${range.base} ${range.head}\` ` +
+  `(or \`git -C ${workspace.path} log -p ${range.base}..${range.head}\`). The builders committed their work, so a plain git diff or git status shows nothing: ` +
+  `this range is the slice's diff.`
 const strayCommits = (step, g) => `${step}: commits did not land only on ${workspace.branch} in ${workspace.path} — ${g.why}`
 
 const buildStages = [
@@ -1347,6 +1364,7 @@ const buildStages = [
       return { slice, skipped: 'budget' }
     }
     const planned = testOf(slice)
+    const base = runHead
     const red = await agent(
       `Slice "${slice.id}" — ${slice.title}\nACCEPTANCE CRITERION: ${slice.acceptanceCriterion}\n\n` +
       `<plan>\n${JSON.stringify(plan, null, 2)}\n</plan>\n\n${planClaimsNote}${pitfallRule}\n\n` +
@@ -1382,7 +1400,7 @@ const buildStages = [
       say(`slice ${slice.id}: ${strayCommits('red', where)}`)
       return { slice, skipped: strayCommits('red', where), red }
     }
-    return { slice, red }
+    return { slice, red, base }
   },
   // Stage 2 — GREEN, then refactor with tests green.
   async (prev) => {
@@ -1409,7 +1427,7 @@ const buildStages = [
         return { ...prev, green, skipped: strayCommits('green', where) }
       }
     }
-    return { ...prev, green }
+    return { ...prev, green, range: green && green.passed ? { base: prev.base, head: runHead } : undefined }
   },
   // Stage 3 — fresh reviewer(s) grill the diff, then findings are refute-tested.
   async (prev) => {
@@ -1419,7 +1437,7 @@ const buildStages = [
     // One reviewer. `concern` non-null = one lens of a quorum; null = the single stance.
     const grill = (concern) => agent(
       `Grill the diff for slice "${slice.id}" (${slice.title}). You never saw the author's rationale and you are not ` +
-      `here to be agreeable. Read the actual diff from the repo.\n\n` +
+      `here to be agreeable. ${rangeNote(prev.range)}\n\n` +
       (concern ? `YOUR LENS: ${concern}. Review ONLY through it — other reviewers cover the other concerns, and a ` +
                  `finding outside your lens is theirs to make, not yours to guess at.\n\n` : '') +
       `ACCEPTANCE CRITERION: ${slice.acceptanceCriterion}\n\n${pitfallRule}\n\n` +
@@ -1471,7 +1489,7 @@ const buildStages = [
     // Verify before reporting: a plausible-but-wrong finding costs a real fix cycle.
     const verified = await parallel(findings.map(f => () =>
       proven(f.summary, f.failureScenario, 'Review',
-        `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}` +
+        `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}\n${rangeNote(prev.range)}` +
         (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : ''),
         { memoKey: `${slice.id}::${f.file || ''}::${f.summary}`, refuters: blocksMerge(f) ? LENSES.length : 1 })
         .then(v => ({ ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }))
