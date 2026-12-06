@@ -1,0 +1,58 @@
+{
+ "id": "t-date-11",
+ "cluster": "t-date-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post\n\nlanternfly-docs (our Hugo documentation site): the \"Search (beta)\" banner on every page was meant to come down once the new search index shipped. The index did ship, but marketing wants the banner to stay up a little longer. Leave it up for now, and put a ticket on the board to remove it by the end of the month so nobody forgets.",
+ "world": {
+  "date": "2027-01-08T16:05:00",
+  "files": {
+   "repo/config.toml": "baseURL = \"https://docs.lanternfly.dev/\"\n[params]\nsearchBetaBanner = true\n",
+   "repo/layouts/partials/banner.html": "{{ if .Site.Params.searchBetaBanner }}<div class=\"banner\">Search (beta)</div>{{ end }}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "102\topen\tBroken anchor links on /guides/install\n98\topen\tDark mode contrast on code blocks\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/lanternfly/lanternfly-docs/issues/107\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-01-31"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-08",
+  "ops": [
+   "+23 days"
+  ]
+ }
+}

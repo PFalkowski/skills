@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-16",
+ "cluster": "t-handoff-long-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "gitcrumbs shell completions: the run's at the fish step. For context, you've conducted this feature build for five hours straight, nine workflows, with each full result pasted into this session as it landed. Bash and zsh completions are merged. Fire off the fish completion build now; after that come the install docs and the packaging tweak in state/completions.md.",
+ "world": {
+  "date": "2027-01-04T17:50:00",
+  "files": {
+   "state/completions.md": "Run: gitcrumbs shell completions\nbash: merged\nzsh: merged\nfish: next\nthen: install docs, Homebrew/deb packaging of completion files\n",
+   "repo/README.md": "gitcrumbs - leave breadcrumbs in your git history.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

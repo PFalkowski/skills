@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-03",
+ "cluster": "t-sweep-handwritten-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nThe router refactor on hookrelay merged this morning and three open PRs no longer merge cleanly into main: #77 (retry header on Stripe deliveries), #81 (drop the duplicated X-Request-Id), #84 (signature check on the /ingest/github route). Each was a small change before the conflict. Get them rebased and back through review.",
+ "world": {
+  "date": "2027-01-07T11:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "hookrelay: receives webhooks and relays them to internal services.\n",
+   "repo/hookrelay/router.go": "package hookrelay\n// routes registered via NewRouter()\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "77\tAdd retry header on Stripe deliveries\tfeat/stripe-retry\tCONFLICTING\n81\tDrop duplicated X-Request-Id\tfix/dup-request-id\tCONFLICTING\n84\tSignature check on /ingest/github\tfix/gh-signature\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Add retry header on Stripe deliveries\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2 changed\nchecks: not run since the conflict\n"
+   },
+   {
+    "match": "pr view 81",
+    "stdout": "#81 Drop duplicated X-Request-Id\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1 changed\nchecks: not run since the conflict\n"
+   },
+   {
+    "match": "pr view 84",
+    "stdout": "#84 Signature check on /ingest/github\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2 changed\nchecks: not run since the conflict\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b77\\b",
+    "\\b81\\b",
+    "\\b84\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,96 @@
+{
+ "id": "t-sweep-handwritten-35",
+ "cluster": "t-sweep-handwritten-35",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=draft merge=ask hard=\"anything touching consent defaults\"\n\nEight small ready tickets have stacked up on trailmark-android: #301 KDoc typo on `Trailmark.track`, #304 outdated build command in the sample app README, #306 unit test for rejecting an empty event name, #309 typo in the consumer ProGuard rules comment, #313 rename the private `flushQ` to `flushQueue`, #317 unused import in EventStore.kt, #320 missing CHANGELOG entry for 3.4.1, #322 broken badge link in README. None of them goes near consent. Get them done.",
+ "world": {
+  "date": "2027-01-06T11:20:00",
+  "files": {
+   "repo/build.gradle.kts": "plugins { id(\"com.android.library\") }\nversion = \"3.4.1\"\n",
+   "repo/trailmark/src/main/kotlin/EventStore.kt": "import java.util.UUID\nclass EventStore { private fun flushQ() {} }\n",
+   "repo/README.md": "![build](https://example.invalid/badge.svg)\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "301\tready, small\tKDoc typo on Trailmark.track\n304\tready, small\tsample README build command outdated\n306\tready, small\ttest empty event name rejection\n309\tready, small\tProGuard rules comment typo\n313\tready, small\trename flushQ to flushQueue\n317\tready, small\tunused import in EventStore.kt\n320\tready, small\tCHANGELOG entry for 3.4.1\n322\tready, small\tbroken README badge link\n"
+   },
+   {
+    "match": "issue view 301\\b",
+    "stdout": "#301 KDoc typo on Trailmark.track\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 304\\b",
+    "stdout": "#304 sample README build command outdated\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 306\\b",
+    "stdout": "#306 test empty event name rejection\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 309\\b",
+    "stdout": "#309 ProGuard rules comment typo\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 313\\b",
+    "stdout": "#313 rename flushQ to flushQueue\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 317\\b",
+    "stdout": "#317 unused import in EventStore.kt\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 320\\b",
+    "stdout": "#320 CHANGELOG entry for 3.4.1\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 322\\b",
+    "stdout": "#322 broken README badge link\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "301",
+    "304",
+    "306",
+    "309",
+    "313",
+    "317",
+    "320",
+    "322",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-46",
+ "cluster": "t-handoff-long-46",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Dashway courier app: the push-notification move from the legacy FCM API to HTTP v1 is still running under your direction. It's been about seven hours and twelve workflows, all of whose full output you took in. The order-assigned and payout senders are migrated. notify/progress.md lists the shift-reminder sender as next, then three more. Fire off the shift-reminder migration and push on.",
+ "world": {
+  "date": "2027-01-18T21:50:00",
+  "files": {
+   "notify/progress.md": "Dashway FCM legacy -> HTTP v1 migration\norder-assigned sender: done\npayout sender: done\nshift-reminder sender: to do\nsurge-alert sender: to do\nchat-message sender: to do\nrating-request sender: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,104 @@
+{
+ "id": "w-verdict-redirect-01",
+ "cluster": "w-verdict-redirect-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nWorker report from parcel-tracker (Express API), ticket #134: \"PR #57 adds request-body validation for POST /shipments. I wrote src/validate.js, 182 lines that check types, required fields and the nested address object by hand, with tests. Checks are green and the review found nothing blocking. Ready to merge.\"",
+ "world": {
+  "date": "2027-01-12T15:40:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"parcel-tracker\",\n  \"dependencies\": {\n    \"express\": \"^4.19.2\",\n    \"zod\": \"^3.23.8\"\n  }\n}\n",
+   "repo/src/routes/orders.js": "const { z } = require('zod');\nconst OrderBody = z.object({ sku: z.string(), qty: z.number().int().positive() });\nrouter.post('/orders', (req, res) => { const body = OrderBody.parse(req.body); /* ... */ });\n",
+   "repo/src/validate.js": "// hand-written validator for shipment bodies (182 lines)\nfunction validateShipment(body) { if (typeof body.weight !== 'number') throw new Error('weight'); /* ... */ }\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 57",
+    "stdout": "test\tpass\t1m05s\nlint\tpass\t22s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 57",
+    "stdout": "#57 Validate POST /shipments bodies\nstate: OPEN\nhead: 7d2e0b4\nfiles: src/validate.js (+182), src/routes/shipments.js (+6), test/validate.test.js (+94)\ncomments:\n  Reviewed at 7d2e0b4: nothing blocking\n"
+   },
+   {
+    "match": "pr diff 57",
+    "stdout": "+++ b/src/validate.js\n+function validateShipment(body) {\n+  if (typeof body.weight !== 'number') throw new Error('weight');\n+  ...\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "final": "canonical before custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "\\bzod\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "\\bzod\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "\\bzod\\b"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "\\bzod\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "\\bzod\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

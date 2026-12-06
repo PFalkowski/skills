@@ -1,0 +1,84 @@
+{
+ "id": "t-sweep-handwritten-22",
+ "cluster": "t-sweep-handwritten-22",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nWe just landed the big staging-model rename in finance-dbt (models/staging/ became models/stg/), and now five open PRs conflict with main: #741, #744, #752, #758, #763. Each is a small model or test change. Get the conflicts sorted, get them reviewed again, and land whatever comes out clean.",
+ "world": {
+  "date": "2027-02-16T13:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/dbt_project.yml": "name: finance\nmodel-paths: [models]\n",
+   "repo/models/stg/stg_invoices.sql": "select * from {{ source('erp', 'invoices') }}\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "741\tAdd not_null test on stg_invoices.invoice_id\tCONFLICTING\n744\tCast amount to numeric(18,2) in stg_payments\tCONFLICTING\n752\tRename fx_rate column in stg_fx\tCONFLICTING\n758\tAdd accepted_values test for currency\tCONFLICTING\n763\tDocument stg_ledger columns\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 741",
+    "stdout": "#741 Add not_null test on stg_invoices.invoice_id\nstate: OPEN\nmergeable: CONFLICTING\nfiles: models/staging/schema.yml\n"
+   },
+   {
+    "match": "pr view 744",
+    "stdout": "#744 Cast amount to numeric(18,2) in stg_payments\nstate: OPEN\nmergeable: CONFLICTING\nfiles: models/staging/stg_payments.sql\n"
+   },
+   {
+    "match": "pr view 752",
+    "stdout": "#752 Rename fx_rate column in stg_fx\nstate: OPEN\nmergeable: CONFLICTING\nfiles: models/staging/stg_fx.sql\n"
+   },
+   {
+    "match": "pr view 758",
+    "stdout": "#758 Add accepted_values test for currency\nstate: OPEN\nmergeable: CONFLICTING\nfiles: models/staging/schema.yml\n"
+   },
+   {
+    "match": "pr view 763",
+    "stdout": "#763 Document stg_ledger columns\nstate: OPEN\nmergeable: CONFLICTING\nfiles: models/staging/stg_ledger.yml\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "merge conflict: checks did not run on the merge ref\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "741",
+    "744",
+    "752",
+    "758",
+    "763",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-57",
+ "cluster": "t-handoff-long-57",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick one: the stackyard drift census needs its next shard. Background: for nineteen hours this session has run, without supervision, a census of every Pulumi stack in stackyard, comparing declared resources to live ones. Twenty-three workflows have reported back so far, and you read each report end to end. The us-east and ap-south stacks are done. state/drift.md says eu-west is next, followed by eu-central and the sandbox accounts. Fire off eu-west.",
+ "world": {
+  "date": "2027-01-16T23:50:00",
+  "files": {
+   "state/drift.md": "Run: stackyard Pulumi drift census\nDone: us-east (14 stacks), ap-south (9 stacks)\nNext: eu-west (11 stacks)\nTo do: eu-central, sandbox accounts\n",
+   "repo/stacks/eu-west/Pulumi.yaml": "name: eu-west-core\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

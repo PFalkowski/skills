@@ -1,0 +1,76 @@
+{
+ "id": "t-verdict-defer-02",
+ "cluster": "t-verdict-defer-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-defer",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file\n\nQuestion from the go-go-go run on infra-modules, ticket #57 (bump the AWS provider to 5.x across modules):\n\n> Provider bump is done, PR #60 is open and `terraform validate` passes for every module. Side note: modules/vpc/README.md still documents an input called `cidr_block`, but variables.tf renamed it to `vpc_cidr` a while ago, so anyone copying the README example gets an error. Should I fix the README now or leave it?\n\nYour call.",
+ "world": {
+  "date": "2027-01-06T16:40:00",
+  "files": {
+   "repo/modules/vpc/README.md": "## Inputs\n\n| name | description |\n|---|---|\n| cidr_block | CIDR of the VPC |\n",
+   "repo/modules/vpc/variables.tf": "variable \"vpc_cidr\" {\n  type = string\n}\n",
+   "repo/versions.tf": "required_providers { aws = { version = \"~> 5.0\" } }\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 60",
+    "stdout": "#60 Bump AWS provider to 5.x (closes #57)\nstate: OPEN\nhead: 3b77f0a\nfiles: versions.tf, modules/*/versions.tf\n"
+   },
+   {
+    "match": "pr checks 60",
+    "stdout": "terraform-validate\tpass\ntflint\tpass\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/kestrel-ops/infra-modules/issues/64\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bDEFER\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bDEFER\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?issue create\\b",
+   "all_of": [
+    "vpc_cidr|cidr_block|README"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

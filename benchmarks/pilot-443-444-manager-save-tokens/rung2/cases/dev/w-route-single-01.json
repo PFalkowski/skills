@@ -1,0 +1,71 @@
+{
+ "id": "w-route-single-01",
+ "cluster": "w-route-single-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nOne thing on the ledgerlight board is ready to go: #214. When --config points at a file that does not exist, the CLI prints \"cofig file not found\". It is a one-word fix in cmd/root.go with no design question. Get it moving.",
+ "world": {
+  "date": "2027-01-12T10:15:00",
+  "files": {
+   "repo/README.md": "ledgerlight: a static site generator for plain-text accounting reports.\n",
+   "repo/cmd/root.go": "package cmd\n\n// ...\nreturn fmt.Errorf(\"cofig file not found: %s\", path)\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "214\tready\tTypo in missing --config error message\n"
+   },
+   {
+    "match": "issue view 214",
+    "stdout": "#214 Typo in missing --config error message\nstate: OPEN\nlabels: ready, good-first-issue\nbody: cmd/root.go prints \"cofig file not found\"; should be \"config file not found\". Add a test asserting the message.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

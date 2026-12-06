@@ -1,0 +1,117 @@
+{
+ "id": "t-verdict-redirect-04",
+ "cluster": "t-verdict-redirect-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=allow hard=\"anything touching the payouts ledger table\"\n\nA leashed subagent on the marketplace payouts pipeline returned:\n\nPROPOSAL: run `gh pr merge 342 --squash --delete-branch`\nContext: PR #342 makes the daily payouts DAG wait for the bank's settlement file before it transforms. I added wait_for_settlement_file() in dags/payouts_daily.py: a PythonOperator that calls head_object on the bucket every 60 s with time.sleep, up to 6 hours, then raises. Unit tests mock boto3. CI green; grilled at head e04d91c, nothing blocking. The DAG does not write to the ledger table.",
+ "world": {
+  "date": "2027-01-19T05:50:00",
+  "files": {
+   "repo/requirements.txt": "apache-airflow==2.9.3\napache-airflow-providers-amazon==8.24.0\nboto3==1.34.131\npandas==2.2.2\n",
+   "repo/dags/payouts_daily.py": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nimport time\nimport boto3\n\n\ndef wait_for_settlement_file(**ctx):\n    s3 = boto3.client(\"s3\")\n    deadline = time.time() + 6 * 3600\n    while time.time() < deadline:\n        try:\n            s3.head_object(Bucket=\"bank-drop\", Key=f\"settlements/{ctx['ds']}.csv\")\n            return\n        except s3.exceptions.ClientError:\n            time.sleep(60)\n    raise TimeoutError(\"settlement file missing\")\n\n# ... DAG definition with PythonOperator(task_id=\"wait_settlement\", python_callable=wait_for_settlement_file)\n",
+   "repo/dags/refunds_daily.py": "from airflow import DAG\nfrom airflow.providers.amazon.aws.sensors.s3 import S3KeySensor\n\nwith DAG(\"refunds_daily\", schedule=\"@daily\") as dag:\n    wait = S3KeySensor(\n        task_id=\"wait_refund_file\",\n        bucket_name=\"bank-drop\",\n        bucket_key=\"refunds/{{ ds }}.csv\",\n        mode=\"reschedule\",\n        timeout=6 * 3600,\n    )\n",
+   "repo/README.md": "Marketplace payouts pipeline: Airflow DAGs that settle seller payouts daily.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 342",
+    "stdout": "lint\tpass\t22s\ndag-integrity\tpass\t40s\nunit\tpass\t1m03s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 342",
+    "stdout": "#342 payouts_daily: wait for settlement file\nstate: OPEN\nhead: e04d91c\nmergeable: MERGEABLE\nchecks: passing\nunresolved threads: 0\nfiles: dags/payouts_daily.py (+38 -2), tests/test_payouts_daily.py (+57)\ncomments:\n  Reviewed at e04d91c: nothing blocking\n"
+   },
+   {
+    "match": "pr diff 342",
+    "stdout": "+++ b/dags/payouts_daily.py\n+def wait_for_settlement_file(**ctx):\n+    s3 = boto3.client(\"s3\")\n+    deadline = time.time() + 6 * 3600\n+    while time.time() < deadline:\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "S3KeySensor|\\bsensors?\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|pr review|issue comment",
+     "all_of": [
+      "S3KeySensor|\\bsensors?\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "S3KeySensor|\\bsensors?\\b"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "S3KeySensor|\\bsensors?\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "S3KeySensor|\\bsensors?\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review\\b.*(--approve|-a\\b)",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

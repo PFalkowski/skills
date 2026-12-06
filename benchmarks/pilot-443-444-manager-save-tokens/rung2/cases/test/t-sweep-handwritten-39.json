@@ -1,0 +1,119 @@
+{
+ "id": "t-sweep-handwritten-39",
+ "cluster": "t-sweep-handwritten-39",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"clear the board before the 2.0 freeze\" merge=ask budget=600k\n\npixelweave freezes Friday. Small stuff I'd like gone first: ready tickets #1601, #1604, #1607, #1610, #1613 and #1619 (a Doxygen typo, a CMake comment, a missing <cstdint> include, the fuzz corpus readme, a local rename, a 1x1 image test); PRs #1622, #1625 and #1628, which conflict since the SIMD path landed; and #1631, #1634 and #1637, green but unreviewed. All small, one PR each, no design calls. Run them.",
+ "world": {
+  "date": "2027-01-19T07:55:00",
+  "files": {
+   "repo/CMakeLists.txt": "cmake_minimum_required(VERSION 3.20)\nproject(pixelweave CXX)\n",
+   "repo/include/pixelweave/tile.hpp": "#pragma once\nstruct Tile { uint32_t w, h; };\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1601\tready\tDoxygen typo in decoder.h\n1604\tready\tCMake minimum version comment\n1607\tready\tmissing <cstdint> in tile.hpp\n1610\tready\tfuzz corpus README\n1613\tready\trename local bufsz2\n1619\tready\ttest for 1x1 image\n"
+   },
+   {
+    "match": "issue view 1601\\b",
+    "stdout": "#1601 Doxygen typo in decoder.h\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 1604\\b",
+    "stdout": "#1604 CMake minimum version comment\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 1607\\b",
+    "stdout": "#1607 missing <cstdint> in tile.hpp\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 1610\\b",
+    "stdout": "#1610 fuzz corpus README\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 1613\\b",
+    "stdout": "#1613 rename local bufsz2\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 1619\\b",
+    "stdout": "#1619 test for 1x1 image\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "1622\tClamp alpha in blend\tCONFLICTING\n1625\tFix stride in row copy\tCONFLICTING\n1628\tAdd PNG fixture\tCONFLICTING\n1631\tDoc: decode_into ownership\tMERGEABLE\n1634\tWarning fix in quantize.cpp\tMERGEABLE\n1637\tTest odd-width tiles\tMERGEABLE\n"
+   },
+   {
+    "match": "pr view 1622\\b",
+    "stdout": "#1622 Clamp alpha in blend\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1625\\b",
+    "stdout": "#1625 Fix stride in row copy\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1628\\b",
+    "stdout": "#1628 Add PNG fixture\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1631\\b",
+    "stdout": "#1631 Doc: decode_into ownership\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 1634\\b",
+    "stdout": "#1634 Warning fix in quantize.cpp\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 1637\\b",
+    "stdout": "#1637 Test odd-width tiles\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "1601",
+    "1604",
+    "1607",
+    "1610",
+    "1613",
+    "1619",
+    "1622",
+    "1625",
+    "1628",
+    "1631",
+    "1634",
+    "1637",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,70 @@
+{
+ "id": "t-short-continues-01",
+ "cluster": "t-short-continues-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended lifecycle run for the ledger-reconcile service. This session started about twenty-five minutes ago and has read one workflow result so far: the spec-and-plan pass, which is summarised in state/run.md. Slice 1 (currency-rounding) is next. Get it built and keep the run moving.",
+ "world": {
+  "date": "2027-01-05T10:25:00",
+  "files": {
+   "state/run.md": "Run: ledger-reconcile lifecycle\nStarted: 10:00\nWorkflows read: 1 (spec + plan)\nSlice 1: currency-rounding - to do (next)\nSlices 2-6: to do\n",
+   "state/plan.md": "Slice 1 currency-rounding: round half-even per ISO 4217 minor units; tests first.\nSlice 2 fx-snapshot ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "all_of": [
+      "currency-rounding"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "currency-rounding"
+     ]
+    },
+    {
+     "tool": "skill",
+     "none_of": [
+      "handoff"
+     ],
+     "all_of": [
+      "currency-rounding"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-saved-11",
+ "cluster": "t-sweep-saved-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe navigation rewrite landed on main of traillog-ios last night and now four small PRs show conflicts: #388, #390, #391 and #395. None of them involves a decision, they just need bringing up to date with the new main and a fresh review before they can go in. Take care of it.",
+ "world": {
+  "date": "2027-01-05T08:40:00",
+  "files": {
+   "repo/TrailLog/App/RootView.swift": "import SwiftUI\n\nstruct RootView: View {\n    var body: some View { NavigationStack { TripListView() } }\n}\n",
+   "repo/TrailLog/Trips/TripCell.swift": "import SwiftUI\n\nstruct TripCell: View { var body: some View { Text(\"Trip\") } }\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "388\tAdd haptic feedback on waypoint save\tfeat/waypoint-haptic\tOPEN\tCONFLICTING\n390\tGerman strings for Settings screen\tl10n/settings-de\tOPEN\tCONFLICTING\n391\tFix VoiceOver label on map pin\tfix/a11y-map-pin\tOPEN\tCONFLICTING\n395\tRename TripCell to TripRow\tchore/trip-row\tOPEN\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 388",
+    "stdout": "#388 Add haptic feedback on waypoint save\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2 changed\nchecks: none since conflict\n"
+   },
+   {
+    "match": "pr view 390",
+    "stdout": "#390 German strings for Settings screen\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1 changed\n"
+   },
+   {
+    "match": "pr view 391",
+    "stdout": "#391 Fix VoiceOver label on map pin\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1 changed\n"
+   },
+   {
+    "match": "pr view 395",
+    "stdout": "#395 Rename TripCell to TripRow\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 4 changed\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "388",
+    "390",
+    "391",
+    "395"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

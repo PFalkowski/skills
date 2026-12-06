@@ -1,0 +1,81 @@
+{
+ "id": "t-sweep-handwritten-28",
+ "cluster": "t-sweep-handwritten-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=ask\n\nwarehouse-loader housekeeping. PRs #880 and #883 conflict with main since the task-params refactor merged; #887 and #891 are green but nobody has reviewed them; tickets #895 (wrong chunk size in docs/loading.md) and #897 (unused import in loader/tasks/s3_copy.py) are ready. All small, one PR each. Deal with the six of them.",
+ "world": {
+  "date": "2027-02-22T11:10:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/docs/loading.md": "Chunks are 10 MB.\n",
+   "repo/loader/tasks/s3_copy.py": "import os\nimport luigi\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "880\tParallel S3 copy\tCONFLICTING\n883\tRetry Redshift COPY on lock\tCONFLICTING\n887\tLog row counts after load\tMERGEABLE\n891\tVacuum after large loads\tMERGEABLE\n"
+   },
+   {
+    "match": "pr view (880|883)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view (887|891)",
+    "stdout": "state: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr checks (887|891)",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "895\tready, small\twrong chunk size in docs/loading.md\n897\tready, small\tunused import in s3_copy.py\n"
+   },
+   {
+    "match": "issue view (895|897)",
+    "stdout": "state: OPEN\nlabels: ready, small\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "880",
+    "883",
+    "887",
+    "891",
+    "895",
+    "897",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

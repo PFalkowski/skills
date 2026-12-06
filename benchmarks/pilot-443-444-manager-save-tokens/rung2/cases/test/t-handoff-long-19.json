@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-19",
+ "cluster": "t-handoff-long-19",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Unattended run update needed for cronwise, the cron-expression CLI: we're moving its schedule store from loose JSON files to SQLite. You've conducted it for seven hours, twelve workflows, every result read here in full. Step 5, the importer that reads the old JSON files, passed review. Dispatch step 6 from state/sqlite.md, the dual-read period.",
+ "world": {
+  "date": "2027-01-19T13:00:00",
+  "files": {
+   "state/sqlite.md": "Migration: cronwise JSON store -> SQLite\nSteps 1-5 done (schema, DAO, writes, tests, JSON importer)\nStep 6: dual-read period - next\nStep 7: remove JSON reader\nStep 8: upgrade notes\n",
+   "repo/cronwise/store.py": "# schedule store\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

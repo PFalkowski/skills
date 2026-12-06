@@ -1,0 +1,77 @@
+{
+ "id": "t-sweep-saved-05",
+ "cluster": "t-sweep-saved-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=allow\n\nPatrol summary from the watch on hookrelay (webhook relay service):\n- PR #1402 retry header rename: conflicts with main\n- PR #1408 signature check uses constant-time compare: conflicts with main\n- PR #1411 drop unused env var from Helm chart: conflicts with main\n- PR #1419 typo in delivery log message: conflicts with main\nAll four were green and reviewed before main moved. No other blockers.",
+ "world": {
+  "date": "2027-01-17T22:10:00",
+  "files": {
+   "repo/go.mod": "module github.com/example/hookrelay\n\ngo 1.23\n",
+   "repo/internal/deliver/deliver.go": "package deliver\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1402\tretry header rename\tOPEN\tCONFLICTING\n1408\tconstant-time signature compare\tOPEN\tCONFLICTING\n1411\tdrop unused env var from chart\tOPEN\tCONFLICTING\n1419\ttypo in delivery log\tOPEN\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 1402",
+    "stdout": "#1402 retry header rename\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1408",
+    "stdout": "#1408 constant-time signature compare\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1411",
+    "stdout": "#1411 drop unused env var from chart\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 1419",
+    "stdout": "#1419 typo in delivery log\nstate: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b1402\\b",
+    "\\b1408\\b",
+    "\\b1411\\b",
+    "\\b1419\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

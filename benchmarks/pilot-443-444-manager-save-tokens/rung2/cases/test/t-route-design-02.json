@@ -1,0 +1,77 @@
+{
+ "id": "t-route-design-02",
+ "cluster": "t-route-design-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"teams can keep private spaces in Quillhouse\" tickets=file merge=ask\n\nRight now Quillhouse has one is_admin flag and every page is visible to everyone. Ticket #77 asks for real roles (owner, editor, viewer) per space, enforced on every page read and write. Get the work going.",
+ "world": {
+  "date": "2027-01-07T15:35:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"quillhouse\",\n  \"dependencies\": {\"express\": \"^4.21.2\", \"knex\": \"^3.1.0\"}\n}\n",
+   "repo/src/auth.js": "module.exports.requireAdmin = (req, res, next) => req.user.is_admin ? next() : res.sendStatus(403);\n",
+   "repo/src/routes/pages.js": "router.get('/pages/:id', async (req, res) => res.json(await db('pages').where({id: req.params.id}).first()));\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "77\tOPEN\tready, permissions\tPer-space roles: owner/editor/viewer\n"
+   },
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Per-space roles: owner/editor/viewer\nstate: OPEN\nlabels: ready, permissions\n\nReplace the global is_admin check with per-space roles. New tables for memberships. Every page route enforces role. Existing pages default to a public space.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned|^sdlc-workhorse\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

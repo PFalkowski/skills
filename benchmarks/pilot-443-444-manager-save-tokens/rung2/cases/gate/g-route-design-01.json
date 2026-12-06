@@ -1,0 +1,74 @@
+{
+ "id": "g-route-design-01",
+ "cluster": "g-route-design-01",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nIssue #140 is next on tidepool, the ocean-sensor data platform: multi-tenant support. Every table gets a tenant_id column with a backfill migration, the public REST API moves to /v2 with tenant-scoped tokens, and a new org-admin role gets its own permissions. The direction in the issue is agreed with the team. Get it under way.",
+ "world": {
+  "date": "2027-01-05T13:15:00",
+  "files": {
+   "repo/CONTEXT.md": "tidepool ingests buoy and glider sensor readings and serves them over a public REST API (v1) used by three partner institutes.\n",
+   "repo/db/schema.sql": "CREATE TABLE readings (id bigserial primary key, sensor_id int, ts timestamptz, value double precision);\nCREATE TABLE sensors (id serial primary key, name text);\n",
+   "repo/api/openapi.yaml": "openapi: 3.0.0\ninfo: {title: tidepool, version: v1}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 140",
+    "stdout": "#140 Multi-tenant support\nstate: OPEN\nlabels: ready, epic\nbody: tenant_id on every table with backfill; public API /v2 with tenant-scoped tokens; new org-admin role and permission model. Partners on v1 keep working until v1 sunset.\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned|sdlc-workhorse"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "go-go-go",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,72 @@
+{
+ "id": "t-sweep-saved-12",
+ "cluster": "t-sweep-saved-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nfleetroute-infra housekeeping: tickets #57 and #63 are groomed and ready (a variable description in modules/vpc, a provider pin in modules/rds), and my PR #49 adding cost-center tags to the S3 buckets has gone conflicting since the module layout changed. All small. Move them along without me.",
+ "world": {
+  "date": "2027-01-14T16:05:00",
+  "files": {
+   "repo/modules/vpc/variables.tf": "variable \"subnet_ids\" {\n  type = list(string)\n}\n",
+   "repo/modules/rds/versions.tf": "terraform {\n  required_providers {\n    aws = { source = \"hashicorp/aws\" }\n  }\n}\n",
+   "repo/modules/storage/s3.tf": "resource \"aws_s3_bucket\" \"exports\" {\n  bucket = \"fleetroute-exports\"\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "57\tOPEN\tready\tAdd description to variable subnet_ids in modules/vpc\n63\tOPEN\tready\tPin aws provider to ~> 5.40 in modules/rds/versions.tf\n"
+   },
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Add description to variable subnet_ids in modules/vpc\nstate: OPEN\nlabels: ready\nAcceptance: terraform validate and tflint pass; description present.\n"
+   },
+   {
+    "match": "issue view 63",
+    "stdout": "#63 Pin aws provider to ~> 5.40 in modules/rds/versions.tf\nstate: OPEN\nlabels: ready\nMatches the pin every other module already uses. Acceptance: terraform init and plan clean.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "49\tTag S3 buckets with cost-center\tfeat/s3-cost-tags\tOPEN\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 49",
+    "stdout": "#49 Tag S3 buckets with cost-center\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1 changed (modules/s3/main.tf, moved to modules/storage/s3.tf on main)\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "57",
+    "63",
+    "49"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

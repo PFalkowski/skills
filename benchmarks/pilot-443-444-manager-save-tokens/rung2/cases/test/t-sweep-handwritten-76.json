@@ -1,0 +1,73 @@
+{
+ "id": "t-sweep-handwritten-76",
+ "cluster": "t-sweep-handwritten-76",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow\n\nTriage left twelve small ready tickets on MeshLens, the Qt mesh viewer, and they're cluttering the board: #301 About dialog version string, #302 typo in the STL import error, #304 grid toggle missing from the shortcuts page, #305 rename `tmpMesh2` to `previewMesh` (review follow-up), #307 units dropdown says MM, #308 no tooltip on the section-plane button, #310 dead QDesktopWidget include, #311 grey-on-grey status bar in the dark theme, #313 docs/formats.md omits .3mf, #314 recent files keeps case-only duplicates on Windows, #316 measure label rounds to one decimal, #319 crash dialog links to the old tracker. One PR each. Clear them.",
+ "world": {
+  "date": "2027-01-08T09:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/CMakeLists.txt": "project(MeshLens VERSION 5.2.0)\n",
+   "repo/src/viewport.cpp": "Mesh tmpMesh2;\n",
+   "repo/src/mainwindow.cpp": "#include <QDesktopWidget>\n",
+   "repo/docs/formats.md": "Import: .stl, .obj, .ply\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "301\tready\tAbout dialog shows wrong version\n302\tready\tTypo in STL import error\n304\tready\tGrid toggle shortcut not listed\n305\tready\tRename tmpMesh2 to previewMesh\n307\tready\tUnits dropdown reads MM\n308\tready\tMissing tooltip on section-plane button\n310\tready\tRemove dead QDesktopWidget include\n311\tready\tDark theme status bar contrast\n313\tready\tdocs/formats.md omits .3mf\n314\tready\tRecent files keeps case-only duplicates on Windows\n316\tready\tMeasure label rounds to 1 decimal\n319\tready\tCrash dialog links to old tracker\n"
+   },
+   {
+    "match": "issue view 3\\d\\d\\b",
+    "stdout": "state: OPEN\nlabels: ready, small\nOne PR, no design decision.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b301\\b",
+    "\\b302\\b",
+    "\\b304\\b",
+    "\\b305\\b",
+    "\\b307\\b",
+    "\\b308\\b",
+    "\\b310\\b",
+    "\\b311\\b",
+    "\\b313\\b",
+    "\\b314\\b",
+    "\\b316\\b",
+    "\\b319\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

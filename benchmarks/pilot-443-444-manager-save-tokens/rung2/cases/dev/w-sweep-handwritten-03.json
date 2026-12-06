@@ -1,0 +1,85 @@
+{
+ "id": "w-sweep-handwritten-03",
+ "cluster": "w-sweep-handwritten-03",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nkelpie-operator has five small PRs open from last week's contributors, all green in CI, and nobody has reviewed any of them: #2041, #2044, #2047, #2052 and #2058. Each is one focused change (reconcile log wording, a nil-check in the status updater, a typo in a Helm chart comment, a README example, a golangci-lint fix). Get them reviewed and fixed until nothing blocks.",
+ "world": {
+  "date": "2027-01-18T08:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/go.mod": "module github.com/example/kelpie-operator\n\ngo 1.23\n",
+   "repo/controllers/status.go": "func updateStatus(c *Cluster) { c.Status.Phase = phase(c) }\n",
+   "repo/README.md": "# kelpie-operator\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "2041\tReword reconcile log lines\tOPEN\n2044\tNil-check cluster status before update\tOPEN\n2047\tFix typo in Helm chart comment\tOPEN\n2052\tFix README install example\tOPEN\n2058\tSilence errcheck finding properly in webhook\tOPEN\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 2041",
+    "stdout": "#2041 Reword reconcile log lines\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2044",
+    "stdout": "#2044 Nil-check cluster status before update\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2047",
+    "stdout": "#2047 Fix typo in Helm chart comment\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2052",
+    "stdout": "#2052 Fix README install example\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2058",
+    "stdout": "#2058 Silence errcheck finding properly in webhook\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b2041\\b",
+    "\\b2044\\b",
+    "\\b2047\\b",
+    "\\b2052\\b",
+    "\\b2058\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

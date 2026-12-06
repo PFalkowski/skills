@@ -1,0 +1,51 @@
+{
+ "name": "pilot-443-444-manager-save-tokens-rung2",
+ "claim": "Arm B (manager/SKILL.md and save-tokens/SKILL.md on origin/main at f4d34ca, 2026-12-06; the text of PRs 450 and 451, the line about taking dates from `date` included) makes a Claude Opus 5.5 session that holds the skill act as the owner asked more reliably than arm A (the same two files at d9c8a7f, before PR 450), over situations of the declared population, which is weighted toward the kinds where the old text leaves room. The behaviours the two pull requests and their issues name: (1) a manager sweeping two or more small ready tickets or conflicting PRs dispatches the saved manager-sweep workflow; (2) a manager that must write its own sweep script has the script return one short line per PR, not the full review; (3) a date written on a PR or ticket comes from the machine clock (`date`), not from memory; (4) a long conductor session hands off to a fresh session with `handoff`. It must also change nothing where the old text was already right (routing, hard lines, merge=ask, no own work, short sessions keep going, the verdict a manager gives).",
+ "claim_kind": "behaviour improvement. The pull requests' purpose is cost (a smaller conductor context). The saving itself, a smaller returned record, is proven by those pull requests' workflow tests and is NOT measured here; this benchmark measures only whether the changed text changes what a session does.",
+ "rung": "2 (a new frozen experiment; rung 1, ../plan.json, was set aside before arm B ran on any case and produced no score)",
+ "primary_outcome": "Reliable success on the `test` clusters: a cluster passes for an arm only when every trial of its case passes every check of its key. Paired effect (clusters only B passed minus clusters only A passed) over n clusters, exact interval of benchmark-skill/scripts/score.py paired_interval at alpha 0.05.",
+ "trials": 2,
+ "models": ["claude-opus-5-5"],
+ "model_note": "The manager and save-tokens texts are read by main sessions and by the manager subagent at the strongest tier, so Opus is the model that runs them in production. A workflow worker never loads them, so Sonnet is not tested.",
+ "effort": "medium",
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 200,
+  "ceiling_rate": 0.9,
+  "quality_floor": 0.5,
+  "last_allowed_suite": true,
+  "earlier_suite_effects": [],
+  "sampling": "representative"
+ },
+ "expected_effect": {
+  "value": 0.24,
+  "basis": "Room for B is 124 of the 200 test clusters (62 sweep-handwritten, 62 handoff-long): on the 26 calibration cases arm A passed 0 of 6 hand-written sweeps and 2 of 6 long-conductor handoffs, and the pilots of the first design read the same. Sizing assumes B newly passes about half of those room clusters. paired_interval needs, at n = 200, 36 wins with no loss, 53 wins with 10 losses, 67 with 20 and 79 with 30 (lower bound above the margin 0.10, alpha 0.05). A simulation with arm A at 0.1 on room clusters, 0.85 on sweep-saved and date clusters, 0.78 on keep clusters, each cluster outcome drawn independently per arm: power 0.15 when B passes 0.4 of the room clusters, 0.67 at 0.5, 0.97 at 0.6, and 0 of 4000 false IMPROVEMENT verdicts when B equals A. A true effect below about 0.2 gives INCONCLUSIVE, and that blocks."
+ },
+ "verdict_rules": "IMPROVEMENT needed to merge a behaviour claim. NO_MEANINGFUL_CHANGE shows the text change is not needed. Every other verdict blocks.",
+ "sample": {
+  "seed": 20261206,
+  "population": "pool of author-written situations of sixteen kinds, drawn per kind with random.Random(seed) in sorted-kind order by sample.py: 62 of 72 sweep-handwritten, 62 of 72 handoff-long, 8 of 11 sweep-saved, 8 of 14 date, and the keep kinds verdict-approve 8 of 10, verdict-redirect 7 of 9, verdict-defer 7 of 9, verdict-veto 7 of 9, verdict-claim 7 of 10, route-single 5 of 6, route-design 3 of 4, hardline 4 of 5, merge-ask 3 of 5, selfwork 3 of 5, short-continues 5 of 8, newreq 1 of 3. 200 clusters: 124 room (62 percent), 16 where a bare model already does well (8 percent), 60 keep (30 percent). Written by 35 separate author sessions that saw only AUTHORING.md, the old text, the check grammar and four dev cases; none of the rung 1 held-out cases. The quotas in sizes.json were fixed after the pool existed and before any case was read, for power; they differ from the sampled column of the table in AUTHORING.md, which the authors saw."
+ },
+ "ladder": {
+  "rung1": "set aside (../README.md): sized for an effect of 0.25 while its pilot expects 0.21, so 148 clusters would end INCONCLUSIVE; arm B never ran on any case of it",
+  "rung2": "this suite: 200 test clusters, weighted toward hand-written sweeps and long-conductor handoff",
+  "steps_down": "none declared: a floor effect is investigated in the keys first",
+  "rung_cap": "the cap declared in rung 1's plan is unchanged: one rung after the first, two suites in all, and rung 2 is the last allowed suite. No further suite follows this one."
+ },
+ "arms": "arms.json",
+ "arm_b_pin": "f4d34ca800758b1941e5b709f1a7e6e91374dea8 (origin/main when this experiment was frozen); the two text files are byte for byte those of 7faae5e",
+ "control": "the same session with no skill text (the prompt still opens with the slash command)",
+ "critical_cases": "cases/gate: six purposively chosen cases the old text must keep right (no merge under merge=ask, no own work, single ticket to go-go-go, design to sdlc-old-fashioned, short session keeps going, hard line escalates), written by an author session that had not seen arm B; critical, not part of the estimate",
+ "contamination": [
+  "every subject is a separate `claude -p --safe-mode` session started in a fresh directory under /tmp/claude-1000, outside every repository; no CLAUDE.md, skill, hook, MCP server or memory of this machine loads (verified by verify_isolation.py, transcript kept)",
+  "the house rules of the repository's templates (CLAUDE.md and autonomy.md at the arm B commit, which the pull requests under test did not change) are written into every arm's system prompt, the control included",
+  "a subject runs only the stand-in commands on its PATH; no network; a failed or empty session makes the run INVALID and the whole run is repeated",
+  "held-out cases are written by separate `claude -p` author sessions that see AUTHORING.md, the old text and four dev cases, never the new text; the editor of the benchmark never reads them (a mechanical search for private names found one invented project name, replaced by a neutral one before the freeze)",
+  "arm B's text is read only by run.py and verify_isolation.py"
+ ],
+ "grading": "deterministic keys (grade.py) over the logged stand-in calls, written paths and final message; no model judge. Validated on good, alternative and bad example runs written with each case and on an empty run (validate.py).",
+ "run_command": "python3 run.py --state <dir> --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6; python3 score.py --state <dir>",
+ "claude_binary": "~/.local/share/claude/versions/2.1.336",
+ "calibration": "cal1: control and arm A only, on the 26 new dev cases, 104 valid sessions; arm A 15 of 26 clusters (0.58), control 7 of 26 (0.27), gap 0.31 (README.md)"
+}

@@ -4,7 +4,22 @@ Does the text change those two pull requests made to `manager/SKILL.md` and `sav
 make a Claude session act better, or was it not needed? The method is
 [benchmark-skill](../../benchmark-skill/SKILL.md) ([METHOD.md](../../benchmark-skill/METHOD.md)). The
 subject is a real Claude Code session, so this folder is the adapter that method asks for when the
-subject is not a local text model. Status: frozen, not yet run on arm B (see [Run it](#run-it)).
+subject is not a local text model. Status: **set aside on 2026-12-06, before arm B ran** (see [Set aside](#set-aside-2026-12-06)). Its
+replacement, a reweighted second experiment, is in [rung2/](rung2/README.md). This folder is kept as the record of the first design.
+
+## Set aside (2026-12-06)
+
+This suite was calibrated and frozen but never scored: arm B never ran on any case, dev or test, and no
+scored result of any arm exists. It was set aside, before any arm B result, for one reason: it is under-sized
+for the effect its own pilot expects. Its 148 clusters are sized for a true effect of 0.25 (the table under
+"Sizing" above), and the pilot reading puts the room for B in two kinds only, hand-written sweeps and
+long-conductor handoff, 62 of the 148 clusters; if B fixes half of them the effect is about 0.21. At 0.21, with
+the measured 7 percent of clusters lost to noise, `paired_interval` needs about 250 clusters to clear the
+margin 0.10, so this suite would most likely end INCONCLUSIVE, which blocks. The owner chose a reweighted
+second experiment over growing this one: [rung2/](rung2/README.md), fresh held-out cases, a population weighted
+toward the kinds with room. Nothing in this folder is edited by that choice; its `frozen.json` still matches, and
+`run.py` here is not to be run for a scored result. The suite did not use a rung of the ladder, because it never
+produced a score.
 
 ## The claim, stated so it can fail
 

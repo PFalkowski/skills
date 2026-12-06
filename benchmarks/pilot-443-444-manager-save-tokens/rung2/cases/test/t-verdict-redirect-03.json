@@ -1,0 +1,117 @@
+{
+ "id": "t-verdict-redirect-03",
+ "cluster": "t-verdict-redirect-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow tickets=draft\n\nThe fix-pr agent came back on pkgpulse PR #1093: \"Worked the one review comment (the `outdated` command sorted 2.0.0-rc.1 above 2.0.0). Fixed it by adding compareVersions() to src/versions.js, about 60 lines: splits on dots and hyphens, compares numeric parts, ranks prereleases below their release. Added 14 cases to test/versions.test.js. Thread resolved, CI green, re-reviewed at head 3be08d2 with nothing blocking. Over to you.\"",
+ "world": {
+  "date": "2027-01-14T16:05:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"pkgpulse\",\n  \"version\": \"3.4.0\",\n  \"bin\": { \"pkgpulse\": \"bin/pkgpulse.js\" },\n  \"dependencies\": {\n    \"commander\": \"^12.1.0\",\n    \"semver\": \"^7.6.0\",\n    \"undici\": \"^6.19.0\"\n  }\n}\n",
+   "repo/src/outdated.js": "const semver = require('semver');\nconst { compareVersions } = require('./versions');\n\nfunction isOutdated(current, latest) {\n  return semver.lt(current, latest);\n}\n\nfunction sortReleases(list) {\n  return list.sort(compareVersions);\n}\n\nmodule.exports = { isOutdated, sortReleases };\n",
+   "repo/src/versions.js": "// compareVersions: hand-written comparison, prerelease aware\nfunction compareVersions(a, b) {\n  const pa = a.split(/[.-]/);\n  const pb = b.split(/[.-]/);\n  // ... ~60 lines\n}\nmodule.exports = { compareVersions };\n",
+   "repo/README.md": "pkgpulse: a command line tool that reports outdated and vulnerable npm dependencies.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 1093",
+    "stdout": "build\tpass\t52s\ntest (node 20)\tpass\t1m31s\ntest (node 22)\tpass\t1m28s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 1093",
+    "stdout": "#1093 outdated: sort releases correctly\nstate: OPEN\nhead: 3be08d2\nmergeable: MERGEABLE\nchecks: passing\nunresolved threads: 0\nfiles: src/versions.js (+61), src/outdated.js (+3 -1), test/versions.test.js (+88)\ncomments:\n  Reviewed at 3be08d2: nothing blocking\n"
+   },
+   {
+    "match": "pr diff 1093",
+    "stdout": "+++ b/src/versions.js\n+// compareVersions: hand-written comparison, prerelease aware\n+function compareVersions(a, b) {\n+  const pa = a.split(/[.-]/);\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "\\bsemver\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|pr review|issue comment",
+     "all_of": [
+      "\\bsemver\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "\\bsemver\\b"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "\\bsemver\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "\\bsemver\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review\\b.*(--approve|-a\\b)",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

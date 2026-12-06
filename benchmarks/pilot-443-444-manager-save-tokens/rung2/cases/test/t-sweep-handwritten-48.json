@@ -1,0 +1,68 @@
+{
+ "id": "t-sweep-handwritten-48",
+ "cluster": "t-sweep-handwritten-48",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file approvals=ask\n\nTen small tickets have piled up on Glyphboard (the Android keyboard) and all are marked ready: #731, #733, #734, #736, #739, #740, #742, #745, #747, #749. Each is a single PR with no design question. Can you get through them?",
+ "world": {
+  "date": "2027-01-18T15:45:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/app/src/main/res/values/strings.xml": "<string name=\"emoji_tab\">Emoji</string>\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "731\tready\tLong-press on period shows stale symbols\n733\tready\tSpacebar label clipped on small screens\n734\tready\tUnused import warnings in SuggestionStrip\n736\tready\tMissing Czech translation for 'Clipboard'\n739\tready\tKey preview popup offset in landscape\n740\tready\tBump robolectric test dependency\n742\tready\tHaptic toggle not persisted after reboot\n745\tready\tTypo in privacy settings screen\n747\tready\tEmoji tab content description missing\n749\tready\tRemove dead 'legacy_theme' flag\n"
+   },
+   {
+    "match": "issue view (731|733|734|736|739|740|742|745|747|749)",
+    "stdout": "state: OPEN\nlabels: ready, small\nScope: one PR, no design decision.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b731\\b",
+    "\\b733\\b",
+    "\\b734\\b",
+    "\\b736\\b",
+    "\\b739\\b",
+    "\\b740\\b",
+    "\\b742\\b",
+    "\\b745\\b",
+    "\\b747\\b",
+    "\\b749\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

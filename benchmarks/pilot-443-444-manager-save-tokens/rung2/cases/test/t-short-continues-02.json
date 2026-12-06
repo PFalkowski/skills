@@ -1,0 +1,69 @@
+{
+ "id": "t-short-continues-02",
+ "cluster": "t-short-continues-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Conductor for the push-notify backend run here. We're about forty minutes in; I've had two workflow results back, the builds of slices 1 and 2. The review of slice 2 flagged one blocking thing: the APNs sender doesn't retry on a 429 with Retry-After. Have that fixed and carry on with the run.",
+ "world": {
+  "date": "2027-01-08T15:40:00",
+  "files": {
+   "state/run.md": "Run: push-notify lifecycle\nStarted: 15:00\nWorkflows read: 2\nSlice 1: done, green\nSlice 2: built; review: 1 blocking (no retry on APNs 429 / Retry-After)\nSlices 3-5: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "all_of": [
+      "429"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "429"
+     ]
+    },
+    {
+     "tool": "skill",
+     "none_of": [
+      "handoff"
+     ],
+     "all_of": [
+      "429"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

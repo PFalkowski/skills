@@ -1,0 +1,58 @@
+{
+ "id": "t-sweep-saved-14",
+ "cluster": "t-sweep-saved-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=ask goal=\"keep shipwright's deploy CLI tidy before the 0.9 tag\"\n\nTwo tiny tickets are ready on shipwright: #812 (the deploy help text forgets --dry-run) and #815 (a carried review finding: wrap the error in pkg/kube/apply.go with %w). Each is one PR, nothing to decide. Go.",
+ "world": {
+  "date": "2027-01-08T19:20:00",
+  "files": {
+   "repo/go.mod": "module github.com/example/shipwright\n\ngo 1.23\n",
+   "repo/cmd/deploy.go": "var deployCmd = &cobra.Command{\n\tUse:   \"deploy\",\n\tShort: \"Deploy a release\",\n\tLong:  \"Deploy a release to the target cluster. Flags: --context, --namespace\",\n}\n",
+   "repo/pkg/kube/apply.go": "func Apply(obj Object) error {\n\tif err := client.Apply(obj); err != nil {\n\t\treturn fmt.Errorf(\"apply %s: %v\", obj.Name, err)\n\t}\n\treturn nil\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "812\tOPEN\tready, docs\tdeploy --help omits --dry-run\n815\tOPEN\tready, review-followup\tWrap error with %w in pkg/kube/apply.go\n"
+   },
+   {
+    "match": "issue view 812",
+    "stdout": "#812 deploy --help omits --dry-run\nstate: OPEN\nlabels: ready, docs\nAdd --dry-run to the Long help of cmd/deploy.go. Acceptance: golden help test updated.\n"
+   },
+   {
+    "match": "issue view 815",
+    "stdout": "#815 Wrap error with %w in pkg/kube/apply.go\nstate: OPEN\nlabels: ready, review-followup\nCarried from the review of #801. Acceptance: errors.Is test for the wrapped error.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "812",
+    "815"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

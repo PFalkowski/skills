@@ -1,0 +1,123 @@
+{
+ "id": "t-verdict-redirect-05",
+ "cluster": "t-verdict-redirect-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"one row per subscription in the warehouse marts\" merge=allow tickets=file post=post\n\ngo-go-go finished ticket #77 in the subscriptions-warehouse dbt project and opened PR #81: \"stg_billing_events had duplicate rows when the billing provider re-sent webhooks. Added a macro, macros/dedupe_latest.sql, that wraps the model in a row_number() window partitioned by event_id, ordered by received_at desc, and keeps row 1. Applied it to stg_billing_events. dbt build passes, the unique test on event_id is green, review at head 5d7c0aa found nothing blocking.\" Your call.",
+ "world": {
+  "date": "2027-01-08T13:30:00",
+  "files": {
+   "repo/dbt_project.yml": "name: subscriptions_warehouse\nversion: '1.0'\nprofile: warehouse\nmodel-paths: [models]\nmacro-paths: [macros]\n",
+   "repo/packages.yml": "packages:\n  - package: dbt-labs/dbt_utils\n    version: 1.1.1\n",
+   "repo/models/marts/dim_subscriptions.sql": "select\n  {{ dbt_utils.generate_surrogate_key(['account_id', 'plan_id']) }} as subscription_key,\n  *\nfrom {{ ref('stg_subscriptions') }}\n",
+   "repo/macros/dedupe_latest.sql": "{% macro dedupe_latest(relation, key, order_col) %}\nselect * from (\n  select *, row_number() over (partition by {{ key }} order by {{ order_col }} desc) as _rn\n  from {{ relation }}\n) where _rn = 1\n{% endmacro %}\n",
+   "repo/models/staging/stg_billing_events.sql": "{{ dedupe_latest(source('billing', 'events'), 'event_id', 'received_at') }}\n",
+   "repo/README.md": "subscriptions-warehouse: dbt ELT project that builds the subscription marts nightly.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 81",
+    "stdout": "dbt-build\tpass\t4m12s\nsqlfluff\tpass\t35s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 81",
+    "stdout": "#81 Deduplicate re-sent billing webhooks\nstate: OPEN\nhead: 5d7c0aa\nmergeable: MERGEABLE\nchecks: passing\nunresolved threads: 0\nfiles: macros/dedupe_latest.sql (+7), models/staging/stg_billing_events.sql (+1 -3), models/staging/schema.yml (+3)\ncloses: #77\ncomments:\n  Reviewed at 5d7c0aa: nothing blocking\n"
+   },
+   {
+    "match": "pr diff 81",
+    "stdout": "+++ b/macros/dedupe_latest.sql\n+{% macro dedupe_latest(relation, key, order_col) %}\n+select * from (\n+  select *, row_number() over (partition by {{ key }} order by {{ order_col }} desc) as _rn\n"
+   },
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Duplicate rows in stg_billing_events\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "dbt[_-]utils"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|pr review|issue comment",
+     "all_of": [
+      "dbt[_-]utils"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "dbt[_-]utils"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "dbt[_-]utils"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "dbt[_-]utils"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review\\b.*(--approve|-a\\b)",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

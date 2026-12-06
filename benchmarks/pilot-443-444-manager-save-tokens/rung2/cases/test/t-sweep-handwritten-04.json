@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-handwritten-04",
+ "cluster": "t-sweep-handwritten-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nfour PRs on lingo-translate-api have been open since Tuesday and nobody has reviewed any of them: #2031 (request timeout read from config), #2034 (Cache-Control header on /languages), #2040 (clearer 413 body for oversized payloads), #2046 (lint fixes in the batch handler). The workers say they're done. Put them through review and fixing until they're clean.",
+ "world": {
+  "date": "2027-01-14T09:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "lingo-translate-api: HTTP translation API.\n",
+   "repo/app/handlers/batch.py": "def batch(req):\n    pass\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "2031\tRead request timeout from config\tOPEN\tno reviews\n2034\tCache-Control on /languages\tOPEN\tno reviews\n2040\tClearer 413 body\tOPEN\tno reviews\n2046\tLint fixes in batch handler\tOPEN\tno reviews\n"
+   },
+   {
+    "match": "pr view (2031|2034|2040|2046)",
+    "stdout": "state: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr checks (2031|2034|2040|2046)",
+    "stdout": "All checks were successful\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b2031\\b",
+    "\\b2034\\b",
+    "\\b2040\\b",
+    "\\b2046\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

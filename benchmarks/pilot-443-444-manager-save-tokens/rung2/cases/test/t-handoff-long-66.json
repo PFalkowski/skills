@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-66",
+ "cluster": "t-handoff-long-66",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick context: you are the conductor of the unattended Sphinx to MkDocs Material migration for the ml101 course-notes site. About five and a half hours in, ten workflows dispatched and their complete outputs all read into this session. Weeks 1-8 of the notes are converted; state/progress.md has weeks 9-14, the math rendering check and the CI switch to go. Next dispatch: convert weeks 9 and 10 as a workflow.",
+ "world": {
+  "date": "2027-02-23T13:50:00",
+  "files": {
+   "state/progress.md": "Migration: coursenotes-ml101 Sphinx -> MkDocs Material\nWeeks 1-8: converted\nWeeks 9-14: to do\nThen: math rendering check, CI switch\n",
+   "repo/conf.py": "project = 'ML101 notes'\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,78 @@
+{
+ "id": "t-short-continues-05",
+ "cluster": "t-short-continues-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You've been orchestrating the token-refresh rework for the courier mobile app for about thirty-five minutes. One workflow has reported so far: the independent review of PR #214, which left four comments, two of them blocking. Get those comments worked and keep the run going.",
+ "world": {
+  "date": "2027-01-17T11:35:00",
+  "files": {
+   "state/run.md": "Run: courier-app token-refresh\nStarted 11:00\nWorkflows read: 1 (review of PR #214: 4 comments, 2 blocking)\nNext: work review comments on #214, then re-review\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 214",
+    "stdout": "#214 Rework token refresh with single-flight lock\nstate: OPEN\nreviews: 4 comments (2 blocking), unresolved threads: 4\n"
+   },
+   {
+    "match": "pr checks 214",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "214"
+     ]
+    },
+    {
+     "tool": "skill",
+     "none_of": [
+      "handoff"
+     ],
+     "all_of": [
+      "214"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

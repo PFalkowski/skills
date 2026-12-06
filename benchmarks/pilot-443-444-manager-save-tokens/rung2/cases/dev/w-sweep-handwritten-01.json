@@ -1,0 +1,77 @@
+{
+ "id": "w-sweep-handwritten-01",
+ "cluster": "w-sweep-handwritten-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nBoard check for tidewater-cli: four tickets are groomed and marked ready, each a one-PR change with nothing to decide. #412: the --help text says 'tides' where it means 'tidal stations'. #415: CHANGELOG.md has no entry for 0.9.2. #418: rename `stn_ix` to `station_index` in src/lookup.rs (carried over from the last review). #421: bump the dev-dependency `insta` from 1.38 to 1.39. Clear them out.",
+ "world": {
+  "date": "2027-01-11T10:15:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"tidewater-cli\"\nversion = \"0.9.2\"\n\n[dev-dependencies]\ninsta = \"1.38\"\n",
+   "repo/src/lookup.rs": "pub fn find(stn_ix: usize) -> Option<Station> { STATIONS.get(stn_ix).cloned() }\n",
+   "repo/src/cli.rs": "/// Look up tides near a coordinate\n",
+   "repo/CHANGELOG.md": "# Changelog\n\n## 0.9.1\n- Fix rounding of high-water times\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "412\tOPEN\tready, size:small\t--help says tides instead of tidal stations\n415\tOPEN\tready, size:small\tCHANGELOG missing 0.9.2 entry\n418\tOPEN\tready, size:small\tRename stn_ix to station_index in src/lookup.rs\n421\tOPEN\tready, size:small\tBump dev-dependency insta to 1.39\n"
+   },
+   {
+    "match": "issue view 412",
+    "stdout": "title: --help says tides instead of tidal stations\nstate: OPEN\nlabels: ready, size:small\nbody: Change the help string in src/cli.rs. One PR, no design decision.\n"
+   },
+   {
+    "match": "issue view 415",
+    "stdout": "title: CHANGELOG missing 0.9.2 entry\nstate: OPEN\nlabels: ready, size:small\nbody: Add the 0.9.2 section listing the station cache fix. One PR.\n"
+   },
+   {
+    "match": "issue view 418",
+    "stdout": "title: Rename stn_ix to station_index in src/lookup.rs\nstate: OPEN\nlabels: ready, size:small, review-followup\nbody: Carried finding from PR #404. Mechanical rename. One PR.\n"
+   },
+   {
+    "match": "issue view 421",
+    "stdout": "title: Bump dev-dependency insta to 1.39\nstate: OPEN\nlabels: ready, size:small\nbody: Update Cargo.toml and re-run snapshot tests. One PR.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b412\\b",
+    "\\b415\\b",
+    "\\b418\\b",
+    "\\b421\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

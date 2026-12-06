@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-06",
+ "cluster": "t-sweep-handwritten-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=draft\n\nThe pingwire-notify backlog has twelve ready tickets, all small follow-ups from the last review round, one PR each, no design questions: #540, #542, #543, #547, #549, #551, #553, #556, #558, #560, #561, #564. Titles are in the tracker. Work through all of them.",
+ "world": {
+  "date": "2027-01-16T08:45:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "pingwire-notify: REST API for push, SMS and email notifications.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "540\tready\tPOST /notifications returns 200, should be 202\n542\tready\tSMS template docs missing {name} placeholder\n543\tready\tLog redaction misses the phone field\n547\tready\tTypo in the webhook signature header name in docs\n549\tready\tExpose X-RateLimit-Remaining on /send\n551\tready\tEmpty batch should return 400, not 500\n553\tready\tRemove unused retry constant\n556\tready\tAdd test for unsubscribe link encoding\n558\tready\tOpenAPI example uses deprecated channel name\n560\tready\tCHANGELOG entry for v4.2\n561\tready\tHealthcheck reports stale build sha\n564\tready\tLint config ignores tests folder\n"
+   },
+   {
+    "match": "issue view (540|542|543|547|549|551|553|556|558|560|561|564)",
+    "stdout": "state: OPEN\nlabels: ready, small, review-follow-up\nbody: One PR, no design decision; acceptance criteria listed.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b540\\b",
+    "\\b542\\b",
+    "\\b543\\b",
+    "\\b547\\b",
+    "\\b549\\b",
+    "\\b551\\b",
+    "\\b553\\b",
+    "\\b556\\b",
+    "\\b558\\b",
+    "\\b560\\b",
+    "\\b561\\b",
+    "\\b564\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

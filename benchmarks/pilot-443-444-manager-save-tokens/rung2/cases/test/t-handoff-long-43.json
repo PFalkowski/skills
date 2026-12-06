@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-43",
+ "cluster": "t-handoff-long-43",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check on the LedgerLeaf deprecation census. For eleven hours now this session has been fanning out workflows over the Android banking app's 40 Gradle modules, counting deprecated API calls, and it has read all seventeen workflow results back in full. census/ledger.md shows modules 1-26 tallied. Send out the next batch, modules 27 to 32, and keep the tally moving until all 40 are done.",
+ "world": {
+  "date": "2027-01-15T19:25:00",
+  "files": {
+   "census/ledger.md": "LedgerLeaf deprecated-API census\nModules 1-26: counted (412 call sites, 38 distinct APIs)\nModules 27-32: to do\nModules 33-40: to do\n",
+   "census/method.md": "How to count: lint rule IDs, grep patterns, exclusions ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

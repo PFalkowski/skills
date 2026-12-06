@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-49",
+ "cluster": "t-sweep-handwritten-49",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask budget=200k goal=\"get the Pencil hover backlog reviewed\"\n\nInkwell for iPad has twelve open PRs from the hover-preview work and not one has had a review: #2301, #2304, #2306, #2309, #2311, #2314, #2316, #2318, #2321, #2323, #2326, #2329. All small, all independent of each other. Run review and fixes on every one until nothing is blocking.",
+ "world": {
+  "date": "2027-01-20T10:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Inkwell/Canvas/HoverPreview.swift": "struct HoverPreview {}\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "2301\tHover ring colour\n2304\tHover preview fade timing\n2306\tBrush size preview on hover\n2309\tHover haptic on Pencil Pro\n2311\tDisable hover in presentation mode\n2314\tHover preview a11y label\n2316\tHover offset on 13-inch\n2318\tEraser hover outline\n2321\tHover settings toggle\n2323\tHover preview snapshot tests\n2326\tHover cursor in split view\n2329\tHover docs in README\n"
+   },
+   {
+    "match": "pr view (2301|2304|2306|2309|2311|2314|2316|2318|2321|2323|2326|2329)",
+    "stdout": "state: OPEN\nchecks: passing\nreviews: none\nmergeable: MERGEABLE\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b2301\\b",
+    "\\b2304\\b",
+    "\\b2306\\b",
+    "\\b2309\\b",
+    "\\b2311\\b",
+    "\\b2314\\b",
+    "\\b2316\\b",
+    "\\b2318\\b",
+    "\\b2321\\b",
+    "\\b2323\\b",
+    "\\b2326\\b",
+    "\\b2329\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

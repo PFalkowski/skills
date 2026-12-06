@@ -1,0 +1,87 @@
+{
+ "id": "t-verdict-approve-11",
+ "cluster": "t-verdict-approve-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file post=post\n\nThe fix-pr agent on parcelpost-sdk (Python client for the shipping-rates API) says: \"Resolved both review threads on PR #117: the `timeout` parameter hint is now float instead of int and the docstring matches. Pushed 3ab4f90. The re-review of the delta at 3ab4f90 found nothing blocking and all checks pass. Ready to merge.\"",
+ "world": {
+  "date": "2027-01-05T16:40:00",
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"parcelpost-sdk\"\nversion = \"2.4.1\"\nrequires-python = \">=3.10\"\ndependencies = [\"httpx>=0.27\"]\n",
+   "repo/parcelpost/client.py": "class Client:\n    def __init__(self, api_key: str, timeout: float = 10.0):\n        \"\"\"timeout: seconds, may be fractional.\"\"\"\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 117",
+    "stdout": "lint\tpass\t22s\nmypy\tpass\t48s\npytest (3.10)\tpass\t2m03s\npytest (3.12)\tpass\t1m58s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 117",
+    "stdout": "#117 Fix timeout type hint and docstring\nstate: OPEN\nbase: main\nhead: 3ab4f90\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nunresolved review threads: 0 (2 resolved)\ncomments:\n  reviewer: Reviewed at 1d07c3e: 2 findings (timeout hint, docstring)\n  reviewer: Reviewed at 3ab4f90: nothing blocking\n"
+   },
+   {
+    "match": "^api\\b",
+    "stdout": "reviewThreads: 2 total, 2 resolved, 0 unresolved\nhead: 3ab4f90\n"
+   },
+   {
+    "match": "pr merge 117",
+    "stdout": "\u2713 Squashed and merged pull request #117 (Fix timeout type hint and docstring)\n"
+   },
+   {
+    "match": "pr comment 117",
+    "stdout": "https://github.com/parcelpost/parcelpost-sdk/pull/117#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b117\\b"
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(pr (checks|view)|api)\\b[^\\n]*\\b117\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b117\\b"
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,34 @@
+{
+  "a": {
+    "label": "old text",
+    "commit": "d9c8a7f0c2b536982db628e17ac97d675038fecd",
+    "note": "the parent of 29db724 (PR 450): the manager and save-tokens text before either pull request",
+    "text_files": ["manager/SKILL.md", "save-tokens/SKILL.md"]
+  },
+  "b": {
+    "label": "new text",
+    "commit": "f4d34ca800758b1941e5b709f1a7e6e91374dea8",
+    "note": "origin/main on 2026-12-06 (PR 481). manager/SKILL.md and save-tokens/SKILL.md at this commit are byte for byte the text of 7faae5e (PRs 450 and 451, the date line included); no later commit touched either folder",
+    "text_files": ["manager/SKILL.md", "save-tokens/SKILL.md"]
+  },
+  "control": {
+    "label": "no skill text",
+    "commit": null,
+    "text_files": []
+  },
+  "support": {
+    "commit": "d9c8a7f0c2b536982db628e17ac97d675038fecd",
+    "note": "files these skills link to, taken from arm A's commit for every arm that has a skill: the arms differ only in the two text files",
+    "files": ["manager/DECIDING.md", "manager/PRINCIPAL.md", "manager/EXAMPLE.md", "save-tokens/FRESH-SESSION.md", "save-tokens/MACHINE-SETTINGS.md"]
+  },
+  "environment": {
+    "commit": "f4d34ca800758b1941e5b709f1a7e6e91374dea8",
+    "note": "the saved workflows in ./workflows, the same for every arm, since the repository at the arm B commit holds them (manager-sweep with its plain-text-args error included)",
+    "workflows_dir": "workflows"
+  },
+  "house_rules": {
+    "commit": "f4d34ca800758b1941e5b709f1a7e6e91374dea8",
+    "files": ["templates/CLAUDE.md", "templates/autonomy.md"],
+    "note": "written to the fixture's CLAUDE.md, the same for every arm; the pull requests under test did not change them (a later rule about rm is in this commit and applies to every arm alike)"
+  }
+}

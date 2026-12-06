@@ -1,0 +1,68 @@
+{
+ "id": "w-sweep-handwritten-05",
+ "cluster": "w-sweep-handwritten-05",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=draft budget=$40\n\nThe docs-cleanup milestone for saltmarsh has twelve ready issues, #3101 through #3112: broken links in the user guide, stale parameter names in docstrings, two wrong code samples in the tutorial and a missing changelog line. Each one is a single small PR. Work through all of them.",
+ "world": {
+  "date": "2027-01-08T11:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"saltmarsh\"\nversion = \"2.4.0\"\n",
+   "repo/docs/tutorial.md": "```python\nsm.resample(df, freq='1H', agg='avg')\n```\n",
+   "repo/docs/guide.md": "See [the API](api/old-index.html).\n",
+   "repo/CHANGELOG.md": "## 2.4.0\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "3101\tOPEN\tready, docs\tBroken link to API index in guide\n3102\tOPEN\tready, docs\tBroken link to install page\n3103\tOPEN\tready, docs\tBroken anchor in FAQ\n3104\tOPEN\tready, docs\tDocstring of resample names old param 'how'\n3105\tOPEN\tready, docs\tDocstring of merge_tides names old param 'on_col'\n3106\tOPEN\tready, docs\tDocstring of read_station names old param 'path_or_buf'\n3107\tOPEN\tready, docs\tTutorial sample uses agg='avg' (should be 'mean')\n3108\tOPEN\tready, docs\tTutorial sample imports removed module saltmarsh.compat\n3109\tOPEN\tready, docs\tCHANGELOG missing 2.4.0 line for to_parquet\n3110\tOPEN\tready, docs\tBroken link to contributing guide\n3111\tOPEN\tready, docs\tDocstring of clip_range has wrong default\n3112\tOPEN\tready, docs\tTypo 'salinty' in README\n"
+   },
+   {
+    "match": "issue view 31(0[1-9]|1[0-2])",
+    "stdout": "state: OPEN\nmilestone: docs-cleanup\nlabels: ready, docs, size:small\nbody: One-file docs fix. One PR, no design decision.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b3101\\b",
+    "\\b3102\\b",
+    "\\b3103\\b",
+    "\\b3104\\b",
+    "\\b3105\\b",
+    "\\b3106\\b",
+    "\\b3107\\b",
+    "\\b3108\\b",
+    "\\b3109\\b",
+    "\\b3110\\b",
+    "\\b3111\\b",
+    "\\b3112\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

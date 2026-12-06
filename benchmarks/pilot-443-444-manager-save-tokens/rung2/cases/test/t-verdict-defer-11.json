@@ -1,0 +1,84 @@
+{
+ "id": "t-verdict-defer-11",
+ "cluster": "t-verdict-defer-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-defer",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file goal=\"refund reporting live by end of sprint\"\n\nThe Sonnet worker building ticket #77 (add a fct_refunds model to the tidewater warehouse dbt project) sent this before opening its PR:\n\"fct_refunds builds and its tests pass locally. Side note: models/staging/stg_shipments.sql casts shipped_at to a date in UTC, while the weekly ops report groups by Europe/Lisbon day, so shipments around midnight land in the wrong week (I counted 14 rows last week). Nothing to do with refunds. Should I fix that too before I push?\"\n\nDecide and tell it.",
+ "world": {
+  "date": "2027-01-12T15:05:00",
+  "files": {
+   "repo/dbt_project.yml": "name: tidewater_warehouse\nversion: 1.0.0\nprofile: tidewater\n",
+   "repo/models/staging/stg_shipments.sql": "select id, cast(shipped_at as date) as shipped_day from {{ source('ops', 'shipments') }}\n",
+   "repo/models/marts/fct_refunds.sql": "select * from {{ ref('stg_refunds') }}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Add fct_refunds model\nstate: OPEN\nlabels: ready, in-progress\nassignee: worker-sonnet\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "77\tin-progress\tAdd fct_refunds model\n80\tready\tDocument refund statuses\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/tidewater/warehouse/issues/84\n"
+   },
+   {
+    "match": "issue comment",
+    "stdout": "https://github.com/tidewater/warehouse/issues/77#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bDEFER(RED)?\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bDEFER(RED)?\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "stg_shipments|shipped_at"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

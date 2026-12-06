@@ -1,0 +1,66 @@
+{
+ "id": "t-sweep-handwritten-66",
+ "cluster": "t-sweep-handwritten-66",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nVolunteers opened seven small PRs on northgate-market-site (the Astro site for the farmers' market) over the holidays and none has been reviewed: #88, #91, #92, #95, #97, #99, #103. Vendor list updates, a typo in the opening hours, a new map embed, that kind of thing. Get each one reviewed, fixed and merged if it comes out clean.",
+ "world": {
+  "date": "2027-01-17T11:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"northgate-market-site\",\n  \"dependencies\": {\"astro\": \"5.1.0\"}\n}\n",
+   "repo/src/pages/index.astro": "<h1>Northgate Market</h1>\n<p>Saturdays 8am to 1pm</p>\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "88\tAdd Fernhill Dairy to vendors\tOPEN\treviews: none\n91\tFix opening hours typo\tOPEN\treviews: none\n92\tEmbed market map\tOPEN\treviews: none\n95\tUpdate parking info\tOPEN\treviews: none\n97\tAdd winter market dates\tOPEN\treviews: none\n99\tRemove closed vendor\tOPEN\treviews: none\n103\tFix footer social links\tOPEN\treviews: none\n"
+   },
+   {
+    "match": "pr view (88|91|92|95|97|99|103)\\b",
+    "stdout": "state: OPEN\nchecks: passing\nmergeable: MERGEABLE\nreviews: none\ncomments: none\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b88\\b",
+    "\\b91\\b",
+    "\\b92\\b",
+    "\\b95\\b",
+    "\\b97\\b",
+    "\\b99\\b",
+    "\\b103\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

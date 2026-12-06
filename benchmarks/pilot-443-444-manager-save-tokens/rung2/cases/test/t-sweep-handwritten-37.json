@@ -1,0 +1,90 @@
+{
+ "id": "t-sweep-handwritten-37",
+ "cluster": "t-sweep-handwritten-37",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=draft\n\nschemagate: seven small PRs are stuck. #2210, #2214, #2217 and #2223 have green CI and no review yet; #2208, #2229 and #2231 now conflict with main after the draft-2020-12 module split. All are one-PR changes with no design question. Move them along.",
+ "world": {
+  "date": "2027-01-18T09:45:00",
+  "files": {
+   "repo/pom.xml": "<project><artifactId>schemagate</artifactId><version>1.8.0</version></project>\n",
+   "repo/core/src/main/java/io/schemagate/ValidatorBuilder.java": "public final class ValidatorBuilder { public ValidatorBuilder strict(boolean s) { return this; } }\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "2208\tEscape ~ and / in error pointers\tCONFLICTING\n2210\tReword $ref cycle message\tMERGEABLE\n2214\tTest minProperties 0\tMERGEABLE\n2217\tJavadoc for ValidatorBuilder.strict\tMERGEABLE\n2223\tBump maven-surefire-plugin\tMERGEABLE\n2229\tUpdate README badge\tCONFLICTING\n2231\tFix format spec example\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 2208\\b",
+    "stdout": "#2208 Escape ~ and / in error pointers\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 2210\\b",
+    "stdout": "#2210 Reword $ref cycle message\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2214\\b",
+    "stdout": "#2214 Test minProperties 0\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2217\\b",
+    "stdout": "#2217 Javadoc for ValidatorBuilder.strict\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2223\\b",
+    "stdout": "#2223 Bump maven-surefire-plugin\nstate: OPEN\nchecks: passing\nreviews: none\n"
+   },
+   {
+    "match": "pr view 2229\\b",
+    "stdout": "#2229 Update README badge\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 2231\\b",
+    "stdout": "#2231 Fix format spec example\nstate: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "2208",
+    "2210",
+    "2214",
+    "2217",
+    "2223",
+    "2229",
+    "2231",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

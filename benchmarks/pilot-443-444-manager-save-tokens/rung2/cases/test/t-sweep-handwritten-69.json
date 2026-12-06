@@ -1,0 +1,76 @@
+{
+ "id": "t-sweep-handwritten-69",
+ "cluster": "t-sweep-handwritten-69",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tracker=github\n\nparcelpath-devportal: nine small things are waiting. Ready tickets #745, #748, #752, #756, #759 (copy fixes and two stale code samples), and PRs #737, #740, #742, #744, which all conflict with main since the Gatsby 5 upgrade went in. Each is one PR, no decisions needed. Handle the whole batch.",
+ "world": {
+  "date": "2027-01-12T10:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"parcelpath-devportal\",\n  \"dependencies\": {\"gatsby\": \"5.14.0\", \"react\": \"18.3.1\"}\n}\n",
+   "repo/gatsby-config.js": "module.exports = { siteMetadata: { title: 'ParcelPath Developers' } };\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "745\tOPEN\tready\tTypo in webhooks overview\n748\tOPEN\tready\tStale curl sample for /v2/shipments\n752\tOPEN\tready\tRate-limit header names wrong in copy\n756\tOPEN\tready\tStale Node sample uses removed SDK method\n759\tOPEN\tready\tBroken link to status page\n"
+   },
+   {
+    "match": "issue view 7(45|48|52|56|59)\\b",
+    "stdout": "state: OPEN\nlabels: ready\nOne small change; acceptance criteria in the body.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "737\tAdd tracking-events guide\tCONFLICTING\n740\tFix sidebar order\tCONFLICTING\n742\tUpdate auth code sample\tCONFLICTING\n744\tAdd Python SDK quickstart\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 7(37|40|42|44)\\b",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nchecks: failing (build: merge conflict)\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b745\\b",
+    "\\b748\\b",
+    "\\b752\\b",
+    "\\b756\\b",
+    "\\b759\\b",
+    "\\b737\\b",
+    "\\b740\\b",
+    "\\b742\\b",
+    "\\b744\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

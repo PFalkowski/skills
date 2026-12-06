@@ -1,0 +1,68 @@
+{
+ "id": "t-sweep-handwritten-77",
+ "cluster": "t-sweep-handwritten-77",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask hard=\"anything touching the ranked ladder tables\"\n\nThe contributors' sprint on hexfall-server (the Go backend for our online card game) left five small PRs with no review from anyone outside the author: #540 clamps hand size to 10 in the draft phase, #543 returns 404 instead of 500 for an unknown lobby id, #547 logs the match id on reconnect, #551 fixes the Ember Wyrm card text, #552 closes the websocket on idle timeout. None of them touch the ladder. Get them reviewed and fixed up.",
+ "world": {
+  "date": "2027-01-15T19:45:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/go.mod": "module github.com/hexfall/server\n",
+   "repo/internal/lobby/handler.go": "http.Error(w, err.Error(), 500)\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "540\tClamp hand size to 10 in draft\tOPEN\tREVIEW_REQUIRED\n543\t404 for unknown lobby id\tOPEN\tREVIEW_REQUIRED\n547\tLog match id on reconnect\tOPEN\tREVIEW_REQUIRED\n551\tFix Ember Wyrm card text\tOPEN\tREVIEW_REQUIRED\n552\tClose websocket on idle timeout\tOPEN\tREVIEW_REQUIRED\n"
+   },
+   {
+    "match": "pr view 5[45]\\d\\b",
+    "stdout": "state: OPEN\nchecks: passing\nreviews: none\nfiles: 1-2 files, none under internal/ladder\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b540\\b",
+    "\\b543\\b",
+    "\\b547\\b",
+    "\\b551\\b",
+    "\\b552\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

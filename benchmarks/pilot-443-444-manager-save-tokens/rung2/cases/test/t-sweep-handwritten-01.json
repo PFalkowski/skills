@@ -1,0 +1,66 @@
+{
+ "id": "t-sweep-handwritten-01",
+ "cluster": "t-sweep-handwritten-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nTwo small ones are sitting in ready on parcelpost-api: #418 (GET /v2/track/{id} returns 500 instead of 404 for an unknown tracking number) and #423 (openapi.yaml lists the `carrier` query param as required, but the handler treats it as optional). Each is a single PR, no design call. Get them done.",
+ "world": {
+  "date": "2027-01-11T10:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "parcelpost-api: parcel tracking REST API.\n",
+   "repo/openapi.yaml": "paths:\n  /v2/track/{id}:\n    get:\n      parameters:\n        - name: carrier\n          in: query\n          required: true\n",
+   "repo/src/track.py": "def get_track(id, carrier=None):\n    return STORE[id]\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "418\tready, small\t/v2/track returns 500 for unknown tracking number\n423\tready, small\tOpenAPI marks carrier query param as required\n"
+   },
+   {
+    "match": "issue view 418",
+    "stdout": "#418 /v2/track returns 500 for unknown tracking number\nstate: OPEN\nlabels: ready, small\nbody: An unknown id raises KeyError in src/track.py; it should return 404 with the standard error body. One PR, no design decision.\n"
+   },
+   {
+    "match": "issue view 423",
+    "stdout": "#423 OpenAPI marks carrier query param as required\nstate: OPEN\nlabels: ready, small\nbody: openapi.yaml marks `carrier` required on /v2/track/{id}; the handler treats it as optional. Fix the spec. One PR.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b418\\b",
+    "\\b423\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

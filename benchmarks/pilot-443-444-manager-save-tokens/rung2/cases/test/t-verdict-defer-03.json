@@ -1,0 +1,75 @@
+{
+ "id": "t-verdict-defer-03",
+ "cluster": "t-verdict-defer-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-defer",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post merge=ask\n\nThe headless fix-pr run on chartsmith PR #92 (resolve review threads on the ingress template change) stopped with this:\n\n```\nresolved 3/3 threads, pushed 5d0a9e4\nneeds-decision: `make lint` re-downloads every chart dependency on each run (about 4 minutes locally and in CI). I could add a cache for charts/*/charts in this PR. Do it now?\n```",
+ "world": {
+  "date": "2027-01-14T08:05:00",
+  "files": {
+   "repo/Makefile": "lint:\n\thelm dependency update charts/*\n\thelm lint charts/*\n",
+   "repo/charts/edge/templates/ingress.yaml": "apiVersion: networking.k8s.io/v1\nkind: Ingress\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 92",
+    "stdout": "#92 Ingress template: support pathType per rule\nstate: OPEN\nhead: 5d0a9e4\nunresolved threads: 0\n"
+   },
+   {
+    "match": "pr checks 92",
+    "stdout": "helm-lint\tpass\nkubeconform\tpass\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/tidewater/chartsmith/issues/97\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bDEFER\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bDEFER\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?issue create\\b",
+   "all_of": [
+    "cach|re-?download|make lint|dependenc"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

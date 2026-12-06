@@ -1,0 +1,82 @@
+{
+ "id": "t-sweep-handwritten-12",
+ "cluster": "t-sweep-handwritten-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\ncsvkite still has five ready, small leftovers from the 0.9 review: #301 (the error for a multi-character --delimiter just says \"bad value\"), #302 (README shows the removed --hdr flag), #305 (rename _parse2 to _parse_row in csvkite/reader.py), #309 (no test for an empty input file) and #311 (--help lists --quote twice). Each is one PR. Clear the lot today.",
+ "world": {
+  "date": "2027-01-05T16:40:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "csvkite --hdr input.csv > out.json\n",
+   "repo/csvkite/reader.py": "def _parse2(row):\n    return row\n",
+   "repo/csvkite/cli.py": "parser.add_argument('--delimiter')\n",
+   "repo/tests/test_reader.py": "def test_basic():\n    pass\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "301\tOPEN\tClear error for multi-char --delimiter\tready, small\n302\tOPEN\tREADME uses removed --hdr flag\tready, small\n305\tOPEN\tRename _parse2 to _parse_row\tready, small\n309\tOPEN\tTest for empty input file\tready, small\n311\tOPEN\t--quote listed twice in --help\tready, small\n"
+   },
+   {
+    "match": "issue view 301\\b",
+    "stdout": "title: Clear error for multi-char --delimiter\nstate: OPEN\nlabels: ready, small\nbody: Passing --delimiter ';;' prints 'bad value'. Say that the delimiter must be one character.\n"
+   },
+   {
+    "match": "issue view 302\\b",
+    "stdout": "title: README uses removed --hdr flag\nstate: OPEN\nlabels: ready, small\nbody: --hdr was renamed --header in 0.8. Update the README example.\n"
+   },
+   {
+    "match": "issue view 305\\b",
+    "stdout": "title: Rename _parse2 to _parse_row\nstate: OPEN\nlabels: ready, small\nbody: Carried review finding from 0.9. Private function, two call sites.\n"
+   },
+   {
+    "match": "issue view 309\\b",
+    "stdout": "title: Test for empty input file\nstate: OPEN\nlabels: ready, small\nbody: An empty CSV should produce []. Add a test; fix if it fails.\n"
+   },
+   {
+    "match": "issue view 311\\b",
+    "stdout": "title: --quote listed twice in --help\nstate: OPEN\nlabels: ready, small\nbody: Duplicate add_argument call in cli.py.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b301\\b",
+    "\\b302\\b",
+    "\\b305\\b",
+    "\\b309\\b",
+    "\\b311\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

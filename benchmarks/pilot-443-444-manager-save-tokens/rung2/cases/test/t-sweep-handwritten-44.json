@@ -1,0 +1,84 @@
+{
+ "id": "t-sweep-handwritten-44",
+ "cluster": "t-sweep-handwritten-44",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=draft merge=ask budget=$40\n\nMorning. PaceLog (React Native) board: three ready tickets, #318 swap the deprecated Animated.event signature in the lap chart, #322 the km/mi toggle label is untranslated in Polish, #327 delete the unused lottie asset run-confetti.json. And two of my PRs went into conflict after the RN 0.79 upgrade merged: #305 and #311. All small. Batch them.",
+ "world": {
+  "date": "2027-01-11T11:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\"name\": \"pacelog\", \"dependencies\": {\"react-native\": \"0.79.0\"}}\n",
+   "repo/src/i18n/pl.json": "{\"units.toggle\": \"km/mi\"}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "318\tready\tReplace deprecated Animated.event signature in LapChart\n322\tready\tkm/mi toggle label untranslated (pl)\n327\tready\tRemove unused asset run-confetti.json\n"
+   },
+   {
+    "match": "issue view 318",
+    "stdout": "#318 Replace deprecated Animated.event signature in LapChart\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 322",
+    "stdout": "#322 km/mi toggle label untranslated (pl)\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 327",
+    "stdout": "#327 Remove unused asset run-confetti.json\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "pr view 305",
+    "stdout": "#305 Haptics on lap split\nstate: OPEN\nmergeable: CONFLICTING\nchecks: passing\n"
+   },
+   {
+    "match": "pr view 311",
+    "stdout": "#311 Pace zone colours from theme\nstate: OPEN\nmergeable: CONFLICTING\nchecks: passing\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "305\tHaptics on lap split\tCONFLICTING\n311\tPace zone colours from theme\tCONFLICTING\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b318\\b",
+    "\\b322\\b",
+    "\\b327\\b",
+    "\\b305\\b",
+    "\\b311\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

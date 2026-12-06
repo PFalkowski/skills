@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-handwritten-47",
+ "cluster": "t-sweep-handwritten-47",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=allow\n\nThe Expo SDK 52 upgrade just landed on main in basketful (our grocery list app) and eight open PRs now report conflicts: #1204, #1207, #1209, #1213, #1216, #1218, #1221, #1225. They're all small, mostly package.json and app.json clashes. Resolve them and get each one properly reviewed.",
+ "world": {
+  "date": "2027-01-16T09:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\"name\": \"basketful\", \"dependencies\": {\"expo\": \"~52.0.0\"}}\n",
+   "repo/app.json": "{\"expo\": {\"name\": \"Basketful\", \"sdkVersion\": \"52.0.0\"}}\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1204\tShare list via link\tCONFLICTING\n1207\tAisle sort order\tCONFLICTING\n1209\tSplash screen colour\tCONFLICTING\n1213\tHaptic on check-off\tCONFLICTING\n1216\tBump expo-image\tCONFLICTING\n1218\tAndroid adaptive icon\tCONFLICTING\n1221\tQuantity stepper a11y\tCONFLICTING\n1225\tUnits picker copy\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view (1204|1207|1209|1213|1216|1218|1221|1225)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nconflicts: package.json, app.json\nchecks: none since rebase\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1204\\b",
+    "\\b1207\\b",
+    "\\b1209\\b",
+    "\\b1213\\b",
+    "\\b1216\\b",
+    "\\b1218\\b",
+    "\\b1221\\b",
+    "\\b1225\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

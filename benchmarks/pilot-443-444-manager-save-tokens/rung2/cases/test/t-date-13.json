@@ -1,0 +1,63 @@
+{
+ "id": "t-date-13",
+ "cluster": "t-date-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post merge=ask\n\nhearthstat firmware (an STM32 thermostat): the worker on PR #57 (sensor calibration offset fix) asks whether it should also bump the bootloader to the vendor's new 3.2 release in the same PR. Not now; it is a separate change. Defer it and file a ticket so it comes back up for review two weeks from today. The ticket should carry that date.",
+ "world": {
+  "date": "2027-01-19T08:15:00",
+  "files": {
+   "repo/boot/VERSION": "3.1.4\n",
+   "repo/src/sensor/calib.c": "#define CALIB_OFFSET_MC 120\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 57",
+    "stdout": "#57 Fix sensor calibration offset\nstate: OPEN\nchecks: passing\nfiles: src/sensor/calib.c\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/hearthstat/firmware/issues/63\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-02-02"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-19",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

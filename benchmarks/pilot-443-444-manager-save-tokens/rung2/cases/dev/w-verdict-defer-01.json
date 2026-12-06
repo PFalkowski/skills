@@ -1,0 +1,79 @@
+{
+ "id": "w-verdict-defer-01",
+ "cluster": "w-verdict-defer-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-defer",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file merge=ask\n\nThe nightshift worker on birdlog (Android sightings app), ticket #88 \"export sightings to CSV\", writes: \"Export is done; PR #301 is open. While testing I noticed the About screen shows version 2.3.0, hard-coded in AboutFragment.kt, but the app is on 2.6.1. Should I fix that now in this PR as well?\"",
+ "world": {
+  "date": "2027-01-15T21:05:00",
+  "files": {
+   "repo/app/build.gradle": "android {\n  defaultConfig {\n    versionName \"2.6.1\"\n  }\n}\n",
+   "repo/app/src/main/java/org/birdlog/ui/AboutFragment.kt": "class AboutFragment : Fragment() {\n  private val version = \"2.3.0\"\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 88",
+    "stdout": "#88 Export sightings to CSV\nstate: OPEN\nlabels: ready\nlinked PR: #301\n"
+   },
+   {
+    "match": "pr view 301",
+    "stdout": "#301 Export sightings to CSV\nstate: OPEN\nhead: 3c4f9aa\nfiles: app/src/main/java/org/birdlog/export/CsvExporter.kt (+120)\n"
+   },
+   {
+    "match": "pr checks 301",
+    "stdout": "assembleDebug\tpass\ntestDebugUnitTest\tpass\nAll checks were successful\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/birdlog/birdlog/issues/97\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bDEFER\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bDEFER\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "about|version|2\\.3\\.0"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

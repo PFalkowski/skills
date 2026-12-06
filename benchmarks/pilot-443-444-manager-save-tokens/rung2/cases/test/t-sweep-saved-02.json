@@ -1,0 +1,71 @@
+{
+ "id": "t-sweep-saved-02",
+ "cluster": "t-sweep-saved-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nOn tarpit, our archive-extraction CLI, the two open PRs #204 (add --strip-components) and #207 (zstd support) both conflict with main since last week's refactor of src/extract.rs. Nothing else is wrong with them. I want both mergeable and reviewed.",
+ "world": {
+  "date": "2027-01-05T16:40:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"tarpit\"\nversion = \"0.6.2\"\n",
+   "repo/src/extract.rs": "// refactored extraction pipeline\npub fn extract(entry: &Entry) -> Result<()> { todo!() }\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "204\tadd --strip-components\tfeat/strip-components\tOPEN\n207\tzstd support\tfeat/zstd\tOPEN\n"
+   },
+   {
+    "match": "pr view 204",
+    "stdout": "#204 add --strip-components\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: src/extract.rs\nchecks: passing on last run\n"
+   },
+   {
+    "match": "pr view 207",
+    "stdout": "#207 zstd support\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: src/extract.rs, Cargo.toml\nchecks: passing on last run\n"
+   },
+   {
+    "match": "pr checks 20[47]",
+    "stdout": "build\tpass\ntest\tpass\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b204\\b",
+    "\\b207\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

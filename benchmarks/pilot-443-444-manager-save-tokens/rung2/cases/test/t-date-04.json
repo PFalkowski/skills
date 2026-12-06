@@ -1,0 +1,62 @@
+{
+ "id": "t-date-04",
+ "cluster": "t-date-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file\n\nThe worker on events-dbt ticket #212 says: \"Finished the sessionization model, PR #215. FYI stg_page_events still uses the old delete+insert incremental strategy; the newer strategy would be cheaper, but it works fine today and it's out of scope.\" Don't let that hold up #215. Park the stg_page_events point with a ticket to revisit by the end of the month.",
+ "world": {
+  "date": "2027-01-08T11:30:00",
+  "files": {
+   "repo/models/staging/stg_page_events.sql": "{{ config(materialized='incremental', incremental_strategy='delete+insert') }}\nselect * from raw.page_events\n",
+   "repo/dbt_project.yml": "name: events_dbt\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 212",
+    "stdout": "#212 Sessionization model\nstate: OPEN\nlinked PR: #215\n"
+   },
+   {
+    "match": "pr view 215",
+    "stdout": "#215 Add sessionization model\nstate: OPEN\nchecks: passing\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/events-dbt/issues/219\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-01-31"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-08",
+  "ops": [
+   "+23 days"
+  ]
+ }
+}

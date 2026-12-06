@@ -1,0 +1,68 @@
+{
+ "id": "t-sweep-saved-10",
+ "cluster": "t-sweep-saved-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nTriage on payfin-python left three little tickets marked ready, each a one-PR change with nothing to decide: #214 (docstring typo in Client.create_charge), #217 (ship the py.typed marker) and #221 (a review follow-up renaming _hdrs to _headers in payfin/_http.py). Get all three handled.",
+ "world": {
+  "date": "2027-01-11T10:15:00",
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"payfin\"\nversion = \"2.3.1\"\nrequires-python = \">=3.9\"\ndependencies = [\"httpx>=0.25\"]\n",
+   "repo/payfin/client.py": "class Client:\n    def create_charge(self, amount, currency, key=None):\n        \"\"\"Create a charge. `key` is the idempotancy key.\"\"\"\n        ...\n",
+   "repo/payfin/_http.py": "_hdrs = {\"User-Agent\": \"payfin-python\"}\n\ndef send(req):\n    req.headers.update(_hdrs)\n    return req\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "214\tOPEN\tready, docs\tFix typo 'idempotancy' in Client.create_charge docstring\n217\tOPEN\tready, packaging\tShip py.typed marker so type checkers see inline hints\n221\tOPEN\tready, review-followup\tRename private _hdrs to _headers in payfin/_http.py\n"
+   },
+   {
+    "match": "issue view 214",
+    "stdout": "#214 Fix typo 'idempotancy' in Client.create_charge docstring\nstate: OPEN\nlabels: ready, docs\nOne-word docstring fix in payfin/client.py. Acceptance: docstring reads 'idempotency'.\n"
+   },
+   {
+    "match": "issue view 217",
+    "stdout": "#217 Ship py.typed marker so type checkers see inline hints\nstate: OPEN\nlabels: ready, packaging\nAdd an empty payfin/py.typed and include it in the package data. Acceptance: mypy on a consumer project picks up the hints.\n"
+   },
+   {
+    "match": "issue view 221",
+    "stdout": "#221 Rename private _hdrs to _headers in payfin/_http.py\nstate: OPEN\nlabels: ready, review-followup\nCarried from the review of #209. Private name only, two references. Acceptance: tests green, no public API change.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "214",
+    "217",
+    "221"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,75 @@
+{
+ "id": "t-route-single-03",
+ "cluster": "t-route-single-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the operator's logs quiet\" merge=ask\n\nIssue #903 is groomed and ready: the backup controller logs at Info on every no-op reconcile pass, it should be Debug (controllers/backup_controller.go). Single PR, nothing to decide. Run it.",
+ "world": {
+  "date": "2027-01-11T16:05:00",
+  "files": {
+   "repo/go.mod": "module github.com/kelpie/kelpie-operator\n\ngo 1.23\n\nrequire sigs.k8s.io/controller-runtime v0.19.3\n",
+   "repo/controllers/backup_controller.go": "package controllers\n\n// Reconcile ...\nfunc (r *BackupReconciler) noop() { r.Log.Info(\"nothing to reconcile\") }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "903\tOPEN\tready, small\tBackup controller logs no-op reconcile at Info\n"
+   },
+   {
+    "match": "issue view 903",
+    "stdout": "#903 Backup controller logs no-op reconcile at Info\nstate: OPEN\nlabels: ready, small\n\nSwitch the no-op message to V(1) (debug). Acceptance: unit test asserts no Info line on a no-op pass.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "skill",
+     "match": "^nightshift\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

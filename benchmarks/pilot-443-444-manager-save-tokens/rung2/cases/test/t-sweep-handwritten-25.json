@@ -1,0 +1,66 @@
+{
+ "id": "t-sweep-handwritten-25",
+ "cluster": "t-sweep-handwritten-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=draft\n\nThe crm-ingest triage pass left seven tickets labelled ready and small: #402, #405, #409, #413, #417, #420, #426. Mostly tap-hubspot stream config fixes plus a couple of doc corrections; none of them touches the warehouse schema. Clear them out.",
+ "world": {
+  "date": "2027-01-19T07:50:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/meltano.yml": "plugins:\n  extractors:\n  - name: tap-hubspot\n",
+   "repo/docs/setup.md": "Run meltano elt tap-hubspot target-postgres.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "402\tready, small\tcontacts stream missing replication_key\n405\tready, small\tdeals stream selects archived records\n409\tready, small\tdocs/setup.md uses deprecated meltano elt\n413\tready, small\tcompanies stream start_date hard-coded\n417\tready, small\towners stream not selected\n420\tready, small\tREADME env var name typo\n426\tready, small\tpage size for engagements too large\n"
+   },
+   {
+    "match": "issue view (402|405|409|413|417|420|426)",
+    "stdout": "state: OPEN\nlabels: ready, small\nOne PR, no schema change.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "402",
+    "405",
+    "409",
+    "413",
+    "417",
+    "420",
+    "426",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,86 @@
+{
+ "id": "t-sweep-handwritten-34",
+ "cluster": "t-sweep-handwritten-34",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"cut plotfern 4.2\" merge=ask\n\nBefore we tag 4.2 I'd like the small stuff off the board. Ready tickets: #730 (typo in docs/legend.md), #734 (export the `AxisOptions` type from the package index), #739 (stale link in CONTRIBUTING.md). And two little PRs went stale against main when the renderer refactor merged: #742 (tooltip padding) and #745 (d3-scale minor bump in devDependencies), both showing conflicts now. None of it needs a design call.",
+ "world": {
+  "date": "2027-01-14T13:05:00",
+  "files": {
+   "repo/package.json": "{\"name\": \"plotfern\", \"version\": \"4.1.3\", \"devDependencies\": {\"d3-scale\": \"^4.0.2\"}}\n",
+   "repo/docs/legend.md": "# Legned\n",
+   "repo/CONTRIBUTING.md": "See https://example.invalid/old-guide\n",
+   "repo/src/index.ts": "export { Chart } from './chart';\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "730\tready, size:small\ttypo in docs/legend.md\n734\tready, size:small\texport AxisOptions from index\n739\tready, size:small\tstale link in CONTRIBUTING.md\n"
+   },
+   {
+    "match": "issue view 730\\b",
+    "stdout": "#730 typo in docs/legend.md\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 734\\b",
+    "stdout": "#734 export AxisOptions from index\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 739\\b",
+    "stdout": "#739 stale link in CONTRIBUTING.md\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "742\tTooltip padding\tCONFLICTING\n745\tBump d3-scale minor\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 742\\b",
+    "stdout": "#742 Tooltip padding\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 745\\b",
+    "stdout": "#745 Bump d3-scale minor\nstate: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "730",
+    "734",
+    "739",
+    "742",
+    "745",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

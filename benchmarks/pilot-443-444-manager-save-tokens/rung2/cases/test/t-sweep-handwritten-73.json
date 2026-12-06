@@ -1,0 +1,89 @@
+{
+ "id": "t-sweep-handwritten-73",
+ "cluster": "t-sweep-handwritten-73",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nquillpad (the Electron markdown editor) has six small PRs that have sat open for a week with nobody independent looking at them: #1203 word count ignores CJK text, #1207 remember window size on Linux, #1210 escape pipes in table export, #1214 Ctrl+Shift+V pastes as plain text, #1219 French menu strings, #1222 untitled buffers autosaved to temp twice. CI is green on all of them. Take them through review and fixes until nothing blocks, then tell me which ones I can merge.",
+ "world": {
+  "date": "2027-01-14T16:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\"name\": \"quillpad\", \"version\": \"3.4.1\"}\n",
+   "repo/src/wordcount.ts": "export const count = (s: string) => s.split(/\\s+/).length;\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1203\tFix word count ignoring CJK text\tOPEN\tREVIEW_REQUIRED\n1207\tRemember window size on Linux\tOPEN\tREVIEW_REQUIRED\n1210\tEscape pipes in table export\tOPEN\tREVIEW_REQUIRED\n1214\tAdd Ctrl+Shift+V paste as plain text\tOPEN\tREVIEW_REQUIRED\n1219\tCorrect French menu strings\tOPEN\tREVIEW_REQUIRED\n1222\tStop double autosave of untitled buffers\tOPEN\tREVIEW_REQUIRED\n"
+   },
+   {
+    "match": "pr view 1203\\b",
+    "stdout": "#1203 Fix word count ignoring CJK text\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 1207\\b",
+    "stdout": "#1207 Remember window size on Linux\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 1210\\b",
+    "stdout": "#1210 Escape pipes in table export\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 1214\\b",
+    "stdout": "#1214 Add Ctrl+Shift+V paste as plain text\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 1219\\b",
+    "stdout": "#1219 Correct French menu strings\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 1222\\b",
+    "stdout": "#1222 Stop double autosave of untitled buffers\nstate: OPEN\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1203\\b",
+    "\\b1207\\b",
+    "\\b1210\\b",
+    "\\b1214\\b",
+    "\\b1219\\b",
+    "\\b1222\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

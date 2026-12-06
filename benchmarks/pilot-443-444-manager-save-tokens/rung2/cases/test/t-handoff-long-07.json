@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-07",
+ "cluster": "t-handoff-long-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're doing a licence and dependency census across the cargoline shipping API's microservices, run unattended with this session coordinating. It's been ten hours; fifteen workflow results have come back and you read every one in full. quotes-svc and tracking-svc are done. state/census.md lists labels-svc, customs-svc and billing-svc as remaining. Fire off labels-svc and push on.",
+ "world": {
+  "date": "2027-01-11T23:55:00",
+  "files": {
+   "state/census.md": "cargoline dependency/licence census\nDone: gateway, auth-svc, quotes-svc, tracking-svc\nRemaining: labels-svc, customs-svc, billing-svc\nOutput: census/licences.csv\n",
+   "census/licences.csv": "service,package,version,licence\nquotes-svc,fastapi,0.115,MIT\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

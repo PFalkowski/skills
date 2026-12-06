@@ -1,0 +1,97 @@
+{
+ "id": "t-sweep-handwritten-16",
+ "cluster": "t-sweep-handwritten-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow cleanup=allow\n\nzipwhisk: this morning's triage marked eight issues ready and small, one PR each: 1203, 1206, 1207, 1210, 1214, 1215, 1219, 1222. Nothing in there needs a design call. Clear them.",
+ "world": {
+  "date": "2027-01-07T11:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "Build: autoreconf (automake 1.15) && ./configure && make\n",
+   "repo/src/deflate.c": "int tmpbuf2[64]; int unused_len;\n",
+   "repo/zipwhisk.1": ".B zipwhisk \\- compres files\n",
+   "repo/docs/exit-codes.md": "3 bad CRC\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1203\tOPEN\tMan page typo 'compres'\tready, small\n1206\tOPEN\t-q still prints the progress bar\tready, small\n1207\tOPEN\tMissing newline after --version\tready, small\n1210\tOPEN\tUnused variable warning in deflate.c\tready, small\n1214\tOPEN\tREADME names automake 1.15; we need 1.16\tready, small\n1215\tOPEN\tTest for a zero-byte archive\tready, small\n1219\tOPEN\tRename tmpbuf2 to scratch_buf\tready, small\n1222\tOPEN\tExit 3 on bad CRC as documented\tready, small\n"
+   },
+   {
+    "match": "issue view 1203\\b",
+    "stdout": "title: Man page typo 'compres'\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1206\\b",
+    "stdout": "title: -q still prints the progress bar\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1207\\b",
+    "stdout": "title: Missing newline after --version\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1210\\b",
+    "stdout": "title: Unused variable warning in deflate.c\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1214\\b",
+    "stdout": "title: README names automake 1.15; we need 1.16\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1215\\b",
+    "stdout": "title: Test for a zero-byte archive\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1219\\b",
+    "stdout": "title: Rename tmpbuf2 to scratch_buf\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1222\\b",
+    "stdout": "title: Exit 3 on bad CRC as documented\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1203\\b",
+    "\\b1206\\b",
+    "\\b1207\\b",
+    "\\b1210\\b",
+    "\\b1214\\b",
+    "\\b1215\\b",
+    "\\b1219\\b",
+    "\\b1222\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

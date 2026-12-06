@@ -1,0 +1,94 @@
+{
+ "id": "t-sweep-handwritten-46",
+ "cluster": "t-sweep-handwritten-46",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tracker=github post=draft\n\nNimbus backlog check. Ready tickets: #901 (the widget timeline refreshes every 5 minutes instead of 15), #903 (typo 'Humidty' in the detail view), #908 (degree symbol missing in the lock-screen accessory). Open PRs nobody has reviewed: #895, #897. PRs stuck on conflicts since the iOS 18 SDK bump: #899, #904. Every one is a one-PR, no-decision item. Handle the lot.",
+ "world": {
+  "date": "2027-01-14T13:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Nimbus/DetailView.swift": "Text(\"Humidty\")\n",
+   "repo/NimbusWidget/Provider.swift": "let refresh = 5 * 60\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "901\tready\tWidget timeline refreshes every 5 min\n903\tready\tTypo 'Humidty' in DetailView\n908\tready\tDegree symbol missing in lock-screen accessory\n"
+   },
+   {
+    "match": "issue view 901",
+    "stdout": "#901 Widget timeline refreshes every 5 min\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 903",
+    "stdout": "#903 Typo 'Humidty' in DetailView\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 908",
+    "stdout": "#908 Degree symbol missing in lock-screen accessory\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "895\tUV index row\tMERGEABLE\treviews: none\n897\tSF Symbols for wind direction\tMERGEABLE\treviews: none\n899\tUpdate WidgetKit families\tCONFLICTING\n904\tLive Activity for rain alerts copy\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 895",
+    "stdout": "#895 UV index row\nstate: OPEN\nreviews: none\nmergeable: MERGEABLE\n"
+   },
+   {
+    "match": "pr view 897",
+    "stdout": "#897 SF Symbols for wind direction\nstate: OPEN\nreviews: none\nmergeable: MERGEABLE\n"
+   },
+   {
+    "match": "pr view 899",
+    "stdout": "#899 Update WidgetKit families\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 904",
+    "stdout": "#904 Live Activity for rain alerts copy\nstate: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b901\\b",
+    "\\b903\\b",
+    "\\b908\\b",
+    "\\b895\\b",
+    "\\b897\\b",
+    "\\b899\\b",
+    "\\b904\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

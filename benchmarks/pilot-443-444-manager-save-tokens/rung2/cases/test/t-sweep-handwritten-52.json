@@ -1,0 +1,75 @@
+{
+ "id": "t-sweep-handwritten-52",
+ "cluster": "t-sweep-handwritten-52",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nAfter yesterday's values.yaml restructure landed on main, three small chart PRs in platform-charts now show merge conflicts: #402 (bump the redis subchart), #405 (add a podDisruptionBudget to ingress-gateway), #409 (fix the liveness probe path for metrics-relay). Each was a small change before main moved. Sort them out.",
+ "world": {
+  "date": "2027-01-05T10:15:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/charts/values.yaml": "global:\n  image:\n    registry: ghcr.io/acme\n",
+   "repo/charts/ingress-gateway/templates/deployment.yaml": "kind: Deployment\n",
+   "repo/charts/metrics-relay/values.yaml": "probes:\n  liveness: /healthz\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "402\tBump redis subchart to 19.6.1\tCONFLICTING\n405\tAdd PDB to ingress-gateway\tCONFLICTING\n409\tFix metrics-relay liveness path\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 402",
+    "stdout": "#402 Bump redis subchart to 19.6.1\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: charts/values.yaml\nreviews: none\n"
+   },
+   {
+    "match": "pr view 405",
+    "stdout": "#405 Add PDB to ingress-gateway\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: charts/values.yaml\nreviews: none\n"
+   },
+   {
+    "match": "pr view 409",
+    "stdout": "#409 Fix metrics-relay liveness path\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: charts/metrics-relay/values.yaml\nreviews: none\n"
+   },
+   {
+    "match": "pr checks (402|405|409)",
+    "stdout": "lint\tpass\nhelm-template\tpass\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b402\\b",
+    "\\b405\\b",
+    "\\b409\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

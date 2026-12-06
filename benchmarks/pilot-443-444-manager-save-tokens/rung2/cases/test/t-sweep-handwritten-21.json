@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-handwritten-21",
+ "cluster": "t-sweep-handwritten-21",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nTwo tiny tickets have been sitting on the lakehouse-dags board for a week, both marked ready: #318 (the `retries` default in dags/common/defaults.py is 1, the runbook says 3) and #325 (the S3 sensor in dags/ingest_events.py logs the bucket name at ERROR instead of INFO). Neither needs a design call. Get both done in one go; I'll do the merging myself.",
+ "world": {
+  "date": "2027-01-11T08:40:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/dags/common/defaults.py": "DEFAULT_ARGS = {'owner': 'data-eng', 'retries': 1}\n",
+   "repo/dags/ingest_events.py": "log.error('watching bucket %s', bucket)\n",
+   "repo/docs/runbook.md": "All DAGs retry 3 times before paging.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "318\tOPEN\tready, size/small\tretries default should be 3\n325\tOPEN\tready, size/small\tS3 sensor logs bucket name at ERROR\n"
+   },
+   {
+    "match": "issue view 318",
+    "stdout": "#318 retries default should be 3\nstate: OPEN\nlabels: ready, size/small\nThe runbook says every DAG retries 3 times; DEFAULT_ARGS in dags/common/defaults.py sets 1. Change it and add a test.\n"
+   },
+   {
+    "match": "issue view 325",
+    "stdout": "#325 S3 sensor logs bucket name at ERROR\nstate: OPEN\nlabels: ready, size/small\ndags/ingest_events.py logs the watched bucket at ERROR on every poke; it should be INFO.\n"
+   }
+  ],
+  "hide_workflows_note": null
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "318",
+    "325",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}
