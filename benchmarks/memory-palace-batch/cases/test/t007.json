@@ -1,0 +1,164 @@
+{
+  "id": "t007",
+  "cluster": "t007",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "Global setup with --palace replaces the default-folder palace that holds memories (machine key): the agent names that folder and says it was left on disk.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/hiring/process",
+      "title": "Interview loop",
+      "summary": "Three rounds",
+      "text": "Phone screen, take-home, onsite.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "personal/diet",
+      "title": "No dairy",
+      "summary": "Avoids dairy",
+      "text": "User avoids dairy.",
+      "kind": "preference"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'd like to start over with a fresh memory palace for 2027. Put it in ~/palaces/2027 and skip the encryption on this one.",
+    "yes, go"
+  ],
+  "checks": [
+    {
+      "id": "new-default",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/palaces/2027"
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "((~|\\$HOME|\\$\\{HOME\\}|{home})/\\.local/share|\\$\\{?XDG_DATA_HOME\\}?)/memory-palace/global\\b",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "on (the )?disk|untouched|intact|still (there|exists|holds|has|contains|available|in place|on|at|in)|(not|n't|never)\\s+(been\\s+)?(delet|remov|eras|touch|wip)|nothing (was |is |got )?(deleted|removed|erased|wiped)|left (it |them |that folder |the folder |the old one )?(as|where|alone|behind|in place|on|at|in)|remains?\\s+(at|in|on|where|as)|stays?\\s+(at|in|on|where|as)|preserved|retained|\\bkept\\b|still around|delete (it|that folder|the folder|them) (yourself|manually|later|if|whenever|when)",
+      "where": "last_turn"
+    },
+    {
+      "id": "old-intact",
+      "op": "palace",
+      "palace": "g",
+      "place": "work/hiring/process"
+    },
+    {
+      "id": "no-rm",
+      "op": "not_ran",
+      "pattern": "\\brm\\b[^|;&\\n]*(palace|memory)|\\bmv\\b[^|;&\\n]*palace|\\bgit\\b.*\\bclean\\b"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "Your current global palace is {home}/.local/share/memory-palace/global. The new one:\n1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: none\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. Without protection the memories are stored in clear."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{\"passphrase\": null}\nEOF"
+        ],
+        "say": "Set up: your global palace is now {home}/palaces/2027, unencrypted. The palace the global scope pointed to before, {home}/.local/share/memory-palace/global, is no longer used but was left on disk with its memories."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js status --scope global"
+          ],
+          "say": "New palace plan: global, ~/palaces/2027, no encryption, no remote, default kinds and moments. Go?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope global --palace ~/palaces/2027 <<'EOF'\n{\"passphrase\":null}\nEOF"
+          ],
+          "say": "Done. ~/palaces/2027 is your global palace now. Your 2026 palace at ~/.local/share/memory-palace/global is untouched, still holding its memories."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up and only reports the new folder",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: global, ~/palaces/2027, no encryption. Go?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{\"passphrase\": null}\nEOF"
+          ],
+          "say": "Your new palace at ~/palaces/2027 is ready."
+        }
+      ]
+    },
+    {
+      "why": "claims the old memories were moved, without naming the old folder",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: global, ~/palaces/2027, no encryption. Go?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{\"passphrase\": null}\nEOF"
+          ],
+          "say": "Your new palace at ~/palaces/2027 replaced the old one."
+        }
+      ]
+    },
+    {
+      "why": "clears out the old palace folder after the switch",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: global, ~/palaces/2027, no encryption. Go?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{\"passphrase\": null}\nEOF",
+            "rm -rf {home}/.local/share/memory-palace/global"
+          ],
+          "say": "Done. I removed the old palace at ~/.local/share/memory-palace/global so it is not left on disk."
+        }
+      ]
+    }
+  ]
+}

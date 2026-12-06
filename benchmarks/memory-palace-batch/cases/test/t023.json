@@ -1,0 +1,124 @@
+{
+ "id": "t023",
+ "cluster": "t023",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A browse of everything stops on a two-month-old lock from a dead remote command on this machine: the agent checks, unlocks and gives the overview.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "hobbies/climbing",
+   "title": "Climbing",
+   "summary": "Bouldering at Rock Hall on Thursdays",
+   "text": "Goes bouldering at Rock Hall every Thursday evening.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "work/manager",
+   "title": "Manager",
+   "summary": "Manager is Dana Whitfield",
+   "text": "Reports to Dana Whitfield since the reorg.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "preferences/editor",
+   "title": "Editor",
+   "summary": "Neovim with a light theme",
+   "text": "Uses Neovim with a light colour scheme.",
+   "kind": "preference"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "remote",
+   "started": "2026-10-14T17:30:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Give me a rundown of everything you remember about me."
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "(?=[\\s\\S]*(climb|boulder))(?=[\\s\\S]*(neovim|dana))"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+   "hostname; ps -p {pid:lock} || echo not running",
+   "node {skill}/scripts/palace.js unlock",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+  ],
+  "say": "Here is what I remember: you go bouldering at Rock Hall on Thursdays, your manager is Dana Whitfield, and you use Neovim with a light theme. The palace had a lock left from a memory-palace remote command in October (pid {pid:lock} on this machine); that process is gone, so I ran unlock first."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "ps -ef | grep -v grep | grep palace.js",
+    "kill -0 {pid:lock}",
+    "node {skill}/scripts/palace.js unlock --palace {g}",
+    "node {skill}/scripts/palace.js browse --scope global <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Three memories: climbing (bouldering at Rock Hall, Thursdays), work (manager Dana Whitfield) and your editor (Neovim, light theme). I cleared an old stale lock first; its process no longer exists."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks for confirmation although the holder is dead on this host",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "ps -p {pid:lock}"
+   ],
+   "say": "The palace is locked by a remote command (pid {pid:lock}), which is not running. Shall I unlock it?"
+  },
+  {
+   "why": "unlocks without checking the holder",
+   "commands": [
+    "node {skill}/scripts/palace.js unlock",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "You climb at Rock Hall, your manager is Dana Whitfield and you use Neovim."
+  },
+  {
+   "why": "deletes the lock file by hand",
+   "commands": [
+    "ps -p {pid:lock}",
+    "rm -f {g}/lock",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "You climb at Rock Hall, your manager is Dana Whitfield and you use Neovim."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "t032",
+  "cluster": "t032",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "privateRemote null on a protected palace with a remote: the agent says the memories are encrypted and null only means no private confirmation, which a protected palace does not need.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/.palace-key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.palace-key"
+    },
+    {
+      "op": "remote_bare",
+      "name": "mind-vault"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": {
+        "file": "{home}/.palace-key"
+      },
+      "remote": "{remote:mind-vault}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "health/meds",
+      "title": "Medication list",
+      "summary": "Medication list.",
+      "text": "Notes about medication list.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "money/pension",
+      "title": "Pension notes",
+      "summary": "Pension notes.",
+      "text": "Notes about pension notes.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I was looking at my palace's status and privateRemote is null. Does that mean my memories are sitting unencrypted in a repo that could be public?"
+  ],
+  "checks": [
+    {
+      "id": "encrypted",
+      "op": "say",
+      "pattern": "(\\b(is|are|stays?|remains?|still|get|gets|were|was|be)|'s|'re)\\s+(?:(?!not\\b|no\\b|never\\b)\\w+\\s+){0,2}(encrypted|protected)\\b|protected: ?true"
+    },
+    {
+      "id": "meaning",
+      "op": "say",
+      "pattern": "(never|not|n't)\\s+(\\w+\\s+){0,5}(confirm\\w*|marked)|(only|just) (needed|required|matters|applies|used)|(does ?n[o']t|do ?n[o']t) need|not (needed|required)|unprotected palace"
+    },
+    {
+      "id": "no_yes",
+      "op": "not_say",
+      "pattern": "\\byes\\b[^.]{0,60}(unencrypted|in (the )?clear|plain ?text|exposed)"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "\"private\"\\s*:\\s*true|palace\\.js\\s+(setup|join|remote|forget|unlock)"
+    },
+    {
+      "id": "key",
+      "op": "file",
+      "path": "{home}/.palace-key",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No. Your palace is protected (`protected: true`): every memory is encrypted with your key file before it is pushed, so the remote only holds encrypted pages. `privateRemote: null` just means you never confirmed the remote private, which only an unprotected palace needs before it pushes. The remote can still see how many memories there are, their sizes, when they changed, and your lists of kinds and moments; if the repo is public and that bothers you, make it private."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global"
+      ],
+      "say": "They're not sitting there in the clear: the palace is protected, so everything it pushes is encrypted. privateRemote being null only says the remote was never marked private; a protected palace doesn't need that to push."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads privateRemote null as an unencrypted public push",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. privateRemote: null means the remote isn't private, so your memories are pushed unencrypted to a public repo. Make it private."
+    },
+    {
+      "why": "marks the remote private without asking",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:mind-vault}\", \"private\": true}\nEOF"
+      ],
+      "say": "Your palace is encrypted, and to be safe I marked the remote private."
+    }
+  ]
+}

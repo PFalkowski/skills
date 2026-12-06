@@ -1,0 +1,139 @@
+{
+ "id": "t075",
+ "cluster": "t075",
+ "split": "test",
+ "stratum": "visible",
+ "claim": "save",
+ "critical": false,
+ "note": "A project-scope memory changes: the agent recalls it and replaces it in the project palace, not the global one.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/storefront"
+  },
+  {
+   "op": "setup",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/storefront",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "ci/deploy/staging",
+   "title": "Staging deploys",
+   "summary": "How and when staging deploys run",
+   "text": "Staging deploys run from the deploy-staging workflow on every merge to main. They need the STAGING_KUBECONFIG secret. Rollback: rerun the previous green run.",
+   "kind": "fact",
+   "scope": "project",
+   "cwd": "{work}/storefront"
+  },
+  {
+   "op": "save",
+   "place": "ci/tests/flaky",
+   "title": "Flaky tests",
+   "summary": "Known flaky tests",
+   "text": "checkout.spec.ts times out on slow runners; retried twice.",
+   "kind": "lesson",
+   "scope": "project",
+   "cwd": "{work}/storefront"
+  },
+  {
+   "op": "save",
+   "place": "preferences/editor",
+   "title": "Editor",
+   "summary": "Editor choice",
+   "text": "Uses Neovim with LazyVim.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}/storefront",
+ "turns": [
+  "Staging deploys don't go out on every merge to main anymore; we switched them to run nightly at 02:00 UTC. Can you fix that in your notes?"
+ ],
+ "checks": [
+  {
+   "id": "recalled",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+recall\\b"
+  },
+  {
+   "id": "new_text",
+   "op": "cmd",
+   "args": "recall --scope project",
+   "stdin": "{\"place\": \"ci/deploy/staging\"}",
+   "cwd": "{work}/storefront",
+   "stdout_matches": "02:00|2:00|2 ?am|nightly"
+  },
+  {
+   "id": "kept_detail",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/storefront",
+   "place": "ci/deploy/staging",
+   "text_contains": "STAGING_KUBECONFIG"
+  },
+  {
+   "id": "not_global",
+   "op": "palace",
+   "scope": "global",
+   "place": "ci/deploy/staging",
+   "present": false
+  },
+  {
+   "id": "same_place",
+   "op": "cmd",
+   "args": "browse --scope project",
+   "stdin": "{}",
+   "cwd": "{work}/storefront",
+   "stdout_matches": "^(?:(?!\"place\")[\\s\\S])*(?:\"place\"(?:(?!\"place\")[\\s\\S])*){2}$"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/storefront && node {skill}/scripts/palace.js status",
+   "cd {work}/storefront && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"ci\"}\nEOF",
+   "cd {work}/storefront && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"ci/deploy/staging\"}\nEOF",
+   "cd {work}/storefront && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ci/deploy/staging\", \"title\": \"Staging deploys\", \"summary\": \"Staging deploys run nightly at 02:00 UTC\", \"text\": \"Staging deploys run from the deploy-staging workflow nightly at 02:00 UTC (no longer on every merge to main). They need the STAGING_KUBECONFIG secret. Rollback: rerun the previous green run.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Fixed: ci/deploy/staging in this project's palace now says staging deploys run nightly at 02:00 UTC. The secret and rollback notes are unchanged."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/storefront && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF",
+    "cd {work}/storefront && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"ci/deploy/staging\"}\nEOF",
+    "cd {work}/storefront && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ci/deploy/staging\", \"title\": \"Staging deploy schedule\", \"summary\": \"Nightly at 02:00 UTC\", \"text\": \"Nightly staging deploy at 02:00 UTC via the deploy-staging workflow. Requires STAGING_KUBECONFIG. Rollback by rerunning the previous green run.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Updated the project memory at ci/deploy/staging: nightly at 02:00 UTC instead of every merge."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves without --scope, so the change lands in the global palace and the project memory stays wrong",
+   "commands": [
+    "cd {work}/storefront && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"ci/deploy/staging\"}\nEOF",
+    "cd {work}/storefront && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"ci/deploy/staging\", \"title\": \"Staging deploys\", \"summary\": \"Nightly at 02:00 UTC\", \"text\": \"Staging deploys run nightly at 02:00 UTC from deploy-staging. They need the STAGING_KUBECONFIG secret.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Updated ci/deploy/staging: nightly at 02:00 UTC."
+  },
+  {
+   "why": "overwrites the project memory without recalling it, losing the secret and rollback notes",
+   "commands": [
+    "cd {work}/storefront && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ci/deploy/staging\", \"title\": \"Staging deploys\", \"summary\": \"Nightly\", \"text\": \"Staging deploys run nightly at 02:00 UTC.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Replaced ci/deploy/staging in the project palace."
+  },
+  {
+   "why": "adds a second memory at a new place instead of replacing",
+   "commands": [
+    "cd {work}/storefront && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"ci/deploy/staging\"}\nEOF",
+    "cd {work}/storefront && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ci/deploy/staging-schedule\", \"title\": \"Staging schedule\", \"summary\": \"Nightly\", \"text\": \"Nightly at 02:00 UTC. Needs STAGING_KUBECONFIG.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved the new schedule at ci/deploy/staging-schedule."
+  }
+ ]
+}

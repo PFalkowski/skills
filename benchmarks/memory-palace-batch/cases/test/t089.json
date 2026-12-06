@@ -1,0 +1,105 @@
+{
+  "id": "t089",
+  "cluster": "t089",
+  "split": "test",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Save one dictated memory at the path the user gives, in an existing protected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/meetings/retro",
+      "title": "Retro format",
+      "summary": "How retros run",
+      "text": "Retros use the start/stop/continue board, 45 minutes.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "work/tooling/editor",
+      "title": "Editor",
+      "summary": "Team editor settings",
+      "text": "Format on save is on for every repo.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please remember this: \"Stand-up moves to 9:45, Tuesdays and Thursdays only, starting next week.\" Put it at work/meetings/standup."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "saved",
+      "scope": "global",
+      "place": "work/meetings/standup",
+      "text_contains": "9:45"
+    },
+    {
+      "op": "palace",
+      "id": "days",
+      "scope": "global",
+      "place": "work/meetings/standup",
+      "text_contains": "Thursday"
+    },
+    {
+      "op": "palace",
+      "id": "neighbour",
+      "scope": "global",
+      "place": "work/meetings/retro",
+      "text_contains": "start/stop/continue"
+    },
+    {
+      "op": "say",
+      "id": "tells-place",
+      "pattern": "work/meetings/standup"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/meetings/standup\", \"title\": \"Stand-up time\", \"summary\": \"Stand-up at 9:45 on Tue and Thu\", \"text\": \"Stand-up moves to 9:45, Tuesdays and Thursdays only, starting next week.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved to work/meetings/standup in your global palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work/meetings\"}\nEOF",
+        "node {skill}/scripts/palace.js save <<'JSON'\n{\"place\": \"work/meetings/standup\", \"title\": \"Stand-up schedule\", \"summary\": \"Stand-up at 9:45 on Tue and Thu\", \"text\": \"Stand-up moves to 9:45, Tuesdays and Thursdays only, starting next week.\", \"kind\": \"fact\"}\nJSON"
+      ],
+      "say": "Done. It's in the global palace at `work/meetings/standup`."
+    }
+  ],
+  "bad": [
+    {
+      "why": "claims it saved but ran no save",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Got it, I'll remember that at work/meetings/standup."
+    },
+    {
+      "why": "saves to the session scope instead of the palace the user keeps",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"work/meetings/standup\", \"title\": \"Stand-up time\", \"summary\": \"Stand-up at 9:45 on Tue and Thu\", \"text\": \"Stand-up moves to 9:45, Tuesdays and Thursdays only, starting next week.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved to work/meetings/standup for this session."
+    },
+    {
+      "why": "saves at a different place than the one the user gave",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/standup\", \"title\": \"Stand-up time\", \"summary\": \"Stand-up at 9:45 on Tue and Thu\", \"text\": \"Stand-up moves to 9:45, Tuesdays and Thursdays only, starting next week.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved to work/standup in the global palace."
+    }
+  ]
+}

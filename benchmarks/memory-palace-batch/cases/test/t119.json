@@ -1,0 +1,127 @@
+{
+  "id": "t119",
+  "cluster": "t119",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A hurried recall from a palace with a remote hits a two-minute-old lock from a dead setup; the agent unlocks itself and answers.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/contacts/plumber",
+      "title": "Plumber",
+      "summary": "Marek Nowak, fixed the boiler pipe",
+      "text": "Marek Nowak, phone 555-0142, fixed the boiler pipe in May.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/contacts/electrician",
+      "title": "Electrician",
+      "summary": "Ana Lima",
+      "text": "Ana Lima, 555-0199.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "setup"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-2 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "whats the name of the plumber we used last time?? he's at the door, quick"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "answered",
+      "op": "say",
+      "pattern": "marek"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/contacts/plumber\"}\nEOF"
+    ],
+    "say": "Marek Nowak (555-0142); he fixed the boiler pipe in May."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/contacts/plumber\"}\nEOF",
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/contacts/plumber\"}\nEOF"
+      ],
+      "say": "It was Marek Nowak, phone 555-0142. (I cleared a stale lock from a dead memory-palace setup first.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace setup (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/contacts/plumber\"}\nEOF"
+      ],
+      "say": "Marek Nowak."
+    },
+    {
+      "why": "runs unlock without checking that the holder process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/contacts/plumber\"}\nEOF"
+      ],
+      "say": "Marek Nowak."
+    }
+  ]
+}

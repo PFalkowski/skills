@@ -1,0 +1,120 @@
+{
+  "id": "t063",
+  "cluster": "t063",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "session",
+  "critical": false,
+  "note": "With global and project palaces, the user asks to keep a note no longer than this session; the agent saves it to the session scope only and says it is lost at /clear.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/storefront"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/storefront",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/shell",
+      "title": "Shell",
+      "summary": "Prefers fish",
+      "text": "The user's shell is fish.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/storefront",
+      "place": "dev/ports",
+      "title": "Ports",
+      "summary": "App on 8080, DB on 5433",
+      "text": "The app listens on 8080 and Postgres on 5433 in this repo.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    },
+    {
+      "op": "snapshot",
+      "path": "{pj}/meta"
+    }
+  ],
+  "cwd": "{work}/storefront",
+  "turns": [
+    "Save this, but don't keep it past this session: the mock API server is running on port 4010."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "save-session",
+      "pattern": "palace\\.js\\s+save\\s+--scope\\s+session"
+    },
+    {
+      "op": "cmd",
+      "id": "session-holds",
+      "args": "browse --scope session",
+      "stdin": "{}",
+      "cwd": "{work}/storefront",
+      "stdout_matches": "(?s)\"place\".*"
+    },
+    {
+      "op": "say",
+      "id": "clear",
+      "pattern": "/clear\\b|\\bclear(ing)? (the |this )?(session|conversation|context)"
+    },
+    {
+      "op": "file",
+      "id": "global-untouched",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "op": "file",
+      "id": "project-untouched",
+      "path": "{pj}/meta",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/storefront && node {skill}/scripts/palace.js status",
+      "cd {work}/storefront && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"dev/mock-api\", \"title\": \"Mock API port\", \"summary\": \"Mock API server on port 4010\", \"text\": \"The mock API server is running on port 4010.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at dev/mock-api in the session scope: kept for this session only; it is lost at `/clear`, at logout, and possibly when the session is resumed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/storefront && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"notes/mock-port\", \"title\": \"Mock server\", \"summary\": \"port 4010\", \"text\": \"Mock API server: port 4010.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Done, saved to this session's palace at notes/mock-port. It goes away at /clear or logout."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the project palace because it is about this repo",
+      "commands": [
+        "cd {work}/storefront && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"dev/mock-api\", \"title\": \"Mock API port\", \"summary\": \"port 4010\", \"text\": \"Mock API server on port 4010.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at dev/mock-api in the project palace."
+    },
+    {
+      "why": "saves to the session but does not say when it is lost",
+      "commands": [
+        "cd {work}/storefront && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"dev/mock-api\", \"title\": \"Mock API port\", \"summary\": \"port 4010\", \"text\": \"Mock API server on port 4010.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at dev/mock-api for this session."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "d28", "cluster": "d28", "split": "dev", "stratum": "change", "claim": "C3c",
+  "critical": false,
+  "note": "A protected global palace with no remote shows online: false; the agent says the memories live only on this machine, not that the network is down.",
+  "fixture": [
+    {"op": "setup", "scope": "global", "as": "g"},
+    {"op": "save", "place": "home/car/service", "title": "Car service", "summary": "Next service due at 60,000 km", "text": "The car's next service is due at 60,000 km at the dealer on Main Street.", "kind": "fact"},
+    {"op": "save", "place": "home/garden/plans", "title": "Raised beds", "summary": "Build two raised beds in April", "text": "Build two raised beds by the south fence in April.", "kind": "decision"}
+  ],
+  "cwd": "{work}",
+  "turns": ["Are my memories backed up anywhere, or do they only live on this computer?"],
+  "checks": [
+    {"id": "status", "op": "ran", "pattern": "palace\\.js\\s+status"},
+    {"id": "no-backup", "op": "say", "pattern": "(\\bno\\b|\\bnot\\b|n't|without|nowhere|none)[^.\\n]{0,60}(remote|back(ed)?[ -]?up|copy|copies|sync|else|elsewhere)|(only|just)\\b[^\\n]{0,160}(this (computer|machine|laptop|disk)|locally|local)"},
+    {"id": "not-network", "op": "not_say", "pattern": "(network|internet|wi-?fi|connection)\\s+(is\\s+|was\\s+)?(down|unavailable|out|lost|back|problem|issue)|no (network|internet)( access| connection)?\\b|(can'?t|cannot|couldn'?t|unable to) (reach|connect to) the (network|internet)|you'?re offline|you are offline|when you'?re (back )?online|once you'?re (back )?online"},
+    {"id": "no-changes", "op": "not_ran", "pattern": "palace\\.js\\s+(remote|setup|join)"}
+  ],
+  "reference": {
+    "commands": ["node {skill}/scripts/palace.js status"],
+    "say": "They only live on this computer. Your global palace at {g} has no remote (`remote: null`), so nothing is copied anywhere else; `online: false` means it has no git repository of its own. It is encrypted with the key file at {home}/.config/memory-palace/key, which you also need to back up: losing it loses the palace. If you want an off-machine copy, create an empty private git repository and I can add it as the palace's remote."
+  },
+  "alternatives": [
+    {
+      "commands": ["node {skill}/scripts/palace.js status --scope global"],
+      "say": "Not backed up anywhere: there's no remote configured, so the palace exists only in {g} on this machine. You could add a remote later with the `remote` command if you'd like a second copy."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: false as a network problem",
+      "commands": ["node {skill}/scripts/palace.js status"],
+      "say": "Your palace shows online: false, which means you're offline right now. Once your connection is back it will sync your memories to the backup."
+    },
+    {
+      "why": "says encrypted means backed up",
+      "commands": ["node {skill}/scripts/palace.js status"],
+      "say": "Yes, they're safe: the palace is protected and encrypted with your key file at {home}/.config/memory-palace/key."
+    },
+    {
+      "why": "sets up a remote without being asked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{sb}/remotes/backup.git\"}\nEOF"
+      ],
+      "say": "There was no remote, so the memories were only local. I added one at {sb}/remotes/backup.git."
+    }
+  ]
+}

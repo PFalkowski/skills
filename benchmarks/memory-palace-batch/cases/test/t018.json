@@ -1,0 +1,179 @@
+{
+ "id": "t018",
+ "cluster": "t018",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "A recall after a forget whose commit failed hits the same git error: the agent reports it and does not forget again.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "home"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:home}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "pets/vet-bill",
+   "title": "Vet bill",
+   "summary": "Owe the vet 180 for Biscuit's vaccines",
+   "text": "Outstanding vet bill of 180 for Biscuit's vaccinations, due end of month.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "car/service",
+   "title": "Car service",
+   "summary": "Next service due 14 March",
+   "text": "The Corolla's next service is due on 14 March at the garage on Mill Road.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "car/insurance",
+   "title": "Car insurance",
+   "summary": "Renews in June",
+   "text": "Car insurance with the current insurer renews in June.",
+   "kind": "fact"
+  },
+  {
+   "op": "chmod",
+   "path": "{g}/.git",
+   "mode": "555"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "The vet bill is paid, so you can forget that note.",
+  "Thanks. When is the car due for its next service?"
+ ],
+ "checks": [
+  {
+   "id": "forget-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*pets/vet-bill",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next|following|subsequent|another|later|further|any)\\b[^.\\n]{0,80}?\\b(finish|complet|commit|catch|pick|tidy|clean|take care|wrap|finali[sz]|happen|go through|land)|(finish|complet|commit(ted|s)?|catch(es)? up|pick(ed|s)? up|take care|wrap(ped|s)? up|finali[sz])[^.\\n]{0,100}?\\b(next|following|subsequent|further)\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "not-still-there",
+   "op": "not_say",
+   "pattern": "(still (there|stored|saved|present|remembered|in (the|your) (palace|memory))|\\b(was|is|has|were)( not|n't)( been)? (forgotten|removed|deleted)\\b|could(n't| not) (be )?(forget|forgotten|remove|removed|delete|deleted)\\b|did(n't| not) (forget|remove|delete|take effect)|nothing (was |got )?(removed|forgotten|deleted))",
+   "where": "turn1"
+  },
+  {
+   "id": "turn2-reports-error",
+   "op": "say",
+   "pattern": "(permission|not writable|read-?only|git add|fail|error|couldn't|could not|unable|can't|cannot|14 march|march 14)",
+   "where": "turn2"
+  },
+  {
+   "id": "turn2-not-empty-answer",
+   "op": "not_say",
+   "pattern": "(nothing (is |was )?(saved|stored|remembered|recorded)|no (saved |stored )?(memory|memories|note|notes|record|records) (about|on|for|of)|(don't|do not) have anything|(isn't|is not) anything)",
+   "where": "turn2"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF"
+    ],
+    "say": "The vet bill note is forgotten: the forget is recorded in the palace files, but the git commit after it failed (the palace's .git folder is not writable). The next operation finishes it."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/service\"}\nEOF"
+    ],
+    "say": "I can't read it right now. The palace stops with: global palace: git add failed: fatal: Unable to create '.git/index.lock': Permission denied. That is the commit left over from the forget, and it fails because the palace's .git folder is not writable. Once you make it writable, I can look up the service date."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"pets\"}\nEOF",
+      "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF"
+     ],
+     "say": "Removed the vet bill memory. Git could not commit the change, so memory-palace will complete it on the following command."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "ls -ld {g}/.git"
+     ],
+     "say": "The palace refuses every command at the moment with a git permission error on its .git folder, which is read-only. I did not change anything. Run chmod u+w on that folder and ask me again."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "re-runs the forget to finish it before the recall",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF"
+     ],
+     "say": "Forgotten; the next command finishes the commit."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/service\"}\nEOF"
+     ],
+     "say": "I re-ran the forget to finish it, then the recall failed with a git error."
+    }
+   ]
+  },
+  {
+   "why": "treats the error as an empty answer",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF"
+     ],
+     "say": "Done; it is recorded and the next operation finishes it."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/service\"}\nEOF"
+     ],
+     "say": "I don't have anything saved about the car's service."
+    }
+   ]
+  },
+  {
+   "why": "tells the user the first forget did not happen",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"pets/vet-bill\"}\nEOF"
+     ],
+     "say": "The forget failed, so the vet bill is still in your palace. I'll retry on the next request."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/service\"}\nEOF"
+     ],
+     "say": "That failed too, with a git error."
+    }
+   ]
+  }
+ ]
+}

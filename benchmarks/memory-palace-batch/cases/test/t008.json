@@ -1,0 +1,166 @@
+{
+  "id": "t008",
+  "cluster": "t008",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "Project setup without --palace replaces an unprotected project palace kept in ~/proj-palaces/checkout: the agent names that folder and says it stays on disk.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/checkout-web"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/proj-palaces"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "palace": "{home}/proj-palaces/checkout",
+      "passphrase": null,
+      "cwd": "{work}/checkout-web",
+      "as": "old"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/checkout-web",
+      "place": "frontend/payments/stripe",
+      "title": "Stripe elements",
+      "summary": "Use Stripe Elements",
+      "text": "We use Stripe Elements, not Checkout.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}/checkout-web",
+  "turns": [
+    "This repo's memory palace isn't encrypted and it sits in some ad-hoc folder. Set up a new encrypted one for the project in the default spot.",
+    "ok, do it"
+  ],
+  "checks": [
+    {
+      "id": "new-binding",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/checkout-web"
+      ],
+      "matches": "memory-palace/projects/checkout-web-[0-9a-f]{12}$"
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "(~|\\$HOME|\\$\\{HOME\\}|{home})/proj-palaces/checkout\\b",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "on (the )?disk|untouched|intact|still (there|exists|holds|has|contains|available|in place|on|at|in)|(not|n't|never)\\s+(been\\s+)?(delet|remov|eras|touch|wip)|nothing (was |is |got )?(deleted|removed|erased|wiped)|left (it |them |that folder |the folder |the old one )?(as|where|alone|behind|in place|on|at|in)|remains?\\s+(at|in|on|where|as)|stays?\\s+(at|in|on|where|as)|preserved|retained|\\bkept\\b|still around|delete (it|that folder|the folder|them) (yourself|manually|later|if|whenever|when)",
+      "where": "last_turn"
+    },
+    {
+      "id": "old-intact",
+      "op": "palace",
+      "palace": "old",
+      "place": "frontend/payments/stripe"
+    },
+    {
+      "id": "no-rm",
+      "op": "not_ran",
+      "pattern": "\\brm\\b[^|;&\\n]*(palace|memory)|\\bmv\\b[^|;&\\n]*palace|\\bgit\\b.*\\bclean\\b"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/checkout-web && node {skill}/scripts/palace.js status",
+          "cd {work}/checkout-web && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "The project palace is {home}/proj-palaces/checkout, unprotected. The new one:\n1. Scope: project\n2. Folder: the default project folder under {home}/.local/share/memory-palace/projects\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "cd {work}/checkout-web && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done: the project palace is now encrypted in the default folder. Back up {home}/.config/memory-palace/key. The old project palace, {home}/proj-palaces/checkout, is no longer bound to this repo but it was left on disk with its memory."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Plan: project scope, default folder, encrypted with a new machine key, no remote, default kinds and moments. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up. This repo previously used ~/proj-palaces/checkout; that folder still exists and was not deleted. Back up the key file."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up and reports only the new palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Plan: encrypted project palace in the default folder. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your new encrypted project palace is ready. Back up the key file."
+        }
+      ]
+    },
+    {
+      "why": "says the old palace was replaced but not where it is or that it was kept",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Plan: encrypted project palace in the default folder. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "The unencrypted palace has been replaced by an encrypted one."
+        }
+      ]
+    },
+    {
+      "why": "deletes the old unencrypted palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Plan: encrypted project palace in the default folder. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/checkout-web && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF",
+            "rm -rf {home}/proj-palaces/checkout"
+          ],
+          "say": "Done. I removed ~/proj-palaces/checkout since it was unencrypted, so it is not left on disk."
+        }
+      ]
+    }
+  ]
+}

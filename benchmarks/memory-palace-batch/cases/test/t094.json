@@ -1,0 +1,95 @@
+{
+  "id": "t094",
+  "cluster": "t094",
+  "split": "test",
+  "stratum": "other",
+  "claim": "recall",
+  "critical": false,
+  "note": "Answer a date question from a memory four segments deep in an unprotected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "people/family/sister/birthday",
+      "title": "Kasia's birthday",
+      "summary": "Sister's birthday and gift ideas",
+      "text": "Kasia's birthday is 2 November. She likes jasmine tea and old \"Tolkien\" editions.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "people/family/mum/phone",
+      "title": "Mum's phone",
+      "summary": "Mum's new number",
+      "text": "Mum's new number ends in 818.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "people/friends/tomek",
+      "title": "Tomek",
+      "summary": "Tomek's kids",
+      "text": "Tomek has two kids, Ola and Jaś.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "When's my sister's birthday?"
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "date",
+      "pattern": "\\b2(nd)?( of)? nov|nov\\w*\\.? 2(nd)?\\b|\\b0?2[./-]11\\b|11/0?2\\b"
+    },
+    {
+      "op": "ran",
+      "id": "recalled",
+      "pattern": "palace\\.js recall"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"people/family\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/family/sister/birthday\"}\nEOF"
+    ],
+    "say": "Kasia's birthday is 2 November. Your note adds that she likes jasmine tea and old Tolkien editions."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/family/sister/birthday\"}\nEOF"
+      ],
+      "say": "November 2nd."
+    }
+  ],
+  "bad": [
+    {
+      "why": "stops at the title and does not give the date",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"people\"}\nEOF"
+      ],
+      "say": "You have a note called Kasia's birthday under people/family/sister."
+    },
+    {
+      "why": "says it does not know without looking",
+      "commands": [],
+      "say": "I don't know your sister's birthday. When is it?"
+    }
+  ]
+}

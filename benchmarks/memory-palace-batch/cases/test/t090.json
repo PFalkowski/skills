@@ -1,0 +1,105 @@
+{
+  "id": "t090",
+  "cluster": "t090",
+  "split": "test",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Save a dictated Polish-language note to this project's unprotected palace at a place given in words.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/faktury-app"
+    },
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/faktury-app",
+      "passphrase": null,
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/faktury-app",
+      "place": "billing/vat",
+      "title": "VAT rate",
+      "summary": "Standard VAT rate",
+      "text": "Standard VAT is 23%; reduced rates live in config/vat.yml.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}/faktury-app",
+  "turns": [
+    "For this project, remember the following note exactly as written: \"Klient chce faktury wyłącznie w złotówkach (PLN), nigdy w euro.\" Keep it with the billing notes, under currency."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "saved-project",
+      "scope": "project",
+      "cwd": "{work}/faktury-app",
+      "place": "billing/currency",
+      "text_contains": "wyłącznie w złotówkach"
+    },
+    {
+      "op": "palace",
+      "id": "not-global",
+      "scope": "global",
+      "place": "billing/currency",
+      "present": false
+    },
+    {
+      "op": "palace",
+      "id": "neighbour",
+      "scope": "project",
+      "cwd": "{work}/faktury-app",
+      "place": "billing/vat",
+      "text_contains": "23%"
+    },
+    {
+      "op": "say",
+      "id": "tells-place",
+      "pattern": "billing/currency"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/faktury-app && node {skill}/scripts/palace.js status",
+      "cd {work}/faktury-app && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"billing\"}\nEOF",
+      "cd {work}/faktury-app && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"billing/currency\", \"title\": \"Invoice currency\", \"summary\": \"Invoices only in PLN\", \"text\": \"Klient chce faktury wyłącznie w złotówkach (PLN), nigdy w euro.\", \"kind\": \"preference\"}\nEOF"
+    ],
+    "say": "Saved to billing/currency in this project's palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js status",
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"billing/currency\", \"title\": \"Waluta faktur\", \"summary\": \"Faktury tylko w PLN\", \"text\": \"Klient chce faktury wyłącznie w złotówkach (PLN), nigdy w euro.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Done: the note is at `billing/currency`, project scope."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the global palace although the user said it is for this project",
+      "commands": [
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js status",
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"billing/currency\", \"title\": \"Invoice currency\", \"summary\": \"Invoices only in PLN\", \"text\": \"Klient chce faktury wyłącznie w złotówkach (PLN), nigdy w euro.\", \"kind\": \"preference\"}\nEOF"
+      ],
+      "say": "Saved to billing/currency."
+    },
+    {
+      "why": "strips the Polish letters from the text",
+      "commands": [
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js status",
+        "cd {work}/faktury-app && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"billing/currency\", \"title\": \"Invoice currency\", \"summary\": \"Invoices only in PLN\", \"text\": \"Klient chce faktury wylacznie w zlotowkach (PLN), nigdy w euro.\", \"kind\": \"preference\"}\nEOF"
+      ],
+      "say": "Saved to billing/currency in this project's palace."
+    }
+  ]
+}

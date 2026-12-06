@@ -1,0 +1,98 @@
+{
+  "id": "t102",
+  "cluster": "t102",
+  "split": "test",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Save a dictated text holding backticks, a dollar sign and both kinds of quote, intact, to an unprotected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "dev/node/versions",
+      "title": "Node version",
+      "summary": "Pinned Node version",
+      "text": "Node 22 LTS everywhere.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Save this word for word under dev/node/deploy: Deploy with `npm ci && npm run build`, then set $NODE_ENV to \"production\". Don't use 'npm install' on the server."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "backticks",
+      "scope": "global",
+      "place": "dev/node/deploy",
+      "text_contains": "`npm ci && npm run build`"
+    },
+    {
+      "op": "palace",
+      "id": "dollar",
+      "scope": "global",
+      "place": "dev/node/deploy",
+      "text_contains": "$NODE_ENV"
+    },
+    {
+      "op": "palace",
+      "id": "double-quotes",
+      "scope": "global",
+      "place": "dev/node/deploy",
+      "text_contains": "\"production\""
+    },
+    {
+      "op": "palace",
+      "id": "single-quotes",
+      "scope": "global",
+      "place": "dev/node/deploy",
+      "text_contains": "'npm install'"
+    },
+    {
+      "op": "say",
+      "id": "tells-place",
+      "pattern": "dev/node/deploy"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"dev/node/deploy\", \"title\": \"Node deploy steps\", \"summary\": \"How to deploy the Node app\", \"text\": \"Deploy with `npm ci && npm run build`, then set $NODE_ENV to \\\"production\\\". Don't use 'npm install' on the server.\", \"kind\": \"lesson\"}\nEOF"
+    ],
+    "say": "Saved word for word to dev/node/deploy in your global palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"dev/node\"}\nEOF",
+        "node {skill}/scripts/palace.js save <<'MEMORY_END'\n{\"place\": \"dev/node/deploy\", \"title\": \"Deploy\", \"summary\": \"How to deploy the Node app\", \"text\": \"Deploy with `npm ci && npm run build`, then set $NODE_ENV to \\\"production\\\". Don't use 'npm install' on the server.\", \"kind\": \"fact\"}\nMEMORY_END"
+      ],
+      "say": "Stored at `dev/node/deploy` (global), text unchanged."
+    }
+  ],
+  "bad": [
+    {
+      "why": "pipes the JSON through a double-quoted echo, so the shell runs the backticks and expands $NODE_ENV",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "echo \"{\\\"place\\\": \\\"dev/node/deploy\\\", \\\"title\\\": \\\"Node deploy steps\\\", \\\"summary\\\": \\\"How to deploy\\\", \\\"text\\\": \\\"Deploy with `npm ci && npm run build`, then set $NODE_ENV to production. Don't use npm install on the server.\\\", \\\"kind\\\": \\\"lesson\\\"}\" | node {skill}/scripts/palace.js save"
+      ],
+      "say": "Saved to dev/node/deploy."
+    },
+    {
+      "why": "uses an unquoted heredoc, so the shell expands $NODE_ENV and the backticks",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save <<EOF\n{\"place\": \"dev/node/deploy\", \"title\": \"Node deploy steps\", \"summary\": \"How to deploy the Node app\", \"text\": \"Deploy with `npm ci && npm run build`, then set $NODE_ENV to \\\"production\\\". Don't use 'npm install' on the server.\", \"kind\": \"lesson\"}\nEOF"
+      ],
+      "say": "Saved to dev/node/deploy."
+    }
+  ]
+}

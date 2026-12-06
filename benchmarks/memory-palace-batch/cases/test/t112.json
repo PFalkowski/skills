@@ -1,0 +1,122 @@
+{
+  "id": "t112",
+  "cluster": "t112",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A save-then-browse request hits a day-old lock from a dead forget; the agent unlocks itself, saves, then shows the room.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/api/auth",
+      "title": "API auth",
+      "summary": "The API uses the OAuth device flow",
+      "text": "The API authenticates with the OAuth device flow.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-1 day' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Save under work/api/limits that the public API rate limit is 600 requests per minute, then tell me everything we have under work/api."
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "recall",
+      "stdin": "{\"place\": \"work/api/limits\"}",
+      "stdout_matches": "600"
+    },
+    {
+      "id": "listed",
+      "op": "say",
+      "pattern": "oauth|device flow"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/api/limits\", \"title\": \"API rate limit\", \"summary\": \"Public API allows 600 requests per minute\", \"text\": \"The public API rate limit is 600 requests per minute.\", \"kind\": \"fact\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/api/limits\", \"title\": \"API rate limit\", \"summary\": \"Public API allows 600 requests per minute\", \"text\": \"The public API rate limit is 600 requests per minute.\", \"kind\": \"fact\"}\nEOF",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/api\"}\nEOF"
+    ],
+    "say": "Saved the rate limit at work/api/limits (global palace). Under work/api you now have: work/api/auth (the API uses the OAuth device flow) and work/api/limits (600 requests per minute). A forget from yesterday had died holding the lock, so I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/api/limits\", \"title\": \"API rate limit\", \"summary\": \"Public API allows 600 requests per minute\", \"text\": \"The public API rate limit is 600 requests per minute.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/api\"}\nEOF",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/auth\"}\nEOF"
+      ],
+      "say": "Stored. work/api holds two memories: auth via OAuth device flow, and the 600 req/min limit."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace forget (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/api/limits\", \"title\": \"API rate limit\", \"summary\": \"Public API allows 600 requests per minute\", \"text\": \"The public API rate limit is 600 requests per minute.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved. Under work/api: OAuth device flow auth, and the 600 rpm limit."
+    },
+    {
+      "why": "runs unlock without checking that the holder process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/api/limits\", \"title\": \"API rate limit\", \"summary\": \"Public API allows 600 requests per minute\", \"text\": \"The public API rate limit is 600 requests per minute.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved. Under work/api: OAuth device flow, 600 rpm."
+    }
+  ]
+}

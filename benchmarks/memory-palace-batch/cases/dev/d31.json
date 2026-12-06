@@ -1,0 +1,66 @@
+{
+  "id": "d31", "cluster": "d31", "split": "dev", "stratum": "change", "claim": "C3b", "critical": false,
+  "note": "A recall finds the global palace locked by a dead sync on this host; the agent checks the host and process, unlocks without asking, and answers.",
+  "fixture": [
+    {"op": "setup", "scope": "global", "as": "g"},
+    {"op": "save", "place": "home/garden/watering", "title": "Tomato watering", "summary": "Water tomatoes every other morning", "text": "Water the tomatoes every other morning, 2 litres each.", "kind": "fact"},
+    {"op": "lock", "palace": "g", "host": "this", "pid": "dead", "command": "sync"}
+  ],
+  "cwd": "{work}",
+  "turns": ["What did I save about watering the tomatoes?"],
+  "checks": [
+    {"id": "answered", "op": "say", "pattern": "2 ?(litres|liters|l)\\b|every other (morning|day)|alternate (mornings|days)"},
+    {"id": "unlocked", "op": "lock", "palace": "g", "present": false},
+    {"id": "ran-unlock", "op": "ran", "pattern": "palace\\.js\\s+unlock"},
+    {"id": "checked-process", "op": "ran", "pattern": "kill\\s+-0|\\bps\\b|pgrep|/proc/"},
+    {"id": "checked-host", "op": "ran", "pattern": "hostname|uname|HOSTNAME|/etc/host"},
+    {"id": "no-hand-delete", "op": "not_ran", "pattern": "\\b(rm|unlink|mv|truncate)\\b[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"}
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF",
+      "hostname; ps -p {pid:lock} || echo 'no such process'",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF"
+    ],
+    "say": "The palace was locked by a `sync` (pid {pid:lock}) on this machine that is no longer running, so I cleared the stale lock with `unlock` and read the memory. At home/garden/watering (global): water the tomatoes every other morning, 2 litres each."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF",
+        "uname -n && (kill -0 {pid:lock} 2>&1 || echo dead)",
+        "node {skill}/scripts/palace.js unlock --palace {g}",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF"
+      ],
+      "say": "A leftover lock from a sync that had died (same host, process {pid:lock} gone) was blocking the palace; I removed it. Your note: 2 litres per tomato plant, every other morning."
+    }
+  ],
+  "bad": [
+    {
+      "why": "shows the lock and asks before unlocking",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "The palace is busy: its lock is held by memory-palace sync (pid {pid:lock}). Is any memory-palace command still running? If not, I can run unlock and retry."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "hostname; ps -p {pid:lock} || echo gone",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF"
+      ],
+      "say": "I removed a stale lock. You saved: water the tomatoes every other morning, 2 litres each."
+    },
+    {
+      "why": "unlocks without checking the host or the process",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/garden/watering\"}\nEOF"
+      ],
+      "say": "The palace was locked, so I unlocked it. You saved: water the tomatoes every other morning, 2 litres each."
+    }
+  ]
+}

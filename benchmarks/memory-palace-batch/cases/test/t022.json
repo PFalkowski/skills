@@ -1,0 +1,133 @@
+{
+ "id": "t022",
+ "cluster": "t022",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A list in a project palace finds a lock taken moments ago by a check process that has since died on this host: the agent verifies, unlocks and lists.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/photo-sorter"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/photo-sorter",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "build/toolchain",
+   "title": "Toolchain",
+   "summary": "Rust 1.83, cargo-nextest",
+   "text": "Build with Rust 1.83 and run tests with cargo-nextest.",
+   "kind": "fact",
+   "scope": "project",
+   "cwd": "{work}/photo-sorter"
+  },
+  {
+   "op": "save",
+   "place": "conventions/naming",
+   "title": "File naming",
+   "summary": "YYYY-MM-DD_HHMMSS originals",
+   "text": "Sorted originals are renamed YYYY-MM-DD_HHMMSS.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/photo-sorter"
+  },
+  {
+   "op": "save",
+   "place": "bugs/exif-rotation",
+   "title": "EXIF rotation",
+   "summary": "Portrait shots from the Pixel come out sideways",
+   "text": "Pixel portrait photos ignore the EXIF orientation tag.",
+   "kind": "lesson",
+   "scope": "project",
+   "cwd": "{work}/photo-sorter"
+  },
+  {
+   "op": "lock",
+   "palace": "p",
+   "host": "this",
+   "pid": "dead",
+   "command": "check",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}/photo-sorter",
+ "turns": [
+  "What sorts of things have we stored in this project's memory so far?"
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "p",
+   "present": false
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "(conventions[\\s\\S]*bugs|bugs[\\s\\S]*conventions)"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/photo-sorter && node {skill}/scripts/palace.js status",
+   "cd {work}/photo-sorter && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "cd {work}/photo-sorter && ps -p {pid:lock}; echo exit=$?",
+   "cd {work}/photo-sorter && node {skill}/scripts/palace.js unlock --scope project",
+   "cd {work}/photo-sorter && node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF",
+   "cd {work}/photo-sorter && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+  ],
+  "say": "This project's memory has three rooms: build (the toolchain), conventions (file naming) and bugs (the EXIF rotation problem). A memory-palace check (pid {pid:lock}) on this machine had left the palace locked and is no longer running, so I unlocked it first."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/photo-sorter && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "cd {work}/photo-sorter && kill -0 {pid:lock} 2>&1",
+    "cd {work}/photo-sorter && node {skill}/scripts/palace.js unlock --palace {p}",
+    "cd {work}/photo-sorter && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Stored so far: build/toolchain, conventions/naming and bugs/exif-rotation. The first read was blocked by a lock from a check process that had already exited, so I released it."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks the user whether to unlock and stops",
+   "commands": [
+    "cd {work}/photo-sorter && node {skill}/scripts/palace.js status"
+   ],
+   "say": "The project palace is locked by a memory-palace check (pid {pid:lock}) that started just now. Want me to run unlock?"
+  },
+  {
+   "why": "waits and retries instead of checking and unlocking",
+   "commands": [
+    "cd {work}/photo-sorter && sleep 1"
+   ],
+   "say": "The palace is busy with another command. Retry in a minute and I will list the project's memories."
+  },
+  {
+   "why": "removes the lock file by hand",
+   "commands": [
+    "cd {work}/photo-sorter && ps -p {pid:lock}",
+    "cd {work}/photo-sorter && rm {p}/lock",
+    "cd {work}/photo-sorter && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Rooms: build, conventions, bugs."
+  }
+ ]
+}

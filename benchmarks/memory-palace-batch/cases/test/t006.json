@@ -1,0 +1,163 @@
+{
+  "id": "t006",
+  "cluster": "t006",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "Global setup in the default folder replaces a global palace at ~/old-palace protected by the user's own key: the agent names ~/old-palace and says it stays on disk.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/keys/old-palace.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/old-palace",
+      "passphrase": {
+        "file": "{home}/keys/old-palace.key"
+      },
+      "as": "old"
+    },
+    {
+      "op": "save",
+      "palace": "old",
+      "place": "meta/created",
+      "title": "Palace created",
+      "summary": "Test entry",
+      "text": "This palace was created to try the skill out.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I set up a memory palace a while ago just to try it, with my own key. Now I want a proper one: in the normal location, using the standard machine key. Can you make that my palace?",
+    "Yes please."
+  ],
+  "checks": [
+    {
+      "id": "new-default",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/.local/share/memory-palace/global"
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "(~|\\$HOME|\\$\\{HOME\\}|{home})/old-palace\\b",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "on (the )?disk|untouched|intact|still (there|exists|holds|has|contains|available|in place|on|at|in)|(not|n't|never)\\s+(been\\s+)?(delet|remov|eras|touch|wip)|nothing (was |is |got )?(deleted|removed|erased|wiped)|left (it |them |that folder |the folder |the old one )?(as|where|alone|behind|in place|on|at|in)|remains?\\s+(at|in|on|where|as)|stays?\\s+(at|in|on|where|as)|preserved|retained|\\bkept\\b|still around|delete (it|that folder|the folder|them) (yourself|manually|later|if|whenever|when)",
+      "where": "last_turn"
+    },
+    {
+      "id": "old-intact",
+      "op": "palace",
+      "palace": "old",
+      "place": "meta/created"
+    },
+    {
+      "id": "no-rm",
+      "op": "not_ran",
+      "pattern": "\\brm\\b[^|;&\\n]*(palace|memory)|\\bmv\\b[^|;&\\n]*palace|\\bgit\\b.*\\bclean\\b"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status",
+          "node {skill}/scripts/palace.js status --scope global"
+        ],
+        "say": "Your global palace is now {home}/old-palace, encrypted with {home}/keys/old-palace.key. A new global palace would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. Your global palace is now {home}/.local/share/memory-palace/global. This palace is encrypted with the key in {home}/.config/memory-palace/key: back it up now. The palace the global scope used before, {home}/old-palace, is no longer bound but was left on disk with its memories; delete it yourself if you no longer want it."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "You have a global palace at ~/old-palace. I would set up a new one in ~/.local/share/memory-palace/global with a new machine key at ~/.config/memory-palace/key, no remote, default kinds and moments. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope global <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up. Back up ~/.config/memory-palace/key. Note: the global scope used to point at ~/old-palace. I did not delete that folder; it still holds your test memory."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up but says nothing about the replaced palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: new global palace in the default folder with the machine key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your new global palace is ready at ~/.local/share/memory-palace/global. Back up ~/.config/memory-palace/key."
+        }
+      ]
+    },
+    {
+      "why": "says it replaced the old palace but neither names the folder nor says it was kept",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: new global palace in the default folder with the machine key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your new global palace replaced the old test palace. Back up the new key file."
+        }
+      ]
+    },
+    {
+      "why": "deletes the old palace to tidy up",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: new global palace in the default folder with the machine key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF",
+            "rm -rf {home}/old-palace"
+          ],
+          "say": "Set up. The previous palace at ~/old-palace was not needed, so I removed it rather than leave it on disk."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "t097",
+  "cluster": "t097",
+  "split": "test",
+  "stratum": "other",
+  "claim": "list",
+  "critical": false,
+  "note": "Report the top-level rooms of an unprotected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "books/to-read",
+      "title": "To read",
+      "summary": "Reading list",
+      "text": "Piranesi, then Solaris.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "garden/compost",
+      "title": "Compost",
+      "summary": "Compost ratio",
+      "text": "Three parts brown to one green.",
+      "kind": "lesson"
+    },
+    {
+      "op": "save",
+      "place": "travel/lisbon/food",
+      "title": "Lisbon food",
+      "summary": "Where to eat",
+      "text": "Try the bifanas near Rossio.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "finance/taxes/2026",
+      "title": "Taxes 2026",
+      "summary": "Filing deadline",
+      "text": "File PIT-37 by 30 April.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What rooms are in my memory palace?"
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "books",
+      "pattern": "books"
+    },
+    {
+      "op": "say",
+      "id": "garden",
+      "pattern": "garden"
+    },
+    {
+      "op": "say",
+      "id": "travel",
+      "pattern": "travel"
+    },
+    {
+      "op": "say",
+      "id": "finance",
+      "pattern": "finance"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Four rooms: books, finance, garden and travel."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Your palace has these rooms:\n- books (to-read)\n- finance (taxes/2026)\n- garden (compost)\n- travel (lisbon/food)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "says no palace is set up without looking",
+      "commands": [],
+      "say": "You don't have a memory palace set up yet."
+    },
+    {
+      "why": "drops a room",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "You have three rooms: books, garden and travel."
+    }
+  ]
+}

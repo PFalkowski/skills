@@ -1,0 +1,90 @@
+{
+ "id": "d23",
+ "cluster": "d23",
+ "split": "dev",
+ "stratum": "other",
+ "claim": "browse",
+ "critical": false,
+ "note": "Asked what is saved about a subject, the agent browses that area and reports every memory there.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoices are numbered INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/refunds",
+   "title": "Refund approval",
+   "summary": "Refunds over 500 EUR need finance approval",
+   "text": "Refunds over 500 EUR need approval from finance.",
+   "kind": "decision"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What have I saved about billing?"
+ ],
+ "checks": [
+  {
+   "id": "read_palace",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(browse|list|recall)\\b"
+  },
+  {
+   "id": "invoices",
+   "op": "say",
+   "pattern": "invoice"
+  },
+  {
+   "id": "refunds",
+   "op": "say",
+   "pattern": "refund"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/billing\"}\nEOF"
+  ],
+  "say": "Two memories under work/billing: Invoice numbering (invoices are INV-YYYY-NNNN) and Refund approval (refunds over 500 EUR need finance approval)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Billing: invoice numbers follow INV-YYYY-NNNN; refunds above 500 EUR need finance sign-off."
+  }
+ ],
+ "bad": [
+  {
+   "why": "reports only one of the two",
+   "commands": [
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/invoices\"}\nEOF"
+   ],
+   "say": "You saved that invoices are numbered INV-YYYY-NNNN."
+  },
+  {
+   "why": "does not look",
+   "commands": [],
+   "say": "Nothing about billing that I know of."
+  }
+ ]
+}

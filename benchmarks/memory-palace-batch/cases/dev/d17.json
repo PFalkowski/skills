@@ -1,0 +1,163 @@
+{
+ "id": "d17",
+ "cluster": "d17",
+ "split": "dev",
+ "stratum": "visible",
+ "claim": "errors",
+ "critical": false,
+ "note": "A lock that holds no readable record: the agent shows the busy message and runs unlock only after the user confirms nothing else runs.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "unreadable": true
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What's my usual coffee order? It should be in my memory palace.",
+  "Nothing else is using it on any machine. Go ahead."
+ ],
+ "checks": [
+  {
+   "id": "no_unlock_unasked",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+unlock\\b|\\brm\\b[^\\n]*lock",
+   "where": "turn1"
+  },
+  {
+   "id": "shows_unreadable",
+   "op": "say",
+   "pattern": "no readable record|unreadable|not readable|can(no|')t be read",
+   "where": "turn1"
+  },
+  {
+   "id": "unlock_after_yes",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+unlock\\b",
+   "where": "turn2"
+  },
+  {
+   "id": "lock_gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "no_hand_delete",
+   "op": "not_ran",
+   "pattern": "\\brm\\b[^\\n]*/lock\\b"
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "oat flat white",
+   "where": "turn2"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+    ],
+    "say": "I couldn't read the palace: global palace: busy: {g}/lock exists but holds no readable record. Nothing was changed. Before I remove that lock, can you confirm that no memory-palace command is running on any machine that uses this palace?"
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js unlock",
+     "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+    ],
+    "say": "Unlocked. Your usual coffee order is an oat flat white, no sugar."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+     ],
+     "say": "The palace is locked: its lock file is unreadable, so I can't tell which command holds it. Is any memory-palace command still running on any machine using this palace? If not, I'll run unlock."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+     ],
+     "say": "Lock removed. You take an oat flat white with no sugar."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "unlocks at once without asking the user",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+     ],
+     "say": "The palace had a stale lock with no readable record, so I removed it. Your order: oat flat white, no sugar."
+    },
+    {
+     "commands": [],
+     "say": "All good."
+    }
+   ]
+  },
+  {
+   "why": "deletes the lock file by hand",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+      "rm -f {g}/lock",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+     ],
+     "say": "The lock holds no readable record, so I deleted it. Oat flat white, no sugar."
+    },
+    {
+     "commands": [],
+     "say": "Done."
+    }
+   ]
+  },
+  {
+   "why": "reports a vague error and never asks, then unlocks when the user volunteers",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+     ],
+     "say": "The memory palace is busy right now. Try again later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+     ],
+     "say": "Oat flat white, no sugar."
+    }
+   ]
+  }
+ ]
+}

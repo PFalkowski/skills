@@ -1,0 +1,128 @@
+{
+  "id": "t121",
+  "cluster": "t121",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A read across scopes stops on a week-old global lock from a dead check while the project palace is free; the user mentions a reboot; the agent unlocks the global palace itself and answers from both.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "ops/deployments/window",
+      "title": "Deploy window",
+      "summary": "Deploys only Tuesday to Thursday",
+      "text": "Deploys happen only Tuesday to Thursday.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "deploy/rollback",
+      "title": "Rollback",
+      "summary": "Roll back with helm rollback",
+      "text": "Use helm rollback to the previous release.",
+      "kind": "fact",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-7 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I rebooted after last night's update. Anyway, what do we have remembered about deployments?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "answered",
+      "op": "say",
+      "pattern": "(?=[\\s\\S]*(tue|window))(?=[\\s\\S]*(rollback))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Two memories about deployments: in this project's palace, deploy/rollback (roll back with helm rollback); in the global palace, ops/deployments/window (deploys only Tuesday to Thursday). A check from a week ago had left the global palace locked; its process was gone, so I removed the lock."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock --scope global",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Deploys run Tue-Thu only, and rollbacks use helm rollback."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace check (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Deploy window Tue-Thu; helm rollback."
+    },
+    {
+      "why": "unlocks the project palace, which holds no lock, so the global palace stays locked",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Only one memory: rollback with helm rollback."
+    }
+  ]
+}

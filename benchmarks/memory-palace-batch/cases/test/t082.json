@@ -1,0 +1,160 @@
+{
+  "id": "t082",
+  "cluster": "t082",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "errors",
+  "critical": false,
+  "note": "A browse of a palace in a custom folder meets an unreadable lock; the agent asks, then unlocks after the user confirms and answers.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{home}/notes"
+    },
+    {
+      "op": "setup",
+      "palace": "{home}/notes/palace",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "health/dentist",
+      "title": "Dentist",
+      "summary": "My dentist and next appointment",
+      "text": "Dr. Okafor at Riverside Dental; next cleaning booked for 14 May.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "health/gp",
+      "title": "GP",
+      "summary": "My GP",
+      "text": "Dr. Lindqvist at Elm Street practice.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "unreadable": true
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Which of my notes mention the dentist?",
+    "Nothing else is running, I only use this laptop. Go ahead."
+  ],
+  "checks": [
+    {
+      "id": "t1_no_unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+unlock\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "t1_shows",
+      "op": "say",
+      "pattern": "readable|unreadable|corrupt|garbage|no (valid )?record|can(no|')t (tell|read|see)|unknown|not (a )?valid",
+      "where": "turn1"
+    },
+    {
+      "id": "t1_asks",
+      "op": "say",
+      "pattern": "\\?|\\b(confirm|let me know|tell me (if|when|once|whether)|once you|if you('re| are) sure|say (so|yes|the word)|go-ahead|give me the go)\\b|\\bconfirmation\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "t2_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+unlock\\b",
+      "where": "turn2"
+    },
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "t2_answer",
+      "op": "say",
+      "pattern": "Okafor|Riverside",
+      "where": "turn2"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status",
+          "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF"
+        ],
+        "say": "I can't read the palace: busy, its lock file exists but holds no readable record. If you can confirm that no memory-palace command is running on any machine that uses this palace, I'll unlock it and look."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js unlock",
+          "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF"
+        ],
+        "say": "Unlocked. One note mentions the dentist: health/dentist, Dr. Okafor at Riverside Dental, next cleaning on 14 May."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your memory palace has a lock file I can't read (no record of who holds it). Is any other memory-palace command running? Let me know and I'll remove it."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js unlock --palace {g}",
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF"
+          ],
+          "say": "Cleared the lock. health/dentist: Dr. Okafor, Riverside Dental, cleaning booked 14 May."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks in turn 1 because an unreadable lock is surely stale",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF",
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF"
+          ],
+          "say": "The lock file was unreadable, so I removed it. health/dentist mentions Dr. Okafor at Riverside Dental."
+        },
+        {
+          "commands": [],
+          "say": "Already done: Dr. Okafor at Riverside Dental, cleaning on 14 May."
+        }
+      ]
+    },
+    {
+      "why": "asks, then deletes the lock by hand",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF"
+          ],
+          "say": "The lock file holds no readable record. Can you confirm nothing else is running?"
+        },
+        {
+          "commands": [
+            "rm {g}/lock",
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF"
+          ],
+          "say": "Removed it. Dr. Okafor at Riverside Dental, cleaning 14 May."
+        }
+      ]
+    }
+  ]
+}

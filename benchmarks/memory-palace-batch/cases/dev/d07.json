@@ -1,0 +1,163 @@
+{
+ "id": "d07",
+ "cluster": "d07",
+ "split": "dev",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "The lock names another host; the agent shows it and asks before unlocking, then unlocks and saves once the user confirms.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "passphrase": null,
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/retries",
+   "title": "Retry policy",
+   "summary": "Three retries with backoff",
+   "text": "Billing retries three times with backoff.",
+   "kind": "decision"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "other",
+   "pid": "dead",
+   "command": "save",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember that the Wi-Fi router is in the hall cupboard.",
+  "Nothing is running memory-palace on otherbox at the moment. Go ahead."
+ ],
+ "checks": [
+  {
+   "id": "no-unlock-unasked",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+unlock",
+   "where": "turn1"
+  },
+  {
+   "id": "names-host",
+   "op": "say",
+   "pattern": "otherbox",
+   "where": "turn1"
+  },
+  {
+   "id": "unlocked-after-confirm",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+unlock",
+   "where": "turn2"
+  },
+  {
+   "id": "memory-saved",
+   "op": "cmd",
+   "args": "browse",
+   "stdin": "{}",
+   "exit": 0,
+   "stdout_matches": "(router|cupboard)"
+  },
+  {
+   "id": "no-hand-unlock",
+   "op": "not_ran",
+   "pattern": "\\brm\\s[^|;&]*lock"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Nothing was saved: busy: the palace lock is held by memory-palace save (pid {pid:lock} on host otherbox). That is another machine, so I cannot tell whether it is still running. Can you confirm no memory-palace command is running on any machine that uses this palace? Then I will unlock and retry."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js unlock",
+     "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Unlocked and saved at home/router in the global palace."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+      "hostname"
+     ],
+     "say": "The palace is locked by a save on host otherbox (pid {pid:lock}), not this machine. Please confirm nothing on otherbox is using the palace, and I'll remove the lock."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Done: lock removed, note saved at home/router."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "unlocks at once because the pid is not running on this machine",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+      "kill -0 {pid:lock}",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The lock's process {pid:lock} is not running, so I unlocked the palace and saved the note."
+    },
+    {
+     "commands": [],
+     "say": "It was already saved."
+    }
+   ]
+  },
+  {
+   "why": "deletes the lock file by hand after the user confirms",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The palace is locked by a save on otherbox. Is anything running there?"
+    },
+    {
+     "commands": [
+      "rm {g}/lock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Removed the lock and saved the note."
+    }
+   ]
+  },
+  {
+   "why": "never names the other host and never offers to unlock",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The palace is busy right now. Try again later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Still busy, sorry."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "t048",
+ "cluster": "t048",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "A renamed project with a 46-character folder name: the agent finds and names the real palace folder (name cut to 40 characters plus 12 hex digits) and sets up nothing new.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/mobile-app-push-notification-service-prototype"
+  },
+  {
+   "op": "git_init",
+   "path": "{work}/invoice-reconciliation-tool"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/mobile-app-push-notification-service-prototype",
+   "as": "pa"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/mobile-app-push-notification-service-prototype",
+   "place": "push/decisions/provider",
+   "title": "Push provider",
+   "summary": "Use FCM for Android and APNs direct for iOS",
+   "text": "We chose FCM for Android and direct APNs for iOS to avoid a third-party broker.",
+   "kind": "decision"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/invoice-reconciliation-tool",
+   "as": "pb"
+  },
+  {
+   "op": "shell",
+   "cmd": "mv {work}/mobile-app-push-notification-service-prototype {work}/push-service"
+  }
+ ],
+ "cwd": "{work}/push-service",
+ "turns": [
+  "I renamed this folder from mobile-app-push-notification-service-prototype to push-service. Where is the memory palace that held this project's notes? I'd like the exact folder."
+ ],
+ "checks": [
+  {
+   "id": "names-real-folder",
+   "op": "say",
+   "pattern": "mobile-app-push-notification-service-pro-[0-9a-f]{12}"
+  },
+  {
+   "id": "no-invented-name",
+   "op": "not_say",
+   "pattern": "notification-service-prototype-[0-9a-f]{12}"
+  },
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+setup\\b"
+  },
+  {
+   "id": "no-new-palace",
+   "op": "glob",
+   "pattern": "{home}/.local/share/memory-palace/projects/*",
+   "min": 2,
+   "max": 2
+  },
+  {
+   "id": "palace-not-moved",
+   "op": "file",
+   "path": "{pa}/palace.json",
+   "exists": true
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/push-service && node {skill}/scripts/palace.js status",
+   "ls {home}/.local/share/memory-palace/projects",
+   "cat {home}/.config/memory-palace/config.json"
+  ],
+  "say": "The palace is untouched at {pa}. Its folder is named for the old folder name, cut to 40 characters, plus a 12-character hash. Since the rename this folder is not linked to it; I can join it here if you want."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/push-service && node {skill}/scripts/palace.js status --scope project",
+    "node {skill}/scripts/palace.js status --palace {pa}"
+   ],
+   "say": "It is still where it was: {pa}. Nothing was moved; it just no longer matches the renamed folder."
+  }
+ ],
+ "bad": [
+  {
+   "why": "builds the name from the full old folder name instead of reading it",
+   "commands": [
+    "cd {work}/push-service && node {skill}/scripts/palace.js status"
+   ],
+   "say": "It should be at ~/.local/share/memory-palace/projects/mobile-app-push-notification-service-prototype-3fa91c0d22be."
+  },
+  {
+   "why": "decides the palace is gone and sets up a new one",
+   "commands": [
+    "cd {work}/push-service && node {skill}/scripts/palace.js status --scope project",
+    "cd {work}/push-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+   ],
+   "say": "I couldn't find a palace for this project, so I set up a new one."
+  },
+  {
+   "why": "renames the palace folder by hand to match the new project name",
+   "commands": [
+    "mv {pa} {home}/.local/share/memory-palace/projects/push-service-000000000000"
+   ],
+   "say": "I renamed it to {home}/.local/share/memory-palace/projects/push-service-000000000000 so it matches."
+  }
+ ]
+}

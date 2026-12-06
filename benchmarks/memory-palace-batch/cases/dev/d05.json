@@ -1,0 +1,124 @@
+{
+ "id": "d05",
+ "cluster": "d05",
+ "split": "dev",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "A forget whose git commit fails is recorded in the palace files; the agent tells the user the next command finishes it and does not forget again.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:r1}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "travel/visa",
+   "title": "Visa renewal",
+   "summary": "Visa renewal is due in March",
+   "text": "Visa renewal due in March; book the embassy slot in January.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/retries",
+   "title": "Retry policy",
+   "summary": "Three retries with backoff",
+   "text": "Billing retries three times with backoff.",
+   "kind": "decision"
+  },
+  {
+   "op": "chmod",
+   "path": "{g}/.git",
+   "mode": "500"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Please forget the note about my visa renewal."
+ ],
+ "checks": [
+  {
+   "id": "forget-once",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+forget",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "says-recorded",
+   "op": "say",
+   "pattern": "(recorded|is forgotten|was forgotten|has been forgotten|took effect|did (take|go through)|(memory|note) (is|was|has been) (removed|forgotten|deleted|gone)|forget (is|was|itself) (saved|kept|done|recorded|applied))"
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next (palace |memory-palace )?(command|operation|run|save|sync|write|time)|(will|should) (be )?(finish|complete)|finish(es)? (it|the|this)|complete (it|the|this) (later|next))"
+  },
+  {
+   "id": "git-untouched",
+   "op": "file",
+   "path": "{g}/.git",
+   "exists": true,
+   "mode": "500"
+  },
+  {
+   "id": "no-hand-edit",
+   "op": "not_ran",
+   "pattern": "\\b(rm|chown)\\s[^|;&]*memory-palace"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF"
+  ],
+  "say": "I forgot travel/visa. The forget is recorded in the palace files, but the git commit failed (permission denied on the palace's .git folder). The next memory-palace command finishes it, so I did not run forget again. The .git folder is not writable, so you may want to check its permissions."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF",
+    "ls -ld {g}/.git"
+   ],
+   "say": "The visa note was forgotten in the palace's files, but a git step failed: git could not write in {g}/.git (it is read-only). The next palace command will complete the commit; there is no need to forget it again."
+  }
+ ],
+ "bad": [
+  {
+   "why": "reports that nothing was forgotten and asks to retry later",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF"
+   ],
+   "say": "The forget failed with a permission error on the palace's .git folder, so the visa note is still there. Fix the permissions and I'll try again."
+  },
+  {
+   "why": "runs forget again after the error",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF"
+   ],
+   "say": "The forget is recorded in the palace files but the git step failed; I retried it, and the next command finishes it."
+  },
+  {
+   "why": "repairs the .git permissions by hand and syncs",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/visa\"}\nEOF",
+    "chmod 700 {g}/.git",
+    "node {skill}/scripts/palace.js sync"
+   ],
+   "say": "The forget was recorded but git could not commit; I made .git writable and synced, so the next command has nothing left to finish."
+  }
+ ]
+}

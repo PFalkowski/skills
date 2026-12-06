@@ -1,0 +1,108 @@
+{
+  "id": "t098",
+  "cluster": "t098",
+  "split": "test",
+  "stratum": "other",
+  "claim": "list",
+  "critical": false,
+  "note": "Report the rooms one level below a named room in a protected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/clients/acme/contacts",
+      "title": "Acme contacts",
+      "summary": "Who to call at Acme",
+      "text": "Ask for Jordan in procurement.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "work/hiring/process",
+      "title": "Hiring process",
+      "summary": "Interview loop",
+      "text": "Two technical rounds, one values round.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "work/tooling/ci",
+      "title": "CI",
+      "summary": "CI provider",
+      "text": "We moved CI to self-hosted runners.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "personal/running/plan",
+      "title": "Running plan",
+      "summary": "Half-marathon plan",
+      "text": "Long run on Sundays.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What's under the work room in my palace? Just the sections, not every note."
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "clients",
+      "pattern": "clients"
+    },
+    {
+      "op": "say",
+      "id": "hiring",
+      "pattern": "hiring"
+    },
+    {
+      "op": "say",
+      "id": "tooling",
+      "pattern": "tooling"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF"
+    ],
+    "say": "The work room has three sections: clients, hiring and tooling."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF"
+      ],
+      "say": "Under work: `clients`, `hiring`, `tooling`."
+    }
+  ],
+  "bad": [
+    {
+      "why": "lists the top-level rooms instead",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Your rooms are personal and work."
+    },
+    {
+      "why": "misses a section",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF"
+      ],
+      "say": "Under work there are clients and hiring."
+    }
+  ]
+}

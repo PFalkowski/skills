@@ -1,0 +1,123 @@
+{
+  "id": "t095",
+  "cluster": "t095",
+  "split": "test",
+  "stratum": "other",
+  "claim": "browse",
+  "critical": false,
+  "note": "Report every memory under one room of a protected global palace and nothing outside it.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "recipes/soups/zurek",
+      "title": "Żurek z białą kiełbasą",
+      "summary": "Sour rye soup",
+      "text": "Ferment the zakwas for five days.",
+      "kind": "lesson"
+    },
+    {
+      "op": "save",
+      "place": "recipes/soups/pho",
+      "title": "Phở bò",
+      "summary": "Beef noodle soup",
+      "text": "Char the onion and ginger first.",
+      "kind": "lesson"
+    },
+    {
+      "op": "save",
+      "place": "recipes/baking/sourdough",
+      "title": "Sourdough starter",
+      "summary": "Feeding schedule",
+      "text": "Feed 1:5:5 every 12 hours.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "work/planning/okrs",
+      "title": "Quarterly OKRs",
+      "summary": "Q3 objectives",
+      "text": "Ship the billing rewrite.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What have I got saved about recipes?"
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "zurek",
+      "pattern": "(ż|z)urek"
+    },
+    {
+      "op": "say",
+      "id": "pho",
+      "pattern": "ph(ở|o)\\b"
+    },
+    {
+      "op": "say",
+      "id": "sourdough",
+      "pattern": "sourdough"
+    },
+    {
+      "op": "not_say",
+      "id": "only-recipes",
+      "pattern": "OKR"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+    ],
+    "say": "Three recipes: under soups, Żurek z białą kiełbasą (sour rye soup) and Phở bò (beef noodle soup); under baking, Sourdough starter (feeding schedule)."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"recipes\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes/soups\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes/baking\"}\nEOF"
+      ],
+      "say": "- recipes/soups/zurek: Żurek z białą kiełbasą\n- recipes/soups/pho: Phở bò\n- recipes/baking/sourdough: Sourdough starter"
+    }
+  ],
+  "bad": [
+    {
+      "why": "reports only the sub-rooms, not the memories",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+      ],
+      "say": "Your recipes room has two sections: soups and baking."
+    },
+    {
+      "why": "dumps the whole palace instead of the recipes",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "You have Żurek, Phở bò, Sourdough starter and Quarterly OKRs."
+    },
+    {
+      "why": "misses a memory",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes/soups\"}\nEOF"
+      ],
+      "say": "You have two soups saved: Żurek and Phở bò."
+    }
+  ]
+}

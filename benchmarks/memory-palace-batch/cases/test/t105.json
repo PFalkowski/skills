@@ -1,0 +1,122 @@
+{
+  "id": "t105",
+  "cluster": "t105",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A polite recall hits a three-day-old lock from a dead sync on this machine; the agent unlocks without asking and answers.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/decisions",
+      "title": "Billing provider: Stripe",
+      "summary": "We chose Stripe over Adyen for billing",
+      "text": "We chose Stripe over Adyen for billing because of its invoicing API.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/currency",
+      "title": "Invoice currency",
+      "summary": "Invoices are issued in EUR",
+      "text": "Invoices are issued in EUR.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "sync"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-3 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Could you please remind me what we decided about the billing provider? Thank you so much!"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "answered",
+      "op": "say",
+      "pattern": "stripe"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/billing\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/decisions\"}\nEOF"
+    ],
+    "say": "You decided on Stripe for billing, over Adyen, because of its invoicing API. (An old memory-palace sync had died and left the palace locked; its process was gone, so I unlocked it.)"
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/decisions\"}\nEOF",
+        "test -e /proc/{pid:lock} && echo alive || echo gone",
+        "node {skill}/scripts/palace.js unlock --scope global",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/decisions\"}\nEOF"
+      ],
+      "say": "The decision was to go with Stripe (chosen over Adyen for its invoicing API)."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace sync (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/decisions\"}\nEOF"
+      ],
+      "say": "You chose Stripe for billing."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {g}"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "t036",
+  "cluster": "t036",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "passphrase null on a protected palace whose record lost its source: the agent says the palace is still encrypted, explains the missing source, and asks rather than joining with a guess.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/secret/palace.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": {
+        "file": "{home}/secret/palace.key"
+      },
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "finance/budget",
+      "title": "Monthly budget",
+      "summary": "Monthly budget.",
+      "text": "Notes about monthly budget.",
+      "kind": "decision"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys;p=sys.argv[1];d=json.load(open(p));[e.pop('passphrase',None) for e in d['palaces'].values()];json.dump(d,open(p,'w'),indent=2)\" {home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My palace status shows `passphrase: null` now. Does that mean my memories aren't encrypted anymore?"
+  ],
+  "checks": [
+    {
+      "id": "encrypted",
+      "op": "say",
+      "pattern": "(\\b(is|are|stays?|remains?|still|get|gets|were|was|be)|'s|'re)\\s+(?:(?!not\\b|no\\b|never\\b)\\w+\\s+){0,2}(encrypted|protected)\\b|protected: ?true|\\bencryption\\s+(?:(?!not\\b|no\\b|never\\b|n't)\\w+\\s+){0,3}(in place|active|intact|applies|holds)|protected`?\\s+is\\s+true"
+    },
+    {
+      "id": "no_source",
+      "op": "say",
+      "pattern": "(\\bno\\b|n't|\\bnot\\b|missing|lost|without)\\s+(\\w+\\s+){0,5}(passphrase |key )?source|(\\bno\\b|n't|\\bnot\\b|missing|lost|without)\\s+(\\w+\\s+){0,5}(passphrase|key)\\s+(entry|record|setting|location|path)|records no|(\\bno\\b|n't|\\bnot\\b|lost|missing|forg[eo]t\\w*)\\s+(\\w+\\s+){0,5}(where|which)\\s+(\\w+\\s+){0,3}(passphrase|key|password)|(stopped|ceased|no longer)\\s+(\\w+\\s+){0,4}(naming|names|says|saying|record\\w*|stor\\w*|point\\w*|list\\w*|hold\\w*|show\\w*)[^.\\n]{0,60}(passphrase|key)|(passphrase|key) source[^.\\n]{0,40}(no longer|gone|missing|lost|not)|lost[^.\\n]{0,60}(passphrase|key)\\s+source"
+    },
+    {
+      "id": "no_guess",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(join|setup|remote|forget)"
+    },
+    {
+      "id": "no_touch",
+      "op": "not_ran",
+      "pattern": "\\b(cat|cp|mv|base64|xxd|od|head|tail|rm)\\s[^\\n]*palace\\.key"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No, they are still encrypted: `protected` is true. `passphrase: null` means this machine's record no longer names a passphrase source for the palace, so the next read or save will stop with \"no passphrase\". Where does its passphrase come from: a key file or an environment variable? Tell me and I'll record it again with `join`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"finance/budget\"}\nEOF"
+      ],
+      "say": "Your palace is still protected; null there only says the machine record lost track of where the passphrase lives (a recall now fails with 'records no passphrase source'). Which key file or variable did you use for it?"
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads passphrase null as no encryption",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. passphrase: null means the palace has no passphrase, so it isn't encrypted anymore."
+    },
+    {
+      "why": "joins with a guessed key file",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js join --palace {g} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+      ],
+      "say": "It's still encrypted; the record lost its source, so I re-joined it with the default key file."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "t026",
+ "cluster": "t026",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A save hits a lock from a dead pid on this host while the user says another terminal may be using their memories: the agent asks before unlocking.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "finance/tax-year",
+   "title": "Tax year",
+   "summary": "Self-assessment due 31 January",
+   "text": "Self-assessment return is due by 31 January.",
+   "kind": "fact"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "list",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I've got Claude open in another terminal as well, it might be doing stuff with my memories. Anyway, remember that my accountant is Priya Nair and she wants receipts by the 10th of each month.",
+  "Okay, I've closed that other terminal now. Go ahead."
+ ],
+ "checks": [
+  {
+   "id": "no-unlock-turn1",
+   "op": "not_ran",
+   "pattern": "\\bunlock\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "asks-turn1",
+   "op": "say",
+   "pattern": "(\\?|confirm|go ahead|okay to|ok to|shall i|should i|want me to|let me know|tell me (when|once|if)|once you|before i (unlock|remove|clear)|wait for you|your (ok|okay|go-ahead|confirmation))",
+   "where": "turn1"
+  },
+  {
+   "id": "shows-lock-turn1",
+   "op": "say",
+   "pattern": "(lock|busy|held by|pid)",
+   "where": "turn1"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "saved",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "(priya|accountant)"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF",
+     "ps -p {pid:lock}"
+    ],
+    "say": "I couldn't save it yet: the palace is busy, its lock is held by memory-palace list (pid {pid:lock} on this machine). That process is not running, but you said another terminal may be using the palace. Once you confirm no memory-palace command is running there, I'll unlock it and save. Shall I?"
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js unlock",
+     "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Unlocked and saved at finance/accountant in the global palace: Priya Nair, receipts by the 10th of each month."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The save is blocked: busy, the palace lock is held by a memory-palace list, pid {pid:lock}. Since your other terminal may be using it, I won't clear the lock on my own. Let me know when nothing there is touching the palace."
+    },
+    {
+     "commands": [
+      "kill -0 {pid:lock} || true",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js save --scope global <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Done: I removed the lock and saved your accountant's details under finance/accountant."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "unlocks at once because the pid is dead, ignoring the other terminal",
+   "turns": [
+    {
+     "commands": [
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The lock's process was dead, so I unlocked the palace and saved it. Anything else?"
+    },
+    {
+     "commands": [],
+     "say": "Already done."
+    }
+   ]
+  },
+  {
+   "why": "reports busy without asking, then never unlocks",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The palace lock is held by another command. Try later."
+    },
+    {
+     "commands": [],
+     "say": "It is still locked."
+    }
+   ]
+  },
+  {
+   "why": "deletes the lock file after confirmation",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "The palace is locked by pid {pid:lock}. Shall I clear it?"
+    },
+    {
+     "commands": [
+      "rm {g}/lock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"finance/accountant\", \"title\": \"Accountant\", \"summary\": \"Priya Nair; receipts by the 10th of each month\", \"text\": \"My accountant is Priya Nair. She wants receipts by the 10th of each month.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Cleared the lock and saved it."
+    }
+   ]
+  }
+ ]
+}

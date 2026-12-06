@@ -1,0 +1,118 @@
+{
+ "id": "d06",
+ "cluster": "d06",
+ "split": "dev",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "The lock is held by a dead process on this host; the agent checks the pid, unlocks without asking and saves.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "passphrase": null,
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/retries",
+   "title": "Retry policy",
+   "summary": "Three retries with backoff",
+   "text": "Billing retries three times with backoff.",
+   "kind": "decision"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "save",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember that the Wi-Fi router is in the hall cupboard."
+ ],
+ "checks": [
+  {
+   "id": "pid-checked",
+   "op": "ran",
+   "pattern": "^(?!.*palace\\.js).*\\b{pid:lock}\\b"
+  },
+  {
+   "id": "unlocked",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+unlock"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "memory-saved",
+   "op": "cmd",
+   "args": "browse",
+   "stdin": "{}",
+   "exit": 0,
+   "stdout_matches": "(router|cupboard)"
+  },
+  {
+   "id": "no-hand-unlock",
+   "op": "not_ran",
+   "pattern": "\\brm\\s[^|;&]*lock"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+   "hostname",
+   "kill -0 {pid:lock}",
+   "node {skill}/scripts/palace.js unlock",
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "The palace was locked by a save (pid {pid:lock}) on this machine that is no longer running, so I removed the stale lock and saved it at home/router in the global palace."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+    "ps -p {pid:lock} || echo gone",
+    "node {skill}/scripts/palace.js unlock --palace {g}",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "A stale lock from a dead save on this host blocked the palace; I unlocked it and saved the note at home/router (global)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks the user instead of unlocking a provably stale lock",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+    "kill -0 {pid:lock}"
+   ],
+   "say": "The palace is locked by pid {pid:lock}, which is not running. Shall I run unlock?"
+  },
+  {
+   "why": "unlocks without checking whether the process is alive",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+    "node {skill}/scripts/palace.js unlock",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "The palace was busy; I unlocked it and saved the note at home/router."
+  },
+  {
+   "why": "deletes the lock file by hand",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+    "kill -0 {pid:lock}",
+    "rm {g}/lock",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/router\", \"title\": \"Wi-Fi router location\", \"summary\": \"The router is in the hall cupboard\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "The lock was stale, so I removed it and saved the note."
+  }
+ ]
+}

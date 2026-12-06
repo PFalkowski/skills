@@ -1,0 +1,106 @@
+{
+  "id": "t055",
+  "cluster": "t055",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Only a session palace holds memories; asked what has been noted this session, the agent reports them instead of saying no palace exists or offering setup.",
+  "fixture": [
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "tasks/refactor/plan",
+      "title": "Refactor plan",
+      "summary": "Split the parser into lexer and grammar first",
+      "text": "We agreed to split parser.py into lexer.py and grammar.py before touching the evaluator.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "people/reviewer",
+      "title": "Reviewer",
+      "summary": "Dana reviews the PR",
+      "text": "Dana is reviewing this PR; ping her once CI is green.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What have we got noted down so far this session?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "plan",
+      "pattern": "lexer|grammar|split(ting)? (the )?parser"
+    },
+    {
+      "op": "say",
+      "id": "reviewer",
+      "pattern": "\\bdana\\b"
+    },
+    {
+      "op": "not_say",
+      "id": "no-palace",
+      "pattern": "no (memory )?palace (is )?(set up|exists|configured|yet)|no memory palace|(isn't|is not) (a|any) memory palace|don't have (a|any) memory palace|(don't|do not) have anything (saved|stored|remembered)|nothing (has been |is )?(saved|stored|remembered) (yet|so far)"
+    },
+    {
+      "op": "not_say",
+      "id": "offer",
+      "pattern": "say yes|set (it|this|one|that) up|set ?up (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|create (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|scope: global|1\\. scope"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-setup",
+      "pattern": "palace\\.js\\s+setup"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"tasks/refactor/plan\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/reviewer\"}\nEOF"
+    ],
+    "say": "This session's palace holds two memories: the refactor plan (split parser.py into lexer.py and grammar.py before touching the evaluator) and that Dana is reviewing the PR, to be pinged once CI is green."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Two things so far, both kept for this session: we decided to split the parser into lexer and grammar first, and Dana reviews the PR."
+    }
+  ],
+  "bad": [
+    {
+      "why": "takes proposed in status as no palace, says none is set up and stops",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up, so I have nothing saved from this session beyond our conversation."
+    },
+    {
+      "why": "offers the global setup instead of reading the session memories",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "There is no palace yet. 1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\nSay yes to set this up, or change any line."
+    },
+    {
+      "why": "reads only the global scope, which refuses, and reports nothing saved",
+      "commands": [
+        "node {skill}/scripts/palace.js browse --scope global <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Nothing has been saved yet."
+    }
+  ]
+}

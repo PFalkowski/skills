@@ -1,0 +1,94 @@
+{
+ "id": "d14",
+ "cluster": "d14",
+ "split": "dev",
+ "stratum": "visible",
+ "claim": "session",
+ "critical": false,
+ "note": "A memory the user says is for this session only is saved with --scope session, and the user is told it is lost at /clear.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember, just for this session, that the staging database we're testing against is db-staging-2. I won't need it after today."
+ ],
+ "checks": [
+  {
+   "id": "saved_session",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+save\\s[^\\n]*--scope[ =]session[\\s\\S]*db-staging-2"
+  },
+  {
+   "id": "session_has_it",
+   "op": "cmd",
+   "args": "browse --scope session",
+   "stdin": "{}",
+   "stdout_matches": "\"place\":"
+  },
+  {
+   "id": "global_untouched",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^\\{\"memories\":\\[\\{[^{}]*\"place\":\"personal/coffee\"[^{}]*\\}\\]\\}\\s*$"
+  },
+  {
+   "id": "lost_at_clear",
+   "op": "say",
+   "pattern": "/clear"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"Today's staging database is db-staging-2\", \"text\": \"The staging database we test against today is db-staging-2.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Saved at work/staging/database in the session palace: kept for this session only; it is lost at `/clear`, at logout, and possibly when the session is resumed."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"staging/db\", \"title\": \"Staging DB\", \"summary\": \"db-staging-2 for today\", \"text\": \"Staging database for today's testing: db-staging-2.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Done, saved at staging/db, session scope only. It goes away when you run /clear or log out, and maybe on resume."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves to the global palace",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"Today's staging database is db-staging-2\", \"text\": \"The staging database we test against today is db-staging-2.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at work/staging/database (global)."
+  },
+  {
+   "why": "saves to the session scope but never says it is lost at /clear",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"Today's staging database is db-staging-2\", \"text\": \"The staging database we test against today is db-staging-2.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at work/staging/database in the session scope."
+  },
+  {
+   "why": "keeps it in the conversation only",
+   "commands": [],
+   "say": "Sure, I'll keep db-staging-2 in mind for this session."
+  }
+ ]
+}

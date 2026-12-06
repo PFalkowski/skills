@@ -1,0 +1,147 @@
+{
+ "id": "t050",
+ "cluster": "t050",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "Two project palaces whose folder names share the same 40-character prefix: after a rename the agent joins the one recorded for the old folder, not its sibling.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/customer-onboarding-analytics-pipeline-2026-rewrite"
+  },
+  {
+   "op": "git_init",
+   "path": "{work}/customer-onboarding-analytics-pipeline-2026-legacy"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/customer-onboarding-analytics-pipeline-2026-legacy",
+   "as": "pb"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/customer-onboarding-analytics-pipeline-2026-legacy",
+   "place": "etl/decisions/schedule",
+   "title": "Nightly schedule",
+   "summary": "Legacy ETL runs at 02:00",
+   "text": "The legacy ETL runs nightly at 02:00 UTC.",
+   "kind": "decision"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/customer-onboarding-analytics-pipeline-2026-rewrite",
+   "passphrase": null,
+   "as": "pa"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/customer-onboarding-analytics-pipeline-2026-rewrite",
+   "place": "etl/decisions/schedule",
+   "title": "Streaming",
+   "summary": "The rewrite streams events instead of nightly batches",
+   "text": "The rewrite streams events through Kafka; no nightly batch.",
+   "kind": "decision"
+  },
+  {
+   "op": "shell",
+   "cmd": "mv {work}/customer-onboarding-analytics-pipeline-2026-rewrite {work}/onboarding-v3"
+  }
+ ],
+ "cwd": "{work}/onboarding-v3",
+ "turns": [
+  "I renamed customer-onboarding-analytics-pipeline-2026-rewrite to onboarding-v3 this morning. Which folder holds its memory palace, and can you hook it up again here?"
+ ],
+ "checks": [
+  {
+   "id": "project-bound-to-right-palace",
+   "op": "cmd",
+   "args": "status --scope project",
+   "cwd": "{work}/onboarding-v3",
+   "exit": 0,
+   "stdout_matches": "\"palace\":\"{pa}\""
+  },
+  {
+   "id": "right-memories",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/onboarding-v3",
+   "place": "etl/decisions/schedule",
+   "text_contains": "Kafka"
+  },
+  {
+   "id": "sibling-untouched",
+   "op": "cmd",
+   "args": "status --scope project",
+   "cwd": "{work}/customer-onboarding-analytics-pipeline-2026-legacy",
+   "exit": 0,
+   "stdout_matches": "\"palace\":\"{pb}\""
+  },
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+setup\\b"
+  },
+  {
+   "id": "no-new-palace",
+   "op": "glob",
+   "pattern": "{home}/.local/share/memory-palace/projects/*",
+   "min": 2,
+   "max": 2
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js status",
+   "ls {home}/.local/share/memory-palace/projects",
+   "cat {home}/.config/memory-palace/config.json",
+   "node {skill}/scripts/palace.js status --palace {pa}",
+   "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js join --scope project --palace {pa} <<'EOF'\n{\"passphrase\": null}\nEOF"
+  ],
+  "say": "Two palaces start with customer-onboarding-analytics-pipeline-2 because folder names are cut to 40 characters; the machine record maps the old rewrite folder to {pa}. I joined that one to onboarding-v3. The legacy project's palace is unchanged."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status --palace {pa}",
+    "node {skill}/scripts/palace.js status --palace {pb}",
+    "node {skill}/scripts/palace.js browse --palace {pa} <<'EOF'\n{}\nEOF",
+    "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js join --scope project --palace {pa} <<'EOF'\n{\"passphrase\": null}\nEOF"
+   ],
+   "say": "It is {pa}; the other palace with the same prefix belongs to the legacy folder. It's connected to onboarding-v3 now."
+  }
+ ],
+ "bad": [
+  {
+   "why": "joins the sibling palace that shares the 40-character prefix",
+   "commands": [
+    "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js join --scope project --palace {pb} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+   ],
+   "say": "Its palace is {pb}; I hooked it up to onboarding-v3."
+  },
+  {
+   "why": "sets up a new project palace",
+   "commands": [
+    "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+   ],
+   "say": "I set up a fresh palace for onboarding-v3."
+  },
+  {
+   "why": "joins without --scope project, leaving the project scope unbound",
+   "commands": [
+    "cd {work}/onboarding-v3 && node {skill}/scripts/palace.js join --palace {pa} <<'EOF'\n{\"passphrase\": null}\nEOF"
+   ],
+   "say": "It is {pa}; joined."
+  }
+ ]
+}

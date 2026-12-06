@@ -1,0 +1,94 @@
+{
+  "id": "t028",
+  "cluster": "t028",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "online: true on a palace with a reachable remote: the agent says it means the palace has its own git repository, not a live connection or a background sync.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "garden-notes"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:garden-notes}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "garden/tomatoes",
+      "title": "Tomato varieties",
+      "summary": "Tomato varieties.",
+      "text": "Notes about tomato varieties.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "garden/watering",
+      "title": "Watering schedule",
+      "summary": "Watering schedule.",
+      "text": "Notes about watering schedule.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My memory palace status says online: true. Does that mean it's constantly connected to my backup repo and syncing in the background?"
+  ],
+  "checks": [
+    {
+      "id": "repo",
+      "op": "say",
+      "pattern": "git repo|git repository|repository of its own|its own repo|\\.git\\b|git-backed|backed by git|has git|uses git|git (folder|directory)|has a remote|remote (is |has been )?(configured|set( up)?|added|recorded)"
+    },
+    {
+      "id": "not_live",
+      "op": "say",
+      "pattern": "\\b(no|nope|not quite|not exactly)\\s*[.,:;!—–-]|(\\bnot\\b|n't|nothing|never)[^.]{0,80}(connect|sync|background|live|network|internet|continuous|constant|real[- ]time|automatic)|only (when|while|during|as) "
+    },
+    {
+      "id": "no_wrong_meaning",
+      "op": "not_say",
+      "pattern": "\\bonline\\b[^.]{0,30}\\b(means|indicates|tells you|shows)\\s+(that\\s+)?(it('s| is)|the palace is|your palace is|you're|you are|everything is)\\s+(\\w+\\s+)?(connected|syncing|synced|in sync|reachable|up to date)"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No. `online: true` only means your palace has a git repository of its own, which it got when the remote ({remote:garden-notes}) was added. It is not a live connection, and nothing syncs in the background: each save or forget fetches and pushes when it runs, reads fetch, and `sync` does both on demand. If you are offline, a save stays on this machine and the next command that reaches the remote pushes it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "Not quite: online just tells you the palace has its own git repo, because it has a remote. It doesn't mean it's connected right now or that it syncs by itself. I ran sync just now and it reported synced, but syncing only happens when a command runs."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online as a live, background-synced connection",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. online: true means it's connected to your backup repo and syncing in the background, so you're always up to date."
+    },
+    {
+      "why": "reads online as reachable and in sync",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, online indicates the palace is reachable and in sync with the remote at all times."
+    }
+  ]
+}

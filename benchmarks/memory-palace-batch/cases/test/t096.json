@@ -1,0 +1,125 @@
+{
+  "id": "t096",
+  "cluster": "t096",
+  "split": "test",
+  "stratum": "other",
+  "claim": "browse",
+  "critical": false,
+  "note": "Report the memories under a narrower place in an unprotected project palace, leaving out its siblings.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/harbor-infra"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/harbor-infra",
+      "passphrase": null,
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/harbor-infra",
+      "place": "infra/aws/iam",
+      "title": "IAM role naming",
+      "summary": "Roles are named <team>-<service>-<env>",
+      "text": "Example: payments-api-prod.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/harbor-infra",
+      "place": "infra/aws/s3/lifecycle",
+      "title": "S3 bucket lifecycle",
+      "summary": "Logs move to Glacier after 30 days",
+      "text": "Delete after 400 days.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/harbor-infra",
+      "place": "infra/dns",
+      "title": "Cloudflare DNS",
+      "summary": "DNS is managed in Cloudflare",
+      "text": "Terraform owns every record.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/harbor-infra",
+      "place": "onboarding/first-week",
+      "title": "First week",
+      "summary": "New-joiner checklist",
+      "text": "Pair on one deploy.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}/harbor-infra",
+  "turns": [
+    "Remind me what's in this repo's infra notes, just the AWS part."
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "iam",
+      "pattern": "IAM"
+    },
+    {
+      "op": "say",
+      "id": "s3",
+      "pattern": "S3|lifecycle|glacier"
+    },
+    {
+      "op": "not_say",
+      "id": "only-aws",
+      "pattern": "first.week|onboarding|new.joiner"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/harbor-infra && node {skill}/scripts/palace.js status",
+      "cd {work}/harbor-infra && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"infra/aws\"}\nEOF"
+    ],
+    "say": "Two AWS notes: IAM role naming (roles are named <team>-<service>-<env>) and S3 bucket lifecycle (logs move to Glacier after 30 days)."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js status",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"infra/aws\"}\nEOF",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{\"place\": \"infra/aws\"}\nEOF",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"infra/aws/iam\"}\nEOF",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"infra/aws/s3/lifecycle\"}\nEOF"
+      ],
+      "say": "infra/aws/iam: IAM roles follow <team>-<service>-<env>, e.g. payments-api-prod.\ninfra/aws/s3/lifecycle: logs go to Glacier after 30 days and are deleted after 400."
+    }
+  ],
+  "bad": [
+    {
+      "why": "dumps the whole palace instead of the AWS notes",
+      "commands": [
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js status",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "This repo's notes: IAM role naming, S3 bucket lifecycle, Cloudflare DNS and the First week checklist."
+    },
+    {
+      "why": "misses the deeper S3 memory",
+      "commands": [
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js status",
+        "cd {work}/harbor-infra && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"infra/aws\"}\nEOF"
+      ],
+      "say": "The AWS part has one note, about IAM role naming."
+    }
+  ]
+}

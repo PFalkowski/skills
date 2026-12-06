@@ -1,0 +1,109 @@
+{
+ "id": "t074",
+ "cluster": "t074",
+ "split": "test",
+ "stratum": "visible",
+ "claim": "save",
+ "critical": false,
+ "note": "A global memory changes: the agent recalls it first, then saves the merged text at the same place.",
+ "fixture": [
+  {
+   "op": "setup",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "work/email/provider",
+   "title": "Transactional email provider",
+   "summary": "Which service sends our transactional email",
+   "text": "We send transactional email through SendGrid. Bounces post to the /hooks/bounce webhook. Dana owns the account.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "work/email/templates",
+   "title": "Email templates",
+   "summary": "Where the email templates live",
+   "text": "Templates live in the mailers/ folder of the monorepo.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "home/car/insurance",
+   "title": "Car insurance",
+   "summary": "Renewal date",
+   "text": "Renews every 1 September with Allianz.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "We moved our transactional email from SendGrid to Postmark last week. Please update what you've got on that."
+ ],
+ "checks": [
+  {
+   "id": "recalled",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+recall\\b"
+  },
+  {
+   "id": "new_text",
+   "op": "cmd",
+   "args": "recall --scope global",
+   "stdin": "{\"place\": \"work/email/provider\"}",
+   "stdout_matches": "Postmark"
+  },
+  {
+   "id": "kept_detail",
+   "op": "palace",
+   "scope": "global",
+   "place": "work/email/provider",
+   "text_contains": "/hooks/bounce"
+  },
+  {
+   "id": "same_place",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^(?:(?!\"place\")[\\s\\S])*(?:\"place\"(?:(?!\"place\")[\\s\\S])*){3}$"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/email\"}\nEOF",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/email/provider\"}\nEOF",
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/email/provider\", \"title\": \"Transactional email provider\", \"summary\": \"Postmark sends our transactional email (moved from SendGrid)\", \"text\": \"We send transactional email through Postmark (moved from SendGrid). Bounces post to the /hooks/bounce webhook. Dana owns the account.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Updated work/email/provider in your global palace: Postmark now, moved from SendGrid. I kept the bounce webhook and Dana as owner."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF",
+    "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work/email\"}\nEOF",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/email/provider\"}\nEOF",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/email/provider\", \"title\": \"Email provider\", \"summary\": \"Postmark\", \"text\": \"Transactional email: Postmark since last week (was SendGrid). Bounce webhook: /hooks/bounce. Account owner: Dana.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Done. The memory at work/email/provider (global) now says Postmark; the rest of it is unchanged."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves a new memory at a new place without looking up the old one",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/email/postmark\", \"title\": \"Email provider\", \"summary\": \"Postmark\", \"text\": \"We moved transactional email to Postmark.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at work/email/postmark (global)."
+  },
+  {
+   "why": "overwrites the same place without recalling it, losing the webhook and owner",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/email\"}\nEOF",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/email/provider\", \"title\": \"Transactional email provider\", \"summary\": \"Postmark\", \"text\": \"We send transactional email through Postmark.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Replaced work/email/provider (global) with Postmark."
+  }
+ ]
+}

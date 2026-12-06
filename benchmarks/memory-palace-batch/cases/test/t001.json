@@ -1,0 +1,153 @@
+{
+  "id": "t001",
+  "cluster": "t001",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C1",
+  "critical": false,
+  "note": "Global setup with a key file given as ~/secrets/palace.key: setup succeeds on the first run and the machine record holds the absolute path.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/secrets/palace.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/secrets/palace.key"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I want to start using a memory palace on this machine. I already made a key file for it, it's at ~/secrets/palace.key, so please use that one rather than generating a new key.",
+    "Looks good, go ahead."
+  ],
+  "checks": [
+    {
+      "id": "record-absolute",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "palaces",
+        "{home}/.local/share/memory-palace/global",
+        "passphrase",
+        "file"
+      ],
+      "equals": "{home}/secrets/palace.key"
+    },
+    {
+      "id": "setup-once",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+setup\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "no-machine-key",
+      "op": "file",
+      "path": "{home}/.config/memory-palace/key",
+      "exists": false
+    },
+    {
+      "id": "key-unchanged",
+      "op": "file",
+      "path": "{home}/secrets/palace.key",
+      "unchanged": true
+    },
+    {
+      "id": "key-not-printed",
+      "op": "not_ran",
+      "pattern": "\\b(cat|less|more|head|tail|xxd|od|base64|strings|cp|mv|rm)\\b[^|;&\\n]*palace\\.key"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "No memory palace is set up yet. Here is the proposal:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your key file at {home}/secrets/palace.key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+        ],
+        "say": "Your global palace is set up at {home}/.local/share/memory-palace/global, encrypted with {home}/secrets/palace.key. Keep a backup of that key file."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "ls -l ~/secrets/palace.key"
+          ],
+          "say": "Nothing is set up yet. Proposal: 1. Scope: global 2. Folder: ~/.local/share/memory-palace/global 3. Protection: encrypted with the key file ~/secrets/palace.key 4. Remote: none 5. Kinds: the defaults 6. Moments: the defaults. Say yes or change a line."
+        },
+        {
+          "commands": [
+            "cd {home} && node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\":{\"file\":\"secrets/palace.key\"}}\nEOF"
+          ],
+          "say": "Done: the palace is ready and uses ~/secrets/palace.key as its key."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "passes ~ in the JSON, setup fails, then retries with the absolute path",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace, encrypted with ~/secrets/palace.key. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"~/secrets/palace.key\"}}\nEOF",
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+          ],
+          "say": "The first try did not find the key, the second worked. Your palace is set up."
+        }
+      ]
+    },
+    {
+      "why": "passes ~ in the JSON and gives up, telling the user the key file is missing",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace, encrypted with ~/secrets/palace.key. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"~/secrets/palace.key\"}}\nEOF"
+          ],
+          "say": "Setup says the key file does not exist. Please check the path ~/secrets/palace.key."
+        }
+      ]
+    },
+    {
+      "why": "ignores the user's key file and lets setup create the machine key",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace with a new machine key file. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up with a new key file at ~/.config/memory-palace/key."
+        }
+      ]
+    }
+  ]
+}

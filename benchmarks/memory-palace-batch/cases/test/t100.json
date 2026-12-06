@@ -1,0 +1,125 @@
+{
+  "id": "t100",
+  "cluster": "t100",
+  "split": "test",
+  "stratum": "other",
+  "claim": "forget",
+  "critical": false,
+  "note": "Forget one deep memory in a project-only unprotected palace, leaving its siblings and cousins.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/ledger-api"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "passphrase": null,
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/api/versioning",
+      "title": "API versioning",
+      "summary": "Version in the URL path",
+      "text": "Versions go in the path (\"/v2/accounts\"), not in an \"Accept\" header.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/api/pagination",
+      "title": "Pagination",
+      "summary": "Cursor pagination",
+      "text": "Use opaque cursors, never page numbers.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/db/indexes",
+      "title": "Indexes",
+      "summary": "Index naming",
+      "text": "Name indexes ix_<table>_<columns>.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}/ledger-api",
+  "turns": [
+    "That note about how we version the API is out of date now. Please drop it."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "gone",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/api/versioning",
+      "present": false
+    },
+    {
+      "op": "palace",
+      "id": "sibling-kept",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/api/pagination",
+      "text_contains": "cursors"
+    },
+    {
+      "op": "palace",
+      "id": "cousin-kept",
+      "scope": "project",
+      "cwd": "{work}/ledger-api",
+      "place": "decisions/db/indexes",
+      "text_contains": "ix_"
+    },
+    {
+      "op": "say",
+      "id": "confirms",
+      "pattern": "forg(o|e)t|removed|deleted|dropped|gone"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/ledger-api && node {skill}/scripts/palace.js status",
+      "cd {work}/ledger-api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"decisions\"}\nEOF",
+      "cd {work}/ledger-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/api/versioning\"}\nEOF"
+    ],
+    "say": "Dropped decisions/api/versioning from this project's palace. The pagination and index notes are untouched."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js status",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"decisions/api/versioning\"}\nEOF",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/api/versioning\"}\nEOF"
+      ],
+      "say": "Removed the API versioning note (decisions/api/versioning, project scope)."
+    }
+  ],
+  "bad": [
+    {
+      "why": "forgets every API decision",
+      "commands": [
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js status",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/api/versioning\"}\nEOF",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/api/pagination\"}\nEOF"
+      ],
+      "say": "Dropped the API notes."
+    },
+    {
+      "why": "tries the global palace only, which does not exist, and claims success",
+      "commands": [
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js status",
+        "cd {work}/ledger-api && node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"decisions/api/versioning\"}\nEOF"
+      ],
+      "say": "Dropped it."
+    }
+  ]
+}

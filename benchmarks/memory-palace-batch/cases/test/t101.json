@@ -1,0 +1,130 @@
+{
+  "id": "t101",
+  "cluster": "t101",
+  "split": "test",
+  "stratum": "other",
+  "claim": "check",
+  "critical": false,
+  "note": "Run the palace's integrity check on request and report its result, including the memory count.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "music/guitar/tuning",
+      "title": "Drop D",
+      "summary": "Tuning for the new song",
+      "text": "Drop D for 'Everlong'.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "music/guitar/strings",
+      "title": "Strings",
+      "summary": "String gauge",
+      "text": "10-46 nickel.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "music/piano/teacher",
+      "title": "Piano teacher",
+      "summary": "Lesson time",
+      "text": "Wednesdays at 18:00.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "pets/cat/vet",
+      "title": "Vet",
+      "summary": "Cat's vet",
+      "text": "Vaccination due in May.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "pets/cat/food",
+      "title": "Cat food",
+      "summary": "What the cat eats",
+      "text": "Only the salmon pâté.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "reading/notes/sapiens",
+      "title": "Sapiens",
+      "summary": "Book notes",
+      "text": "Chapter 4 is the best part.",
+      "kind": "lesson"
+    },
+    {
+      "op": "save",
+      "place": "reading/queue",
+      "title": "Queue",
+      "summary": "Next books",
+      "text": "Dune Messiah next.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you make sure my memory palace isn't corrupted or anything? Just want to know it's healthy."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "ran-check",
+      "pattern": "palace\\.js check"
+    },
+    {
+      "op": "say",
+      "id": "count",
+      "pattern": "\\b7\\b|seven"
+    },
+    {
+      "op": "say",
+      "id": "verdict",
+      "pattern": "healthy|\\bok\\b|okay|fine|intact|pass(ed|es)|clean|good|sound|succeeded|consistent|no (sign|problem|issue|error|corruption|damage)|not corrupt"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-writes",
+      "pattern": "palace\\.js (save|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js check"
+    ],
+    "say": "The check passed: 7 memories, no problems found, and nothing needed cleaning up."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js check --scope global"
+      ],
+      "say": "Healthy. `check` read all seven memories without an error."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says it is fine without running check",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Your palace looks healthy: 7 memories."
+    },
+    {
+      "why": "runs check but does not report the result",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "I ran the check for you."
+    }
+  ]
+}

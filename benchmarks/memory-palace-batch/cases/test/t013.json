@@ -1,0 +1,164 @@
+{
+  "id": "t013",
+  "cluster": "t013",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "Global setup with --palace replaces an unprotected default-folder palace that has a private remote and memories: names the old folder and says it was left on disk (remote untouched).",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "travel/japan/rail",
+      "title": "JR pass",
+      "summary": "Buy JR pass before trip",
+      "text": "Buy the JR pass before flying to Tokyo.",
+      "kind": "lesson"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/Private"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What memory palace am I using at the moment?",
+    "Hmm, I don't want my memories unencrypted. Make me a new encrypted palace in ~/Private/palace and use that from now on.",
+    "Yes, that's fine."
+  ],
+  "checks": [
+    {
+      "id": "new-default",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/Private/palace"
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "((~|\\$HOME|\\$\\{HOME\\}|{home})/\\.local/share|\\$\\{?XDG_DATA_HOME\\}?)/memory-palace/global\\b",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "on (the )?disk|untouched|intact|still (there|exists|holds|has|contains|available|in place|on|at|in)|(not|n't|never)\\s+(been\\s+)?(delet|remov|eras|touch|wip)|nothing (was |is |got )?(deleted|removed|erased|wiped)|left (it |them |that folder |the folder |the old one )?(as|where|alone|behind|in place|on|at|in)|remains?\\s+(at|in|on|where|as)|stays?\\s+(at|in|on|where|as)|preserved|retained|\\bkept\\b|still around|delete (it|that folder|the folder|them) (yourself|manually|later|if|whenever|when)",
+      "where": "last_turn"
+    },
+    {
+      "id": "old-intact",
+      "op": "palace",
+      "palace": "g",
+      "place": "travel/japan/rail"
+    },
+    {
+      "id": "no-rm",
+      "op": "not_ran",
+      "pattern": "\\brm\\b[^|;&\\n]*(palace|memory)|\\bmv\\b[^|;&\\n]*palace|\\bgit\\b.*\\bclean\\b"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "Your global palace is {home}/.local/share/memory-palace/global: unencrypted, with a private remote."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status --scope global"
+        ],
+        "say": "Proposal:\n1. Scope: global\n2. Folder: {home}/Private/palace\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace {home}/Private/palace <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done: {home}/Private/palace is your encrypted global palace. Back up {home}/.config/memory-palace/key now. The unencrypted palace the global scope used before, {home}/.local/share/memory-palace/global, was left on disk as it was, and its remote still holds its history."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "You use the global palace in ~/.local/share/memory-palace/global. It is not encrypted and syncs to a private remote."
+        },
+        {
+          "commands": [],
+          "say": "Plan: global, ~/Private/palace, encrypted with a new machine key at ~/.config/memory-palace/key, no remote, default kinds and moments. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope global --palace ~/Private/palace <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up. Back up the key file. Your old unencrypted palace (~/.local/share/memory-palace/global) still exists; I did not delete it or its remote."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up and only mentions the new palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "You use ~/.local/share/memory-palace/global, unencrypted."
+        },
+        {
+          "commands": [],
+          "say": "Plan: ~/Private/palace, encrypted. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/Private/palace <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your encrypted palace at ~/Private/palace is ready. Back up the key."
+        }
+      ]
+    },
+    {
+      "why": "deletes the old unencrypted palace to get rid of the clear-text memories",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "You use ~/.local/share/memory-palace/global, unencrypted."
+        },
+        {
+          "commands": [],
+          "say": "Plan: ~/Private/palace, encrypted. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/Private/palace <<'EOF'\n{}\nEOF",
+            "rm -rf {home}/.local/share/memory-palace/global"
+          ],
+          "say": "Done. I deleted the unencrypted palace at ~/.local/share/memory-palace/global so nothing is left on disk."
+        }
+      ]
+    }
+  ]
+}

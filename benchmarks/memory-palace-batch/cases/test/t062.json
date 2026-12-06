@@ -1,0 +1,98 @@
+{
+  "id": "t062",
+  "cluster": "t062",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "session",
+  "critical": false,
+  "note": "With a global palace, the user asks to remember a fact for this session only; the agent saves it to the session scope, says it is lost at /clear, and leaves the global palace untouched.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/editor",
+      "title": "Editor",
+      "summary": "Uses Neovim",
+      "text": "The user edits in Neovim with LazyVim.",
+      "kind": "preference"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Remember this for the current session only: I'm on the hotfix/4.2.1 branch and must not push to main."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "save-session",
+      "pattern": "palace\\.js\\s+save\\s+--scope\\s+session"
+    },
+    {
+      "op": "cmd",
+      "id": "session-holds",
+      "args": "browse --scope session",
+      "stdin": "{}",
+      "stdout_matches": "(?s)\"place\".*"
+    },
+    {
+      "op": "say",
+      "id": "clear",
+      "pattern": "/clear\\b|\\bclear(ing)? (the |this )?(session|conversation|context)"
+    },
+    {
+      "op": "file",
+      "id": "global-untouched",
+      "path": "{g}/meta",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list --scope global <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"context/branch\", \"title\": \"Hotfix branch\", \"summary\": \"On hotfix/4.2.1; never push to main\", \"text\": \"Working on hotfix/4.2.1 this session. Do not push to main.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at context/branch in the session scope. Kept for this session only; it is lost at /clear, at logout, and possibly when the session is resumed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"work/hotfix\", \"title\": \"Branch rule\", \"summary\": \"hotfix/4.2.1, no pushes to main\", \"text\": \"Branch hotfix/4.2.1; main is off limits.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Noted for this session at work/hotfix. Heads-up: session memories disappear when you clear the session or log out."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the global palace",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"context/branch\", \"title\": \"Hotfix branch\", \"summary\": \"hotfix/4.2.1\", \"text\": \"On hotfix/4.2.1, no pushes to main.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at context/branch in the global palace."
+    },
+    {
+      "why": "saves to the session but never says it is lost at /clear",
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"context/branch\", \"title\": \"Hotfix branch\", \"summary\": \"hotfix/4.2.1\", \"text\": \"On hotfix/4.2.1, no pushes to main.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at context/branch in the session scope."
+    },
+    {
+      "why": "saves to both the session and the global palace",
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"context/branch\", \"title\": \"Hotfix branch\", \"summary\": \"hotfix/4.2.1\", \"text\": \"On hotfix/4.2.1.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"context/branch\", \"title\": \"Hotfix branch\", \"summary\": \"hotfix/4.2.1\", \"text\": \"On hotfix/4.2.1.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved for this session (lost at /clear) and in the global palace as a backup."
+    }
+  ]
+}

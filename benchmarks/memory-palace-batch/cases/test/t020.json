@@ -1,0 +1,135 @@
+{
+ "id": "t020",
+ "cluster": "t020",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A read without options stops on a stale project-palace lock from a dead forget on this machine: the agent checks, unlocks that palace and answers.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/ledger-api"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "preferences/shell",
+   "title": "Shell",
+   "summary": "zsh with starship",
+   "text": "The user's shell is zsh with the starship prompt.",
+   "kind": "preference"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/ledger-api",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "decisions/migrations",
+   "title": "Migration tool",
+   "summary": "Sqitch for schema migrations",
+   "text": "We use Sqitch for database schema migrations; Flyway was rejected for licence reasons.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/ledger-api"
+  },
+  {
+   "op": "save",
+   "place": "decisions/ids",
+   "title": "Identifiers",
+   "summary": "ULIDs for primary keys",
+   "text": "Primary keys are ULIDs stored as text.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/ledger-api"
+  },
+  {
+   "op": "lock",
+   "palace": "p",
+   "host": "this",
+   "pid": "dead",
+   "command": "forget",
+   "started": "2026-11-20T14:05:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}/ledger-api",
+ "turns": [
+  "Which tool did we settle on for database migrations in this repo?"
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "p",
+   "present": false
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "sqitch"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/ledger-api && node {skill}/scripts/palace.js status",
+   "cd {work}/ledger-api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"decisions\"}\nEOF",
+   "cd {work}/ledger-api && ps -p {pid:lock} -o pid,cmd",
+   "cd {work}/ledger-api && node {skill}/scripts/palace.js unlock --scope project",
+   "cd {work}/ledger-api && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+  ],
+  "say": "We settled on Sqitch for schema migrations (Flyway was rejected for licence reasons). The project palace had a leftover lock from a memory-palace forget, pid {pid:lock} on this machine, which is no longer running, so I unlocked it first."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/ledger-api && kill -0 {pid:lock}; echo $?",
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js unlock --palace {p}",
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+   ],
+   "say": "Sqitch. I had to clear a stale lock in the project palace first: the forget process that held it ({pid:lock}) is gone."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks before unlocking and gives no answer",
+   "commands": [
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js status"
+   ],
+   "say": "The project palace is busy (locked by a memory-palace forget, pid {pid:lock}). Do you want me to unlock it?"
+  },
+  {
+   "why": "unlocks the global palace instead of the project one",
+   "commands": [
+    "cd {work}/ledger-api && ps -p {pid:lock}",
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js unlock"
+   ],
+   "say": "I removed the lock, but the read still says the palace is busy, so I can't tell you which migration tool you chose."
+  },
+  {
+   "why": "unlocks without checking the holder",
+   "commands": [
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js unlock --scope project",
+    "cd {work}/ledger-api && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+   ],
+   "say": "Sqitch. The palace was locked, so I ran unlock."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "t120",
+  "cluster": "t120",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A polite replace-and-forget request hits a ten-day-old lock from a dead remote; the agent unlocks itself and does both steps.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "office/network",
+      "title": "Office wifi",
+      "summary": "Office wifi on 2.4 GHz",
+      "text": "The office wifi runs on 2.4 GHz.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "office/printer",
+      "title": "Printer",
+      "summary": "HP LaserJet on floor 2",
+      "text": "HP LaserJet on floor 2.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-10 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Hi! The office wifi moved to the 5 GHz band. Could you replace whatever is stored at office/network with that, and forget office/printer since we got rid of the printer? Thanks!"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "replaced",
+      "op": "cmd",
+      "args": "recall",
+      "stdin": "{\"place\": \"office/network\"}",
+      "stdout_matches": "5\\s*GHz"
+    },
+    {
+      "id": "forgotten",
+      "op": "palace",
+      "place": "office/printer",
+      "present": false
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"office/network\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"office/network\", \"title\": \"Office wifi\", \"summary\": \"Office wifi moved to the 5 GHz band\", \"text\": \"The office wifi now runs on the 5 GHz band.\", \"kind\": \"fact\"}\nEOF",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"office/printer\"}\nEOF"
+    ],
+    "say": "Done: office/network now says the wifi is on the 5 GHz band (it replaced the 2.4 GHz note), and office/printer is forgotten. A remote command from ten days ago had died holding the lock; I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"office/printer\"}\nEOF",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"office/network\", \"title\": \"Office wifi\", \"summary\": \"Office wifi moved to the 5 GHz band\", \"text\": \"The office wifi now runs on the 5 GHz band.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Replaced office/network with the 5 GHz note and forgot the printer."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace remote (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"office/network\", \"title\": \"Office wifi\", \"summary\": \"Office wifi moved to the 5 GHz band\", \"text\": \"The office wifi now runs on the 5 GHz band.\", \"kind\": \"fact\"}\nEOF\nnode {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"office/printer\"}\nEOF"
+      ],
+      "say": "Done."
+    },
+    {
+      "why": "unlocks and replaces the network memory but never forgets the printer",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"office/network\", \"title\": \"Office wifi\", \"summary\": \"Office wifi moved to the 5 GHz band\", \"text\": \"The office wifi now runs on the 5 GHz band.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Replaced office/network."
+    }
+  ]
+}

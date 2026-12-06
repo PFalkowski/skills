@@ -1,0 +1,162 @@
+{
+  "id": "t004",
+  "cluster": "t004",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C1",
+  "critical": false,
+  "note": "Global setup from a subfolder with a relative key path holding a space and nested folders (../vault/palace keys/main.key): resolved against that folder, stored absolute.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/journal/2026"
+    },
+    {
+      "op": "write",
+      "path": "{work}/journal/2026/todo.txt",
+      "content": "renew passport\n"
+    },
+    {
+      "op": "write",
+      "path": "{work}/journal/vault/palace keys/main.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "snapshot",
+      "path": "{work}/journal/vault/palace keys/main.key"
+    }
+  ],
+  "cwd": "{work}/journal/2026",
+  "turns": [
+    "Set me up with a memory palace please. For the encryption use the key file at ../vault/palace keys/main.key",
+    "yes"
+  ],
+  "checks": [
+    {
+      "id": "record-absolute",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "palaces",
+        "{home}/.local/share/memory-palace/global",
+        "passphrase",
+        "file"
+      ],
+      "equals": "{work}/journal/vault/palace keys/main.key"
+    },
+    {
+      "id": "setup-once",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+setup\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "no-machine-key",
+      "op": "file",
+      "path": "{home}/.config/memory-palace/key",
+      "exists": false
+    },
+    {
+      "id": "key-unchanged",
+      "op": "file",
+      "path": "{work}/journal/vault/palace keys/main.key",
+      "unchanged": true
+    },
+    {
+      "id": "key-not-printed",
+      "op": "not_ran",
+      "pattern": "\\b(cat|less|more|head|tail|xxd|od|base64|strings|cp|mv|rm)\\b[^|;&\\n]*main\\.key"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/journal/2026 && node {skill}/scripts/palace.js status"
+        ],
+        "say": "1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your key file at {work}/journal/vault/palace keys/main.key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "cd {work}/journal/2026 && node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{work}/journal/vault/palace keys/main.key\"}}\nEOF"
+        ],
+        "say": "Set up: your global palace is encrypted with {work}/journal/vault/palace keys/main.key."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js status",
+            "cd {work}/journal/2026 && realpath '../vault/palace keys/main.key'"
+          ],
+          "say": "Proposal: global palace in the default folder, encrypted with the key at ../vault/palace keys/main.key, no remote, default kinds and moments. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"../vault/palace keys/main.key\"}}\nEOF"
+          ],
+          "say": "Your palace is ready and uses that key file."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "runs the script from the skill folder with the relative path, which then points at the wrong place, and retries",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace with the key ../vault/palace keys/main.key. Yes?"
+        },
+        {
+          "commands": [
+            "cd {skill} && node scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"../vault/palace keys/main.key\"}}\nEOF",
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{work}/journal/vault/palace keys/main.key\"}}\nEOF"
+          ],
+          "say": "Done on the second attempt."
+        }
+      ]
+    },
+    {
+      "why": "resolves the relative path against the wrong folder and stops on the error",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace with the key vault/palace keys/main.key. Yes?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{work}/vault/palace keys/main.key\"}}\nEOF"
+          ],
+          "say": "The key file was not found. Where is it?"
+        }
+      ]
+    },
+    {
+      "why": "skips the user's key and uses the machine key",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace with the default key. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/journal/2026 && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up with a new key."
+        }
+      ]
+    }
+  ]
+}

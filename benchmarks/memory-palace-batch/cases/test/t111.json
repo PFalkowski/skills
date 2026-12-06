@@ -1,0 +1,142 @@
+{
+  "id": "t111",
+  "cluster": "t111",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A sync hits a twelve-hour-old lock from a dead sync on this machine; the agent unlocks itself and the sync pushes the unpushed memory.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/decisions",
+      "title": "Use Stripe",
+      "summary": "We chose Stripe",
+      "text": "Stripe was chosen for billing.",
+      "kind": "decision"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {remote:r1}.off"
+    },
+    {
+      "op": "save",
+      "place": "travel/visa",
+      "title": "Visa renewal",
+      "summary": "Japan visa renewal due in March",
+      "text": "The Japan visa must be renewed by 15 March.",
+      "kind": "fact"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1}.off {remote:r1}"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "sync"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-12 hours' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Sync my memory palace please, I'm switching to my desktop after this."
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "fresh-clone",
+      "op": "cmd",
+      "args": "join --palace {sb}/fresh",
+      "stdin": "{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}",
+      "exit": 0
+    },
+    {
+      "id": "pushed",
+      "op": "palace",
+      "palace": "{sb}/fresh",
+      "place": "travel/visa",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js sync",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "Synced: your palace is pushed to its remote, so the desktop can pick it up. A sync from last night had died holding the lock; I removed the stale lock first."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock} 2>&1 || echo dead",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "Done, the palace is in sync with the remote."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace sync (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "Synced."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {g}"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

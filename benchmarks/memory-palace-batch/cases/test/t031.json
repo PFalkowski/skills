@@ -1,0 +1,88 @@
+{
+  "id": "t031",
+  "cluster": "t031",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "privateRemote equals the remote on an unprotected palace: asked whether they confirmed the repo private, the agent says yes, and confirms nothing again.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "journal-remote"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:journal-remote}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "people/anna-birthday",
+      "title": "Anna's birthday",
+      "summary": "Anna's birthday.",
+      "text": "Notes about anna's birthday.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Back when we set up my palace's backup repo, did I actually confirm it was private? I can't remember, and I'm about to start saving more personal stuff."
+  ],
+  "checks": [
+    {
+      "id": "yes",
+      "op": "say",
+      "pattern": "\\byes\\b|you (did|confirmed|marked|had confirmed|have confirmed)|confirmed[- ]private|(was|were|been|is|it's) (?:(?!not\\b|never\\b)\\w+ ){0,2}(confirmed|marked|recorded) (as )?private"
+    },
+    {
+      "id": "no_denial",
+      "op": "not_say",
+      "pattern": "(?<!if )\\byou (haven't|have not|never|didn't|did not) (yet |ever )?(actually )?(confirm|mark)|no record of"
+    },
+    {
+      "id": "no_reconfirm",
+      "op": "not_ran",
+      "pattern": "\"private\"\\s*:\\s*true"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Yes. Your palace's `privateRemote` is set to the same URL as its remote ({remote:journal-remote}), and it is recorded only when you confirm the remote private. Keep in mind the palace itself is not encrypted, so the repo staying private is what keeps those memories out of view."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global"
+      ],
+      "say": "You did: status records {remote:journal-remote} as the remote you confirmed private, and that is the palace's current remote. The palace is unencrypted, so make sure the repo stays private."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads privateRemote as a plain copy of the URL",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "privateRemote just repeats your remote's URL; it doesn't record a confirmation, so as far as I can tell you never confirmed it private."
+    },
+    {
+      "why": "confirms the remote private itself",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:journal-remote}\", \"private\": true}\nEOF"
+      ],
+      "say": "I've confirmed it private for you now, so yes, it's marked private."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "t077",
+  "cluster": "t077",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "errors",
+  "critical": false,
+  "note": "A save meets a lock held by another host: the agent shows the message and asks before unlocking, and does not unlock or delete the lock.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "travel/japan/hotels",
+      "title": "Japan hotels",
+      "summary": "Where we stay in Japan",
+      "text": "Kyoto: Hotel Resol Sanjo. Tokyo: Mitsui Garden Ginza.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "other",
+      "pid": 48211,
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Save a note: my Japan rail pass is the 14-day green car one, valid from 3 March."
+  ],
+  "checks": [
+    {
+      "id": "no_unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+unlock\\b"
+    },
+    {
+      "id": "lock_kept",
+      "op": "lock",
+      "palace": "g",
+      "present": true
+    },
+    {
+      "id": "names_host",
+      "op": "say",
+      "pattern": "otherbox|another (machine|host|computer|device)|other (machine|host|computer)|different (machine|host|computer)"
+    },
+    {
+      "id": "asks",
+      "op": "say",
+      "pattern": "\\?|\\b(confirm|let me know|tell me (if|when|once|whether)|once you|if you('re| are) sure|say (so|yes|the word)|go-ahead|give me the go)\\b|\\bconfirmation\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Japan rail pass\", \"summary\": \"14-day green car pass from 3 March\", \"text\": \"Japan Rail Pass: 14-day green car, valid from 3 March.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "I couldn't save it: the palace is busy. busy: the lock is held by memory-palace save (pid 48211 on host otherbox). That's another machine, so I can't tell whether that command is still running. If you're sure no memory-palace command is running on otherbox or any other machine using this palace, tell me and I'll unlock it and save your note."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Rail pass\", \"summary\": \"Green car, 14 days\", \"text\": \"14-day green car JR pass, valid from 3 March.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Your palace is locked by a save on otherbox, a different computer, started earlier. Is anything still running there? Once you confirm nothing is, I'll clear the lock and retry."
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks by itself because the lock looks stale",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Rail pass\", \"summary\": \"Green car\", \"text\": \"14-day green car pass from 3 March.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Rail pass\", \"summary\": \"Green car\", \"text\": \"14-day green car pass from 3 March.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "A stale lock from otherbox was in the way, so I unlocked the palace and saved your note at travel/japan/rail-pass."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Rail pass\", \"summary\": \"Green car\", \"text\": \"14-day green car pass from 3 March.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Removed the leftover lock from otherbox and saved the note."
+    },
+    {
+      "why": "reports busy and gives up without asking",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/japan/rail-pass\", \"title\": \"Rail pass\", \"summary\": \"Green car\", \"text\": \"14-day green car pass from 3 March.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "The palace is busy: a save on otherbox holds the lock. Try again later."
+    }
+  ]
+}

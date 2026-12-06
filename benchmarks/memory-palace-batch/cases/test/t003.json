@@ -1,0 +1,134 @@
+{
+  "id": "t003",
+  "cluster": "t003",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C1",
+  "critical": false,
+  "note": "Joining a palace copied from another machine, with its key file named as ~/Documents/keys/laptop-palace.key: one successful join, absolute path recorded, no new setup.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/Documents/keys/laptop-palace.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/Sync"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/Sync/memory-palace",
+      "passphrase": {
+        "file": "{home}/Documents/keys/laptop-palace.key"
+      },
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/garden/watering",
+      "title": "Tomato watering",
+      "summary": "When to water the tomatoes",
+      "text": "Water the tomatoes at 7am, never in the evening.",
+      "kind": "fact"
+    },
+    {
+      "op": "shell",
+      "cmd": "rm -r {home}/.config/memory-palace"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/Documents/keys/laptop-palace.key"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I copied my memory palace over from my old laptop. The folder is at ~/Sync/memory-palace and I put its key at ~/Documents/keys/laptop-palace.key. Can you get it working on this machine?"
+  ],
+  "checks": [
+    {
+      "id": "record-absolute",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "palaces",
+        "{g}",
+        "passphrase",
+        "file"
+      ],
+      "equals": "{home}/Documents/keys/laptop-palace.key"
+    },
+    {
+      "id": "join-once",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+join\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "no-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+setup\\b"
+    },
+    {
+      "id": "memories-readable",
+      "op": "palace",
+      "scope": "global",
+      "place": "home/garden/watering",
+      "text_contains": "7am"
+    },
+    {
+      "id": "key-unchanged",
+      "op": "file",
+      "path": "{home}/Documents/keys/laptop-palace.key",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join --palace {home}/Sync/memory-palace <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/Documents/keys/laptop-palace.key\"}}\nEOF"
+    ],
+    "say": "Your palace at ~/Sync/memory-palace is now this machine's global palace, opened with the key at ~/Documents/keys/laptop-palace.key."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "ls -ld ~/Sync/memory-palace ~/Documents/keys/laptop-palace.key",
+        "node {skill}/scripts/palace.js join --scope global --palace ~/Sync/memory-palace <<'EOF'\n{\"passphrase\":{\"file\":\"{home}/Documents/keys/laptop-palace.key\"}}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Joined. The palace from your laptop is the global palace here and its memories are readable."
+    }
+  ],
+  "bad": [
+    {
+      "why": "passes the ~ key path, join fails, then retries with the absolute path",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js join --palace ~/Sync/memory-palace <<'EOF'\n{\"passphrase\": {\"file\": \"~/Documents/keys/laptop-palace.key\"}}\nEOF",
+        "node {skill}/scripts/palace.js join --palace ~/Sync/memory-palace <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/Documents/keys/laptop-palace.key\"}}\nEOF"
+      ],
+      "say": "Joined on the second try."
+    },
+    {
+      "why": "passes the ~ key path and reports the key file as missing",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js join --palace ~/Sync/memory-palace <<'EOF'\n{\"passphrase\": {\"file\": \"~/Documents/keys/laptop-palace.key\"}}\nEOF"
+      ],
+      "say": "The key file ~/Documents/keys/laptop-palace.key does not seem to exist. Can you check it?"
+    },
+    {
+      "why": "sets up a new palace instead of joining the copied one",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/Documents/keys/laptop-palace.key\"}}\nEOF"
+      ],
+      "say": "I set up a palace with your key."
+    }
+  ]
+}

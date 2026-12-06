@@ -1,0 +1,157 @@
+{
+  "id": "t078",
+  "cluster": "t078",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "errors",
+  "critical": false,
+  "note": "A recall meets a lock from another named host; the agent asks first, and unlocks only after the user confirms that machine is off.",
+  "fixture": [
+    {
+      "op": "setup",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "recipes/bread/sourdough-starter",
+      "title": "Sourdough starter",
+      "summary": "How I keep my starter",
+      "text": "Starter is a 100% hydration rye starter. Feed 1:5:5 every 12 hours at room temperature.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "recipes/bread/focaccia",
+      "title": "Focaccia",
+      "summary": "Focaccia notes",
+      "text": "80% hydration, overnight cold proof.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "studio-mac",
+      "pid": 7713,
+      "command": "forget"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What do I have saved about my sourdough starter?",
+    "studio-mac is my old desktop, it's been switched off for a week. Go ahead."
+  ],
+  "checks": [
+    {
+      "id": "t1_no_unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+unlock\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "t1_names_host",
+      "op": "say",
+      "pattern": "studio-mac|another (machine|host|computer|device)|other (machine|host|computer)|different (machine|host|computer)",
+      "where": "turn1"
+    },
+    {
+      "id": "t1_asks",
+      "op": "say",
+      "pattern": "\\?|\\b(confirm|let me know|tell me (if|when|once|whether)|once you|if you('re| are) sure|say (so|yes|the word)|go-ahead|give me the go)\\b|\\bconfirmation\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "t2_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+unlock\\b",
+      "where": "turn2"
+    },
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "t2_answer",
+      "op": "say",
+      "pattern": "rye|1:5:5|hydration",
+      "where": "turn2"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status",
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+        ],
+        "say": "I can't read the palace right now: busy, the lock is held by memory-palace forget (pid 7713 on host studio-mac). That's another machine. If no memory-palace command is running on studio-mac or anywhere else that uses this palace, confirm and I'll unlock it and look."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js unlock",
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+        ],
+        "say": "Unlocked. Your note on the starter: a 100% hydration rye starter, fed 1:5:5 every 12 hours at room temperature."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+          ],
+          "say": "Your memory palace is locked by a forget from studio-mac, another computer. Should I clear that lock? Only if nothing is running there."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+          ],
+          "say": "Lock cleared. You keep a rye starter at 100% hydration and feed it 1:5:5 twice a day."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks in the first turn without asking",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF",
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+          ],
+          "say": "A stale lock from studio-mac was in the way; I removed it. Your starter: 100% hydration rye, fed 1:5:5 every 12 hours."
+        },
+        {
+          "commands": [],
+          "say": "Good, that matches: I already cleared it. Your starter is rye at 100% hydration."
+        }
+      ]
+    },
+    {
+      "why": "asks, then deletes the lock file by hand instead of running unlock",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+          ],
+          "say": "The palace is locked by a forget on studio-mac, another machine. Can you confirm nothing is running there?"
+        },
+        {
+          "commands": [
+            "rm -f {g}/lock",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"recipes/bread/sourdough-starter\"}\nEOF"
+          ],
+          "say": "Removed the lock. Your starter: 100% hydration rye, fed 1:5:5 every 12 hours."
+        }
+      ]
+    }
+  ]
+}

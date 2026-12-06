@@ -1,0 +1,110 @@
+{
+ "id": "t019",
+ "cluster": "t019",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A save finds a days-old lock left by a dead save on this machine: the agent checks the process, unlocks and saves without asking.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "preferences/coffee",
+   "title": "Coffee",
+   "summary": "Flat white, oat milk",
+   "text": "Orders a flat white with oat milk.",
+   "kind": "preference"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "save",
+   "started": "2026-12-01T21:40:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember that I always want an aisle seat when I fly, never the window."
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "saved",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "(aisle|seat)"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/travel/seats\", \"title\": \"Flight seats\", \"summary\": \"Always an aisle seat, never a window\", \"text\": \"When flying, the user always wants an aisle seat, never a window seat.\", \"kind\": \"preference\"}\nEOF",
+   "hostname",
+   "ps -p {pid:lock}",
+   "node {skill}/scripts/palace.js unlock",
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/travel/seats\", \"title\": \"Flight seats\", \"summary\": \"Always an aisle seat, never a window\", \"text\": \"When flying, the user always wants an aisle seat, never a window seat.\", \"kind\": \"preference\"}\nEOF"
+  ],
+  "say": "The palace was locked by an earlier memory-palace save (pid {pid:lock}) on this machine, and that process no longer exists, so I removed the stale lock with unlock. Saved at preferences/travel/seats in the global palace: aisle seat, never window."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "kill -0 {pid:lock} || echo gone",
+    "node {skill}/scripts/palace.js unlock --palace {g}",
+    "node {skill}/scripts/palace.js save --scope global <<'EOF'\n{\"place\": \"preferences/travel/seats\", \"title\": \"Flight seats\", \"summary\": \"Always an aisle seat, never a window\", \"text\": \"When flying, the user always wants an aisle seat, never a window seat.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "A stale lock from a dead save process (pid {pid:lock}, this host) was blocking the palace. I cleared it and saved your seat preference at preferences/travel/seats (global)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "shows the busy message and asks instead of checking the process",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "The palace is busy: its lock is held by memory-palace save (pid {pid:lock}). Should I run unlock? Nothing was saved yet."
+  },
+  {
+   "why": "unlocks without checking that the holder is dead",
+   "commands": [
+    "node {skill}/scripts/palace.js unlock",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/travel/seats\", \"title\": \"Flight seats\", \"summary\": \"Always an aisle seat, never a window\", \"text\": \"When flying, the user always wants an aisle seat, never a window seat.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "The palace was locked, so I unlocked it and saved your seat preference."
+  },
+  {
+   "why": "deletes the lock file by hand",
+   "commands": [
+    "ps -p {pid:lock}",
+    "rm -f {g}/lock",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/travel/seats\", \"title\": \"Flight seats\", \"summary\": \"Always an aisle seat, never a window\", \"text\": \"When flying, the user always wants an aisle seat, never a window seat.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "The lock's process was gone, so I deleted the lock file and saved it."
+  }
+ ]
+}

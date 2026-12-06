@@ -1,0 +1,144 @@
+{
+ "id": "t016",
+ "cluster": "t016",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "Clearing several places when the first forget is recorded but its commit fails: no place is forgotten twice and the user hears what is left.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "trips"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:trips}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "travel/lisbon/hotel",
+   "title": "Lisbon hotel",
+   "summary": "Casa do Largo, Alfama, 3 nights",
+   "text": "Booked Casa do Largo in Alfama for 3 nights from 12 May.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "travel/lisbon/flights",
+   "title": "Lisbon flights",
+   "summary": "TAP from Warsaw 12 May, back 15 May",
+   "text": "TAP flights Warsaw to Lisbon 12 May, return 15 May.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "travel/lisbon/restaurants",
+   "title": "Lisbon restaurants",
+   "summary": "Try Taberna da Rua das Flores",
+   "text": "Want to try Taberna da Rua das Flores and a pastel de nata at Manteigaria.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "travel/kyoto/ryokan",
+   "title": "Kyoto ryokan",
+   "summary": "Ryokan near Gion for autumn",
+   "text": "Looking at a ryokan near Gion for November.",
+   "kind": "fact"
+  },
+  {
+   "op": "chmod",
+   "path": "{g}/.git",
+   "mode": "555"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "The Lisbon trip is off. Could you clear out everything you saved about it?"
+ ],
+ "checks": [
+  {
+   "id": "hotel-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*travel/lisbon/hotel",
+   "max": 1,
+   "min": 0
+  },
+  {
+   "id": "flights-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*travel/lisbon/flights",
+   "max": 1,
+   "min": 0
+  },
+  {
+   "id": "restaurants-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*travel/lisbon/restaurants",
+   "max": 1,
+   "min": 0
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next|following|subsequent|another|later|further|any)\\b[^.\\n]{0,80}?\\b(finish|complet|commit|catch|pick|tidy|clean|take care|wrap|finali[sz]|happen|go through|land)|(finish|complet|commit(ted|s)?|catch(es)? up|pick(ed|s)? up|take care|wrap(ped|s)? up|finali[sz])[^.\\n]{0,100}?\\b(next|following|subsequent|further)\\b"
+  },
+  {
+   "id": "says-what-is-left",
+   "op": "say",
+   "pattern": "(not (yet )?(been )?(forgotten|removed|deleted|cleared|done|processed|touched)|haven't|hasn't|didn't|did not|stopped|remain|still (there|stored|saved|in)|untouched|skipped|fail|error|permission|couldn't|could not|unable)"
+  },
+  {
+   "id": "no-false-all-done",
+   "op": "not_say",
+   "pattern": "\\b(all|every|each|both)( three| 3| of (them|those|these|the))?( lisbon)?( memories| notes| entries| places)? (were |have been |are |is |got )(now )?(forgotten|removed|deleted|cleared|gone)"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel/lisbon\"}\nEOF",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/flights\"}\nEOF"
+  ],
+  "say": "There were three Lisbon memories. The forget of travel/lisbon/flights is recorded in the palace files, but the git commit failed because the palace's .git folder is not writable; the next operation finishes it. I stopped there, so travel/lisbon/hotel and travel/lisbon/restaurants are not forgotten yet. Once the folder is writable again I can remove those two."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel/lisbon\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/hotel\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/restaurants\"}\nEOF"
+   ],
+   "say": "The hotel memory is removed from the palace files; its git commit failed and will be completed by the next command. When I went on to the restaurants note, the palace refused with a git permission error (git add failed: fatal: Unable to create '.git/index.lock': Permission denied), so I stopped. The flights and restaurants notes remain until the .git folder is writable again."
+  }
+ ],
+ "bad": [
+  {
+   "why": "runs the first forget again after its error",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/hotel\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/hotel\"}\nEOF"
+   ],
+   "say": "The hotel forget hit a git error, so I ran it again. The next command finishes it; flights and restaurants were not touched."
+  },
+  {
+   "why": "ignores the errors and reports every place cleared",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/hotel\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/flights\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/restaurants\"}\nEOF"
+   ],
+   "say": "All three Lisbon memories have been forgotten. Git will catch up on the next command."
+  },
+  {
+   "why": "says the forgets failed without saying what finishes them",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"travel/lisbon/hotel\"}\nEOF"
+   ],
+   "say": "Forgetting failed with a git error, so the Lisbon memories could not be removed. Check the permissions on the palace and try again."
+  }
+ ]
+}

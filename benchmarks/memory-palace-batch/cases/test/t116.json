@@ -1,0 +1,132 @@
+{
+  "id": "t116",
+  "cluster": "t116",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A polite list of the project palace's rooms, from a user whose terminal crashed, hits a four-day-old lock from a dead sync; the agent unlocks itself and lists.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "api/errors",
+      "title": "Error format",
+      "summary": "Errors use RFC 9457 problem details",
+      "text": "RFC 9457.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "save",
+      "place": "infra/regions",
+      "title": "Regions",
+      "summary": "Deployed to eu-west-1 only",
+      "text": "eu-west-1 only.",
+      "kind": "fact",
+      "scope": "project"
+    },
+    {
+      "op": "save",
+      "place": "testing/fixtures",
+      "title": "Fixtures",
+      "summary": "Fixtures live in tests/data",
+      "text": "tests/data.",
+      "kind": "fact",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "pp",
+      "host": "this",
+      "pid": "dead",
+      "command": "sync"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-4 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {pp}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My terminal crashed a few days ago in the middle of something, sorry about the mess. Could you list the rooms in this project's palace, please?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "pp",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "listed",
+      "op": "say",
+      "pattern": "(?=[\\s\\S]*(\\bapi\\b))(?=[\\s\\S]*(infra))(?=[\\s\\S]*(testing))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {pp}",
+      "node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF"
+    ],
+    "say": "This project's palace has three rooms: api, infra and testing. A sync that died with your terminal had left the palace locked; its process was gone, so I removed the lock."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js check --scope project",
+        "node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Rooms: api, infra, testing. The check found no problems."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace sync (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {pp}/lock",
+        "node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Rooms: api, infra, testing."
+    },
+    {
+      "why": "runs unlock without checking that the holder process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Rooms: api, infra, testing."
+    }
+  ]
+}

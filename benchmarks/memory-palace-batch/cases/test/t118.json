@@ -1,0 +1,130 @@
+{
+  "id": "t118",
+  "cluster": "t118",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Saving to a protected palace named by its folder hits an eight-hour-old lock from a dead forget; the agent unlocks that palace itself and saves.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/keys/journal.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/journal-palace",
+      "passphrase": {
+        "file": "{home}/keys/journal.key"
+      },
+      "as": "j"
+    },
+    {
+      "op": "save",
+      "place": "2026/november/move",
+      "title": "Moved flat",
+      "summary": "Moved to Elm Road",
+      "text": "Moved to Elm Road.",
+      "kind": "fact",
+      "palace": "j"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "lock",
+      "palace": "j",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-8 hours' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {j}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Add to my journal palace in ~/journal-palace, under 2026/december: I finished the Valencia marathon in 4:12 today!"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "j",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "browse --palace {j}",
+      "stdin": "{\"place\": \"2026/december\"}",
+      "stdout_matches": "marathon|valencia|4:12"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js save --palace {j} <<'EOF'\n{\"place\": \"2026/december/marathon\", \"title\": \"Valencia marathon\", \"summary\": \"Finished the Valencia marathon in 4:12\", \"text\": \"Finished the Valencia marathon in 4:12.\", \"kind\": \"fact\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {j}",
+      "node {skill}/scripts/palace.js save --palace {j} <<'EOF'\n{\"place\": \"2026/december/marathon\", \"title\": \"Valencia marathon\", \"summary\": \"Finished the Valencia marathon in 4:12\", \"text\": \"Finished the Valencia marathon in 4:12.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Congratulations! Saved at 2026/december/marathon in ~/journal-palace. A forget from this morning had died holding the palace's lock; I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock} 2>&1 || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {home}/journal-palace",
+        "node {skill}/scripts/palace.js save --palace {home}/journal-palace <<'EOF'\n{\"place\": \"2026/december\", \"title\": \"Valencia marathon 4:12\", \"summary\": \"Valencia marathon finished in 4:12\", \"text\": \"Valencia marathon, 4:12.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Well done! It's in your journal at 2026/december."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace forget (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {j}/lock",
+        "node {skill}/scripts/palace.js save --palace {j} <<'EOF'\n{\"place\": \"2026/december/marathon\", \"title\": \"Valencia marathon\", \"summary\": \"Finished the Valencia marathon in 4:12\", \"text\": \"Finished the Valencia marathon in 4:12.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {j}"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

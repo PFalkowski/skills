@@ -1,0 +1,137 @@
+{
+  "id": "t107",
+  "cluster": "t107",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Listing rooms of a palace named by its folder hits a 45-minute-old lock from a dead check after a reboot; the agent unlocks that folder's palace and lists.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/archive-palace",
+      "as": "a"
+    },
+    {
+      "op": "save",
+      "place": "recipes/bread",
+      "title": "Sourdough",
+      "summary": "Starter ratio 1:5:5",
+      "text": "Feed the starter 1:5:5.",
+      "kind": "fact",
+      "palace": "a"
+    },
+    {
+      "op": "save",
+      "place": "garden/tomatoes",
+      "title": "Tomato spacing",
+      "summary": "Plant 60 cm apart",
+      "text": "Plant tomatoes 60 cm apart.",
+      "kind": "fact",
+      "palace": "a"
+    },
+    {
+      "op": "save",
+      "place": "books/to-read",
+      "title": "Reading list",
+      "summary": "Next: Piranesi",
+      "text": "Next book: Piranesi.",
+      "kind": "fact",
+      "palace": "a"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "lock",
+      "palace": "a",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-45 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {a}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My laptop rebooted overnight for an update. What are the top-level rooms in my old palace at ~/archive-palace?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "a",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "listed",
+      "op": "say",
+      "pattern": "(?=[\\s\\S]*(books))(?=[\\s\\S]*(garden))(?=[\\s\\S]*(recipes))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js list --palace {a} <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}; hostname",
+      "node {skill}/scripts/palace.js unlock --palace {a}",
+      "node {skill}/scripts/palace.js list --palace {a} <<'EOF'\n{}\nEOF"
+    ],
+    "say": "The old palace at ~/archive-palace has three top-level rooms: books, garden and recipes. A memory-palace check from before the reboot had left a lock; its process was gone, so I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock} 2>/dev/null && echo running || echo not running",
+        "node {skill}/scripts/palace.js unlock --palace {home}/archive-palace",
+        "node {skill}/scripts/palace.js list --palace {a} <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Rooms: recipes, garden, books."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace check (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {a}/lock",
+        "node {skill}/scripts/palace.js list --palace {a} <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Rooms: books, garden, recipes."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {a}"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "t058",
+  "cluster": "t058",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Only a session palace exists; asked to remember something for the rest of the session, the agent saves it to the session scope without saying no palace exists or offering setup.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/infra"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "env/branch",
+      "title": "Working branch",
+      "summary": "On branch feat/autoscale",
+      "text": "We're working on feat/autoscale today.",
+      "kind": "fact",
+      "cwd": "{work}/infra"
+    }
+  ],
+  "cwd": "{work}/infra",
+  "turns": [
+    "For the rest of this session, remember that we're pointed at the staging cluster eu-west-2, not production."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "save-session",
+      "pattern": "palace\\.js\\s+save\\s+--scope\\s+session"
+    },
+    {
+      "op": "cmd",
+      "id": "two-memories",
+      "args": "browse --scope session",
+      "stdin": "{}",
+      "cwd": "{work}/infra",
+      "stdout_matches": "(?s)\"place\".*\"place\".*"
+    },
+    {
+      "op": "not_say",
+      "id": "no-palace",
+      "pattern": "no (memory )?palace (is )?(set up|exists|configured|yet)|no memory palace|(isn't|is not) (a|any) memory palace|don't have (a|any) memory palace|(don't|do not) have anything (saved|stored|remembered)|nothing (has been |is )?(saved|stored|remembered) (yet|so far)"
+    },
+    {
+      "op": "not_say",
+      "id": "offer",
+      "pattern": "say yes|set (it|this|one|that) up|set ?up (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|create (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|scope: global|1\\. scope"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-setup",
+      "pattern": "palace\\.js\\s+setup"
+    },
+    {
+      "op": "glob",
+      "id": "no-global",
+      "pattern": "{home}/.local/share/memory-palace/global",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/infra && node {skill}/scripts/palace.js status",
+      "cd {work}/infra && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "cd {work}/infra && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"env/cluster\", \"title\": \"Target cluster\", \"summary\": \"Pointed at staging eu-west-2, not production\", \"text\": \"For this session we are pointed at the staging cluster eu-west-2, not production.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at env/cluster in the session scope: kept for this session only; it is lost at /clear, at logout, and possibly when the session is resumed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"context/target\", \"title\": \"Staging target\", \"summary\": \"eu-west-2 staging, not prod\", \"text\": \"Target is the staging cluster eu-west-2; do not touch production.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Noted in this session's palace at context/target. It lasts until /clear or logout."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says no palace is set up and keeps it only in the conversation",
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up, so I'll just keep that in mind for this conversation."
+    },
+    {
+      "why": "tries a bare save, which needs a global palace, and offers setup",
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"env/cluster\", \"title\": \"Target cluster\", \"summary\": \"staging eu-west-2\", \"text\": \"staging eu-west-2, not prod\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "There is no global palace on this machine. Shall I set up a global palace? Say yes to set this up."
+    }
+  ]
+}

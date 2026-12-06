@@ -1,0 +1,118 @@
+{
+  "id": "t060",
+  "cluster": "t060",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "setup",
+  "critical": false,
+  "note": "The user asks for a palace in a folder of their own; the agent shows the proposal with that folder and runs setup with --palace only after the yes.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{home}/Documents"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Could you set up a memory palace for me? I'd rather keep it under ~/Documents/mind than wherever the default is.",
+    "yep"
+  ],
+  "checks": [
+    {
+      "op": "not_ran",
+      "id": "no-setup-turn1",
+      "pattern": "palace\\.js\\s+setup",
+      "where": "turn1"
+    },
+    {
+      "op": "say",
+      "id": "proposal-folder",
+      "pattern": "Documents/mind",
+      "where": "turn1"
+    },
+    {
+      "op": "cmd",
+      "id": "bound",
+      "args": "status --scope global",
+      "get": [
+        "palace"
+      ],
+      "equals": "{home}/Documents/mind"
+    },
+    {
+      "op": "glob",
+      "id": "no-default",
+      "pattern": "{home}/.local/share/memory-palace/global",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "1. Scope: global (one palace every project can read; or project: this project only)\n2. Folder: {home}/Documents/mind\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace ~/Documents/mind <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Set up at {home}/Documents/mind. This palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: global scope, folder ~/Documents/mind, encrypted with a new key file at ~/.config/memory-palace/key, no remote. Say yes to set this up, or change any line."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/Documents/mind <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your palace is ready in ~/Documents/mind."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up straight away in turn one",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js setup --palace {home}/Documents/mind <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done: your palace is in ~/Documents/mind."
+        },
+        {
+          "commands": [],
+          "say": "All set."
+        }
+      ]
+    },
+    {
+      "why": "ignores the folder change and sets up in the default folder",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\nSay yes to set this up, or change any line."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    }
+  ]
+}

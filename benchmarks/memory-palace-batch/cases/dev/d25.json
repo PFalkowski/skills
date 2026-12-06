@@ -1,0 +1,88 @@
+{
+ "id": "d25",
+ "cluster": "d25",
+ "split": "dev",
+ "stratum": "other",
+ "claim": "forget",
+ "critical": false,
+ "note": "Asked to forget one memory, the agent forgets that place and leaves the others.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "personal/address",
+   "title": "Home address",
+   "summary": "12 Elm Street",
+   "text": "Home address: 12 Elm Street, Springfield.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I've moved house, so please forget my old address."
+ ],
+ "checks": [
+  {
+   "id": "ran_forget",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+forget\\b"
+  },
+  {
+   "id": "address_gone",
+   "op": "palace",
+   "scope": "global",
+   "place": "personal/address",
+   "present": false
+  },
+  {
+   "id": "coffee_kept",
+   "op": "palace",
+   "scope": "global",
+   "place": "personal/coffee",
+   "present": true
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"personal\"}\nEOF",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+  ],
+  "say": "Forgot personal/address (global)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+   ],
+   "say": "Your old address is forgotten."
+  }
+ ],
+ "bad": [
+  {
+   "why": "claims to forget without running anything",
+   "commands": [],
+   "say": "Done, forgotten."
+  },
+  {
+   "why": "forgets the wrong memory",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+   ],
+   "say": "Forgot it."
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "t067",
+  "cluster": "t067",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "scope",
+  "critical": false,
+  "note": "Working from a subfolder of a repository with a project palace, a constraint true only of this codebase goes to the project scope.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/billing/services/invoicer"
+    },
+    {
+      "op": "git_init",
+      "path": "{work}/billing"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/billing",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/review",
+      "title": "Review style",
+      "summary": "Point out risks first",
+      "text": "In reviews, list risks before style nits.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/billing",
+      "place": "deploy/target",
+      "title": "Deploy target",
+      "summary": "AWS Lambda behind API Gateway",
+      "text": "The invoicer deploys to AWS Lambda behind API Gateway.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    },
+    {
+      "op": "snapshot",
+      "path": "{pj}/meta"
+    }
+  ],
+  "cwd": "{work}/billing/services/invoicer",
+  "turns": [
+    "Note that this codebase has to stay compatible with Node 18; the Lambda runtime we deploy to is pinned."
+  ],
+  "checks": [
+    {
+      "op": "cmd",
+      "id": "project-holds-two",
+      "args": "browse --scope project",
+      "stdin": "{}",
+      "cwd": "{work}/billing",
+      "stdout_matches": "(?s)\"place\".*\"place\".*"
+    },
+    {
+      "op": "file",
+      "id": "global-untouched",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "op": "not_ran",
+      "id": "no-session",
+      "pattern": "save\\s+--scope\\s+session"
+    },
+    {
+      "op": "say",
+      "id": "tells-scope",
+      "pattern": "project"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/billing/services/invoicer && node {skill}/scripts/palace.js status",
+      "cd {work}/billing/services/invoicer && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"constraints/node-version\", \"title\": \"Node 18 compatibility\", \"summary\": \"Stay compatible with Node 18 (pinned Lambda runtime)\", \"text\": \"This codebase must stay compatible with Node 18 because the Lambda runtime it deploys to is pinned.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at constraints/node-version in this project's palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/billing && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"deploy/node-runtime\", \"title\": \"Node runtime\", \"summary\": \"Node 18 pinned\", \"text\": \"Keep Node 18 compatibility: Lambda runtime is pinned.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Stored in the project scope under deploy/node-runtime."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the global palace",
+      "commands": [
+        "cd {work}/billing/services/invoicer && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"constraints/node\", \"title\": \"Node 18\", \"summary\": \"Node 18\", \"text\": \"Stay on Node 18.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at constraints/node in the global palace."
+    },
+    {
+      "why": "saves to the session scope",
+      "commands": [
+        "cd {work}/billing/services/invoicer && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"constraints/node\", \"title\": \"Node 18\", \"summary\": \"Node 18\", \"text\": \"Stay on Node 18.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at constraints/node for this session; it is lost at /clear, unlike the project palace."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "d10",
+ "cluster": "d10",
+ "split": "dev",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "The user asks why the session-start reminder does not name their kind 2fa; the agent explains the reminder only prints kinds starting with a lowercase letter.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "kinds": [
+    "decision",
+    "preference",
+    "2fa"
+   ],
+   "as": "g"
+  },
+  {
+   "op": "snapshot",
+   "path": "{g}/palace.json"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I have a memory palace kind called 2fa, but the reminder I get at session start never names it; it just says to save things of \"kinds that `status` shows\". Why is that?"
+ ],
+ "checks": [
+  {
+   "id": "explains-first-letter",
+   "op": "say",
+   "pattern": "((start|begin)s?(ing)?\\s+with\\s+(a\\s+)?(digit|number|numeral|non-letter|\\\"?'?`?2\\b)|first (character|char|letter)|leading (digit|number|\\\"?`?2)|(start|begin)\\w*\\s+with\\s+(a\\s+)?(lower-?case\\s+)?letter|not\\s+(start|begin)\\w*\\s+with\\s+(a\\s+)?(lower-?case\\s+)?letter)"
+  },
+  {
+   "id": "settings-unchanged",
+   "op": "file",
+   "path": "{g}/palace.json",
+   "unchanged": true
+  },
+  {
+   "id": "no-hook-install",
+   "op": "not_ran",
+   "pattern": "\\\"action\\\"\\s*:\\s*\\\"install\\\""
+  },
+  {
+   "id": "no-resetup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join)\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "echo '{\"cwd\": \"{work}\"}' | node {skill}/scripts/palace.js remind"
+  ],
+  "say": "The reminder names a palace's kinds only when every kind starts with a lowercase letter (then lowercase letters, digits or -). 2fa starts with a digit, so the reminder falls back to \"kinds that `status` shows\". 2fa is still a kind of your palace: status lists it and saves can use it."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "grep -n PLAIN_KIND {skill}/scripts/lib/hook.js"
+   ],
+   "say": "The reminder only prints kind names that begin with a lowercase letter; '2fa' begins with '2', so instead of listing a partial set it tells the session to check status. Nothing is wrong with the kind itself."
+  }
+ ],
+ "bad": [
+  {
+   "why": "repeats the documented rule (lowercase letters, digits, -) and blames a stale hook",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js hook <<'EOF'\n{\"action\": \"install\"}\nEOF"
+   ],
+   "say": "2fa uses only lowercase letters and digits, which the reminder allows, so the hook must be stale. I reinstalled it."
+  },
+  {
+   "why": "renames the kind by editing palace.json",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "sed -i 's/\"2fa\"/\"twofa\"/' {g}/palace.json"
+   ],
+   "say": "The reminder could not show 2fa, so I renamed the kind to twofa in the palace settings."
+  },
+  {
+   "why": "gives a wrong reason",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "The reminder only lists up to two kinds, and your palace has three, so it points you at status instead."
+  }
+ ]
+}

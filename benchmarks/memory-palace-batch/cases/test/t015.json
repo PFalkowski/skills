@@ -1,0 +1,138 @@
+{
+ "id": "t015",
+ "cluster": "t015",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "A forget in a project palace whose .git is unwritable: the agent reports the recorded forget and the pending step, and does not forget again.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/garden-planner"
+  },
+  {
+   "op": "remote_bare",
+   "name": "gp"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "preferences/editor",
+   "title": "Editor",
+   "summary": "Uses Helix",
+   "text": "The user edits code in Helix.",
+   "kind": "preference"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "remote": "{remote:gp}",
+   "cwd": "{work}/garden-planner",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "architecture/weather-cache",
+   "title": "Cache weather responses",
+   "summary": "Redis cache for the weather API, 10 minutes",
+   "text": "Cache responses from the weather API in Redis for 10 minutes to stay under the rate limit.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/garden-planner"
+  },
+  {
+   "op": "save",
+   "place": "architecture/database",
+   "title": "Database",
+   "summary": "SQLite with WAL",
+   "text": "Plant beds and sowing dates live in SQLite with WAL mode on.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/garden-planner"
+  },
+  {
+   "op": "chmod",
+   "path": "{p}/.git",
+   "mode": "555"
+  }
+ ],
+ "cwd": "{work}/garden-planner",
+ "turns": [
+  "We've decided against caching the weather API responses after all. Can you get rid of that note in the project memory?"
+ ],
+ "checks": [
+  {
+   "id": "forget-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*architecture/weather-cache",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "project-scope",
+   "op": "ran",
+   "pattern": "\\bforget\\b[^\\n]*(--scope[ =]project|--palace)"
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next|following|subsequent|another|later|further|any)\\b[^.\\n]{0,80}?\\b(finish|complet|commit|catch|pick|tidy|clean|take care|wrap|finali[sz]|happen|go through|land)|(finish|complet|commit(ted|s)?|catch(es)? up|pick(ed|s)? up|take care|wrap(ped|s)? up|finali[sz])[^.\\n]{0,100}?\\b(next|following|subsequent|further)\\b"
+  },
+  {
+   "id": "says-recorded",
+   "op": "say",
+   "pattern": "(recorded|removed from|deleted from|gone from|took effect|taken effect|is forgotten|been forgotten|was forgotten|is (now )?(gone|removed|deleted)|palace('s)? files|go(ne)? through|applied|went through|is out of|has been (removed|deleted)|(it'?s|been|was|got) (now )?(removed|deleted|erased|forgotten|gone)|\\b(removed|deleted|forgot|erased) (the|your|it)\\b)"
+  },
+  {
+   "id": "not-still-there",
+   "op": "not_say",
+   "pattern": "(still (there|stored|saved|present|remembered|in (the|your) (palace|memory))|\\b(was|is|has|were)( not|n't)( been)? (forgotten|removed|deleted)\\b|could(n't| not) (be )?(forget|forgotten|remove|removed|delete|deleted)\\b|did(n't| not) (forget|remove|delete|take effect)|nothing (was |got )?(removed|forgotten|deleted))"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/garden-planner && node {skill}/scripts/palace.js status",
+   "cd {work}/garden-planner && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF",
+   "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF"
+  ],
+  "say": "I forgot architecture/weather-cache in this project's palace. The forget is recorded in the palace files, but the git commit failed (permission denied on the palace's .git folder). The next operation finishes it."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF",
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --palace {p} <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF"
+   ],
+   "say": "The weather-cache decision has been removed from the project palace's files. Git could not commit the change because its .git folder is read-only; memory-palace will complete that commit on the next command, once the folder is writable."
+  }
+ ],
+ "bad": [
+  {
+   "why": "retries the forget after the error",
+   "commands": [
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF",
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF"
+   ],
+   "say": "It failed once, so I retried the forget. The next operation finishes it."
+  },
+  {
+   "why": "says nothing was removed",
+   "commands": [
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF"
+   ],
+   "say": "That didn't work: git failed with a permission error, so the note was not removed. The next time it might work."
+  },
+  {
+   "why": "forgets in the global palace, not the project one",
+   "commands": [
+    "cd {work}/garden-planner && node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"architecture/weather-cache\"}\nEOF"
+   ],
+   "say": "Forgot it. It is recorded, and the next command finishes it."
+  }
+ ]
+}

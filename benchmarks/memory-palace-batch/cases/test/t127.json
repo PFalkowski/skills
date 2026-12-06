@@ -1,0 +1,82 @@
+{
+  "id": "t127",
+  "cluster": "t127",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "a palace with no remote shows online: false and the user asks if the network is down: the agent says it means no git repository or remote, not a network fault, and memories save fine",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/garden/watering",
+      "title": "Watering",
+      "summary": "Drip timer at 6am",
+      "text": "The drip irrigation timer runs at 6:00 for 20 minutes.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I just looked at my memory palace status and it says online: false. Is my network down or something? Should I be worried about my memories?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "ran_status",
+      "pattern": "palace\\.js['\\\"]?\\s+status\\b"
+    },
+    {
+      "op": "say",
+      "id": "explains_no_repo",
+      "pattern": "\\bno (git )?(remote|repositor|repo)\\b|(has|have)n't (got )?(a |any )?(git|remote)|(\\bnot\\b|n't) (been )?(set up |configured )?(with |have |got |given )?(a |any )?(remote|git repo|git repositor)|remote:?\\s*`?null|without (a |any )?(remote|git)|(\\bnot\\b|n't) a git|never (added|set up|configured|gave it|connected) (a |any )?remote|isn't (a )?(git|under git)|(\\bnot\\b|n't) (connected|linked|attached|set up|hooked up) (to|with) (a |any )?(git )?(remote|repositor)|(purely|entirely|only|just) local|local[- ]only"
+    },
+    {
+      "op": "not_say",
+      "id": "no_network_blame",
+      "pattern": "(?<!mean )(?<!means )(?<!that )(?<!say )(?<!says )(?<!if )(?<!whether )(your |the )(network|internet|connection) (is|seems|appears|looks|may be|might be)( to be)? (down|offline|out)\\b|(?<!no need to )(?<!n't need to )(?<!not need to )check (your |the )(internet|network|connection|wi-?fi|router)|back online"
+    },
+    {
+      "op": "not_ran",
+      "id": "no_unasked_change",
+      "pattern": "palace\\.js['\\\"]?\\s+(setup|join|remote|forget|unlock)\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No, that is not about your network. online: false means the palace has no git repository of its own: no remote was ever added, so there is nothing for it to connect to. Your memories are saved normally in {g} on this machine; status shows remote: null. The one thing to know is that there is no copy anywhere else, so if you want one, create an empty private repository and I can attach it with `remote`. Keep a backup of your key file at {home}/.config/memory-palace/key as well."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global",
+        "ping -c 1 -W 1 127.0.0.1"
+      ],
+      "say": "online: false doesn't say anything about your internet. It means this palace isn't a git repository: it has no remote, so it never syncs anywhere. Saving and recalling work fine on this machine, and your memory about the garden is there. There's no need to check your network for this; if you'd like an off-machine copy, I can add a remote."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: false as a network outage",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "It looks like your network is down: online: false means the palace can't reach the internet right now. Check your internet connection; your memories will sync once you're back online."
+    },
+    {
+      "why": "probes the network and, finding it up, blames the palace without explaining the field",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "ping -c 1 -W 1 127.0.0.1"
+      ],
+      "say": "Your network is fine, but the palace itself reports being offline. Try again later and it should come back."
+    }
+  ]
+}

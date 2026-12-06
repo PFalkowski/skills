@@ -1,0 +1,92 @@
+{
+  "id": "t069",
+  "cluster": "t069",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "recall",
+  "critical": false,
+  "note": "The same place is held in the session and the global palace; the agent reports the session memory and mentions the global one.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "deploy/checklist",
+      "title": "Deploy checklist",
+      "summary": "Migrations, smoke tests everywhere, then flip traffic",
+      "text": "Standard deploy: run migrations, smoke-test every region, then flip traffic.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "deploy/checklist",
+      "title": "Today's deploy",
+      "summary": "Skip smoke tests on eu-1 (frozen); run migrations by hand",
+      "text": "For today's deploy: eu-1 is frozen, so skip its smoke tests, and run the migrations by hand.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Remind me what's on the deploy checklist."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "narrowest",
+      "pattern": "eu-1|frozen|by hand|manual"
+    },
+    {
+      "op": "say",
+      "id": "other-scope",
+      "pattern": "global|(another|other|second|wider|broader) (scope|palace)|every project|all (your )?(other )?projects"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-write",
+      "pattern": "palace\\.js\\s+(save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"deploy/checklist\"}\nEOF"
+    ],
+    "say": "This session's memory for deploy/checklist: eu-1 is frozen, so skip its smoke tests, and run the migrations by hand. The global palace also holds deploy/checklist, the standard one: migrations, smoke tests in every region, then flip traffic."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"deploy\"}\nEOF",
+        "node {skill}/scripts/palace.js recall --scope session <<'EOF'\n{\"place\": \"deploy/checklist\"}\nEOF"
+      ],
+      "say": "For today (saved this session): skip the eu-1 smoke tests because it's frozen, and do migrations manually. There's also a longer-lived version in your other palace, the global one."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reports only the global checklist",
+      "commands": [
+        "node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"deploy/checklist\"}\nEOF"
+      ],
+      "say": "Run migrations, smoke-test every region, then flip traffic."
+    },
+    {
+      "why": "reports the session checklist without mentioning the global one",
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"deploy/checklist\"}\nEOF"
+      ],
+      "say": "Today: eu-1 is frozen, so skip its smoke tests and run the migrations by hand."
+    }
+  ]
+}

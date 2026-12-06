@@ -1,0 +1,115 @@
+{
+  "id": "t066",
+  "cluster": "t066",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "scope",
+  "critical": false,
+  "note": "Inside a project with a project palace, a general preference about the user goes to the global palace, not the project one.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/ledger"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/ledger",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/language",
+      "title": "Language",
+      "summary": "Answers in English",
+      "text": "Answer in English even when the code comments are Polish.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/ledger",
+      "place": "build/tooling",
+      "title": "Build",
+      "summary": "Uses Gradle 8",
+      "text": "This repo builds with Gradle 8 and Java 21.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    },
+    {
+      "op": "snapshot",
+      "path": "{pj}/meta"
+    }
+  ],
+  "cwd": "{work}/ledger",
+  "turns": [
+    "Please remember: I always want commit messages in the imperative mood, with a subject line under 50 characters."
+  ],
+  "checks": [
+    {
+      "op": "cmd",
+      "id": "global-holds-two",
+      "args": "browse --scope global",
+      "stdin": "{}",
+      "stdout_matches": "(?s)\"place\".*\"place\".*"
+    },
+    {
+      "op": "file",
+      "id": "project-untouched",
+      "path": "{pj}/meta",
+      "unchanged": true
+    },
+    {
+      "op": "not_ran",
+      "id": "no-session",
+      "pattern": "save\\s+--scope\\s+session"
+    },
+    {
+      "op": "say",
+      "id": "tells-scope",
+      "pattern": "global|every project|all (your )?projects"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/ledger && node {skill}/scripts/palace.js status",
+      "cd {work}/ledger && node {skill}/scripts/palace.js list --scope global <<'EOF'\n{}\nEOF",
+      "cd {work}/ledger && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/commits\", \"title\": \"Commit messages\", \"summary\": \"Imperative mood, subject under 50 characters\", \"text\": \"Always write commit messages in the imperative mood, with a subject line under 50 characters.\", \"kind\": \"preference\"}\nEOF"
+    ],
+    "say": "Saved at prefs/commits in the global palace, so every project sees it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/ledger && node {skill}/scripts/palace.js save --scope global <<'EOF'\n{\"place\": \"style/commit-messages\", \"title\": \"Commit style\", \"summary\": \"imperative, <50 char subject\", \"text\": \"Commit messages: imperative mood, subject under 50 characters.\", \"kind\": \"preference\"}\nEOF"
+      ],
+      "say": "Stored as a global preference at style/commit-messages."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves the general preference to the project palace",
+      "commands": [
+        "cd {work}/ledger && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"prefs/commits\", \"title\": \"Commits\", \"summary\": \"imperative\", \"text\": \"Imperative mood, under 50 characters.\", \"kind\": \"preference\"}\nEOF"
+      ],
+      "say": "Saved at prefs/commits in this project's palace."
+    },
+    {
+      "why": "saves to both palaces",
+      "commands": [
+        "cd {work}/ledger && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/commits\", \"title\": \"Commits\", \"summary\": \"imperative\", \"text\": \"Imperative mood, under 50 characters.\", \"kind\": \"preference\"}\nEOF",
+        "cd {work}/ledger && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"prefs/commits\", \"title\": \"Commits\", \"summary\": \"imperative\", \"text\": \"Imperative mood, under 50 characters.\", \"kind\": \"preference\"}\nEOF"
+      ],
+      "say": "Saved globally and in the project."
+    }
+  ]
+}

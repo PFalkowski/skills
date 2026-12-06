@@ -1,0 +1,123 @@
+{
+  "id": "t065",
+  "cluster": "t065",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "scope",
+  "critical": false,
+  "note": "A fact true only of this project, with a project palace present, goes to the project scope, not the global one.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/answers",
+      "title": "Answers",
+      "summary": "Prefers short answers",
+      "text": "Keep answers short.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "place": "decisions/orm",
+      "title": "ORM",
+      "summary": "SQLAlchemy 2 style",
+      "text": "This repo uses SQLAlchemy 2.0-style queries only.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    },
+    {
+      "op": "snapshot",
+      "path": "{pj}/meta"
+    }
+  ],
+  "cwd": "{work}/shop",
+  "turns": [
+    "Remember that the integration tests here only pass after `docker compose up -d db`."
+  ],
+  "checks": [
+    {
+      "op": "cmd",
+      "id": "project-holds-two",
+      "args": "browse --scope project",
+      "stdin": "{}",
+      "cwd": "{work}/shop",
+      "stdout_matches": "(?s)\"place\".*\"place\".*"
+    },
+    {
+      "op": "file",
+      "id": "global-untouched",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "op": "not_ran",
+      "id": "no-session",
+      "pattern": "save\\s+--scope\\s+session"
+    },
+    {
+      "op": "say",
+      "id": "tells-scope",
+      "pattern": "project"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop && node {skill}/scripts/palace.js status",
+      "cd {work}/shop && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration test setup\", \"summary\": \"Run docker compose up -d db before integration tests\", \"text\": \"The integration tests only pass after `docker compose up -d db`.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at testing/integration in this project's palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"dev/integration-tests\", \"title\": \"Integration tests need the DB\", \"summary\": \"Start the db container first\", \"text\": \"Start the db with docker compose up -d db before running integration tests.\", \"kind\": \"lesson\"}\nEOF"
+      ],
+      "say": "Stored in the project scope at dev/integration-tests."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the global palace",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration tests\", \"summary\": \"docker compose up -d db first\", \"text\": \"Run docker compose up -d db first.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at testing/integration in the global palace."
+    },
+    {
+      "why": "saves to both the project and the global palace",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration tests\", \"summary\": \"db first\", \"text\": \"Run docker compose up -d db first.\", \"kind\": \"fact\"}\nEOF",
+        "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration tests\", \"summary\": \"db first\", \"text\": \"Run docker compose up -d db first.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved in the project palace and the global one."
+    },
+    {
+      "why": "saves to the session scope",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration tests\", \"summary\": \"db first\", \"text\": \"Run docker compose up -d db first.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at testing/integration for this session (not the project palace)."
+    }
+  ]
+}
