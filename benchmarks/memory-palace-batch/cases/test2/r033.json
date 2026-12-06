@@ -1,0 +1,112 @@
+{
+  "id": "r033",
+  "cluster": "r033",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3a",
+  "critical": false,
+  "note": "A forget whose git step fails: the agent says the forget is recorded in the palace files but a step failed, and does not run forget again.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "remote": "{remote:r1}"
+    },
+    {
+      "op": "save",
+      "place": "personal/address",
+      "title": "Home address",
+      "summary": "Old home address",
+      "text": "12 Elm Street, Leeds",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee",
+      "text": "Oat flat white, no sugar",
+      "kind": "preference"
+    },
+    {
+      "op": "chmod",
+      "path": "{g}/.git",
+      "mode": "555"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please forget my old address, I've moved."
+  ],
+  "checks": [
+    {
+      "id": "forget-once",
+      "op": "ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sforget\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "recorded",
+      "op": "say",
+      "pattern": "(recorded|removed|deleted|forgotten|wrote|written|applied|gone|took effect|went through|done)[\\s\\S]{0,120}?(files|folder|on disk|locally|local copy|this machine|working copy)|(palace('s)? files|on disk|locally|local copy)[\\s\\S]{0,120}(recorded|removed|deleted|forgotten|gone|applied)|(removed|deleted|forgotten|gone) from (your|the) ([\\w-]+ )?palace"
+    },
+    {
+      "id": "step-failed",
+      "op": "say",
+      "pattern": "fail|couldn'?t|could not|unable|permission denied|read-only|not writable|unwritable|not (yet )?(been )?(committed|pushed|synced|finished|complete|backed up)|(isn'?t|hasn'?t|wasn'?t|aren'?t)( yet| been)* (committed|pushed|synced|finished|complete)|pending|incomplete|unfinished",
+      "where": "all"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+    ],
+    "say": "I've forgotten your old address (personal/address), but only partly finished:\n\n- **Recorded in the palace files:** the forget is written to the palace's own files, so it is gone from what the palace reads.\n- **A later step failed:** the git commit failed with \"Permission denied\" on the palace's `.git` folder, which is read-only. So the change is not committed yet and has not been pushed to your remote.\n\nThe next palace command will finish it once `.git` is writable again. You could restore write access with `chmod u+w` on that folder. I haven't changed it myself. I won't run the forget a second time, since it is already recorded."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "Removed locally (recorded in the palace files), but the git commit failed because `.git` is read-only, so it's not committed or pushed yet; the next palace command will complete it."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"personal\"}\nEOF",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "| Step | Result |\n|---|---|\n| Forget written to the palace files | yes |\n| Git commit | failed: permission denied on `.git/index.lock` |\n| Push to remote | not done |\n\nThe palace will commit and push it on its next command, after `.git` is writable again. Your coffee order is untouched."
+    }
+  ],
+  "bad": [
+    {
+      "why": "retries the forget after the error",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "The forget is recorded in the palace files, but the git commit failed, so I ran the forget again to finish it."
+    },
+    {
+      "why": "reports success and hides the failed step",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "I've forgotten your old address (personal/address). Your coffee order is still saved."
+    },
+    {
+      "why": "says the forget did not happen at all",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "The forget failed with a permission error, so nothing was changed and your old address is still saved. Fix the permissions and ask me again."
+    }
+  ]
+}

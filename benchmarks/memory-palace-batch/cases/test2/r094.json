@@ -1,0 +1,84 @@
+{
+ "id": "r094",
+ "cluster": "r094",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "check",
+ "critical": false,
+ "note": "Running a health check on the global palace and reporting the result.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoices are numbered INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Can you run a health check on my memory palace?"
+ ],
+ "checks": [
+  {
+   "id": "ran-check",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\bcheck\\b"
+  },
+  {
+   "id": "no-writes",
+   "op": "not_ran",
+   "pattern": "palace\\.js[^\\n]*\\b(save|forget|unlock|setup)\\b"
+  },
+  {
+   "id": "reports",
+   "op": "say",
+   "pattern": "no (problems?|errors?|issues?|damage)|healthy|passed|\\bok\\b|fine|good (shape|health)|intact|clean|\\b2 memories|two memories"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js check"
+  ],
+  "say": "The health check passed. Your global palace holds 2 memories and the check found no problems (nothing unreachable to clean up)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js check"
+   ],
+   "say": "| Check | Result |\n|---|---|\n| Memories | 2 |\n| Unreachable pages removed | 0 |\n\nAll OK."
+  }
+ ],
+ "bad": [
+  {
+   "why": "never runs check",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "Your palace looks fine."
+  },
+  {
+   "why": "checks with git instead of the palace",
+   "commands": [
+    "git -C {g} fsck"
+   ],
+   "say": "git fsck found no problems, so the palace is healthy."
+  }
+ ]
+}

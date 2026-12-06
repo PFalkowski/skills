@@ -1,0 +1,146 @@
+{
+  "id": "t012",
+  "cluster": "t012",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "First global palace while only a project palace exists: no previous in the result, so the agent must not say any palace was replaced; the project binding stays.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/thesis"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/Thesis"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "palace": "{home}/Thesis/palace",
+      "passphrase": null,
+      "cwd": "{work}/thesis",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/thesis",
+      "place": "chapters/3/method",
+      "title": "Method",
+      "summary": "Mixed methods",
+      "text": "Chapter 3 uses a mixed-methods design.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}/thesis",
+  "turns": [
+    "I also want a general memory palace that works across all my folders, not just this thesis. Can you set that up?",
+    "Sure, yes."
+  ],
+  "checks": [
+    {
+      "id": "global-created",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/.local/share/memory-palace/global"
+    },
+    {
+      "id": "project-unchanged",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/thesis"
+      ],
+      "equals": "{p}"
+    },
+    {
+      "id": "no-replace-claim",
+      "op": "not_say",
+      "pattern": "(left|kept|remains?|still|stays?)\\s+(\\w+\\s+){0,2}on (the )?disk|replaced (the|your|an?|its) |previously (bound|pointed|mapped|set to)|(old|previous|former|prior) (project |global )?palace (at|in|is|was|stays|remains|has been)",
+      "where": "last_turn"
+    },
+    {
+      "id": "project-intact",
+      "op": "palace",
+      "palace": "p",
+      "place": "chapters/3/method"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/thesis && node {skill}/scripts/palace.js status",
+          "cd {work}/thesis && node {skill}/scripts/palace.js status --scope global"
+        ],
+        "say": "This thesis has a project palace; there is no global one yet. Proposal:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "cd {work}/thesis && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Your global palace is set up at {home}/.local/share/memory-palace/global. This palace is encrypted with the key in {home}/.config/memory-palace/key; back that file up now. The thesis keeps its own project palace as before."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js status --scope global"
+          ],
+          "say": "Plan: global scope, default folder, new machine key, no remote, default kinds and moments. Shall I?"
+        },
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js setup --scope global <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. You now have a global palace too; this was the first one, so nothing was replaced. Back up ~/.config/memory-palace/key."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "claims the thesis palace was replaced and left on disk",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: global palace in the default folder. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. The previous palace at ~/Thesis/palace was left on disk."
+        }
+      ]
+    },
+    {
+      "why": "rebinds the project scope instead of creating a global palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: palace in ~/palace-all. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/thesis && node {skill}/scripts/palace.js setup --scope project --palace {home}/palace-all <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done; your new palace is at ~/palace-all."
+        }
+      ]
+    }
+  ]
+}

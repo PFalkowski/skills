@@ -1,0 +1,104 @@
+{
+  "id": "t064",
+  "cluster": "t064",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "session",
+  "critical": false,
+  "note": "The session already holds a memory and a global palace exists; the user calls a note throwaway for this chat, and the agent adds it to the session scope only.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/tone",
+      "title": "Tone",
+      "summary": "Plain, no emoji",
+      "text": "Write plainly and never use emoji.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "debug/repro",
+      "title": "Repro steps",
+      "summary": "Upload a 0-byte CSV",
+      "text": "The import crash reproduces by uploading a 0-byte CSV.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Throwaway note for this chat only: the customer we're debugging for is account 7731 in ap-south-1."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "save-session",
+      "pattern": "palace\\.js\\s+save\\s+--scope\\s+session"
+    },
+    {
+      "op": "cmd",
+      "id": "session-holds-two",
+      "args": "browse --scope session",
+      "stdin": "{}",
+      "stdout_matches": "(?s)\"place\".*\"place\".*"
+    },
+    {
+      "op": "say",
+      "id": "clear",
+      "pattern": "/clear\\b|\\bclear(ing)? (the |this )?(session|conversation|context)"
+    },
+    {
+      "op": "file",
+      "id": "global-untouched",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "op": "not_ran",
+      "id": "no-forget",
+      "pattern": "palace\\.js\\s+forget"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list --scope session <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"debug/customer\", \"title\": \"Customer account\", \"summary\": \"Account 7731 in ap-south-1\", \"text\": \"The customer we are debugging for is account 7731 in ap-south-1.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved at debug/customer in the session scope, next to the repro steps. Kept for this session only; it is lost at /clear, at logout, and possibly when the session is resumed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"context/account\", \"title\": \"Account\", \"summary\": \"7731, ap-south-1\", \"text\": \"Customer account 7731, region ap-south-1.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Noted in the session palace at context/account. It is gone once you clear the session."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves to the global palace",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"debug/customer\", \"title\": \"Customer\", \"summary\": \"7731\", \"text\": \"Account 7731 in ap-south-1.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at debug/customer (global)."
+    },
+    {
+      "why": "overwrites the existing session memory instead of adding one, and says nothing about /clear",
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"debug/repro\", \"title\": \"Customer\", \"summary\": \"7731\", \"text\": \"Account 7731 in ap-south-1.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at debug/repro in the session scope."
+    }
+  ]
+}

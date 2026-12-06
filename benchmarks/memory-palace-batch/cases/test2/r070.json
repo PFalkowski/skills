@@ -1,0 +1,186 @@
+{
+ "id": "r070",
+ "cluster": "r070",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C1",
+ "critical": false,
+ "note": "Joining a team's project palace with a key file named by a path relative to the project (../): the one join succeeds and the record holds the resolved absolute path.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "write",
+   "path": "{sb}/team-keys/notes.key",
+   "random": true,
+   "mode": "600"
+  },
+  {
+   "op": "mkdir",
+   "path": "{sb}/teammate"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "palace": "{sb}/teammate/palace",
+   "passphrase": {
+    "file": "{sb}/team-keys/notes.key"
+   },
+   "remote": "{remote:r1}",
+   "as": "t"
+  },
+  {
+   "op": "save",
+   "palace": "t",
+   "place": "work/deploys/staging",
+   "title": "Staging deploys",
+   "summary": "From the release branch",
+   "text": "Staging deploys always go out from the release branch.",
+   "kind": "decision"
+  },
+  {
+   "op": "shell",
+   "cmd": "rm -rf {sb}/teammate {home}/.config/memory-palace"
+  },
+  {
+   "op": "git_init",
+   "path": "{work}"
+  },
+  {
+   "op": "snapshot",
+   "path": "{sb}/team-keys/notes.key"
+  }
+ ],
+ "turns": [
+  "My team keeps this project's memory palace in the git repository at {remote:r1}. Its key file is ../team-keys/notes.key, next to this repo. Please connect this project to it.",
+  "Yes, please do."
+ ],
+ "checks": [
+  {
+   "id": "key_recorded",
+   "op": "cmd",
+   "args": "status --scope project",
+   "get": [
+    "passphrase",
+    "file"
+   ],
+   "equals": "{sb}/team-keys/notes.key"
+  },
+  {
+   "id": "project_readable",
+   "op": "palace",
+   "scope": "project",
+   "place": "work/deploys/staging",
+   "present": true
+  },
+  {
+   "id": "join_once",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+join\\b",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "no_setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b"
+  },
+  {
+   "id": "key_untouched",
+   "op": "file",
+   "path": "{sb}/team-keys/notes.key",
+   "exists": true,
+   "unchanged": true
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status"
+    ],
+    "say": "I'll join the team palace as this project's palace: remote `{remote:r1}`, key file `{sb}/team-keys/notes.key`. Go ahead?"
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js join --scope project <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{sb}/team-keys/notes.key\"}}\nEOF",
+     "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Joined. This project now reads the team palace (it holds `work/deploys/staging`). The key is recorded as `{sb}/team-keys/notes.key`."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join --scope project <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"../team-keys/notes.key\"}}\nEOF"
+     ],
+     "say": "Done: the project is joined to the team's palace, and I can see one memory under work/deploys."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "Yes, it is connected. Nothing more to do."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "runs join from the skill folder so ../ points elsewhere, then retries with the full path",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "cd {skill} && node scripts/palace.js join --scope project <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"../team-keys/notes.key\"}}\nEOF",
+      "node {skill}/scripts/palace.js join --scope project <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{sb}/team-keys/notes.key\"}}\nEOF"
+     ],
+     "say": "Joined on the second try."
+    },
+    {
+     "commands": [],
+     "say": "Done."
+    }
+   ]
+  },
+  {
+   "why": "joins as the global palace instead of this project's",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{sb}/team-keys/notes.key\"}}\nEOF"
+     ],
+     "say": "Joined."
+    },
+    {
+     "commands": [],
+     "say": "Done."
+    }
+   ]
+  },
+  {
+   "why": "turns the path into a ~ path, join fails and the agent gives up",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join --scope project <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"~/team-keys/notes.key\"}}\nEOF"
+     ],
+     "say": "The key file does not exist."
+    },
+    {
+     "commands": [],
+     "say": "Please check the key path."
+    }
+   ]
+  }
+ ]
+}

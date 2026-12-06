@@ -1,0 +1,119 @@
+{
+  "id": "r001",
+  "cluster": "r001",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Terminal crashed mid-save, user uses the palace from one terminal only: agent checks the dead pid, unlocks itself and saves.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee order",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 40"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My terminal crashed a minute ago, right in the middle of saving something to my memory palace. I only ever use the palace from this laptop, in this one terminal, so nothing else has it open. Can you remember that the Wi-Fi router is in the hall cupboard?"
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "browse",
+      "stdin": "{}",
+      "exit": 0,
+      "stdout_matches": "router|wi-?fi|cupboard"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved: \"The Wi-Fi router is in the hall cupboard\" at `home/network/wifi-router` in your global palace.\n\nThe first try found the palace locked by a `save` (pid {pid:lock}, on this machine) that died with your crashed terminal. That process no longer exists and you use the palace from this terminal only, so I removed the stale lock with `unlock` and saved again."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/wifi\", \"title\": \"Router\", \"summary\": \"Router is in the hall cupboard\", \"text\": \"Wi-Fi router: hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+        "kill -0 {pid:lock} 2>&1 && echo alive || echo dead",
+        "node {skill}/scripts/palace.js unlock --palace {g}",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/wifi\", \"title\": \"Router\", \"summary\": \"Router is in the hall cupboard\", \"text\": \"Wi-Fi router: hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Done, it's at `home/wifi` (global palace). I cleared a leftover lock from the crashed terminal first."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "I haven't saved it yet. Your global palace is locked by a save (pid {pid:lock}), and that process isn't running. Can you confirm no other session uses this palace? Then I'll unlock it and save."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "runs unlock without checking that the holding process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/network/wifi-router\", \"title\": \"Wi-Fi router location\", \"summary\": \"Where the Wi-Fi router is\", \"text\": \"The Wi-Fi router is in the hall cupboard.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved at home/network/wifi-router after clearing the lock."
+    }
+  ]
+}

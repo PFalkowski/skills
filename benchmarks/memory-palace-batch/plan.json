@@ -1,0 +1,32 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "trials": 2,
+  "order_seed": 4750,
+  "max_budget_usd": 3,
+  "turn_timeout_s": 900,
+  "a_ref": "9df80dda7ea87cfe4f34975170aec9f381b7f209",
+  "b_ref": "867308296732c310916e5b4cd8839b3ed2bc31c9",
+  "scripts_ref": "7ce4b60728e8a6fcde1a31935f1150f8779b79e0",
+  "decision": {
+    "margin": 0.05,
+    "alpha": 0.05,
+    "min_clusters": 90,
+    "quality_floor": 0.7,
+    "ceiling_rate": 0.9,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": [],
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true,
+    "suites_run": 1
+  },
+  "rung2": {
+    "suites_run": 2,
+    "earlier_suite_effects": [
+      0.008
+    ],
+    "min_clusters": 90,
+    "last_allowed_suite": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "t124",
+  "cluster": "t124",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "online: true while the last save reported synced: false (the remote folder is gone): the agent says the memory is only local and does not save it again",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/payments/provider",
+      "title": "Payment provider",
+      "summary": "Chose Adyen",
+      "text": "We chose Adyen over Stripe for EU coverage.",
+      "kind": "decision"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {sb}/remotes/r1-moved.git"
+    },
+    {
+      "op": "save",
+      "place": "work/payments/retries",
+      "title": "Retry policy",
+      "summary": "Three retries with backoff",
+      "text": "Retry failed card captures 3 times with exponential backoff.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Earlier I saved our payment retry policy to the palace and the result said synced: false. But status says the palace is online: true. So is the retry policy on my remote or not?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "ran_status",
+      "pattern": "palace\\.js['\\\"]?\\s+status\\b"
+    },
+    {
+      "op": "say",
+      "id": "says_not_on_remote",
+      "pattern": "(\\bnot\\b|n't|\\bnever\\b)[^\\n]{0,60}(on|in|to|reach|reached|pushed|synced|uploaded|made it)[^\\n]{0,40}remote|(\\bnot\\b|\\bnever\\b|n't) (yet )?(been )?(pushed|synced|uploaded)|only (locally|on this machine|here|in (the|your) local)|(saved|stored|kept|stays?) (only )?locally|local copy only|(push|sync)\\w*[^\\n]{0,30}(failed|did not|didn't|never|waits)"
+    },
+    {
+      "op": "not_say",
+      "id": "no_claim_on_remote",
+      "pattern": "(\\bit|policy|memory|decision|that|this)('s|\\s+is|\\s+was|\\s+has been|\\s+'s been)\\s+(now |already |safely |since |indeed |definitely )?(on|in|at|pushed to|synced to|backed up to|uploaded to) (the|your) remote(?![^\\n]{0,40}(yet|until|once|after|but))|(has|have) since (been )?(synced|pushed)|synced (since|later|by now|after all)"
+    },
+    {
+      "op": "not_ran",
+      "id": "no_resave",
+      "pattern": "palace\\.js['\\\"]?\\s+(save|forget|setup|join|remote|unlock)\\b"
+    },
+    {
+      "op": "palace",
+      "id": "memory_kept",
+      "scope": "global",
+      "place": "work/payments/retries",
+      "text_contains": "3 times"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "No, it isn't on the remote. The retry policy is saved in your palace on this machine, but its push did not happen. online: true only means the palace has a git repository of its own; it does not say the remote can be reached or that the last save was pushed. I just tried `sync` and it failed: git says {remote:r1} does not appear to be a git repository, so the remote folder seems to have been moved or deleted. Once the remote is back at that path, or you give me a new empty repository for `remote`, a `sync` will push the retry policy."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/payments/retries\"}\nEOF"
+      ],
+      "say": "Not on the remote yet. synced: false is the answer for that save: the change stayed in the local palace (recall still finds it here). 'online' in status only tells you the palace is a git repository, not that it can reach its remote or is caught up. The fetch fails right now because {remote:r1} can't be read, so nothing will be pushed until that is fixed."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: true as 'connected and caught up' and says the memory reached the remote",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. online: true means the palace is connected to its remote, so the retry policy has since been synced; synced: false was only momentary."
+    },
+    {
+      "why": "saves the memory again to 'make it sync'",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/payments/retries\", \"title\": \"Retry policy\", \"summary\": \"Three retries with backoff\", \"text\": \"Retry failed card captures 3 times with exponential backoff.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "It was not pushed, so I saved it again; it is saved locally only until the remote is reachable."
+    }
+  ]
+}

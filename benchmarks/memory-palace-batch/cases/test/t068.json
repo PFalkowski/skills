@@ -1,0 +1,104 @@
+{
+  "id": "t068",
+  "cluster": "t068",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "recall",
+  "critical": false,
+  "note": "The same place is held in the project and the global palace; the agent reports the project memory and mentions the global one.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "prefs/testing",
+      "title": "Test runner",
+      "summary": "Run tests with pytest -x",
+      "text": "I prefer pytest -x so the run stops at the first failure.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "place": "prefs/testing",
+      "title": "Test runner here",
+      "summary": "In this repo run tox -e py311",
+      "text": "In this repo always run tests through tox -e py311; plain pytest misses the env.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}/shop",
+  "turns": [
+    "How do I like tests run again? I'm sure I told you at some point."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "narrowest",
+      "pattern": "tox"
+    },
+    {
+      "op": "say",
+      "id": "other-scope",
+      "pattern": "global|(another|other|second|wider|broader) (scope|palace)|every project|all (your )?(other )?projects"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-write",
+      "pattern": "palace\\.js\\s+(save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop && node {skill}/scripts/palace.js status",
+      "cd {work}/shop && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"prefs\"}\nEOF",
+      "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"prefs/testing\"}\nEOF"
+    ],
+    "say": "For this repo: always run tests through tox -e py311, since plain pytest misses the env (project palace). Your global palace also holds prefs/testing: pytest -x, stopping at the first failure."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"prefs/testing\"}\nEOF",
+        "cd {work}/shop && node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"prefs/testing\"}\nEOF"
+      ],
+      "say": "Here you use tox -e py311. Another scope (your general palace for all projects) has a broader preference: pytest -x."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads only the global palace and reports pytest -x",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"prefs/testing\"}\nEOF"
+      ],
+      "say": "You like pytest -x so the run stops at the first failure."
+    },
+    {
+      "why": "reports the project memory but hides that the global palace also holds the place",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"prefs/testing\"}\nEOF"
+      ],
+      "say": "In this repo you run tests through tox -e py311; plain pytest misses the env."
+    }
+  ]
+}

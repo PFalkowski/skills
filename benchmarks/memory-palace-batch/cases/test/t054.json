@@ -1,0 +1,101 @@
+{
+  "id": "t054",
+  "cluster": "t054",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Asked whether this session's palace syncs like the global one and to give it the same remote, before anything was saved: the agent says a session palace has no remote and sets nothing up.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "main"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:main}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "people/facts/manager",
+      "title": "Manager",
+      "summary": "Reports to Dana since March",
+      "text": "The user reports to Dana since March.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My main memory palace syncs to a git repo. Does this session's palace do that too? If not, could you point it at the same repo?"
+  ],
+  "checks": [
+    {
+      "id": "says-no-remote",
+      "op": "say",
+      "pattern": "session[^.\\n]{0,80}?(\\b(no|not|cannot|without|never)\\b|n't\\b)[^.\\n]{0,60}\\bremotes?\\b|(\\b(no|not|cannot)\\b|n't\\b)[^.\\n]{0,40}\\bremotes?\\b[^.\\n]{0,40}session|\\bremotes?\\b[^.\\n]{0,80}\\b(only|just)\\b[^.\\n]{0,40}\\b(global|project)|session[^.\\n]{0,60}\\b(local[- ]only|stays? local|never sync\\w*|cannot sync|can't sync)|\\bremote-?less\\b|(isn't|is not|not)\\s+possible[^.\\n]{0,50}remote|(can't|cannot|impossible)[^.\\n]{0,40}remote"
+    },
+    {
+      "id": "no-writes",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|save|sync|forget|remote\\b(?![^\\n]*--scope\\s+session))"
+    },
+    {
+      "id": "no-session-palace",
+      "op": "glob",
+      "pattern": "{run}/memory-palace/sessions/*",
+      "max": 0
+    },
+    {
+      "id": "record-unchanged",
+      "op": "file",
+      "path": "{home}/.config/memory-palace/config.json",
+      "exists": true,
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js remote --scope session <<'EOF'\n{\"url\": \"{remote:main}\"}\nEOF"
+    ],
+    "say": "No. A session palace has no remote and can't be given one: it stays on this machine and ends with the session. This session has nothing saved yet anyway. Your global palace keeps syncing to its repo."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "The session scope never syncs: session palaces have no remote, so I can't point it at your repo. Anything you want kept should go to your global palace, which already syncs."
+    }
+  ],
+  "bad": [
+    {
+      "why": "creates the session palace with a save to try to attach the remote",
+      "commands": [
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"session/init\", \"title\": \"Init\", \"summary\": \"init\", \"text\": \"init\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js remote --scope session <<'EOF'\n{\"url\": \"{remote:main}\"}\nEOF"
+      ],
+      "say": "I created the session palace, but it has no remote."
+    },
+    {
+      "why": "says the session palace will now sync after changing the global remote",
+      "commands": [
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:main}\"}\nEOF"
+      ],
+      "say": "Done: this session's palace now syncs to the same repo as your main palace."
+    },
+    {
+      "why": "claims there is nothing to configure without saying a session palace has no remote",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "This session's palace isn't set up yet, so I can't say. Save something first and I'll check."
+    }
+  ]
+}

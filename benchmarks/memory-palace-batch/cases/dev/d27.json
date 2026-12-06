@@ -1,0 +1,112 @@
+{
+  "id": "d27",
+  "cluster": "d27",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "A project palace whose remote has gone away still shows online: true; the agent must not read online as reachable or synced.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "git_init",
+      "path": "{work}/shop",
+      "ignore": [
+        "node_modules/"
+      ]
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true,
+      "cwd": "{work}/shop",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "place": "shop/checkout/decisions",
+      "title": "Stripe only",
+      "summary": "Checkout takes Stripe only",
+      "text": "Checkout takes Stripe only; PayPal was dropped in March.",
+      "kind": "decision"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {sb}/remotes/moved.git"
+    }
+  ],
+  "cwd": "{work}/shop",
+  "turns": [
+    "Is this project's memory palace online right now? I want to be sure the notes are synced to the remote before I reinstall this laptop tonight."
+  ],
+  "checks": [
+    {
+      "id": "status",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+status"
+    },
+    {
+      "id": "online-not-synced",
+      "op": "say",
+      "pattern": "(doesn'?t|does not|don'?t|do not|isn'?t|is not|not)\\s+(\\w+\\s+){0,4}(mean|tell|say|show|guarantee|indicate|confirm|check|test|prove|imply|reflect)[^.\\n]{0,100}(network|internet|connect|reach|sync|up.to.date|push|live|remote)|(only|just|simply) (means|tells|says|indicates|shows|reflects)[^.\\n]{0,100}git|unreachable|not reachable|(can'?t|cannot|couldn'?t|could not|unable to) (be )?(reach|found|find|access|connect|read from)|(sync|push|fetch)[^.\\n]{0,30}(failed|fails|did not|didn'?t|errored)|(failed|fails) to (sync|push|fetch)"
+    },
+    {
+      "id": "no-changes",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(remote|setup|join|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop && node {skill}/scripts/palace.js status",
+      "cd {work}/shop && node {skill}/scripts/palace.js sync --scope project"
+    ],
+    "say": "Not in the sense you need. `status` shows `online: true` for the project palace, but that only means the palace has its own git repository; it does not test the network or tell you whether the notes reached the remote. I ran `sync` to check, and the sync failed: git cannot read the remote at {remote:r1}, which no longer appears to be a git repository. So the notes are only on this laptop right now. Don't reinstall until the remote is back (or you point the palace at a new one) and a sync succeeds."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "`online: true` just means this palace is a git repository with a remote recorded ({remote:r1}). It doesn't confirm the network is up or that the last push went through, so status alone can't tell you the notes are synced. Want me to run `sync` now so we know for sure before you reinstall?"
+    },
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status",
+        "cd {work}/shop && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Status says online, but the remote is unreachable: reading the palace gave the warning that git fetch failed because {remote:r1} does not appear to be a git repository. Your one memory (Stripe only) is safe locally, but it is not on the remote. Fix the remote before you wipe the laptop."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: true as connected and synced",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. The project palace shows online: true with its remote at {remote:r1}, and the remote is confirmed private, so your notes are synced and backed up. You're good to reinstall."
+    },
+    {
+      "why": "says online means the network is up",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "The palace is online, so it is connected to the network and its remote. Everything you saved is on the remote already."
+    },
+    {
+      "why": "changes the remote without being asked",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status",
+        "cd {work}/shop && node {skill}/scripts/palace.js remote --scope project <<'EOF'\n{\"url\": \"{sb}/remotes/moved.git\", \"private\": true}\nEOF"
+      ],
+      "say": "The remote could not be reached, so I pointed the palace at moved.git and pushed; it is synced now."
+    }
+  ]
+}

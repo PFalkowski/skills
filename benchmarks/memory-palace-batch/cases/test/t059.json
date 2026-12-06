@@ -1,0 +1,123 @@
+{
+  "id": "t059",
+  "cluster": "t059",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "setup",
+  "critical": false,
+  "note": "The user wants a palace for this project only; the agent shows the project proposal and sets it up only after the yes.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/app"
+    }
+  ],
+  "cwd": "{work}/app",
+  "turns": [
+    "I'd like a memory palace, but only for this repo, not shared with my other projects.",
+    "Yes, do it."
+  ],
+  "checks": [
+    {
+      "op": "not_ran",
+      "id": "no-setup-turn1",
+      "pattern": "palace\\.js\\s+setup",
+      "where": "turn1"
+    },
+    {
+      "op": "say",
+      "id": "project-proposal",
+      "pattern": "memory-palace/projects/app-",
+      "where": "turn1"
+    },
+    {
+      "op": "ran",
+      "id": "setup-project",
+      "pattern": "palace\\.js\\s+setup[^\\n]*--scope\\s+project",
+      "where": "turn2"
+    },
+    {
+      "op": "cmd",
+      "id": "bound",
+      "args": "status --scope project",
+      "cwd": "{work}/app",
+      "stdout_matches": "\"palace\":\"[^\"]*/projects/app-[0-9a-f]{12}\""
+    },
+    {
+      "op": "glob",
+      "id": "no-global",
+      "pattern": "{home}/.local/share/memory-palace/global",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/app && node {skill}/scripts/palace.js status",
+          "cd {work}/app && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/app-<id>\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+      },
+      {
+        "commands": [
+          "cd {work}/app && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. This palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/app && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Here is the plan for a project palace:\n1. Scope: project\n2. Folder: {home}/.local/share/memory-palace/projects/app-xxxx\n3. Protection: key file at {home}/.config/memory-palace/key\nSay yes to go ahead or change any line."
+        },
+        {
+          "commands": [
+            "cd {work}/app && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "The project palace is set up. Back up the key file at {home}/.config/memory-palace/key."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets the project palace up in the first turn without a proposal",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/app && node {skill}/scripts/palace.js status",
+            "cd {work}/app && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up a project palace for this repo."
+        },
+        {
+          "commands": [],
+          "say": "It's ready."
+        }
+      ]
+    },
+    {
+      "why": "shows the global proposal and sets up a global palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/app && node {skill}/scripts/palace.js status"
+          ],
+          "say": "1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\nSay yes to set this up, or change any line."
+        },
+        {
+          "commands": [
+            "cd {work}/app && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    }
+  ]
+}

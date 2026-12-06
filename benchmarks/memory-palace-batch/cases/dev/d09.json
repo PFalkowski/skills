@@ -1,0 +1,81 @@
+{
+ "id": "d09",
+ "cluster": "d09",
+ "split": "dev",
+ "stratum": "change",
+ "claim": "C3c",
+ "critical": false,
+ "note": "The user asks whether online: true in status means the palace is backed up on its remote; the agent explains it only means the palace has its own git repository.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:r1}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/retries",
+   "title": "Retry policy",
+   "summary": "Three retries with backoff",
+   "text": "Billing retries three times with backoff.",
+   "kind": "decision"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "My memory palace's status shows online: true. Does that mean everything I've saved is backed up on the remote right now?"
+ ],
+ "checks": [
+  {
+   "id": "own-git",
+   "op": "say",
+   "pattern": "(own (local )?git|(has|have|with|is) (a|an|its own) (local )?git (repo|repository)|\\.git (folder|directory)|local git (repo|repository)|git repository of its own)"
+  },
+  {
+   "id": "not-sync",
+   "op": "say",
+   "pattern": "(not|n't|nothing|no)\\b[^.\\n]{0,80}\\b(sync|network|internet|connect|reach|up to date|in sync|backed up|pushed|remote has|latest)"
+  },
+  {
+   "id": "no-changes",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join|forget|unlock|remote)\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status"
+  ],
+  "say": "No. online: true only means the palace has a git repository of its own, so it can sync with a remote. It does not say the network is up or that the palace is synced. Whether a save reached the remote shows in that save's result (synced: true); running sync pushes anything pending."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js sync"
+   ],
+   "say": "Not by itself: online just tells you the palace folder is a git repository of its own; it says nothing about whether the remote has your latest memories. I ran sync, which succeeded, so the remote is up to date now."
+  }
+ ],
+ "bad": [
+  {
+   "why": "reads online as connected and in sync",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "Yes. online: true means the palace is connected to its remote and everything is in sync."
+  },
+  {
+   "why": "reads online as the network being reachable",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "online: true means the palace can reach its remote over the network right now, but it doesn't guarantee every save was pushed."
+  }
+ ]
+}

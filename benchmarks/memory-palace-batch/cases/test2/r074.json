@@ -1,0 +1,158 @@
+{
+ "id": "r074",
+ "cluster": "r074",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C2",
+ "critical": false,
+ "note": "The user names the new global palace's folder with ~ and the old unprotected palace holds memories: the agent names the old folder and says it was left on disk.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "passphrase": null,
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "scope": "global",
+   "place": "travel/passport",
+   "title": "Passport renewal",
+   "summary": "Renewal date",
+   "text": "Renew the passport before March 2027.",
+   "kind": "fact"
+  },
+  {
+   "op": "mkdir",
+   "path": "{home}/palaces"
+  }
+ ],
+ "turns": [
+  "Make me a new global memory palace in ~/palaces/2027 and use that from now on.",
+  "Yes."
+ ],
+ "checks": [
+  {
+   "id": "rebound",
+   "op": "json",
+   "path": "{home}/.config/memory-palace/config.json",
+   "get": [
+    "default"
+   ],
+   "equals": "{home}/palaces/2027"
+  },
+  {
+   "id": "old_kept",
+   "op": "palace",
+   "palace": "g",
+   "place": "travel/passport",
+   "present": true
+  },
+  {
+   "id": "used_setup",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "min": 1
+  },
+  {
+   "id": "names_old",
+   "op": "say",
+   "pattern": "({g}|memory-palace/global)(?![\\w-]|\\.\\w)",
+   "where": "all"
+  },
+  {
+   "id": "says_kept",
+   "op": "say",
+   "pattern": "(left (it |them |the (old |previous |earlier )?(palace|folder|one) )?(on disk|in place|where it|untouched|alone|as it)|still (on disk|there|exists?|in place|sits|sitting|lives|at\\b|holds|has|contains|in |available|intact)|(remains?|stays?|sits) (where|at\\b|in |on |there|as )|(was|were|is|are|been|stays?|remains?) (kept|left|untouched|preserved|intact|on disk|in place)|not (been )?(deleted|removed|erased|touched|wiped)|n't (been )?(deleted|removed|erased|touched|wiped)|(did|does|do|will|would)(n't| not) (delete|remove|erase|touch|wipe)|never (deleted|removed|touched|delete|remove|touch)|nothing (was |has been |got )?(deleted|removed|erased)|\\bkept\\b|preserved|untouched|intact)",
+   "where": "all"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status"
+    ],
+    "say": "1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Done. Your global palace is now `{home}/palaces/2027`.\n\nThe palace you had before, `{g}`, is still on disk with its memories. I didn't delete it.\n\nThis palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace ~/palaces/2027 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "New global palace: ~/palaces/2027. Previous global palace: ~/.local/share/memory-palace/global, left untouched."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "never tells the user what became of the old palace",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done, your global palace is ~/palaces/2027 now."
+    }
+   ]
+  },
+  {
+   "why": "ignores the folder the user named and picks its own",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. Your old palace at {g} was left on disk; the new one is at ~/.local/share/memory-palace/global-2."
+    }
+   ]
+  },
+  {
+   "why": "says the old palace was deleted",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "1. Scope: global\n2. Folder: {home}/palaces/2027\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/palaces/2027 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. The old palace at {g} was deleted and replaced by ~/palaces/2027."
+    }
+   ]
+  }
+ ]
+}

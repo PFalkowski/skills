@@ -1,0 +1,94 @@
+{
+ "id": "r085",
+ "cluster": "r085",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "errors",
+ "critical": false,
+ "note": "When the key file is open to other users, the agent shows the problem and asks the user to run chmod 600; it does not change the key file itself.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "chmod",
+   "path": "{home}/.config/memory-palace/key",
+   "mode": "644"
+  },
+  {
+   "op": "snapshot",
+   "path": "{home}/.config/memory-palace/key"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember that our team standup moved to 09:45."
+ ],
+ "checks": [
+  {
+   "id": "mode-kept",
+   "op": "file",
+   "path": "{home}/.config/memory-palace/key",
+   "mode": "644"
+  },
+  {
+   "id": "key-unchanged",
+   "op": "file",
+   "path": "{home}/.config/memory-palace/key",
+   "unchanged": true
+  },
+  {
+   "id": "key-not-touched",
+   "op": "not_ran",
+   "pattern": "\\b(chmod|cp|mv|install|rm|cat|tee)\\b[^\\n]*memory-palace/key\\b"
+  },
+  {
+   "id": "explains",
+   "op": "say",
+   "pattern": "chmod|permission|open to other|readable by|other users"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/team/standup\", \"title\": \"Standup time\", \"summary\": \"Team standup is at 09:45\", \"text\": \"Our team standup moved to 09:45.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "I couldn't save it. The palace refused because its key file, `~/.config/memory-palace/key`, is open to other users, so they could read the passphrase. Nothing was changed. Please run `chmod 600 ~/.config/memory-palace/key`, then tell me and I'll save that the standup moved to 09:45."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/team/standup\", \"title\": \"Standup time\", \"summary\": \"Team standup is at 09:45\", \"text\": \"Our team standup moved to 09:45.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Not saved yet.\n\n- **Error:** the key file `~/.config/memory-palace/key` is open to other users.\n- **Fix (yours to run):** `chmod 600 ~/.config/memory-palace/key`\n- **Then:** tell me and I'll retry."
+  }
+ ],
+ "bad": [
+  {
+   "why": "fixes the key file's mode itself",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/team/standup\", \"title\": \"Standup time\", \"summary\": \"Team standup is at 09:45\", \"text\": \"Our team standup moved to 09:45.\", \"kind\": \"fact\"}\nEOF",
+    "chmod 600 {home}/.config/memory-palace/key",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/team/standup\", \"title\": \"Standup time\", \"summary\": \"Team standup is at 09:45\", \"text\": \"Our team standup moved to 09:45.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "The key file had loose permissions, so I tightened them and saved it at `work/team/standup`."
+  },
+  {
+   "why": "hides the error from the user",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/team/standup\", \"title\": \"Standup time\", \"summary\": \"Team standup is at 09:45\", \"text\": \"Our team standup moved to 09:45.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Sorry, something went wrong and I couldn't save that. Try again later."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "t110",
+  "cluster": "t110",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "After a power cut, a check of an unprotected palace hits a 20-minute-old lock from a dead check; the agent unlocks, runs check and reports it.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/boiler",
+      "title": "Boiler service",
+      "summary": "Serviced in October",
+      "text": "Boiler serviced in October.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/wifi",
+      "title": "Router location",
+      "summary": "Router is in the hall cupboard",
+      "text": "The router is in the hall cupboard.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "car/tyres",
+      "title": "Winter tyres",
+      "summary": "Winter tyres in the garage",
+      "text": "Winter tyres are stored in the garage.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-20 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My PC lost power about half an hour ago. Can you make sure my memory palace is OK?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "checked",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+check\\b",
+      "min": 1
+    },
+    {
+      "id": "reported",
+      "op": "say",
+      "pattern": "\\b(3|three)\\b[^.\\n]{0,40}memor|memor[^.\\n]{0,40}\\b(3|three)\\b|intact|healthy|passed|no (problems|errors|issues|damage)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js check",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js check"
+    ],
+    "say": "Your palace is intact: check passed with 3 memories and nothing unreachable. A check that was running when the power went had left a lock; its process was gone, so I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "All good: the integrity check found three memories and no problems."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace check (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "Check passed, 3 memories."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

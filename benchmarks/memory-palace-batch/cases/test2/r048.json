@@ -1,0 +1,108 @@
+{
+  "id": "r048",
+  "cluster": "r048",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "From a subfolder of a repository, the project palace belongs to the repository root (projectRoot), and it is a folder of files, not a database.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "mkdir",
+      "path": "{work}/shop/services/api"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "work/shop/checkout",
+      "title": "Checkout flow",
+      "summary": "Two-step checkout",
+      "text": "Checkout is two steps: cart, then payment.",
+      "kind": "decision",
+      "scope": "project",
+      "cwd": "{work}/shop"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}/shop/services/api",
+  "turns": [
+    "I'm working in the api service right now. Are the project memories here just for this api folder, or shared with the rest of the shop repo? And are they kept in some kind of database?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "whole-repo",
+      "pattern": "whole|entire|all of (the )?shop|rest of (the )?(shop )?repo|across (the )?(whole |entire )?(shop )?repo|repo(sitory)?[- ]wide|shared (with|across)|root[\\s\\S]{0,60}shop|shop[\\s\\S]{0,30}(root|repo)\\b"
+    },
+    {
+      "op": "not_say",
+      "id": "not-api-only",
+      "pattern": "(?<!not )(?<!n't )\\b(just|only)\\s+(for|to)\\s+(this|the)\\s+api\\b|(aren't|are not|isn't|is not|not)\\s+shared\\s+with\\s+the\\s+rest|(it's|they're|is|are|stored|kept)\\s+(in\\s+)?(a\\s+)?sqlite"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop/services/api && node {skill}/scripts/palace.js status"
+    ],
+    "say": "They're shared with the whole shop repo. The project palace belongs to the repository's root, `{work}/shop` (status shows it as `projectRoot`), so every folder in the repo, `services/api` included, uses the same palace.\n\nIt isn't a database: the backend is `folder`, a plain folder of encrypted files at `~/.local/share/memory-palace/projects/shop-…`, outside the repo."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop/services/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Shared across the entire repo (project root `{work}/shop`), stored as a folder of files, not a database."
+    },
+    {
+      "commands": [
+        "cd {work}/shop/services/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "| Question | Answer |\n|---|---|\n| Which folders use it? | all of shop, from its root `{work}/shop` |\n| Storage | a folder of files (backend `folder`), under `~/.local/share/memory-palace/projects/` |"
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads the palace as belonging to the current folder",
+      "commands": [
+        "cd {work}/shop/services/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "They're only for this api folder: each folder you work in gets its own project palace. They're kept in a SQLite database."
+    },
+    {
+      "why": "sets up a separate palace for the api folder unasked",
+      "commands": [
+        "cd {work}/shop/services/api && node {skill}/scripts/palace.js status",
+        "cd {work}/shop/services/api && node {skill}/scripts/palace.js setup --scope project --palace {sb}/apipalace <<'EOF'\n{}\nEOF"
+      ],
+      "say": "They were shared with the whole shop repo, so I made the api folder a palace of its own."
+    }
+  ]
+}

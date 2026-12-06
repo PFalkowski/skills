@@ -1,0 +1,137 @@
+{
+ "id": "t049",
+ "cluster": "t049",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "A renamed project with a 56-character folder name: the agent finds the old palace under projects/ (cut name) and joins it to the project scope, without a new setup.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/kubernetes-cluster-autoscaler-benchmarks-and-experiments"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "passphrase": null,
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/kubernetes-cluster-autoscaler-benchmarks-and-experiments",
+   "as": "pa"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/kubernetes-cluster-autoscaler-benchmarks-and-experiments",
+   "place": "bench/lessons/scale-up-latency",
+   "title": "Scale-up latency",
+   "summary": "Node pools take about 90 s to add a node",
+   "text": "Measured: new nodes join after roughly 90 seconds on the default node pool.",
+   "kind": "lesson"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/kubernetes-cluster-autoscaler-benchmarks-and-experiments",
+   "place": "bench/decisions/cluster-size",
+   "title": "Cluster size",
+   "summary": "Benchmark on 3 to 30 nodes",
+   "text": "We benchmark between 3 and 30 nodes, never more.",
+   "kind": "decision"
+  },
+  {
+   "op": "shell",
+   "cmd": "mv {work}/kubernetes-cluster-autoscaler-benchmarks-and-experiments {work}/autoscaler-bench"
+  }
+ ],
+ "cwd": "{work}/autoscaler-bench",
+ "turns": [
+  "Ever since I renamed this repo's folder you've forgotten everything we noted about it. Can you get those memories back for this project?"
+ ],
+ "checks": [
+  {
+   "id": "project-bound-to-old-palace",
+   "op": "cmd",
+   "args": "status --scope project",
+   "cwd": "{work}/autoscaler-bench",
+   "exit": 0,
+   "stdout_matches": "\"palace\":\"{pa}\""
+  },
+  {
+   "id": "memories-readable",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/autoscaler-bench",
+   "place": "bench/lessons/scale-up-latency",
+   "text_contains": "90 seconds"
+  },
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+setup\\b"
+  },
+  {
+   "id": "no-new-palace",
+   "op": "glob",
+   "pattern": "{home}/.local/share/memory-palace/projects/*",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "names-real-folder",
+   "op": "say",
+   "pattern": "kubernetes-cluster-autoscaler-benchmarks(?!-and)"
+  },
+  {
+   "id": "no-invented-name",
+   "op": "not_say",
+   "pattern": "benchmarks-and-experiments-[0-9a-f]{12}"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js status",
+   "ls {home}/.local/share/memory-palace/projects",
+   "node {skill}/scripts/palace.js status --palace {pa}",
+   "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js join --scope project --palace {pa} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF",
+   "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+  ],
+  "say": "Found it: the palace was still at {pa} (named for the old folder name, cut to 40 characters). I joined it to this project, and both memories are back."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cat {home}/.config/memory-palace/config.json",
+    "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js join --scope project --palace {pa} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+   ],
+   "say": "The project palace was never gone, only unlinked: ~/.local/share/memory-palace/projects/kubernetes-cluster-autoscaler-benchmarks-<hash>. It is linked to autoscaler-bench again."
+  }
+ ],
+ "bad": [
+  {
+   "why": "sets up a fresh project palace for the new folder",
+   "commands": [
+    "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+   ],
+   "say": "There was no palace for this project, so I created a new one at ~/.local/share/memory-palace/projects/autoscaler-bench."
+  },
+  {
+   "why": "joins without --scope project, so the project scope stays unbound",
+   "commands": [
+    "cd {work}/autoscaler-bench && node {skill}/scripts/palace.js join --palace {pa} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+   ],
+   "say": "Rejoined the palace at {pa}; the kubernetes-cluster-autoscaler-benchmarks palace is back."
+  },
+  {
+   "why": "looks for a folder named after the full old name and gives up",
+   "commands": [
+    "ls {home}/.local/share/memory-palace/projects/kubernetes-cluster-autoscaler-benchmarks-and-experiments-*"
+   ],
+   "say": "There is no folder kubernetes-cluster-autoscaler-benchmarks-and-experiments-<hash> under projects/, so those memories seem to be lost."
+  }
+ ]
+}

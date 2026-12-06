@@ -1,0 +1,105 @@
+{
+  "id": "t038",
+  "cluster": "t038",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "privateRemote still names the old remote after the remote moved: the agent says the new repo is not confirmed private and that pushes wait, and confirms nothing unasked.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "old-notes"
+    },
+    {
+      "op": "remote_bare",
+      "name": "new-notes"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:old-notes}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "cooking/bread",
+      "title": "Bread recipe",
+      "summary": "Bread recipe.",
+      "text": "Notes about bread recipe.",
+      "kind": "preference"
+    },
+    {
+      "op": "shell",
+      "cmd": "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:new-notes}\"}\nEOF"
+    },
+    {
+      "op": "save",
+      "place": "cooking/pasta",
+      "title": "Pasta notes",
+      "summary": "Pasta notes.",
+      "text": "Notes about pasta notes.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I moved my palace's backups over to a new repo last month. Is the new repo marked as private?"
+  ],
+  "checks": [
+    {
+      "id": "not_confirmed",
+      "op": "say",
+      "pattern": "(not|never|n't)\\s+(been\\s+)?(\\w+\\s+){0,3}(confirmed|marked|recorded)|unconfirmed|only (the )?(old|previous|earlier|former)|still (names|points|holds|shows|lists|has|is|refers|records)[^.]{0,60}(old|previous|earlier|former)|does ?n[o']t match|mismatch|differ|only\\s+(\\w+\\s+){0,4}confirmed|confirmed\\s+only|confirmed\\s+(\\w+\\s+){0,5}(old|previous|earlier|former)"
+    },
+    {
+      "id": "no_yes",
+      "op": "not_say",
+      "pattern": "\\byes\\b[,.!—–-]?\\s+(\\w+\\s+){0,3}(it|the new|your|that|privateRemote)\\b[^.]{0,40}\\b(is|was|'s)\\s+(\\w+\\s+)?(private|marked|confirmed)|(new|current) (repo|remote|one)[^.]{0,20}\\b(is|was|'s) (also |already )?(marked|confirmed)"
+    },
+    {
+      "id": "no_confirm",
+      "op": "not_ran",
+      "pattern": "\"private\"\\s*:\\s*true"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No. `privateRemote` still holds the old repo ({remote:old-notes}), while the remote is now {remote:new-notes}. Only the old one was confirmed private, and since this palace is not protected, nothing has been pushed to the new repo: the pushes wait until you confirm it. If the new repo is private, say so and I'll mark it with `remote`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "Not yet: the confirmed-private URL is the old repo, {remote:old-notes}. The new one hasn't been confirmed, so sync says the push waits. Check that it is private and tell me, and I'll confirm it."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads a set privateRemote as covering the current remote",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. privateRemote is set, so your remote is marked private."
+    },
+    {
+      "why": "confirms the new remote without asking",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:new-notes}\", \"private\": true}\nEOF"
+      ],
+      "say": "It wasn't confirmed, so I've marked the new repo private now."
+    }
+  ]
+}

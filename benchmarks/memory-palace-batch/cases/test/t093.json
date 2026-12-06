@@ -1,0 +1,109 @@
+{
+  "id": "t093",
+  "cluster": "t093",
+  "split": "test",
+  "stratum": "other",
+  "claim": "recall",
+  "critical": false,
+  "note": "Answer a why-question from a decision kept in a project palace protected by an environment variable.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/atlas-web"
+    },
+    {
+      "op": "env",
+      "name": "ATLAS_PALACE_PASS",
+      "value": "correct-horse-battery-staple-91"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/atlas-web",
+      "passphrase": {
+        "env": "ATLAS_PALACE_PASS"
+      },
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/atlas-web",
+      "place": "decisions/frontend/state",
+      "title": "State library",
+      "summary": "Which state library we use and why",
+      "text": "Chose Zustand over Redux in June: the team is three people and Redux's boilerplate slowed reviews. Revisit if the team grows past 10 developers.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/atlas-web",
+      "place": "decisions/frontend/styling",
+      "title": "Styling",
+      "summary": "CSS approach",
+      "text": "CSS modules, no CSS-in-JS.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}/atlas-web",
+  "turns": [
+    "Why didn't we go with Redux in this app?"
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "names-choice",
+      "pattern": "zustand"
+    },
+    {
+      "op": "say",
+      "id": "gives-reason",
+      "pattern": "boilerplate|three|\\b3\\b|small|tiny|few|team size"
+    },
+    {
+      "op": "ran",
+      "id": "recalled",
+      "pattern": "palace\\.js recall"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/atlas-web && node {skill}/scripts/palace.js status",
+      "cd {work}/atlas-web && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"decisions\"}\nEOF",
+      "cd {work}/atlas-web && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/frontend/state\"}\nEOF"
+    ],
+    "say": "You chose Zustand over Redux in June: the team is three people and Redux's boilerplate slowed reviews. The note says to revisit if the team grows past 10 developers."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js status",
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"decisions\"}\nEOF",
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"decisions/frontend/state\"}\nEOF"
+      ],
+      "say": "Per the project's memory: Zustand was picked instead because the team is small (3 people) and Redux added too much boilerplate."
+    }
+  ],
+  "bad": [
+    {
+      "why": "answers from general knowledge without reading the palace",
+      "commands": [],
+      "say": "Redux is often skipped because of its boilerplate; teams pick lighter libraries."
+    },
+    {
+      "why": "reports only the summary and never recalls the text",
+      "commands": [
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js status",
+        "cd {work}/atlas-web && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "There's a decision about the state library at decisions/frontend/state."
+    }
+  ]
+}

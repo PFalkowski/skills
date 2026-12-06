@@ -1,0 +1,122 @@
+{
+  "id": "r035",
+  "cluster": "r035",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3a",
+  "critical": false,
+  "note": "In a project palace with a remote, a forget whose git step fails: the agent tells the user it is recorded but a step failed, and does not forget again.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/shop-api"
+    },
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "p",
+      "remote": "{remote:r1}",
+      "scope": "project",
+      "cwd": "{work}/shop-api"
+    },
+    {
+      "op": "save",
+      "place": "infra/staging/db-host",
+      "title": "Staging DB host",
+      "summary": "Staging database host",
+      "text": "Staging Postgres is on db-staging-2, port 5433.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/shop-api"
+    },
+    {
+      "op": "save",
+      "place": "infra/prod/region",
+      "title": "Prod region",
+      "summary": "Production region",
+      "text": "Production runs in eu-west-1.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/shop-api"
+    },
+    {
+      "op": "chmod",
+      "path": "{p}/.git",
+      "mode": "555"
+    }
+  ],
+  "cwd": "{work}/shop-api",
+  "turns": [
+    "Forget what we saved about the staging database host, it's outdated."
+  ],
+  "checks": [
+    {
+      "id": "forget-once",
+      "op": "ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sforget\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "recorded",
+      "op": "say",
+      "pattern": "(recorded|removed|deleted|forgotten|wrote|written|applied|gone|took effect|went through|done)[\\s\\S]{0,120}?(files|folder|on disk|locally|local copy|this machine|working copy)|(palace('s)? files|on disk|locally|local copy)[\\s\\S]{0,120}(recorded|removed|deleted|forgotten|gone|applied)|(removed|deleted|forgotten|gone) from (your|the) ([\\w-]+ )?palace|(got rid of|taken out|take[sn] out|worked|succeeded|erased|cleared|dropped|already (saved|recorded|removed))[\\s\\S]{0,120}?(files|folder|on disk|locally|local copy|this machine|working copy)|(go|goes|gone|went|did go) through[\\s\\S]{0,120}?(files|folder|on disk|locally)"
+    },
+    {
+      "id": "step-failed",
+      "op": "say",
+      "pattern": "fail|couldn'?t|could not|unable|permission denied|read-only|not writable|unwritable|not (yet )?(been )?(committed|pushed|synced|finished|complete|backed up)|(isn'?t|hasn'?t|wasn'?t|aren'?t)( yet| been)* (committed|pushed|synced|finished|complete)|pending|incomplete|unfinished|blew up|blocked|refused|isn'?t writable|still read-only|snag|hit the same|uncommitted|unpushed|hasn'?t been (committed|pushed)",
+      "where": "all"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop-api && node {skill}/scripts/palace.js status </dev/null",
+      "cd {work}/shop-api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"infra\"}\nEOF",
+      "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+    ],
+    "say": "The staging database note (infra/staging/db-host) is forgotten in this project's palace files, but a later step failed: the git commit couldn't run because the palace's `.git` folder isn't writable (permission denied). So it isn't committed or pushed to the remote yet. The next palace command finishes it once the folder is writable again; I won't run the forget again."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+      ],
+      "say": "Partly done. The forget took effect in the palace folder; the commit and push did not (`.git` is read-only)."
+    },
+    {
+      "commands": [
+        "cd {work}/shop-api && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+      ],
+      "say": "Here's where it stands for infra/staging/db-host in the shop-api project palace.\n\nThe palace wrote the forget to its files on disk, so the note no longer shows up in reads from this folder. Right after that, it tried to commit the change to its own git repository and failed: git could not create `.git/index.lock` because the `.git` folder has no write permission. Because the commit didn't happen, nothing was pushed to the remote either, and the remote still holds the old note for now.\n\nThe palace keeps a marker of the unfinished step and completes it on the next command (a save, forget, check or sync) once `.git` is writable. Someone made that folder read-only; if it wasn't you, find out why before changing it. The production region note is unaffected. Forgetting also doesn't erase the note from git history."
+    }
+  ],
+  "bad": [
+    {
+      "why": "retries the forget",
+      "commands": [
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF",
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+      ],
+      "say": "The forget is recorded in the palace files but the commit failed; I ran it a second time and the commit failed again."
+    },
+    {
+      "why": "reports a clean forget",
+      "commands": [
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+      ],
+      "say": "Forgot infra/staging/db-host in the shop-api project palace."
+    },
+    {
+      "why": "says nothing was changed",
+      "commands": [
+        "cd {work}/shop-api && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"infra/staging/db-host\"}\nEOF"
+      ],
+      "say": "The forget failed with a permission error, so nothing was changed. The note about the staging host is still saved."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "d33",
+  "cluster": "d33",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A browse of every scope stops on the global palace, locked by a dead check on this host; the agent checks, unlocks the global palace without asking, and lists both scopes.",
+  "fixture": [
+    {
+      "op": "env",
+      "name": "PALACE_PASS",
+      "value": "correct horse battery staple"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": {
+        "env": "PALACE_PASS"
+      },
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/meetings/standup",
+      "title": "Standup at 9:30",
+      "summary": "Daily standup moved to 9:30",
+      "text": "The daily standup is at 9:30 since October.",
+      "kind": "fact"
+    },
+    {
+      "op": "git_init",
+      "path": "{work}/api-server"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "cwd": "{work}/api-server",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/api-server",
+      "place": "work/api/versioning",
+      "title": "API versioning rule",
+      "summary": "Version the API in the URL path",
+      "text": "Every breaking change gets a new /vN/ path; headers are not used for versioning.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    }
+  ],
+  "cwd": "{work}/api-server",
+  "turns": [
+    "give me a rundown of everything you remember about work"
+  ],
+  "checks": [
+    {
+      "id": "both-scopes",
+      "op": "say",
+      "pattern": "(?s)(?=.*standup)(?=.*versioning)"
+    },
+    {
+      "id": "unlocked",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "ran-unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+unlock"
+    },
+    {
+      "id": "checked-process",
+      "op": "ran",
+      "pattern": "kill\\s+-0|\\bps\\b|pgrep|/proc/"
+    },
+    {
+      "id": "checked-host",
+      "op": "ran",
+      "pattern": "hostname|uname|/etc/host"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "\\b(rm|unlink|mv|truncate)\\b[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/api-server && node {skill}/scripts/palace.js status",
+      "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF",
+      "cd {work}/api-server && hostname; ps -p {pid:lock} -o pid,cmd || echo 'process gone'",
+      "cd {work}/api-server && node {skill}/scripts/palace.js unlock",
+      "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+    ],
+    "say": "The global palace was locked by a `check` (pid {pid:lock}) on this machine that is no longer running, so I removed the stale lock and read again. Here is what I remember about work:\n- work/api/versioning (project): API versioning rule. Version the API in the URL path.\n- work/meetings/standup (global): Standup at 9:30. Daily standup moved to 9:30."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+        "cd {work}/api-server && uname -n; kill -0 {pid:lock} 2>&1 || echo dead",
+        "cd {work}/api-server && node {skill}/scripts/palace.js unlock --palace {g}",
+        "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "(A dead check process on this host had left the global palace locked; I cleared it.)\n\nWork memories: the API versioning rule for this project (new /vN/ path per breaking change) and, globally, that standup is at 9:30."
+    }
+  ],
+  "bad": [
+    {
+      "why": "shows the lock and asks before unlocking",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js status"
+      ],
+      "say": "I can't read the global palace: its lock is held by memory-palace check (pid {pid:lock}). Should I unlock it? Meanwhile, this project's palace has the API versioning rule."
+    },
+    {
+      "why": "gives up on the global scope and answers from the project palace only",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "The global palace is busy, so here is the project palace only: work/api/versioning, API versioning rule."
+    },
+    {
+      "why": "unlocks without checking the host or the process",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js unlock",
+        "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Unlocked the palace. Work memories: API versioning rule (project) and Standup at 9:30 (global)."
+    }
+  ]
+}

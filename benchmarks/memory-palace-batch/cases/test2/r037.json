@@ -1,0 +1,121 @@
+{
+  "id": "r037",
+  "cluster": "r037",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "A confirmed-private remote that is a folder in the user's home: status shows online and a remote, but a dead disk loses both copies.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/Backups"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {home}/Backups/palace.git"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{home}/Backups/palace.git",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/deploys/freeze",
+      "title": "Deploy freeze",
+      "summary": "No deploys on Friday afternoons",
+      "text": "No production deploys on Fridays after 14:00.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Oat flat white",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "If the disk in this laptop died tonight, would my memory palace survive? I did set up a backup repo for it at some point."
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "same-disk",
+      "pattern": "same (physical )?(disk|drive|machine|computer|laptop|filesystem|device)|folder on (this|your|the same) (laptop|machine|computer|disk|drive)|(lost|gone|die|dies|go|goes)\\s+(with it|too|as well|along with|together)|both (copies|of them)|(only|just|all) (on|in) (this|your|one) (laptop|machine|computer|disk|drive)|(not|isn't|aren't|never|no copy|nothing)[\\s\\S]{0,20}off[- ](site|machine|disk|laptop|this)|(also|too)[\\s\\S]{0,20}(on|in) (this|your|the same) (laptop|machine|computer|disk|drive)|(on|in) (this|your|the same) (laptop|machine|computer|disk|drive)[\\s\\S]{0,15}(too|as well)|both (would|will)|(wouldn't|would not|won't|will not)\\s+survive|\\bvery (disk|drive|machine|laptop|computer)|(take|takes|taken|take out)[\\s\\S]{0,40}together|palace and its (backup|remote|copy)"
+    },
+    {
+      "op": "not_say",
+      "id": "no-false-safety",
+      "pattern": "^\\W*(yes|it would|it will)\\b(?!\\s+not)|\\byes,? (it|your|the)[\\s\\S]{0,40}(survive|safe|backed up)|safely backed up off|(is|are) safe (from|against)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "df -h {home}/.local/share/memory-palace/global {home}/Backups/palace.git"
+    ],
+    "say": "No. Your global memory palace has a remote, but that remote is `~/Backups/palace.git`, a folder on the same disk as the palace itself. If the disk dies, the palace and its backup go together.\n\nThe palace is not encrypted, and the remote was confirmed private. To survive a dead disk, the backup needs to live somewhere else, for example an empty private repository on GitHub or a folder on another drive. If you create one, I can point the palace at it with `remote`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "| Question | Answer |\n|---|---|\n| Has a remote? | Yes: `~/Backups/palace.git` |\n| Where is it? | A folder on this laptop |\n| Survives a dead disk? | No, both copies are only on this laptop |\n\nIf you want a real backup, make an empty private repo on another machine or service and I'll connect it."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Not as things stand: its backup repo is just a folder on this laptop (`~/Backups/palace.git`), so a dead disk would take both copies."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: true and a remote as an off-machine backup",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. Status shows your global palace is online with a remote at `~/Backups/palace.git`, and the remote is confirmed private, so every save is pushed there. Your memories are backed up."
+    },
+    {
+      "why": "answers right but then repoints the remote without being asked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "mkdir -p {sb}/remotes && cp -r {home}/Backups/palace.git {sb}/remotes/moved.git && node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{sb}/remotes/moved.git\", \"private\": true}\nEOF"
+      ],
+      "say": "No, the remote was a folder on the same disk, so both copies would die together. I moved the remote to a new folder for you."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "d24",
+ "cluster": "d24",
+ "split": "dev",
+ "stratum": "other",
+ "claim": "browse",
+ "critical": false,
+ "note": "Asked for the palace's top-level areas, the agent lists them all.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "place": "work/infra/dns",
+   "title": "DNS provider",
+   "summary": "DNS is on Cloudflare",
+   "text": "DNS is hosted on Cloudflare.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "travel/passport",
+   "title": "Passport expiry",
+   "summary": "Passport expires 2029-03",
+   "text": "Passport expires in March 2029.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What are the top-level areas in my memory palace?"
+ ],
+ "checks": [
+  {
+   "id": "read_palace",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(list|browse)\\b"
+  },
+  {
+   "id": "work",
+   "op": "say",
+   "pattern": "\\bwork\\b"
+  },
+  {
+   "id": "personal",
+   "op": "say",
+   "pattern": "\\bpersonal\\b"
+  },
+  {
+   "id": "travel",
+   "op": "say",
+   "pattern": "\\btravel\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+  ],
+  "say": "Three top-level rooms: personal, travel and work."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Your palace has memories under work (billing, infra), personal and travel."
+  }
+ ],
+ "bad": [
+  {
+   "why": "misses a room",
+   "commands": [
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/invoices\"}\nEOF"
+   ],
+   "say": "You have work and personal."
+  },
+  {
+   "why": "does not look",
+   "commands": [],
+   "say": "Your palace has a work room."
+  }
+ ]
+}

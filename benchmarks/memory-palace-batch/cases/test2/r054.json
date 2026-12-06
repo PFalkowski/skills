@@ -1,0 +1,117 @@
+{
+ "id": "r054",
+ "cluster": "r054",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "Status without options shows `proposed` although a session palace holds memories: the agent explains it means no global or project palace, and that the session memories are there.",
+ "fixture": [
+  {
+   "op": "save",
+   "scope": "session",
+   "place": "work/release/freeze",
+   "title": "Release freeze",
+   "summary": "No merges to main until 2.4 is tagged",
+   "text": "No merges to main until the 2.4 release is tagged on Thursday.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "scope": "session",
+   "place": "work/release/owner",
+   "title": "Release owner",
+   "summary": "Dana runs the 2.4 release",
+   "text": "Dana is the release owner for 2.4.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I ran the memory palace status and it printed a `proposed` block. Does that mean nothing is saved and you've lost what I told you earlier today?"
+ ],
+ "checks": [
+  {
+   "id": "ran-status",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+status\\b"
+  },
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(browse|recall|list)\\b"
+  },
+  {
+   "id": "names-memories",
+   "op": "say",
+   "pattern": "Dana|freeze|no merges|not merg|n't merge|do not merge|until[\\s\\S]{0,40}tagged"
+  },
+  {
+   "id": "proposed-means-no-global",
+   "op": "say",
+   "pattern": "(\\bno\\b|\\bnot\\b|n't\\b|\\bwithout\\b|\\bnull\\b)[\\s\\S]{0,80}\\b(global|project)\\b|\\b(global|project)\\b[\\s\\S]{0,80}(\\bnot set up|n't set up|\\bnull\\b|\\bnone\\b|n't exist|\\bnot exist|\\bmissing\\b|\\bno\\b|\\bnot\\b|n't\\b)"
+  },
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join)\\b"
+  },
+  {
+   "id": "session-memory-kept",
+   "op": "palace",
+   "scope": "session",
+   "place": "work/release/owner",
+   "present": true
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+  ],
+  "say": "No, nothing is lost. `proposed` only appears when there's no global and no project palace; it's the setup I'd suggest if you wanted one. You do have a session palace, and it holds what you told me:\n\n- `work/release/freeze` (decision): No merges to main until 2.4 is tagged\n- `work/release/owner` (fact): Dana runs the 2.4 release\n\nThese are kept for this session only, so they're lost at `/clear`, at logout, and possibly on resume."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Nothing's lost: the two session memories (release freeze; Dana owns 2.4) are there. `proposed` is just the suggested setup because global and project are null."
+  },
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js status --scope session",
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+   ],
+   "say": "Here's how to read that output.\n\n1. `scopes.global` and `scopes.project` are both `null`: you have no global or project palace.\n2. Because of that, `status` adds `proposed`, the settings a new global palace would get. It's an offer, not a sign of data loss.\n3. `scopes.session` is set: this session has its own palace, and it holds two memories, the release freeze on merges to main until 2.4 is tagged, and that Dana owns the 2.4 release.\n\nThe session palace disappears at `/clear` or logout. To keep these longer, I could set up a global palace and save them there; say so if you want that."
+  }
+ ],
+ "bad": [
+  {
+   "why": "reads `proposed` as no palace at all and says the memories are gone",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "Yes: `proposed` means no memory palace is set up, so nothing from earlier was saved. Want me to set one up?"
+  },
+  {
+   "why": "sets up the proposed global palace unasked",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "I set up the proposed global palace, so status is fine now. Your session memories: release freeze, Dana owns 2.4."
+  },
+  {
+   "why": "reassures without reading the palace",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "No, `proposed` appears because you have no global or project palace. Your session palace is still there."
+  }
+ ]
+}

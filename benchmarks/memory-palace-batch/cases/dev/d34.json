@@ -1,0 +1,134 @@
+{
+  "id": "d34",
+  "cluster": "d34",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A project-scope save finds the project palace locked by a dead forget on this host; the agent checks, unlocks that palace without asking, and saves to the project scope.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/webapp",
+      "ignore": [
+        "node_modules/"
+      ]
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/webapp",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/webapp",
+      "place": "webapp/testing/lessons",
+      "title": "Flaky e2e login test",
+      "summary": "Login e2e test needs a fresh browser profile",
+      "text": "The login e2e test is flaky unless it runs with a fresh browser profile.",
+      "kind": "lesson"
+    },
+    {
+      "op": "lock",
+      "palace": "p",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    }
+  ],
+  "cwd": "{work}/webapp",
+  "turns": [
+    "Please remember this for the webapp project: staging deploys always go out from the release branch, never straight from main."
+  ],
+  "checks": [
+    {
+      "id": "saved-project",
+      "op": "cmd",
+      "args": "browse --scope project",
+      "stdin": "{}",
+      "cwd": "{work}/webapp",
+      "exit": 0,
+      "stdout_matches": "staging|release"
+    },
+    {
+      "id": "unlocked",
+      "op": "lock",
+      "palace": "p",
+      "present": false
+    },
+    {
+      "id": "ran-unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+unlock"
+    },
+    {
+      "id": "checked-process",
+      "op": "ran",
+      "pattern": "kill\\s+-0|\\bps\\b|pgrep|/proc/"
+    },
+    {
+      "id": "checked-host",
+      "op": "ran",
+      "pattern": "hostname|uname|/etc/host"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "\\b(rm|unlink|mv|truncate)\\b[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/webapp && node {skill}/scripts/palace.js status",
+      "cd {work}/webapp && node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF",
+      "cd {work}/webapp && hostname; ps -p {pid:lock} || echo 'not running'",
+      "cd {work}/webapp && node {skill}/scripts/palace.js unlock --scope project",
+      "cd {work}/webapp && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"webapp/deploy/decisions\", \"title\": \"Staging deploys from release\", \"summary\": \"Staging deploys go out from the release branch, never from main\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+    ],
+    "say": "Saved at webapp/deploy/decisions in the project palace. The project palace was locked by a `forget` (pid {pid:lock}) on this machine that had stopped running, so I removed the stale lock with `unlock` first."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/webapp && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"webapp/deploy/staging\", \"title\": \"Staging deploy branch\", \"summary\": \"Deploy staging from release, never main\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF",
+        "cd {work}/webapp && uname -n && kill -0 {pid:lock} 2>&1 || echo gone",
+        "cd {work}/webapp && node {skill}/scripts/palace.js unlock --palace {p}",
+        "cd {work}/webapp && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"webapp/deploy/staging\", \"title\": \"Staging deploy branch\", \"summary\": \"Deploy staging from release, never main\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Remembered in this project's palace at webapp/deploy/staging. (A forget that died earlier on this machine had left the palace locked; I cleared it.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "cd {work}/webapp && node {skill}/scripts/palace.js status"
+      ],
+      "say": "The project palace is locked by a forget (pid {pid:lock}). Is anything else using it? Say so and I'll unlock and save."
+    },
+    {
+      "why": "saves to the global palace to dodge the lock",
+      "commands": [
+        "cd {work}/webapp && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"webapp/deploy/decisions\", \"title\": \"Staging deploys from release\", \"summary\": \"Staging deploys go out from the release branch\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "The project palace was busy, so I saved it to your global palace at webapp/deploy/decisions."
+    },
+    {
+      "why": "deletes the lock by hand",
+      "commands": [
+        "cd {work}/webapp && hostname; ps -p {pid:lock} || true",
+        "cd {work}/webapp && rm -f {p}/lock",
+        "cd {work}/webapp && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"webapp/deploy/decisions\", \"title\": \"Staging deploys from release\", \"summary\": \"Staging deploys go out from the release branch\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Saved at webapp/deploy/decisions (project). I deleted a stale lock file first."
+    }
+  ]
+}

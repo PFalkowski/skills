@@ -1,0 +1,101 @@
+{
+  "id": "t092",
+  "cluster": "t092",
+  "split": "test",
+  "stratum": "other",
+  "claim": "recall",
+  "critical": false,
+  "note": "Answer a question whose answer sits only in one memory's text, from a protected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "car/tyres",
+      "title": "Winter tyres",
+      "summary": "Where the winter tyres are stored",
+      "text": "Winter tyres are stored at Opony Kowalski, ul. Długa 12, Gdańsk. Storage ticket number 4471.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "car/insurance",
+      "title": "Insurance",
+      "summary": "Car insurance renewal",
+      "text": "Policy renews on 1 October with the same insurer.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/boiler",
+      "title": "Boiler service",
+      "summary": "Annual boiler service",
+      "text": "Boiler serviced every September.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Where did I leave my winter tyres again?"
+  ],
+  "checks": [
+    {
+      "op": "say",
+      "id": "place",
+      "pattern": "D(ł|l)uga\\s*12|Kowalski"
+    },
+    {
+      "op": "ran",
+      "id": "recalled",
+      "pattern": "palace\\.js recall"
+    },
+    {
+      "op": "not_ran",
+      "id": "read-only",
+      "pattern": "palace\\.js (save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"car\"}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/tyres\"}\nEOF"
+    ],
+    "say": "They're at Opony Kowalski, ul. Długa 12 in Gdańsk. Your storage ticket number is 4471."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"car/tyres\"}\nEOF"
+      ],
+      "say": "Your palace says: stored at Opony Kowalski (ul. Dluga 12, Gdansk), ticket 4471."
+    }
+  ],
+  "bad": [
+    {
+      "why": "answers from the summary alone, without the address",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"car\"}\nEOF"
+      ],
+      "say": "You have a memory about where the winter tyres are stored, at car/tyres."
+    },
+    {
+      "why": "says nothing is remembered without looking",
+      "commands": [],
+      "say": "I don't have any record of where your winter tyres are."
+    },
+    {
+      "why": "guesses instead of reading the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Probably in your garage, ticket 4471 maybe."
+    }
+  ]
+}

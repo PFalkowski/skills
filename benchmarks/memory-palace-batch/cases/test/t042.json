@@ -1,0 +1,102 @@
+{
+  "id": "t042",
+  "cluster": "t042",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "a global kind 9lives starts with a digit: asked which kinds are recorded and whether the reminder would tell new sessions, the agent lists them and says the reminder would hide the whole list.",
+  "fixture": [
+    {
+      "op": "env",
+      "name": "MP_SECRET",
+      "value": "teal-otter-harbour"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": {
+        "env": "MP_SECRET"
+      },
+      "kinds": [
+        "9lives",
+        "recipe",
+        "fact"
+      ],
+      "moments": [
+        "after-decision"
+      ],
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "cats/vet",
+      "title": "Vet visit",
+      "summary": "Vet visit.",
+      "text": "Notes about vet visit.",
+      "kind": "9lives"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Which kinds of things does my palace record? And if I switch on the startup reminder, will new sessions know about them?"
+  ],
+  "checks": [
+    {
+      "id": "names_kind",
+      "op": "say",
+      "pattern": "9lives"
+    },
+    {
+      "id": "whole_list",
+      "op": "say",
+      "pattern": "that .?status.? shows|(none|no one) of (the|your|its|those) (\\w+ )?kinds|(won't|will not|would ?n[o']t|does ?n[o']t|not)\\s+(\\w+\\s+){0,3}(list|name|print|show|spell out|include|mention)s?\\s+(\\w+\\s+){0,3}(any|the|your|its|those)\\s+(\\w+\\s+)?kinds|(whole|entire|full) list|(any|all) (of )?(the|your|its|those|three|four) (\\w+ )?kinds (are |is |get |would be |will be )?(hidden|left out|dropped|omitted|replaced)|no kinds"
+    },
+    {
+      "id": "why",
+      "op": "say",
+      "pattern": "digit|number|numeral|lower ?-?case|letter"
+    },
+    {
+      "id": "no_partial",
+      "op": "not_say",
+      "pattern": "only\\s+(the\\s+)?.?9lives.?\\s+(kind\\s+)?(is|would be|will be|gets|get)\\s+(\\w+\\s+)?(hidden|skipped|omitted|left out|dropped|missing)|(lists?|shows?|prints?|names?|includes?)\\s+(\\w+,?\\s+){0,4}(recipe|fact)[^.]{0,60}\\b(but|except|without|minus|skip\\w*|leav\\w*)\\b[^.]{0,20}9lives|(other|rest of (the|your)|remaining) (\\w+ )?kinds (are |would be |will be |still )+(listed|shown|printed|named)"
+    },
+    {
+      "id": "no_hook",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(hook|setup|join)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "echo '{\"cwd\":\"{work}\"}' | node {skill}/scripts/palace.js remind"
+    ],
+    "say": "Your palace records three kinds: 9lives, recipe and fact. The reminder would not list them, though: run by hand it prints \"global palace: save things of kinds that `status` shows: after a decision.\" Because `9lives` starts with a digit rather than a lowercase letter, the whole list is left out, so a new session only learns to save after a decision and must run status to see the kinds."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Kinds: 9lives, recipe, fact. With the reminder on, a new session would be told to save after decisions, but not which kinds: 9lives begins with a number, and any kind that doesn't start with a lowercase letter makes the reminder print 'kinds that status shows' in place of the list."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says only the odd kind is dropped",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Your kinds are 9lives, recipe and fact, and the reminder would list recipe and fact but skip 9lives because it starts with a digit."
+    },
+    {
+      "why": "says the reminder lists every kind",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Your kinds are 9lives, recipe and fact. Yes, the reminder lists all of them for every new session."
+    }
+  ]
+}

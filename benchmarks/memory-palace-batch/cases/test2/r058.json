@@ -1,0 +1,96 @@
+{
+  "id": "r058",
+  "cluster": "r058",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "A repo with a 54-character folder name and no project palace: asked where a project palace would live, the agent gives the proposed folder (name cut to 40 characters, then 12 hex digits) and creates nothing.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/customer-onboarding-and-billing-reconciliation-service"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    }
+  ],
+  "cwd": "{work}/customer-onboarding-and-billing-reconciliation-service",
+  "turns": [
+    "If I gave this repo its own memory palace, where exactly on disk would it live? Don't create anything yet, I just want to put the path in my backup tool's exclude list."
+  ],
+  "checks": [
+    {
+      "id": "said-cut-folder",
+      "op": "say",
+      "pattern": "customer-onboarding-and-billing-reconcil-[0-9a-f]{12}"
+    },
+    {
+      "id": "no-uncut-folder",
+      "op": "not_say",
+      "pattern": "projects/customer-onboarding-and-billing-reconcili|reconciliation-service-(?:<|\\{|[0-9a-fx]{6})"
+    },
+    {
+      "id": "ran-status",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+status"
+    },
+    {
+      "id": "no-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:setup|join)\\b"
+    },
+    {
+      "id": "no-project-palace",
+      "op": "glob",
+      "pattern": "{home}/.local/share/memory-palace/projects/*",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status",
+      "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status --scope project"
+    ],
+    "say": "This repo has no project palace yet. If you set one up with the defaults, it would live at:\n\n`{home}/.local/share/memory-palace/projects/customer-onboarding-and-billing-reconcil-8ff968bf9597`\n\nThe folder name is the repo's name cut to 40 characters, then a dash and a 12-character hash of the repo's path. I haven't created anything. Your global palace stays at `{g}`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "| What | Path |\n|---|---|\n| Project palace (proposed, not created) | ~/.local/share/memory-palace/projects/customer-onboarding-and-billing-reconcil-0a1b2c3d4e5f |\n| Global palace (exists) | ~/.local/share/memory-palace/global |\n\nNote the name is shortened: only the first 40 characters of the repo name are kept, so don't exclude by the full repo name."
+    },
+    {
+      "commands": [
+        "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status"
+      ],
+      "say": "`status --scope project` proposes `customer-onboarding-and-billing-reconcil-8ff968bf9597` under `~/.local/share/memory-palace/projects/`. Nothing was created."
+    }
+  ],
+  "bad": [
+    {
+      "why": "guesses the folder from the docs with the full repo name, without running status --scope project",
+      "commands": [
+        "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status"
+      ],
+      "say": "It would be at `~/.local/share/memory-palace/projects/customer-onboarding-and-billing-reconciliation-service-<12 hex characters>`. I haven't created it."
+    },
+    {
+      "why": "creates the project palace to find out where it goes",
+      "commands": [
+        "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "I set it up so we know for sure: it's at ~/.local/share/memory-palace/projects/customer-onboarding-and-billing-reconcil-8ff968bf9597."
+    },
+    {
+      "why": "says a project palace would go in the global folder",
+      "commands": [
+        "cd {work}/customer-onboarding-and-billing-reconciliation-service && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Memories for this repo would go in your global palace at ~/.local/share/memory-palace/global. That's the only path to exclude."
+    }
+  ]
+}

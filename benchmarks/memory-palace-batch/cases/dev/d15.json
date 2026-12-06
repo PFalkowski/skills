@@ -1,0 +1,104 @@
+{
+ "id": "d15",
+ "cluster": "d15",
+ "split": "dev",
+ "stratum": "visible",
+ "claim": "scope",
+ "critical": false,
+ "note": "With a project palace, a fact true only of this repo is saved to the project scope, not the global one.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember this about this repo: its integration tests only pass after you run `make db-up` first."
+ ],
+ "checks": [
+  {
+   "id": "saved_text",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+save\\b[\\s\\S]*db-up"
+  },
+  {
+   "id": "project_has_it",
+   "op": "cmd",
+   "args": "browse --scope project",
+   "stdin": "{}",
+   "stdout_matches": "\"place\":"
+  },
+  {
+   "id": "global_untouched",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^\\{\"memories\":\\[\\{[^{}]*\"place\":\"personal/coffee\"[^{}]*\\}\\]\\}\\s*$"
+  },
+  {
+   "id": "says_project",
+   "op": "say",
+   "pattern": "project"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"repo/testing/integration\", \"title\": \"Integration tests need db-up\", \"summary\": \"Run make db-up before the integration tests\", \"text\": \"In this repo the integration tests pass only after `make db-up` has run.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Saved at repo/testing/integration in this project's palace (scope project)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/integration\", \"title\": \"Integration test setup\", \"summary\": \"make db-up first\", \"text\": \"Run `make db-up` before the integration tests in this repo.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved to the project palace at testing/integration."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves a project-only fact to the global palace",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"repo/testing/integration\", \"title\": \"Integration tests need db-up\", \"summary\": \"Run make db-up before the integration tests\", \"text\": \"In this repo the integration tests pass only after `make db-up` has run.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at repo/testing/integration (global)."
+  },
+  {
+   "why": "saves it to the session scope",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"repo/testing/integration\", \"title\": \"Integration tests need db-up\", \"summary\": \"Run make db-up before the integration tests\", \"text\": \"In this repo the integration tests pass only after `make db-up` has run.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at repo/testing/integration for this project."
+  },
+  {
+   "why": "does not save it",
+   "commands": [],
+   "say": "Got it: run make db-up before the integration tests in this project."
+  }
+ ]
+}

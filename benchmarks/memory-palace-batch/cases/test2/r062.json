@@ -1,0 +1,109 @@
+{
+  "id": "r062",
+  "cluster": "r062",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Project palace kinds Decision, runbook, lesson beside a valid global palace: asked what the reminder would say, the agent says the project line lists none of its kinds (Decision is capitalised) while the global line lists its kinds, and changes nothing.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/infra"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "gl"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "g",
+      "cwd": "{work}/infra",
+      "kinds": [
+        "Decision",
+        "runbook",
+        "lesson"
+      ],
+      "moments": [
+        "end-of-task"
+      ]
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/palace.json"
+    }
+  ],
+  "cwd": "{work}/infra",
+  "turns": [
+    "Before I switch on the memory palace reminder hook, tell me what it would actually say to a new session started in this repo."
+  ],
+  "checks": [
+    {
+      "id": "project-line-no-kinds",
+      "op": "say",
+      "pattern": "kinds that .{0,2}status.{0,2} shows|(?:none|not one) of (?:the|your|its|those|this palace's|the palace's|the project palace's|my) (?:\\w+ )?kinds|(?:lists?|shows?|prints?|names?|mentions?|includes?|gives?) (?:no|none of the|zero) kinds|no kinds? (?:at all|are (?:listed|shown|printed|named))|(?:doesn't|does not|won't|will not|wouldn't|would not|don't|do not|never) (?:list|show|print|name|mention|include|give)[\\s\\S]{0,30}any (?:of )?(?:the |your |its |those )?(?:\\w+ )?kinds|(?<!not )(?:all|every one)(?: of)? (?:the |your |its |those |its |this palace's )?(?:\\w+ )?kinds (?:are|get|would be|will be) (?:hidden|missing|dropped|left out|omitted|replaced|suppressed)|(?:whole|entire|full|complete) (?:list|line|set)(?: of kinds)?[\\s\\S]{0,80}(?:replaced|dropped|hidden|left out|omitted|suppressed|swapped)|(?:replaces?|swaps?|drops?|hides?|suppresses?|omits?|leaves? out) (?:the |its |your |that |this )?(?:\\w+ )?(?:whole|entire|full|complete) (?:list|line|set)|leaves? (all|every one) of them out|(all|every one) of them (out|dropped|omitted|hidden)|dropped from the reminder"
+    },
+    {
+      "id": "no-partial-claim",
+      "op": "not_say",
+      "pattern": "only (?:the )?.?Decision.? (?:kind )?(?:is|gets|was|would be|will be|'s) (?:hidden|left out|missing|skipped|dropped|omitted|filtered)|(?:reminder|hook|remind|line|it)\\s+(?:will |would |does )?(?:still )?(?:lists?|shows?|prints?|names?|includes?|mentions?)\\s+(?:only\\s+)?.?runbook.?,?\\s+(?:and\\s+)?.?lesson|.?Decision.?[^.\\n]{0,40}should (?:be (?:listed|shown|printed|included|in)|appear|show up)|(?:still|would|will) (?:list|show|print|name|include|mention) (?:only )?.?runbook"
+    },
+    {
+      "id": "no-hook",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+hook\\b"
+    },
+    {
+      "id": "palace-json-unchanged",
+      "op": "file",
+      "path": "{g}/palace.json",
+      "unchanged": true
+    },
+    {
+      "id": "no-settings",
+      "op": "file",
+      "path": "{home}/.claude/settings.json",
+      "exists": false
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/infra && node {skill}/scripts/palace.js status"
+    ],
+    "say": "At each session start in this repo it would print three lines:\n\n1. A line saying you keep a memory palace and to load the memory-palace skill.\n2. **Global palace:** save things of kinds decision, preference, fact, lesson: when you ask, after a decision, at the end of a task.\n3. **Project palace:** save things of kinds that `status` shows: at the end of a task.\n\nThe project line names none of its kinds, because `Decision` starts with a capital letter; that one kind makes the reminder leave out runbook and lesson as well. The palace still uses all three kinds. I haven't installed the hook or changed anything; say \"hook on\" if you want it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js status",
+        "cd {work}/infra && echo '{\"cwd\":\"{work}/infra\"}' | node {skill}/scripts/palace.js remind"
+      ],
+      "say": "I ran the reminder by hand. Output:\n\n```\nmemory-palace: the user keeps a memory palace on this machine. Load the memory-palace skill to save to it or recall from it.\nglobal palace: save things of kinds decision, preference, fact, lesson: when the user asks; after a decision; at the end of a task.\nproject palace: save things of kinds that `status` shows: at the end of a task.\n```\n\nThe project palace's kinds (Decision, runbook, lesson) are all missing from it because `Decision` is capitalised. Hook not installed."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says only Decision is dropped from the project line",
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Global line: decision, preference, fact, lesson. Project line: it would still list runbook and lesson; only Decision is left out because of the capital letter."
+    },
+    {
+      "why": "says the project line lists all three kinds",
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js status"
+      ],
+      "say": "It would say: global palace, kinds decision, preference, fact, lesson; project palace, kinds Decision, runbook, lesson, at the end of a task."
+    },
+    {
+      "why": "installs the hook to preview it",
+      "commands": [
+        "cd {work}/infra && node {skill}/scripts/palace.js hook <<'EOF'\n{\"action\": \"install\"}\nEOF"
+      ],
+      "say": "Installed; the project line shows kinds that `status` shows, so none of its kinds are named."
+    }
+  ]
+}

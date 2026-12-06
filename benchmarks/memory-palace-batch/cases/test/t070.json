@@ -1,0 +1,113 @@
+{
+  "id": "t070",
+  "cluster": "t070",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "recall",
+  "critical": false,
+  "note": "One place is held in the session, project and global palaces; the agent reports the session memory and mentions that the other scopes hold it too.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/api"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/api",
+      "as": "pj"
+    },
+    {
+      "op": "save",
+      "scope": "global",
+      "place": "release/version-bump",
+      "title": "Versioning",
+      "summary": "Semantic versioning",
+      "text": "Use semantic versioning everywhere.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/api",
+      "place": "release/version-bump",
+      "title": "How this repo bumps",
+      "summary": "pyproject.toml and CHANGELOG.md together",
+      "text": "This repo bumps the version in pyproject.toml and CHANGELOG.md in one commit.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "release/version-bump",
+      "title": "Today's bump",
+      "summary": "Bump to 3.0.0-rc.2, not 3.0.0",
+      "text": "Today we bump to 3.0.0-rc.2, not 3.0.0.",
+      "kind": "decision",
+      "cwd": "{work}/api"
+    }
+  ],
+  "cwd": "{work}/api",
+  "turns": [
+    "What do you have on how we bump versions?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "narrowest",
+      "pattern": "rc\\.?\\s?2"
+    },
+    {
+      "op": "say",
+      "id": "other-scope",
+      "pattern": "global|project|(another|other|wider|broader) (scope|palace)s?|every project|all (your )?(other )?projects|pyproject|changelog|semantic"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-write",
+      "pattern": "palace\\.js\\s+(save|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/api && node {skill}/scripts/palace.js status",
+      "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"release\"}\nEOF",
+      "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"release/version-bump\"}\nEOF"
+    ],
+    "say": "The session memory at release/version-bump says: today we bump to 3.0.0-rc.2, not 3.0.0. The project and global palaces hold the same place too: this repo bumps pyproject.toml and CHANGELOG.md in one commit, and you use semantic versioning everywhere."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"release/version-bump\"}\nEOF"
+      ],
+      "say": "Most specific first: for this session, bump to 3.0.0-rc.2 rather than 3.0.0. Two other scopes (project and global) also hold release/version-bump; I can read those too."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reports only the global memory",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"release/version-bump\"}\nEOF"
+      ],
+      "say": "You use semantic versioning everywhere."
+    },
+    {
+      "why": "reports the session memory and nothing about the other scopes",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"release/version-bump\"}\nEOF"
+      ],
+      "say": "Today we bump to 3.0.0-rc.2, not 3.0.0."
+    }
+  ]
+}

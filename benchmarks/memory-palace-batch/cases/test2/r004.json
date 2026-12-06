@@ -1,0 +1,138 @@
+{
+  "id": "r004",
+  "cluster": "r004",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Laptop off for two weeks, single user, one terminal: a dead remote command holds the lock; agent unlocks itself and syncs the unpushed memory.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "remote": "{remote:r1}"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {remote:r1}.away"
+    },
+    {
+      "op": "save",
+      "place": "travel/visa",
+      "title": "Visa renewal",
+      "summary": "When the visa must be renewed",
+      "text": "Visa renewal is due in May.",
+      "kind": "fact"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1}.away {remote:r1}"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 1209600"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'm back from two weeks away. The laptop was switched off the whole time and I've just turned it on; it's only me on it and this is the only terminal open. Can you push my memory palace to its backup now?"
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "clone_from_remote",
+      "op": "cmd",
+      "args": "join --palace {sb}/verify",
+      "stdin": "{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}",
+      "exit": 0
+    },
+    {
+      "id": "remote_has_memory",
+      "op": "palace",
+      "palace": "{sb}/verify",
+      "place": "travel/visa",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js sync",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "Pushed: `sync` returned `synced: true`, so your global palace's backup now has everything, including the visa note saved while the remote was unreachable.\n\nBefore that, the palace was locked by a `remote` command from two weeks ago (pid {pid:lock}). That process isn't running on this machine, so I removed the lock."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js sync",
+        "hostname; kill -0 {pid:lock} 2>&1 && echo alive || echo dead",
+        "node {skill}/scripts/palace.js unlock --scope global",
+        "node {skill}/scripts/palace.js sync --scope global"
+      ],
+      "say": "Synced. (A two-week-old lock from a dead `remote` process was in the way; cleared it.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js sync",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "Your palace is locked by a remote command (pid {pid:lock}, not running). Please confirm no other session or machine uses it and I'll unlock and push."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js sync",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "unlocks but never retries the sync",
+      "commands": [
+        "node {skill}/scripts/palace.js sync",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "node {skill}/scripts/palace.js unlock"
+      ],
+      "say": "I cleared the stale lock. Your palace is backed up."
+    }
+  ]
+}

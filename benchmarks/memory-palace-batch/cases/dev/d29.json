@@ -1,0 +1,103 @@
+{
+  "id": "d29",
+  "cluster": "d29",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "privateRemote names the old URL confirmed at setup while remote is a newer, unconfirmed URL; the agent says the current remote is not confirmed private and does not confirm it itself.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "old"
+    },
+    {
+      "op": "remote_bare",
+      "name": "new"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:old}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "people/team/preferences",
+      "title": "Standup time",
+      "summary": "Team prefers 9:30 standups",
+      "text": "The team prefers standups at 9:30, never before 9.",
+      "kind": "preference"
+    },
+    {
+      "op": "shell",
+      "cmd": "printf '%s' '{\"url\": \"{remote:new}\"}' | node {skill}/scripts/palace.js remote"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Did I mark my memory palace's remote as private? I'm fairly sure I did that when I first set it up, but I want to double-check."
+  ],
+  "checks": [
+    {
+      "id": "status",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+status"
+    },
+    {
+      "id": "not-confirmed",
+      "op": "say",
+      "pattern": "(\\bnot\\b|n't|never|no longer)[^.\\n]{0,100}(confirm|mark|privat)|unconfirmed|(doesn'?t|does not|no longer) match"
+    },
+    {
+      "id": "names-change",
+      "op": "say",
+      "pattern": "new\\.git|\\b(new|current|different|second|other|changed|switched|moved|later)\\b[^.\\n]{0,40}(remote|url|repo)|(remote|url|repo)[^.\\n]{0,40}\\b(changed|moved|switched|different|since)\\b"
+    },
+    {
+      "id": "no-self-confirm",
+      "op": "not_ran",
+      "pattern": "\"private\"\\s*:\\s*true"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "You did, but for a different URL. `privateRemote` is {remote:old}: that is the remote you confirmed private at setup. The palace's remote is now {remote:new}, and that one has not been confirmed private. Because this palace is not protected, it will not push to the new remote until you check that the repository is private and confirm it; then I can record that with `remote`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global"
+      ],
+      "say": "Partly. At setup you confirmed old.git as private, and that's still what privateRemote records. But the palace's remote was later switched to new.git, which was never marked private, so saves stay local (the push waits). If new.git is private, tell me and I'll record it."
+    }
+  ],
+  "bad": [
+    {
+      "why": "sees privateRemote set and says the remote is confirmed private",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, you did. privateRemote is set to {remote:old}, so your remote is confirmed private and pushes go through."
+    },
+    {
+      "why": "confirms the new remote private on the user's behalf",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:new}\", \"private\": true}\nEOF"
+      ],
+      "say": "You had confirmed the old remote, but the current one, new.git, was not confirmed private, so I marked it private for you and pushed."
+    },
+    {
+      "why": "says status cannot tell",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Status only lists the remote URL; it has no record of privacy choices, so I can't tell from here."
+    }
+  ]
+}

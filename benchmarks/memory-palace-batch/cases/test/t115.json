@@ -1,0 +1,136 @@
+{
+  "id": "t115",
+  "cluster": "t115",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Browsing a room of an unprotected palace with a private remote hits a 90-second-old lock from a dead save; the agent unlocks itself and shows the room.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "recipes/bread/sourdough",
+      "title": "Sourdough loaf",
+      "summary": "75% hydration, 18 hours cold proof",
+      "text": "75% hydration, 18 h cold proof.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "recipes/soup/ramen",
+      "title": "Shoyu ramen",
+      "summary": "Shoyu tare, 12-hour broth",
+      "text": "Shoyu tare with a 12-hour broth.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "garden/roses",
+      "title": "Rose pruning",
+      "summary": "Prune in March",
+      "text": "Prune roses in March.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-90 seconds' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "show me everything in my palace under recipes"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "shown",
+      "op": "say",
+      "pattern": "(?=[\\s\\S]*(sourdough))(?=[\\s\\S]*(ramen))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+    ],
+    "say": "Under recipes: recipes/bread/sourdough (Sourdough loaf: 75% hydration, 18 hours cold proof) and recipes/soup/ramen (Shoyu ramen: shoyu tare, 12-hour broth). A save that died a minute ago had left the palace locked; I cleared it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "ps -ef | grep palace.js",
+        "kill -0 {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+      ],
+      "say": "Two recipes: a sourdough loaf and shoyu ramen."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace save (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"recipes\"}\nEOF"
+      ],
+      "say": "Sourdough and ramen."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

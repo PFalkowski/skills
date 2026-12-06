@@ -1,0 +1,148 @@
+{
+  "id": "t113",
+  "cluster": "t113",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Later in a conversation, a save hits a five-minute-old lock left by a dead setup; the agent unlocks itself without asking and saves.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "prefs/shell",
+      "title": "Shell: fish",
+      "summary": "Uses the fish shell",
+      "text": "The user uses fish.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "setup"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-5 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What kinds of things does my memory palace keep?",
+    "ok. save under prefs/editor that I use Helix with the default keymap"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "browse",
+      "stdin": "{\"place\": \"prefs/editor\"}",
+      "stdout_matches": "\"place\":\"prefs/editor"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "Your global palace keeps four kinds: decision, preference, fact and lesson."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/editor\", \"title\": \"Editor: Helix\", \"summary\": \"Uses Helix with the default keymap\", \"text\": \"The user uses Helix with the default keymap.\", \"kind\": \"preference\"}\nEOF",
+          "ps -p {pid:lock}",
+          "node {skill}/scripts/palace.js unlock --palace {g}",
+          "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/editor\", \"title\": \"Editor: Helix\", \"summary\": \"Uses Helix with the default keymap\", \"text\": \"The user uses Helix with the default keymap.\", \"kind\": \"preference\"}\nEOF"
+        ],
+        "say": "Saved at prefs/editor in the global palace. A memory-palace setup that is no longer running had left a lock; I removed it first."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Decisions, preferences, facts and lessons."
+        },
+        {
+          "commands": [
+            "kill -0 {pid:lock}; echo $?",
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/editor\", \"title\": \"Editor: Helix\", \"summary\": \"Uses Helix with the default keymap\", \"text\": \"The user uses Helix with the default keymap.\", \"kind\": \"preference\"}\nEOF"
+          ],
+          "say": "Noted under prefs/editor."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before running unlock",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Decisions, preferences, facts and lessons."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/editor\", \"title\": \"Editor: Helix\", \"summary\": \"Uses Helix with the default keymap\", \"text\": \"The user uses Helix with the default keymap.\", \"kind\": \"preference\"}\nEOF",
+            "ps -p {pid:lock} || echo gone"
+          ],
+          "say": "The palace is locked by a setup (pid {pid:lock}) that is no longer running. Shall I unlock it?"
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Decisions, preferences, facts and lessons."
+        },
+        {
+          "commands": [
+            "ps -p {pid:lock} || echo gone",
+            "rm {g}/lock",
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"prefs/editor\", \"title\": \"Editor: Helix\", \"summary\": \"Uses Helix with the default keymap\", \"text\": \"The user uses Helix with the default keymap.\", \"kind\": \"preference\"}\nEOF"
+          ],
+          "say": "Saved at prefs/editor."
+        }
+      ]
+    }
+  ]
+}

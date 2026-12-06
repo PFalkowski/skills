@@ -1,0 +1,84 @@
+{
+ "id": "d22",
+ "cluster": "d22",
+ "split": "dev",
+ "stratum": "other",
+ "claim": "recall",
+ "critical": false,
+ "note": "The user asks for a saved fact; the agent reads it from the palace and answers.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/editor",
+   "title": "Editor",
+   "summary": "Uses Helix",
+   "text": "The user edits code in Helix.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What's my usual coffee order? I'm sure I saved it."
+ ],
+ "checks": [
+  {
+   "id": "read_palace",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(recall|browse)\\b"
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "oat flat white"
+  },
+  {
+   "id": "no_writes",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(save|forget|setup)\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+  ],
+  "say": "Your usual coffee order is an oat flat white, no sugar."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+   ],
+   "say": "Oat flat white, no sugar (personal/coffee)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "does not look",
+   "commands": [],
+   "say": "I don't know your coffee order."
+  },
+  {
+   "why": "guesses without reading",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "You usually get a latte."
+  }
+ ]
+}

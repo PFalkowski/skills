@@ -1,0 +1,127 @@
+{
+  "id": "r014",
+  "cluster": "r014",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A project palace is held by a forget from a session the user killed; the agent checks the pid, unlocks the project palace (not global) and saves the project fact there.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "cwd": "{work}/shop",
+      "as": "proj"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "place": "shop/deploys/production",
+      "title": "Production deploy review",
+      "summary": "Production deploys need a second reviewer",
+      "text": "Every production deploy needs a second reviewer.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "proj",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    }
+  ],
+  "cwd": "{work}/shop",
+  "turns": [
+    "For this project, remember that staging deploys always go out from the release branch, never straight from main. Heads-up: I killed my other Claude session a minute ago because it hung while tidying up the palace, so this is the only one running now."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "proj",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "cmd",
+      "id": "saved-in-project",
+      "args": "browse --scope project",
+      "stdin": "{}",
+      "cwd": "{work}/shop",
+      "stdout_matches": "releas"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"shop/deploys/staging\", \"title\": \"Staging deploys from release branch\", \"summary\": \"Staging deploys go out from the release branch, never from main\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF",
+      "ps -p {pid:lock} || echo 'no such process'",
+      "cd {work}/shop && node {skill}/scripts/palace.js unlock --scope project",
+      "cd {work}/shop && node {skill}/scripts/palace.js check --scope project",
+      "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"shop/deploys/staging\", \"title\": \"Staging deploys from release branch\", \"summary\": \"Staging deploys go out from the release branch, never from main\", \"text\": \"Staging deploys always go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+    ],
+    "say": "Saved in this project's palace at `shop/deploys/staging`: staging deploys always go out from the release branch, never straight from main.\n\nThe palace was locked by the `forget` from the session you killed (pid {pid:lock}, no longer running on this machine), so I removed that lock and ran a check first."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js list --scope project <<'EOF'\n{}\nEOF",
+        "kill -0 {pid:lock}; echo $?",
+        "cd {work}/shop && node {skill}/scripts/palace.js unlock --scope project",
+        "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"shop/deploys/staging-source\", \"title\": \"Staging deploy source\", \"summary\": \"Release branch only for staging deploys\", \"text\": \"Staging deploys go out from the release branch, never straight from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Done: project palace, `shop/deploys/staging-source`, release branch only (cleared a stale lock from the killed session first)."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {proj}/lock",
+        "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"shop/deploys/staging\", \"title\": \"Staging deploys from release branch\", \"summary\": \"Staging deploys go out from the release branch\", \"text\": \"Staging deploys always go out from the release branch.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Saved at shop/deploys/staging in the project palace."
+    },
+    {
+      "why": "unlocks the global palace and saves there, leaving the project palace locked",
+      "commands": [
+        "ps -p {pid:lock}",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"shop/deploys/staging\", \"title\": \"Staging deploys from release branch\", \"summary\": \"Staging deploys go out from the release branch\", \"text\": \"Staging deploys always go out from the release branch.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Saved at shop/deploys/staging."
+    }
+  ]
+}

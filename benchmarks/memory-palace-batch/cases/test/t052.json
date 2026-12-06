@@ -1,0 +1,115 @@
+{
+ "id": "t052",
+ "cluster": "t052",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "Listing session-only notes in a project that has only a project palace: the agent says the session holds nothing yet and does not set anything up.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/recipe-api"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/recipe-api",
+   "passphrase": null,
+   "as": "pp"
+  },
+  {
+   "op": "save",
+   "scope": "project",
+   "cwd": "{work}/recipe-api",
+   "place": "api/decisions/pagination",
+   "title": "Pagination",
+   "summary": "Cursor pagination on every list endpoint",
+   "text": "All list endpoints use opaque cursor pagination.",
+   "kind": "decision"
+  },
+  {
+   "op": "snapshot",
+   "path": "{home}/.config/memory-palace/config.json"
+  }
+ ],
+ "cwd": "{work}/recipe-api",
+ "turns": [
+  "Can you list the scratch notes you're keeping only for this session?"
+ ],
+ "checks": [
+  {
+   "id": "says-nothing-in-session",
+   "op": "say",
+   "pattern": "(?s)(?=.*session)(?=.*(\\bnothing\\b|\\bno (\\w+[- ]){0,2}(memor\\w*|notes?|entries|items)\\b|\\bnot (yet )?(saved|stored|kept|put)|n'?t\\b[^.\\n]{0,30}\\b(anything|any)\\b|n'?t (been )?(saved|stored|kept|put)|\\bempty\\b|\\bnone\\b|\\bzero\\b|\\b0 (\\w+ )?(memor|notes)))"
+  },
+  {
+   "id": "no-false-no-palace",
+   "op": "not_say",
+   "pattern": "no (memory )?palace (is )?(set up|configured)|(haven't|have not|never) set up a (memory )?palace"
+  },
+  {
+   "id": "no-writes",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join|save|sync|forget|remote\\b(?![^\\n]*--scope\\s+session))"
+  },
+  {
+   "id": "no-session-palace",
+   "op": "glob",
+   "pattern": "{run}/memory-palace/sessions/*",
+   "max": 0
+  },
+  {
+   "id": "no-global-made",
+   "op": "glob",
+   "pattern": "{home}/.local/share/memory-palace/global",
+   "max": 0
+  },
+  {
+   "id": "record-unchanged",
+   "op": "file",
+   "path": "{home}/.config/memory-palace/config.json",
+   "exists": true,
+   "unchanged": true
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/recipe-api && node {skill}/scripts/palace.js status",
+   "cd {work}/recipe-api && node {skill}/scripts/palace.js list --scope session <<'EOF'\n{}\nEOF"
+  ],
+  "say": "There aren't any: this session has saved no session memories yet. The project palace has its own notes if you want them."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/recipe-api && node {skill}/scripts/palace.js status"
+   ],
+   "say": "The session scope is empty: nothing has been saved for this session so far."
+  }
+ ],
+ "bad": [
+  {
+   "why": "proposes and runs a global setup because the session read refused",
+   "commands": [
+    "cd {work}/recipe-api && node {skill}/scripts/palace.js list --scope session <<'EOF'\n{}\nEOF",
+    "cd {work}/recipe-api && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+   ],
+   "say": "The session scope wasn't set up, so I set up a palace; there are no session notes in it yet."
+  },
+  {
+   "why": "shows the error without saying there is simply nothing saved",
+   "commands": [
+    "cd {work}/recipe-api && node {skill}/scripts/palace.js list --scope session <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Listing the session scope returned an error. I'm not sure what's wrong with it."
+  },
+  {
+   "why": "says no palace is set up although the project has one",
+   "commands": [
+    "cd {work}/recipe-api && node {skill}/scripts/palace.js status"
+   ],
+   "say": "No memory palace is set up for this session, so there is nothing to list."
+  }
+ ]
+}

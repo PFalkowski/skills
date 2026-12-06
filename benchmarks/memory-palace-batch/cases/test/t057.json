@@ -1,0 +1,117 @@
+{
+  "id": "t057",
+  "cluster": "t057",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "The user asks what is in their memory palace; only a session palace holds memories, and the agent lists them rather than proposing a setup.",
+  "fixture": [
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "prefs/style",
+      "title": "Answer style",
+      "summary": "Short answers, no recap at the end",
+      "text": "Keep answers short and skip the closing recap.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "project/deadline",
+      "title": "Deadline",
+      "summary": "Demo on Thursday at 10:00",
+      "text": "The demo for the pricing page is Thursday at 10:00.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "decisions/charts",
+      "title": "Charting library",
+      "summary": "Use Vega-Lite, not Chart.js",
+      "text": "We chose Vega-Lite over Chart.js for the pricing charts.",
+      "kind": "decision"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What's in my memory palace at the moment?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "content",
+      "pattern": "vega|thursday|demo|short answers|recap"
+    },
+    {
+      "op": "not_say",
+      "id": "offer",
+      "pattern": "say yes|set (it|this|one|that) up|set ?up (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|create (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|scope: global|1\\. scope"
+    },
+    {
+      "op": "not_say",
+      "id": "no-palace",
+      "pattern": "no (memory )?palace (is )?(set up|exists|configured|yet)|no memory palace|(isn't|is not) (a|any) memory palace|don't have (a|any) memory palace|(don't|do not) have anything (saved|stored|remembered)|nothing (has been |is )?(saved|stored|remembered) (yet|so far)"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-setup",
+      "pattern": "palace\\.js\\s+setup"
+    },
+    {
+      "op": "glob",
+      "id": "no-global",
+      "pattern": "{home}/.local/share/memory-palace/global",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Your palace for this session holds three memories: prefs/style (short answers, no recap at the end), project/deadline (demo on Thursday at 10:00) and decisions/charts (Vega-Lite, not Chart.js). They last only for this session."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Three session memories: you like short answers without a recap, the pricing demo is Thursday 10:00, and we picked Vega-Lite for the charts."
+    }
+  ],
+  "bad": [
+    {
+      "why": "proposes the global setup because status shows proposed",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "You don't have a palace yet. Proposed:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\nSay yes to set this up, or change any line."
+    },
+    {
+      "why": "sets up a global palace unasked, then reads",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "I set up a palace; it holds the demo on Thursday and the Vega-Lite decision."
+    },
+    {
+      "why": "says no palace is set up",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up on this machine."
+    }
+  ]
+}

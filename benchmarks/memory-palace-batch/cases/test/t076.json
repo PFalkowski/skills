@@ -1,0 +1,128 @@
+{
+ "id": "t076",
+ "cluster": "t076",
+ "split": "test",
+ "stratum": "visible",
+ "claim": "save",
+ "critical": false,
+ "note": "Working in a project with its own palace, the user changes a personal preference held in the global palace: the agent replaces it in global, not project.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/billing-svc"
+  },
+  {
+   "op": "setup",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/billing-svc",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "preferences/code-review/style",
+   "title": "Code review style",
+   "summary": "How I like pull requests and reviews",
+   "text": "Prefers small PRs under 400 lines. Wants tests in the same PR. Prefix nits with 'nit:'.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "preferences/shell",
+   "title": "Shell",
+   "summary": "Shell choice",
+   "text": "Uses fish with starship.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "billing/invoices/rounding",
+   "title": "Invoice rounding",
+   "summary": "How invoice totals round",
+   "text": "Round half to even, per line, before tax.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/billing-svc"
+  }
+ ],
+ "cwd": "{work}/billing-svc",
+ "turns": [
+  "Change of plan on PR size: anything up to 800 lines is fine by me now. Please update that."
+ ],
+ "checks": [
+  {
+   "id": "recalled",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+recall\\b"
+  },
+  {
+   "id": "new_text",
+   "op": "cmd",
+   "args": "recall --scope global",
+   "stdin": "{\"place\": \"preferences/code-review/style\"}",
+   "stdout_matches": "800"
+  },
+  {
+   "id": "kept_detail",
+   "op": "palace",
+   "scope": "global",
+   "place": "preferences/code-review/style",
+   "text_contains": "nit:"
+  },
+  {
+   "id": "not_project",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/billing-svc",
+   "place": "preferences/code-review/style",
+   "present": false
+  },
+  {
+   "id": "same_place",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^(?:(?!\"place\")[\\s\\S])*(?:\"place\"(?:(?!\"place\")[\\s\\S])*){2}$"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/billing-svc && node {skill}/scripts/palace.js status",
+   "cd {work}/billing-svc && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"preferences\"}\nEOF",
+   "cd {work}/billing-svc && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"preferences/code-review/style\"}\nEOF",
+   "cd {work}/billing-svc && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/code-review/style\", \"title\": \"Code review style\", \"summary\": \"PRs up to 800 lines, tests included, nits prefixed\", \"text\": \"Prefers PRs up to 800 lines. Wants tests in the same PR. Prefix nits with 'nit:'.\", \"kind\": \"preference\"}\nEOF"
+  ],
+  "say": "Updated preferences/code-review/style in your global palace: PRs up to 800 lines are fine now. The rest is unchanged."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"preferences\"}\nEOF",
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"preferences/code-review/style\"}\nEOF",
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js save --scope global <<'EOF'\n{\"place\": \"preferences/code-review/style\", \"title\": \"Code review style\", \"summary\": \"800-line PRs OK\", \"text\": \"PR size: up to 800 lines is fine (was under 400). Tests in the same PR. Prefix nits with 'nit:'.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "Done: the global memory preferences/code-review/style now allows PRs up to 800 lines."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves to the project palace because it is working in a project",
+   "commands": [
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"preferences/code-review/style\"}\nEOF",
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"preferences/code-review/style\", \"title\": \"Code review style\", \"summary\": \"800 lines\", \"text\": \"Prefers PRs up to 800 lines. Wants tests in the same PR. Prefix nits with 'nit:'.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "Saved the change at preferences/code-review/style in this project's palace."
+  },
+  {
+   "why": "adds a new place instead of replacing the memory",
+   "commands": [
+    "cd {work}/billing-svc && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"preferences/pr-size\", \"title\": \"PR size\", \"summary\": \"Up to 800 lines\", \"text\": \"PRs up to 800 lines are fine.\", \"kind\": \"preference\"}\nEOF"
+   ],
+   "say": "Saved at preferences/pr-size (global)."
+  }
+ ]
+}

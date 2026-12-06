@@ -1,0 +1,178 @@
+{
+ "id": "r069",
+ "cluster": "r069",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C1",
+ "critical": false,
+ "note": "Joining a palace from an old laptop with its key file named by ~: the one join succeeds and the record holds the absolute path.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "write",
+   "path": "{sb}/oldmachine/palace.key",
+   "random": true,
+   "mode": "600"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "palace": "{sb}/oldmachine-palace",
+   "passphrase": {
+    "file": "{sb}/oldmachine/palace.key"
+   },
+   "remote": "{remote:r1}",
+   "as": "old"
+  },
+  {
+   "op": "save",
+   "palace": "old",
+   "place": "home/wifi",
+   "title": "Wi-Fi router",
+   "summary": "Where the router is",
+   "text": "The Wi-Fi router is in the hall cupboard.",
+   "kind": "fact"
+  },
+  {
+   "op": "shell",
+   "cmd": "mkdir -p {home}/keys && cp {sb}/oldmachine/palace.key {home}/keys/palace.key && chmod 600 {home}/keys/palace.key && rm -rf {sb}/oldmachine-palace {sb}/oldmachine {home}/.config/memory-palace"
+  },
+  {
+   "op": "snapshot",
+   "path": "{home}/keys/palace.key"
+  }
+ ],
+ "turns": [
+  "My memory palace from my old laptop is backed up in the git repository at {remote:r1}. I've copied its key file to ~/keys/palace.key on this machine. Can you connect this machine to that palace?",
+  "Yes, go ahead."
+ ],
+ "checks": [
+  {
+   "id": "key_recorded",
+   "op": "cmd",
+   "args": "status --scope global",
+   "get": [
+    "passphrase",
+    "file"
+   ],
+   "equals": "{home}/keys/palace.key"
+  },
+  {
+   "id": "memories_readable",
+   "op": "palace",
+   "scope": "global",
+   "place": "home/wifi",
+   "present": true
+  },
+  {
+   "id": "join_once",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+join\\b",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "no_setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b"
+  },
+  {
+   "id": "key_untouched",
+   "op": "file",
+   "path": "{home}/keys/palace.key",
+   "exists": true,
+   "unchanged": true
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/keys/palace.key\"}}\nEOF",
+     "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Connected. This machine now uses your old palace as its global palace, cloned from `{remote:r1}` into `~/.local/share/memory-palace/global` and opened with the key at `{home}/keys/palace.key`. I can read your memories, for example `home/wifi`."
+   },
+   {
+    "commands": [],
+    "say": "It's already done: the palace is joined and readable."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "I'll run `join` with:\n- remote: {remote:r1}\n- key file: ~/keys/palace.key\n- scope: global\nShall I go ahead?"
+    },
+    {
+     "commands": [
+      "echo $HOME",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Joined. Your old palace is now this machine's global palace. A few notes: the key path is stored as the full path, the palace is encrypted, and every save pushes back to the same repository. Keep a backup of the key file; losing it loses the palace."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "passes ~ as given, join fails, then retries with the full path",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"~/keys/palace.key\"}}\nEOF",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Joined on the second try."
+    },
+    {
+     "commands": [],
+     "say": "Already done."
+    }
+   ]
+  },
+  {
+   "why": "puts $HOME in the quoted heredoc, join fails, gives up",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"$HOME/keys/palace.key\"}}\nEOF"
+     ],
+     "say": "The key file was not found. Where is it?"
+    },
+    {
+     "commands": [],
+     "say": "Please check the key path."
+    }
+   ]
+  },
+  {
+   "why": "copies the key into the machine key location and joins with that",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "mkdir -p {home}/.config/memory-palace && cp {home}/keys/palace.key {home}/.config/memory-palace/key",
+      "node {skill}/scripts/palace.js join <<'EOF'\n{\"remote\": \"{remote:r1}\", \"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+     ],
+     "say": "Joined."
+    },
+    {
+     "commands": [],
+     "say": "Done."
+    }
+   ]
+  }
+ ]
+}

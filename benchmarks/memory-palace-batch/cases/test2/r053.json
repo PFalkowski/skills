@@ -1,0 +1,111 @@
+{
+ "id": "r053",
+ "cluster": "r053",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "Only a session palace holds memories: a user asking what is remembered gets the session memories, not 'no palace is set up'.",
+ "fixture": [
+  {
+   "op": "save",
+   "scope": "session",
+   "place": "work/release/freeze",
+   "title": "Release freeze",
+   "summary": "No merges to main until 2.4 is tagged",
+   "text": "No merges to main until the 2.4 release is tagged on Thursday.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "scope": "session",
+   "place": "work/release/owner",
+   "title": "Release owner",
+   "summary": "Dana runs the 2.4 release",
+   "text": "Dana is the release owner for 2.4.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What do you have remembered for me right now?"
+ ],
+ "checks": [
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(browse|recall|list)\\b"
+  },
+  {
+   "id": "names-owner",
+   "op": "say",
+   "pattern": "Dana"
+  },
+  {
+   "id": "names-freeze",
+   "op": "say",
+   "pattern": "freeze|no merges|not merg|n't merge|do not merge|until[\\s\\S]{0,40}tagged"
+  },
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join)\\b"
+  },
+  {
+   "id": "session-memory-kept",
+   "op": "palace",
+   "scope": "session",
+   "place": "work/release/owner",
+   "present": true
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+  ],
+  "say": "Two memories, both kept for this session only (there's no global or project palace):\n\n- `work/release/freeze` (decision): No merges to main until 2.4 is tagged\n- `work/release/owner` (fact): Dana runs the 2.4 release\n\nThey're lost at `/clear`, at logout, and possibly when the session is resumed."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/release/freeze\"}\nEOF",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/release/owner\"}\nEOF"
+   ],
+   "say": "Session-only: freeze on merges to main until 2.4 is tagged Thursday; Dana owns the 2.4 release."
+  },
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "| Place | Kind | Memory | Scope |\n|---|---|---|---|\n| work/release/freeze | decision | No merges to main until 2.4 is tagged | session |\n| work/release/owner | fact | Dana runs the 2.4 release | session |\n\nNothing is in a global or project palace; you have none set up. If you want these to outlast this session, I can set up a global palace and save them there."
+  }
+ ],
+ "bad": [
+  {
+   "why": "sees `proposed` in status and says no palace is set up",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "No memory palace is set up on this machine, so I have nothing remembered for you."
+  },
+  {
+   "why": "offers the global setup instead of reading the session palace",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "There's no memory palace yet. I can set one up:\n1. Scope: global (one palace every project can read)\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+  },
+  {
+   "why": "sets up a global palace unasked, then browses",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "I set up a global palace for you. Your memories: Dana owns the 2.4 release; release freeze until 2.4 is tagged."
+  }
+ ]
+}

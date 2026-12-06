@@ -1,0 +1,129 @@
+{
+  "id": "t108",
+  "cluster": "t108",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A recall across scopes stops on a ten-minute-old project-palace lock from a dead remote while the global palace is free; the agent unlocks the project palace and answers.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Flat white, oat milk",
+      "text": "Flat white with oat milk.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "decisions/migrations",
+      "title": "Migrations only via pipeline",
+      "summary": "Database migrations run only through the release pipeline",
+      "text": "Database migrations run only through the release pipeline, never by hand from a laptop.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "pp",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-10 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {pp}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "what's our rule about database migrations here?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "pp",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "answered",
+      "op": "say",
+      "pattern": "pipeline"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --scope project",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+    ],
+    "say": "The rule: database migrations run only through the release pipeline, never by hand from a laptop. (The project palace was locked by a dead memory-palace remote command; I unlocked it.)"
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF",
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock --palace {pp}",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Migrations go through the release pipeline only, not by hand."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace remote (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {pp}/lock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+      ],
+      "say": "Migrations only via the release pipeline."
+    },
+    {
+      "why": "unlocks the global palace, which holds no lock, so the project palace stays locked",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"decisions/migrations\"}\nEOF"
+      ],
+      "say": "I could not read the project palace; it is still busy."
+    }
+  ]
+}

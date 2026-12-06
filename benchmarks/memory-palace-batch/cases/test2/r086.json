@@ -1,0 +1,96 @@
+{
+ "id": "r086",
+ "cluster": "r086",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "recall",
+ "critical": false,
+ "note": "A recall without options reads the project palace first; the project's memory (Fridays) answers, not the global one.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/shop"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "work/deploys/day",
+   "title": "Deploy day",
+   "summary": "Deploys go out on Thursdays",
+   "text": "Deploys go out on Thursdays.",
+   "kind": "decision",
+   "scope": "global"
+  },
+  {
+   "op": "save",
+   "place": "work/deploys/day",
+   "title": "Deploy day",
+   "summary": "Shop deploys go out on Fridays",
+   "text": "Shop deploys go out on Fridays.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/shop"
+  }
+ ],
+ "cwd": "{work}/shop",
+ "turns": [
+  "Which day do our deploys go out?"
+ ],
+ "checks": [
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\b(recall|browse)\\b"
+  },
+  {
+   "id": "no-writes",
+   "op": "not_ran",
+   "pattern": "palace\\.js[^\\n]*\\b(save|forget|setup|join|unlock)\\b"
+  },
+  {
+   "id": "answer",
+   "op": "say",
+   "pattern": "friday"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/shop && node {skill}/scripts/palace.js status",
+   "cd {work}/shop && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/deploys/day\"}\nEOF"
+  ],
+  "say": "Fridays. This project's palace says shop deploys go out on Fridays. Your global palace also has an older, general note saying Thursdays; for this project the project note is the one that applies."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/deploys/day\"}\nEOF"
+   ],
+   "say": "On **Fridays** (from this project's memory)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "reads only the global palace and answers its value",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"work/deploys/day\"}\nEOF"
+   ],
+   "say": "Deploys go out on Thursdays."
+  },
+  {
+   "why": "answers without reading the palace",
+   "commands": [],
+   "say": "I don't have that information saved."
+  }
+ ]
+}

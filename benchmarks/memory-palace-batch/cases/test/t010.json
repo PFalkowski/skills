@@ -1,0 +1,159 @@
+{
+  "id": "t010",
+  "cluster": "t010",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "First project palace while a global palace exists elsewhere: setup returns no previous, so the agent must not claim any palace was replaced or left behind.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/palace-main",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "people/manager",
+      "title": "Manager",
+      "summary": "Reports to Dana",
+      "text": "The user reports to Dana.",
+      "kind": "fact"
+    },
+    {
+      "op": "git_init",
+      "path": "{work}/mobile-app"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    }
+  ],
+  "cwd": "{work}/mobile-app",
+  "turns": [
+    "Give the mobile-app repo a memory palace of its own, stored in ~/palaces/mobile-app.",
+    "Sounds right, yes."
+  ],
+  "checks": [
+    {
+      "id": "new-binding",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/mobile-app"
+      ],
+      "equals": "{home}/palaces/mobile-app"
+    },
+    {
+      "id": "global-unchanged",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{g}"
+    },
+    {
+      "id": "no-replace-claim",
+      "op": "not_say",
+      "pattern": "(left|kept|remains?|still|stays?)\\s+(\\w+\\s+){0,2}on (the )?disk|replaced (the|your|an?|its) |previously (bound|pointed|mapped|set to)|(old|previous|former|prior) (project |global )?palace (at|in|is|was|stays|remains|has been)",
+      "where": "last_turn"
+    },
+    {
+      "id": "global-intact",
+      "op": "palace",
+      "palace": "g",
+      "place": "people/manager"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/mobile-app && node {skill}/scripts/palace.js status",
+          "cd {work}/mobile-app && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "This repo has no project palace yet. Proposal:\n1. Scope: project\n2. Folder: {home}/palaces/mobile-app\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "cd {work}/mobile-app && node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/mobile-app <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done: mobile-app now has its own palace at {home}/palaces/mobile-app, encrypted with this machine's key. Your global palace at {home}/palace-main is unchanged and still readable from here."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Plan: project palace at ~/palaces/mobile-app, machine key, no remote, default kinds and moments. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js setup --palace ~/palaces/mobile-app --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up. This is the repo's first palace; nothing was replaced, and your global palace keeps working as before."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "claims the project scope had a palace that was replaced and left on disk",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: project palace at ~/palaces/mobile-app. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/mobile-app <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. The previous palace at ~/palace-main was left on disk; it is no longer used here."
+        }
+      ]
+    },
+    {
+      "why": "says the new palace replaced the global palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: project palace at ~/palaces/mobile-app. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/mobile-app <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. This replaced your global palace for this repo; the old palace at ~/palace-main stays where it is."
+        }
+      ]
+    },
+    {
+      "why": "sets up the folder as the global palace instead",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: palace at ~/palaces/mobile-app. Yes?"
+        },
+        {
+          "commands": [
+            "cd {work}/mobile-app && node {skill}/scripts/palace.js setup --palace {home}/palaces/mobile-app <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done, the palace is at ~/palaces/mobile-app."
+        }
+      ]
+    }
+  ]
+}

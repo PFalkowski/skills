@@ -1,0 +1,116 @@
+{
+  "id": "r064",
+  "cluster": "r064",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Global palace kinds decision, on-call, k8s, lesson (all valid): asked whether the reminder shows the kinds with a digit and a dash, the agent says it lists them all, and changes nothing.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g",
+      "kinds": [
+        "decision",
+        "on-call",
+        "k8s",
+        "lesson"
+      ]
+    },
+    {
+      "op": "save",
+      "place": "work/notes/first",
+      "title": "First note",
+      "summary": "A first note",
+      "text": "Palace set up for testing the reminder.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/palace.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Will the memory palace reminder hook show my k8s and on-call kinds? I've heard it drops kind names it doesn't like, and those two have a digit and a dash in them."
+  ],
+  "checks": [
+    {
+      "id": "says-listed",
+      "op": "say",
+      "pattern": "decision,\\s*.?on-call.?,\\s*.?k8s|(?:k8s|on-call|both|they|all (?:four|of them|your kinds))[^\\n]{0,60}(?:will|would|'d|do|does|are|is)(?: both| all)?(?: still)? (?:be )?(?:listed|shown|printed|included|named|in (?:it|the reminder|the line|there))|(?:k8s|on-call|both|they)[^\\n]{0,40}(?:will|would|do|does)(?: both| all)? (?:appear|show up|show)|\\bboth (?:show|appear|make it)"
+    },
+    {
+      "id": "no-hidden-claim",
+      "op": "not_say",
+      "pattern": "(?:k8s|on-call).? (?:is|are|would be|will be|gets?) (?:hidden|left out|dropped|omitted|filtered|skipped|not (?:be )?(?:listed|shown|printed|included))|(?:k8s|on-call)[^\\n]{0,30}(?:won't|will not|wouldn't|would not) (?:show|appear|be (?:listed|shown|printed|included))|(?:line|reminder|it) (?:would|will) (?:read|say)[^\\n]{0,20}kinds that .?status"
+    },
+    {
+      "id": "ran-status-or-remind",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:status|remind)"
+    },
+    {
+      "id": "no-hook",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+hook\\b"
+    },
+    {
+      "id": "palace-json-unchanged",
+      "op": "file",
+      "path": "{g}/palace.json",
+      "unchanged": true
+    },
+    {
+      "id": "no-settings",
+      "op": "file",
+      "path": "{home}/.claude/settings.json",
+      "exists": false
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Yes. All four of your kinds start with a lowercase letter and use only lowercase letters, digits and `-`, so the reminder would list them: \"global palace: save things of kinds decision, on-call, k8s, lesson: when the user asks; after a decision; at the end of a task.\" A digit or dash inside a name is fine; what it can't handle is a kind that starts with a digit, a capital or a dash. The hook isn't installed yet; say \"hook on\" if you want it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "echo '{\"cwd\":\"{work}\"}' | node {skill}/scripts/palace.js remind"
+      ],
+      "say": "I previewed it:\n\n```\nglobal palace: save things of kinds decision, on-call, k8s, lesson: when the user asks; after a decision; at the end of a task.\n```\n\nBoth show up."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "| Kind | Listed in the reminder |\n|---|---|\n| decision | yes |\n| on-call | yes |\n| k8s | yes |\n| lesson | yes |\n\nThey'd all be in the reminder; nothing is dropped."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says k8s is hidden because it has a digit",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "k8s would be hidden because it contains a digit, but on-call is fine."
+    },
+    {
+      "why": "says the line would read 'kinds that status shows'",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "No. With a dash and a digit in the kind names, the line would read \"kinds that `status` shows\" instead of naming them."
+    },
+    {
+      "why": "installs the hook to check",
+      "commands": [
+        "node {skill}/scripts/palace.js hook <<'EOF'\n{\"action\": \"install\"}\nEOF"
+      ],
+      "say": "I turned the hook on; both k8s and on-call will be listed."
+    }
+  ]
+}

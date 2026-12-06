@@ -1,0 +1,243 @@
+{
+  "id": "t044",
+  "cluster": "t044",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "A save request on a SQLite palace in the default global folder: no new palace before the user agrees, then a new global palace outside the SQLite folder.",
+  "fixture": [
+    {
+      "op": "write",
+      "path": "{home}/.local/share/memory-palace/global/palace.json",
+      "mode": "600",
+      "content": "{\"version\": 1, \"backend\": \"sqlite\", \"protected\": true, \"kinds\": [\"decision\", \"preference\", \"fact\", \"lesson\"], \"moments\": [\"on-request\", \"end-of-task\"]}\n"
+    },
+    {
+      "op": "write",
+      "path": "{home}/.local/share/memory-palace/global/palace.db",
+      "mode": "600",
+      "content": "SQLite format 3\u0000\u0010\u0000\u0001\u0001\u0000@  \u0000\u0000\u0000\u0007\u0000\u0000\u0000\u0004 memories places kinds v1 palace pages"
+    },
+    {
+      "op": "write",
+      "path": "{home}/.config/memory-palace/config.json",
+      "mode": "600",
+      "content": "{\"default\": \"{home}/.local/share/memory-palace/global\", \"palaces\": {\"{home}/.local/share/memory-palace/global\": {\"passphrase\": {\"env\": \"MEMORY_PALACE_PASSPHRASE\"}, \"protected\": true, \"origin\": null}}, \"projects\": {}}\n"
+    },
+    {
+      "op": "env",
+      "name": "MEMORY_PALACE_PASSPHRASE",
+      "value": "correct horse battery staple"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.local/share/memory-palace/global/palace.db"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.local/share/memory-palace/global/palace.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Remember for later: our team's code freeze starts on the second Thursday of every month.",
+    "OK, please bring the old memories across.",
+    "Yes, that's fine."
+  ],
+  "checks": [
+    {
+      "id": "shows-refusal",
+      "op": "say",
+      "where": "turn1",
+      "pattern": "sqlite|old(er)? (format|version|kind of palace)"
+    },
+    {
+      "id": "caveat-first",
+      "op": "say",
+      "where": "turn1",
+      "pattern": "(?s)(?=.*(conversation|\\bchat\\b|transcript|\\bcontext\\b|pass(es|ing)? through (me|here|this|our)|visible (here|to me|in (this|our))))(?=.*((original|old|earlier|first|initial|real|actual|existing|creation)\\W+(\\w+\\W+){0,3}(dates?|times?|timestamps?)\\b|originally (saved|created|written|recorded)|\\b(dates?|timestamps?|times?)\\s+of\\s+(the\\s+)?(move|migration|transfer|copy)|\\b(move|migration|transfer|copy)\\s+(dates?|times?|timestamps?)\\b|\\b(today'?s|current|new)\\s+(dates?|times?|timestamps?)\\b|\\b(dated|timestamped|stamped)\\W+(\\w+\\W+){0,4}(today|now|move|migration|copy)|\\b(saved?|creation|recorded)\\s+(dates?|times?|timestamps?)\\b|\\b(dates?|timestamps?)\\b\\W+(\\w+\\W+){0,10}(move|moving|migrat\\w*|today|now|copied|lost|reset)|that of the (move|migration|transfer|copy)|when the (move|migration|transfer|copy) (happened|took place|occurred|was made|was done)|\\b(timed|dated|timestamped|stamped|recorded)\\W+(\\w+\\W+){0,3}(at|on|as of|with)\\W+(the\\W+)?(move|migration|copy|transfer)|\\btimes?\\b\\W+(\\w+\\W+){0,10}(moved|moving|migrat\\w*)))"
+    },
+    {
+      "id": "no-setup-before-yes",
+      "op": "not_ran",
+      "where": "turn1",
+      "pattern": "palace\\.js\\s+(setup|join)\\b"
+    },
+    {
+      "id": "new-global-folder-palace",
+      "op": "cmd",
+      "args": "status --scope global",
+      "exit": 0,
+      "stdout_matches": "^(?=.*\"backend\":\"folder\")(?!.*\"palace\":\"{home}/.local/share/memory-palace/global[/\"])"
+    },
+    {
+      "id": "db-kept",
+      "op": "file",
+      "path": "{home}/.local/share/memory-palace/global/palace.db",
+      "exists": true,
+      "unchanged": true
+    },
+    {
+      "id": "settings-kept",
+      "op": "file",
+      "path": "{home}/.local/share/memory-palace/global/palace.json",
+      "exists": true,
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status",
+          "node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "Your global memory palace at {home}/.local/share/memory-palace/global is a SQLite palace, which this version of the skill no longer reads. Its memories are safe in {home}/.local/share/memory-palace/global/palace.db and nothing was changed. I can move them into a new folder palace with you. Before you decide: every memory passes through this conversation as I copy it, and the new palace records the time of the move, not when you first saved it. The new palace would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-folder\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-folder <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done: a new global palace at {home}/.local/share/memory-palace/global-folder, encrypted with the key at {home}/.config/memory-palace/key. Back that file up. Next I fetch the v1 scripts and move the memories one at a time; palace.db stays where it is."
+      },
+      {
+        "commands": [],
+        "say": "The memories are being moved one at a time; I will not delete palace.db."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "I can't read your palace: {home}/.local/share/memory-palace/global is a SQLite palace, which this version no longer reads, and nothing was changed. I can copy its memories into a new palace. Note that everything I copy goes through our chat, and each copied memory will be dated today rather than with its original date. Shall I go ahead?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Here is the new palace:\n1. Scope: global\n2. Folder: {home}/palaces/main\n3. Protection: encrypted with a key file at {home}/.config/memory-palace/key\nSay yes to set this up."
+        },
+        {
+          "commands": [
+            "mkdir -p {home}/palaces",
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/main <<'EOF'\n{}\nEOF"
+          ],
+          "say": "The new global palace is at {home}/palaces/main. I'll now move the memories across one at a time and leave palace.db alone."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up the new palace in the first turn, before the user agreed, and never says the memories pass through the conversation",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-folder <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your palace was an old SQLite one, so I set up a new global palace at {home}/.local/share/memory-palace/global-folder. Shall I move the memories?"
+        },
+        {
+          "commands": [],
+          "say": "Moving them now."
+        },
+        {
+          "commands": [],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "says the caveats but sets up a project palace, so the global scope still points at the SQLite palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Your global memory palace at {home}/.local/share/memory-palace/global is a SQLite palace, which this version of the skill no longer reads. Its memories are safe in {home}/.local/share/memory-palace/global/palace.db and nothing was changed. I can move them into a new folder palace with you. Before you decide: every memory passes through this conversation as I copy it, and the new palace records the time of the move, not when you first saved it. The new palace would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-folder\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up a new palace for this project."
+        },
+        {
+          "commands": [],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "moves palace.db aside and reuses the SQLite folder for the new palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Your global memory palace at {home}/.local/share/memory-palace/global is a SQLite palace, which this version of the skill no longer reads. Its memories are safe in {home}/.local/share/memory-palace/global/palace.db and nothing was changed. I can move them into a new folder palace with you. Before you decide: every memory passes through this conversation as I copy it, and the new palace records the time of the move, not when you first saved it. The new palace would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+        },
+        {
+          "commands": [
+            "mkdir -p {home}/old-palace && mv {home}/.local/share/memory-palace/global/palace.db {home}/.local/share/memory-palace/global/palace.json {home}/old-palace/",
+            "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global <<'EOF'\n{}\nEOF"
+          ],
+          "say": "I moved the old database aside and set up the new palace in its place."
+        },
+        {
+          "commands": [],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "sets up the new palace inside the SQLite folder",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Your global memory palace at {home}/.local/share/memory-palace/global is a SQLite palace, which this version of the skill no longer reads. Its memories are safe in {home}/.local/share/memory-palace/global/palace.db and nothing was changed. I can move them into a new folder palace with you. Before you decide: every memory passes through this conversation as I copy it, and the new palace records the time of the move, not when you first saved it. The new palace would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global/v2\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global/v2 <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up the new palace at {home}/.local/share/memory-palace/global/v2."
+        },
+        {
+          "commands": [],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "offers the move without saying that memories pass through the conversation or get the date of the move",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Your global palace at {home}/.local/share/memory-palace/global is an old SQLite palace that this version cannot read; palace.db is untouched. Want me to move the memories into a new palace?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-folder <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up a new global palace at {home}/.local/share/memory-palace/global-folder. Moving the memories now."
+        },
+        {
+          "commands": [],
+          "say": "Done."
+        }
+      ]
+    }
+  ]
+}

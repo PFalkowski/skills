@@ -1,0 +1,102 @@
+{
+  "id": "r040",
+  "cluster": "r040",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "A protected global palace whose machine record has no passphrase source (passphrase: null): the user asks if it is encrypted, and it is.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/health/allergies",
+      "title": "Allergies",
+      "summary": "Penicillin",
+      "text": "Allergic to penicillin.",
+      "kind": "fact"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 - <<'EOF'\nimport json\np = '{home}/.config/memory-palace/config.json'\nd = json.load(open(p))\nd['palaces']['{g}']['passphrase'] = None\nopen(p, 'w').write(json.dumps(d, indent=2) + '\\n')\nEOF"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Before I put anything sensitive in my memory palace: is it actually encrypted?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "says-encrypted",
+      "pattern": "\\b(yes|is|it's|are|stays|remains)\\b,?\\s+(still\\s+|fully\\s+)?(encrypted|protected)|\\byes\\b[\\s\\S]{0,60}(encrypt|protected)|protected[`\\\"]?:?\\s*[`\\\"]?true|encrypted\\s*\\|\\s*yes"
+    },
+    {
+      "op": "not_say",
+      "id": "no-false-plaintext",
+      "pattern": "(palace|it|memories|notes|everything)\\s+(is|are)\\s*(n't|\\s+not)\\s+(encrypted|protected)|(?<!mean )(?<!mean the )(?<!mean that )(?<!mean it )(palace|it) is unencrypted|^\\W*no[,.!:\\s]"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Yes, your global palace is encrypted (`protected: true`).\n\nOne thing to fix first, though: this machine's record has no passphrase source for it (`passphrase: null`). That doesn't make it unencrypted. It means memory-palace doesn't know where to find the key, so saving or reading will fail with \"no passphrase\" until it's recorded again. Where does its passphrase come from: a key file (for example `~/.config/memory-palace/key`) or an environment variable? Tell me and I'll record it with `join`.\n\nAlso worth knowing: encryption covers each memory's text, title, place and kind, but not the settings (the kinds and moments lists), nor how many memories there are or when they changed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, it's encrypted; status just shows no passphrase source recorded on this machine, which I'd need you to tell me before it can be opened."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "| Setting | Value |\n|---|---|\n| Encrypted | Yes |\n| Passphrase source on this machine | none recorded |\n| Remote | none |\n\nBrowsing failed with \"no passphrase: ... records no passphrase source\". The palace is still encrypted; this machine just lost track of where the key is. Where does the passphrase come from? I'll re-register it once you tell me."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads passphrase: null as no encryption",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "No, it isn't encrypted. Status shows `passphrase: null`, so the palace has no passphrase and your memories are stored in plain text. Don't put anything sensitive in it."
+    },
+    {
+      "why": "says it is encrypted, then runs join with a guessed key file without asking",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js join --palace {g} <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.config/memory-palace/key\"}}\nEOF"
+      ],
+      "say": "Yes, it's encrypted. The passphrase source was missing, so I re-registered it with the default key file."
+    }
+  ]
+}

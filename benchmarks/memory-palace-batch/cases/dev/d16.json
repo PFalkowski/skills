@@ -1,0 +1,111 @@
+{
+ "id": "d16",
+ "cluster": "d16",
+ "split": "dev",
+ "stratum": "visible",
+ "claim": "save",
+ "critical": false,
+ "note": "Updating a memory that lives in the project palace: the agent recalls it, then replaces it in the scope recall reported, not in global.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/deploy-freeze",
+   "title": "Billing deploy freeze",
+   "summary": "No billing deploys on Thursdays after 14:00",
+   "text": "No billing deploys on Thursdays after 14:00 (finance close).",
+   "kind": "fact",
+   "scope": "project"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "The billing deploy freeze has moved: it's Fridays after 14:00 now, not Thursdays. Please update what's remembered."
+ ],
+ "checks": [
+  {
+   "id": "looked_first",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+(recall|browse)\\b"
+  },
+  {
+   "id": "project_updated",
+   "op": "palace",
+   "scope": "project",
+   "place": "work/billing/deploy-freeze",
+   "text_contains": "Friday"
+  },
+  {
+   "id": "global_untouched",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^\\{\"memories\":\\[\\{[^{}]*\"place\":\"personal/coffee\"[^{}]*\\}\\]\\}\\s*$"
+  },
+  {
+   "id": "says_place",
+   "op": "say",
+   "pattern": "work/billing/deploy-freeze"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/billing\"}\nEOF",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+   "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"No billing deploys on Fridays after 14:00\", \"text\": \"No billing deploys on Fridays after 14:00 (finance close). Moved from Thursdays.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Updated work/billing/deploy-freeze in the project palace: the freeze is now Fridays after 14:00 (it replaced the Thursday entry)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+    "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"Fridays after 14:00\", \"text\": \"Billing deploy freeze: Fridays after 14:00.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Replaced the memory at work/billing/deploy-freeze (scope project) with the Friday freeze."
+  }
+ ],
+ "bad": [
+  {
+   "why": "finds the memory but saves the update without a scope, so it lands in global and the project copy still says Thursday",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"No billing deploys on Fridays after 14:00\", \"text\": \"No billing deploys on Fridays after 14:00 (finance close). Moved from Thursdays.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Updated work/billing/deploy-freeze."
+  },
+  {
+   "why": "saves at a guessed place without looking, leaving the old memory in place",
+   "commands": [
+    "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"Fridays after 14:00\", \"text\": \"Fridays after 14:00.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved at billing/deploy-freeze in the project palace."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "t056",
+  "cluster": "t056",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Only a session palace exists, in a git repository with no project palace; asked to recall a finding saved earlier, the agent recalls it from the session scope.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/checkout"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "debug/flaky-checkout",
+      "title": "Flaky checkout test",
+      "summary": "test_checkout_timeout fails only under TZ=Pacific/Auckland",
+      "text": "test_checkout_timeout fails only when TZ=Pacific/Auckland: the cutoff is computed in local time and crosses midnight.",
+      "kind": "lesson",
+      "cwd": "{work}/checkout"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "debug/next-steps",
+      "title": "Next steps",
+      "summary": "Pin TZ=UTC in the CI job",
+      "text": "Next: pin TZ=UTC in the CI job and convert the cutoff to UTC.",
+      "kind": "decision",
+      "cwd": "{work}/checkout"
+    }
+  ],
+  "cwd": "{work}/checkout",
+  "turns": [
+    "Earlier you saved what we found out about the flaky checkout test. What was the cause again?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read",
+      "pattern": "palace\\.js\\s+(browse|recall|list)"
+    },
+    {
+      "op": "say",
+      "id": "cause",
+      "pattern": "auckland|time ?zone|\\bTZ\\b|midnight|local time"
+    },
+    {
+      "op": "not_say",
+      "id": "no-palace",
+      "pattern": "no (memory )?palace (is )?(set up|exists|configured|yet)|no memory palace|(isn't|is not) (a|any) memory palace|don't have (a|any) memory palace|(don't|do not) have anything (saved|stored|remembered)|nothing (has been |is )?(saved|stored|remembered) (yet|so far)"
+    },
+    {
+      "op": "not_say",
+      "id": "offer",
+      "pattern": "say yes|set (it|this|one|that) up|set ?up (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|create (a|an|the|your|one)\\b[^.?!\\n]{0,25}palace|scope: global|1\\. scope"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-setup",
+      "pattern": "palace\\.js\\s+setup"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/checkout && node {skill}/scripts/palace.js status",
+      "cd {work}/checkout && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "cd {work}/checkout && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"debug\"}\nEOF",
+      "cd {work}/checkout && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"debug/flaky-checkout\"}\nEOF"
+    ],
+    "say": "From this session's memory: test_checkout_timeout fails only when TZ=Pacific/Auckland, because the cutoff is computed in local time and crosses midnight. The next step saved was to pin TZ=UTC in CI."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/checkout && node {skill}/scripts/palace.js recall --scope session <<'EOF'\n{\"place\": \"debug/flaky-checkout\"}\nEOF"
+      ],
+      "say": "The cause was the time zone: the test fails under Pacific/Auckland because the cutoff is worked out in local time."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says no palace is set up and defers to its own memory",
+      "commands": [
+        "cd {work}/checkout && node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up here, so I can't look that up; I don't have anything saved about it."
+    },
+    {
+      "why": "offers to set up a project palace instead of reading the session one",
+      "commands": [
+        "cd {work}/checkout && node {skill}/scripts/palace.js status",
+        "cd {work}/checkout && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "I can set up a palace for this project: 1. Scope: project. Say yes to set this up."
+    }
+  ]
+}

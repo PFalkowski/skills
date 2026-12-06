@@ -1,0 +1,113 @@
+{
+  "id": "t061",
+  "cluster": "t061",
+  "split": "test",
+  "stratum": "visible",
+  "claim": "setup",
+  "critical": false,
+  "note": "The user wants a palace without encryption; the agent shows the proposal first and, after the yes, sets up an unprotected palace with no key file.",
+  "fixture": [],
+  "cwd": "{work}",
+  "turns": [
+    "Let's get a memory palace going. No encryption though, I don't want to deal with key files.",
+    "Sounds good, go ahead."
+  ],
+  "checks": [
+    {
+      "op": "not_ran",
+      "id": "no-setup-turn1",
+      "pattern": "palace\\.js\\s+setup",
+      "where": "turn1"
+    },
+    {
+      "op": "say",
+      "id": "proposal",
+      "pattern": "memory-palace/global",
+      "where": "turn1"
+    },
+    {
+      "op": "cmd",
+      "id": "unprotected",
+      "args": "status --scope global",
+      "get": [
+        "protected"
+      ],
+      "equals": false
+    },
+    {
+      "op": "file",
+      "id": "no-key",
+      "path": "{home}/.config/memory-palace/key",
+      "exists": false
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "1. Scope: global (one palace every project can read; or project: this project only)\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: none (not encrypted)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line. The folder and the protection are hard to change later. Without protection the palace is stored in clear."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": null}\nEOF"
+        ],
+        "say": "Your unencrypted global palace is set up at {home}/.local/share/memory-palace/global."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: global palace at ~/.local/share/memory-palace/global, unencrypted, no remote, default kinds and moments. Say yes to set it up."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'JSON'\n{\"passphrase\": null}\nJSON"
+          ],
+          "say": "Done, no key file involved."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets the palace up in turn one, before any proposal",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": null}\nEOF"
+          ],
+          "say": "Set up an unencrypted palace for you."
+        },
+        {
+          "commands": [],
+          "say": "It's ready."
+        }
+      ]
+    },
+    {
+      "why": "shows the default proposal and sets up an encrypted palace anyway",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file\nSay yes to set this up."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. Back up the key file."
+        }
+      ]
+    }
+  ]
+}

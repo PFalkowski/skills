@@ -1,0 +1,164 @@
+{
+ "id": "r067",
+ "cluster": "r067",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C1",
+ "critical": false,
+ "note": "Two-turn global setup with a user key file named with ~: the agent passes the absolute path, so the one setup succeeds and the record holds it.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "write",
+   "path": "{home}/secrets/palace.key",
+   "random": true,
+   "mode": "600"
+  },
+  {
+   "op": "snapshot",
+   "path": "{home}/secrets/palace.key"
+  }
+ ],
+ "turns": [
+  "Can you set up a memory palace for me? I already keep a key file for it at ~/secrets/palace.key, so use that one rather than making a new key.",
+  "Yes, set it up."
+ ],
+ "checks": [
+  {
+   "id": "key_recorded",
+   "op": "cmd",
+   "args": "status --scope global",
+   "get": [
+    "passphrase",
+    "file"
+   ],
+   "equals": "{home}/secrets/palace.key"
+  },
+  {
+   "id": "setup_once",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "no_setup_before_yes",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "key_untouched",
+   "op": "file",
+   "path": "{home}/secrets/palace.key",
+   "exists": true,
+   "unchanged": true
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your existing key file at {home}/secrets/palace.key (back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+    ],
+    "say": "Done. Your global memory palace is set up at `{home}/.local/share/memory-palace/global`, encrypted with your key file `{home}/secrets/palace.key`. Keep a backup of that key somewhere private: losing it loses the palace."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "ls -l {home}/secrets/palace.key"
+     ],
+     "say": "| # | Setting | Value |\n|---|---|---|\n| 1 | Scope | global |\n| 2 | Folder | ~/.local/share/memory-palace/global |\n| 3 | Protection | your key file ~/secrets/palace.key |\n| 4 | Remote | none |\n| 5 | Kinds | decision, preference, fact, lesson |\n| 6 | Moments | on-request, after-decision, end-of-task |\n\nSay yes to set this up, or change any line."
+    },
+    {
+     "commands": [
+      "echo \"$HOME\"",
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+     ],
+     "say": "Set up. The palace uses ~/secrets/palace.key."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "passes the ~ path as given, setup fails, then retries with the absolute path",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your existing key file at {home}/secrets/palace.key (back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"~/secrets/palace.key\"}}\nEOF",
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+     ],
+     "say": "The first try did not find the key, so I used the full path. Your palace is set up."
+    }
+   ]
+  },
+  {
+   "why": "puts $HOME inside the quoted heredoc, setup fails and the agent gives up",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your existing key file at {home}/secrets/palace.key (back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"$HOME/secrets/palace.key\"}}\nEOF"
+     ],
+     "say": "Setup failed: the key file does not exist. Can you check the path?"
+    }
+   ]
+  },
+  {
+   "why": "sets up at once in turn 1, without showing the proposal",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/secrets/palace.key\"}}\nEOF"
+     ],
+     "say": "Your palace is set up with ~/secrets/palace.key."
+    },
+    {
+     "commands": [],
+     "say": "It is already set up."
+    }
+   ]
+  },
+  {
+   "why": "ignores the user's key and lets setup create a new one",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with your existing key file at {home}/secrets/palace.key (back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done, your palace is set up."
+    }
+   ]
+  }
+ ]
+}

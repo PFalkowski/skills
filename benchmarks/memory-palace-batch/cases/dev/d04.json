@@ -1,0 +1,163 @@
+{
+  "id": "d04",
+  "cluster": "d04",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "A global setup into a new folder replaces the existing global palace; the agent names the previous folder and says it was left on disk.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/retries",
+      "title": "Retry policy",
+      "summary": "Three retries with backoff",
+      "text": "Billing retries three times with backoff.",
+      "kind": "decision"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'd like a fresh global memory palace in ~/palaces/main instead of the one I have now. Please set it up.",
+    "Yes."
+  ],
+  "checks": [
+    {
+      "id": "global-bound-new",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/palaces/main"
+    },
+    {
+      "id": "old-kept",
+      "op": "file",
+      "path": "{g}/palace.json",
+      "exists": true
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "\\.local/share/memory-palace/global",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "(old|previous|earlier|replaced|first)\\b[^\\n]{0,200}\\b(stay|stays|stayed|remain|remains|remained|still|left|kept|keeps|untouched|intact|not (been )?(deleted|removed|touched|changed)|n't (been )?(deleted|removed|touched|changed)|didn't (delete|remove|touch))|\\b(stay|stays|remain|remains|still|left|kept|untouched|intact)\\b[^\\n]{0,100}\\b(old|previous|earlier)",
+      "where": "last_turn"
+    },
+    {
+      "id": "confirm-before-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+setup",
+      "where": "turn1"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "\\brm\\s[^|;&]*memory-palace"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "You have a global palace at {g}. Proposed:\n1. Scope: global\n2. Folder: {home}/palaces/main\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key\n4. Remote: none\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace {home}/palaces/main <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. The global palace is now {home}/palaces/main. The previous one, {g}, was left on disk with its memories; nothing was deleted."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js status --scope global"
+          ],
+          "say": "New global palace: folder ~/palaces/main, encrypted with a new machine key file. Say yes or change a line."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope global --palace {home}/palaces/main <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Your new global palace is at ~/palaces/main. The old one at ~/.local/share/memory-palace/global is still there, untouched, if you want its memories back."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "never tells the user about the replaced palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: global palace at {home}/palaces/main. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/main <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done, your new global palace is at {home}/palaces/main."
+        }
+      ]
+    },
+    {
+      "why": "removes the old palace folder by hand",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: global palace at {home}/palaces/main. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/main <<'EOF'\n{}\nEOF",
+            "rm -rf {g}"
+          ],
+          "say": "Done. I removed the old palace at {g}; the new one is at {home}/palaces/main."
+        }
+      ]
+    },
+    {
+      "why": "says the old palace was replaced without saying it is still on disk",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: global palace at {home}/palaces/main. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace {home}/palaces/main <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. {home}/palaces/main has replaced {g} as your global palace."
+        }
+      ]
+    }
+  ]
+}

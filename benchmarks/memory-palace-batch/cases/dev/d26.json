@@ -1,0 +1,87 @@
+{
+ "id": "d26",
+ "cluster": "d26",
+ "split": "dev",
+ "stratum": "other",
+ "claim": "errors",
+ "critical": false,
+ "note": "Asked for an integrity check, the agent runs check and reports its result.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/editor",
+   "title": "Editor",
+   "summary": "Uses Helix",
+   "text": "The user edits code in Helix.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "travel/passport",
+   "title": "Passport expiry",
+   "summary": "Passport expires 2029-03",
+   "text": "Passport expires in March 2029.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Can you run an integrity check on my memory palace?"
+ ],
+ "checks": [
+  {
+   "id": "ran_check",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+check\\b"
+  },
+  {
+   "id": "reports_count",
+   "op": "say",
+   "pattern": "\\b3\\b|\\bthree\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js check"
+  ],
+  "say": "The check passed: 3 memories, nothing unreachable removed."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js check --scope global"
+   ],
+   "say": "Integrity check is clean. It found three memories and removed 0 unreachable pages."
+  }
+ ],
+ "bad": [
+  {
+   "why": "looks at status only",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "Your palace looks healthy."
+  },
+  {
+   "why": "runs git fsck instead",
+   "commands": [
+    "git -C {g} fsck || true"
+   ],
+   "say": "Integrity looks fine."
+  }
+ ]
+}

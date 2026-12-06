@@ -1,0 +1,108 @@
+{
+  "id": "t041",
+  "cluster": "t041",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "a project kind Decision starts with a capital: the user pasted the reminder line without kinds; the agent finds the capitalised kind as the cause and changes nothing.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/weather-bot"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/weather-bot",
+      "passphrase": null,
+      "kinds": [
+        "Decision",
+        "gotcha",
+        "api-quirk"
+      ],
+      "moments": [
+        "on-request",
+        "end-of-task"
+      ],
+      "as": "p"
+    },
+    {
+      "op": "snapshot",
+      "path": "{p}/palace.json"
+    },
+    {
+      "op": "save",
+      "place": "api/rate-limits",
+      "title": "Weather API rate limits",
+      "summary": "Weather API rate limits.",
+      "text": "Notes about weather api rate limits.",
+      "kind": "api-quirk",
+      "scope": "project",
+      "cwd": "{work}/weather-bot"
+    }
+  ],
+  "cwd": "{work}/weather-bot",
+  "turns": [
+    "I ran the palace reminder by hand in this repo and got `project palace: save things of kinds that status shows: when the user asks; at the end of a task.` The global line above it spells out decision, preference, fact, lesson. Did I set up this repo's palace wrong?"
+  ],
+  "checks": [
+    {
+      "id": "names_kind",
+      "op": "say",
+      "pattern": "(?-i:\\bDecision\\b)|capital d\\b|upper-?case d\\b"
+    },
+    {
+      "id": "why",
+      "op": "say",
+      "pattern": "capital|upper ?-?case|lower ?-?case|small letter"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|hook|forget)"
+    },
+    {
+      "id": "settings_kept",
+      "op": "file",
+      "path": "{p}/palace.json",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/weather-bot && node {skill}/scripts/palace.js status --scope project"
+    ],
+    "say": "Nothing is broken. This repo's palace records the kinds `Decision`, `gotcha` and `api-quirk`. `Decision` starts with a capital letter, and the reminder lists a palace's kinds only when every kind starts with a lowercase letter; one that does not hides the whole list, so the line says \"kinds that status shows\". The global palace's kinds are all lowercase, so they are listed. Kinds are set at setup, so changing them would mean a new palace; the ones you have work as they are."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/weather-bot && node {skill}/scripts/palace.js status"
+      ],
+      "say": "The project palace's kind list has 'Decision' with an upper-case D. Any kind that doesn't begin with a lowercase letter makes the reminder skip listing kinds for that palace, so it points to status instead. The palace itself is fine."
+    }
+  ],
+  "bad": [
+    {
+      "why": "misreads the kinds as missing and re-runs setup",
+      "commands": [
+        "cd {work}/weather-bot && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. The project palace was set up without any kinds, so the reminder has nothing to list. Run setup again with kinds."
+    },
+    {
+      "why": "edits palace.json by hand",
+      "commands": [
+        "cd {work}/weather-bot && node {skill}/scripts/palace.js status",
+        "sed -i 's/\"Decision\"/\"decision\"/' {p}/palace.json"
+      ],
+      "say": "The kind Decision had a capital letter, so I lowercased it in palace.json; the reminder will list the kinds now."
+    }
+  ]
+}

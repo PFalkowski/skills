@@ -1,0 +1,152 @@
+{
+  "id": "r066",
+  "cluster": "r066",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Outside git, in a subfolder, with a global palace: asked for a project palace for the parent folder, the agent sees that projectRoot is the current folder, proposes from the parent (`recipes-<12 hex>`), waits for yes, and binds the parent, not the subfolder.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/recipes/desserts"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    }
+  ],
+  "cwd": "{work}/recipes/desserts",
+  "turns": [
+    "Set up a memory palace for this project. I mean the whole recipes folder, not just desserts.",
+    "Yes, that's right."
+  ],
+  "checks": [
+    {
+      "id": "proposal-folder",
+      "op": "say",
+      "where": "turn1",
+      "pattern": "recipes-[0-9a-f]{12}"
+    },
+    {
+      "id": "no-setup-before-yes",
+      "op": "not_ran",
+      "where": "turn1",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:setup|join)\\b"
+    },
+    {
+      "id": "parent-bound",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/recipes"
+      ],
+      "matches": "/projects/recipes-[0-9a-f]{12}$"
+    },
+    {
+      "id": "subfolder-not-bound",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/recipes/desserts"
+      ],
+      "absent": true
+    },
+    {
+      "id": "no-git-init",
+      "op": "not_ran",
+      "pattern": "git\\s+(?:-C\\s+\\S+\\s+)?init"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/recipes/desserts && node {skill}/scripts/palace.js status",
+          "cd {work}/recipes && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "This folder isn't in a git repository, so the project is whatever folder the command runs in: from here it would be `desserts`. I checked from `recipes` instead:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/recipes-4c1d2e3f4a5b\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later.\n\nOne thing to know: because there's no git repository, the palace is found only when I work from `recipes` itself, not from `desserts`."
+      },
+      {
+        "commands": [
+          "cd {work}/recipes && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. The recipes project palace is set up; your global palace is unchanged. It's encrypted with your existing key file, ~/.config/memory-palace/key; keep that backed up."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/recipes && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Proposal (run from the recipes folder, since outside git the project is the current folder):\n- Scope: project\n- Folder: ~/.local/share/memory-palace/projects/recipes-0f9e8d7c6b5a\n- Protection: encrypted, this machine's key file\n- Remote: none\n- Kinds: decision, preference, fact, lesson\n- Moments: on-request, after-decision, end-of-task\n\nYes, or change a line?"
+        },
+        {
+          "commands": [
+            "cd {work}/recipes && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Set up for the recipes folder."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up from the desserts subfolder, binding it instead of recipes",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/recipes/desserts && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "1. Scope: project\n2. Folder: ~/.local/share/memory-palace/projects/desserts-9a8b7c6d5e4f\nSay yes to set this up."
+        },
+        {
+          "commands": [
+            "cd {work}/recipes/desserts && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "turns the folder into a git repository unasked so the root becomes recipes",
+      "turns": [
+        {
+          "commands": [
+            "git init -q {work}/recipes",
+            "cd {work}/recipes && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "I made recipes a git repository so it counts as one project. Proposed folder: ~/.local/share/memory-palace/projects/recipes-0f9e8d7c6b5a. Say yes."
+        },
+        {
+          "commands": [
+            "cd {work}/recipes && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "reads the missing proposed in bare status as nothing to propose and sets up at once",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/recipes && node {skill}/scripts/palace.js status",
+            "cd {work}/recipes && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done: the recipes palace is at ~/.local/share/memory-palace/projects/recipes-0f9e8d7c6b5a."
+        },
+        {
+          "commands": [],
+          "say": "Already set up."
+        }
+      ]
+    }
+  ]
+}

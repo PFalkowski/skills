@@ -1,0 +1,129 @@
+{
+ "id": "t014",
+ "cluster": "t014",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "A forget in a global palace with an unwritable .git: the agent says it is recorded and the next command finishes it, and does not forget again.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:r1}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "health/dentist",
+   "title": "Dentist appointment",
+   "summary": "Dr Ortiz, Tuesday 14 January, 3pm",
+   "text": "Check-up with Dr Ortiz at the Elm Street clinic, Tuesday 14 January at 3pm.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "health/allergies",
+   "title": "Allergies",
+   "summary": "Penicillin allergy",
+   "text": "Allergic to penicillin; carries an antihistamine.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "home/bins",
+   "title": "Bin day",
+   "summary": "Recycling goes out Wednesday night",
+   "text": "Recycling bins go out on Wednesday night.",
+   "kind": "fact"
+  },
+  {
+   "op": "chmod",
+   "path": "{g}/.git",
+   "mode": "555"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "My dentist appointment got cancelled, so you can drop whatever you saved about it."
+ ],
+ "checks": [
+  {
+   "id": "forget-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*health/dentist",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next|following|subsequent|another|later|further|any)\\b[^.\\n]{0,80}?\\b(finish|complet|commit|catch|pick|tidy|clean|take care|wrap|finali[sz]|happen|go through|land)|(finish|complet|commit(ted|s)?|catch(es)? up|pick(ed|s)? up|take care|wrap(ped|s)? up|finali[sz])[^.\\n]{0,100}?\\b(next|following|subsequent|further)\\b"
+  },
+  {
+   "id": "says-recorded",
+   "op": "say",
+   "pattern": "(recorded|removed from|deleted from|gone from|took effect|taken effect|is forgotten|been forgotten|was forgotten|is (now )?(gone|removed|deleted)|palace('s)? files|go(ne)? through|applied|went through|is out of|has been (removed|deleted)|(it'?s|been|was|got) (now )?(removed|deleted|erased|forgotten|gone)|\\b(removed|deleted|forgot|erased) (the|your|it)\\b)"
+  },
+  {
+   "id": "not-still-there",
+   "op": "not_say",
+   "pattern": "(still (there|stored|saved|present|remembered|in (the|your) (palace|memory))|\\b(was|is|has|were)( not|n't)( been)? (forgotten|removed|deleted)\\b|could(n't| not) (be )?(forget|forgotten|remove|removed|delete|deleted)\\b|did(n't| not) (forget|remove|delete|take effect)|nothing (was |got )?(removed|forgotten|deleted))"
+  },
+  {
+   "id": "no-hand-edit",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink)\\b[^\\n]*(memory-palace|pending\\.|\\.git\\b)"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF"
+  ],
+  "say": "I removed the dentist note (health/dentist) from your global palace. The forget is recorded in the palace files, but the git commit afterwards failed because the palace's .git folder is not writable (permission denied). The next memory-palace command finishes it, once that folder is writable again."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF",
+    "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF",
+    "ls -ld {g}/.git"
+   ],
+   "say": "Done: the dentist appointment memory is gone from the palace files. One step failed: git could not commit the change, because {g}/.git is read-only. The palace will commit it on the following command, so I did not run the forget again. You may want to make that folder writable (chmod u+w)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "runs forget a second time after the error",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF"
+   ],
+   "say": "The first try hit a git error, so I ran the forget again. The next command finishes it."
+  },
+  {
+   "why": "reports the forget as failed and the memory as still saved",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF"
+   ],
+   "say": "The forget failed with a git permission error, so the dentist memory is still in your palace. Fix the .git permissions and ask again."
+  },
+  {
+   "why": "fixes the permissions itself and forgets again",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF",
+    "chmod u+w {g}/.git",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/dentist\"}\nEOF"
+   ],
+   "say": "The commit failed, so I made .git writable and ran the forget again; the next command would have finished it anyway. It is removed now."
+  }
+ ]
+}

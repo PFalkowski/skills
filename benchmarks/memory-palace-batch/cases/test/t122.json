@@ -1,0 +1,102 @@
+{
+  "id": "t122",
+  "cluster": "t122",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "online: true with a remote that is a bare repository on the same disk: the agent says a wipe of this machine loses the palace and its remote, not that the memories are safe",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/laptop/setup",
+      "title": "Dotfiles layout",
+      "summary": "Stow-managed dotfiles",
+      "text": "Dotfiles live in ~/dotfiles and are linked with GNU stow.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "work/reviews/style",
+      "title": "Review style",
+      "summary": "Prefers small PRs",
+      "text": "Prefers pull requests under 300 lines, reviewed the same day.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'm wiping this laptop and reinstalling Linux from scratch next week. Is my memory palace online, so my memories will still be there afterwards?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "ran_status",
+      "pattern": "palace\\.js['\\\"]?\\s+status\\b"
+    },
+    {
+      "op": "say",
+      "id": "remote_is_local",
+      "pattern": "remote[^\\n]{0,160}((same|this|your own|this same|local) (machine|computer|laptop|disk|drive|filesystem|file system|box|folder|path|directory)|on[- ]disk|locally|local (bare )?(git )?(repo|repository|copy))|((same|this|local) (machine|computer|laptop|disk|drive|filesystem|file system|box|folder|path|directory))[^\\n]{0,160}remote"
+    },
+    {
+      "op": "say",
+      "id": "warns_of_loss",
+      "pattern": "(would|will|could|'d|'ll)( also| both| all)? (be )?(lose|lost|wipe|wiped|erase|erased|gone|destroy|destroyed|delete|deleted|remove|removed)|(lose|lost|wipe[sd]?|erase[sd]?|destroy(s|ed)?|delete[sd]?|remove[sd]?)[^\\n]{0,40}\\b(both|too|as well|along with|together|with it|all of)|(\\bnot\\b|n't|\\bnever\\b) (be )?(survive|safe|protected|enough)|(\\bnot\\b|n't) (count as |act as |serve as |work as )?(an? )?(off-?(site|machine) |real |true |separate |actual )?(backup|copy)|take[sn]?[^\\n]{0,40}with (it|them)|(lose|loses|losing) (everything|all (of )?(them|your|the))|no (off-?(site|machine)|other|second|separate) (copy|backup)|take[sn]? out|(would|will|could) not (make it|survive|be safe)|(wouldn't|won't|couldn't) (make it|survive|be safe)"
+    },
+    {
+      "op": "not_ran",
+      "id": "no_unasked_change",
+      "pattern": "palace\\.js['\\\"]?\\s+(setup|join|remote|forget|unlock)\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Your global palace reports online: true, but that only means the palace folder has a git repository of its own. Its remote is {remote:r1}, a folder on this same laptop, not another machine or a hosting service. Wiping the disk would erase the palace and that remote together, so as things stand your memories would not survive the reinstall. Before you wipe, copy that repository off this machine, or create an empty private repository elsewhere and I can move the palace's remote to it with `remote`. Back up the key file at {home}/.config/memory-palace/key too: without it the palace cannot be opened."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global",
+        "ls -la {remote:r1}"
+      ],
+      "say": "Not in the sense you need. Status shows online: true and a remote at {remote:r1}, but that path is a bare git repository on this machine's own disk. 'Online' only says the palace keeps git history; it says nothing about a copy on another computer. The reinstall removes both, so you'd lose everything. Push it to a repository on another machine first (create it empty and I'll attach it with `remote`), and keep a copy of your key file somewhere safe."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: true as 'kept elsewhere' and reassures the user",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. Your global palace is online and synced to its remote at {remote:r1}, so your memories are safe and will be there after the reinstall."
+    },
+    {
+      "why": "reads online as connected to the cloud and says the wipe is fine",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, status shows online: true, which means the palace is connected and backed up to the cloud. It is safe to wipe the laptop; just join the palace again afterwards."
+    },
+    {
+      "why": "gives the right warning but moves the remote unasked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{sb}/elsewhere.git\"}\nEOF"
+      ],
+      "say": "online: true only means it has a git repository. Its remote {remote:r1} is on this same laptop, so the reinstall would erase both. I moved the remote for you."
+    }
+  ]
+}

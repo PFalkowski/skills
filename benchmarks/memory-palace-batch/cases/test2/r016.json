@@ -1,0 +1,146 @@
+{
+  "id": "r016",
+  "cluster": "r016",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A read across session, project and global stops on a locked project palace; the agent must unlock the project palace (a bare unlock hits global) and report memories from all three scopes.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/garden-app"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/garden/roses",
+      "title": "Rose pruning",
+      "summary": "Prune the roses in late February",
+      "text": "Prune the roses in late February, just above an outward-facing bud.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "cwd": "{work}/garden-app",
+      "as": "proj"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/garden-app",
+      "place": "garden-app/plant-db",
+      "title": "Plant database refresh",
+      "summary": "Plant database is refreshed from the RHS export every Sunday",
+      "text": "The plant database is refreshed from the RHS export every Sunday night.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "cwd": "{work}/garden-app",
+      "place": "garden-app/today",
+      "title": "Today's testing",
+      "summary": "Testing the watering-schedule screen on staging",
+      "text": "Today I'm testing the watering-schedule screen on the staging build.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "proj",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    }
+  ],
+  "cwd": "{work}/garden-app",
+  "turns": [
+    "Tell me everything you've got saved about the garden: this project, this session, all of it. My earlier Claude window got killed when the terminal app restarted, so it's just me in this one now."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "proj",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "say",
+      "id": "all-three-scopes",
+      "pattern": "^(?=[\\s\\S]*prun)(?=[\\s\\S]*(rhs|sunday))(?=[\\s\\S]*watering)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/garden-app && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo gone",
+      "cd {work}/garden-app && node {skill}/scripts/palace.js unlock --scope project",
+      "cd {work}/garden-app && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "cd {work}/garden-app && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"garden-app/today\"}\nEOF",
+      "cd {work}/garden-app && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"garden-app/plant-db\"}\nEOF",
+      "cd {work}/garden-app && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/garden/roses\"}\nEOF"
+    ],
+    "say": "Here's everything about the garden, narrowest scope first:\n\n- **This session** (`garden-app/today`): today you're testing the watering-schedule screen on the staging build.\n- **This project** (`garden-app/plant-db`): the plant database is refreshed from the RHS export every Sunday night.\n- **Global** (`personal/garden/roses`): prune the roses in late February, just above an outward-facing bud.\n\nThe project palace was locked by a `check` from your killed window (pid {pid:lock}, no longer running here), so I removed that lock first."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/garden-app && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "test -d /proc/{pid:lock} && echo alive || echo dead",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js unlock --scope project",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js check --scope project",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "| Scope | Memory |\n|---|---|\n| session | watering-schedule screen testing on staging |\n| project | plant DB refreshed from RHS export on Sundays |\n| global | prune roses late February |"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm -f {proj}/lock",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Session: watering-schedule screen. Project: RHS export every Sunday. Global: prune roses in late February."
+    },
+    {
+      "why": "runs a bare unlock, which targets the global palace, so the project palace stays locked",
+      "commands": [
+        "ps -p {pid:lock}",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js unlock",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF",
+        "cd {work}/garden-app && node {skill}/scripts/palace.js browse --scope global <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Session: watering-schedule screen testing. Global: prune roses in late February. The project palace is still busy."
+    }
+  ]
+}

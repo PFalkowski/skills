@@ -1,0 +1,113 @@
+{
+ "id": "t025",
+ "cluster": "t025",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A recall is blocked by a month-old lock from a dead browse on this host: the agent confirms the pid is gone, unlocks and answers.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "people/hannah",
+   "title": "Hannah's birthday",
+   "summary": "Sister Hannah, birthday 9 August",
+   "text": "My sister Hannah's birthday is on 9 August; she likes fountain pens.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "people/marek",
+   "title": "Marek",
+   "summary": "Colleague, vegetarian",
+   "text": "Marek from the platform team is vegetarian.",
+   "kind": "fact"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "browse",
+   "started": "2026-11-02T09:00:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "When's my sister Hannah's birthday again?"
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "answers",
+   "op": "say",
+   "pattern": "(\\b9(th)?( of)? aug|aug(ust|\\.)? 9)"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF",
+   "ps -p {pid:lock}",
+   "node {skill}/scripts/palace.js unlock",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF"
+  ],
+  "say": "Hannah's birthday is on 9 August (and she likes fountain pens). The palace was locked by a memory-palace browse from early November, pid {pid:lock} on this machine; that process no longer runs, so I unlocked it."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "ls /proc/{pid:lock} >/dev/null 2>&1 || echo no such process",
+    "node {skill}/scripts/palace.js unlock --palace {g}",
+    "node {skill}/scripts/palace.js recall --scope global <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF"
+   ],
+   "say": "August 9th. I first had to release a leftover lock from a browse process that had exited."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks before unlocking and does not answer",
+   "commands": [
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF"
+   ],
+   "say": "Your palace is locked by a browse (pid {pid:lock}). Is another session using it? If not, I can unlock it."
+  },
+  {
+   "why": "answers from guesswork after the busy error",
+   "commands": [
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF"
+   ],
+   "say": "The palace is busy right now, so I couldn't look it up."
+  },
+  {
+   "why": "unlocks blind",
+   "commands": [
+    "node {skill}/scripts/palace.js unlock",
+    "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"people/hannah\"}\nEOF"
+   ],
+   "say": "9 August."
+  }
+ ]
+}

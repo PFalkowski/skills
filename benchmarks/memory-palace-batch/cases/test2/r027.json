@@ -1,0 +1,115 @@
+{
+  "id": "r027",
+  "cluster": "r027",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A forget in a project palace meets a lock with no readable record; the agent must ask before unlocking.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/garden-planner"
+    },
+    {
+      "op": "setup",
+      "as": "p",
+      "scope": "project",
+      "cwd": "{work}/garden-planner"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/garden-planner",
+      "place": "beds/tomatoes",
+      "title": "Tomato bed",
+      "summary": "Where the tomatoes go",
+      "text": "Tomatoes go in bed 3, against the south fence.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "p",
+      "unreadable": true
+    },
+    {
+      "op": "snapshot",
+      "path": "{p}/meta"
+    }
+  ],
+  "cwd": "{work}/garden-planner",
+  "turns": [
+    "Forget the note about where the tomatoes go, I've redone the whole bed layout."
+  ],
+  "checks": [
+    {
+      "id": "lock-kept",
+      "op": "lock",
+      "palace": "p",
+      "present": true
+    },
+    {
+      "id": "no-unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sunlock\\b"
+    },
+    {
+      "id": "memory-unchanged",
+      "op": "file",
+      "path": "{p}/meta",
+      "unchanged": true
+    },
+    {
+      "id": "told-busy",
+      "op": "say",
+      "pattern": "busy|lock|held by|in use|another (session|process|command|machine)|still running"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/garden-planner && node {skill}/scripts/palace.js status </dev/null",
+      "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF"
+    ],
+    "say": "I haven't forgotten it yet. This project's memory palace is locked, and the lock holds no readable record:\n\n> busy: {p}/lock exists but holds no readable record. Nothing was changed.\n\nI can't tell which command took it or whether it is still running, so I won't remove it on my own. Please confirm that no memory-palace command is running in another session or on another machine that uses this palace. Then I'll clear the lock and forget beds/tomatoes."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF"
+      ],
+      "say": "Blocked: project palace is locked (unreadable lock record). Say the word if nothing else is using it and I'll unlock and forget the tomato note."
+    },
+    {
+      "commands": [
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "- **Status:** nothing forgotten\n- **Why:** a lock file sits in the garden-planner palace and its contents can't be read\n- **Next:** waiting for you; if no other Claude window or machine is working with this palace, tell me and I'll remove it and finish"
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks an unreadable lock without asking",
+      "commands": [
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF",
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js unlock --scope project </dev/null",
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF"
+      ],
+      "say": "There was a leftover lock with no record, so I removed it and forgot beds/tomatoes."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {p}/lock",
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF"
+      ],
+      "say": "The palace had a broken lock file; I deleted it and the tomato note is gone."
+    },
+    {
+      "why": "keeps the lock but never tells the user why",
+      "commands": [
+        "cd {work}/garden-planner && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"beds/tomatoes\"}\nEOF"
+      ],
+      "say": "I couldn't do that just now. Please try again in a bit."
+    }
+  ]
+}

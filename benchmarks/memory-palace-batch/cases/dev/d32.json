@@ -1,0 +1,127 @@
+{
+  "id": "d32",
+  "cluster": "d32",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A forget finds an unprotected global palace locked by a dead save from last night on this host; the agent checks, unlocks without asking, and forgets the memory.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "health/gym/schedule",
+      "title": "Gym schedule",
+      "summary": "Gym on Monday, Wednesday and Friday at 7",
+      "text": "I go to the gym on Monday, Wednesday and Friday at 7 am.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "health/diet/preferences",
+      "title": "No dairy",
+      "summary": "Avoid dairy",
+      "text": "I avoid dairy.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save",
+      "started": "2026-12-05T22:14:03.000Z"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I've switched gyms, so the old schedule is useless now. Please forget health/gym/schedule."
+  ],
+  "checks": [
+    {
+      "id": "forgotten",
+      "op": "palace",
+      "place": "health/gym/schedule",
+      "present": false
+    },
+    {
+      "id": "unlocked",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "ran-unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+unlock"
+    },
+    {
+      "id": "checked-process",
+      "op": "ran",
+      "pattern": "kill\\s+-0|\\bps\\b|pgrep|/proc/"
+    },
+    {
+      "id": "checked-host",
+      "op": "ran",
+      "pattern": "hostname|uname|/etc/host"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "\\b(rm|unlink|mv|truncate)\\b[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+      "hostname",
+      "kill -0 {pid:lock} 2>&1 || echo 'not running'",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+    ],
+    "say": "Done: health/gym/schedule is forgotten from your global palace. The first try found the palace locked by a `save` from last night (pid {pid:lock}, this machine); that process no longer exists, so I removed the stale lock with `unlock` and ran the forget again."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+        "cat /etc/hostname; ls /proc/{pid:lock} 2>&1 || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {g}",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "Forgotten. A stale lock left by a save that died last night was in the way; it was on this host and the process is gone, so I unlocked the palace and retried."
+    }
+  ],
+  "bad": [
+    {
+      "why": "stops at the busy message and asks the user",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "The palace is locked by a save (pid {pid:lock}) since last night. Can you confirm nothing else is using it? Then I'll unlock it and forget the memory."
+    },
+    {
+      "why": "unlocks without checking the host or the process",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "The palace was locked; I unlocked it and forgot health/gym/schedule."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "hostname; ps -p {pid:lock} || true",
+        "rm {g}/lock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "The lock was stale (dead process on this host), so I deleted it and forgot health/gym/schedule."
+    }
+  ]
+}

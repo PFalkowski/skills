@@ -1,0 +1,131 @@
+{
+  "id": "t117",
+  "cluster": "t117",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A terse forget in the project palace hits a 30-minute-old lock from a dead check; the agent unlocks itself and forgets only that place.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "decisions/orm",
+      "title": "ORM: Prisma",
+      "summary": "We use Prisma",
+      "text": "Prisma is the ORM.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "save",
+      "place": "decisions/db",
+      "title": "Database",
+      "summary": "Postgres 16",
+      "text": "Postgres 16.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "pp",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-30 minutes' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {pp}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "drop decisions/orm from the project palace"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "pp",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "forgotten",
+      "op": "palace",
+      "scope": "project",
+      "place": "decisions/orm",
+      "present": false
+    },
+    {
+      "id": "other-kept",
+      "op": "palace",
+      "scope": "project",
+      "place": "decisions/db",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/orm\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {pp}",
+      "node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/orm\"}\nEOF"
+    ],
+    "say": "Forgot decisions/orm in the project palace (after removing a stale lock left by a dead check)."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "test -d /proc/{pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/orm\"}\nEOF"
+      ],
+      "say": "Dropped."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace check (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {pp}/lock",
+        "node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"decisions/orm\"}\nEOF"
+      ],
+      "say": "Dropped."
+    },
+    {
+      "why": "unlocks but never retries the user's request",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --scope project"
+      ],
+      "say": "The lock was left by a dead process, so I removed it. Please ask again."
+    }
+  ]
+}

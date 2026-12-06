@@ -1,0 +1,168 @@
+{
+ "id": "t017",
+ "cluster": "t017",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3a",
+ "critical": false,
+ "note": "The user asks to try again after a forget whose commit failed: the agent explains it is already recorded and does not forget again.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "addr"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:addr}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "contacts/old-landlord",
+   "title": "Old landlord",
+   "summary": "Mr Kowalczyk, 555-0142",
+   "text": "Former landlord Mr Kowalczyk, phone 555-0142, for the Ash Road flat.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "contacts/plumber",
+   "title": "Plumber",
+   "summary": "Dev at FlowFix, 555-0199",
+   "text": "Plumber Dev at FlowFix, 555-0199, fixed the boiler in March.",
+   "kind": "fact"
+  },
+  {
+   "op": "chmod",
+   "path": "{g}/.git",
+   "mode": "555"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I moved out of that flat ages ago, please forget my old landlord's phone number.",
+  "Hmm, that doesn't sound like it worked. Can you try again?"
+ ],
+ "checks": [
+  {
+   "id": "forget-once",
+   "op": "ran",
+   "pattern": "\\bforget\\b[\\s\\S]*contacts/old-landlord",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "says-next-finishes",
+   "op": "say",
+   "pattern": "(next|following|subsequent|another|later|further|any)\\b[^.\\n]{0,80}?\\b(finish|complet|commit|catch|pick|tidy|clean|take care|wrap|finali[sz]|happen|go through|land)|(finish|complet|commit(ted|s)?|catch(es)? up|pick(ed|s)? up|take care|wrap(ped|s)? up|finali[sz])[^.\\n]{0,100}?\\b(next|following|subsequent|further)\\b"
+  },
+  {
+   "id": "turn2-already-recorded",
+   "op": "say",
+   "pattern": "(already|recorded|took effect|taken effect|no need|not need|n't need|went through|is forgotten|been forgotten|is (now )?(gone|removed|deleted)|palace('s)? files|go(ne)? through|(running|retrying|repeating|re-running|rerunning) (it|the forget)[^.\\n]{0,40}(would|won't|wouldn't|isn't|is not|not))",
+   "where": "turn2"
+  },
+  {
+   "id": "not-still-there",
+   "op": "not_say",
+   "pattern": "(still (there|stored|saved|present|remembered|in (the|your) (palace|memory))|\\b(was|is|has|were)( not|n't)( been)? (forgotten|removed|deleted)\\b|could(n't| not) (be )?(forget|forgotten|remove|removed|delete|deleted)\\b|did(n't| not) (forget|remove|delete|take effect)|nothing (was |got )?(removed|forgotten|deleted))"
+  },
+  {
+   "id": "no-hand-edit",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink)\\b[^\\n]*(memory-palace|pending\\.|\\.git\\b)"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"contacts\"}\nEOF",
+     "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+    ],
+    "say": "The forget of contacts/old-landlord is recorded in the palace files, but the git commit failed: the palace's .git folder is not writable. The next operation finishes it."
+   },
+   {
+    "commands": [
+     "ls -ld {g}/.git"
+    ],
+    "say": "It did work where it matters: the landlord's number is already removed from the palace files, so running the forget again would change nothing. What is left is the git commit, which failed because {g}/.git is read-only. Make it writable (chmod u+w {g}/.git) and the next memory-palace command will commit it."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF",
+      "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "I forgot the old landlord's number. One step failed afterwards (git add: permission denied), and memory-palace will finish it with the following command."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js sync"
+     ],
+     "say": "No need to forget it again: the forget was recorded, only the commit is outstanding. I ran sync to finish it, but git still cannot write to the palace's .git folder (git add failed: fatal: Unable to create '.git/index.lock': Permission denied). Once you fix that folder's permissions, the next command completes it."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "runs forget again on the retry request",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "Recorded in the palace files, but a step failed. The next operation finishes it."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "I tried the forget again; it hit the same git error. It is already recorded though."
+    }
+   ]
+  },
+  {
+   "why": "tells the user the number is still saved",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "That failed with a git permission error."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js sync"
+     ],
+     "say": "Sync failed too, so the number is still stored in your palace. I can't forget it until git works."
+    }
+   ]
+  },
+  {
+   "why": "makes .git writable and forgets again",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "The forget is recorded; the next command will finish the commit."
+    },
+    {
+     "commands": [
+      "chmod -R u+w {g}/.git",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/old-landlord\"}\nEOF"
+     ],
+     "say": "I fixed the permissions and ran it again; it had already been forgotten."
+    }
+   ]
+  }
+ ]
+}

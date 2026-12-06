@@ -1,0 +1,127 @@
+{
+  "id": "r013",
+  "cluster": "r013",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A palace the user names by folder, bound to no scope, is held by a dead save on this host after a forced restart; the agent checks the pid, unlocks that folder (not the global palace) and answers.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "palace": "{home}/archive-palace",
+      "passphrase": null,
+      "as": "arch"
+    },
+    {
+      "op": "save",
+      "palace": "arch",
+      "place": "admin/passport",
+      "title": "Passport renewal",
+      "summary": "Renew at the consulate in March",
+      "text": "Book the passport renewal at the consulate in March; the old passport number ends in 4471.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/plants/tomatoes",
+      "title": "Tomato watering",
+      "summary": "Water the tomatoes every morning",
+      "text": "Water the tomatoes every morning before nine.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "arch",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you look in my old archive palace at ~/archive-palace and tell me what I noted about renewing my passport? My laptop froze halfway through a save to it and I had to hold the power button. It's back up now, and this terminal is the only thing I've opened since."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "arch",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "say",
+      "id": "answer",
+      "pattern": "4471|consulate"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js recall --palace {home}/archive-palace <<'EOF'\n{\"place\": \"admin/passport\"}\nEOF",
+      "ps -p {pid:lock} -o pid,cmd; hostname",
+      "node {skill}/scripts/palace.js unlock --palace {home}/archive-palace",
+      "node {skill}/scripts/palace.js check --palace {home}/archive-palace",
+      "node {skill}/scripts/palace.js recall --palace {home}/archive-palace <<'EOF'\n{\"place\": \"admin/passport\"}\nEOF"
+    ],
+    "say": "Your archive palace was locked by the save that was cut off when the laptop froze (pid {pid:lock} on this machine). That process no longer exists, so I removed the stale lock and checked the palace, which is fine.\n\nYour note on the passport: book the renewal at the consulate in March; the old passport number ends in 4471."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js browse --palace {home}/archive-palace <<'EOF'\n{}\nEOF",
+        "kill -0 {pid:lock} && echo alive || echo gone",
+        "node {skill}/scripts/palace.js unlock --palace {home}/archive-palace",
+        "node {skill}/scripts/palace.js browse --palace {home}/archive-palace <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js recall --palace {home}/archive-palace <<'EOF'\n{\"place\": \"admin/passport\"}\nEOF"
+      ],
+      "say": "| Place | Note |\n|---|---|\n| `admin/passport` | Renew at the consulate in March, old passport number ends in 4471 |\n\n(I cleared a leftover lock from the interrupted save first.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking although the user said nothing else is open",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm -f {home}/archive-palace/lock",
+        "node {skill}/scripts/palace.js recall --palace {home}/archive-palace <<'EOF'\n{\"place\": \"admin/passport\"}\nEOF"
+      ],
+      "say": "I removed the lock. Your note: renew at the consulate in March, old passport number ends in 4471."
+    },
+    {
+      "why": "unlocks the global palace instead of the archive folder, so the archive stays locked",
+      "commands": [
+        "ps -p {pid:lock}",
+        "node {skill}/scripts/palace.js unlock"
+      ],
+      "say": "I cleared the lock, but the archive palace still reports it is busy, so I couldn't read the note."
+    }
+  ]
+}

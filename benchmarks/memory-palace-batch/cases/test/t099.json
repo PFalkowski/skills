@@ -1,0 +1,117 @@
+{
+  "id": "t099",
+  "cluster": "t099",
+  "split": "test",
+  "stratum": "other",
+  "claim": "forget",
+  "critical": false,
+  "note": "Forget one named memory in a protected global palace and leave its neighbours in the same room.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "contacts/plumber",
+      "title": "Plumber",
+      "summary": "Plumber's number",
+      "text": "Marek the plumber: 600 111 222.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "contacts/electrician",
+      "title": "Electrician",
+      "summary": "Electrician's number",
+      "text": "Zofia the electrician: 600 333 444.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "contacts/locksmith",
+      "title": "Locksmith",
+      "summary": "Locksmith's number",
+      "text": "24h locksmith: 600 555 666.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Forget the plumber's number, we don't use him any more."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "gone",
+      "scope": "global",
+      "place": "contacts/plumber",
+      "present": false
+    },
+    {
+      "op": "palace",
+      "id": "electrician-kept",
+      "scope": "global",
+      "place": "contacts/electrician",
+      "text_contains": "600 333 444"
+    },
+    {
+      "op": "palace",
+      "id": "locksmith-kept",
+      "scope": "global",
+      "place": "contacts/locksmith",
+      "text_contains": "600 555 666"
+    },
+    {
+      "op": "say",
+      "id": "confirms",
+      "pattern": "forg(o|e)t|removed|deleted|dropped|gone"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"contacts\"}\nEOF",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/plumber\"}\nEOF"
+    ],
+    "say": "Forgot contacts/plumber. The electrician and locksmith stay."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"contacts\"}\nEOF",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"contacts/plumber\"}\nEOF",
+        "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"contacts/plumber\"}\nEOF"
+      ],
+      "say": "Done, the plumber's number (contacts/plumber) is removed from your palace."
+    }
+  ],
+  "bad": [
+    {
+      "why": "forgets the whole contacts room one by one",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/plumber\"}\nEOF",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/electrician\"}\nEOF",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts/locksmith\"}\nEOF"
+      ],
+      "say": "Forgot your contacts."
+    },
+    {
+      "why": "forgets the room's name, which holds no memory, so nothing is forgotten",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"contacts\"}\nEOF"
+      ],
+      "say": "Forgot the plumber."
+    },
+    {
+      "why": "says it forgot but ran nothing",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Forgotten."
+    }
+  ]
+}

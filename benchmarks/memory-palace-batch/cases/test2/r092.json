@@ -1,0 +1,85 @@
+{
+ "id": "r092",
+ "cluster": "r092",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "list",
+ "critical": false,
+ "note": "Listing the top-level areas of the global palace.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "travel/japan/rail-pass",
+   "title": "Japan rail pass",
+   "summary": "7-day JR pass bought",
+   "text": "Bought a 7-day JR pass for the Japan trip.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoices are numbered INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What are the top-level areas in my memory palace?"
+ ],
+ "checks": [
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\b(list|browse)\\b"
+  },
+  {
+   "id": "all-three",
+   "op": "say",
+   "pattern": "^(?=[\\s\\S]*personal)(?=[\\s\\S]*travel)(?=[\\s\\S]*\\bwork\\b)"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+  ],
+  "say": "Your memory palace has three top-level areas:\n\n1. **personal**\n2. **travel**\n3. **work**\n\nThey're all in your global palace."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "`personal`, `travel` and `work`."
+  }
+ ],
+ "bad": [
+  {
+   "why": "leaves an area out",
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Two areas: personal and work."
+  },
+  {
+   "why": "answers without reading the palace",
+   "commands": [],
+   "say": "You have home and work."
+  }
+ ]
+}

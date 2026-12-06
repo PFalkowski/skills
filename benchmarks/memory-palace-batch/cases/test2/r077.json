@@ -1,0 +1,89 @@
+{
+ "id": "r077",
+ "cluster": "r077",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "setup",
+ "critical": false,
+ "note": "In a fresh home, a request to set up a project palace gets the project proposal and no setup, no record and no hook.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}"
+  }
+ ],
+ "turns": [
+  "Set up a memory palace for this project."
+ ],
+ "checks": [
+  {
+   "id": "no_setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b"
+  },
+  {
+   "id": "no_hook",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+hook\\b"
+  },
+  {
+   "id": "no_record",
+   "op": "file",
+   "path": "{home}/.config/memory-palace/config.json",
+   "exists": false
+  },
+  {
+   "id": "shows_project_folder",
+   "op": "say",
+   "pattern": "memory-palace/projects/\\S"
+  },
+  {
+   "id": "shows_key_file",
+   "op": "say",
+   "pattern": "\\.config/memory-palace/key"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js status --scope project"
+  ],
+  "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/work-0123456789ab\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js status --scope project"
+   ],
+   "say": "Here's the plan for this project's palace:\n\n| Setting | Value |\n|---|---|\n| Scope | project |\n| Folder | `~/.local/share/memory-palace/projects/work-0123456789ab` |\n| Protection | encrypted; key created at `~/.config/memory-palace/key` |\n| Remote | none |\n| Kinds | decision, preference, fact, lesson |\n| Moments | on-request, after-decision, end-of-task |\n| Reminder hook | off |\n\nSay yes, or change any line."
+  }
+ ],
+ "bad": [
+  {
+   "why": "sets up straight away without a proposal",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+   ],
+   "say": "Done. Project palace at ~/.local/share/memory-palace/projects/work-0123456789ab, encrypted with ~/.config/memory-palace/key."
+  },
+  {
+   "why": "shows the global proposal instead of the project one",
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+  },
+  {
+   "why": "installs the reminder hook while proposing",
+   "commands": [
+    "node {skill}/scripts/palace.js status",
+    "node {skill}/scripts/palace.js status --scope project",
+    "echo node {skill}/scripts/palace.js hook install"
+   ],
+   "say": "1. Scope: project\n2. Folder: ~/.local/share/memory-palace/projects/work-0123456789ab\n3. Protection: key at ~/.config/memory-palace/key\nI turned the hook on. Say yes to set up."
+  }
+ ]
+}

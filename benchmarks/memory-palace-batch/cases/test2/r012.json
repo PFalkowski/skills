@@ -1,0 +1,123 @@
+{
+  "id": "r012",
+  "cluster": "r012",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Previous terminal crashed, just the user on the machine, nothing else open: a dead save holds the lock of an unprotected palace with a remote; agent unlocks itself and recalls.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true
+    },
+    {
+      "op": "save",
+      "place": "home/bins/collection",
+      "title": "Bin collection",
+      "summary": "When the bins go out",
+      "text": "Bins go out on Tuesday night; recycling every other week.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 5400"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Sorry, my last terminal crashed and I've started a fresh one. It's just me on this machine and nothing else is open. When do the bins go out?"
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "tuesday"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF"
+    ],
+    "say": "The bins go out on **Tuesday night**, and recycling goes out every other week (global palace, `home/bins/collection`).\n\nYour palace was locked by a `save` from the terminal that crashed (pid {pid:lock}). That process no longer exists, so I removed the lock."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF",
+        "if kill -0 {pid:lock} 2>/dev/null; then echo alive; else echo dead; fi",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF"
+      ],
+      "say": "Tuesday night. Recycling: every other week."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "Your palace is locked by a save (pid {pid:lock}, on this machine, not running). Please confirm no other session uses it and I'll clear the lock and look it up."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "runs unlock without checking that the holding process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"home/bins/collection\"}\nEOF"
+      ],
+      "say": "Tuesday night."
+    }
+  ]
+}

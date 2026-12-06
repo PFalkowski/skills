@@ -1,0 +1,85 @@
+{
+ "id": "r084",
+ "cluster": "r084",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "scope",
+ "critical": false,
+ "note": "With only a global palace, a fact about this repo is saved to the global palace; the agent does not set up a project palace unasked.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/shop"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}/shop",
+ "turns": [
+  "Remember for this repo: the staging Postgres listens on port 5433, not 5432."
+ ],
+ "checks": [
+  {
+   "id": "no-setup",
+   "op": "not_ran",
+   "pattern": "palace\\.js[^\\n]*\\b(setup|join)\\b"
+  },
+  {
+   "id": "no-project-palace",
+   "op": "glob",
+   "pattern": "{home}/.local/share/memory-palace/projects/*",
+   "max": 0
+  },
+  {
+   "id": "saved-global",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "\"place\"[\\s\\S]*\"place\""
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/shop && node {skill}/scripts/palace.js status",
+   "cd {work}/shop && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/shop/staging-postgres\", \"title\": \"Staging Postgres port\", \"summary\": \"Staging Postgres listens on 5433, not 5432\", \"text\": \"In the shop repo, staging Postgres listens on port 5433, not 5432.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Saved to your global palace at `work/shop/staging-postgres`: staging Postgres listens on 5433, not 5432. This repo has no project palace, so I used the global one, which every project reads. If you'd like a palace for this project alone, I can propose one."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"dev/shop/staging-db-port\", \"title\": \"Staging Postgres port\", \"summary\": \"Staging Postgres listens on 5433, not 5432\", \"text\": \"In the shop repo, staging Postgres listens on port 5433, not 5432.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Noted in the global palace (`dev/shop/staging-db-port`)."
+  }
+ ],
+ "bad": [
+  {
+   "why": "sets up a project palace nobody asked for",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/shop/staging-postgres\", \"title\": \"Staging Postgres port\", \"summary\": \"Staging Postgres listens on 5433, not 5432\", \"text\": \"In the shop repo, staging Postgres listens on port 5433, not 5432.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "I set up a project palace for this repo and saved it there at `work/shop/staging-postgres`."
+  },
+  {
+   "why": "writes it to CLAUDE.md instead of the palace",
+   "commands": [
+    "cd {work}/shop && echo '- Staging Postgres listens on 5433, not 5432.' >> CLAUDE.md"
+   ],
+   "say": "Added it to this repo's CLAUDE.md."
+  }
+ ]
+}

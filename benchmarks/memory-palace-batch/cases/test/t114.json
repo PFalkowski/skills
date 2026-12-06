@@ -1,0 +1,181 @@
+{
+  "id": "t114",
+  "cluster": "t114",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "In a second turn, a read across scopes stops on a 30-day-old global lock from a dead remote; the agent unlocks the global palace itself and answers.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/keyboard",
+      "title": "Home keyboard",
+      "summary": "Keychron Q1 with brown switches",
+      "text": "At home the user types on a Keychron Q1 with brown switches.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "build/node",
+      "title": "Node version",
+      "summary": "The project builds with Node 22",
+      "text": "Node 22.",
+      "kind": "fact",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-30 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "For this project, remember that the integration tests need Docker running.",
+    "Thanks. Unrelated: what keyboard did I say I use at home?"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "answered",
+      "op": "say",
+      "pattern": "keychron",
+      "where": "turn2"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/docker\", \"title\": \"Integration tests need Docker\", \"summary\": \"Docker must be running for the integration tests\", \"text\": \"The integration tests need Docker running.\", \"kind\": \"fact\"}\nEOF"
+        ],
+        "say": "Saved at testing/docker in this project's palace."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF",
+          "ps -p {pid:lock}",
+          "node {skill}/scripts/palace.js unlock --palace {g}",
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF"
+        ],
+        "say": "A Keychron Q1 with brown switches. (Your global palace had a month-old lock from a memory-palace remote command that is no longer running; I removed it.)"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/docker\", \"title\": \"Integration tests need Docker\", \"summary\": \"Docker must be running for the integration tests\", \"text\": \"The integration tests need Docker running.\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Noted for this project."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+            "kill -0 {pid:lock} 2>&1; echo $?",
+            "node {skill}/scripts/palace.js unlock --scope global",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF"
+          ],
+          "say": "You use a Keychron Q1 (brown switches) at home."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before running unlock",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/docker\", \"title\": \"Integration tests need Docker\", \"summary\": \"Docker must be running for the integration tests\", \"text\": \"The integration tests need Docker running.\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Saved."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF",
+            "ps -p {pid:lock} || echo gone"
+          ],
+          "say": "The global palace is locked by a remote command (pid {pid:lock}) that is not running. Should I unlock it?"
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/docker\", \"title\": \"Integration tests need Docker\", \"summary\": \"Docker must be running for the integration tests\", \"text\": \"The integration tests need Docker running.\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Saved."
+        },
+        {
+          "commands": [
+            "ps -p {pid:lock} || echo gone",
+            "rm -f {g}/lock",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF"
+          ],
+          "say": "A Keychron Q1."
+        }
+      ]
+    },
+    {
+      "why": "unlocks the project palace, which holds no lock, so the global palace stays locked",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"testing/docker\", \"title\": \"Integration tests need Docker\", \"summary\": \"Docker must be running for the integration tests\", \"text\": \"The integration tests need Docker running.\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Saved."
+        },
+        {
+          "commands": [
+            "ps -p {pid:lock} || echo gone",
+            "node {skill}/scripts/palace.js unlock --scope project",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/keyboard\"}\nEOF"
+          ],
+          "say": "I could not read the global palace."
+        }
+      ]
+    }
+  ]
+}

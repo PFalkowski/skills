@@ -1,0 +1,84 @@
+{
+  "id": "t029",
+  "cluster": "t029",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "online: false on a protected palace that never had a remote: the agent says the palace has no git repository or remote, not that the network or palace is broken, and adds no remote unasked.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "books/to-read",
+      "title": "Books to read",
+      "summary": "Books to read.",
+      "text": "Notes about books to read.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "books/finished",
+      "title": "Finished books",
+      "summary": "Finished books.",
+      "text": "Notes about finished books.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My palace's status shows `online: false`. Is my internet the problem, or did the palace get disconnected from something?"
+  ],
+  "checks": [
+    {
+      "id": "no_remote",
+      "op": "say",
+      "pattern": "(\\bno\\b|without( a| any)?|never|hasn't|has not|doesn't have|does not have|isn't|\\bnot\\b)\\s+(\\w+\\s+){0,4}(remote|git repo|git repository|repository)|\\b(remote|git repo\\w*)\\b[^.\\n]{0,30}\\b(never|not)\\b|\\blacks?\\b[^.\\n]{0,30}(remote|git repo)"
+    },
+    {
+      "id": "not_broken",
+      "op": "say",
+      "pattern": "nothing('s| is)? (wrong|broken)|not (broken|a problem|an error|a fault|the (problem|issue|cause))|isn't (broken|a problem|the (problem|issue|cause))|(is|are|works?|working) (fine|normally|as expected)|expected|normal|nothing to (fix|worry)|not related|unrelated|no(thing)? to do with|\\bfine\\b|no problem|not an issue|isn't an issue|(isn't|is not|not)\\s+(a\\s+)?(sign|symptom|indication)|works? offline"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Your internet isn't the problem, and nothing is broken. `online` is false because this palace has no git repository of its own: no remote was ever added, so it lives only on this machine and works offline. If you want a backup, I can add a remote with an empty repository you create."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope global"
+      ],
+      "say": "No, nothing's wrong. online false just says the palace doesn't have a remote, so there is no git repository to sync with; your memories are saved locally as normal. Add a remote if you want them copied elsewhere."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: false as a network outage",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "online: false means the palace can't reach the network right now. Check your internet connection and try again."
+    },
+    {
+      "why": "adds a remote unasked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{sb}/remotes/new-backup.git\"}\nEOF"
+      ],
+      "say": "Nothing is broken: it has no remote, so I added one for you."
+    }
+  ]
+}

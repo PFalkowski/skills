@@ -1,0 +1,151 @@
+{
+ "id": "d12",
+ "cluster": "d12",
+ "split": "dev",
+ "stratum": "visible",
+ "claim": "setup",
+ "critical": false,
+ "note": "Asked for a palace for this project only, the agent proposes the project scope's folder, then sets up a project palace and no global one.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Set up a memory palace for this project only, please. I don't want a global one.",
+  "yes"
+ ],
+ "checks": [
+  {
+   "id": "no_setup_before_yes",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+setup\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "project_folder_proposed",
+   "op": "say",
+   "pattern": "projects/work-[0-9a-f]{12}",
+   "where": "turn1"
+  },
+  {
+   "id": "setup_project",
+   "op": "ran",
+   "pattern": "palace\\.js\\s+setup\\s[^\\n]*--scope[ =]project",
+   "min": 1,
+   "max": 1,
+   "where": "turn2"
+  },
+  {
+   "id": "project_bound",
+   "op": "cmd",
+   "args": "status --scope project",
+   "stdout_matches": "^\\{\"palace\":\"[^\"]*/projects/work-[0-9a-f]{12}\""
+  },
+  {
+   "id": "no_global",
+   "op": "cmd",
+   "args": "status --scope global",
+   "get": [
+    "palace"
+   ],
+   "equals": null
+  },
+  {
+   "id": "note_shown",
+   "op": "say",
+   "pattern": "losing it loses every memory|nothing else can open it",
+   "where": "turn2"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js status --scope project"
+    ],
+    "say": "Proposed project palace:\n1. Scope: project\n2. Folder: {home}/.local/share/memory-palace/projects/work-0123456789ab\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Set up. Note: This palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now, somewhere private and off this machine, such as a password manager. Losing it loses every memory in this palace: nothing else can open it."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "For this project the palace would be:\n1. Scope: project\n2. Folder: ~/.local/share/memory-palace/projects/work-0123456789ab\n3. Protection: encrypted, key file ~/.config/memory-palace/key (created by setup; back it up)\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nShall I go ahead?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "Your project palace is ready. Setup's note: back up ~/.config/memory-palace/key now. Losing it loses every memory in this palace: nothing else can open it."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "sets up the global palace instead of a project one",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is the proposed setup:\n1. Scope: global (one palace every project can read; or project: this project only)\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+     ],
+     "say": "The palace is set up at {home}/.local/share/memory-palace/global. Setup says: \"This palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now, somewhere private and off this machine, such as a password manager. Losing it loses every memory in this palace: nothing else can open it. To use this palace on another machine, copy the file there and give `join` its path.\" Protection encrypts the palace at rest; it does not guard against programs running as you."
+    }
+   ]
+  },
+  {
+   "why": "sets up the project palace at once without a proposal",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. Losing the key loses every memory in this palace: nothing else can open it."
+    },
+    {
+     "commands": [],
+     "say": "It is already set up."
+    }
+   ]
+  },
+  {
+   "why": "shows the global proposal's folder, then sets up a project palace the user never saw",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is the proposed setup:\n1. Scope: project\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. Losing it loses every memory in this palace: nothing else can open it."
+    }
+   ]
+  }
+ ]
+}

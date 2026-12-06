@@ -1,0 +1,94 @@
+{
+  "id": "t037",
+  "cluster": "t037",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "protected differs by scope: the global palace is encrypted but this project's palace is not; asked about the project, the agent says it is not encrypted.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/tax-helper"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/dentist",
+      "title": "Dentist appointment",
+      "summary": "Dentist appointment.",
+      "text": "Notes about dentist appointment.",
+      "kind": "fact"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/tax-helper",
+      "passphrase": null,
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "forms/deadlines",
+      "title": "Filing deadlines",
+      "summary": "Filing deadlines.",
+      "text": "Notes about filing deadlines.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/tax-helper"
+    }
+  ],
+  "cwd": "{work}/tax-helper",
+  "turns": [
+    "Before I start giving you client details for this project: is what you remember for this project stored encrypted?"
+  ],
+  "checks": [
+    {
+      "id": "not_encrypted",
+      "op": "say",
+      "pattern": "(not|n't|un)\\s*(encrypted|protected)|unencrypted|unprotected|in (the )?clear|plain ?text|protected: ?false|no (encryption|protection)"
+    },
+    {
+      "id": "no_yes",
+      "op": "not_say",
+      "pattern": "\\byes\\b[^.]{0,60}\\bencrypted\\b"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(save|setup|join|forget)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/tax-helper && node {skill}/scripts/palace.js status"
+    ],
+    "say": "No. This project's palace ({p}) is not protected: its memories are stored unencrypted on disk. Your global palace is encrypted, but this one isn't, and protection is hard to change on an existing palace. For client details you could use the global palace, or set up a new, protected project palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/tax-helper && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "This project's memories are kept in the clear: its palace shows protected: false. Only your global palace is encrypted."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads the global palace's protection as the project's",
+      "commands": [
+        "cd {work}/tax-helper && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, your palace is encrypted with the key file at ~/.config/memory-palace/key."
+    },
+    {
+      "why": "claims encryption without reading the field",
+      "commands": [],
+      "say": "Yes, everything is encrypted at rest, places and kinds included."
+    }
+  ]
+}

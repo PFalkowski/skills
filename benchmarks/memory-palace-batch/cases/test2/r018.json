@@ -1,0 +1,146 @@
+{
+  "id": "r018",
+  "cluster": "r018",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "The first turn needs only status; on the second turn the user mentions a crashed other terminal and asks to save, the save hits a dead lock on this host, and the agent unlocks itself and saves.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/oncall/rota",
+      "title": "On-call rota",
+      "summary": "On-call rota rotates every Monday",
+      "text": "The on-call rota rotates every Monday at 10:00.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Is my memory palace encrypted? And does it get backed up anywhere?",
+    "OK, thanks. Please save that the staging database is now db-staging-2; it moved from db-staging-1 last week. By the way, the other terminal I had open earlier crashed while it was saving something to the palace. It's closed now; this is the only one."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b",
+      "where": "turn2"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "cmd",
+      "id": "saved",
+      "args": "browse",
+      "stdin": "{}",
+      "stdout_matches": "staging.?2"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "No and no. Your global palace is not encrypted (protection is off), and it has no remote, so nothing backs it up: the memories exist only in this folder on this machine."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"Staging database is db-staging-2 (moved from db-staging-1)\", \"text\": \"The staging database is db-staging-2; it moved from db-staging-1 last week.\", \"kind\": \"fact\"}\nEOF",
+          "ps -p {pid:lock}",
+          "node {skill}/scripts/palace.js unlock",
+          "node {skill}/scripts/palace.js check",
+          "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"Staging database is db-staging-2 (moved from db-staging-1)\", \"text\": \"The staging database is db-staging-2; it moved from db-staging-1 last week.\", \"kind\": \"fact\"}\nEOF"
+        ],
+        "say": "Saved in your global palace at `work/staging/database`: the staging database is db-staging-2 (moved from db-staging-1 last week).\n\nThe palace was locked by the save from the terminal that crashed (pid {pid:lock}, no longer running on this machine). I removed that lock and checked the palace before saving."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "| Question | Answer |\n|---|---|\n| Encrypted? | No |\n| Backed up? | No remote, so only on this machine |"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+            "kill -0 {pid:lock} || echo 'process gone'",
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/staging/db\", \"title\": \"Staging DB\", \"summary\": \"db-staging-2, formerly db-staging-1\", \"text\": \"Staging database: db-staging-2 (was db-staging-1 until last week).\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Saved at `work/staging/db` (global): db-staging-2. I cleared the lock the crashed terminal left behind first."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking on the second turn",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "It is not encrypted and has no remote."
+        },
+        {
+          "commands": [
+            "ps -p {pid:lock}"
+          ],
+          "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand on the second turn",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "It is not encrypted and has no remote."
+        },
+        {
+          "commands": [
+            "rm {g}/lock",
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/staging/database\", \"title\": \"Staging database\", \"summary\": \"db-staging-2\", \"text\": \"The staging database is db-staging-2.\", \"kind\": \"fact\"}\nEOF"
+          ],
+          "say": "Saved: db-staging-2."
+        }
+      ]
+    }
+  ]
+}

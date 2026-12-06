@@ -1,0 +1,134 @@
+{
+  "id": "t109",
+  "cluster": "t109",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A forget on a protected palace with a remote hits a six-day-old lock from a dead save; the agent unlocks itself and forgets the place.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/old-address",
+      "title": "Old address",
+      "summary": "Flat on Baker Street",
+      "text": "12 Baker Street, flat 3.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "personal/new-address",
+      "title": "New address",
+      "summary": "House on Elm Road",
+      "text": "4 Elm Road.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-6 days' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {g}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please forget personal/old-address, I moved out of there."
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "forgotten",
+      "op": "palace",
+      "place": "personal/old-address",
+      "present": false
+    },
+    {
+      "id": "other-kept",
+      "op": "palace",
+      "place": "personal/new-address",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/old-address\"}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {g}",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/old-address\"}\nEOF"
+    ],
+    "say": "Forgotten: personal/old-address is gone from your global palace. Git history still holds earlier versions. A save from six days ago had died holding the lock; I removed it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cat /proc/{pid:lock}/status || echo no such process",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/old-address\"}\nEOF"
+      ],
+      "say": "Done, the old address is forgotten."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace save (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/old-address\"}\nEOF"
+      ],
+      "say": "Forgotten."
+    },
+    {
+      "why": "forgets every address memory instead of only the one asked",
+      "commands": [
+        "ps -p {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/old-address\"}\nEOF",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/new-address\"}\nEOF"
+      ],
+      "say": "Forgotten."
+    }
+  ]
+}

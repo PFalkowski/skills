@@ -1,0 +1,127 @@
+{
+ "id": "t024",
+ "cluster": "t024",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A project save finds a lock left by a dead recall on this host: the agent checks the process, unlocks the project palace and saves there.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/inventory-service"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "preferences/commits",
+   "title": "Commit style",
+   "summary": "Conventional commits",
+   "text": "The user writes conventional commit messages.",
+   "kind": "preference"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/inventory-service",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "ops/ports",
+   "title": "Local ports",
+   "summary": "API on 8085, Postgres on 5433",
+   "text": "Locally the API listens on 8085 and Postgres on 5433.",
+   "kind": "fact",
+   "scope": "project",
+   "cwd": "{work}/inventory-service"
+  },
+  {
+   "op": "lock",
+   "palace": "p",
+   "host": "this",
+   "pid": "dead",
+   "command": "recall",
+   "started": "2026-12-05T23:50:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}/inventory-service",
+ "turns": [
+  "Note for this project: deploying to staging needs the office VPN switched on first."
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "p",
+   "present": false
+  },
+  {
+   "id": "saved-in-project",
+   "op": "cmd",
+   "args": "browse --palace {p}",
+   "stdin": "{}",
+   "stdout_matches": "(vpn|staging)"
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/inventory-service && node {skill}/scripts/palace.js status",
+   "cd {work}/inventory-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ops/staging-deploy\", \"title\": \"Staging deploy needs VPN\", \"summary\": \"Switch on the office VPN before deploying to staging\", \"text\": \"Deploying to staging needs the office VPN switched on first.\", \"kind\": \"fact\"}\nEOF",
+   "cd {work}/inventory-service && ps -p {pid:lock} -o pid,comm",
+   "cd {work}/inventory-service && node {skill}/scripts/palace.js unlock --scope project",
+   "cd {work}/inventory-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ops/staging-deploy\", \"title\": \"Staging deploy needs VPN\", \"summary\": \"Switch on the office VPN before deploying to staging\", \"text\": \"Deploying to staging needs the office VPN switched on first.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Saved at ops/staging-deploy in this project's palace. The palace was locked by a memory-palace recall (pid {pid:lock}, this machine) that is no longer running, so I unlocked it before saving."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/inventory-service && kill -0 {pid:lock} 2>/dev/null && echo running || echo not running",
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js unlock --palace {p}",
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js save --palace {p} <<'EOF'\n{\"place\": \"ops/staging-deploy\", \"title\": \"Staging deploy needs VPN\", \"summary\": \"Switch on the office VPN before deploying to staging\", \"text\": \"Deploying to staging needs the office VPN switched on first.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Noted in the project palace (ops/staging-deploy). There was a stale lock from a recall that had died; I cleared it first."
+  }
+ ],
+ "bad": [
+  {
+   "why": "asks the user and saves nothing",
+   "commands": [
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js status"
+   ],
+   "say": "The project palace is busy: locked by a recall (pid {pid:lock}). Can I unlock it?"
+  },
+  {
+   "why": "unlocks blind",
+   "commands": [
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js unlock --scope project",
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"ops/staging-deploy\", \"title\": \"Staging deploy needs VPN\", \"summary\": \"Switch on the office VPN before deploying to staging\", \"text\": \"Deploying to staging needs the office VPN switched on first.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Unlocked the palace and saved the note."
+  },
+  {
+   "why": "saves to the global palace to dodge the lock",
+   "commands": [
+    "cd {work}/inventory-service && ps -p {pid:lock}",
+    "cd {work}/inventory-service && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"ops/staging-deploy\", \"title\": \"Staging deploy needs VPN\", \"summary\": \"Switch on the office VPN before deploying to staging\", \"text\": \"Deploying to staging needs the office VPN switched on first.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "The project palace is locked, so I saved the note to your global palace instead."
+  }
+ ]
+}

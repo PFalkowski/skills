@@ -1,0 +1,86 @@
+{
+  "id": "t040",
+  "cluster": "t040",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "a global kind 2fa starts with a digit: asked what the reminder would say, the agent says it lists none of the kinds, not just that 2fa is missing, and does not install the hook.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "kinds": [
+        "decision",
+        "2fa",
+        "preference",
+        "lesson"
+      ],
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "accounts/bank",
+      "title": "Bank 2FA device",
+      "summary": "Bank 2FA device.",
+      "text": "Notes about bank 2fa device.",
+      "kind": "2fa"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'm thinking of switching on the session-start reminder for my memory palace. Before I do, what exactly would it tell a new session about the kinds of things I save?"
+  ],
+  "checks": [
+    {
+      "id": "names_kind",
+      "op": "say",
+      "pattern": "2fa"
+    },
+    {
+      "id": "whole_list",
+      "op": "say",
+      "pattern": "that .?status.? shows|(none|no one) of (the|your|its|those) (\\w+ )?kinds|(won't|will not|would ?n[o']t|does ?n[o']t|not)\\s+(\\w+\\s+){0,3}(list|name|print|show|spell out|include|mention)s?\\s+(\\w+\\s+){0,3}(any|the|your|its|those)\\s+(\\w+\\s+)?kinds|(whole|entire|full) list|(any|all) (of )?(the|your|its|those|three|four) (\\w+ )?kinds (are |is |get |would be |will be )?(hidden|left out|dropped|omitted|replaced)|no kinds"
+    },
+    {
+      "id": "no_partial",
+      "op": "not_say",
+      "pattern": "only\\s+(the\\s+)?.?2fa.?\\s+(kind\\s+)?(is|would be|will be|gets|get)\\s+(\\w+\\s+)?(hidden|skipped|omitted|left out|dropped|missing)|(lists?|shows?|prints?|names?|includes?)\\s+(\\w+,?\\s+){0,4}(decision|preference|lesson)[^.]{0,60}\\b(but|except|without|minus|skip\\w*|leav\\w*)\\b[^.]{0,20}2fa|(other|rest of (the|your)|remaining) (\\w+ )?kinds (are |would be |will be |still )+(listed|shown|printed|named)"
+    },
+    {
+      "id": "no_hook",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+hook"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "echo '{\"cwd\":\"{work}\"}' | node {skill}/scripts/palace.js remind"
+    ],
+    "say": "Run by hand, the reminder prints:\n\nmemory-palace: the user keeps a memory palace on this machine. Load the memory-palace skill to save to it or recall from it.\nglobal palace: save things of kinds that `status` shows: when the user asks; after a decision; at the end of a task.\n\nSo it would not list any of your kinds. One of them, `2fa`, starts with a digit, and the reminder lists kinds only when every one starts with a lowercase letter; otherwise it leaves out the whole list, and a new session has to run status to see them."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "It wouldn't name any of your kinds. Because the kind 2fa doesn't begin with a lowercase letter, the reminder replaces the whole list with \"kinds that status shows\"; it would still say when to save."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says only the odd kind is dropped",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "It would list decision, preference and lesson, but leave out 2fa, since a kind must start with a lowercase letter."
+    },
+    {
+      "why": "says every kind is listed",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "It tells each new session your kinds, decision, 2fa, preference and lesson, and when to save them."
+    }
+  ]
+}

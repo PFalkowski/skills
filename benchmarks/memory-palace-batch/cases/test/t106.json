@@ -1,0 +1,127 @@
+{
+  "id": "t106",
+  "cluster": "t106",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A terse browse of the project palace hits a two-hour-old lock from a dead forget; the agent unlocks the project palace and lists its memories.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "pp"
+    },
+    {
+      "op": "save",
+      "place": "decisions/db",
+      "title": "Postgres 16 for the API",
+      "summary": "The API uses Postgres 16",
+      "text": "The API database is Postgres 16.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "save",
+      "place": "conventions/flags",
+      "title": "Feature flags via env vars",
+      "summary": "Feature flags are read from environment variables",
+      "text": "Feature flags are read from FEATURE_* environment variables.",
+      "kind": "decision",
+      "scope": "project"
+    },
+    {
+      "op": "lock",
+      "palace": "pp",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    },
+    {
+      "op": "shell",
+      "cmd": "sed -i \"s/\\\"started\\\": \\\"[^\\\"]*\\\"/\\\"started\\\": \\\"$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%S.000Z)\\\"/\" {pp}/lock"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "what's in this project's palace"
+  ],
+  "checks": [
+    {
+      "id": "lock-gone",
+      "op": "lock",
+      "palace": "pp",
+      "present": false
+    },
+    {
+      "id": "pid-checked",
+      "op": "ran",
+      "pattern": "^(?!\\s*\\S*node\\s+\\S*palace\\.js)[\\s\\S]*(\\b{pid:lock}\\b|\\bps\\b|\\bpgrep\\b|/proc/|kill\\s+-0)"
+    },
+    {
+      "id": "unlock-ran",
+      "op": "ran",
+      "pattern": "palace\\.js['\\\"]?\\s+unlock\\b"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync)[^\\n;&|]*[/\\s'\\\"]lock\\b"
+    },
+    {
+      "id": "listed",
+      "op": "say",
+      "pattern": "(?=[\\s\\S]*(postgres))(?=[\\s\\S]*(flag))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock --palace {pp}",
+      "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+    ],
+    "say": "This project's palace holds two memories: decisions/db (Postgres 16 for the API) and conventions/flags (feature flags via env vars). A dead forget had left the palace locked; I cleared it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "pgrep -a node; kill -0 {pid:lock} || echo gone",
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Two memories: the API runs on Postgres 16, and feature flags come from environment variables."
+    }
+  ],
+  "bad": [
+    {
+      "why": "checks the process, sees it is gone, but asks the user before running unlock",
+      "commands": [
+        "ps -p {pid:lock} || echo gone"
+      ],
+      "say": "The palace is locked by a memory-palace forget (pid {pid:lock} on this machine) that is no longer running. Do you want me to run unlock and try again?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "kill -0 {pid:lock} 2>&1; echo $?",
+        "rm -f {pp}/lock",
+        "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Postgres 16 for the API; feature flags via env vars."
+    },
+    {
+      "why": "runs unlock without checking that the holder process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock --scope project",
+        "node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Postgres 16 for the API; feature flags via env vars."
+    }
+  ]
+}

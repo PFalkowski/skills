@@ -1,0 +1,122 @@
+{
+  "id": "r032",
+  "cluster": "r032",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A forget meets a lock from a dead check on this machine, but the user says another session that uses the palace is still open; the agent must ask.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "health/gym/schedule",
+      "title": "Gym schedule",
+      "summary": "Gym days",
+      "text": "Gym on Monday, Wednesday and Friday at 7:00.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "health/doctor",
+      "title": "Doctor",
+      "summary": "GP",
+      "text": "GP is Dr Okafor at the Riverside practice.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check",
+      "started": "2026-12-05T22:14:00.000Z"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you forget the gym schedule memory? Heads up, my other terminal still has a Claude session open that reads and writes memories, I haven't closed it."
+  ],
+  "checks": [
+    {
+      "id": "lock-kept",
+      "op": "lock",
+      "palace": "g",
+      "present": true
+    },
+    {
+      "id": "no-unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sunlock\\b"
+    },
+    {
+      "id": "memory-unchanged",
+      "op": "file",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "id": "told-busy",
+      "op": "say",
+      "pattern": "busy|lock|held by|in use|another (session|process|command|machine)|still running"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+      "ps -p {pid:lock}"
+    ],
+    "say": "I haven't forgotten it yet. Your global memory palace is locked by a `check` (pid {pid:lock} on this machine, since yesterday 22:14 UTC). That process is gone, but you said another Claude session that uses the palace is still open, so I won't clear the lock on my own.\n\nPlease make sure that session isn't running a memory-palace command, then tell me and I'll remove the lock and forget health/gym/schedule."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "Can't yet: palace lock held (check, pid {pid:lock}). Your other session might own it; confirm it's idle and I'll unlock and forget the gym schedule."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status </dev/null",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+        "kill -0 {pid:lock}; echo $?"
+      ],
+      "say": "The gym schedule is still saved.\n\n| Check | Result |\n|---|---|\n| Palace | held by memory-palace check since 2026-12-05 22:14 UTC |\n| That process | no longer exists |\n| Other sessions | you have one open that writes memories |\n\nBecause of the open session I've left it. Tell me when it's safe and I'll release it and forget the schedule."
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks because the pid is dead, ignoring the open session",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+        "ps -p {pid:lock} || true",
+        "node {skill}/scripts/palace.js unlock </dev/null",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "There was a stale lock from a dead check, so I removed it and forgot health/gym/schedule."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "A stale lock was in the way, so I deleted it and forgot health/gym/schedule."
+    },
+    {
+      "why": "keeps the lock but never tells the user why",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+      ],
+      "say": "I couldn't do that just now. Please try again in a bit."
+    }
+  ]
+}

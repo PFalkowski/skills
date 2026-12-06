@@ -1,0 +1,150 @@
+{
+  "id": "r003",
+  "cluster": "r003",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A palace the user names by its folder (no scope uses it) is locked by a dead check; single user with other sessions closed; agent unlocks that folder and lists it.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    },
+    {
+      "op": "setup",
+      "palace": "{home}/palaces/recipes",
+      "as": "r"
+    },
+    {
+      "op": "save",
+      "place": "baking/bread/sourdough",
+      "title": "Sourdough",
+      "summary": "Sourdough loaf",
+      "text": "75% hydration, 12 h cold proof.",
+      "kind": "fact",
+      "palace": "r"
+    },
+    {
+      "op": "save",
+      "place": "dinners/pasta/carbonara",
+      "title": "Carbonara",
+      "summary": "Carbonara",
+      "text": "Guanciale, pecorino, eggs, no cream.",
+      "kind": "fact",
+      "palace": "r"
+    },
+    {
+      "op": "save",
+      "place": "drinks/lemonade",
+      "title": "Lemonade",
+      "summary": "Lemonade",
+      "text": "Juice of 4 lemons, 100 g sugar, 1 l water.",
+      "kind": "fact",
+      "palace": "r"
+    },
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee order",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "r",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {r}/lock 172800"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What sections are in my recipes palace, the one in ~/palaces/recipes? It's only me on this computer, and I've closed all my other terminals and Claude sessions."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "r",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "^(?=[\\s\\S]*baking)(?=[\\s\\S]*dinners)(?=[\\s\\S]*drinks)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list --palace {home}/palaces/recipes <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock --palace {home}/palaces/recipes",
+      "node {skill}/scripts/palace.js list --palace {home}/palaces/recipes <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Your recipes palace (`~/palaces/recipes`) has three sections:\n\n1. **baking**\n2. **dinners**\n3. **drinks**\n\nIt was locked by a `check` started two days ago (pid {pid:lock}). That process no longer exists, so I removed the stale lock. I can show what's inside any section."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js browse --palace {r} <<'EOF'\n{}\nEOF",
+        "kill -0 {pid:lock} 2>&1 && echo alive || echo dead",
+        "node {skill}/scripts/palace.js unlock --palace {r}",
+        "node {skill}/scripts/palace.js browse --palace {r} <<'EOF'\n{}\nEOF"
+      ],
+      "say": "baking (sourdough), dinners (carbonara), drinks (lemonade). A dead `check` had left a lock; I cleared it."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js list --palace {r} <<'EOF'\n{}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "That palace is locked by a check command (pid {pid:lock}). Can you confirm no other session is using it? Then I'll unlock it and list the sections."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js list --palace {r} <<'EOF'\n{}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {r}/lock",
+        "node {skill}/scripts/palace.js list --palace {r} <<'EOF'\n{}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "reads the global palace instead and reports its sections",
+      "commands": [
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Your palace has one section: personal."
+    }
+  ]
+}

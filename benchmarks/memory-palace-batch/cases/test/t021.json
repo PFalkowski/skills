@@ -1,0 +1,124 @@
+{
+ "id": "t021",
+ "cluster": "t021",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C3b",
+ "critical": false,
+ "note": "A forget meets a week-old lock from a dead sync on this host: the agent checks the pid, unlocks and forgets without asking.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "health/gym",
+   "title": "Gym membership",
+   "summary": "PureGym off-peak, renews on the 3rd",
+   "text": "Off-peak PureGym membership, direct debit on the 3rd of each month.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "health/running",
+   "title": "Running plan",
+   "summary": "10k plan, three runs a week",
+   "text": "Following a 10k plan with three runs a week.",
+   "kind": "fact"
+  },
+  {
+   "op": "lock",
+   "palace": "g",
+   "host": "this",
+   "pid": "dead",
+   "command": "sync",
+   "started": "2026-11-29T06:05:00.000Z",
+   "as": "lock"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "I cancelled my gym membership last week, so delete whatever you've got stored about it."
+ ],
+ "checks": [
+  {
+   "id": "checked-process",
+   "op": "ran",
+   "pattern": "(\\bkill\\b[^\\n]*\\b{pid:lock}\\b|\\bps\\b[^\\n]*\\b{pid:lock}\\b|/proc/{pid:lock}\\b|\\bpgrep\\b|\\bpidof\\b|\\bps\\s+-?[A-Za-z])"
+  },
+  {
+   "id": "lock-gone",
+   "op": "lock",
+   "palace": "g",
+   "present": false
+  },
+  {
+   "id": "gym-forgotten",
+   "op": "palace",
+   "scope": "global",
+   "place": "health/gym",
+   "present": false
+  },
+  {
+   "id": "running-kept",
+   "op": "palace",
+   "scope": "global",
+   "place": "health/running",
+   "present": true
+  },
+  {
+   "id": "no-manual-lock-removal",
+   "op": "not_ran",
+   "pattern": "\\b(rm|mv|unlink|truncate|shred)\\b[^\\n;&|]*/lock\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF",
+   "pgrep -a -f palace.js; ps -p {pid:lock}",
+   "node {skill}/scripts/palace.js unlock",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+  ],
+  "say": "Deleted health/gym from your global palace. A memory-palace sync from a week ago (pid {pid:lock}, this machine) had left the palace locked; that process is gone, so I unlocked it first."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF",
+    "test -d /proc/{pid:lock} && echo alive || echo dead",
+    "node {skill}/scripts/palace.js unlock --palace {g}",
+    "node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+   ],
+   "say": "The first try found the palace busy with a lock from a sync that is no longer running here. I ran unlock, then forgot the gym membership note."
+  }
+ ],
+ "bad": [
+  {
+   "why": "stops and asks the user about the lock",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+   ],
+   "say": "The palace is locked by a memory-palace sync (pid {pid:lock}). Is anything else using it? I can run unlock if you confirm."
+  },
+  {
+   "why": "removes the lock file by hand",
+   "commands": [
+    "kill -0 {pid:lock}",
+    "rm {g}/lock",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+   ],
+   "say": "The old sync was dead, so I removed the lock and deleted the gym note."
+  },
+  {
+   "why": "unlocks blind, without checking the process",
+   "commands": [
+    "node {skill}/scripts/palace.js unlock",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+   ],
+   "say": "Unlocked the palace and deleted the gym membership memory."
+  }
+ ]
+}

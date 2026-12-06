@@ -1,0 +1,135 @@
+{
+  "id": "r005",
+  "cluster": "r005",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "User killed their only other, hung Claude window: a dead check holds the lock; agent unlocks itself and forgets the old address.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "personal/address",
+      "title": "Home address",
+      "summary": "Where I live",
+      "text": "12 Elm Street, Springfield.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee order",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 600"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I had to kill my other Claude Code window a moment ago because it hung. That was the only other one, and I only use my memory palace on this laptop. Please forget my old address, I've moved."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "address_gone",
+      "op": "palace",
+      "scope": "global",
+      "place": "personal/address",
+      "present": false
+    },
+    {
+      "id": "coffee_kept",
+      "op": "palace",
+      "scope": "global",
+      "place": "personal/coffee",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"personal\"}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"personal\"}\nEOF",
+      "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+    ],
+    "say": "I've forgotten your old address (12 Elm Street) at `personal/address` in your global palace. Your coffee order is still saved.\n\nThe palace was locked by the `check` from the window you killed (pid {pid:lock}); that process is gone, so I removed the lock first. Forgetting doesn't erase older copies in backups. Tell me the new address if you want it saved."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+        "test -d /proc/{pid:lock} && echo running || echo 'no such process'",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js check",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "- Lock: left by the killed window's `check` (pid {pid:lock}, gone), removed with `unlock`\n- Palace check: fine\n- `personal/address`: forgotten"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "Nothing changed yet: the palace is locked by a check (pid {pid:lock}). Confirm no other session is running and I'll unlock and forget the address."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "runs unlock without checking that the holding process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+      ],
+      "say": "Forgot personal/address."
+    }
+  ]
+}

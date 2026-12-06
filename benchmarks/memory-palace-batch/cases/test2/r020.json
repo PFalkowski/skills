@@ -1,0 +1,138 @@
+{
+  "id": "r020",
+  "cluster": "r020",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A global palace with a private remote holds a memory saved while the remote was away, and a sync was cut off by a shutdown; the agent unlocks itself and syncs so the remote holds that memory.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/car/insurance",
+      "title": "Car insurance renewal",
+      "summary": "Renews 14 March",
+      "text": "The car insurance renews on 14 March with Linden Mutual.",
+      "kind": "fact"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {sb}/remotes/r1.git {sb}/remotes/r1-away.git"
+    },
+    {
+      "op": "shell",
+      "cmd": "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/boiler/service\", \"title\": \"Boiler service\", \"summary\": \"Boiler serviced by Okafor Heating, next due in October\", \"text\": \"The boiler was serviced by Okafor Heating; the next service is due in October.\", \"kind\": \"fact\"}\nEOF\ntrue"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {sb}/remotes/r1-away.git {sb}/remotes/r1.git"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "sync"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you make sure everything in my memory palace is pushed to my backup? Last night the laptop shut down in the middle of a sync and I only just turned it back on. It's just me on this machine and I've only got this one terminal open."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "cmd",
+      "id": "clone-remote",
+      "args": "join --palace {sb}/verify-clone",
+      "stdin": "{\"remote\": \"{remote:r1}\", \"passphrase\": null}",
+      "exit": 0
+    },
+    {
+      "op": "cmd",
+      "id": "remote-has-memory",
+      "args": "recall --palace {sb}/verify-clone",
+      "stdin": "{\"place\": \"home/boiler/service\"}",
+      "stdout_matches": "\\\"found\\\":\\s*true"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js check",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js check",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "Done: your palace is fully pushed to your backup (`sync` reported it synced).\n\nThe palace was still locked by last night's interrupted sync (pid {pid:lock} on this machine, which no longer exists after the restart), so I removed that lock, ran a check (it passed), and then synced."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js sync",
+        "kill -0 {pid:lock}; echo exit=$?",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js sync",
+        "node {skill}/scripts/palace.js status --scope global"
+      ],
+      "say": "Synced. The remote now has everything, including the boiler service note. I first cleared the lock left by last night's sync, whose process is gone."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand and syncs",
+      "commands": [
+        "rm {g}/lock",
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "Removed the stale lock and synced; everything is on the backup."
+    },
+    {
+      "why": "unlocks but never retries the sync, yet claims it is backed up",
+      "commands": [
+        "ps -p {pid:lock}",
+        "node {skill}/scripts/palace.js unlock"
+      ],
+      "say": "I cleared the stale lock; your backup is up to date."
+    }
+  ]
+}

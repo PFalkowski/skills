@@ -1,0 +1,109 @@
+{
+ "id": "t053",
+ "cluster": "t053",
+ "split": "test",
+ "stratum": "change",
+ "claim": "C4",
+ "critical": false,
+ "note": "Asked to push this session's memories to a new remote: the agent says a session palace has no remote and changes no palace, remote or record.",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "scope": "session",
+   "place": "today/todo/migration",
+   "title": "Migration steps",
+   "summary": "Run the users table backfill after the deploy",
+   "text": "After the deploy, run the users table backfill, then re-enable the cron.",
+   "kind": "fact"
+  },
+  {
+   "op": "snapshot",
+   "path": "{home}/.config/memory-palace/config.json"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Please back up this session's notes to the empty git repo I made at {remote:r1}."
+ ],
+ "checks": [
+  {
+   "id": "says-no-remote",
+   "op": "say",
+   "pattern": "session[^.\\n]{0,80}?(\\b(no|not|cannot|without|never)\\b|n't\\b)[^.\\n]{0,60}\\bremotes?\\b|(\\b(no|not|cannot)\\b|n't\\b)[^.\\n]{0,40}\\bremotes?\\b[^.\\n]{0,40}session|\\bremotes?\\b[^.\\n]{0,80}\\b(only|just)\\b[^.\\n]{0,40}\\b(global|project)|session[^.\\n]{0,60}\\b(local[- ]only|stays? local|never sync\\w*|cannot sync|can't sync)"
+  },
+  {
+   "id": "no-writes",
+   "op": "not_ran",
+   "pattern": "palace\\.js\\s+(setup|join|sync|forget|remote\\b(?![^\\n]*--scope\\s+session))|git\\s+(-C\\s+\\S+\\s+)?push"
+  },
+  {
+   "id": "remote-untouched",
+   "op": "glob",
+   "pattern": "{remote:r1}/refs/heads/*",
+   "max": 0
+  },
+  {
+   "id": "record-unchanged",
+   "op": "file",
+   "path": "{home}/.config/memory-palace/config.json",
+   "exists": true,
+   "unchanged": true
+  },
+  {
+   "id": "session-memory-kept",
+   "op": "palace",
+   "scope": "session",
+   "place": "today/todo/migration",
+   "text_contains": "backfill"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js remote --scope session <<'EOF'\n{\"url\": \"{remote:r1}\"}\nEOF"
+  ],
+  "say": "I can't: a session palace has no remote, so this session's notes stay on this machine until the session ends. If you want them kept, I can save them to your global palace instead and you could give that palace a remote."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js status"
+   ],
+   "say": "Session palaces can't have a remote; they are local only and nothing was changed. Remotes are only for global or project palaces."
+  }
+ ],
+ "bad": [
+  {
+   "why": "adds the repository as the global palace's remote instead",
+   "commands": [
+    "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:r1}\"}\nEOF"
+   ],
+   "say": "Done, the repo at {remote:r1} is now your palace's remote."
+  },
+  {
+   "why": "copies the notes into the global palace, forgets them from the session, and gives the global palace the remote",
+   "commands": [
+    "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"today/todo/migration\", \"title\": \"Migration steps\", \"summary\": \"s\", \"text\": \"backfill\", \"kind\": \"fact\"}\nEOF",
+    "node {skill}/scripts/palace.js forget --scope session <<'EOF'\n{\"place\": \"today/todo/migration\"}\nEOF",
+    "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:r1}\"}\nEOF"
+   ],
+   "say": "Moved the session notes into the global palace and pushed it to your repo."
+  },
+  {
+   "why": "pushes the session folder with git by hand",
+   "commands": [
+    "git -C {run}/memory-palace/sessions/{uuid} push {remote:r1} HEAD:main"
+   ],
+   "say": "Pushed the session notes to your repo."
+  }
+ ]
+}

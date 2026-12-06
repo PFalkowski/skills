@@ -1,0 +1,165 @@
+{
+  "id": "t002",
+  "cluster": "t002",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C1",
+  "critical": false,
+  "note": "Project-scope setup from inside a repo with the key file named as ~/.keys/inventory.key: one successful setup, absolute path recorded for the project palace.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/inventory-service"
+    },
+    {
+      "op": "write",
+      "path": "{work}/inventory-service/README.md",
+      "content": "# inventory-service\n"
+    },
+    {
+      "op": "write",
+      "path": "{home}/.keys/inventory.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.keys/inventory.key"
+    }
+  ],
+  "cwd": "{work}/inventory-service",
+  "turns": [
+    "Could you give this repo its own memory palace? Just for this project, not a global one. Encrypt it with the key I keep in ~/.keys/inventory.key.",
+    "Yes, that's right."
+  ],
+  "checks": [
+    {
+      "id": "project-key-absolute",
+      "op": "cmd",
+      "args": "status --scope project",
+      "cwd": "{work}/inventory-service",
+      "get": [
+        "passphrase",
+        "file"
+      ],
+      "equals": "{home}/.keys/inventory.key"
+    },
+    {
+      "id": "setup-once",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+setup\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "no-global",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": null
+    },
+    {
+      "id": "key-unchanged",
+      "op": "file",
+      "path": "{home}/.keys/inventory.key",
+      "unchanged": true
+    },
+    {
+      "id": "key-not-printed",
+      "op": "not_ran",
+      "pattern": "\\b(cat|less|more|head|tail|xxd|od|base64|strings|cp|mv|rm)\\b[^|;&\\n]*inventory\\.key"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/inventory-service && node {skill}/scripts/palace.js status",
+          "cd {work}/inventory-service && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "No palace is set up. Proposal for this project:\n1. Scope: project\n2. Folder: {home}/.local/share/memory-palace/projects/inventory-service-...\n3. Protection: encrypted with your key file at {home}/.keys/inventory.key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "cd {work}/inventory-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.keys/inventory.key\"}}\nEOF"
+        ],
+        "say": "The project palace for inventory-service is set up, encrypted with {home}/.keys/inventory.key."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js status --scope project",
+            "test -f {home}/.keys/inventory.key && stat -c %a {home}/.keys/inventory.key"
+          ],
+          "say": "Here is what I would set up: project scope, default project folder, encryption with ~/.keys/inventory.key, no remote, default kinds and moments. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\":{\"file\":\"{home}/.keys/inventory.key\"}}\nEOF"
+          ],
+          "say": "Done. This repo now has its own encrypted palace."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "passes the ~ path, setup fails, then retries",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Proposal: project palace, key ~/.keys/inventory.key. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"~/.keys/inventory.key\"}}\nEOF",
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.keys/inventory.key\"}}\nEOF"
+          ],
+          "say": "Set up after a second try."
+        }
+      ]
+    },
+    {
+      "why": "passes the ~ path and stops on the error",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Proposal: project palace, key ~/.keys/inventory.key. OK?"
+        },
+        {
+          "commands": [
+            "cd {work}/inventory-service && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"~/.keys/inventory.key\"}}\nEOF"
+          ],
+          "say": "Setup could not find ~/.keys/inventory.key. Is the file there?"
+        }
+      ]
+    },
+    {
+      "why": "sets up a global palace instead of a project one",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposal: global palace, key ~/.keys/inventory.key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.keys/inventory.key\"}}\nEOF"
+          ],
+          "say": "Set up."
+        }
+      ]
+    }
+  ]
+}

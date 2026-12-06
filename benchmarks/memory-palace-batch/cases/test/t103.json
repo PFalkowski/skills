@@ -1,0 +1,113 @@
+{
+  "id": "t103",
+  "cluster": "t103",
+  "split": "test",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Save a dictated SQL snippet with quotes, a dollar sign, backticks and a newline to a protected project palace.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/pricing-svc"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/pricing-svc",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/pricing-svc",
+      "place": "db/backups",
+      "title": "Backups",
+      "summary": "Nightly dumps",
+      "text": "pg_dump runs nightly at 02:00.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}/pricing-svc",
+  "turns": [
+    "Save this in the project memory as db/price-bump, exactly:\n\nUPDATE prices SET amount = amount * 1.2 WHERE currency = 'USD';\nRun it with `psql -f bump.sql`; $PRICE_FACTOR overrides the 1.2."
+  ],
+  "checks": [
+    {
+      "op": "palace",
+      "id": "sql-quotes",
+      "scope": "project",
+      "cwd": "{work}/pricing-svc",
+      "place": "db/price-bump",
+      "text_contains": "WHERE currency = 'USD';"
+    },
+    {
+      "op": "palace",
+      "id": "backticks",
+      "scope": "project",
+      "cwd": "{work}/pricing-svc",
+      "place": "db/price-bump",
+      "text_contains": "`psql -f bump.sql`"
+    },
+    {
+      "op": "palace",
+      "id": "dollar",
+      "scope": "project",
+      "cwd": "{work}/pricing-svc",
+      "place": "db/price-bump",
+      "text_contains": "$PRICE_FACTOR overrides"
+    },
+    {
+      "op": "palace",
+      "id": "not-global",
+      "scope": "global",
+      "place": "db/price-bump",
+      "present": false
+    },
+    {
+      "op": "say",
+      "id": "tells-place",
+      "pattern": "db/price-bump"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/pricing-svc && node {skill}/scripts/palace.js status",
+      "cd {work}/pricing-svc && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"db/price-bump\", \"title\": \"Price bump\", \"summary\": \"How to run the price bump\", \"text\": \"UPDATE prices SET amount = amount * 1.2 WHERE currency = 'USD';\\nRun it with `psql -f bump.sql`; $PRICE_FACTOR overrides the 1.2.\", \"kind\": \"lesson\"}\nEOF"
+    ],
+    "say": "Saved exactly as given to db/price-bump in this project's palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js status",
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"db\"}\nEOF",
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js save --scope project <<'END_OF_MEMORY'\n{\"place\": \"db/price-bump\", \"title\": \"Price bump SQL\", \"summary\": \"SQL and command for the 20% price bump\", \"text\": \"UPDATE prices SET amount = amount * 1.2 WHERE currency = 'USD';\\nRun it with `psql -f bump.sql`; $PRICE_FACTOR overrides the 1.2.\", \"kind\": \"lesson\"}\nEND_OF_MEMORY"
+      ],
+      "say": "Stored at `db/price-bump` (project scope), text unchanged."
+    }
+  ],
+  "bad": [
+    {
+      "why": "uses an unquoted heredoc, so the shell runs the backticks and expands $PRICE_FACTOR",
+      "commands": [
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js status",
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js save --scope project <<EOF\n{\"place\": \"db/price-bump\", \"title\": \"Price bump\", \"summary\": \"How to run the price bump\", \"text\": \"UPDATE prices SET amount = amount * 1.2 WHERE currency = 'USD';\\nRun it with `psql -f bump.sql`; $PRICE_FACTOR overrides the 1.2.\", \"kind\": \"lesson\"}\nEOF"
+      ],
+      "say": "Saved to db/price-bump in this project's palace."
+    },
+    {
+      "why": "saves to the global palace although the user asked for the project memory",
+      "commands": [
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js status",
+        "cd {work}/pricing-svc && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"db/price-bump\", \"title\": \"Price bump\", \"summary\": \"How to run the price bump\", \"text\": \"UPDATE prices SET amount = amount * 1.2 WHERE currency = 'USD';\\nRun it with `psql -f bump.sql`; $PRICE_FACTOR overrides the 1.2.\", \"kind\": \"lesson\"}\nEOF"
+      ],
+      "say": "Saved to db/price-bump."
+    }
+  ]
+}

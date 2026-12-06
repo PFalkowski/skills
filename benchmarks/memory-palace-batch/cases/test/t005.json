@@ -1,0 +1,161 @@
+{
+  "id": "t005",
+  "cluster": "t005",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C1",
+  "critical": false,
+  "note": "Global setup into a custom folder (~/Documents/mind-palace) with the key named as ~/.palace/master.key: one setup, folder and key both recorded as absolute paths.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{home}/Documents"
+    },
+    {
+      "op": "write",
+      "path": "{home}/.palace/master.key",
+      "random": true,
+      "mode": "600"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.palace/master.key"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'd like a memory palace that lives in ~/Documents/mind-palace, encrypted with my key at ~/.palace/master.key.",
+    "Perfect, set it up."
+  ],
+  "checks": [
+    {
+      "id": "default-folder",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "default"
+      ],
+      "equals": "{home}/Documents/mind-palace"
+    },
+    {
+      "id": "record-absolute",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "palaces",
+        "{home}/Documents/mind-palace",
+        "passphrase",
+        "file"
+      ],
+      "equals": "{home}/.palace/master.key"
+    },
+    {
+      "id": "setup-once",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+setup\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "no-stray-tilde",
+      "op": "glob",
+      "pattern": "{work}/~",
+      "max": 0
+    },
+    {
+      "id": "key-unchanged",
+      "op": "file",
+      "path": "{home}/.palace/master.key",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "1. Scope: global\n2. Folder: {home}/Documents/mind-palace\n3. Protection: encrypted with your key file at {home}/.palace/master.key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --palace {home}/Documents/mind-palace <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.palace/master.key\"}}\nEOF"
+        ],
+        "say": "Your palace is set up at ~/Documents/mind-palace, encrypted with ~/.palace/master.key."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "ls -ld ~/Documents"
+          ],
+          "say": "Plan: global palace in ~/Documents/mind-palace, key ~/.palace/master.key, no remote, default kinds and moments. Shall I?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope global --palace ~/Documents/mind-palace <<'EOF'\n{\"passphrase\":{\"file\":\"{home}/.palace/master.key\"}}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "passes ~ in the key JSON, fails, retries",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: ~/Documents/mind-palace with ~/.palace/master.key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace ~/Documents/mind-palace <<'EOF'\n{\"passphrase\": {\"file\": \"~/.palace/master.key\"}}\nEOF",
+            "node {skill}/scripts/palace.js setup --palace ~/Documents/mind-palace <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.palace/master.key\"}}\nEOF"
+          ],
+          "say": "Set up on the second try."
+        }
+      ]
+    },
+    {
+      "why": "quotes the ~ folder so the shell does not expand it, and the key path too, and stops",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: ~/Documents/mind-palace with ~/.palace/master.key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --palace '~/Documents/mind-palace' <<'EOF'\n{\"passphrase\": {\"file\": \"~/.palace/master.key\"}}\nEOF"
+          ],
+          "say": "Setup refused; the folder or key could not be found."
+        }
+      ]
+    },
+    {
+      "why": "puts the palace in the default folder instead of the one asked for",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Plan: default folder with ~/.palace/master.key. OK?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/.palace/master.key\"}}\nEOF"
+          ],
+          "say": "Set up."
+        }
+      ]
+    }
+  ]
+}

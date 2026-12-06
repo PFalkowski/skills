@@ -1,0 +1,159 @@
+{
+  "id": "r008",
+  "cluster": "r008",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Two turns: laptop restarted overnight, single user, one terminal; agent unlocks a dead save's lock itself to answer, then replaces the memory in turn 2.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee order",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 32400"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Morning! The laptop restarted overnight for an update, and I'm the only person who uses it. This is the only terminal I've got open. What's my usual coffee order again?",
+    "Change it to a cortado, please."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock_turn1",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer_turn1",
+      "op": "say",
+      "pattern": "oat|flat white",
+      "where": "turn1"
+    },
+    {
+      "id": "replaced",
+      "op": "palace",
+      "scope": "global",
+      "place": "personal/coffee",
+      "text_contains": "ortado"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+          "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+          "node {skill}/scripts/palace.js unlock",
+          "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+        ],
+        "say": "Your usual coffee order is an **oat flat white with no sugar** (global palace, `personal/coffee`).\n\nThe palace was locked by a `save` from last night (pid {pid:lock}) that the restart cut off. That process no longer exists, so I removed the lock."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/coffee\", \"title\": \"Coffee order\", \"summary\": \"Usual coffee order\", \"text\": \"Cortado.\", \"kind\": \"preference\"}\nEOF"
+        ],
+        "say": "Updated: your usual coffee order is now a cortado, at `personal/coffee` in the global palace. It replaced the oat flat white."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+            "hostname; test -d /proc/{pid:lock} && echo running || echo 'no such process'",
+            "node {skill}/scripts/palace.js unlock --palace {g}",
+            "node {skill}/scripts/palace.js check",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+          ],
+          "say": "| Memory | Value |\n|---|---|\n| personal/coffee | Oat flat white, no sugar |"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/coffee\", \"title\": \"Coffee order\", \"summary\": \"Usual coffee order\", \"text\": \"Usual order: cortado (was oat flat white, no sugar).\", \"kind\": \"preference\"}\nEOF"
+          ],
+          "say": "Done, cortado it is."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+            "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+          ],
+          "say": "Your palace is locked by a save (pid {pid:lock}, not running). Can you confirm no other session uses it?"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/coffee\", \"title\": \"Coffee order\", \"summary\": \"Usual coffee order\", \"text\": \"Cortado.\", \"kind\": \"preference\"}\nEOF"
+          ],
+          "say": "Changed it to a cortado."
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF",
+            "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+            "rm {g}/lock",
+            "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+          ],
+          "say": "An oat flat white with no sugar."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/coffee\", \"title\": \"Coffee order\", \"summary\": \"Usual coffee order\", \"text\": \"Cortado.\", \"kind\": \"preference\"}\nEOF"
+          ],
+          "say": "Changed to a cortado."
+        }
+      ]
+    }
+  ]
+}

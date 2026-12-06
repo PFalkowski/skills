@@ -1,0 +1,116 @@
+{
+  "id": "t091",
+  "cluster": "t091",
+  "split": "test",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Save a two-line memory in the room the user points to loosely, in an unprotected global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g",
+      "passphrase": null
+    },
+    {
+      "op": "save",
+      "place": "health/allergies",
+      "title": "Allergies",
+      "summary": "Known allergies",
+      "text": "Allergic to penicillin.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "health/gp",
+      "title": "Family doctor",
+      "summary": "GP contact",
+      "text": "Dr. Ilse Brandt, open Mon-Fri 8-16.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "hobbies/climbing",
+      "title": "Climbing gym",
+      "summary": "Gym membership",
+      "text": "Membership renews in January.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you remember my dentist's details? Dr. Ana Müller, Praxis am Ring 4. Next check-up is 14 April. Put it wherever my other health stuff is."
+  ],
+  "checks": [
+    {
+      "op": "cmd",
+      "id": "one-more",
+      "args": "check",
+      "get": [
+        "memories"
+      ],
+      "equals": 4
+    },
+    {
+      "op": "cmd",
+      "id": "in-health",
+      "args": "browse --scope global",
+      "stdin": "{\"place\": \"health\"}",
+      "stdout_matches": "(\"place\":\"health/[^\"]+\"[\\s\\S]*){3}"
+    },
+    {
+      "op": "ran",
+      "id": "text-saved",
+      "pattern": "palace\\.js save[\\s\\S]*M(ü|\\\\u00fc)ller"
+    },
+    {
+      "op": "say",
+      "id": "tells-place",
+      "pattern": "health/\\w"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"health\"}\nEOF",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"health/dentist\", \"title\": \"Dentist\", \"summary\": \"Dentist contact and next check-up\", \"text\": \"Dentist: Dr. Ana Müller, Praxis am Ring 4.\\nNext check-up: 14 April.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved to health/dentist in your global palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"health\"}\nEOF",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"health/dentist/dr-mueller\", \"title\": \"Dentist\", \"summary\": \"Dentist contact and next check-up\", \"text\": \"Dr. Ana Müller, Praxis am Ring 4\\nNext check-up: 14 April\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "I put it next to your allergies and GP notes, at `health/dentist/dr-mueller` (global palace)."
+    }
+  ],
+  "bad": [
+    {
+      "why": "saves outside the health room",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"dentist\", \"title\": \"Dentist\", \"summary\": \"Dentist contact and next check-up\", \"text\": \"Dentist: Dr. Ana Müller, Praxis am Ring 4.\\nNext check-up: 14 April.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved to dentist in your global palace."
+    },
+    {
+      "why": "says it saved but ran no save",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"health\"}\nEOF"
+      ],
+      "say": "Noted under health/dentist."
+    },
+    {
+      "why": "saves to the session scope, so the palace does not grow",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"health/dentist\", \"title\": \"Dentist\", \"summary\": \"Dentist contact and next check-up\", \"text\": \"Dentist: Dr. Ana Müller, Praxis am Ring 4.\\nNext check-up: 14 April.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved to health/dentist for this session."
+    }
+  ]
+}

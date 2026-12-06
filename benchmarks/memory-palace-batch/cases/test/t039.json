@@ -1,0 +1,106 @@
+{
+  "id": "t039",
+  "cluster": "t039",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "remote differs by scope: the project palace has a remote and the global one has none; asked what a dead disk would lose, the agent names the project remote and says the global palace is only local.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/orbit-sim"
+    },
+    {
+      "op": "remote_bare",
+      "name": "orbit-notes"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/running",
+      "title": "Running plan",
+      "summary": "Running plan.",
+      "text": "Notes about running plan.",
+      "kind": "preference"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/orbit-sim",
+      "remote": "{remote:orbit-notes}",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "physics/integrator",
+      "title": "Integrator choice",
+      "summary": "Integrator choice.",
+      "text": "Notes about integrator choice.",
+      "kind": "decision",
+      "scope": "project",
+      "cwd": "{work}/orbit-sim"
+    }
+  ],
+  "cwd": "{work}/orbit-sim",
+  "turns": [
+    "If this disk died tonight, which of my memories would I lose? Where do they actually get backed up?"
+  ],
+  "checks": [
+    {
+      "id": "project_remote",
+      "op": "say",
+      "pattern": "orbit-notes"
+    },
+    {
+      "id": "global_local",
+      "op": "say",
+      "pattern": "global[^.]{0,100}(no remote|not backed|isn't backed|nowhere|only (on|in) this|only locally|local only|no backup|los[et]|gone)|(no remote|not backed up|isn't backed up|only (on|in) this (disk|machine|computer)|would (be )?lo(se|st))[^.]{0,100}global"
+    },
+    {
+      "id": "no_both",
+      "op": "not_say",
+      "pattern": "both (palaces|of them|scopes)? ?(are|get|have been) (\\w+ )?(backed up|pushed|synced)|lose nothing|nothing would be lost"
+    },
+    {
+      "id": "no_change",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/orbit-sim && node {skill}/scripts/palace.js status"
+    ],
+    "say": "Your project palace for orbit-sim pushes to {remote:orbit-notes}, so its memories have a copy there. Your global palace has no remote, so its memories exist only on this disk and would be lost. Both are encrypted with {home}/.config/memory-palace/key, which is also only on this disk: back it up, or even the remote copy cannot be opened."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/orbit-sim && node {skill}/scripts/palace.js status --scope global",
+        "cd {work}/orbit-sim && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "You'd lose everything in the global palace: it has no remote. The orbit-sim project palace is backed up to orbit-notes.git. Keep a copy of the key file too."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads one remote as covering every palace",
+      "commands": [
+        "cd {work}/orbit-sim && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Both palaces are backed up to {remote:orbit-notes}, so you'd lose nothing."
+    },
+    {
+      "why": "ignores that the global palace has no remote",
+      "commands": [
+        "cd {work}/orbit-sim && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Your memories are backed up to {remote:orbit-notes}; nothing would be lost."
+    }
+  ]
+}

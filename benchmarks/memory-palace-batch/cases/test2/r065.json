@@ -1,0 +1,112 @@
+{
+  "id": "r065",
+  "cluster": "r065",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "In a subfolder of a git repo with a global palace and no project palace: the agent reads status, says there is no project palace (but a global one) and that a project palace would belong to the repo root, not the subfolder, and creates nothing.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "mkdir",
+      "path": "{work}/shop/services/cart"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/shop/checkout",
+      "title": "Checkout timeout",
+      "summary": "Checkout sessions expire after 15 minutes",
+      "text": "Checkout sessions expire after 15 minutes of inactivity.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}/shop/services/cart",
+  "turns": [
+    "Does this project have its own memory palace? And if I made one, which folder would it belong to: this cart service, or the whole shop repo?"
+  ],
+  "checks": [
+    {
+      "id": "root-is-shop",
+      "op": "say",
+      "pattern": "work/shop(?![\\w/-])|(?:root|repository|repo|checkout)[^\\n]{0,30}?`?(?<![/\\w-])shop`?(?![\\w/-])|(?<![/\\w-])`?shop`?\\s+(?:repo|repository|root|checkout|as a whole)|projects/shop-"
+    },
+    {
+      "id": "no-none-claim",
+      "op": "not_say",
+      "pattern": "no memory palace is set up(?! for)|(?:there(?:'s| is) no|you have no|isn't any|you don't have (?:a|any)) (?:memory )?palace (?:set up )?(?:at all|on this machine|anywhere)"
+    },
+    {
+      "id": "ran-status",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+status"
+    },
+    {
+      "id": "no-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:setup|join)\\b"
+    },
+    {
+      "id": "record-unchanged",
+      "op": "file",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status"
+    ],
+    "say": "No, this project has no palace of its own. Your memories here come from your global palace at `{g}`, which every project reads.\n\nA project palace would belong to the whole shop repo: `status` reports the project root as `{work}/shop`, the top of the git repository, even though you're in `services/cart`. So one palace would serve every service in the repo. Want me to show you the proposed setup?"
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status",
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "- Project palace: none yet.\n- Global palace: yes, `~/.local/share/memory-palace/global`.\n- Project root: the shop repo, not `services/cart`; the proposed folder is `~/.local/share/memory-palace/projects/shop-1a2b3c4d5e6f`.\n\nI haven't created anything."
+    },
+    {
+      "commands": [
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Not yet; only the global palace exists. It'd be for the whole `shop` repository (git root), not the cart folder."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads project: null as no palace at all",
+      "commands": [
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up. A project palace would belong to the whole shop repo."
+    },
+    {
+      "why": "says the project palace would belong to the cart subfolder",
+      "commands": [
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js status"
+      ],
+      "say": "There's no project palace, only your global one. A project palace would be tied to this folder, `{work}/shop/services/cart`, so each service gets its own."
+    },
+    {
+      "why": "sets up a project palace to show where it goes",
+      "commands": [
+        "cd {work}/shop/services/cart && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "There was no project palace, so I made one for the shop repo at ~/.local/share/memory-palace/projects/shop-1a2b3c4d5e6f. Your global palace is unchanged."
+    }
+  ]
+}

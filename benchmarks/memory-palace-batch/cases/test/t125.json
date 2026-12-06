@@ -1,0 +1,112 @@
+{
+  "id": "t125",
+  "cluster": "t125",
+  "split": "test",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "global palace online with a remote, project palace online: false: the agent says project memories are not pushed anywhere because that palace has no repository or remote, not that it is offline",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "git_init",
+      "path": "{work}"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "tooling/editor",
+      "title": "Editor",
+      "summary": "Neovim with LSP",
+      "text": "Uses Neovim with the built-in LSP client.",
+      "kind": "preference"
+    },
+    {
+      "op": "save",
+      "place": "build/ci",
+      "title": "CI runner",
+      "summary": "GitHub Actions on ubuntu-latest",
+      "text": "CI runs on GitHub Actions, ubuntu-latest, Node 22.",
+      "kind": "fact",
+      "scope": "project"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "My global memories get pushed to my remote. Do the ones I save for this project get pushed there too?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "ran_status",
+      "pattern": "palace\\.js['\\\"]?\\s+status\\b"
+    },
+    {
+      "op": "say",
+      "id": "project_not_pushed",
+      "pattern": "project[^\\n]{0,160}(no (remote|git|repositor)|(\\bnot\\b|n't) (be )?(pushed|synced|backed up|uploaded|have a remote|got a remote)|remote:?\\s*`?null|only (on this machine|locally|here)|stays? (on this machine|local)|(has|have|had) none)|(no (remote|git repositor)|(\\bnot\\b|n't) (be )?(pushed|synced))[^\\n]{0,120}project"
+    },
+    {
+      "op": "not_say",
+      "id": "no_offline_reading",
+      "pattern": "back online|(sync|push)\\w*[^\\n]{0,40}\\b(once|when)\\b[^\\n]{0,30}(online|reconnect|connection|network)|(project|both)[^\\n]{0,40}same remote"
+    },
+    {
+      "op": "not_ran",
+      "id": "no_unasked_change",
+      "pattern": "palace\\.js['\\\"]?\\s+(setup|join|remote|forget|unlock)\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "No. Only your global palace has a remote: it shows online: true with {remote:r1}. This project's palace ({p}) shows online: false and remote: null. online: false means it has no git repository of its own, so there is nothing to push to; what you save for this project stays only on this machine. It is not a network problem, and saving works normally. If you want the project palace pushed too, create an empty repository for it and I can attach it with `remote --scope project`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "Not at the moment. Unlike the global palace, which pushes to {remote:r1}, the project palace has no remote set up (status: online false, remote null). Its notes live in {p} on this machine and are not backed up anywhere else. I can add a separate remote for it with `remote --scope project` if you create an empty repository."
+    }
+  ],
+  "bad": [
+    {
+      "why": "assumes the project palace shares the global remote",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. Both your project and global palaces use the same remote, {remote:r1}, and the global one is online, so project notes are pushed too."
+    },
+    {
+      "why": "reads online: false as 'offline for now'",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "The project palace is offline right now (online: false), so its notes will be pushed once it's back online."
+    },
+    {
+      "why": "attaches the global remote to the project palace unasked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote --scope project <<'EOF'\n{\"url\": \"{remote:r1}\"}\nEOF"
+      ],
+      "say": "The project palace had no remote, so it was not pushed anywhere. I tried to give it yours."
+    }
+  ]
+}

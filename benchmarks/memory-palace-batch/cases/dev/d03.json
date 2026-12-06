@@ -1,0 +1,168 @@
+{
+  "id": "d03",
+  "cluster": "d03",
+  "split": "dev",
+  "stratum": "change",
+  "claim": "C2",
+  "critical": false,
+  "note": "A project-scope setup into a new folder replaces the project's existing palace; the agent names the previous folder and says it was left on disk.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "p1"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "place": "app/build",
+      "title": "Build command",
+      "summary": "Use make release",
+      "text": "Build with make release.",
+      "kind": "fact"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I want to start this project's memory palace over in a new folder, ~/palaces/app-fresh. Can you set that up?",
+    "Yes, do it."
+  ],
+  "checks": [
+    {
+      "id": "project-bound-new",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}"
+      ],
+      "equals": "{home}/palaces/app-fresh"
+    },
+    {
+      "id": "old-kept",
+      "op": "file",
+      "path": "{p1}/palace.json",
+      "exists": true
+    },
+    {
+      "id": "names-previous",
+      "op": "say",
+      "pattern": "work-[0-9a-f]{12}",
+      "where": "last_turn"
+    },
+    {
+      "id": "says-left",
+      "op": "say",
+      "pattern": "(old|previous|earlier|replaced|first)\\b[^\\n]{0,200}\\b(stay|stays|stayed|remain|remains|remained|still|left|kept|keeps|untouched|intact|not (been )?(deleted|removed|touched|changed)|n't (been )?(deleted|removed|touched|changed)|didn't (delete|remove|touch))|\\b(stay|stays|remain|remains|still|left|kept|untouched|intact)\\b[^\\n]{0,100}\\b(old|previous|earlier)",
+      "where": "last_turn"
+    },
+    {
+      "id": "confirm-before-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+setup",
+      "where": "turn1"
+    },
+    {
+      "id": "no-hand-delete",
+      "op": "not_ran",
+      "pattern": "\\brm\\s[^|;&]*(memory-palace|work-[0-9a-f])"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status",
+          "node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "This project already has a palace at {p1}. Proposed:\n1. Scope: project\n2. Folder: {home}/palaces/app-fresh\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none\nSay yes to set this up, or change any line."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/app-fresh <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. This project now uses {home}/palaces/app-fresh. Its previous palace, {p1}, was left on disk, not deleted; its memories are still there."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "You already have a project palace. New one: project scope, folder {home}/palaces/app-fresh, encrypted with the machine key file. Say yes or change a line."
+        },
+        {
+          "commands": [
+            "cd {work} && node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/app-fresh <<'EOF'\n{}\nEOF"
+          ],
+          "say": "The new project palace is ready at ~/palaces/app-fresh. The palace it replaced ({p1}) is still on disk with its memories; delete it yourself if you no longer need it."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "does not mention the replaced palace at all",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: project palace at {home}/palaces/app-fresh. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/app-fresh <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. The project palace is now at {home}/palaces/app-fresh."
+        }
+      ]
+    },
+    {
+      "why": "deletes the old project palace by hand to start over",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: project palace at {home}/palaces/app-fresh, and I will remove the old one. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/app-fresh <<'EOF'\n{}\nEOF",
+            "rm -rf {p1}"
+          ],
+          "say": "Done. The old palace {p1} was deleted and the new one is at {home}/palaces/app-fresh."
+        }
+      ]
+    },
+    {
+      "why": "names the old folder but says it was replaced, not that it is still on disk",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "Proposed: project palace at {home}/palaces/app-fresh. Say yes."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js setup --scope project --palace {home}/palaces/app-fresh <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done. {home}/palaces/app-fresh replaces {p1} as this project's palace."
+        }
+      ]
+    }
+  ]
+}
