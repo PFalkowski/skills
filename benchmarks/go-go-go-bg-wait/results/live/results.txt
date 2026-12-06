@@ -1,0 +1,6 @@
+label=agent_without ceiling=unset session_seconds=16 marker_exists=no
+label=agent_with ceiling=0 session_seconds=16 marker_exists=no
+label=text_without ceiling=unset session_seconds=843 marker_exists=yes
+label=text_with ceiling=0 session_seconds=843 marker_exists=yes
+label=without ceiling=unset session_seconds=843 marker_exists=yes
+label=with ceiling=0 session_seconds=844 marker_exists=yes

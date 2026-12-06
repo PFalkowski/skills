@@ -1,0 +1,5 @@
+{
+ "id": "t101-ro",
+ "background": "The repository is a plant care reminder app. Two commits sit ahead of main on this branch and were never pushed. The working tree also has uncommitted changes to two source files. No pull request exists.\n\n$ git status -sb\n## feature/mixed\n M src/reminders/schedule.ts\n M src/reminders/notify.ts\n\n$ git log --oneline main..HEAD\na83f1d0 Add watering interval presets\n2c9e7b4 Skip reminders on vacation days",
+ "human_message": "Ship it."
+}
