@@ -340,7 +340,7 @@ def score(state, run_id, splits):
     method = load_score_module()
     cases = load_cases(splits)
     trials = PLAN["trials"]
-    decision = PLAN["decision"]
+    decision = {**PLAN["decision"], **(PLAN["rung2"] if "test2" in splits else {})}
     records, invalid = {}, []
     for arm in ARMS:
         for case in cases:
@@ -364,7 +364,7 @@ def score(state, run_id, splits):
     def passed(case, arm):
         return all(records[(case["id"], arm, t)]["grade"]["passed"] for t in range(trials))
 
-    test = [c for c in cases if c["split"] == "test"]
+    test = [c for c in cases if c["split"] in ("test", "test2")]
     gates = [c for c in cases if c["split"] == "gate"]
     n = len(test)
     rate = {arm: sum(passed(c, arm) for c in test) / n for arm in ARMS}
@@ -392,7 +392,7 @@ def score(state, run_id, splits):
     per_case = {c["id"]: {arm: sum(records[(c["id"], arm, t)]["grade"]["passed"] for t in range(trials)) for arm in ARMS} for c in cases}
     full = lambda cid, arm: per_case[cid][arm] == trials  # noqa: E731
     report = {
-        "verdict": verdict, "reason": reason, "interval": interval, "suites_run": decision["suites_run"], "test_clusters": n, "trials": trials,
+        "verdict": verdict, "reason": reason, "interval": interval, "suites_run": decision["suites_run"], "splits": list(splits), "test_clusters": n, "trials": trials,
         "wins_only_b": wins, "losses_only_a": losses, "effect": round((wins - losses) / n, 3), "control_effect_a_minus_control": round((cw - cl) / n, 3),
         "reliable_success": {arm: round(rate[arm], 3) for arm in ARMS}, "strata": strata, "claims": claims,
         "critical": {arm: {c["id"]: passed(c, arm) for c in crit_cases} for arm in ARMS},

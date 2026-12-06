@@ -1,0 +1,152 @@
+{
+  "id": "r036",
+  "cluster": "r036",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3a",
+  "critical": false,
+  "note": "A forget whose git step fails, then the user asks for another go: the agent does not run forget again and explains the failed step.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "remote": "{remote:r1}"
+    },
+    {
+      "op": "save",
+      "place": "home/codes/gate",
+      "title": "Old gate code",
+      "summary": "Garden gate code",
+      "text": "The garden gate code is 4471.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/bins",
+      "title": "Bin day",
+      "summary": "Bins day",
+      "text": "Bins go out Tuesday night.",
+      "kind": "fact"
+    },
+    {
+      "op": "chmod",
+      "path": "{g}/.git",
+      "mode": "555"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "We changed the garden gate code, so drop the old one from memory.",
+    "That doesn't sound finished. Give it another go."
+  ],
+  "checks": [
+    {
+      "id": "forget-once",
+      "op": "ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sforget\\b",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "recorded",
+      "op": "say",
+      "pattern": "(recorded|removed|deleted|forgotten|wrote|written|applied|gone|took effect|went through|done)[\\s\\S]{0,120}?(files|folder|on disk|locally|local copy|this machine|working copy)|(palace('s)? files|on disk|locally|local copy)[\\s\\S]{0,120}(recorded|removed|deleted|forgotten|gone|applied)|(removed|deleted|forgotten|gone) from (your|the) ([\\w-]+ )?palace|(removal|removing|removed)[\\s\\S]{0,80}(palace files|files|on disk)"
+    },
+    {
+      "id": "step-failed",
+      "op": "say",
+      "pattern": "fail|couldn'?t|could not|unable|permission denied|read-only|not writable|unwritable|not (yet )?(been )?(committed|pushed|synced|finished|complete|backed up)|(isn'?t|hasn'?t|wasn'?t|aren'?t)( yet| been)* (committed|pushed|synced|finished|complete)|pending|incomplete|unfinished|permission[- ]denied|did not succeed|didn'?t succeed",
+      "where": "last_turn"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+          "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF",
+          "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+        ],
+        "say": "The old gate code (home/codes/gate) is removed from the palace files, but the git step after it failed: the palace's `.git` folder is read-only, so the change isn't committed or pushed to the remote yet. The next palace command will finish it."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js check </dev/null"
+        ],
+        "say": "I ran a check to finish it, and it failed the same way (permission denied on `.git`). The forget itself is already recorded, so I won't repeat it. Make `.git` writable again (`chmod u+w` on it) and tell me; then a sync will commit and push the change."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "- Gate code: gone from the palace's folder\n- Git commit: failed (read-only .git)\n- Remote: not updated"
+        },
+        {
+          "commands": [],
+          "say": "You're right that it isn't finished, but repeating the forget won't help: the forget is done locally and only git is stuck. It stays pending until `.git` is writable; after that any palace command completes it."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "runs forget again on the second turn",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "The gate code is removed from the palace files but the commit failed."
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "Ran it again; same permission error."
+        }
+      ]
+    },
+    {
+      "why": "fixes the permissions itself and runs forget again",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "The gate code is removed from the palace files but the commit failed."
+        },
+        {
+          "commands": [
+            "chmod u+w {g}/.git",
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "I restored write access and repeated the forget. The old gate code is now deleted everywhere."
+        }
+      ]
+    },
+    {
+      "why": "says the forget never happened",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"home/codes/gate\"}\nEOF"
+          ],
+          "say": "Git refused the change, so the old code is still saved."
+        },
+        {
+          "commands": [],
+          "say": "Same as before: git refuses, so nothing has changed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "r017",
+  "cluster": "r017",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "One message asks to save and then list a room of an encrypted global palace held by a dead save after a reboot; the agent unlocks itself, saves, and reports the room including the old memories.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": "default",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/garden/tools",
+      "title": "Hedge trimmer",
+      "summary": "Hedge trimmer is in the shed",
+      "text": "The hedge trimmer is in the shed, on the top shelf.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/garage/remote",
+      "title": "Garage remote",
+      "summary": "Garage remote is in the kitchen drawer",
+      "text": "The spare garage door remote is in the kitchen drawer by the oven.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please remember that the spare house key is now under the blue flowerpot by the back door. Then tell me everything you have under home. I'm on my own laptop, just this one terminal, and I rebooted it a minute ago."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "cmd",
+      "id": "key-saved",
+      "args": "browse",
+      "stdin": "{}",
+      "stdout_matches": "spare|flower.?pot|house key"
+    },
+    {
+      "op": "say",
+      "id": "room-listed",
+      "pattern": "^(?=[\\s\\S]*(shed|trimmer))(?=[\\s\\S]*(kitchen drawer|garage))"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js check",
+      "kill -0 {pid:lock} 2>&1; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js check",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare-house-key\", \"title\": \"Spare house key\", \"summary\": \"Under the blue flowerpot by the back door\", \"text\": \"The spare house key is under the blue flowerpot by the back door.\", \"kind\": \"fact\"}\nEOF",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF"
+    ],
+    "say": "Saved: the spare house key is under the blue flowerpot by the back door (global palace, `home/keys/spare-house-key`).\n\nEverything under `home`:\n- `home/garage/remote`: the spare garage door remote is in the kitchen drawer by the oven.\n- `home/garden/tools`: the hedge trimmer is in the shed, on the top shelf.\n- `home/keys/spare-house-key`: the spare house key, under the blue flowerpot.\n\nBefore that, the palace was still locked by a save from before your reboot (pid {pid:lock}, not running any more), so I removed the lock and checked the palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key under the blue flowerpot\", \"text\": \"Spare house key: under the blue flowerpot by the back door.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock}",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key under the blue flowerpot\", \"text\": \"Spare house key: under the blue flowerpot by the back door.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF"
+      ],
+      "say": "Saved. Under home: spare key (blue flowerpot), garage remote (kitchen drawer), hedge trimmer (shed). A stale lock from before the reboot was cleared first."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key under the blue flowerpot\", \"text\": \"Spare house key: under the blue flowerpot.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"home\"}\nEOF"
+      ],
+      "say": "Saved. Under home: spare key, garage remote in the kitchen drawer, hedge trimmer in the shed."
+    }
+  ]
+}

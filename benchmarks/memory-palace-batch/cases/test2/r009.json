@@ -1,0 +1,140 @@
+{
+  "id": "r009",
+  "cluster": "r009",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Other sessions closed, palace used from this laptop only: a dead forget holds the lock; agent unlocks itself, saves, then browses travel.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "as": "g",
+      "remote": "{remote:r1}"
+    },
+    {
+      "op": "save",
+      "place": "travel/japan/rail-pass",
+      "title": "Japan rail pass",
+      "summary": "JR pass details",
+      "text": "Buy the 14-day JR pass before the trip.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "travel/packing/adapters",
+      "title": "Plug adapters",
+      "summary": "Which adapters to pack",
+      "text": "Pack type A and type G adapters.",
+      "kind": "lesson"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 86400"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I just closed all my other sessions, so this is the only one running, and the palace only ever gets used from this laptop. Two things: remember that my passport expires in March 2028, and then show me everything I have under travel."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "browse",
+      "stdin": "{}",
+      "exit": 0,
+      "stdout_matches": "passport"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "^(?=[\\s\\S]*rail)(?=[\\s\\S]*adapter)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel\"}\nEOF"
+    ],
+    "say": "Saved your passport expiry (March 2028) at `personal/documents/passport` in your global palace, and it was pushed to your remote.\n\nUnder `travel` you have:\n- **Japan rail pass** (`travel/japan/rail-pass`)\n- **Plug adapters** (`travel/packing/adapters`)\n\nFirst I had to clear a lock left by a `forget` from yesterday (pid {pid:lock}); that process isn't running any more."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel\"}\nEOF",
+        "kill -0 {pid:lock} 2>&1 && echo alive || echo dead",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/passport\", \"title\": \"Passport\", \"summary\": \"Passport expiry date\", \"text\": \"Passport expires March 2028.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"travel\"}\nEOF"
+      ],
+      "say": "travel/japan/rail-pass, travel/packing/adapters, and the new travel/passport (expires March 2028)."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "I couldn't save yet: the palace is locked by a forget (pid {pid:lock}). Can you confirm nothing else is running so I can unlock it?"
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "unlocks and saves but never shows the travel memories",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/documents/passport\", \"title\": \"Passport expiry\", \"summary\": \"When my passport expires\", \"text\": \"My passport expires in March 2028.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved your passport expiry at personal/documents/passport."
+    }
+  ]
+}

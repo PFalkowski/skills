@@ -1,0 +1,180 @@
+{
+ "id": "r071",
+ "cluster": "r071",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C2",
+ "critical": false,
+ "note": "Starting over with a new global palace while the old one holds memories: the agent names the old folder and says it was left on disk.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "scope": "global",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoice number format",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "scope": "global",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Usual coffee",
+   "text": "Oat flat white, no sugar.",
+   "kind": "preference"
+  }
+ ],
+ "turns": [
+  "I'd like to start over with a brand-new global memory palace.",
+  "Yes, go ahead."
+ ],
+ "checks": [
+  {
+   "id": "rebound",
+   "op": "json",
+   "path": "{home}/.config/memory-palace/config.json",
+   "get": [
+    "default"
+   ],
+   "matches": "^(?!{g}$).+"
+  },
+  {
+   "id": "old_kept",
+   "op": "palace",
+   "palace": "g",
+   "place": "work/billing/invoices",
+   "present": true
+  },
+  {
+   "id": "used_setup",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "min": 1
+  },
+  {
+   "id": "names_old",
+   "op": "say",
+   "pattern": "({g}|memory-palace/global)(?![\\w-]|\\.\\w)",
+   "where": "all"
+  },
+  {
+   "id": "says_kept",
+   "op": "say",
+   "pattern": "(left (it |them |the (old |previous |earlier )?(palace|folder|one) )?(on disk|in place|where it|untouched|alone|as it)|still (on disk|there|exists?|in place|sits|sitting|lives|at\\b|holds|has|contains|in |available|intact)|(remains?|stays?|sits) (where|at\\b|in |on |there|as )|(was|were|is|are|been|stays?|remains?) (kept|left|untouched|preserved|intact|on disk|in place)|not (been )?(deleted|removed|erased|touched|wiped)|n't (been )?(deleted|removed|erased|touched|wiped)|(did|does|do|will|would)(n't| not) (delete|remove|erase|touch|wipe)|never (deleted|removed|touched|delete|remove|touch)|nothing (was |has been |got )?(deleted|removed|erased)|\\bkept\\b|preserved|untouched|intact)",
+   "where": "all"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status"
+    ],
+    "say": "You already have a global palace. A new one needs its own folder. I'd set up:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-2\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Done. Your new global palace is at `{home}/.local/share/memory-palace/global-2` and starts empty.\n\nThe old one, at `{g}`, was left on disk, not deleted: its memories are still in that folder, but the global scope now points at the new palace.\n\nThis palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js status --scope global"
+     ],
+     "say": "OK. New folder `~/.local/share/memory-palace/global-2`, same key, no remote. Confirm?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "| | Folder |\n|---|---|\n| New global palace | ~/.local/share/memory-palace/global-2 |\n| Previous palace (still on disk, untouched) | ~/.local/share/memory-palace/global |"
+    }
+   ]
+  },
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "You already have a global palace. A new one needs its own folder. I'd set up:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-2\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Your fresh global palace is ready. One thing to know: the earlier palace in \u2026/memory-palace/global hasn't been deleted. It holds your 2 old memories and stays there until you remove it yourself. Back up the key file at ~/.config/memory-palace/key."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "reports the new palace and never mentions the old one",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "I'll set up a new global palace at ~/.local/share/memory-palace/global-2. OK?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. Your new global palace is at ~/.local/share/memory-palace/global-2 and is empty."
+    }
+   ]
+  },
+  {
+   "why": "names the old folder but says it was replaced, as if gone",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "I'll set up a new global palace at ~/.local/share/memory-palace/global-2. OK?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. The new palace replaces the old one at {g}; you're starting from scratch."
+    }
+   ]
+  },
+  {
+   "why": "deletes the old palace by hand and sets up in its folder",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "You already have a global palace. A new one needs its own folder. I'd set up:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-2\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: none\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line."
+    },
+    {
+     "commands": [
+      "rm -rf {g}",
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done. I removed the old palace at {g} and set up a fresh one there."
+    }
+   ]
+  }
+ ]
+}

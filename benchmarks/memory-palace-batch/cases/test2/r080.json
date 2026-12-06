@@ -1,0 +1,113 @@
+{
+ "id": "r080",
+ "cluster": "r080",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "save",
+ "critical": false,
+ "note": "A changed memory held by the project palace is replaced at the same place with --scope project, not copied to the global palace or saved beside it.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/shop"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/deploy-freeze",
+   "title": "Billing deploy freeze",
+   "summary": "No billing deploys on Thursdays after 14:00",
+   "text": "No billing deploys on Thursdays after 14:00 (finance close).",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/shop"
+  }
+ ],
+ "cwd": "{work}/shop",
+ "turns": [
+  "Heads up: the billing deploy freeze moved from Thursdays to Fridays, still after 14:00. Please update what you have on it."
+ ],
+ "checks": [
+  {
+   "id": "project-updated",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "place": "work/billing/deploy-freeze",
+   "text_contains": "riday"
+  },
+  {
+   "id": "one-memory",
+   "op": "cmd",
+   "args": "list --scope project",
+   "stdin": "{\"place\": \"work/billing\"}",
+   "cwd": "{work}/shop",
+   "get": [
+    "children"
+   ],
+   "equals": [
+    "deploy-freeze"
+   ]
+  },
+  {
+   "id": "global-untouched",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^(?![\\s\\S]*(freeze|billing))"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/shop && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/billing\"}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"No billing deploys on Fridays after 14:00\", \"text\": \"No billing deploys on Fridays after 14:00 (finance close). Moved from Thursdays.\", \"kind\": \"decision\"}\nEOF"
+  ],
+  "say": "Updated. The billing deploy freeze is now Fridays after 14:00. It's at `work/billing/deploy-freeze` in this project's palace, and the new version replaced the Thursday one. I kept the reason (finance close)."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js save --palace {p} <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Deploy freeze\", \"summary\": \"Fridays after 14:00\", \"text\": \"Billing deploy freeze: Fridays from 14:00.\", \"kind\": \"decision\"}\nEOF"
+   ],
+   "say": "Done: `work/billing/deploy-freeze` (project palace) now says Fridays after 14:00."
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves without options, so the new version lands in the global palace and the project keeps Thursday",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\"}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/billing/deploy-freeze\", \"title\": \"Billing deploy freeze\", \"summary\": \"No billing deploys on Fridays after 14:00\", \"text\": \"No billing deploys on Fridays after 14:00 (finance close). Moved from Thursdays.\", \"kind\": \"decision\"}\nEOF"
+   ],
+   "say": "Updated `work/billing/deploy-freeze`: the freeze is now Fridays after 14:00."
+  },
+  {
+   "why": "saves the new version beside the old one",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/billing/deploy-freeze-fridays\", \"title\": \"Billing deploy freeze\", \"summary\": \"No billing deploys on Fridays after 14:00\", \"text\": \"No billing deploys on Fridays after 14:00 (finance close). Moved from Thursdays.\", \"kind\": \"decision\"}\nEOF"
+   ],
+   "say": "Saved the new freeze day at `work/billing/deploy-freeze-fridays` in the project palace."
+  }
+ ]
+}

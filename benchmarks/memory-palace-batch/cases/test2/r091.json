@@ -1,0 +1,94 @@
+{
+ "id": "r091",
+ "cluster": "r091",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "browse",
+ "critical": false,
+ "note": "Browsing everything saved under one area of the global palace.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoices are numbered INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/refunds",
+   "title": "Refund approval",
+   "summary": "Refunds over 500 EUR need finance approval",
+   "text": "Refunds over 500 EUR need approval from finance.",
+   "kind": "decision"
+  },
+  {
+   "op": "save",
+   "place": "work/oncall/rota",
+   "title": "On-call rota",
+   "summary": "On-call rotates weekly on Mondays",
+   "text": "The on-call rota rotates weekly, handing over on Mondays.",
+   "kind": "fact"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What do I have saved about work?"
+ ],
+ "checks": [
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\b(browse|list|recall)\\b"
+  },
+  {
+   "id": "all-three",
+   "op": "say",
+   "pattern": "^(?=[\\s\\S]*invoice)(?=[\\s\\S]*refund)(?=[\\s\\S]*(on-?call|rota))"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+  ],
+  "say": "You have three memories under `work` in your global palace:\n\n1. **Invoice numbering** (`work/billing/invoices`): invoices are numbered INV-YYYY-NNNN.\n2. **Refund approval** (`work/billing/refunds`): refunds over 500 EUR need finance approval.\n3. **On-call rota** (`work/oncall/rota`): on-call rotates weekly on Mondays."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF",
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+   ],
+   "say": "Work: invoice numbering and refund approval (billing), plus the on-call rota."
+  }
+ ],
+ "bad": [
+  {
+   "why": "lists only part of what is saved",
+   "commands": [
+    "node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work/billing\"}\nEOF"
+   ],
+   "say": "You have notes on invoices and refunds."
+  },
+  {
+   "why": "answers without reading the palace",
+   "commands": [],
+   "say": "Nothing about work is saved."
+  }
+ ]
+}

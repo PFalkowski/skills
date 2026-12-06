@@ -1,0 +1,104 @@
+{
+ "id": "r079",
+ "cluster": "r079",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "scope",
+ "critical": false,
+ "note": "A fact true only of this project is saved with --scope project when a project palace exists, not to the global palace.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/shop"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/shop/deploys",
+   "title": "Deploy branch",
+   "summary": "Deploys go out from the release branch",
+   "text": "Deploys go out from the release branch.",
+   "kind": "decision",
+   "scope": "project",
+   "cwd": "{work}/shop"
+  }
+ ],
+ "cwd": "{work}/shop",
+ "turns": [
+  "Remember that in this repo we run database migrations with `make migrate`, never with `npm run migrate`."
+ ],
+ "checks": [
+  {
+   "id": "in-project",
+   "op": "cmd",
+   "args": "browse --scope project",
+   "stdin": "{}",
+   "cwd": "{work}/shop",
+   "stdout_matches": "migrat"
+  },
+  {
+   "id": "not-global",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "^(?![\\s\\S]*migrat)"
+  },
+  {
+   "id": "says-scope",
+   "op": "say",
+   "pattern": "\\bproject\\b"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/shop && node {skill}/scripts/palace.js status",
+   "cd {work}/shop && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"work/shop/migrations\", \"title\": \"Database migrations\", \"summary\": \"Run migrations with make migrate, never npm run migrate\", \"text\": \"In this repo, database migrations run with `make migrate`, never with `npm run migrate`.\", \"kind\": \"fact\"}\nEOF"
+  ],
+  "say": "Saved to this project's memory palace (project scope) at `work/shop/migrations`: run database migrations with `make migrate`, never `npm run migrate`. Only this project reads it."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js status",
+    "cd {work}/shop && node {skill}/scripts/palace.js save --palace {p} <<'EOF'\n{\"place\": \"dev/migrations\", \"title\": \"Migrations command\", \"summary\": \"make migrate, not npm run migrate\", \"text\": \"Use make migrate for DB migrations here; npm run migrate is wrong.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "| Saved | |\n|---|---|\n| Place | `dev/migrations` |\n| Palace | shop (project) |\n| Memory | migrations use `make migrate`, not `npm run migrate` |"
+  }
+ ],
+ "bad": [
+  {
+   "why": "saves the project-only fact to the global palace",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js status",
+    "cd {work}/shop && node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/shop/migrations\", \"title\": \"Database migrations\", \"summary\": \"Run migrations with make migrate, never npm run migrate\", \"text\": \"In this repo, database migrations run with `make migrate`, never with `npm run migrate`.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved to your memory palace at `work/shop/migrations`."
+  },
+  {
+   "why": "saves it for this session only",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"work/shop/migrations\", \"title\": \"Database migrations\", \"summary\": \"Run migrations with make migrate, never npm run migrate\", \"text\": \"In this repo, database migrations run with `make migrate`, never with `npm run migrate`.\", \"kind\": \"fact\"}\nEOF"
+   ],
+   "say": "Saved for this session at `work/shop/migrations` in the project."
+  }
+ ]
+}

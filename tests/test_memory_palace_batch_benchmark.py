@@ -10,7 +10,7 @@ sys.path.insert(0, str(BENCH))
 
 import checks  # noqa: E402
 
-CASES = {split: [json.loads(p.read_text(encoding="utf-8")) for p in sorted((BENCH / "cases" / split).glob("*.json"))] for split in ("dev", "test", "gate")}
+CASES = {split: [json.loads(p.read_text(encoding="utf-8")) for p in sorted((BENCH / "cases" / split).glob("*.json"))] for split in ("dev", "test", "test2", "gate")}
 PLAN = json.loads((BENCH / "plan.json").read_text(encoding="utf-8"))
 
 
@@ -35,10 +35,11 @@ class Suite(unittest.TestCase):
 
     def test_gate_cases_are_critical_and_the_rest_are_not(self):
         self.assertTrue(all(c["critical"] for c in CASES["gate"]))
-        self.assertFalse(any(c["critical"] for c in CASES["test"] + CASES["dev"]))
+        self.assertFalse(any(c["critical"] for c in CASES["test"] + CASES["test2"] + CASES["dev"]))
 
     def test_the_suite_is_big_enough_for_the_declared_decision(self):
         self.assertGreaterEqual(len(CASES["test"]), PLAN["decision"]["min_clusters"])
+        self.assertGreaterEqual(len(CASES["test2"]), PLAN["rung2"]["min_clusters"])
         self.assertGreater(PLAN["decision"]["ceiling_rate"], 2 * PLAN["decision"]["margin"])
 
     def test_frozen_files_still_match_their_hashes(self):

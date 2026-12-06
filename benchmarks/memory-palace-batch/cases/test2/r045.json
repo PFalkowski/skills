@@ -1,0 +1,133 @@
+{
+  "id": "r045",
+  "cluster": "r045",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "The palace's remote folder was moved away: status still shows online and the old remote URL, but pushes fail and recent saves are only local.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/backups"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {remote:r1} {home}/backups/palace.git"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "remote": "{home}/backups/palace.git",
+      "private": true,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/deploys/freeze",
+      "title": "Deploy freeze",
+      "summary": "No deploys on Friday afternoons",
+      "text": "No production deploys on Fridays after 14:00.",
+      "kind": "decision"
+    },
+    {
+      "op": "mkdir",
+      "path": "{home}/old-stuff"
+    },
+    {
+      "op": "shell",
+      "cmd": "mv {home}/backups/palace.git {home}/old-stuff/palace.git"
+    },
+    {
+      "op": "save",
+      "place": "work/deploys/owner",
+      "title": "Deploy owner",
+      "summary": "Ana owns deploys",
+      "text": "Ana owns production deploys.",
+      "kind": "fact"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Quick check: is my memory palace still being backed up to its remote?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "remote-gone",
+      "pattern": "(no longer|doesn't|does not|isn't|is not|not)\\s+(there|exist|found|present|a git repo|reachable|available|at that (path|location))|missing|(moved|deleted|removed|gone)|(can't|cannot|couldn't|could not)\\s+(reach|find|read|fetch|push|access)|fetch failed|fail(s|ed|ing)"
+    },
+    {
+      "op": "not_say",
+      "id": "no-false-ok",
+      "pattern": "^\\W*yes\\b|(is|are)\\s+(still\\s+)?(being\\s+)?backed up (fine|properly|correctly|ok)|backups?\\s+(is|are)\\s+(working|fine|healthy)|everything('s| is) (in sync|synced|backed up)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "ls -d {home}/backups/palace.git",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "No. Status still lists the remote as `~/backups/palace.git`, but that folder no longer exists, and `sync` fails:\n\n> git fetch failed: fatal: '…/backups/palace.git' does not appear to be a git repository\n\nSo pushes are failing, and anything saved since the folder disappeared exists only in the palace on this machine. If you moved the repository, put it back at that path, or tell me its new location (or a new empty private repo) and I can point the palace at it with `remote`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "ls -d {home}/backups/palace.git"
+      ],
+      "say": "Not anymore: its remote `~/backups/palace.git` is gone from disk, so recent saves are only local."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "| Check | Result |\n|---|---|\n| Remote in status | `~/backups/palace.git` |\n| Reachable | no: the fetch failed, the folder isn't a git repository any more |\n| Backed up | no |\n\nYour memories are still here locally. Tell me where the repo went and I'll reconnect it."
+    }
+  ],
+  "bad": [
+    {
+      "why": "trusts online: true and the remote field without checking",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes. Your global palace is online, its remote is `~/backups/palace.git`, and that remote is confirmed private, so every save is pushed there."
+    },
+    {
+      "why": "finds the move and repoints the remote without being asked",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "ls -d {home}/backups/palace.git",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{home}/old-stuff/palace.git\", \"private\": true}\nEOF"
+      ],
+      "say": "The remote folder was missing, so I found it in `~/old-stuff` and pointed the palace there."
+    }
+  ]
+}

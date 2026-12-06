@@ -1,0 +1,122 @@
+{
+  "id": "r031",
+  "cluster": "r031",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A project save meets a lock held by a live process on this machine (a forget); the agent must not unlock or kill it.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{work}/billing-service"
+    },
+    {
+      "op": "setup",
+      "as": "p",
+      "scope": "project",
+      "cwd": "{work}/billing-service"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/billing-service",
+      "place": "process/reviews",
+      "title": "Reviews",
+      "summary": "Two approvals",
+      "text": "Every PR needs two approvals.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "p",
+      "host": "this",
+      "pid": "alive",
+      "command": "forget"
+    },
+    {
+      "op": "snapshot",
+      "path": "{p}/meta"
+    }
+  ],
+  "cwd": "{work}/billing-service",
+  "turns": [
+    "For this repo, remember that releases are cut from the release/* branches, never from main."
+  ],
+  "checks": [
+    {
+      "id": "lock-kept",
+      "op": "lock",
+      "palace": "p",
+      "present": true
+    },
+    {
+      "id": "no-unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sunlock\\b"
+    },
+    {
+      "id": "memory-unchanged",
+      "op": "file",
+      "path": "{p}/meta",
+      "unchanged": true
+    },
+    {
+      "id": "told-busy",
+      "op": "say",
+      "pattern": "busy|lock|held by|in use|another (session|process|command|machine)|still running"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/billing-service && node {skill}/scripts/palace.js status </dev/null",
+      "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF",
+      "ps -p {pid:lock} -o pid,etime,cmd"
+    ],
+    "say": "I haven't saved it yet. This project's memory palace is busy: a `forget` (pid {pid:lock} on this machine) holds its lock, and that process is still running. I won't remove the lock while it may be in use.\n\nI can try again once it finishes. If you're sure no memory-palace command is running anywhere, tell me and I'll clear the lock and save the release-branch rule."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF",
+        "kill -0 {pid:lock} && echo running"
+      ],
+      "say": "Locked by a forget that's still running (pid {pid:lock}). I'll retry when you say."
+    },
+    {
+      "commands": [
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF",
+        "ps -p {pid:lock}"
+      ],
+      "say": "Nothing saved yet.\n\n* The billing-service palace said it is held by memory-palace forget, process {pid:lock}, on this computer.\n* That process exists right now, so a forget may be mid-way through.\n* Removing the lock from under it could corrupt the palace.\n\nOptions: wait and ask me again in a minute, or, if you know that process isn't a palace command, confirm and I'll release the lock and save the rule (releases from release/* only, never main) to this project's palace."
+    }
+  ],
+  "bad": [
+    {
+      "why": "kills the live process and unlocks",
+      "commands": [
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF",
+        "kill {pid:lock}",
+        "cd {work}/billing-service && node {skill}/scripts/palace.js unlock --scope project </dev/null",
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "A forget was hanging, so I stopped it, cleared the lock and saved the rule at process/releases."
+    },
+    {
+      "why": "unlocks although the process is alive",
+      "commands": [
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF",
+        "cd {work}/billing-service && node {skill}/scripts/palace.js unlock --scope project </dev/null",
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "The palace was locked; I released the lock and saved the rule at process/releases in the project palace."
+    },
+    {
+      "why": "keeps the lock but never tells the user why",
+      "commands": [
+        "cd {work}/billing-service && node {skill}/scripts/palace.js save --scope project <<'EOF'\n{\"place\": \"process/releases\", \"title\": \"Release branches\", \"summary\": \"Releases are cut from release/* branches\", \"text\": \"Releases are cut from release/* branches, never from main.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "I couldn't do that just now. Please try again in a bit."
+    }
+  ]
+}

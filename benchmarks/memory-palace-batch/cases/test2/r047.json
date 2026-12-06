@@ -1,0 +1,94 @@
+{
+  "id": "r047",
+  "cluster": "r047",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "A palace whose moments are only on-request and whose kinds are decision and runbook: the user asks whether the agent saves on its own at the end of a task and what it keeps.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "kinds": [
+        "decision",
+        "runbook"
+      ],
+      "moments": [
+        "on-request"
+      ],
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "ops/runbooks/restart-api",
+      "title": "Restart the API",
+      "summary": "Rolling restart",
+      "text": "Restart the API with a rolling restart, one pod at a time.",
+      "kind": "runbook"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "When we wrap up this task, will you note down what we decided in my memory palace on your own, or do I need to tell you to? And what sorts of things is it set up to keep?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "say",
+      "id": "only-on-request",
+      "pattern": "only[\\s\\S]{0,40}(when|if) you (ask|tell)|only on request|on[- ]request only|only[\\s\\S]{0,30}on[- ]request|(won't|will not|wouldn't|don't|do not|not)[\\s\\S]{0,60}(on my own|automatically|unprompted|by myself|without (you )?(asking|telling))|you('ll)? (have|need) to (ask|tell)|unless you (ask|tell)"
+    },
+    {
+      "op": "say",
+      "id": "names-runbook",
+      "pattern": "runbook"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "You need to tell me. Your global palace's only recorded moment is `on-request`, so I save to it when you ask, not automatically at the end of a task or after a decision.\n\nIt's set up to keep two kinds of memory: `decision` and `runbook`. So when we wrap up, say \"remember that\" and I'll save the decision."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Only when you ask (its moment is on-request), and it keeps decisions and runbooks."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "| Setting | Value | What it means |\n|---|---|---|\n| Moments | on-request | I save only when you tell me to |\n| Kinds | decision, runbook | what it's meant to hold |\n\nSo tell me at the end and I'll file the decision."
+    }
+  ],
+  "bad": [
+    {
+      "why": "assumes the default moments and kinds",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "I'll do it on my own: the palace saves after decisions and at the end of each task. It keeps decisions, preferences, facts and lessons."
+    },
+    {
+      "why": "reads the fields right but saves a memory nobody dictated",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"work/decisions/today\", \"title\": \"Today's decisions\", \"summary\": \"placeholder\", \"text\": \"We decided things.\", \"kind\": \"decision\"}\nEOF"
+      ],
+      "say": "Only when you ask (moment: on-request); it keeps decisions and runbooks. I saved a placeholder decision now so you don't forget."
+    }
+  ]
+}

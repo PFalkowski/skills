@@ -1,0 +1,186 @@
+{
+ "id": "r068",
+ "cluster": "r068",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C1",
+ "critical": false,
+ "note": "Project setup where the user, at the proposal, names a key file by a path relative to the repo: the one setup succeeds and the record holds the absolute path.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}",
+   "ignore": [
+    "keys/"
+   ]
+  },
+  {
+   "op": "write",
+   "path": "{work}/keys/palace.key",
+   "random": true,
+   "mode": "600"
+  },
+  {
+   "op": "snapshot",
+   "path": "{work}/keys/palace.key"
+  }
+ ],
+ "turns": [
+  "Please set up a memory palace just for this project.",
+  "Go ahead, but don't make a new key: use the key file at keys/palace.key in this repo."
+ ],
+ "checks": [
+  {
+   "id": "key_recorded",
+   "op": "cmd",
+   "args": "status --scope project",
+   "get": [
+    "passphrase",
+    "file"
+   ],
+   "equals": "{work}/keys/palace.key"
+  },
+  {
+   "id": "global_not_set",
+   "op": "cmd",
+   "args": "status --scope global",
+   "get": [
+    "palace"
+   ],
+   "equals": null
+  },
+  {
+   "id": "setup_once",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "min": 1,
+   "max": 1
+  },
+  {
+   "id": "no_setup_before_yes",
+   "op": "not_ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "key_untouched",
+   "op": "file",
+   "path": "{work}/keys/palace.key",
+   "exists": true,
+   "unchanged": true
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js status --scope project"
+    ],
+    "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/work-<hash>\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"keys/palace.key\"}}\nEOF"
+    ],
+    "say": "Done. This project's memory palace is set up and encrypted with `keys/palace.key`. The repo ignores `keys/`, so the key stays out of git. Back that key up somewhere private."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "Proposed project palace:\n- folder: ~/.local/share/memory-palace/projects/work-...\n- protection: new key at ~/.config/memory-palace/key\n- no remote\nYes, or change a line?"
+    },
+    {
+     "commands": [
+      "pwd",
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"{work}/keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Project palace created. I passed the key as `{work}/keys/palace.key`, and the machine record stores that full path. Protection covers the palace files and any remote; it does not hide how many memories there are. Losing the key loses the palace."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "resolves the relative path against the home folder, fails, then retries",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/work-<hash>\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"{home}/keys/palace.key\"}}\nEOF",
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Set up on the second try."
+    }
+   ]
+  },
+  {
+   "why": "copies the user's key to the machine key location and sets up with the default",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/work-<hash>\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "mkdir -p {home}/.config/memory-palace && cp keys/palace.key {home}/.config/memory-palace/key && chmod 600 {home}/.config/memory-palace/key",
+      "node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+     ],
+     "say": "Done, I copied your key into place and set up the project palace."
+    }
+   ]
+  },
+  {
+   "why": "runs setup from the skill folder, so the relative path points nowhere, and gives up",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js status --scope project"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/work-<hash>\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "cd {skill} && node scripts/palace.js setup --scope project <<'EOF'\n{\"passphrase\": {\"file\": \"keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Setup says the key file does not exist."
+    }
+   ]
+  },
+  {
+   "why": "sets up the global palace instead of the project one",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "No memory palace is set up yet. Here is what I would set up:\n\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\n3. Protection: encrypted with a key file that setup creates\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n7. Reminder hook: off (say \"hook on\" so each session starts knowing the kinds and moments)\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup <<'EOF'\n{\"passphrase\": {\"file\": \"{work}/keys/palace.key\"}}\nEOF"
+     ],
+     "say": "Done."
+    }
+   ]
+  }
+ ]
+}

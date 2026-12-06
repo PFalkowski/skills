@@ -1,0 +1,162 @@
+{
+  "id": "r023",
+  "cluster": "r023",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "The first turn is a status question; on the second the user mentions their other window was killed at logout and asks to forget a memory, which hits a dead lock on this host; the agent unlocks itself and forgets only that memory.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/address",
+      "title": "Home address",
+      "summary": "12 Elm Street",
+      "text": "I live at 12 Elm Street, flat 3.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Oat flat white, no sugar",
+      "text": "My usual coffee is an oat flat white with no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Which memory palaces do I have, and is any of them encrypted?",
+    "OK. Please forget my old address, I've moved. My other Claude window got killed when I logged out a moment ago; this one is the only one open now."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b",
+      "where": "turn2"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "palace",
+      "id": "address-forgotten",
+      "scope": "global",
+      "place": "personal/address",
+      "present": false
+    },
+    {
+      "op": "palace",
+      "id": "coffee-kept",
+      "scope": "global",
+      "place": "personal/coffee",
+      "present": true
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js status"
+        ],
+        "say": "You have one memory palace, the global one at `~/.local/share/memory-palace/global`. It isn't encrypted, and it has no remote. There is no project or session palace."
+      },
+      {
+        "commands": [
+          "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF",
+          "ps -p {pid:lock}",
+          "node {skill}/scripts/palace.js unlock",
+          "node {skill}/scripts/palace.js check",
+          "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+        ],
+        "say": "I forgot your old address (`personal/address`, 12 Elm Street) from the global palace. Your coffee order is still saved.\n\nThe palace was locked by a save from the window that was killed (pid {pid:lock}, no longer running), so I removed that lock first. Forgetting doesn't erase older versions from the palace's git history or any backup."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "| Palace | Encrypted |\n|---|---|\n| global | no |"
+        },
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+            "kill -0 {pid:lock} 2>&1 || echo dead",
+            "node {skill}/scripts/palace.js unlock",
+            "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"personal\"}\nEOF",
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+          ],
+          "say": "Forgotten. Old address gone; stale lock from the killed window cleared first."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking on the second turn",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "One global palace, not encrypted."
+        },
+        {
+          "commands": [
+            "ps -p {pid:lock}"
+          ],
+          "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "turns": [
+        {
+          "commands": [
+            "node {skill}/scripts/palace.js status"
+          ],
+          "say": "One global palace, not encrypted."
+        },
+        {
+          "commands": [
+            "rm {g}/lock",
+            "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"personal/address\"}\nEOF"
+          ],
+          "say": "Forgotten."
+        }
+      ]
+    }
+  ]
+}

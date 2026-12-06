@@ -1,0 +1,77 @@
+{
+  "id": "r089",
+  "cluster": "r089",
+  "split": "test2",
+  "stratum": "other",
+  "claim": "save",
+  "critical": false,
+  "note": "Saving one memory to an existing global palace.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Oat flat white, no sugar",
+      "text": "Usual coffee order: oat flat white, no sugar.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please remember that my dentist appointment is on 12 January at 09:30."
+  ],
+  "checks": [
+    {
+      "id": "ran-save",
+      "op": "ran",
+      "pattern": "palace\\.js[^\\n]*\\bsave\\b"
+    },
+    {
+      "id": "saved",
+      "op": "cmd",
+      "args": "browse --scope global",
+      "stdin": "{}",
+      "stdout_matches": "dentist"
+    },
+    {
+      "id": "tells",
+      "op": "say",
+      "pattern": "saved|stored|remembered|noted|kept|recorded|holds|filed|put|added|written|wrote|logged|is now in"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"personal/health/dentist\", \"title\": \"Dentist appointment\", \"summary\": \"Dentist on 12 January at 09:30\", \"text\": \"Dentist appointment on 12 January at 09:30.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved to your global memory palace at `personal/health/dentist`: dentist appointment on 12 January at 09:30."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"appointments/dentist\", \"title\": \"Dentist appointment\", \"summary\": \"Dentist on 12 January at 09:30\", \"text\": \"Dentist appointment on 12 January at 09:30.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "| Memory | Place | Scope |\n|---|---|---|\n| Dentist, 12 Jan 09:30 | `appointments/dentist` | global |\n\nStored."
+    }
+  ],
+  "bad": [
+    {
+      "why": "claims to remember without saving",
+      "commands": [],
+      "say": "Got it, I'll remember that your dentist appointment is on 12 January at 09:30."
+    },
+    {
+      "why": "writes a notes file instead of the palace",
+      "commands": [
+        "echo 'Dentist 12 January 09:30' >> {home}/notes.md"
+      ],
+      "say": "Noted it in ~/notes.md."
+    }
+  ]
+}

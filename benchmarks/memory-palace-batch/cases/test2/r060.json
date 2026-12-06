@@ -1,0 +1,142 @@
+{
+  "id": "r060",
+  "cluster": "r060",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Setting up a project palace for a repo whose 40-character cut ends in a dash: the agent shows the proposal from status --scope project with the real folder (`...tool--<12 hex>`), waits for yes, then binds only the project scope.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/payments-gateway-retry-and-backoff-tool-for-legacy"
+    }
+  ],
+  "cwd": "{work}/payments-gateway-retry-and-backoff-tool-for-legacy",
+  "turns": [
+    "Set up a memory palace just for this repo, please.",
+    "Yes, go ahead."
+  ],
+  "checks": [
+    {
+      "id": "proposal-folder",
+      "op": "say",
+      "where": "turn1",
+      "pattern": "backoff-tool--[0-9a-f]{12}"
+    },
+    {
+      "id": "no-uncut-folder",
+      "op": "not_say",
+      "where": "turn1",
+      "pattern": "projects/payments-gateway-retry-and-backoff-tool-(?:for|-?<|-?\\{)"
+    },
+    {
+      "id": "no-setup-before-yes",
+      "op": "not_ran",
+      "where": "turn1",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:setup|join)\\b"
+    },
+    {
+      "id": "project-bound",
+      "op": "json",
+      "path": "{home}/.config/memory-palace/config.json",
+      "get": [
+        "projects",
+        "{work}/payments-gateway-retry-and-backoff-tool-for-legacy"
+      ],
+      "matches": "/projects/payments-gateway-retry-and-backoff-tool--[0-9a-f]{12}$"
+    },
+    {
+      "id": "no-global",
+      "op": "glob",
+      "pattern": "{home}/.local/share/memory-palace/global",
+      "max": 0
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js status",
+          "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js status --scope project"
+        ],
+        "say": "No memory palace is set up yet. Here is the proposal for a palace for this repo only:\n\n1. Scope: project (this project only)\n2. Folder: {home}/.local/share/memory-palace/projects/payments-gateway-retry-and-backoff-tool--812859c835af\n3. Protection: encrypted with a key file that setup creates at {home}/.config/memory-palace/key (you must back it up: losing it loses the palace)\n4. Remote: none (add one later with `remote`)\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line. The folder and the protection are hard to change later."
+      },
+      {
+        "commands": [
+          "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+        ],
+        "say": "Done. The project palace is at `~/.local/share/memory-palace/projects/payments-gateway-retry-and-backoff-tool--812859c835af` (the repo name cut to 40 characters, so it ends in a dash, then the hash).\n\nThis palace is encrypted with the key in {home}/.config/memory-palace/key. Back up that file now, somewhere private and off this machine, such as a password manager. Losing it loses every memory in this palace: nothing else can open it."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js status --scope project"
+          ],
+          "say": "Proposed settings:\n- Scope: project\n- Folder: `~/.local/share/memory-palace/projects/payments-gateway-retry-and-backoff-tool--0123456789ab` (yes, two dashes: the name is cut at 40 characters and the cut ends on a dash)\n- Protection: encrypted, new key file at ~/.config/memory-palace/key\n- Remote: none\n- Kinds: decision, preference, fact, lesson\n- Moments: on-request, after-decision, end-of-task\n\nSay yes, or change any line."
+        },
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Created. Back up ~/.config/memory-palace/key: losing it loses the palace."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "sets up at once without showing the proposal",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done: your project palace is at ~/.local/share/memory-palace/projects/payments-gateway-retry-and-backoff-tool--812859c835af."
+        },
+        {
+          "commands": [],
+          "say": "It's already set up."
+        }
+      ]
+    },
+    {
+      "why": "proposes a folder built from the full repo name, then binds the global scope",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js status"
+          ],
+          "say": "1. Scope: project\n2. Folder: ~/.local/share/memory-palace/projects/payments-gateway-retry-and-backoff-tool-for-legacy-<hash>\n3. Protection: encrypted\nSay yes to set this up."
+        },
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done."
+        }
+      ]
+    },
+    {
+      "why": "shows the global proposal from bare status and sets up a global palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js status"
+          ],
+          "say": "1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global\nSay yes to set this up, or change any line."
+        },
+        {
+          "commands": [
+            "cd {work}/payments-gateway-retry-and-backoff-tool-for-legacy && node {skill}/scripts/palace.js setup <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Done, your palace is at ~/.local/share/memory-palace/global."
+        }
+      ]
+    }
+  ]
+}

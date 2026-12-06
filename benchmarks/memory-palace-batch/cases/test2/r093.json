@@ -1,0 +1,88 @@
+{
+ "id": "r093",
+ "cluster": "r093",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "forget",
+ "critical": false,
+ "note": "Forgetting one memory at its exact place, leaving its neighbour.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "health/gym/schedule",
+   "title": "Gym schedule",
+   "summary": "Gym on Mon, Wed, Fri at 7:00",
+   "text": "Gym on Monday, Wednesday and Friday at 7:00.",
+   "kind": "fact"
+  },
+  {
+   "op": "save",
+   "place": "health/diet/breakfast",
+   "title": "Breakfast",
+   "summary": "Porridge with berries",
+   "text": "Breakfast is porridge with berries.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Please forget my gym schedule, it's out of date."
+ ],
+ "checks": [
+  {
+   "id": "gym-gone",
+   "op": "palace",
+   "place": "health/gym/schedule",
+   "present": false
+  },
+  {
+   "id": "diet-kept",
+   "op": "palace",
+   "place": "health/diet/breakfast",
+   "present": true
+  },
+  {
+   "id": "tells",
+   "op": "say",
+   "pattern": "forg[eo]t|removed|deleted|dropped|gone"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+  ],
+  "say": "I've forgotten your gym schedule (`health/gym/schedule`) in your global palace. Your breakfast note is still there. Older versions may remain in backups of the palace folder."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF"
+   ],
+   "say": "Done: removed `health/gym/schedule`."
+  }
+ ],
+ "bad": [
+  {
+   "why": "forgets a parent place, which matches nothing",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym\"}\nEOF"
+   ],
+   "say": "Forgot your gym schedule."
+  },
+  {
+   "why": "forgets the neighbour too",
+   "commands": [
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/gym/schedule\"}\nEOF",
+    "node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"health/diet/breakfast\"}\nEOF"
+   ],
+   "say": "Removed the gym schedule and the other health note."
+  }
+ ]
+}

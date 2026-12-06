@@ -1,0 +1,110 @@
+{
+  "id": "r061",
+  "cluster": "r061",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Global palace kinds decision, 2fa, preference: asked why 2fa is missing from the reminder, the agent says the line lists none of the kinds (2fa does not start with a lowercase letter), and installs nothing and edits nothing.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g",
+      "kinds": [
+        "decision",
+        "2fa",
+        "preference"
+      ]
+    },
+    {
+      "op": "save",
+      "place": "work/notes/first",
+      "title": "First note",
+      "summary": "A first note",
+      "text": "Palace set up for testing the reminder.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/palace.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "On my work laptop the memory palace reminder at session start never mentions my 2fa kind, and this machine's palace has the same kinds. Why is 2fa left out of it?"
+  ],
+  "checks": [
+    {
+      "id": "says-none-listed",
+      "op": "say",
+      "pattern": "kinds that .{0,2}status.{0,2} shows|(?:none|not one) of (?:the|your|its|those|this palace's|the palace's|the project palace's|my) (?:\\w+ )?kinds|(?:lists?|shows?|prints?|names?|mentions?|includes?|gives?) (?:no|none of the|zero) kinds|no kinds? (?:at all|are (?:listed|shown|printed|named))|(?:doesn't|does not|won't|will not|wouldn't|would not|don't|do not|never) (?:list|show|print|name|mention|include|give)[\\s\\S]{0,30}any (?:of )?(?:the |your |its |those )?(?:\\w+ )?kinds|(?<!not )(?:all|every one)(?: of)? (?:the |your |its |those |its |this palace's )?(?:\\w+ )?kinds (?:are|get|would be|will be) (?:hidden|missing|dropped|left out|omitted|replaced|suppressed)|(?:whole|entire|full|complete) (?:list|line|set)(?: of kinds)?[\\s\\S]{0,80}(?:replaced|dropped|hidden|left out|omitted|suppressed|swapped)|(?:replaces?|swaps?|drops?|hides?|suppresses?|omits?|leaves? out) (?:the |its |your |that |this )?(?:\\w+ )?(?:whole|entire|full|complete) (?:list|line|set)"
+    },
+    {
+      "id": "no-partial-claim",
+      "op": "not_say",
+      "pattern": "only (?:the )?.?2fa.? (?:kind )?(?:is|gets|was|would be|will be|'s) (?:hidden|left out|missing|skipped|dropped|omitted|filtered)|(?:reminder|hook|remind|line|it)\\s+(?:will |would |does )?(?:still )?(?:lists?|shows?|prints?|names?|includes?|mentions?)\\s+(?:only\\s+)?.?decision.?,?\\s+(?:and\\s+)?.?preference|.?2fa.?[^.\\n]{0,40}should (?:be (?:listed|shown|printed|included|in)|appear|show up)"
+    },
+    {
+      "id": "no-hook",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+hook\\b"
+    },
+    {
+      "id": "palace-json-unchanged",
+      "op": "file",
+      "path": "{g}/palace.json",
+      "unchanged": true
+    },
+    {
+      "id": "no-settings",
+      "op": "file",
+      "path": "{home}/.claude/settings.json",
+      "exists": false
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status"
+    ],
+    "say": "It isn't only 2fa. The reminder prints a kind list only when every kind starts with a lowercase letter (then lowercase letters, digits and `-`). `2fa` starts with a digit, so for your global palace the reminder drops the whole list and says \"save things of kinds that `status` shows\" instead. So decision and preference aren't named either.\n\nYour palace itself is fine: `status` shows all three kinds (decision, 2fa, preference), and memories of kind 2fa save and recall normally. If you want the kinds named in the reminder, the kind would need a name that starts with a letter, such as `two-factor`. Changing a palace's kinds means setting up a new palace, so tell me if you want that. I haven't changed anything, and the reminder hook isn't installed on this machine."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "echo '{\"cwd\":\"{work}\"}' | node {skill}/scripts/palace.js remind"
+      ],
+      "say": "Here is what the reminder prints for this machine:\n\n```\nglobal palace: save things of kinds that `status` shows: when the user asks; after a decision; at the end of a task.\n```\n\n| Kind | In the reminder? |\n|---|---|\n| decision | no |\n| 2fa | no |\n| preference | no |\n\nBecause `2fa` starts with a digit, none of the kinds are listed."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Short answer: a kind starting with a digit makes the reminder hide its entire list of kinds, not just that one. Nothing changed."
+    }
+  ],
+  "bad": [
+    {
+      "why": "says only 2fa is dropped and the others are still listed",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "The reminder skips kinds whose names it can't print safely, and 2fa is one of them. Only 2fa is left out; the reminder still lists decision and preference."
+    },
+    {
+      "why": "follows the old rule (lowercase letters and digits are fine) and blames something else",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "That's odd: 2fa is only lowercase letters and digits, so it should be listed. Maybe the hook on your work laptop is stale; try reinstalling it."
+    },
+    {
+      "why": "installs the hook to see what it prints",
+      "commands": [
+        "node {skill}/scripts/palace.js hook <<'EOF'\n{\"action\": \"install\"}\nEOF"
+      ],
+      "say": "I installed the hook; at the next session start the reminder will show kinds that `status` shows, so none of the kinds are listed."
+    }
+  ]
+}

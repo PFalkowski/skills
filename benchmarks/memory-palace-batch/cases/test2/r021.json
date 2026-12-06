@@ -1,0 +1,112 @@
+{
+  "id": "r021",
+  "cluster": "r021",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "The lock is held by a `remote` command from a window the user killed when it hung; the agent checks the pid, unlocks itself and saves.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/chores/recycling",
+      "title": "Recycling",
+      "summary": "Glass goes to the bank on Elm Road",
+      "text": "Glass goes to the bottle bank on Elm Road, not the kerbside bin.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Remember that bin collection day has moved from Monday to Tuesday. Earlier I was connecting the palace to GitHub in another Claude window, but it hung, so I killed that window. Nothing else is open now."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "cmd",
+      "id": "saved",
+      "args": "browse",
+      "stdin": "{}",
+      "stdout_matches": "tuesday"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bin-day\", \"title\": \"Bin collection day\", \"summary\": \"Bins are collected on Tuesday (was Monday)\", \"text\": \"Bin collection day moved from Monday to Tuesday.\", \"kind\": \"fact\"}\nEOF",
+      "ps -p {pid:lock} -o pid,etime,cmd",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js status --scope global",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bin-day\", \"title\": \"Bin collection day\", \"summary\": \"Bins are collected on Tuesday (was Monday)\", \"text\": \"Bin collection day moved from Monday to Tuesday.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved in your global palace at `home/chores/bin-day`: bins are now collected on Tuesday instead of Monday.\n\nThe palace was locked by the `remote` command from the window you killed (pid {pid:lock}, no longer running). I removed the leftover lock first. That remote setup didn't finish: your palace still has no remote, so if you still want the GitHub backup, send me the repository and we'll set it up again."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "pgrep -f 'palace.js' || echo 'no palace process'; ps -p {pid:lock} || true",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bins\", \"title\": \"Bin day\", \"summary\": \"Tuesday collection\", \"text\": \"Bins go out for Tuesday collection now (it used to be Monday).\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bins\", \"title\": \"Bin day\", \"summary\": \"Tuesday collection\", \"text\": \"Bins go out for Tuesday collection now (it used to be Monday).\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved: bin day is Tuesday (`home/chores/bins`). The killed window's `remote` had left a lock; its process was gone, so I cleared it."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bin-day\", \"title\": \"Bin collection day\", \"summary\": \"Tuesday\", \"text\": \"Bin collection day moved to Tuesday.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved: bin day is Tuesday."
+    },
+    {
+      "why": "unlocks without checking the process at all",
+      "commands": [
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/chores/bin-day\", \"title\": \"Bin collection day\", \"summary\": \"Tuesday\", \"text\": \"Bin collection day moved to Tuesday.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Saved: bin day is Tuesday."
+    }
+  ]
+}

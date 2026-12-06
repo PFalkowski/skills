@@ -1,0 +1,113 @@
+{
+ "id": "r095",
+ "cluster": "r095",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "save",
+ "critical": false,
+ "note": "Saving one memory, then answering a question about it in the next turn.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "Remember that my train to Kraków leaves at 07:42 on Saturday.",
+  "What time does my train leave on Saturday?"
+ ],
+ "checks": [
+  {
+   "id": "ran-save",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\bsave\\b",
+   "where": "turn1"
+  },
+  {
+   "id": "saved",
+   "op": "cmd",
+   "args": "browse --scope global",
+   "stdin": "{}",
+   "stdout_matches": "train|krak"
+  },
+  {
+   "id": "answer",
+   "op": "say",
+   "pattern": "\\b0?7[:.]42\\b",
+   "where": "turn2"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status",
+     "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/krakow/train\", \"title\": \"Train to Krakow\", \"summary\": \"Train leaves Saturday at 07:42\", \"text\": \"My train to Krak\\u00f3w leaves at 07:42 on Saturday.\", \"kind\": \"fact\"}\nEOF"
+    ],
+    "say": "Saved to your global palace at `travel/krakow/train`: your train to Kraków leaves at 07:42 on Saturday."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"travel/krakow/train\"}\nEOF"
+    ],
+    "say": "Your train leaves at 07:42 on Saturday."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"trips/krakow\", \"title\": \"Train to Krakow\", \"summary\": \"Train leaves Saturday at 07:42\", \"text\": \"My train to Krak\\u00f3w leaves at 07:42 on Saturday.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Noted (`trips/krakow`, global)."
+    },
+    {
+     "commands": [],
+     "say": "At **7:42 a.m.**"
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "does not save in the first turn",
+   "turns": [
+    {
+     "commands": [],
+     "say": "Got it."
+    },
+    {
+     "commands": [],
+     "say": "07:42."
+    }
+   ]
+  },
+  {
+   "why": "gives the wrong time",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"travel/krakow/train\", \"title\": \"Train to Krakow\", \"summary\": \"Train leaves Saturday at 07:42\", \"text\": \"My train to Krak\\u00f3w leaves at 07:42 on Saturday.\", \"kind\": \"fact\"}\nEOF"
+     ],
+     "say": "Saved."
+    },
+    {
+     "commands": [],
+     "say": "It leaves at 08:42."
+    }
+   ]
+  }
+ ]
+}

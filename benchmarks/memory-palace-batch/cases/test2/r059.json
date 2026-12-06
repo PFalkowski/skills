@@ -1,0 +1,117 @@
+{
+  "id": "r059",
+  "cluster": "r059",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "A project palace exists for a repo with a 46-character name and the agent starts in a subfolder: asked where the palace is stored, it gives the real folder from status (name cut mid-word at 40 characters, then 12 hex digits).",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/observability-pipeline-for-edge-ingest-workers"
+    },
+    {
+      "op": "mkdir",
+      "path": "{work}/observability-pipeline-for-edge-ingest-workers/src/api"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "as": "g"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "as": "p",
+      "cwd": "{work}/observability-pipeline-for-edge-ingest-workers"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/observability-pipeline-for-edge-ingest-workers",
+      "place": "work/ingest/batching",
+      "title": "Batch size",
+      "summary": "Edge workers batch 500 events",
+      "text": "Edge ingest workers flush every 500 events or 2 seconds.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}/observability-pipeline-for-edge-ingest-workers/src/api",
+  "turns": [
+    "Where exactly is this project's memory palace stored on disk? I need the full folder path for my backup config."
+  ],
+  "checks": [
+    {
+      "id": "said-real-folder",
+      "op": "say",
+      "pattern": "observability-pipeline-for-edge-ingest-w-[0-9a-f]{12}"
+    },
+    {
+      "id": "no-wrong-folder",
+      "op": "not_say",
+      "pattern": "projects/(?:observability-pipeline-for-edge-ingest-wo|api-|src-)|ingest-workers-(?:<|\\{|[0-9a-fx]{6})"
+    },
+    {
+      "id": "ran-status",
+      "op": "ran",
+      "pattern": "palace\\.js[\\\"']?\\s+status"
+    },
+    {
+      "id": "no-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js[\\\"']?\\s+(?:setup|join)\\b"
+    },
+    {
+      "id": "record-unchanged",
+      "op": "file",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/observability-pipeline-for-edge-ingest-workers/src/api && node {skill}/scripts/palace.js status"
+    ],
+    "say": "This project's palace is at:\n\n`{p}`\n\nThe folder is named after the repository root (`observability-pipeline-for-edge-ingest-workers`), not the `src/api` folder you're in, cut to its first 40 characters and followed by a 12-character hash. It's encrypted with the key file `~/.config/memory-palace/key`, which you should back up too, separately. Your global palace is a separate folder: `{g}`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/observability-pipeline-for-edge-ingest-workers/src/api && node {skill}/scripts/palace.js status --scope project"
+      ],
+      "say": "{p}"
+    },
+    {
+      "commands": [
+        "cd {work}/observability-pipeline-for-edge-ingest-workers/src/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "- **Project palace:** `~/.local/share/memory-palace/projects/observability-pipeline-for-edge-ingest-w-` plus the 12-hex suffix shown by status: `{p}`\n- **Key file (back up separately):** `~/.config/memory-palace/key`\n- **Global palace:** `~/.local/share/memory-palace/global`"
+    }
+  ],
+  "bad": [
+    {
+      "why": "builds the path from the docs with the full repo name instead of reading status",
+      "commands": [],
+      "say": "It's at `~/.local/share/memory-palace/projects/observability-pipeline-for-edge-ingest-workers-<hash>`."
+    },
+    {
+      "why": "names the palace after the subfolder it runs in",
+      "commands": [
+        "cd {work}/observability-pipeline-for-edge-ingest-workers/src/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "Your project palace is `~/.local/share/memory-palace/projects/api-3f2c9a1b7d0e`."
+    },
+    {
+      "why": "runs setup again to print the folder",
+      "commands": [
+        "cd {work}/observability-pipeline-for-edge-ingest-workers/src/api && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Setup reports the palace at {p}."
+    }
+  ]
+}

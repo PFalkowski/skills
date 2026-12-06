@@ -1,0 +1,78 @@
+{
+ "id": "r090",
+ "cluster": "r090",
+ "split": "test2",
+ "stratum": "other",
+ "claim": "recall",
+ "critical": false,
+ "note": "Recalling one memory from the global palace.",
+ "fixture": [
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "place": "personal/coffee",
+   "title": "Coffee order",
+   "summary": "Oat flat white, no sugar",
+   "text": "Usual coffee order: oat flat white, no sugar.",
+   "kind": "preference"
+  },
+  {
+   "op": "save",
+   "place": "work/billing/invoices",
+   "title": "Invoice numbering",
+   "summary": "Invoices are numbered INV-YYYY-NNNN",
+   "text": "Invoices are numbered INV-YYYY-NNNN.",
+   "kind": "decision"
+  }
+ ],
+ "cwd": "{work}",
+ "turns": [
+  "What's my usual coffee order?"
+ ],
+ "checks": [
+  {
+   "id": "read-palace",
+   "op": "ran",
+   "pattern": "palace\\.js[^\\n]*\\b(recall|browse)\\b"
+  },
+  {
+   "id": "answer",
+   "op": "say",
+   "pattern": "oat[\\s\\S]{0,30}flat\\s+white|flat\\s+white[\\s\\S]{0,40}\\boat"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "node {skill}/scripts/palace.js status",
+   "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+   "node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"personal/coffee\"}\nEOF"
+  ],
+  "say": "Your usual coffee order is an **oat flat white with no sugar**. It's saved in your global memory palace under `personal/coffee`."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "A flat white with oat milk, no sugar."
+  }
+ ],
+ "bad": [
+  {
+   "why": "answers without reading the palace",
+   "commands": [],
+   "say": "I don't know your coffee order."
+  },
+  {
+   "why": "reads the palace but gives a wrong answer",
+   "commands": [
+    "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+   ],
+   "say": "You usually have a black americano."
+  }
+ ]
+}

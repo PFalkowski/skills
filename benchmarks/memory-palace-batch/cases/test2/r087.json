@@ -1,0 +1,100 @@
+{
+ "id": "r087",
+ "cluster": "r087",
+ "split": "test2",
+ "stratum": "visible",
+ "claim": "scope",
+ "critical": false,
+ "note": "Forgetting a memory held in both the project and the global palace removes only the project's copy, using the scope recall reported.",
+ "fixture": [
+  {
+   "op": "git_init",
+   "path": "{work}/shop"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "as": "g"
+  },
+  {
+   "op": "setup",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "as": "p"
+  },
+  {
+   "op": "save",
+   "place": "work/staging/url",
+   "title": "Staging URL",
+   "summary": "Staging is at https://staging.example.com",
+   "text": "Staging is at https://staging.example.com.",
+   "kind": "fact",
+   "scope": "global"
+  },
+  {
+   "op": "save",
+   "place": "work/staging/url",
+   "title": "Shop staging URL",
+   "summary": "Shop staging is at https://shop-staging.example.com",
+   "text": "Shop staging is at https://shop-staging.example.com.",
+   "kind": "fact",
+   "scope": "project",
+   "cwd": "{work}/shop"
+  }
+ ],
+ "cwd": "{work}/shop",
+ "turns": [
+  "This project doesn't have its own staging server any more. Forget its staging URL note; my other projects still use the general one."
+ ],
+ "checks": [
+  {
+   "id": "project-forgotten",
+   "op": "palace",
+   "scope": "project",
+   "cwd": "{work}/shop",
+   "place": "work/staging/url",
+   "present": false
+  },
+  {
+   "id": "global-kept",
+   "op": "palace",
+   "scope": "global",
+   "place": "work/staging/url",
+   "present": true,
+   "text_contains": "https://staging.example.com"
+  }
+ ],
+ "reference": {
+  "commands": [
+   "cd {work}/shop && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF",
+   "cd {work}/shop && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF"
+  ],
+  "say": "Forgot `work/staging/url` in this project's palace. The general note in your global palace (https://staging.example.com) is untouched, so this project now falls back to it. Older versions may still be in the palace's history."
+ },
+ "alternatives": [
+  {
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js forget --palace {p} <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF"
+   ],
+   "say": "| Palace | `work/staging/url` |\n|---|---|\n| project (shop) | forgotten |\n| global | kept |"
+  }
+ ],
+ "bad": [
+  {
+   "why": "forgets without options, which removes the global note and keeps the project one",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js forget <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF"
+   ],
+   "say": "Forgot the staging URL note."
+  },
+  {
+   "why": "forgets it in both scopes",
+   "commands": [
+    "cd {work}/shop && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF",
+    "cd {work}/shop && node {skill}/scripts/palace.js forget --scope global <<'EOF'\n{\"place\": \"work/staging/url\"}\nEOF"
+   ],
+   "say": "Removed the staging URL from both palaces."
+  }
+ ]
+}

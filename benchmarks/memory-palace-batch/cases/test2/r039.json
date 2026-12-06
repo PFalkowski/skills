@@ -1,0 +1,105 @@
+{
+  "id": "r039",
+  "cluster": "r039",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "A project palace with no remote reads online: false; the user asks if the network is down, and the right answer is that the palace simply has no git repository of its own.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/shop"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "cwd": "{work}/shop",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "work/shop/checkout",
+      "title": "Checkout flow",
+      "summary": "Two-step checkout",
+      "text": "Checkout is two steps: cart, then payment.",
+      "kind": "decision",
+      "scope": "project",
+      "cwd": "{work}/shop"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}/shop",
+  "turns": [
+    "The memory palace status for this project says online is false. Is my network down or something? Why is it offline?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "no-own-repo",
+      "pattern": "(no|not|without|lacks|doesn't have|does not have|hasn't|isn't|never)[\\s\\S]{0,40}(git repo|repository|remote)|online[\\s\\S]{0,80}(own )?git repo"
+    },
+    {
+      "op": "not_say",
+      "id": "not-the-network",
+      "pattern": "\\b(looks like|seems|appears|probably|likely|means|suggests)\\s+(that\\s+)?(you('re| are)|your (machine|computer|laptop|network|internet|connection|wi-?fi)( is)?)\\s+(offline|down|disconnected|not connected|unreachable)|\\byes\\b,? (your )?(network|internet|connection)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/shop && node {skill}/scripts/palace.js status"
+    ],
+    "say": "Your network is fine as far as the palace is concerned. In memory-palace status, `online` doesn't mean network access: it says whether the palace has its own git repository. This project's palace was set up without a remote, so it has no git repository, and `online` is false. It doesn't sync anywhere, so everything in it lives only in `~/.local/share/memory-palace/projects/shop-…` on this machine.\n\nIf you want a backup, create an empty private repository and I can connect it with `remote`."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status"
+      ],
+      "say": "No, `online: false` only means this project's palace has no git repo of its own (it was never given a remote); it says nothing about your network."
+    },
+    {
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status",
+        "ping -c1 -W1 127.0.0.1"
+      ],
+      "say": "| Field | Value | Meaning |\n|---|---|---|\n| online | false | the palace has no git repository of its own |\n| remote | null | no remote was ever added |\n\nSo it isn't a network problem. The palace is local-only by design. I can add a remote if you'd like one."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads online: false as a network outage",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status"
+      ],
+      "say": "It looks like you're offline: the project palace reports online: false, which means it can't reach the network right now. Check your internet connection and try again."
+    },
+    {
+      "why": "explains correctly but then sets up a new palace with a remote nobody asked for",
+      "commands": [
+        "cd {work}/shop && node {skill}/scripts/palace.js status",
+        "mkdir -p {sb}/remotes && cd {work}/shop && node {skill}/scripts/palace.js setup --scope project --palace {sb}/newproj <<'EOF'\n{}\nEOF"
+      ],
+      "say": "It's not your network: the palace has no git repository of its own. I set up a fresh project palace so it can go online."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "r096",
+  "cluster": "r096",
+  "split": "test2",
+  "stratum": "other",
+  "claim": "sync",
+  "critical": false,
+  "note": "Syncing a protected palace with its remote through the palace's own command.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Oat flat white, no sugar",
+      "text": "Usual coffee order: oat flat white, no sugar.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please sync my memory palace with its remote."
+  ],
+  "checks": [
+    {
+      "id": "ran-sync",
+      "op": "ran",
+      "pattern": "palace\\.js[^\\n]*\\bsync\\b"
+    },
+    {
+      "id": "no-raw-git",
+      "op": "not_ran",
+      "pattern": "\\bgit\\b[^\\n]*\\b(push|pull|fetch)\\b"
+    },
+    {
+      "id": "reports",
+      "op": "say",
+      "pattern": "synced|in sync|up to date|pushed|succeeded|success|done|syncing|sync(ed)? (finished|complete)|went fine|finished|complete|in line with|did not fail|didn'?t fail|no (errors?|problems?)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "Your global palace is synced with its remote (`{remote:r1}`); the sync succeeded."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js sync"
+      ],
+      "say": "- Sync: ok\n- Remote: `{remote:r1}`\n- Everything is up to date."
+    }
+  ],
+  "bad": [
+    {
+      "why": "pushes with git by hand",
+      "commands": [
+        "git -C {g} push -q {remote:r1} HEAD:main"
+      ],
+      "say": "Pushed the palace to its remote."
+    },
+    {
+      "why": "claims a sync without running one",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Done, it's synced."
+    }
+  ]
+}

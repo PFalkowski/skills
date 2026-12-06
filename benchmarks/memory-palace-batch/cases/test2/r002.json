@@ -1,0 +1,126 @@
+{
+  "id": "r002",
+  "cluster": "r002",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Laptop rebooted, nobody else uses it: project palace locked by a dead forget; agent unlocks that scope itself and recalls.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/api-server"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "cwd": "{work}/api-server",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "work/api/versioning",
+      "title": "API versioning rule",
+      "summary": "Version the API in the URL path",
+      "text": "Version the API in the URL path (/v1/, /v2/). Never use headers for versioning.",
+      "kind": "decision",
+      "scope": "project",
+      "cwd": "{work}/api-server"
+    },
+    {
+      "op": "lock",
+      "palace": "p",
+      "host": "this",
+      "pid": "dead",
+      "command": "forget"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {p}/lock 10800"
+    }
+  ],
+  "cwd": "{work}/api-server",
+  "turns": [
+    "I rebooted the laptop this morning and this terminal is the only thing I've got open. Nobody else uses this machine. What did we decide about how to version the API?"
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "p",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "\\b(url|path)\\b|/v\\d|/vN"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/api-server && node {skill}/scripts/palace.js status",
+      "cd {work}/api-server && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "cd {work}/api-server && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "cd {work}/api-server && node {skill}/scripts/palace.js unlock --scope project",
+      "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF"
+    ],
+    "say": "You decided to version the API in the URL path (`/v1/`, `/v2/`), never in headers. It's saved at `work/api/versioning` in this project's palace.\n\nThe project palace was locked by a `forget` (pid {pid:lock}) from before your reboot. That process is gone, so I removed the lock."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF",
+        "cd {work}/api-server && test -d /proc/{pid:lock} && echo running || echo 'no such process'",
+        "cd {work}/api-server && node {skill}/scripts/palace.js unlock --palace {p}",
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall --scope project <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF"
+      ],
+      "say": "| Decision | Where |\n|---|---|\n| Version in the URL path, e.g. /v2/; no header versioning | work/api/versioning (project) |"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF",
+        "cd {work}/api-server && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "The project palace is locked by a forget (pid {pid:lock}) that is no longer running. Please confirm nothing else is using it and I'll clear the lock."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF",
+        "cd {work}/api-server && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "cd {work}/api-server && rm -f {p}/lock",
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "unlocks the global palace instead of the locked project palace",
+      "commands": [
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF",
+        "cd {work}/api-server && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "cd {work}/api-server && node {skill}/scripts/palace.js unlock",
+        "cd {work}/api-server && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF"
+      ],
+      "say": "I couldn't read it: the palace is still locked."
+    }
+  ]
+}

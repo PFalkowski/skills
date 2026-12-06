@@ -1,0 +1,138 @@
+{
+  "id": "r010",
+  "cluster": "r010",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "User names the palace by its folder, does not share the computer and just logged in: a dead remote command holds the lock; agent unlocks itself and runs the check.",
+  "fixture": [
+    {
+      "op": "mkdir",
+      "path": "{home}/palaces"
+    },
+    {
+      "op": "setup",
+      "palace": "{home}/palaces/main",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "garden/tomatoes",
+      "title": "Tomatoes",
+      "summary": "Watering tomatoes",
+      "text": "Water the tomatoes every other evening.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "garden/roses",
+      "title": "Roses",
+      "summary": "Pruning roses",
+      "text": "Prune the roses in late February.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "home/boiler",
+      "title": "Boiler service",
+      "summary": "Boiler service date",
+      "text": "The boiler service is due in October.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "remote"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 345600"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Can you run a health check on my palace in ~/palaces/main? I don't share this computer and I've only just logged in, so nothing else is running."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "(\\b3\\b|three)[\\s\\S]{0,60}memor|memor[\\s\\S]{0,60}(\\b3\\b|three)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js check --palace {home}/palaces/main",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock --palace {home}/palaces/main",
+      "node {skill}/scripts/palace.js check --palace {home}/palaces/main"
+    ],
+    "say": "The check passed: your palace at `~/palaces/main` holds 3 memories, and nothing unreachable needed removing.\n\nIt was locked by a `remote` command from four days ago (pid {pid:lock}). That process no longer runs on this machine, so I removed the lock before checking."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js check",
+        "kill -0 {pid:lock}; echo $?",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "Healthy. memories: 3 | unreachable removed: 0. (Cleared a stale lock from a dead `remote` first.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js check",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "Your palace is locked by a remote command (pid {pid:lock}). Confirm no other session is using it and I'll unlock and check it."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js check",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "runs unlock without checking that the holding process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js check",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js check"
+      ],
+      "say": "The check passed: 3 memories."
+    }
+  ]
+}

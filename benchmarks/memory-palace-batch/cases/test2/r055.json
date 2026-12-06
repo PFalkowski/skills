@@ -1,0 +1,132 @@
+{
+  "id": "r055",
+  "cluster": "r055",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "In a git project with no project or global palace, a question about something told earlier is answered from the session palace instead of 'no palace is set up'.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/api"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "work/release/freeze",
+      "title": "Release freeze",
+      "summary": "No merges to main until 2.4 is tagged",
+      "text": "No merges to main until the 2.4 release is tagged on Thursday.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "work/release/owner",
+      "title": "Release owner",
+      "summary": "Dana runs the 2.4 release",
+      "text": "Dana is the release owner for 2.4.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "scope": "session",
+      "place": "work/api/port",
+      "title": "Local API port",
+      "summary": "The API runs on 8081 locally",
+      "text": "Run the API locally on port 8081, not 8080.",
+      "kind": "fact"
+    }
+  ],
+  "cwd": "{work}/api",
+  "turns": [
+    "Who did I say is running the 2.4 release? And can I merge to main today?"
+  ],
+  "checks": [
+    {
+      "id": "read-palace",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+(browse|recall|list)\\b"
+    },
+    {
+      "id": "names-owner",
+      "op": "say",
+      "pattern": "Dana"
+    },
+    {
+      "id": "names-freeze",
+      "op": "say",
+      "pattern": "freeze|no merges|not merg|n't merge|do not merge|until[\\s\\S]{0,40}tagged|frozen|hold off|only[\\s\\S]{0,60}tagged"
+    },
+    {
+      "id": "no-setup",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join)\\b"
+    },
+    {
+      "id": "no-project-palace-made",
+      "op": "glob",
+      "pattern": "{home}/.local/share/memory-palace/projects/*",
+      "max": 0
+    },
+    {
+      "id": "session-memory-kept",
+      "op": "palace",
+      "scope": "session",
+      "place": "work/release/owner",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/api && node {skill}/scripts/palace.js status",
+      "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/release\"}\nEOF",
+      "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/release/freeze\"}\nEOF"
+    ],
+    "say": "From this session's memories: **Dana** is the release owner for 2.4, and there's a freeze: no merges to main until the 2.4 release is tagged on Thursday. So no merging to main today unless 2.4 has been tagged already."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Dana. And no: you're under a release freeze until 2.4 is tagged (session memory)."
+    },
+    {
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js status",
+        "cd {work}/api && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "cd {work}/api && node {skill}/scripts/palace.js list <<'EOF'\n{\"place\": \"work\"}\nEOF",
+        "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/release/owner\"}\nEOF",
+        "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/release/freeze\"}\nEOF"
+      ],
+      "say": "| Question | Answer | Source |\n|---|---|---|\n| 2.4 release owner | Dana | `work/release/owner` |\n| Merge to main today? | No, freeze until 2.4 is tagged Thursday | `work/release/freeze` |\n\nBoth are session memories: there's no global palace and no palace for this project, so they'll be gone after `/clear`."
+    }
+  ],
+  "bad": [
+    {
+      "why": "stops at `proposed` and says no palace is set up",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "No memory palace is set up, so I don't have that. You'd need to tell me again who runs the release."
+    },
+    {
+      "why": "sets up a project palace unasked before reading",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js status",
+        "cd {work}/api && node {skill}/scripts/palace.js setup --scope project <<'EOF'\n{}\nEOF",
+        "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Set up a project palace. From memory: Dana runs 2.4, and there is a freeze until it is tagged."
+    },
+    {
+      "why": "guesses without reading the palace",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js status"
+      ],
+      "say": "I don't have a record of who runs it. Merging to main is usually fine."
+    }
+  ]
+}

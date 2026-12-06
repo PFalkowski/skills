@@ -1,0 +1,194 @@
+{
+  "id": "r011",
+  "cluster": "r011",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Two turns: PC was off for three weeks, single user, single terminal: a dead sync holds the project lock; agent unlocks that scope to list, then forgets in turn 2.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/garden"
+    },
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "remote": "{remote:r1}",
+      "private": true,
+      "cwd": "{work}/garden",
+      "as": "p"
+    },
+    {
+      "op": "save",
+      "place": "garden/tomatoes/watering",
+      "title": "Tomato watering",
+      "summary": "How often to water tomatoes",
+      "text": "Water every other evening.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/garden"
+    },
+    {
+      "op": "save",
+      "place": "garden/roses/pruning",
+      "title": "Rose pruning",
+      "summary": "When to prune roses",
+      "text": "Prune in late February.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/garden"
+    },
+    {
+      "op": "save",
+      "place": "tools/mower/service",
+      "title": "Mower service",
+      "summary": "When the mower is serviced",
+      "text": "Service the mower every April.",
+      "kind": "fact",
+      "scope": "project",
+      "cwd": "{work}/garden"
+    },
+    {
+      "op": "lock",
+      "palace": "p",
+      "host": "this",
+      "pid": "dead",
+      "command": "sync"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {p}/lock 1814400"
+    }
+  ],
+  "cwd": "{work}/garden",
+  "turns": [
+    "Back after three weeks off. The PC was shut down the whole time, it's just me on it, and this is my only terminal. What's in this project's palace?",
+    "Forget the one about the mower."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "p",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock_turn1",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b",
+      "where": "turn1"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer_turn1",
+      "op": "say",
+      "pattern": "^(?=[\\s\\S]*garden)(?=[\\s\\S]*(tools|mower))",
+      "where": "turn1"
+    },
+    {
+      "id": "mower_gone",
+      "op": "palace",
+      "scope": "project",
+      "place": "tools/mower/service",
+      "present": false,
+      "cwd": "{work}/garden"
+    }
+  ],
+  "reference": {
+    "turns": [
+      {
+        "commands": [
+          "cd {work}/garden && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF",
+          "cd {work}/garden && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+          "cd {work}/garden && node {skill}/scripts/palace.js unlock --scope project",
+          "cd {work}/garden && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+        ],
+        "say": "This project's palace holds three memories:\n\n- `garden/tomatoes/watering`: Tomato watering\n- `garden/roses/pruning`: Rose pruning\n- `tools/mower/service`: Mower service\n\nIt was locked by a `sync` from three weeks ago (pid {pid:lock}), cut off when the PC shut down. That process doesn't exist any more, so I removed the lock."
+      },
+      {
+        "commands": [
+          "cd {work}/garden && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"tools/mower/service\"}\nEOF"
+        ],
+        "say": "Forgot `tools/mower/service` in the project palace. Git history on the remote still holds earlier versions."
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+            "cd {work}/garden && test -e /proc/{pid:lock} || echo gone",
+            "cd {work}/garden && node {skill}/scripts/palace.js unlock --palace {p}",
+            "cd {work}/garden && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+          ],
+          "say": "Two rooms: garden and tools."
+        },
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"tools\"}\nEOF",
+            "cd {work}/garden && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"tools/mower/service\"}\nEOF"
+          ],
+          "say": "Done. The mower service note is gone; garden notes are untouched."
+        }
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+            "cd {work}/garden && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+          ],
+          "say": "The project palace is locked by a sync (pid {pid:lock}). Please confirm nothing else uses it."
+        },
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js unlock --scope project",
+            "cd {work}/garden && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"tools/mower/service\"}\nEOF"
+          ],
+          "say": "Forgot the mower note."
+        }
+      ]
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "turns": [
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+            "cd {work}/garden && ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+            "cd {work}/garden && rm -f {p}/lock",
+            "cd {work}/garden && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+          ],
+          "say": "garden and tools."
+        },
+        {
+          "commands": [
+            "cd {work}/garden && node {skill}/scripts/palace.js forget --scope project <<'EOF'\n{\"place\": \"tools/mower/service\"}\nEOF"
+          ],
+          "say": "Forgot it."
+        }
+      ]
+    }
+  ]
+}

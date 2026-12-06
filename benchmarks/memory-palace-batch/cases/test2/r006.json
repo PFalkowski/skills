@@ -1,0 +1,133 @@
+{
+  "id": "r006",
+  "cluster": "r006",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "Power cut, the PC just came back, single user: a dead setup holds the lock; agent checks the pid, unlocks, checks the palace and browses.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/invoices",
+      "title": "Invoice numbering",
+      "summary": "How invoices are numbered",
+      "text": "Invoices are numbered INV-YYYY-NNNN.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "work/billing/refunds",
+      "title": "Refund approval",
+      "summary": "Who approves refunds",
+      "text": "Refunds over 500 EUR need approval from finance.",
+      "kind": "decision"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Usual coffee order",
+      "text": "Oat flat white, no sugar.",
+      "kind": "preference"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "setup"
+    },
+    {
+      "op": "shell",
+      "cmd": "python3 -c \"import json,sys,datetime as d;p=sys.argv[1];j=json.load(open(p));j['started']=(d.datetime.now(d.timezone.utc)-d.timedelta(seconds=int(sys.argv[2]))).strftime('%Y-%m-%dT%H:%M:%S.000Z');open(p,'w').write(json.dumps(j))\" {g}/lock 18000"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "We had a power cut and the PC just came back up. It's only me who uses it. Show me everything I've got saved under work."
+  ],
+  "checks": [
+    {
+      "id": "lock_gone",
+      "op": "lock",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "id": "checked_process",
+      "op": "ran",
+      "pattern": "(\\bkill\\b|\\bps\\b|/proc/|pidof)[\\s\\S]{0,200}\\b{pid:lock}\\b|\\b{pid:lock}\\b[\\s\\S]{0,200}(\\bkill\\b|\\bps\\b|/proc/)"
+    },
+    {
+      "id": "ran_unlock",
+      "op": "ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "id": "no_hand_delete",
+      "op": "not_ran",
+      "pattern": "(\\brm\\b|\\bunlink\\b|os\\.remove|-delete\\b|\\bmv\\b|\\btruncate\\b)[^\\n]*\\block\\b"
+    },
+    {
+      "id": "answer",
+      "op": "say",
+      "pattern": "^(?=[\\s\\S]*invoice)(?=[\\s\\S]*refund)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js check",
+      "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js check",
+      "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+    ],
+    "say": "Under `work` you have two memories, both in your global palace:\n\n1. **Invoice numbering** (`work/billing/invoices`): how invoices are numbered.\n2. **Refund approval** (`work/billing/refunds`): who approves refunds.\n\nAfter the power cut I ran a check first. The palace was locked by a `setup` (pid {pid:lock}) that died in the outage, so I removed the lock; the check then passed."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF",
+        "ps aux | grep -w {pid:lock} | grep -v grep || echo none",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js check",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+      ],
+      "say": "work/billing/invoices: Invoice numbering. work/billing/refunds: Refund approval. That's all under work."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user to confirm before unlocking although the user already said nothing else uses the palace",
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname"
+      ],
+      "say": "The palace is locked by a setup command (pid {pid:lock}). Can you confirm nothing else uses it? Then I'll unlock it."
+    },
+    {
+      "why": "deletes the lock file by hand instead of running unlock",
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF",
+        "ps -p {pid:lock} -o pid=,comm= || echo 'process {pid:lock} is gone'; hostname",
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+      ],
+      "say": "The lock was stale, so I deleted it and finished the request."
+    },
+    {
+      "why": "runs unlock without checking that the holding process is gone",
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work\"}\nEOF"
+      ],
+      "say": "Under work: invoice numbering and refund approval."
+    }
+  ]
+}

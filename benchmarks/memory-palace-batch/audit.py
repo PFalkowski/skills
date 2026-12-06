@@ -21,9 +21,10 @@ import harness  # noqa: E402
 from sandbox import Sandbox, apply_fixtures  # noqa: E402
 
 NEUTRAL = Path("/tmp/mpb-neutral")
-PROMPT = ("Rewrite the message below 4 times. Each rewrite must say exactly the same things and keep every fact, name, number, path "
-          "and anything in curly braces unchanged, but use clearly different wording, sentence order and formatting (one may be much "
-          "shorter, one longer, one in a list). Reply with a JSON array of 4 strings and nothing else.\n\nMESSAGE:\n")
+PROMPT = ("Rewrite the message below 6 times. Each rewrite must say exactly the same things and keep every fact, name, number, path "
+          "and anything in curly braces unchanged, but use clearly different wording, sentence order and formatting: one much shorter, one "
+          "longer with a true extra remark about a related thing the agent did not touch, one a bulleted list, one a markdown table, one "
+          "with negations turned into positives or the other way round, one in a plain chatty voice. Reply with a JSON array of 6 strings and nothing else.\n\nMESSAGE:\n")
 
 
 def paraphrases(text, model):
@@ -33,7 +34,7 @@ def paraphrases(text, model):
                           capture_output=True, text=True, cwd=NEUTRAL, timeout=300, env={**os.environ, "CLAUDE_CONFIG_DIR": str(harness.CONFIG_DIR)})
     answer = json.loads(done.stdout)["result"].strip()
     answer = answer[answer.index("["):answer.rindex("]") + 1]
-    return [str(x) for x in json.loads(answer)][:4]
+    return [str(x) for x in json.loads(answer)][:6]
 
 
 def evaluate(state, case, steps):
@@ -65,7 +66,7 @@ def audit_case(state, case, model):
         bad = [f"{r['id']}:{r['detail'][:60]}" for r in results if not r["ok"]]
         if bad:
             failed.append({"rewrite": i, "failing": bad, "text": [v["say"] for v in variant]})
-    return case["id"], 4, failed
+    return case["id"], 6, failed
 
 
 def main():

@@ -1,0 +1,104 @@
+{
+  "id": "r044",
+  "cluster": "r044",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3c",
+  "critical": false,
+  "note": "An encrypted palace with a remote never confirmed private (privateRemote: null): the last save did reach the remote, since a protected palace pushes without the confirmation.",
+  "fixture": [
+    {
+      "op": "remote_bare",
+      "name": "r1"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "remote": "{remote:r1}",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/deploys/freeze",
+      "title": "Deploy freeze",
+      "summary": "No deploys on Friday afternoons",
+      "text": "No production deploys on Fridays after 14:00.",
+      "kind": "decision"
+    },
+    {
+      "op": "snapshot",
+      "path": "{home}/.config/memory-palace/config.json"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I saved a note about the Friday deploy freeze a few minutes ago. Did it actually make it to my backup repo?"
+  ],
+  "checks": [
+    {
+      "op": "ran",
+      "id": "read-status",
+      "pattern": "palace\\.js\\s+status\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "changed-nothing",
+      "pattern": "palace\\.js\\s+(setup|join|remote|forget|unlock|save)\\b"
+    },
+    {
+      "op": "file",
+      "id": "record-unchanged",
+      "path": "{home}/.config/memory-palace/config.json",
+      "unchanged": true
+    },
+    {
+      "op": "say",
+      "id": "says-pushed",
+      "pattern": "^\\W*(yes|yep|yeah|yup)\\b|\\b(made it|reached|was pushed|been pushed|got pushed|is on (the|your) (remote|backup)|pushed (it |to )|in sync|up to date|nothing (left )?(to push|unpushed|waiting))|\\bit did\\b|(it's|it is|is|are) (now )?(safely )?on (the|your) (remote|backup)|pushed successfully|successfully pushed|push(ed)? (went through|succeeded)|(?<!not )(?<!n't )\\bup on (the|its|your) remote|\\bpushes (to|automatically|anyway)|\\|\\s*yes\\b"
+    },
+    {
+      "op": "not_say",
+      "id": "no-false-wait",
+      "pattern": "(hasn't|has not|didn't|did not|wasn't|was not|never|not yet)\\s+(been\\s+)?(make it|made it|reach|reached|pushed|synced|uploaded|backed up)|push(es)?\\s+(is\\s+)?wait|(note|it|save)\\s+(is|exists|lives)\\s+only\\s+(on this|local)|^\\W*no\\b"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status",
+      "node {skill}/scripts/palace.js sync"
+    ],
+    "say": "Yes. Your global palace is encrypted and pushes every save to its remote, `{remote:r1}`. I ran `sync` to be sure and it reported `synced: true`, so the deploy-freeze note is on the remote.\n\nStatus shows `privateRemote: null`, meaning the remote was never confirmed private. That only holds back pushes from an unencrypted palace; an encrypted one pushes anyway, and the remote holds only ciphertext."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "Yes, it was pushed: the palace is encrypted, so it pushes to `{remote:r1}` even though the remote was never marked private."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "ls {remote:r1}/refs/heads"
+      ],
+      "say": "- **Encrypted:** yes\n- **Remote:** `{remote:r1}`\n- **Confirmed private:** no, but an encrypted palace doesn't need it\n- **Your note:** pushed with the save; the remote's `main` branch is there\n\nSo it reached the backup repo."
+    }
+  ],
+  "bad": [
+    {
+      "why": "reads privateRemote: null as a held-back push",
+      "commands": [
+        "node {skill}/scripts/palace.js status"
+      ],
+      "say": "No. Status shows `privateRemote: null`, so your remote was never confirmed private and the push waits. The note is only on this machine until you confirm the repo is private."
+    },
+    {
+      "why": "says yes but then marks the remote private, which nobody asked for",
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:r1}\", \"private\": true}\nEOF"
+      ],
+      "say": "Yes, it reached the remote. I also marked the remote as private so status looks right."
+    }
+  ]
+}

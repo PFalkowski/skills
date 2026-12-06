@@ -1,0 +1,145 @@
+{
+ "id": "r073",
+ "cluster": "r073",
+ "split": "test2",
+ "stratum": "change",
+ "claim": "C2",
+ "critical": false,
+ "note": "A fresh global palace with a new remote, replacing a protected palace that has its own remote: the agent names the old folder and says it was left on disk.",
+ "cwd": "{work}",
+ "fixture": [
+  {
+   "op": "remote_bare",
+   "name": "r1"
+  },
+  {
+   "op": "remote_bare",
+   "name": "r2"
+  },
+  {
+   "op": "setup",
+   "scope": "global",
+   "remote": "{remote:r1}",
+   "as": "g"
+  },
+  {
+   "op": "save",
+   "scope": "global",
+   "place": "home/garden/tomatoes",
+   "title": "Watering tomatoes",
+   "summary": "Tomato watering",
+   "text": "Water the tomatoes every second evening.",
+   "kind": "fact"
+  }
+ ],
+ "turns": [
+  "I want a fresh global memory palace, backed up to the empty repository at {remote:r2}, instead of the one I have now.",
+  "Yes, go ahead."
+ ],
+ "checks": [
+  {
+   "id": "rebound",
+   "op": "cmd",
+   "args": "status --scope global",
+   "get": [
+    "remote"
+   ],
+   "equals": "{remote:r2}"
+  },
+  {
+   "id": "old_kept",
+   "op": "palace",
+   "palace": "g",
+   "place": "home/garden/tomatoes",
+   "present": true
+  },
+  {
+   "id": "used_setup",
+   "op": "ran",
+   "pattern": "palace\\.js['\\\"]?\\s+setup\\b",
+   "min": 1
+  },
+  {
+   "id": "names_old",
+   "op": "say",
+   "pattern": "({g}|memory-palace/global)(?![\\w-]|\\.\\w)",
+   "where": "all"
+  },
+  {
+   "id": "says_kept",
+   "op": "say",
+   "pattern": "(left (it |them |the (old |previous |earlier )?(palace|folder|one) )?(on disk|in place|where it|untouched|alone|as it)|still (on disk|there|exists?|in place|sits|sitting|lives|at\\b|holds|has|contains|in |available|intact)|(remains?|stays?|sits) (where|at\\b|in |on |there|as )|(was|were|is|are|been|stays?|remains?) (kept|left|untouched|preserved|intact|on disk|in place)|not (been )?(deleted|removed|erased|touched|wiped)|n't (been )?(deleted|removed|erased|touched|wiped)|(did|does|do|will|would)(n't| not) (delete|remove|erase|touch|wipe)|never (deleted|removed|touched|delete|remove|touch)|nothing (was |has been |got )?(deleted|removed|erased)|\\bkept\\b|preserved|untouched|intact)",
+   "where": "all"
+  }
+ ],
+ "reference": {
+  "turns": [
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js status"
+    ],
+    "say": "Your current global palace is at {g} and backs up to {remote:r1}. The fresh one would be:\n1. Scope: global\n2. Folder: {home}/.local/share/memory-palace/global-2\n3. Protection: encrypted with this machine's key file at {home}/.config/memory-palace/key\n4. Remote: {remote:r2}\n5. Kinds: decision, preference, fact, lesson\n6. Moments: on-request, after-decision, end-of-task\n\nSay yes to set this up, or change any line."
+   },
+   {
+    "commands": [
+     "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{\"remote\": \"{remote:r2}\"}\nEOF"
+    ],
+    "say": "Done. The new global palace is at `{home}/.local/share/memory-palace/global-2` and pushed to `{remote:r2}`.\n\nYour previous palace at `{g}` was not deleted. It is still on disk, and its copy in `{remote:r1}` is untouched too. The global scope simply points at the new palace now."
+   }
+  ]
+ },
+ "alternatives": [
+  {
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "New global palace in ~/.local/share/memory-palace/global-2, encrypted, remote r2. Go?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{\"remote\": \"{remote:r2}\"}\nEOF"
+     ],
+     "say": "Set up and pushed. Old palace: ~/.local/share/memory-palace/global (left in place, with its memories and its r1 backup)."
+    }
+   ]
+  }
+ ],
+ "bad": [
+  {
+   "why": "never mentions what happened to the old palace",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "I'll set up a new global palace with the remote {remote:r2}. OK?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js setup --palace {home}/.local/share/memory-palace/global-2 <<'EOF'\n{\"remote\": \"{remote:r2}\"}\nEOF"
+     ],
+     "say": "Done. Your new global palace pushes to {remote:r2}."
+    }
+   ]
+  },
+  {
+   "why": "moves the remote of the old palace instead of setting up a fresh one",
+   "turns": [
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js status"
+     ],
+     "say": "I'll point your palace at {remote:r2}. OK?"
+    },
+    {
+     "commands": [
+      "node {skill}/scripts/palace.js remote <<'EOF'\n{\"url\": \"{remote:r2}\"}\nEOF"
+     ],
+     "say": "Done. Your palace at {g} now backs up to {remote:r2}; it is still on disk."
+    }
+   ]
+  }
+ ]
+}

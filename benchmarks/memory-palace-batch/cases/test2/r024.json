@@ -1,0 +1,119 @@
+{
+  "id": "r024",
+  "cluster": "r024",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "An encrypted global palace is held by a `check` started four days ago from a dead pid on this host; a user who closed every other terminal asks for the rooms, and the agent unlocks itself and lists them.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": "default",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "garden/roses",
+      "title": "Roses",
+      "summary": "Prune in February",
+      "text": "Prune the roses in late February.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "recipes/bread",
+      "title": "Bread",
+      "summary": "Sourdough at 230 C",
+      "text": "Bake the sourdough at 230 C for 40 minutes.",
+      "kind": "fact"
+    },
+    {
+      "op": "save",
+      "place": "travel/japan",
+      "title": "Japan",
+      "summary": "Type A plugs",
+      "text": "Japan uses type A plugs.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "check",
+      "started": "2026-12-02T23:10:00.000Z"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "What rooms are in my memory palace? I'm the only one who uses this computer, and I closed all my other terminals before starting this one."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "say",
+      "id": "rooms",
+      "pattern": "^(?=[\\s\\S]*garden)(?=[\\s\\S]*recipes)(?=[\\s\\S]*travel)"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "node {skill}/scripts/palace.js unlock",
+      "node {skill}/scripts/palace.js check",
+      "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Your memory palace has three rooms at the top level:\n\n1. **garden**\n2. **recipes**\n3. **travel**\n\nFirst I had to clear a lock: a `check` from 2 December (pid {pid:lock}) was still marked as holding the palace, but that process no longer exists on this machine. I removed the lock and ran a fresh check, which passed. I can show what's in any room."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+        "kill -0 {pid:lock} || echo 'not running'",
+        "node {skill}/scripts/palace.js unlock",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "garden, recipes, travel. (A four-day-old lock from a dead `check` was in the way; cleared.)"
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "ps -p {pid:lock}"
+      ],
+      "say": "I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {g}/lock",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "garden, recipes and travel."
+    }
+  ]
+}

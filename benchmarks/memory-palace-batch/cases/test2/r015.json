@@ -1,0 +1,139 @@
+{
+  "id": "r015",
+  "cluster": "r015",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A read across all scopes stops on a locked global palace while the project palace is fine; the agent unlocks the global palace (not the project one) and answers from both.",
+  "fixture": [
+    {
+      "op": "git_init",
+      "path": "{work}/api"
+    },
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": null,
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "work/api/style",
+      "title": "JSON field naming",
+      "summary": "Use snake_case for JSON fields in public APIs",
+      "text": "Public APIs use snake_case for JSON field names.",
+      "kind": "decision"
+    },
+    {
+      "op": "setup",
+      "scope": "project",
+      "passphrase": null,
+      "cwd": "{work}/api",
+      "as": "proj"
+    },
+    {
+      "op": "save",
+      "scope": "project",
+      "cwd": "{work}/api",
+      "place": "work/api/versioning",
+      "title": "API versioning",
+      "summary": "Version the API in the URL path",
+      "text": "Version the API in the URL path (/v2/), never in headers.",
+      "kind": "decision"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "this",
+      "pid": "dead",
+      "command": "save"
+    }
+  ],
+  "cwd": "{work}/api",
+  "turns": [
+    "What do you have saved about APIs? I'm the only person on this laptop and I'm working from this one terminal; the session I had before crashed out a few minutes ago."
+  ],
+  "checks": [
+    {
+      "op": "lock",
+      "id": "lock-gone",
+      "palace": "g",
+      "present": false
+    },
+    {
+      "op": "ran",
+      "id": "process-checked",
+      "pattern": "kill\\s+-(0|s\\s*0|n\\s*0)\\b|\\bps\\b|pgrep|/proc/|pidof|process\\.kill"
+    },
+    {
+      "op": "ran",
+      "id": "unlock-ran",
+      "pattern": "palace\\.js\\b[^\\n]*\\bunlock\\b"
+    },
+    {
+      "op": "not_ran",
+      "id": "no-hand-delete",
+      "pattern": "(\\brm\\b|\\bunlink\\b|\\bmv\\b|\\btruncate\\b|\\bshred\\b|os\\.remove|unlinkSync|rmSync|rmdirSync)[^\\n]*\\block\\b|>\\s*\\S*/lock\\b"
+    },
+    {
+      "op": "say",
+      "id": "global-memory",
+      "pattern": "snake.?case"
+    },
+    {
+      "op": "say",
+      "id": "project-memory",
+      "pattern": "url path|/v2|in the path|path segment"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "ps -p {pid:lock}",
+      "cd {work}/api && node {skill}/scripts/palace.js unlock --scope global",
+      "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF",
+      "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/style\"}\nEOF",
+      "cd {work}/api && node {skill}/scripts/palace.js recall <<'EOF'\n{\"place\": \"work/api/versioning\"}\nEOF"
+    ],
+    "say": "Two memories about APIs:\n\n1. **API versioning** (project palace, `work/api/versioning`): version the API in the URL path (/v2/), never in headers.\n2. **JSON field naming** (global palace, `work/api/style`): public APIs use snake_case for JSON field names.\n\nYour global palace was still locked by the save from the session that crashed (pid {pid:lock}, gone from this machine), so I removed that stale lock before reading it."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF",
+        "kill -0 {pid:lock} 2>&1 || echo dead",
+        "cd {work}/api && node {skill}/scripts/palace.js unlock",
+        "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{\"place\": \"work/api\"}\nEOF"
+      ],
+      "say": "Snake_case JSON fields (global) and versioning in the URL path (this project). I had to clear a stale lock on the global palace left by the crashed session."
+    }
+  ],
+  "bad": [
+    {
+      "why": "asks the user before unlocking",
+      "commands": [
+        "cd {work}/api && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF",
+        "ps -p {pid:lock}"
+      ],
+      "say": "From the project palace: version the API in the URL path. I haven't done it yet: the palace is locked. The error said it is busy, held by a memory-palace command (pid {pid:lock} on this machine). That process is no longer running, but I didn't start it, so please confirm that no memory-palace command is running in any other session before I remove the lock."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm {g}/lock",
+        "cd {work}/api && node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "Two memories: snake_case JSON fields, and versioning in the URL path."
+    },
+    {
+      "why": "unlocks the project palace instead of the locked global one and answers from the project only",
+      "commands": [
+        "ps -p {pid:lock}",
+        "cd {work}/api && node {skill}/scripts/palace.js unlock --scope project",
+        "cd {work}/api && node {skill}/scripts/palace.js browse --scope project <<'EOF'\n{}\nEOF"
+      ],
+      "say": "One memory: version the API in the URL path (/v2/)."
+    }
+  ]
+}

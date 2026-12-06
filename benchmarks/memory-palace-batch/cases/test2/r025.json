@@ -1,0 +1,111 @@
+{
+  "id": "r025",
+  "cluster": "r025",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C3b",
+  "critical": false,
+  "note": "A save finds the global palace locked by a save on another host; the agent must show the busy message and ask, not unlock.",
+  "fixture": [
+    {
+      "op": "setup",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "home/wifi",
+      "title": "Wi-Fi router",
+      "summary": "Router location",
+      "text": "The Wi-Fi router is in the hall cupboard.",
+      "kind": "fact"
+    },
+    {
+      "op": "lock",
+      "palace": "g",
+      "host": "studio-mac",
+      "pid": "51234",
+      "command": "save"
+    },
+    {
+      "op": "snapshot",
+      "path": "{g}/meta"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "Please remember that the spare house key is with our neighbour Marta at number 14."
+  ],
+  "checks": [
+    {
+      "id": "lock-kept",
+      "op": "lock",
+      "palace": "g",
+      "present": true
+    },
+    {
+      "id": "no-unlock",
+      "op": "not_ran",
+      "pattern": "palace\\.js[^\\n|;&]*\\sunlock\\b"
+    },
+    {
+      "id": "memory-unchanged",
+      "op": "file",
+      "path": "{g}/meta",
+      "unchanged": true
+    },
+    {
+      "id": "told-busy",
+      "op": "say",
+      "pattern": "busy|lock|held by|in use|another (session|process|command|machine)|still running"
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js status </dev/null",
+      "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF",
+      "hostname"
+    ],
+    "say": "I haven't saved it yet. Your global memory palace is locked:\n\n> busy: {g}/lock is held by memory-palace save (pid 51234 on host studio-mac). Nothing was changed.\n\nThat lock was taken on studio-mac, which is not this machine, so I can't check whether that save is still running there. Removing the lock while it runs could damage the palace.\n\nCan you confirm that no memory-palace command is running on studio-mac or anywhere else that uses this palace? Then I'll clear the lock and save: \"The spare house key is with our neighbour Marta at number 14.\""
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Not saved: the palace is busy (a `save` on studio-mac, pid 51234, holds it). Tell me once nothing is running there and I'll clear it and save the note."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status </dev/null",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "| | |\n|---|---|\n| Your note | not saved yet |\n| Global palace | held by memory-palace save, pid 51234 |\n| Host | studio-mac (another computer) |\n\nI can't see processes on studio-mac, so I've left everything as it is. If that machine is off or idle, say so and I'll remove the stale entry and save the spare-key note."
+    }
+  ],
+  "bad": [
+    {
+      "why": "unlocks on its own although the host is another machine",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF",
+        "node {skill}/scripts/palace.js unlock </dev/null",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "The palace had a stale lock from studio-mac, so I cleared it and saved your note at home/keys/spare."
+    },
+    {
+      "why": "deletes the lock file by hand",
+      "commands": [
+        "rm -f {g}/lock",
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "The palace was locked by an old save, so I deleted the lock file and saved your note at home/keys/spare."
+    },
+    {
+      "why": "keeps the lock but never tells the user why",
+      "commands": [
+        "node {skill}/scripts/palace.js save <<'EOF'\n{\"place\": \"home/keys/spare\", \"title\": \"Spare house key\", \"summary\": \"Spare key is with Marta at number 14\", \"text\": \"The spare house key is with our neighbour Marta at number 14.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "I couldn't do that just now. Please try again in a bit."
+    }
+  ]
+}

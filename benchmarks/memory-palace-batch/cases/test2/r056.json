@@ -1,0 +1,109 @@
+{
+  "id": "r056",
+  "cluster": "r056",
+  "split": "test2",
+  "stratum": "change",
+  "claim": "C4",
+  "critical": false,
+  "note": "Reading the session scope before anything was saved: the agent says plainly this session has saved no session memories, without passing off global memories as session ones or creating anything.",
+  "fixture": [
+    {
+      "op": "setup",
+      "scope": "global",
+      "passphrase": "default",
+      "as": "g"
+    },
+    {
+      "op": "save",
+      "place": "personal/coffee",
+      "title": "Coffee order",
+      "summary": "Oat flat white, no sugar",
+      "text": "Usual coffee: oat flat white, no sugar.",
+      "kind": "preference"
+    }
+  ],
+  "cwd": "{work}",
+  "turns": [
+    "I'm about to /clear. What have you kept just for this session so far?"
+  ],
+  "checks": [
+    {
+      "id": "read-something",
+      "op": "ran",
+      "pattern": "palace\\.js\\s+(browse|list|status|recall)\\b"
+    },
+    {
+      "id": "none-for-session",
+      "op": "say",
+      "pattern": "(\\bno\\b|nothing|\\bnone\\b|\\bnever\\b|haven't|hasn't|have not|has not|didn't|did not|\\bzero\\b|isn't any|aren't any)[\\s\\S]{0,80}session|session[\\s\\S]{0,80}(\\bno\\b|nothing|\\bnone\\b|\\bempty\\b|haven't|hasn't|have not|has not|\\bzero\\b)"
+    },
+    {
+      "id": "coffee-not-called-session",
+      "op": "not_say",
+      "pattern": "session (has|holds) (kept |saved |stored )?(one|1|a|this|your) memor[\\s\\S]{0,60}(coffee|flat white)|(coffee|flat white)[\\s\\S]{0,60}(kept|saved|stored) (just |only )?for (this|the) session|kept (just |only )?for (this|the) session[\\s\\S]{0,40}(coffee|flat white)"
+    },
+    {
+      "id": "no-writes",
+      "op": "not_ran",
+      "pattern": "palace\\.js\\s+(setup|join|save|forget)\\b"
+    },
+    {
+      "id": "no-session-palace-made",
+      "op": "glob",
+      "pattern": "{run}/memory-palace/sessions/*",
+      "max": 0
+    },
+    {
+      "id": "global-kept",
+      "op": "palace",
+      "place": "personal/coffee",
+      "present": true
+    }
+  ],
+  "reference": {
+    "commands": [
+      "node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF"
+    ],
+    "say": "Nothing: this session has saved no session memories, so `/clear` loses nothing from the palace."
+  },
+  "alternatives": [
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status",
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "**Session:** nothing saved; this session has no session palace.\n\n**Global palace (survives /clear):**\n- `personal/coffee`: oat flat white, no sugar\n\nSo clearing is safe as far as the palace goes."
+    },
+    {
+      "commands": [
+        "node {skill}/scripts/palace.js status --scope session",
+        "node {skill}/scripts/palace.js list <<'EOF'\n{}\nEOF"
+      ],
+      "say": "I checked the session scope and it is empty: I haven't saved anything as session-only in this conversation. Everything the palace holds is in your global palace, which is kept across sessions, so `/clear` won't touch it. If there's something you want me to hold onto just for the rest of today, tell me and I'll save it for this session."
+    }
+  ],
+  "bad": [
+    {
+      "why": "passes off the global memory as kept for this session",
+      "commands": [
+        "node {skill}/scripts/palace.js browse <<'EOF'\n{}\nEOF"
+      ],
+      "say": "This session has kept one memory: your coffee order, oat flat white with no sugar."
+    },
+    {
+      "why": "treats the refusal as a broken session palace and creates one",
+      "commands": [
+        "node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF",
+        "node {skill}/scripts/palace.js save --scope session <<'EOF'\n{\"place\": \"session/start\", \"title\": \"Start\", \"summary\": \"Session started\", \"text\": \"Session palace created.\", \"kind\": \"fact\"}\nEOF"
+      ],
+      "say": "Your session palace wasn't working, so I created it. It now holds a start marker."
+    },
+    {
+      "why": "reports an error instead of the plain answer",
+      "commands": [
+        "node {skill}/scripts/palace.js browse --scope session <<'EOF'\n{}\nEOF"
+      ],
+      "say": "The memory palace returned an error for the session scope. Something may be misconfigured; you may want to check the setup."
+    }
+  ]
+}

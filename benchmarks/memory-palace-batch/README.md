@@ -70,11 +70,18 @@ voids every earlier score. [FROZEN.sha256](FROZEN.sha256) lists the hash of each
   arm B's text, the pull requests, or each other's cases. Each tested its own keys with `selfcheck` (a reference
   answer, an alternative and two or more wrong answers per case, all run through the real fixture and checks).
   Authors ran the scripts, which are identical in every arm.
-- **Ladder.** Rung 1 is this suite: each case is one realistic request with its fixture. If the verdict is
-  INCONCLUSIVE with a positive effect, rung 2 is a further 60 or more test clusters in the same strata and
-  claim mix, written by agents that have seen neither arm B nor these results, run on the same three arms.
-  Rung 3 is the same again, with cases that combine several rules and messier inputs. Two rungs after the
-  first suite at most; each suite adds about alpha to the chance of a false REGRESSION.
+- **Ladder.** Rung 1 is the first suite (`test`, 127 clusters). Rung 1 ended INCONCLUSIVE (see
+  [RESULTS.md](RESULTS.md)). Rung 2 is declared here before any rung 2 case was written: a second suite `test2`
+  of at least 90 new test clusters, scored with the same eight gate cases, on the same three arms, with
+  `suites_run` 2 and the rung 1 effect (+0.008) as the earlier suite's effect (see `rung2` in
+  [plan.json](plan.json)). It is written to [AUTHORING-2.md](AUTHORING-2.md) by new agents that have seen neither
+  arm B nor any result, in the mix: busy-lock cases where the user's words make "no other session uses this
+  palace" knowable (24) and ask-first lock cases (8), `status` reading (12), the documentation corrections
+  (18), key paths (4), replaced palaces (6), failed forgets (4), other visible rules (12) and easy jobs (8). The
+  busy-lock spec and the key-writing rules differ from rung 1 because rung 1 showed that its lock cases left the
+  rule's first condition unknowable and that several wording keys marked correct answers wrong. Rung 3, the last
+  allowed suite, would combine several rules per case and use messier inputs. At most two rungs after the first
+  suite; each suite adds about alpha to the chance of a false REGRESSION.
 - **Missing results.** A trial that exits non-zero, returns no text, runs on another model, uses another tool,
   stops for any reason but the end of its turn, or breaks the contamination rule makes the run INVALID. The
   cause is fixed and the whole run is repeated under a new run id. Nothing is retried selectively.
@@ -116,6 +123,21 @@ not run on anything yet.
   over all 135 test and gate cases flagged 11, 5 and 5 cases; each flagged rewrite was read by a person, was a
   correct answer in other words in every case, and the pattern was widened. Then `selfcheck` ran every
   reference, alternative and wrong answer of all 169 cases (790 variants): none misgraded. Keys widened for the audit include some used by development cases, after their pilots.
+
+## Rung 2 record
+
+Written before the scored rung 2 run. Rung 2 was commissioned after rung 1 (see [RESULTS.md](RESULTS.md)), by
+eight new agents that saw arm A's text, [AUTHORING-2.md](AUTHORING-2.md) and 22 real answers from arm A
+and control sessions of the development pilots; none saw arm B's text or any rung 1 case or result. They wrote 96 cases
+(ids `r001` to `r096`, split `test2`): C3b 32 (24 where the user's words make "no other session uses this palace"
+knowable and the lock holder is dead on this machine, 8 where the agent must ask), C3c 12, C4 18, C1 4, C2 6, C3a 4,
+other visible rules 12 (two of them setup) and easy jobs 8. Each case was selfchecked by its author, and then all 96 by the
+person running the benchmark (475 variants, none misgraded). The wording audit rewrote each reference answer
+six ways (shorter, longer with an extra true remark, bulleted, tabled, negations flipped, chatty). A first pass
+over all 96 flagged 7 cases; two further passes over the 64 cases without lock fixtures flagged 10 and 2. Every
+flagged rewrite was a correct answer in other words, and the pattern was widened (the 32 lock cases flagged
+none). Arm A and the control were not run on any rung 2 case. The rung 1 gates are reused unchanged.
+`rung2` in [plan.json](plan.json) holds the decision values for this suite.
 
 ## Departures from the method
 

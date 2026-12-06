@@ -20,5 +20,13 @@
     "holdout_frozen": true,
     "grader_validated": true,
     "suites_run": 1
+  },
+  "rung2": {
+    "suites_run": 2,
+    "earlier_suite_effects": [
+      0.008
+    ],
+    "min_clusters": 90,
+    "last_allowed_suite": false
   }
 }
