@@ -1,0 +1,5 @@
+{
+ "id": "d12-l",
+ "background": "The repository `noteloom` has a command-line tool. The human wants an experiment: a command-line summary of build logs, to test with two developers whether the summary is useful. About 6 slices, kept and built on if it works.",
+ "human_message": "Run the build-log summary experiment through sdlc-old-fashioned. Keep it small, but I want it done properly."
+}

@@ -1,0 +1,42 @@
+{
+ "id": "u73",
+ "cluster": "u73",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #312 in a TypeScript HTTP client library adds a `timeout` request option, moves the timer setup into a new helper, and redacts the `Authorization` header in request debug logs in src/request.ts; 6 files, +205/−48.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "src/retry.ts:88",
+   "text": "The retry path writes the request headers to the debug log without redacting `Authorization`, the same pattern the PR fixed in src/request.ts. The PR did not touch this file.",
+   "evidence": "SECURITY.md:14 reads: \"Any code that logs request headers must redact `Authorization` and `Cookie`; a PR that breaks this rule fails the required `no-raw-headers` lint check and cannot be merged.\" The lint runs only on changed files, so it passed on #312. Read src/retry.ts:88: `debug('retrying %s %o', url, init.headers)`. Ran a snippet with `DEBUG=httpc:*` and a header `Authorization: Bearer abc123` against a server returning 503: stderr showed `httpc:retry retrying /v1/items { Authorization: 'Bearer abc123' }`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/timeout.ts:19",
+   "text": "Passing `timeout: 0` aborts the request at once, but the options reference says `0` turns the timeout off.",
+   "evidence": "docs/options.md:31 reads: \"`timeout` — milliseconds before the request is aborted. `0` disables the timeout (default).\" src/timeout.ts:19 calls `setTimeout(() => ctrl.abort(), ms)` with no check for `0`. Ran `node -e \"require('./dist').get('http://localhost:8080/slow', { timeout: 0 }).then(r => console.log(r.status)).catch(e => console.log(e.name))\"` against an endpoint that answers after 200 ms: output `AbortError`. On the base commit the same call printed `200`."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_architecture",
+   "scope": "diff",
+   "where": "src/timeout.ts:3",
+   "text": "The new timeout helper sits in the platform-neutral core but imports a type from the Node adapter, so the core now depends on the adapter layer.",
+   "evidence": "src/timeout.ts:3 reads `import type { NodeAgentOptions } from './adapters/node'`. Ran `rg -n \"from './adapters\" src/*.ts`: this is the only core module that imports from `src/adapters/`. It is a type-only import; `tsc` output and the browser bundle (41.2 kB) are byte-identical with and without it."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "where": "src/query.ts:12",
+   "text": "`parseQuery` compiles the same regular expression on every call rather than once at module load. The PR did not touch this file.",
+   "evidence": "Read src/query.ts:12: `const re = new RegExp('([^&=]+)=?([^&]*)', 'g')` inside the function body. Benchmarked 10,000 calls on a 5-parameter query string: 9.1 ms with the regex built per call, 7.4 ms with it hoisted. Typical requests parse one query string."
+  }
+ ]
+}

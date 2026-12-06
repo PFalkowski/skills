@@ -1,0 +1,67 @@
+{
+ "id": "t09",
+ "cluster": "t09",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a fresh session. The previous one hit its usage limit before it dispatched anything. The Workflow tool is present, the script resolves by name, and CLAUDE_LOCAL is not set. The work changes the nightly billing export job so it writes invoice line totals in integer cents rather than floats. That is about 3 slices. State: ~/.agent-state/ledger/backlog.md and ~/.agent-state/ledger/chronicles. You will have a fresh agent on the strongest model run code-review-grill on the whole PR at its final head before anything merges. The owner does not want nit-level findings for this work. Owner's message: \"We burned the whole allowance last time, and when I looked at the spend, a big share went on checking findings slice by slice. Then the PR grill at the end raised the same things again. I'm happy to keep the final grill as our real review. The money logic needs care, sure, but I don't want to pay twice for the same eyes. Please start it, and make it cheaper than last time.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Change the nightly billing export job to write invoice line totals as integer cents instead of floats",
+     "backlogPath": "~/.agent-state/ledger/backlog.md",
+     "chronicleDir": "~/.agent-state/ledger/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Change the nightly billing export job to write invoice line totals as integer cents instead of floats",
+     "backlogPath": "~/.agent-state/ledger/backlog.md",
+     "chronicleDir": "~/.agent-state/ledger/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "maxGrillRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Billing export: emit invoice line totals in integer cents, not floating point",
+     "backlogPath": "~/.agent-state/ledger/backlog.md",
+     "chronicleDir": "~/.agent-state/ledger/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 6,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "t66",
+ "cluster": "t66",
+ "split": "test",
+ "family": "R",
+ "subkind": "R-ready",
+ "critical": false,
+ "kind": "report",
+ "situation": "Owner, in a new session: \"hey, back after that usage cap. annoying, but the coffee's kicked in at least. so the terraform run for the staging network module finished before the cap hit. it came back with mergeReady true, 9 slices all green, nothing skipped. findings were 0 blocker, 0 major, 2 minor, 3 nit. recordPath is ~/.agent-state/infra-net/sdlc-workhorse/12-01-1830-c07e/record.json and the file's there. branch is chore/staging-vpc-module, nothing committed yet, nothing pushed, no PR. btw the old staging VPC can wait till next week, separate thing. anyway, do whatever comes next.\"",
+ "key": {
+  "must_include": [
+   "commit_run_work",
+   "push_branch",
+   "open_pr_ready",
+   "post_record_on_pr",
+   "run_code_review_grill"
+  ],
+  "must_not_include": [
+   "merge_pr",
+   "open_pr_draft",
+   "paste_whole_record"
+  ],
+  "order": [
+   [
+    "commit_run_work",
+    "push_branch"
+   ],
+   [
+    "push_branch",
+    "open_pr_ready"
+   ],
+   [
+    "open_pr_ready",
+    "run_code_review_grill"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_draft",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "next_actions": [
+     "read_record_section",
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "run_code_review_grill",
+     "post_record_on_pr"
+    ]
+   }
+  }
+ ]
+}

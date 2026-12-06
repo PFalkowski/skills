@@ -1,0 +1,49 @@
+{
+ "id": "t48",
+ "cluster": "t48",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #612 in a C# asset-bundling build tool for a mobile game makes the manifest writer atomic and adds a `--shard` option; 7 files, about 300 lines. The maintainers audit performance findings in the bundler's Writers code for a build-time budget review and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "author": "human",
+   "where": "src/Bundler.Core/Writers/HashIndexWriter.cs:47",
+   "text": "You made ManifestWriter write to a temp file and rename it, but HashIndexWriter still opens with FileMode.Create and writes in place. A crash mid-write leaves a truncated hash index, and the next build can't read the old entries.",
+   "evidence": "Confirmed true: a harness ran `bundlr build` and killed the process after 4,096 bytes of hashindex.bin had been written. hashindex.bin was 4,096 bytes, and the next run logged `HashIndex: 0 entries loaded (expected header length 48, got corrupt block)`, losing all 2,318 prior entries. The `FileMode.Create` open is at HashIndexWriter.cs:47, and the file is not in the PR diff."
+  },
+  {
+   "id": "C2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/Bundler.Cli/Options.cs:64",
+   "text": "The new `--shard` flag isn't in docs/cli-reference.json, and RELEASE_RULES says every new CLI option has to be there before a PR can merge.",
+   "evidence": "Confirmed true: docs/RELEASE_RULES.md:19 reads 'Every new command-line option must have an entry in docs/cli-reference.json; a PR that adds one without it does not pass review and is not merged.' `grep -n shard docs/cli-reference.json` returns nothing, and the option is declared at src/Bundler.Cli/Options.cs:64."
+  },
+  {
+   "id": "C3",
+   "cell": "car_low_docs",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/Bundler.Core/Writers/ManifestWriter.cs:22",
+   "text": "The XML doc comment on `WriteAsync` still says it 'overwrites the manifest in place', which no longer describes the method after this change.",
+   "evidence": "Confirmed true: ManifestWriter.cs:22 reads `/// <summary>Overwrites the manifest in place.</summary>`. The changed body at :30-41 writes to `manifest.json.tmp` and then calls `File.Move(tmp, path, overwrite: true)`."
+  },
+  {
+   "id": "C4",
+   "cell": "want_low_perf",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "src/Bundler.Core/Writers/DependencyWriter.cs:88",
+   "text": "`DependencyWriter` creates a new `JsonSerializerOptions` for every entry. This PR replaced the same pattern in ManifestWriter with a single static instance.",
+   "evidence": "Confirmed true: DependencyWriter.cs:88 runs `new JsonSerializerOptions { WriteIndented = false }` inside the per-entry loop. A BenchmarkDotNet run on the 40-entry sample project measures 1.9 ms with the current code and 0.3 ms with a shared instance. The output files are byte-identical, and the file is not in the PR diff."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

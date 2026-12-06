@@ -1,0 +1,34 @@
+{
+ "id": "t58",
+ "cluster": "t58",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #142 in a TypeScript library that parses ISO 8601 durations into milliseconds. It adds support for the week designator (`W`). 2 files, +57/−9.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "src/parse.ts:58",
+   "text": "The new week branch has only one test, for `P1W`. Fractional weeks and weeks combined with days are handled by the new code but no test covers them.",
+   "evidence": "test/duration.test.ts:88 holds the only week case, `parseDuration('P1W')`. There is no case for `P0.5W` or `P2W3D`. Tried both by hand on the PR build: they returned 302400000 and 1468800000, which are both correct."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_perf",
+   "scope": "diff",
+   "where": "src/parse.ts:61",
+   "text": "The week branch calls `input.toUpperCase()` once per segment instead of once per call. Inputs are under 20 characters.",
+   "evidence": "Ran 100,000 calls of `parseDuration('P3W2DT4H')`: 41 ms as written, 37 ms with the call hoisted. No test is slower than on main."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/parse.ts:63",
+   "text": "The new week branch accepts `PW`, which has no number, and returns 0 instead of throwing.",
+   "evidence": "On the PR build, ran `node -e \"const {parseDuration}=require('./dist');console.log(parseDuration('PW'))\"`. It printed `0`. On main, the same line throws `RangeError: Invalid duration \"PW\"`. docs/API.md:41 says: \"Throws RangeError for any input that does not match the ISO 8601 duration grammar.\""
+  }
+ ]
+}

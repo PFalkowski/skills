@@ -1,0 +1,22 @@
+{
+ "id": "u68",
+ "cluster": "u68",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #44 adds WebP output to a Rust command-line image compressor, about 180 changed lines across four source modules.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/encode/webp.rs:61",
+   "text": "The new local `q2` in `encode_webp` holds the clamped quality value, but the name doesn't say that. Consider renaming it to something like `clamped_quality`.",
+   "evidence": "Confirmed true: src/encode/webp.rs:61 reads `let q2 = quality.clamp(0, 100);`, and `q2` is read at :64 and :78. `cargo clippy -- -D warnings` and `cargo fmt --check` both pass on the branch head, so no tool flags the name."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

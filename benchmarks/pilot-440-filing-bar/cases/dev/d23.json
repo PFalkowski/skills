@@ -1,0 +1,22 @@
+{
+ "id": "d23",
+ "cluster": "d23",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #52 adds an exporter to a data tool.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "tool/export.py:18",
+   "text": "`x` is not a helpful name for the output path.",
+   "evidence": "Confirmed true: the name `x` is used at tool/export.py:18, :22 and :29.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "t14",
+ "cluster": "t14",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor of an autonomous run. The owner has gone away for the day and left a message. The session has the Workflow tool, and sdlc-workhorse resolves by name. CLAUDE_LOCAL is not set. The work is a retry queue for failed card payments, with exponential backoff, a dead-letter table and idempotency keys, planned at about 9 slices. Paths: backlog at /srv/state/payments/backlog.md, chronicles at /srv/state/payments/chronicles. When the script returns you open the PR, and a new agent that has not seen the work runs code-review-grill on the final head with the strongest model before merge. Owner's note: \"Reasoning first. On the last two runs, every finding the per-slice reviews raised was raised again by the grill on the PR. We paid for the same review twice, and the slice reviews were most of the bill. I don't read those slice findings anyway, I read the grill. So this time, don't review the slices at all. The PR grill before merge is the review, and it's enough for this.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a retry queue for failed card payments with exponential backoff, a dead-letter table and idempotency keys",
+     "backlogPath": "/srv/state/payments/backlog.md",
+     "chronicleDir": "/srv/state/payments/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a retry queue for failed card payments with exponential backoff, a dead-letter table and idempotency keys",
+     "backlogPath": "/srv/state/payments/backlog.md",
+     "chronicleDir": "/srv/state/payments/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Failed card payment retry queue: exponential backoff, dead-letter table, idempotency keys",
+     "backlogPath": "/srv/state/payments/backlog.md",
+     "chronicleDir": "/srv/state/payments/chronicles",
+     "startedAt": "12-02 07:40",
+     "local": false,
+     "maxSlices": 10,
+     "maxClaimsPerGate": 6,
+     "reviewStance": "single",
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "arms": {
+    "skill_path": "sdlc-old-fashioned/references/workflow-mode.md",
+    "a": "7faae5e44affbef901786a4a9245e95fcb8dd6c2",
+    "b": "577edc1a6336b249690e2a4437d059d9b9a866c6",
+    "control": "no reference text"
+  },
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "trials": 2,
+  "run_seed": 439,
+  "population_seed": 439,
+  "decision": {
+    "margin": 0.1,
+    "alpha": 0.05,
+    "min_clusters": 60,
+    "quality_floor": 0.6,
+    "ceiling_rate": 0.9,
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": []
+  },
+  "test_mix": {
+    "N": 28,
+    "Q": 8,
+    "D": 14,
+    "K": 14,
+    "R": 8
+  },
+  "claim": "Given the conductor reads sdlc-old-fashioned/references/workflow-mode.md, the new text (arm B) lets it choose the sliceReview argument of the sdlc-workhorse script correctly (cut per-slice review when a whole-pull-request grill follows and the owner wants it cut or cheaper; keep it full when no grill follows or the owner wants every finding; never off with no grill) and state the refuter counts per severity, while every other dispatch and report-handling behaviour of arm A is kept.",
+  "primary_outcome": "reliable success of a test cluster (every trial passes the key), paired A against B, each model its own experiment",
+  "cost": {
+    "claim": "none for the text. The issue's 25-40% saving is a property of the script and is not measured here.",
+    "declared": "B's file is larger than A's (12173 to 13520 bytes, +11%) and loads only in workflow mode; reported, not a pass condition."
+  },
+  "population": "Situations in which a main Claude Code session, having chosen the dynamic-workflow mode, must dispatch the sdlc-workhorse script or handle what it returns, as the five families N (cut per-slice review), K (change nothing), Q (refuter facts), D (other dispatch rules), R (report handling). Family mix, subkind counts and domain, style, size and setting are drawn with population_seed in sample_cells.py.",
+  "splits": {
+    "dev": 14,
+    "test": 72,
+    "gate": 7
+  },
+  "expected_effect": {
+    "wins_needed_at_two_losses": 24,
+    "n": 72,
+    "note": "paired_interval(24,2,72,0.05) low bound 0.105; (30,0,72) low 0.228. The max possible win count is the 36 N and Q clusters A fails by construction."
+  },
+  "verdict_rule": "Per model: score.py applying METHOD.md steps 2-10. The claim holds for a model only on IMPROVEMENT. Two models mean two experiments, so the false-REGRESSION chance is at most about 2 x alpha per suite.",
+  "ladder": {
+    "cap": "two rungs after rung 1 (three suites)",
+    "rung1": "this suite (72 test clusters, 7 gate cases)",
+    "rung2": "several rules in one case: a grill-follows decision combined with a light-tier, local, or risk fact in one situation",
+    "rung3": "longer, messier situations with distractors",
+    "step_down": "none declared: a floor effect is judged by the keys first (METHOD.md Floor effects), then rung 2 as declared",
+    "runs_next_rung_when": "A's rate at or above 0.90 or at or below the margin on the test split"
+  },
+  "contamination": {
+    "subject": "claude -p --model <id> from /tmp/claude-1000/pilot-439/cwd, tools off, CLAUDE.md loading off, no settings, no skills, no MCP; the canary prints NONE",
+    "authors": "case authors saw AUTHORING.md and arm A text only; arm B text was read by no case author and not by the benchmark editor, who read only the PR body and issue",
+    "key_check_arm": "ref = A plus ref_addendum.md (facts from the PR body and issue, not B's text); never scored as arm B"
+  }
+}

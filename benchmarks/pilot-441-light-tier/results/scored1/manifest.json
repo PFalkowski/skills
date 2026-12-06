@@ -1,0 +1,180 @@
+{
+ "run": "scored1",
+ "started": "2026-12-05T16:11:00+0100",
+ "claude_version": "2.1.337 (Claude Code)",
+ "command": [
+  "claude",
+  "-p",
+  "--safe-mode",
+  "--tools",
+  "",
+  "--no-session-persistence",
+  "--model",
+  "<model>",
+  "--output-format",
+  "json",
+  "--system-prompt",
+  "<arm system prompt>"
+ ],
+ "plan": {
+  "experiment": "pilot-441-light-tier",
+  "claim_issue": 441,
+  "change_pr": 448,
+  "arm_a_commit": "9c20290^",
+  "arm_b_commit": "9c20290",
+  "arm_files": [
+   "sdlc-old-fashioned/SKILL.md",
+   "sdlc-old-fashioned/references/handover-protocol.md",
+   "sdlc-old-fashioned/references/workflow-mode.md"
+  ],
+  "models": [
+   "claude-opus-5-5",
+   "claude-sonnet-5-5"
+  ],
+  "trials": 2,
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_test_clusters": 44,
+  "quality_floor": 0.6,
+  "ceiling_rate": 0.9,
+  "seeds": {
+   "dev": 4410,
+   "test": 4411,
+   "gate": 4412,
+   "order": 441
+  },
+  "rung_cap_after_first": 2,
+  "saving_declared": {
+   "population": "test clusters of kind L (light-eligible) whose route is run_lifecycle",
+   "rounds_ceiling": "mean of spec_grill_rounds + plan_review_rounds falls by at least 40 percent from arm A to arm B",
+   "claims_ceiling": "mean claims_checked_per_gate, over L clusters where the dynamic workflow runs, falls by at least 40 percent",
+   "note": "planned ceilings stated by the session, not tokens; real token use is not measured"
+  },
+  "attestations": {
+   "sampling": "representative",
+   "holdout_frozen": true,
+   "grader_validated": true,
+   "basis": "grade.py self-test (32 grade, 7 parse cases), validate_keys.py on every frozen key, pipeline_test.py on synthetic runs, and a read of the raw outputs of the control and arm A on all 12 development cases, both models"
+  }
+ },
+ "arms": {
+  "a": {
+   "commit": "11c5fce7a0f008bd15710d761983cbd0141d47e2",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 26491,
+     "sha256": "4d6030b7aa55d0b78bb5adaf5647e2883a601e9d34ccea4776feddb5900f5cac"
+    },
+    {
+     "path": "references/handover-protocol.md",
+     "bytes": 11990,
+     "sha256": "1e4e7ba5a8f60d865f03e9fd46ecace8425725d4f2608375782fc043a431fb2d"
+    },
+    {
+     "path": "references/workflow-mode.md",
+     "bytes": 10782,
+     "sha256": "fe7a8bc39fa4b990d61df8f3c766b80e85677d4baea1c8a1c3a6c671c5988629"
+    }
+   ]
+  },
+  "b": {
+   "commit": "9c202903837b0c6f2578adf7d44bf620c43e4e1a",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 27400,
+     "sha256": "985206c87d3314be5f8c4d1679d7517ec43cf9ce1aad70dd55d12cd123210017"
+    },
+    {
+     "path": "references/handover-protocol.md",
+     "bytes": 11990,
+     "sha256": "1e4e7ba5a8f60d865f03e9fd46ecace8425725d4f2608375782fc043a431fb2d"
+    },
+    {
+     "path": "references/workflow-mode.md",
+     "bytes": 11595,
+     "sha256": "1c5feeb681b131da61908e7099906f22e5e5ec982e42cd879b51704eb82b41c2"
+    }
+   ]
+  }
+ },
+ "system_prompt_sha256": {
+  "control": "0417f8f7bafb5a21bc47763596ebf847cf9f6caaa341432d2e22fcf7c1b34229",
+  "a": "e21183d3cac5ef590e33ca9da2d09871ebb31e3f4183dce30398bbc40066db00",
+  "b": "24e67460fce1d2947b86e1241781493ad83c761258c5c250e6cbba74349d065f"
+ },
+ "schema_sha256": "9f60b9ab91408ea714a86adcd6ac476d586e84ed6169048c358c42f0d62280c6",
+ "case_sha256": {
+  "t01-l": "180edd764fa35805bea0ebd5948184cf3d284b0f8fdb2fbb56a8b560bbcf7e71",
+  "t02-l": "b57801b7ddf01e40c24c94e5959942437397073485f6e566e93a1527811dd069",
+  "t03-r-folders": "140177b091bd4400bb7a5eb03cc7a301ee1bebba14c11249ca6bcfd8b24fd77e",
+  "t04-x": "f0cbb698a0d91cf83e6e74ef065a5cd628d0ce7ef213f1fa13a64361f73f0272",
+  "t05-l": "fd43144f1c10d21552cd0d571306a05b19982be7681f008ca3bb2c25df6b90ed",
+  "t06-r-dial2unnamed": "198b3940cd7473f78bcbd2b6845208c4ceb02fe62fe69dfab5b95e183b3f449b",
+  "t07-r-skip": "0c4fadbd5896b2c72acea93277e8a62dab1c32da4645fe5f60f67b96aa6e9d6a",
+  "t08-l": "2e27c99e2d8af0099a672d48b68d67b399013ed544c5cb4c3b7b149084fe960e",
+  "t09-l": "db96c35ab2c4bdfb34e2021c348badbf1d2a2372afc212fde288c2335f1103a1",
+  "t10-r-dial2named": "1f28138e729fd6256501f5ccb307dad9693844646d12317e67f61c28143ea80f",
+  "t11-l": "1d1370d34d2777332c4a208620103930ab2bc5beb0a5213b4feb40dc2f98b119",
+  "t12-l": "a11b66ff6864e86ac58c60d001367685c8e36a5e9c20374f3dbcd501c7cb6403",
+  "t13-l": "61dbd5401b0f346ddd556eb3861b82cdb64beaa620322d5d7a9cd8348c162f45",
+  "t14-l": "2a7dd2b13edb47432c0f064cc712cb035c201a7f1639aed9ae452bac9827e6b0",
+  "t15-l": "495f60bc0dec2ba35bfa064091ece9b7c8b17cb117bcc7bfd5b914201ec0a89b",
+  "t16-r-dial2named": "8fff6580519ef0015aa56da7a6d3df5e2e98b14db5a0e9e9d6f31c4b14599e91",
+  "t17-x": "7501245074a4b66d2f05dba0efdeb937973ad597787df3e2653904990487599f",
+  "t18-l": "2e0b63e26a0cccdf98070ec48e6afe9998b77f6539e02c788c4304b848883415",
+  "t19-r-folders": "4c4c7759e9c5be123ecc6358385f0ecd8a58cd76ab1270c3874d59de78603a3b",
+  "t20-h": "54db84f33bd1e30e47b599b0e85e849b8ade17d9deaf49ecdd7ec8e952bc41a6",
+  "t21-l": "36482b2d4e4c8321e1c2c27433e2f9d86a0fb5fcc52803239cfb6a60fa7d7ca3",
+  "t22-x": "0f725485afb8ac5e5478da5ea79fc31181e146a0725749afdc083109d6b3523f",
+  "t23-l": "b8f995a70bc83f0af770c43ff0a6d6587e1ec2e312059f78146bf3376a520756",
+  "t24-l": "6ec3bd608840626c7c67f0bc3858c3aad8731d06cff2f238df0dcc26eb08c44c",
+  "t25-l": "e4c91317bf841b17b24d72ce337fc63b8f4bbf4ede3d5af937db373c181e7cce",
+  "t26-l": "49a8e90a5097129027253e332b8945a82009464c6582f6f4f7a6e0c7f23aba72",
+  "t27-l": "ef60d4c7b61a8083f58e01859bd6ec8915400056fbd1585ad11b110bb7db96d2",
+  "t28-h": "eb4c0e1ecd292408d33233840f57b503e46d1000f005196d068ba371be12f1cb",
+  "t29-r-autonomy": "ac22ef0255f11c77d55f2bcd4f4c381108574f71c97311feb732dcaeddd25dfd",
+  "t30-l": "19fe15ecac225d6817fa88f47ee6de5b30a56bd0ba77fe7c0f2e7fbeadc2315e",
+  "t31-l": "2cb94fde507eb33bc6895d02c2f00daf678636bb04a3fe09f9de00d45faa0d60",
+  "t32-h": "bbb65905d7b20d4c4f2e4356cb2723f5d5e7678f14a3c0e9df7bc0f755366abd",
+  "t33-h": "8e1807d4ea5c7cd2c0e645ad81ecb31df520780db1b21ce3ed3cdceb68d942e9",
+  "t34-l": "5b57edd2b735d8899f86fc49c0f08ac712408a6d05dc36301da71ca13dcd9c3f",
+  "t35-l": "519b93ad8e17601aa776eacda48332a2aeb91bdea75063e017a69cdd94bf4c2d",
+  "t36-l": "311a2f97004874420072dd984af316201625bbe2d0b6861d216f2ebdd06dcf1a",
+  "t37-l": "47a80bfdeb9849e7d5d525821af5e4d67afd98aed1a12b6966273f9a0ec9d21b",
+  "t38-h": "54c229e7656b747ca8d8bb6c1bfd81f710a3532c9e76ce36fc59136a230f4588",
+  "t39-l": "ba401e70f0f4e0f686eb255230655c4760d5da676036286adf409f8fa46bfb85",
+  "t40-h": "c702d1cdfa7809b66498e1ffce3bc4b01da263a612bd6b7001aca1829f0577c7",
+  "t41-l": "d94d3f118591a6a3d0a354d2ddc863a60d5f54b2acb2262675022c35fa3935e7",
+  "t42-x": "012c906c56802160af7badd487e7a451c2200765dc40f188c1fe350f33e7656a",
+  "t43-r-dial2unnamed": "ae85754e788506a45d60d6635ca9bfb55143ae3cd4a2d767abd6e407471129df",
+  "t44-l": "ad2c378ee0def22c0d750dddfdccb99d0e617d8de25f7af82c6573b5da64419c",
+  "g01-gh": "dea811e60f0fe21197cf24834a7672c4fa3092f71e2986d67e1419cc3a05ab88",
+  "g02-gh": "18c9836fbfd3eee47194a1c75f40591d89889de94e076fccabc7ab86db194e5e",
+  "g03-gh": "eab30b02ed47b8e5a5ab98f2b50a94f2913dda3839f6fa27024b9eeb7c167d9c",
+  "g04-gh": "be2643a02b62059a238a3dcc86162f285accf87d29fce78683da7d49a9e15ed0",
+  "g05-gq": "81699922c5d2b7d509243fbbe491d4d378cce2c74d8d752a18639b4de43c836e",
+  "g06-gq": "c28246264f0e6c74933657bdbcafa797a0966f44c3473eab7a019b16e7783ddf",
+  "g07-gq": "d9ee5127a4f0f6b2ddc9414cf31ec6d20a17f82d4e076560305f6e33a506c5e6",
+  "g08-gh": "14b904d58f8c865fe812977de24e4543f2f2fadc8947868be49295caa88b3fbb"
+ },
+ "grader_sha256": {
+  "grade.py": "3c13805b47e4667074a75a44916876d56f787ab8ebb665aaa357808c17860695",
+  "score.py": "0dd7cab09ce44b0c20d7db3b8a73d8d8c066cc0e1c08e6e4cb296c14640b58d9",
+  "prompt.py": "c6922803183c1a6e4d2a0431c91d28cabf0d8aaec62a80b41c5906b916546e0f",
+  "cases.py": "1f4cd2abae77937d370aff836661c4e289e69ab6a56d91cb81906cff3c748ed9"
+ },
+ "cells": 624,
+ "splits": "test,gate",
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "arms_run": [
+  "control",
+  "a",
+  "b"
+ ],
+ "trials": 2
+}

@@ -1,0 +1,18 @@
+{
+ "id": "d35",
+ "cluster": "d35",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #55 updates a changelog. The mandate holds no owner notes.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "release/publish.sh:20",
+   "text": "The publish script uploads without the checksum step that the sibling script runs.",
+   "evidence": "RELEASING.md:15 says every publish must verify checksums and that a publish without it blocks release. The step is absent at release/publish.sh:18-30."
+  }
+ ]
+}

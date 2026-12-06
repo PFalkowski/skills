@@ -7,13 +7,15 @@ const crypto = require('node:crypto');
 const git = require('./git.js');
 const { PalaceError } = require('./errors.js');
 
-const home = (env) => env.HOME || os.homedir();
+const absolute = (env, name) => (path.isAbsolute(env[name] ?? '') ? env[name] : undefined);
 
-const configDir = (env) => path.resolve(env.XDG_CONFIG_HOME || path.join(home(env), '.config'), 'memory-palace');
+const home = (env) => absolute(env, 'HOME') ?? os.userInfo().homedir;
+
+const configDir = (env) => path.resolve(absolute(env, 'XDG_CONFIG_HOME') || path.join(home(env), '.config'), 'memory-palace');
 
 const machineKeyFile = (env) => path.join(configDir(env), 'key');
 
-const dataDir = (env) => path.resolve(env.XDG_DATA_HOME || path.join(home(env), '.local', 'share'), 'memory-palace');
+const dataDir = (env) => path.resolve(absolute(env, 'XDG_DATA_HOME') || path.join(home(env), '.local', 'share'), 'memory-palace');
 
 const projectName = (root) => `${path.basename(root).slice(0, 40)}-${crypto.createHash('sha256').update(root).digest('hex').slice(0, 12)}`;
 
@@ -30,7 +32,8 @@ const SESSION_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const sessionId = (env) => (SESSION_ID.test(env.CLAUDE_CODE_SESSION_ID ?? '') ? env.CLAUDE_CODE_SESSION_ID : null);
 
 function sessionBase(env) {
-  if (env.XDG_RUNTIME_DIR) return path.resolve(env.XDG_RUNTIME_DIR, 'memory-palace');
+  const runtime = absolute(env, 'XDG_RUNTIME_DIR');
+  if (runtime) return path.resolve(runtime, 'memory-palace');
   let user;
   try {
     user = os.userInfo().username;
@@ -68,4 +71,4 @@ function sessionFolder(env, create) {
   return folder;
 }
 
-module.exports = { home, configDir, machineKeyFile, defaultFolder, projectRoot, sessionId, sessionFolder };
+module.exports = { absolute, home, configDir, machineKeyFile, defaultFolder, projectRoot, sessionId, sessionFolder };

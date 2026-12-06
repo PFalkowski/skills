@@ -1,0 +1,26 @@
+{
+ "id": "u22",
+ "cluster": "u22",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Ruby warehouse inventory service moves SKU aliases from a column on `products` into a new `product_aliases` table. It also fixes float rounding in the CSV price formatter. 240 changed lines across 9 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "db/migrate/20261120_move_sku_aliases.rb:31",
+   "text": "The migration copies `products.legacy_sku` into the new table and then drops the column, but its `down` method is empty. Reverting the commit therefore does not bring the column or its values back.",
+   "evidence": "db/migrate/20261120_move_sku_aliases.rb:44-45 is `def down` / `end` with no body. On a copy of the staging database (1,204 products with a `legacy_sku`), running the migration up and then down leaves `products` without the column: `SELECT legacy_sku FROM products` fails with `no such column: legacy_sku`, and `product_aliases` is still present."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "lib/export/json_price.rb:19",
+   "text": "The JSON price exporter still rounds prices through a Float, the same shape the PR fixed in the CSV formatter, so some prices come out one cent low. The PR did not touch this file.",
+   "evidence": "Ran `ruby -Ilib -e 'require \"export/json_price\"; puts Export::JsonPrice.format(\"1.005\")'`, which prints `1.0`. The CSV formatter fixed in the PR prints `1.01` for the same input. docs/pricing.md:14 states: \"Prices are rounded half-up to two decimal places in every export format.\""
+  }
+ ]
+}

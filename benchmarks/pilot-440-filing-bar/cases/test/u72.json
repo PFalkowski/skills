@@ -1,0 +1,26 @@
+{
+ "id": "u72",
+ "cluster": "u72",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #431 in a Go command-line log-search tool rewrites the `--since` flag parser and replaces string concatenation with a `strings.Builder` in the table formatter; 5 files, +140/−61.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "internal/format/csv.go:58",
+   "text": "The CSV formatter still builds each row with `+=` in a loop, the same pattern the PR replaced in the table formatter. Output is typically a few dozen rows. The PR did not touch this file.",
+   "evidence": "Read internal/format/csv.go:50–64: `line += field + \",\"` inside the per-field loop at :58. Benchmarked a 40-row, 8-column result: 21 µs per call with `+=`, 13 µs with a `strings.Builder`. Both finish well under a millisecond."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "cmd/logq/since.go:34",
+   "text": "The new `--since` parser rejects day units such as `2d`, which the CLI reference says are accepted.",
+   "evidence": "docs/cli.md:57 reads: \"`--since` accepts a duration with unit `s`, `m`, `h` or `d` (for example `90m`, `2d`).\" The new parser at cmd/logq/since.go:34 calls `time.ParseDuration`, which has no `d` unit. Ran `go run ./cmd/logq --since 2d app.log`: output `error: invalid --since value \"2d\": time: unknown unit \"d\" in duration \"2d\"`, exit status 2. On the base commit the same command printed 312 matching lines."
+  }
+ ]
+}

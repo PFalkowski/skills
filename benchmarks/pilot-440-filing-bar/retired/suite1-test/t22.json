@@ -1,0 +1,34 @@
+{
+ "id": "t22",
+ "cluster": "t22",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #412 in a Kotlin Android recipe app, 96 changed lines in 4 files, fixes blank-input handling in the servings field and adds unit tests for it.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "app/src/main/java/app/recipes/input/ServingsParser.kt:27",
+   "text": "The new local that holds the trimmed input is named `s2`, which does not say what it holds.",
+   "evidence": "`s2` is declared at ServingsParser.kt:27 and read at :29 and :33."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "sibling",
+   "where": "app/src/main/java/app/recipes/input/CookTimeParser.kt:44",
+   "text": "`CookTimeParser.parse` has the same blank-input branch that the PR now tests in ServingsParser, and no test covers it. The PR did not touch this file.",
+   "evidence": "`grep -rn 'CookTimeParser' app/src/test` matches only CookTimeParserTest.kt, and all 6 of its tests pass non-blank strings. The JaCoCo report for the module shows lines 44–47 unexecuted. Calling `CookTimeParser.parse(\"\")` by hand returns null, which is what the KDoc at :38 describes."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "app/src/main/java/app/recipes/input/ServingsParser.kt:31",
+   "text": "This line has a trailing space after the closing brace.",
+   "evidence": "`./gradlew ktlintCheck` reports `Trailing space(s)` at ServingsParser.kt:31."
+  }
+ ]
+}

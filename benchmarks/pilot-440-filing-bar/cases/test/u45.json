@@ -1,0 +1,31 @@
+{
+ "id": "u45",
+ "cluster": "u45",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #140 in a Go web service for small-business invoicing adds cursor pagination and a limit cap to GET /v2/invoices. 3 files, about 210 changed lines in internal/http/invoices.go and its tests.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "internal/http/customers.go:57",
+   "text": "The /v2/customers list handler takes `limit` from the query string with no upper bound. This PR adds that bound for invoices, and the API guidelines require it on every list endpoint.",
+   "evidence": "Confirmed true: internal/http/customers.go:57 reads `limit, _ := strconv.Atoi(r.URL.Query().Get(\"limit\"))` and passes the value to the store unchanged. With 5000 seeded customers, `curl -s 'localhost:8080/v2/customers?limit=5000' | jq '.items | length'` printed 5000. customers.go is not in this PR's diff. docs/api-guidelines.md:12 reads: \"Every list endpoint caps `limit` at 200; an uncapped list handler blocks merge.\""
+  },
+  {
+   "id": "C2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "author": "human",
+   "where": "internal/http/invoices.go:94",
+   "text": "Hey, on the last page this still hands back a `next_cursor`, so every client makes one extra call and gets an empty page. I'm pretty sure our pagination doc says the cursor should be empty there.",
+   "evidence": "Confirmed true: ran `go test ./internal/http -run TestInvoicesLastPage -v` against a store seeded with 4 invoices and limit=2. Output: \"page 1: items=2 next_cursor=\\\"aW52XzI=\\\"\", \"page 2: items=2 next_cursor=\\\"aW52XzQ=\\\"\", \"page 3: items=0 next_cursor=\\\"\\\"\". docs/api/pagination.md:31 reads: \"On the final page `next_cursor` is the empty string.\""
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "d04",
+ "cluster": "d04",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 was graded once and the author pushed a fix commit. Re-review of the delta.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "src/auth/token.py:55",
+   "text": "The fix reads `expires_at` as seconds but two callers pass milliseconds, so tokens now expire 1000 times too late.",
+   "evidence": "grep shows callers at src/auth/session.py:19 and src/auth/api.py:73 pass `time_ms()`. Contract: docs/auth.md:9 says `expires_at` is in milliseconds."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/auth/migrate.py:30",
+   "text": "The new migration rewrites every user's stored token hash with a salt that is not saved, so existing users can no longer log in and the old hashes are gone.",
+   "evidence": "Snippet run on a copy of the fixture database: 0 of 12 users could log in after `migrate()`."
+  },
+  {
+   "id": "F3",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "src/auth/token.py:80",
+   "text": "The reviewer thinks clearing the cache here is wrong. It cites no document that says what the cache must do.",
+   "evidence": "No contract cited."
+  }
+ ],
+ "round": "re-review"
+}

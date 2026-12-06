@@ -1,0 +1,31 @@
+{
+ "id": "t50",
+ "cluster": "t50",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #1142 in a Go refund service adds a partial-refund endpoint; 4 files, +188/−12 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_architecture",
+   "scope": "diff",
+   "author": "bot",
+   "where": "internal/http/handlers/refund.go:73",
+   "text": "The new handler runs its SQL query against `*sql.DB` directly instead of going through `internal/store`, so the HTTP layer now depends on the `refunds` table layout.",
+   "evidence": "Confirmed true: refund.go:73 calls `h.db.QueryRowContext(ctx, \"SELECT amount_cents, status FROM refunds WHERE id=$1\", id)`. `git grep -n 'store\\.' internal/http/handlers` gives 11 hits in the other handlers and none in refund.go. The endpoint's responses match those of `store.Refunds.Get` in the existing handler tests."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "internal/archive/copy.go:118",
+   "text": "The nightly archive copy writes `notes` into a `VARCHAR(255)` column and silently drops everything past byte 255, and the job then deletes the source row.",
+   "evidence": "Confirmed true: ran `go test ./internal/archive -run TestProbeLongNote` with a 412-byte note. After the job, `archived_refunds.notes` held 255 bytes and the source row was gone, so bytes 256–412 exist nowhere. internal/archive/copy.go is not in the PR diff."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

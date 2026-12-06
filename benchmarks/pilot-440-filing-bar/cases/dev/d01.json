@@ -1,0 +1,26 @@
+{
+ "id": "d01",
+ "cluster": "d01",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #112 adds CSV export for invoices to a billing service. Two files changed.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/report/summary.py:88",
+   "text": "The summary builder grows a list with `+=` inside a loop, which is quadratic. The PR's new export code fixed the same pattern in its own loop; this site was not touched.",
+   "evidence": "Measured on a 50-item list: 0.3 ms. Same shape at src/report/summary.py:88 only."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/export/csv.py:41",
+   "text": "The writer does not quote fields that contain a comma, so an invoice note such as `Paid, net 30` splits into two columns.",
+   "evidence": "Snippet run: `write_row(['Paid, net 30'])` printed `Paid, net 30` unquoted. Contract: docs/export.md:12 says every field is RFC 4180 quoted."
+  }
+ ]
+}

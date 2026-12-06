@@ -1,0 +1,40 @@
+{
+ "id": "u55",
+ "cluster": "u55",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #233 in a Ruby back end for a public library's loan desk renames the `due_on` JSON field to `due_date` and moves fine calculation into a FineCalculator service. 7 files, about 160 changed lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "author": "bot",
+   "where": "app/serializers/loan_serializer.rb:14",
+   "text": "**Style:** Line 14 has trailing whitespace.",
+   "evidence": "Confirmed true: `bundle exec rubocop app/serializers/loan_serializer.rb` reports `14:31: C: Layout/TrailingWhitespace: Trailing whitespace detected.` Line 14 was added in this PR."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "app/controllers/renewals_controller.rb:48",
+   "text": "**Design:** RenewalsController still computes the overdue fine inline instead of calling FineCalculator, which this PR introduced for the loans controller.",
+   "evidence": "Confirmed true: app/controllers/renewals_controller.rb:48–55 multiplies days overdue by `DAILY_FINE` directly, and the file is not in the PR diff. For the 6 fixture loans in spec/fixtures/loans.yml, the inline code and `FineCalculator.new(loan).amount` return identical values (0.00, 0.25, 1.50, 3.00, 3.00, 7.75)."
+  },
+  {
+   "id": "C3",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "author": "human",
+   "where": "app/serializers/loan_serializer.rb:11",
+   "text": "Renaming `due_on` breaks the kiosk and the reminder mailer, which both still read `due_on`. Our v1 doc promises that field names don't change within v1.",
+   "evidence": "Confirmed true: on the PR head, `git grep -n \"due_on\"` returns kiosk/src/loan_card.js:22 `const due = loan.due_on;` and app/mailers/reminder_mailer.rb:17 `Date.parse(loan_json[\"due_on\"])`. app/serializers/loan_serializer.rb:11 now emits only `due_date`. docs/api/v1.md:19 reads: \"Field names in v1 responses are stable; renames ship only in a new API version.\""
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

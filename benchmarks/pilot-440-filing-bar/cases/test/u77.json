@@ -1,0 +1,35 @@
+{
+ "id": "u77",
+ "cluster": "u77",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #143 in a Swift iOS running-log app switches pace display to per-kilometre by default; about 180 changed lines. The PR was graded before and the author pushed a fix (5e2a7b1..d90c3f4, 41 lines).",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "where": "Sources/Stats/Streak.swift:28",
+   "text": "The streak calculator splits days at UTC midnight, so a run at 23:30 local time in UTC-5 lands on the next day and breaks a streak. The PR did not touch this file.",
+   "evidence": "Ran `swift run StreakCheck` with runs at 2026-11-30 23:30 and 2026-12-01 23:30 in America/Bogota time: output `streak=1`. docs/stats.md:8 states \"A streak day is a calendar day in the user's time zone.\", so the expected output is `streak=2`. Streak.swift:28 builds the calendar with `TimeZone(identifier: \"UTC\")`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "Sources/Pace/PaceFormatter.swift:37",
+   "text": "The fix commit makes `PaceFormatter.format(_:)` append the unit, giving \"5:07 /km\", while the documented contract says it returns the bare time, so the lap row that appends its own unit now shows it twice.",
+   "evidence": "docs/formatting.md:19 states \"PaceFormatter.format returns m:ss with no unit; callers append the unit.\" `git diff 5e2a7b1..d90c3f4 -- Sources/Pace/PaceFormatter.swift` shows line 37 changed to `return \"\\(m):\\(ss) /km\"`. `git grep -n 'PaceFormatter.format(' Sources` finds Sources/Widgets/LapRow.swift:52 `Text(\"\\(PaceFormatter.format(p)) /km\")`."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "Sources/Settings/UnitsView.swift:30",
+   "text": "The fix commit names the per-kilometre toggle state `flg`, which does not say what it switches.",
+   "evidence": "`flg` is declared at Sources/Settings/UnitsView.swift:30 in the 5e2a7b1..d90c3f4 range and read at :44 and :51; the neighbouring settings use names like `showsCadence`."
+  }
+ ],
+ "round": "re-review"
+}

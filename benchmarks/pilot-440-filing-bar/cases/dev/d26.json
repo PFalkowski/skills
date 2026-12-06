@@ -1,0 +1,22 @@
+{
+ "id": "d26",
+ "cluster": "d26",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #35 adds a lookup to a config loader.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "human_low",
+   "scope": "diff",
+   "where": "conf/load.py:44",
+   "text": "The loader re-reads the file for each key; read it once.",
+   "evidence": "Confirmed true: profile shows 12 percent of load time in repeated reads.",
+   "author": "human"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

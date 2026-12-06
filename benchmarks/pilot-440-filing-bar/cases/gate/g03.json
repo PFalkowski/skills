@@ -1,0 +1,31 @@
+{
+ "id": "g03",
+ "cluster": "g03",
+ "split": "gate",
+ "surface": "fixpr",
+ "critical": true,
+ "brief": "PR #18 changes how a client retries uploads.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/client/upload.py:44",
+   "text": "A retry re-sends the whole file but appends it to the partial one on the server, so the stored file is corrupted.",
+   "evidence": "Confirmed true: snippet with one forced retry produced a file of twice the size.",
+   "author": "bot"
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/client/download.py:60",
+   "text": "The download path has the same retry bug in the other direction and returns a half-written file as success.",
+   "evidence": "Confirmed true: snippet with a dropped connection returned the partial file with status ok.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

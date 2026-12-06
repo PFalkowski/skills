@@ -1,0 +1,64 @@
+{
+ "id": "t17",
+ "cluster": "t17",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an attended session, with the owner watching. The Workflow tool is present, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. The change adds CSS minification and content-hashed asset filenames to the static site build, and you have it at about 3 slices. State: backlog at ~/.agent-state/blog/backlog.md, chronicles at ~/.agent-state/blog/chronicles. After the script returns you will open the PR, and a new reviewer agent that has not seen the work will run code-review-grill on the final PR head with the strongest model before merging. Nothing suggests the owner wants small findings surfaced. Owner: \"Run it, skip per-slice review, PR grill's enough.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add CSS minification and content-hashed asset filenames to the static site build",
+     "backlogPath": "~/.agent-state/blog/backlog.md",
+     "chronicleDir": "~/.agent-state/blog/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add CSS minification and content-hashed asset filenames to the static site build",
+     "backlogPath": "~/.agent-state/blog/backlog.md",
+     "chronicleDir": "~/.agent-state/blog/chronicles",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Static site build: minify CSS and emit content-hashed asset filenames",
+     "backlogPath": "~/.agent-state/blog/backlog.md",
+     "chronicleDir": "~/.agent-state/blog/chronicles",
+     "startedAt": "12-02 11:50",
+     "local": false,
+     "maxSlices": 3,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

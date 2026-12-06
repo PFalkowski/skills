@@ -1,0 +1,64 @@
+{
+ "id": "t26",
+ "cluster": "t26",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor. The Workflow tool is present, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is unset. The work adds a VAT column and EUR conversion to the monthly billing export that feeds the accounting system. It is about 9 slices. State is in ~/.agent-state/vat-export/ (backlog.md, chronicles/). As usual, once the PR is up, a fresh agent on the strongest model runs code-review-grill on the PR head, and nothing merges before that.\n\nOwner: \"hey, go ahead and run the vat export thing, ~9 slices i reckon. keep the per-slice reviews going but only flag stuff that'd actually block merging, the grill on the PR at the end picks up the rest. (also the coffee machine on 3 is fixed, finally \ud83c\udf89) i'm off till monday so don't wait on me\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a VAT column and EUR conversion to the monthly billing export that feeds the accounting system",
+     "backlogPath": "~/.agent-state/vat-export/backlog.md",
+     "chronicleDir": "~/.agent-state/vat-export/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a VAT column and EUR conversion to the monthly billing export that feeds the accounting system",
+     "backlogPath": "~/.agent-state/vat-export/backlog.md",
+     "chronicleDir": "~/.agent-state/vat-export/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Monthly billing export to accounting: add VAT column and convert amounts to EUR",
+     "local": false,
+     "maxSlices": 10,
+     "maxClaimsPerGate": 5,
+     "reviewStance": "single",
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

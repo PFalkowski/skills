@@ -1,0 +1,31 @@
+{
+ "id": "t46",
+ "cluster": "t46",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #401 in a Ruby on Rails app for a community lending library merges members' phone and extension columns into one `contact` JSON column; migration plus model changes, about 150 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "author": "bot",
+   "where": "db/migrate/20261120_merge_member_contact.rb:12",
+   "text": "Irreversible migration: `up` copies the phone fields into `contact` and then removes `phone` and `phone_ext`, but `down` is empty. A rollback won't restore either column.",
+   "evidence": "Confirmed true: `def down` at db/migrate/20261120_merge_member_contact.rb:18 has an empty body. On a copy of the staging snapshot (3,912 members, 1,107 with an extension), `bin/rails db:migrate` followed by `bin/rails db:rollback` finishes without error. Afterwards `\\d members` shows neither `phone` nor `phone_ext`, and `contact` is still present."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "app/models/branch.rb:40",
+   "text": "`Branch#open_today?` loads the holiday list from the database on every call. It could be loaded once per request.",
+   "evidence": "Confirmed true: app/models/branch.rb:40 runs `Holiday.where(year: Date.current.year).to_a` inside the method. Rendering /catalogue with 6 branches logs 6 identical holiday queries, about 0.4 ms each and 2.4 ms in total out of a 180 ms page. `git diff main...HEAD -- app/models/branch.rb` is empty."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

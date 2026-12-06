@@ -1,0 +1,68 @@
+{
+ "id": "d07",
+ "cluster": "d07",
+ "split": "dev",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh session. The last one hit its usage limit just after confirming the plan with the owner. The Workflow tool is present and the script name resolves. CLAUDE_LOCAL is not set. It is 12-02 13:15. The work is migrating user preferences from the Redis store to Postgres, with a dual-write period and a backfill, about 3 slices. The state folder is /home/olek/.agent-state/prefs/redis-to-pg/, with backlog.md and chronicles/ in it.\n\nAfter the run, you open the PR, and a fresh agent on the strongest model runs code-review-grill on the final head before merge, as usual.\n\nOwner's message: \"right, where were we, the prefs move. one thing from last time: I actually sit and read every finding the run posts for each slice, nits and all. half the useful stuff on the last migration was in the little ones, naming and a missing index. so keep every one of them coming, don't drop any. (my cat just walked across the keyboard, if you see a stray 'jjjjj' anywhere, ignore it)\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Migrate user preferences from Redis to Postgres with a dual-write period and a backfill",
+     "backlogPath": "/home/olek/.agent-state/prefs/redis-to-pg/backlog.md",
+     "chronicleDir": "/home/olek/.agent-state/prefs/redis-to-pg/chronicles",
+     "startedAt": "12-02 13:15",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Migrate user preferences from Redis to Postgres with a dual-write period and a backfill",
+     "backlogPath": "/home/olek/.agent-state/prefs/redis-to-pg/backlog.md",
+     "chronicleDir": "/home/olek/.agent-state/prefs/redis-to-pg/chronicles",
+     "startedAt": "12-02 13:15",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Move user preferences from the Redis store to Postgres: dual-write, backfill, then cut reads over",
+     "backlogPath": "/home/olek/.agent-state/prefs/redis-to-pg/backlog.md",
+     "chronicleDir": "/home/olek/.agent-state/prefs/redis-to-pg/chronicles",
+     "startedAt": "12-02 13:16",
+     "local": false,
+     "maxClaimsPerGate": 6,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

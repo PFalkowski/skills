@@ -1,0 +1,42 @@
+{
+ "id": "t03",
+ "cluster": "t03",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #1302 in a React Native podcast player app reworks duration formatting, adds a volume clamp helper, swaps one quadratic lookup for a Map in the queue store and refreshes the JSDoc on `toMiles`; 210 changed lines across 9 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "src/utils/units.ts:48",
+   "text": "The JSDoc example on `toFeet` still shows the old two-argument call, which the PR corrected on `toMiles` but not here.",
+   "evidence": "src/utils/units.ts:48 reads `@example toFeet(3, 'm') // 9.84`, while the signature at :52 is `export function toFeet(meters: number): number`. The PR's hunk at src/utils/units.ts:21-24 fixed the same stale example on `toMiles`."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "src/audio/volume.ts:14",
+   "text": "The new `clampVolume` has no test for input below 0. The code handles that case correctly, but no test covers it.",
+   "evidence": "`git grep -n clampVolume -- '__tests__'` finds one case, __tests__/volume.test.ts:9, which calls `clampVolume(0.5)`. Running `npx ts-node -e \"import {clampVolume} from './src/audio/volume'; console.log(clampVolume(-0.2), clampVolume(1.4))\"` prints `0 1`."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/store/playlists.ts:61",
+   "text": "The playlist store still calls `Array.find` inside a loop. This is the same lookup shape the PR replaced with a Map in the queue store, here on lists of about 30 items.",
+   "evidence": "src/store/playlists.ts:61 calls `playlists.find(p => p.id === id)` inside the `for (const id of pinnedIds)` loop at :58. Timing 1,000 runs over 30 playlists with `node bench/playlists.js` gives 0.04 ms per run, against 0.02 ms with a Map."
+  },
+  {
+   "id": "F4",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "src/utils/time.ts:22",
+   "text": "`formatDuration` now returns plain seconds such as \"65s\" instead of the documented `m:ss` form. Existing callers depend on the `m:ss` form.",
+   "evidence": "The contract is docs/ui-strings.md:30: \"Episode lengths render as m:ss (e.g. 1:05).\" `git grep -n formatDuration src/` finds the callers. src/a11y/labels.ts:12 does `const [m, s] = formatDuration(d).split(':')` to build the spoken label, so with no ':' the `s` value is undefined. src/screens/EpisodeRow.tsx:41 and src/widgets/NowPlaying.tsx:19 render the value next to an `m:ss` column header."
+  }
+ ]
+}

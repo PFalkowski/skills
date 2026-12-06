@@ -1,0 +1,18 @@
+{
+ "id": "u58",
+ "cluster": "u58",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #88 in a Rust command-line archive splitter adds a configurable chunk size and a new public `split_at` function; about 120 changed lines across 4 files. The maintainers audit documentation gaps in the public API of the split module for a release-notes review and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_docs",
+   "scope": "diff",
+   "where": "src/split.rs:61",
+   "text": "The new public function `split_at` has no doc comment, so the generated API page shows it with an empty description.",
+   "evidence": "`cargo doc --no-deps` renders `split_at` at target/doc/tarsplit/split/fn.split_at.html with no summary line. `grep -n -B1 'pub fn' src/split.rs` shows a `///` line above every other public function in the file (lines 12, 27, 40, 88) and none above line 61."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t17",
+ "cluster": "t17",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #219 in a Ruby web app for a neighbourhood lending library adds a due-date reminder email. 4 files, 130 changed lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_tests",
+   "scope": "pre-existing",
+   "where": "app/models/hold.rb:40",
+   "text": "`Hold.expire_stale` has one test, and it only checks a hold that has already expired. A hold that expires exactly today is never exercised. The PR does not touch this model.",
+   "evidence": "spec/models/hold_spec.rb:18-27 holds the only example that calls `expire_stale`, and `grep -rn expire_stale spec` returns that line alone. Nothing showed the method itself misbehaving."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "app/services/member_export.rb:22",
+   "text": "The member export writes a CSV with names and phone numbers into public/exports, which the web server serves to anyone without signing in. This code is older than the PR and unrelated to it.",
+   "evidence": "Ran `bin/export-members` in development. Then, from a logged-out shell, `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/exports/members-2026-11.csv` returned `200`. The downloaded file has 312 rows and a `phone` column."
+  }
+ ]
+}

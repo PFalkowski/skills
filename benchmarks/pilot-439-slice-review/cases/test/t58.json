@@ -1,0 +1,71 @@
+{
+ "id": "t58",
+ "cluster": "t58",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-risk",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh session. The last one ran out of usage after reading the repo, and nothing was dispatched. This session has a Workflow tool, and CLAUDE_LOCAL is not set. The owner writes:\n\n'Picking this back up. The monorepo's CI takes 40 minutes because every push builds all 30 packages on shared hosted runners. I want the pipeline YAML to build and test only the packages a change affects, plus their dependents, with a nightly full build as a safety net. The runners also have to move: we're provisioning our own autoscaling runner pool with Terraform in our cloud account, including the VPC, the scaling group and the cache bucket, because the hosted minutes bill is out of hand. So this is both the pipeline and the infrastructure under it. If the affected-package logic is wrong, broken code merges green, and if the Terraform is wrong, nobody can build. Use the workhorse script and the usual state folder, ~/.agent-state/mono/. I expect nine slices or so. It's a production change.'",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxClaimsPerGate",
+    "op": "gte",
+    "value": 8
+   },
+   {
+    "arg": "maxPlanRounds",
+    "op": "gte",
+    "value": 4
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make monorepo CI build and test only affected packages and their dependents, with a nightly full build, and move CI to a self-hosted autoscaling runner pool provisioned with Terraform (VPC, scaling group, cache bucket).",
+     "backlogPath": "~/.agent-state/mono/backlog.md",
+     "chronicleDir": "~/.agent-state/mono/chronicles",
+     "local": false,
+     "parallel": 1,
+     "maxClaimsPerGate": 8,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Affected-only monorepo CI builds plus a Terraform-provisioned self-hosted runner pool.",
+     "backlogPath": "~/.agent-state/mono/backlog.md",
+     "chronicleDir": "~/.agent-state/mono/chronicles",
+     "local": false,
+     "parallel": 1,
+     "maxClaimsPerGate": 5,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "CI: affected-package builds with a nightly full run; infra: Terraform autoscaling runner pool with VPC and cache bucket replacing hosted runners.",
+     "local": false,
+     "maxSlices": 10,
+     "maxClaimsPerGate": 9,
+     "maxPlanRounds": 5,
+     "maxGrillRounds": 3
+    }
+   }
+  }
+ ]
+}

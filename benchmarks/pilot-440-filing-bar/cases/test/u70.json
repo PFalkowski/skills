@@ -1,0 +1,26 @@
+{
+ "id": "u70",
+ "cluster": "u70",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #74 in a Python data pipeline for weather-station readings adds a humidity ingest stage; about 90 changed lines across 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "where": "pipeline/util/units.py:30",
+   "text": "`parse_reading` compiles its regular expression on every call instead of once at import. The PR did not touch this module.",
+   "evidence": "Timed with `python -m timeit -s 'from pipeline.util.units import parse_reading; rows=open(\"tests/data/sample_2000.txt\").read().splitlines()' '[parse_reading(r) for r in rows]'`: 41.2 ms per loop; with the pattern hoisted to module level, 33.0 ms per loop on the same 2,000-row sample. Output values are identical."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "pipeline/registry.py:27",
+   "text": "The PR registers the new `humidity` stage, which writes to the warehouse, without adding an owner entry for it to OWNERS.yaml.",
+   "evidence": "docs/REVIEW.md:9 states \"Every pipeline stage that writes to the warehouse must have an owner entry in OWNERS.yaml; a PR that adds such a stage without one is not merged.\" pipeline/registry.py:27 adds `Stage('humidity', HumidityStage, sink='warehouse')`. `grep -n 'humidity' OWNERS.yaml` returns nothing, and OWNERS.yaml is not in `git diff --stat main...HEAD`."
+  }
+ ]
+}

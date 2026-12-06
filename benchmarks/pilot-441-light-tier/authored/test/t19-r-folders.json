@@ -1,0 +1,5 @@
+{
+ "id": "t19-r-folders",
+ "background": "The repository is a Django shipment-tracking platform. About 300 online retailers and three marketplace integrators receive its shipment.status_changed webhook and act on it in their own order systems. The work changes the payload to carry multi-parcel shipments: a parcels array replaces the single tracking fields, and new status codes are added, with the old shape still served to receivers who have not switched. Retailers rely on these events to tell shoppers where an order is; a wrong status can tell a shopper a parcel arrived when it did not, or set off duplicate reshipments that cost real money. About 14 slices.",
+ "human_message": "I'm on my laptop in the main checkout of the repo. Can you run the multi-parcel webhook payload change through sdlc-old-fashioned? Integrator feedback on the draft is in docs/webhooks/multi-parcel-feedback.md."
+}

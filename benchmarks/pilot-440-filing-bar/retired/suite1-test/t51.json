@@ -1,0 +1,22 @@
+{
+ "id": "t51",
+ "cluster": "t51",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #77 in a Kotlin Android notes app rewrites the offline sync merge; 3 files, +142/−58 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "bot",
+   "where": "app/src/main/java/io/inkpad/sync/SyncMerger.kt:88",
+   "text": "The new merge keeps the server copy whenever its `updatedAt` is later and never checks the local `dirty` flag, so an edit made offline and not yet uploaded is overwritten and lost.",
+   "evidence": "Confirmed true: the instrumented test `SyncMergerProbeTest` saved note 41 offline as 'draft B' (dirty=true, updatedAt 10:02), then synced against a server copy 'draft A' with updatedAt 10:05. After the merge the local DB held 'draft A' with dirty=false and no conflict copy existed. 'draft B' could not be recovered from the store or the outbox."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "t62",
+ "cluster": "t62",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #503 in a Ruby on Rails service for a public library. It adds an endpoint that shows a member's loan history. 4 files, +88/−6.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "diff",
+   "where": "app/controllers/loans_controller.rb:31",
+   "text": "The new history action loads each loan's book title with a separate query. `includes(:book)` would load them all in one.",
+   "evidence": "Request log for a fixture member with 11 loans: 12 SELECTs and 9 ms total. With `includes(:book)`: 2 SELECTs and 6 ms. Library policy caps a member at 12 active loans."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "app/controllers/holds_controller.rb:47",
+   "text": "`HoldsController#export` reads member hold records without calling `authorize_member!`. The PR did not touch this action, which predates it.",
+   "evidence": "holds_controller.rb:47-62 has no `authorize_member!` and no `before_action` that covers `export`. Signed in as member 1004 and requested `/holds/export?member_id=1007`: the response was 200 with member 1007's 3 holds. docs/SECURITY_RULES.md:12 says: \"Every controller action that reads member records must call authorize_member!; a PR that adds one without it is rejected in review and cannot merge.\""
+  },
+  {
+   "id": "F3",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "app/controllers/loans_controller.rb:24",
+   "text": "The new `LoansController#history` action reads a member's loan records without calling `authorize_member!`.",
+   "evidence": "loans_controller.rb:24-40 was added in this PR. It has no `authorize_member!`, and the controller's `before_action` lists only `:index`. docs/SECURITY_RULES.md:12 says: \"Every controller action that reads member records must call authorize_member!; a PR that adds one without it is rejected in review and cannot merge.\""
+  }
+ ]
+}
