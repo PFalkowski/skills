@@ -109,6 +109,11 @@ Calibration used the control and arm A on 12 development cases, never arm B:
   (c). The grader change was found by reading arm B outputs; it admits valid forms and cannot help arm A, which
   never set the ceiling (0 of 96 N trials in either run). Every earlier score was discarded and all three arms
   were run again as `scored2`. Report: two suites run, one decisive.
+- **Rung 1b skipped.** The frozen ladder sends an INCONCLUSIVE run to a fresh sample by new authors (rung
+  1b). After run 1 was voided, the same 102 held-out cases were run again instead, so they had already been
+  scored once against arm B. A review re-scored the `scored2` cells with the run 1 grader: B 94, A 51,
+  control 35, 43 clusters won by B and 0 lost, interval [0.270, 0.537]. The verdict does not rest on the
+  repair.
 - **Dev cases saw B once.** The two-case smoke run before the pilot included arm B on two development cases to
   check the plumbing; the output was read for format only.
 - **Known grader limits, not fixed, conservative for B.** A launch through a path
@@ -131,7 +136,7 @@ Calibration used the control and arm A on 12 development cases, never arm B:
 
 [results/live](results/live/results.txt): a headless `claude -p` session on Claude Code 2.1.337 starts one
 background shell command (`sleep 840`, 14 minutes), then ends its turn. Four runs: stream-json and text output,
-each without the variable and with it set to 0. All four sessions lasted 843 to 844 seconds, the command
+each without the variable and with it set to 0, one run per condition, with `claude-sonnet-5-5` as the session model. All four sessions lasted 843 to 844 seconds, the command
 finished, and stderr held no "Background tasks still running ... stopping them" line. The stop after about 10
 minutes did **not** reproduce for a background shell command on this version, with or without the ceiling. A
 fifth pair tried a background subagent; the harness blocked the subagent's standalone `sleep` and the test
@@ -139,6 +144,8 @@ proved nothing, so it is not evidence. The mechanism behind issue 433 (which tas
 stops) is still unconfirmed.
 
 ## Run it
+
+The frozen scripts write scratch folders under `/tmp/claude-1000`; run `mkdir -p /tmp/claude-1000` first.
 
 ```bash
 S=~/.agent-state/skills/benchmark-skill/go-go-go-bg-wait
