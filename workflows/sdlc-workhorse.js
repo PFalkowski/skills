@@ -1334,8 +1334,9 @@ phase('Build')
 // branch. It also lists the entries added to the main checkout's HEAD reflog since the last check, and the step
 // fails on any whose subject starts with "commit" (commit:, commit (amend):, commit (merge):, commit (initial):):
 // a commit made in the main checkout. Pull, rebase, checkout, reset and merge entries are not strays, so another
-// session syncing the main checkout with origin or switching its branch cannot trip this. A commit that reaches
-// the local default branch without a HEAD reflog entry in the main checkout is caught by the first check only.
+// session syncing the main checkout with origin or switching its branch cannot trip this. A stray commit made with
+// no commit entry (cherry-pick, revert, branch -f) is not caught here; the first check still catches a slice
+// commit that reaches the local default branch.
 // In place there is no separate main checkout, and only the default-branch check applies. A step whose commits
 // landed anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
 const LANDED_SCHEMA = {
