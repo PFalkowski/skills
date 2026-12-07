@@ -130,7 +130,7 @@ of the line, and a trailing comment or value that ends in a Windows path.
 the review check. The check itself is
 `merge-guard/scripts/merge-shapes.test.js`.
 
-Sync commit: ee041cba160f239b91eddd986d49eeb4ad2743ce
+Sync commit: 7d974b8a1739e6d3356694e6c1f2721dc7951b6d
 
 The sync commit moves only after the check is rerun against the new commit, never in a
 documentation-only pass. [MAINTAIN](../../../formal-check/MAINTAIN.md) says how to bring the check
