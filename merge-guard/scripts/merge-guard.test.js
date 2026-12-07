@@ -82,6 +82,7 @@ test('denies auto-merge, which would merge later commits nobody reviewed', () =>
 test('says where to put the pin, because the guard stops reading at a separator inside a value', () => {
   const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
   assert.match(reason(`gh pr merge 42 --subject "A & B" ${PIN}`, view), /right after the PR number/);
+  assert.match(reason(`gh pr merge 42 --squash --match-head-commit ${OLD}`, view), /and remove any other `--match-head-commit`/);
   assert.strictEqual(reason(`gh pr merge 42 ${PIN} --subject "A & B"`, view), null);
 });
 

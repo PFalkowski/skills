@@ -39,7 +39,7 @@ function reason(command, view) {
       .filter(Boolean);
     if (reviewed.some((sha) => pr.headRefOid.startsWith(sha))) {
       if (match === pr.headRefOid) continue;
-      return `PR ${number}: add \`--match-head-commit ${pr.headRefOid}\` right after the PR number. GitHub then refuses the merge if a commit lands after this check.` + PROSE;
+      return `PR ${number}: add \`--match-head-commit ${pr.headRefOid}\` right after the PR number, and remove any other \`--match-head-commit\`. GitHub then refuses the merge if a commit lands after this check.` + PROSE;
     }
     const head = pr.headRefOid.slice(0, 12);
     if (!reviewed.length) return `PR ${number} has no "Reviewed at <sha>" summary. Run code-review-grill on head ${head} and post its summary before merging.` + PROSE;
