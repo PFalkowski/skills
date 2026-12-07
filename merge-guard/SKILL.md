@@ -17,9 +17,9 @@ A `PreToolUse` hook on the Bash and PowerShell tools. On any `gh pr merge`, it r
 
 When the head moved after the newest review, it denies and names the delta to re-review (`<reviewed>..<head>`). It also denies:
 - a merge with no review summary;
-- a merge of a reviewed head without `--match-head-commit`, or whose last `--match-head-commit` is not exactly the full head sha; the reason gives the sha to use;
+- a merge of a reviewed head in which it reads no `--match-head-commit`, or whose last `--match-head-commit` is not exactly the full head sha; the reason gives the sha to use. Write the flag right after the PR number: the guard stops reading a command at the first `;`, `&`, `|` or line break, even inside a quoted subject or body, and does not see a flag after it;
 - a merge that does not name its PR literally;
-- `--auto`, which would also merge commits pushed after the review;
+- `--auto`, also written `--auto=true`, which would also merge commits pushed after the review;
 - a merge command with a line that ends in a backslash or a backtick: it does not read a command split over lines, so write the merge on one line;
 - a PR that `gh` cannot read.
 

@@ -109,6 +109,13 @@ next word, attached as `-Ro/r`, and written with `=`.
 - short flags written as one group, such as `-sR o/r`: the guard does not read the repository
   from a group;
 - a quoted or escaped word, a variable, an alias, a wrapper script, or a merge through `gh api`;
+- text the guard reads as arguments and `gh` does not, or the other way round. The guard reads up
+  to the first `;`, `&`, `|` or line break, even inside quotes, and knows no comment, redirection
+  or here-string. So a pin after a quoted subject or body that holds one of those characters is
+  not seen, and the merge is refused: the refusal says to write the pin right after the PR number.
+  And a pin written inside a comment, as the target of a redirection, or inside a quoted value
+  looks like a pin to the guard while `gh` gets none. Like the group above, that loses only the
+  protection against a late push;
 - what the guard decides once it has the PR, apart from the pin of a reviewed head:
   `merge-guard/scripts/merge-guard.test.js` covers that with examples.
 

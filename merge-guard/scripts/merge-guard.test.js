@@ -76,6 +76,13 @@ test('the last pinned head decides, as in gh', () => {
 test('denies auto-merge, which would merge later commits nobody reviewed', () => {
   const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
   assert.match(reason('gh pr merge 42 --auto --squash', view), /--auto/);
+  assert.match(reason(`gh pr merge 42 --auto=true ${PIN}`, view), /--auto/);
+});
+
+test('says where to put the pin, because the guard stops reading at a separator inside a value', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  assert.match(reason(`gh pr merge 42 --subject "A & B" ${PIN}`, view), /right after the PR number/);
+  assert.strictEqual(reason(`gh pr merge 42 ${PIN} --subject "A & B"`, view), null);
 });
 
 test('asks for the PR literally when the command names it through a variable', () => {
