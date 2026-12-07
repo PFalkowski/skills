@@ -18,7 +18,7 @@ function target(args) {
   for (let i = 0; i < words.length; i++) {
     const [flag, value] = words[i].replace(/^-R(?=[^=])/, '-R=').split(/=(.*)/s);
     if (flag === '-R' || flag === '--repo') repo = unquote(value ?? words[++i] ?? '');
-    else if (flag === '--match-head-commit') match = unquote(value ?? words[++i] ?? '');
+    else if (flag === '--match-head-commit') match = unquote(value ?? words[++i] ?? '').replace(/[)"']+$/, '');
     else if (VALUED.has(flag)) { if (value === undefined) i++; }
     else if (!flag.startsWith('-') && !/^\d*[<>]/.test(flag)) number ??= words[i].replace(/[)"']+$/, '');
   }

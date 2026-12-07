@@ -67,6 +67,13 @@ test('reads the pinned head after an equals sign or in quotes', () => {
   }
 });
 
+test('reads the pinned head at the end of a subshell, a substitution or a quoted script', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  for (const command of [`(gh pr merge 42 ${PIN})`, `x=$(gh pr merge 42 ${PIN})`, `bash -c "gh pr merge 42 ${PIN}"`, `echo "$(gh pr merge 42 ${PIN})"`]) {
+    assert.strictEqual(reason(command, view), null, command);
+  }
+});
+
 test('the last pinned head decides, as in gh', () => {
   const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
   assert.strictEqual(reason(`gh pr merge 42 --match-head-commit ${OLD} ${PIN}`, view), null);
