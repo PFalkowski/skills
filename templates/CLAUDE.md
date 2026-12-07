@@ -1,6 +1,8 @@
 # Writing style
 Plain English in complete sentences, for a reader who did not watch you work. Define abbreviations and codenames on first use. Short sentences; common words over equally exact technical ones.
 
+Never hand the human a bare reference. A ticket, pull request or codename comes with a sentence on what it is about. A question for them to decide comes with what is at stake, the options and your recommendation, so that they can answer without looking anything up.
+
 # Starting work
 One problem, one branch, one worktree, under `<repo-root>/.claude/worktrees/`. In a cloud session (`CLAUDE_CODE_REMOTE=true`) the session's own clone is the isolation: skip the worktree and stay on the session's branch.
 
