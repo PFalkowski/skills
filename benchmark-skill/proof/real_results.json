@@ -1,0 +1,99 @@
+{
+ "439 claude-opus-5-5": {
+  "original_verdict": "IMPROVEMENT",
+  "seeds": 250,
+  "new_verdicts": {
+   "IMPROVEMENT": 250
+  },
+  "matches_original": 1.0,
+  "turned_into_improvement": null,
+  "original_sessions": 474,
+  "planned_max_sessions": 190,
+  "median_sessions": 93.0,
+  "min_sessions": 89,
+  "max_sessions": 141,
+  "median_saving": 0.804
+ },
+ "439 claude-sonnet-5-5": {
+  "original_verdict": "IMPROVEMENT",
+  "seeds": 250,
+  "new_verdicts": {
+   "IMPROVEMENT": 250
+  },
+  "matches_original": 1.0,
+  "turned_into_improvement": null,
+  "original_sessions": 474,
+  "planned_max_sessions": 190,
+  "median_sessions": 93.0,
+  "min_sessions": 89,
+  "max_sessions": 142,
+  "median_saving": 0.804
+ },
+ "440 claude-opus-5-5": {
+  "original_verdict": "IMPROVEMENT",
+  "seeds": 250,
+  "new_verdicts": {
+   "IMPROVEMENT": 248,
+   "INCONCLUSIVE": 2
+  },
+  "matches_original": 0.992,
+  "turned_into_improvement": null,
+  "original_sessions": 492,
+  "planned_max_sessions": 192,
+  "median_sessions": 139.0,
+  "min_sessions": 81,
+  "max_sessions": 192,
+  "median_saving": 0.717
+ },
+ "440 claude-sonnet-5-5": {
+  "original_verdict": "IMPROVEMENT",
+  "seeds": 250,
+  "new_verdicts": {
+   "IMPROVEMENT": 243,
+   "INCONCLUSIVE": 7
+  },
+  "matches_original": 0.972,
+  "turned_into_improvement": null,
+  "original_sessions": 492,
+  "planned_max_sessions": 192,
+  "median_sessions": 139.5,
+  "min_sessions": 81,
+  "max_sessions": 192,
+  "median_saving": 0.716
+ },
+ "441 claude-opus-5-5": {
+  "original_verdict": "REGRESSION",
+  "seeds": 250,
+  "new_verdicts": {
+   "REGRESSION": 250
+  },
+  "matches_original": 1.0,
+  "turned_into_improvement": 0,
+  "original_sessions": 312,
+  "planned_max_sessions": 130,
+  "median_sessions": 32.0,
+  "min_sessions": 32,
+  "max_sessions": 32,
+  "median_saving": 0.897
+ },
+ "441 claude-sonnet-5-5": {
+  "original_verdict": "INCONCLUSIVE",
+  "seeds": 250,
+  "new_verdicts": {
+   "INCONCLUSIVE": 250
+  },
+  "matches_original": 1.0,
+  "turned_into_improvement": 0,
+  "original_sessions": 312,
+  "planned_max_sessions": 130,
+  "median_sessions": 130.0,
+  "min_sessions": 71,
+  "max_sessions": 130,
+  "median_saving": 0.583
+ },
+ "total": {
+  "original_sessions": 2556,
+  "median_sessions": 626.5,
+  "median_saving": 0.755
+ }
+}

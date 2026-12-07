@@ -13,7 +13,8 @@ repetitions, test budget and decision margin. Keep prompt optimization on develo
 cases; use held-out cases only for the final comparison. A new candidate developed
 from those failures needs a new holdout. Do not keep sampling until a favorable
 confidence interval appears: fix the sample size or preregister a valid sequential
-procedure. The bundled scorer uses a fixed sample, not sequential inference.
+procedure. `score.py` uses a fixed sample; § Efficient design is the preregistered
+sequential procedure.
 After a run, any change to a case, answer key, grader or prompt contract voids every
 earlier score of every arm, the control included. Rerun all arms as a new run; never
 mix scores from before and after the change.
@@ -225,6 +226,50 @@ earlier score; fix it and run anew. Only a case whose key holds is truly hard. W
 the suite has a floor effect, check the graders the same way, then take the declared
 step down by the same procedure: calibrated on development cases with the control and
 A, with new held-out cases, counted against the same cap.
+
+## Efficient design
+
+Run it when a session is the unit of cost; [proof/REPORT.md](proof/REPORT.md) has its error rates, power
+and savings. It measures one run's pass rate, so keep the fixed design when the claim is that every repeat
+passes, and for the local Ollama runner. Verdict vocabulary and the order of § Verdict precedence are unchanged.
+
+**Outcome.** One run per case and arm; the case is the cluster. The effect is the difference in the
+probability that a run passes, averaged over the declared mix (`mix`, stratum weights; default the share of
+cases per stratum). The margin applies to that difference, not to "all trials pass".
+
+**Analysis.** In each stratum, least squares of pass on the edit indicators with errors clustered by case;
+stratum effects combine with the mix weights. The interval uses the Student t quantile with Satterthwaite
+degrees of freedom. A stratum's variance is never below the exact all-tied bound (no difference seen in `g`
+cases bounds the chance of one by `1-level^(1/g)`), so a run of ties cannot give a zero-width interval. A
+design the cases cannot fit is not estimable, and no look decides on it.
+
+**Edits.** When B bundles separable edits, each edit is a factor, on or off. Arms are every combination or a
+fraction (`"generators": {"e3": ["e1", "e2"]}` sets e3 to e1 xor e2). `schedule` prints each main effect's
+aliases: interactions it cannot be told from. Effects are assumed to add. Each case runs a seeded, balanced
+subset of arms (`arms_per_case`, default 2). One model estimates each edit and the full-B contrast, the sum
+of the edit effects. The full-B claim has level alpha; each edit's claim has alpha divided by the number of
+edits. With one edit this is A against B.
+
+**Control.** A seeded random subsample of each stratum (`control_fraction`, default 0.25) runs the control
+and arm A. It feeds step 7 only: A minus control, averaged over the mix, must exceed the margin.
+
+**Looks.** Freeze the look fractions (default 0.4, 0.7, 1.0). Cases run in the seeded order `schedule`
+prints, strata interleaved. Gate cases run first, A and B with `gate_trials` runs each (default 2): step 2
+stops the run there. At each look the one-sided level per direction is the increment of the Lan-DeMets
+O'Brien-Fleming spending of alpha/2, so by the union bound each direction's false-verdict chance stays below
+alpha/2. Apply § Verdict precedence at that level. Stop only for a decisive verdict (REGRESSION, IMPROVEMENT,
+NO_MEANINGFUL_CHANGE) or futility: the chance of a decisive verdict at the last look, taking the current
+estimate as the truth, is below `futility` (default 0.05). A claim keeps the verdict of the look that decided
+it. Steps 5 to 7 blocking at an early look do not stop the run. Any other stop, or an unplanned look, voids
+the error rates.
+
+**Another model.** Set `subsample` (`fraction`, `seed`) in a copy of the experiment file and run it as its own
+experiment on that model with `looks` `[1.0]`. Its verdict covers that model on that subsample only.
+
+**Size it.** `efficient.py plan` simulates the design from pilot rates (A and control rate per stratum, case
+heterogeneity as an intraclass correlation, expected effect per edit and stratum) and prints, per candidate
+number of cases, the chance of the expected verdict, the sessions and the cost per model. `min_clusters`
+applies to the planned cases, not to the number run when a look stops early.
 
 ## Rewrites and compactions
 
