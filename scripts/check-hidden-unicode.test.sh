@@ -39,6 +39,9 @@ expect "mid-file BOM in WhatsNext.sln fails" 1 slnmid 'Micro\xef\xbb\xbfsoft\n' 
 expect "binary file is skipped" 0 binary '\x00\xff\xfe\xe2\x80\x8b\n' blob.bin
 expect "hidden character in a file with a Latin-1 byte fails" 1 latin1 'a\xe2\x80\x8bb\nCaf\xe9\n'
 expect "Latin-1 byte alone passes" 0 latin1ok 'Caf\xe9\n'
+filler=$(printf 'filler\\n%.0s' $(seq 1200))
+expect "hidden character in a file with a NUL after byte 8000 fails" 1 latenul "a\\xe2\\x80\\x8bb\\n${filler}\\x00\\n"
+expect "NUL inside the first 8000 bytes is binary and skipped" 0 earlynul "\\x00a\\xe2\\x80\\x8bb\\n${filler}"
 
 own="$TMP/own"
 mkdir -p "$own/scripts"

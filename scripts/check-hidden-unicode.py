@@ -24,7 +24,7 @@ for rel in filter(None, listing.split("\0")):
         continue
     with open(path, "rb") as f:
         data = f.read()
-    if b"\0" in data:
+    if b"\0" in data[:8000]:
         continue
     text = data.decode("utf-8", errors="replace")
     start = 1 if rel in BOM_ALLOWED and text.startswith("\ufeff") else 0
