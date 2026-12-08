@@ -219,3 +219,56 @@ python3 benchmarks/rule-and-evolve-skill/score.py --state $S --run test1 --gate-
 
 `<state>` is `~/.agent-state/skills/benchmark-skill/rule-and-evolve-skill/`. A run that stops on a usage limit is finished
 with the same command plus `--resume`.
+
+## Proposed amendment: efficient design and cost estimate (not adopted, no arm B session has run)
+
+Written 2026-12-08 from the pilot rows, after benchmark-skill's efficient design merged. Nothing above this heading
+changes until the owner adopts it. The plan inputs are not committed; the numbers below come from
+`benchmark-skill/scripts/efficient.py plan`, 100 simulated experiments per row, seed 7.
+
+**Design.**
+
+- One session per case and arm. The efficient design measures the pass rate of one run, so the claim of "every trial passes"
+  above would be dropped in favour of "one run passes".
+- Two edits, run as a 2x2 factorial: `claude_md` (the wording of `# Changing a skill`) and `evolve` (step 3 of
+  `evolve-skill` carrying the merge bar). Three arms per case: all off (`a`), all on (`b`), and one mixed arm. The full-B claim
+  is `a` against `b` alone; per-edit claims use alpha divided by two.
+- Control (no skill, no rule) on a seeded 30 percent of each stratum, with `control_fraction` 0.3. Looks at 0.4, 0.7 and 1.0 of
+  the cases, O'Brien-Fleming spending, futility 0.05. Ten gate cases, two runs each, run first.
+- Subjects are `claude-sonnet-5-5` sessions. The production model is a declared factor: this skill runs in main sessions on
+  `claude-opus-5-5`, so Opus runs a seeded subsample (40 percent of each stratum, about 60 cases), control on half of it, one
+  look at 1.0, as its own experiment. Its verdict covers Opus on that subsample only.
+- Decision values stay those of [context.json](context.json): margin 0.05, alpha 0.05, quality floor 0.60, ceiling rate 0.90.
+
+**Pilot rates used.** Per-session pass rates, development cases of pilots 7 and 8 (456 real sessions, both models; Sonnet
+rows are measured, not extrapolated). Arm `a` and control, Sonnet: S1a 1.00 and 0.50, S1b 0.92 and 0.92, S2 1.00 and 0.75,
+S3 1.00 and 0.42, S4 1.00 and 1.00, S5a 0.67 and 0.17, S5b 0.83 and 0.46, S5c 1.00 and 1.00. Opus: S1a 0.40 and 0.70, S1b
+0.58 and 0.83, S5a 0.50 and 0.04, S5b 0.92 and 0.42. Cost per session from the rows: 0.108 dollars on Sonnet and 0.381 on
+Opus, weighted by the stratum quota. Arm `b` text is a little longer, so its cost is not measured. Case heterogeneity
+(intraclass correlation 0.25) is an assumption; the pilots have too few cases per stratum to estimate it.
+
+**Estimate.**
+
+| Run | Cases | Maximum sessions | Expected sessions | Maximum USD | Expected USD |
+|---|---|---|---|---|---|
+| Sonnet, all strata | 150 test + 10 gate | 536 | about 470 | 57.9 | about 51 |
+| Opus subsample | about 60 + 10 gate | 246 | 246 | 93.7 | 93.7 |
+| Total | | 782 | about 716 | 151.6 | about 145 |
+
+The Opus subsample is 62 percent of the maximum cost. Against the old plan (about 2,650 sessions, about 380 dollars) this is
+about 3.4 times fewer sessions and 2.5 times less money.
+
+**Is the frozen held-out set large enough? No.**
+
+- On Sonnet the pilot shows a ceiling in the stratum the change targets (S1a: 10 of 10 sessions pass with the old text). With an
+  assumed lower old-text rate (0.60 in S1a and 0.70 in S1b) and gains of 0.12 to 0.20, the expected full effect is 0.105 and 150
+  cases reach IMPROVEMENT in 11 percent of simulated experiments (6 of 12 end INCONCLUSIVE on the margin, 4 stop on futility). At
+  the pilot rates, the expected effect is zero and the best reachable verdict is NO_MEANINGFUL_CHANGE, which blocks a claimed gain.
+- On the Opus subsample the expected full effect is 0.168, but 60 to 110 cases reach the verdict in 0 to 7 percent of
+  simulated experiments. With one run per case the interval is about plus or minus 0.09, wider than the margin of 0.05.
+- To clear 0.8 chance the suite needs a larger margin (0.10), many more cases, or a rung built so the old text passes about half
+  of S1 on the Sonnet subject. None of that is chosen here: it would be a new frozen experiment on fresh held-out cases within
+  the rung cap, or a revised change.
+
+Not measured: arm `b` on any model; the intraclass correlation; any model but Sonnet and Opus.
+Filed as an issue: not filed: owner instruction.
