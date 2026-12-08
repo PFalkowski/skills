@@ -547,6 +547,15 @@ class ArmsFileTests(unittest.TestCase):
             self.assertEqual(sorted(arm['harness']), ['effort_or_variant', 'mode', 'permission_mode'])
             self.assertEqual(sorted(arm['counts']), ['assistant_turns', 'tokens_in', 'tokens_out', 'tool_calls'])
 
+    def test_first_run_key_records_the_draw_and_the_judges(self):
+        key = json.loads((FIRST_RUN / 'key.json').read_text(encoding='utf-8'))
+        self.assertEqual(key['seed'], 20261208)
+        self.assertEqual(key['orders'], {'judge-1': ['K', 'L', 'M', 'N'], 'judge-2': ['M', 'N', 'K', 'L']})
+        self.assertEqual(key['judges']['model'], 'Claude Fable 5.2')
+        for name in ('judge-1', 'judge-2'):
+            judge = json.loads((FIRST_RUN / f'{name}.json').read_text(encoding='utf-8'))
+            self.assertEqual(judge['reading_order'], key['orders'][name])
+
     def test_first_run_key_names_the_same_arms(self):
         arms = {a['id'] for a in json.loads((BENCH / 'arms.json').read_text(encoding='utf-8'))['arms']}
         key = json.loads((FIRST_RUN / 'key.json').read_text(encoding='utf-8'))['labels']

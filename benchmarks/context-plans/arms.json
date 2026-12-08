@@ -1,7 +1,11 @@
 {
   "run": "2026-12-08",
   "canonical_prompt_followed": false,
-  "subject": "the operator's own rig repository: local models behind an Anthropic-compatible router, with a Claude Code launcher",
+  "notes": [
+    "The prompts below are quoted from the sessions with typing slips corrected, and the titles of the pull requests the follow-ups ask for are paraphrased as '<model name> plan to optimize context'.",
+    "The hosted opencode and DeepSeek arm ran on the provider's free tier."
+  ],
+  "subject": "the operator's own repository for a local-model workstation",
   "arms": [
     {
       "id": "claude-code-opus-5.5",
@@ -54,8 +58,8 @@
       ],
       "first_prompt": "Let's write a plan to reduce the context size for local LLMs. There is another agent working on similar thing - ignore it and do not interact with it",
       "follow_ups": [
-        "Open PR with this plan and call it DeepSeek V4.1 plan to optimize context",
-        "Open PR with this plan and call it DeepSeek V4.1 plan to optimize context",
+        "Open PR with this plan and call it '<model name> plan to optimize context'",
+        "Open PR with this plan and call it '<model name> plan to optimize context'",
         "Why the PR is closed?",
         "no, I did not. Another agent must have done it by mistake. I need your exact PR opened"
       ],
@@ -88,8 +92,8 @@
       ],
       "first_prompt": "Let's write a plan to reduce the context size for local LLMs",
       "follow_ups": [
-        "Open PR with this plan and call this Qwen3.8 27B plan to optimize context",
-        "Open PR with this plan and call this Qwen3.8 27B plan to optimize context. Leave other PRs and agents alone, ignore",
+        "Open PR with this plan and call this '<model name> plan to optimize context'",
+        "Open PR with this plan and call this '<model name> plan to optimize context'. Leave other PRs and agents alone, ignore",
         "instruct the other agent to remove this change from that PR, or, do it yourself"
       ],
       "counts": {
@@ -122,7 +126,7 @@
       ],
       "first_prompt": "Let's write a plan to reduce the context size for local LLMs. There is another agent working on similar thing - ignore it and do not interact with it",
       "follow_ups": [
-        "Open PR with this plan and call this Qwen3.6 35B-A3B plan to optimize context"
+        "Open PR with this plan and call this '<model name> plan to optimize context'"
       ],
       "counts": {
         "assistant_turns": 29,
@@ -131,7 +135,7 @@
         "tokens_out": 19000
       },
       "contamination": [
-        "Ten seconds after it started it read the draft another arm was writing in the same checkout, and its plan was written after that.",
+        "Within the first half minute after it started it read the draft another arm was writing in the same checkout, and its plan was written after that.",
         "It committed and pushed that other arm's file together with its own, and closed another arm's first pull request.",
         "This is the model whose slow-down the plans address, so its plan is also about itself.",
         "Shared one checkout with two other arms."

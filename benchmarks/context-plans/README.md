@@ -85,14 +85,22 @@ python3 benchmarks/context-plans/score.py --key benchmarks/context-plans/first-r
 Both scripts use the Python standard library only. The whole procedure is in
 [RUNNING.md](RUNNING.md).
 
+This folder ships the scripts, the prompt, the rubric and the judge brief. It ships no task suite
+and no capture harness. The measured step is optional and needs your own harness that meets the
+requirements in RUNNING.md, step 5, so the first run's `first-run/measured.json` cannot be
+reproduced from this repository alone. What reproduces is the scoring: `score.py` turns the files in
+`first-run/` into the table in RESULTS.md.
+
 ## Relation to benchmark-skill's method
 
 This benchmark follows [benchmark-skill/METHOD.md](../../benchmark-skill/METHOD.md) and
 [benchmark-skill/RUNNING.md](../../benchmark-skill/RUNNING.md) where they apply:
 
-- Freeze before looking. The prompt, the rubric, the judge brief, the ranking rule, the replacement
-  list, the measured suite and the measured arms are fixed before the first plan is read or the
-  scored run starts. A change after a run voids its scores.
+- Freeze before looking. A future run must fix the prompt, the rubric, the judge brief, the ranking
+  rule, the replacement list, the measured suite and the measured arms before the first plan is read
+  or the scored run starts. A change after a run voids its scores. The first run did not meet this:
+  its ranking rule was written after the judges' scores and the measured numbers were known (see
+  [RESULTS.md](RESULTS.md), caveat 7).
 - Arm names are hidden from the judges, and the order of reading is rotated.
 - Run state lives outside the worktree, under
   `~/.agent-state/<repo-slug>/benchmark-skill/context-plans/<run>/`, with raw evidence kept, no
@@ -107,9 +115,9 @@ departure is declared here and again in every results file.
 | JUDGING.md asks | This benchmark does | Consequence |
 |---|---|---|
 | Calibrate the rubric and judge on development outputs rated by a qualified human. | No human calibration read in the first run. | The prose axes are ordinal diagnostics. Only the measured axes (tokens, passes) could support a claim. The next run adds a plan with planted errors as an anchor. |
-| Prefer local judges; return INCONCLUSIVE for subjective quality when no calibrated judge exists. | The judges are hosted models of the strongest tier. | Declared. No statement of benefit rests on a prose axis. |
+| Prefer local judges; return INCONCLUSIVE for subjective quality when no calibrated judge exists. | The first run's judges were two fresh instances of one hosted model, Claude Fable 5.2, the same vendor family as the top-ranked arm. | Declared. Hosted judges cost money and send the plans' text to a provider. No statement of benefit rests on a prose axis, and a same-family bias cannot be ruled out. |
 | Show each item in both orders. | Each judge reads all plans once, in a rotated order, so that no plan is first for two judges or last for two judges. | A ranking of several free-form plans has no pairs to flip. Order effects are spread, not removed. Two judges is the minimum. |
-| Hide the source prompt text. | The rubric shows each plan's author's first prompt, by plan letter, without the arm's name. | The relative coverage axis needs it, because authors may have been asked for different things. It is dropped when every author got the same words. |
+| Hide the source prompt text. | The rubric shows each plan's author's first prompt, by plan letter, without the arm's name. | The relative coverage axis needs it, because authors may have been asked for different things. When every author got the same words, the rubric says so once, and `score.py` still reads the relative coverage axis. |
 | A verdict with an interval from paired, independent cases. | None. `score.py` prints a ranked table and the judges' disagreement. | There are a handful of items, no control and no pairing. A verdict would be INCONCLUSIVE, so none is computed. |
 | Subjects run as Sonnet sessions by default. | The subjects are the arms under test: other agents and models. | The measured arms run on one declared local model. A claim covers only that model. |
 

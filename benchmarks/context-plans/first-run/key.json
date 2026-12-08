@@ -4,5 +4,28 @@
   "L": "opencode-qwen3.6-35b-a3b",
   "M": "opencode-qwen3.8-27b",
   "N": "opencode-deepseek-v4.1-flash"
- }
+ },
+ "seed": 20261208,
+ "method": "a seeded shuffle of the four plans, zipped with the letters K, L, M, N; made with an earlier, private version of blind.py, so the published blind.py does not reproduce these letters from this seed",
+ "orders": {
+  "judge-1": [
+   "K",
+   "L",
+   "M",
+   "N"
+  ],
+  "judge-2": [
+   "M",
+   "N",
+   "K",
+   "L"
+  ]
+ },
+ "judges": {
+  "model": "Claude Fable 5.2",
+  "vendor": "Anthropic (the same vendor family as the arm built on Claude Code and Opus 5.5)",
+  "runs": "two fresh instances, each run once in a clean folder with the judge brief",
+  "settings": "not recorded"
+ },
+ "ranking_rule": "written after the judges' scores and the measured numbers were known; it did not change the order, which equals both judges' own overall orders"
 }

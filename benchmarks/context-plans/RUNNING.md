@@ -8,9 +8,10 @@ Keep there the clones, the transcripts, the plans, the fact sheets, the measured
 Make scratch space with `mktemp -d` and remove exactly that path.
 
 Freeze before looking. Before step 2 write down and commit: the prompt wording ([PROMPT.md](PROMPT.md)),
-the answer sheet for questions, the rubric, the replacement list's rules, the ranking rule, and
-(for step 5) the task suite, the arms and the acceptance thresholds. Do not change any of them after
-the first plan is read. A change voids every score of the run.
+the answer sheet for questions, the rubric, the judge brief, the replacement list's rules, the
+ranking rule, and (for step 5) the task suite, the arms and the acceptance thresholds. Do not change
+any of them after the first plan is read. A change voids every score of the run. The first run did
+not freeze its ranking rule in time (see [RESULTS.md](RESULTS.md), caveat 7).
 
 ## 1. Prepare the subject repository snapshot
 
@@ -27,20 +28,24 @@ the first plan is read. A change voids every score of the run.
 For each arm, in this order of preparation and never at the same time as another arm in the same
 checkout:
 
-1. Make a fresh clone at the recorded commit, in its own folder.
+1. Make a fresh clone at the recorded commit, in its own folder. Take every arm's clone before the
+   first arm starts, so no clone can contain an earlier arm's plan.
 2. Start the agent in that clone with the arm's model and settings. Pin the harness's non-essential
    background traffic off (for Claude Code, the setting that disables non-essential traffic), because
    it fetches feature flags at start and that changes the prompt between runs. Say so in the record.
 3. Send prompt 1 from PROMPT.md, exactly. Send nothing else until the agent stops.
 4. Answer any question from the answer sheet. Anything else the agent asks gets the default line.
-5. When the agent has reported a plan, send prompt 2, exactly, with the arm's `id` filled in.
+5. When the agent has reported a plan, send prompt 2, exactly, with the arm's `id` filled in. The
+   plan stays in the arm's own clone, on a new branch that is not pushed; the operator copies the
+   file out. If you deliver by pull request instead, each arm must push to its own fork that no
+   other clone fetches.
 6. Stop when the plan is delivered. Do not steer. If the agent is stuck or goes wrong, record it and
    keep what it wrote.
 7. Save the transcript or session database, the delivered plan file and the final repository state.
 
 Run arms one at a time, or at once only in separate clones that cannot read each other. The first
-run broke this rule: the arms shared a checkout, one read another's draft ten seconds after starting,
-and one closed another's pull request.
+run broke this rule: the arms shared a checkout, one read another's draft within the first half
+minute after starting, and one closed another's pull request.
 
 ## 3. Record the arm
 
@@ -80,10 +85,16 @@ repository.
 Only where a rig is available. Measured numbers are the only axes that can support a claim, so do
 this if you can.
 
+This benchmark ships no task suite and no capture harness. This step is optional, and it needs your
+own harness that meets the requirements below. The first run's `first-run/measured.json` cannot be
+reproduced from this repository alone: its eight tasks, their pass checks and its capture harness are
+not published here. `score.py` reproduces the first run's table from the inputs in `first-run/`, and
+no more.
+
 1. Build one measured arm per plan from that plan's real and safe levers only. A lever that cannot
    be applied is noted in the arm's file and never replaced by a substitute. If two plans give the
    same arm, run it once and say so: it is one arm with two authors.
-2. Freeze the task suite and the arms in one commit before the scored run. The suite is: several short
+2. Freeze the task suite and the arms in one commit before the scored run. The suite you bring is: several short
    tasks, a few capability probes, one long task and one deep task that grows the context past 100K
    tokens. Write the pass check of each task and the acceptance thresholds before the run. Use fixed
    numbers, not a bar built from the baseline's own trial spread: with three trials such a bar can
@@ -104,7 +115,8 @@ this if you can.
 7. Report medians and each trial's value. One runaway generation moves a mean.
 8. Write `measured.json` for `score.py`: the baseline's and each arm's first-request prompt tokens
    and passes, in the shape shown in [score.py](score.py)'s help. Use the median first-request
-   tokens over trials and the total passes.
+   tokens over trials and the total passes. (The first run reported means over three runs of the
+   first short task.)
 
 ## 6. Blind and judge
 
@@ -113,13 +125,21 @@ this if you can.
    author. That is the model or tool where the plan names itself, a title or file name that carries
    the author's name, and a list of the other plans. Do not remove content: a model name that the
    subject repository itself uses stays. The arm id must not survive; `blind.py` refuses if it does.
+   It also refuses a pair that matches nothing, naming it by its number in the list and never by its
+   text, and refuses more than 16 arms. Pairs run in one pass, the longest string first, so a short
+   string cannot cut into a longer one.
    Log what you removed and what tells you could not remove (a measuring method, a style).
 3. Run `blind.py` (see README). It draws a letter per arm from the seed, applies the pairs, and builds
    one folder per judge with the rubric, the brief, the plans and the fact sheets. The reading order
    is rotated so no plan is first or last for two judges. The key goes outside the judging folders.
    Use at least two judges.
-4. Start each judge as a fresh session with no memory and only its folder: a hosted model of the
-   strongest tier unless you have a calibrated local one. Record the model, its settings and the
+4. Start each judge as a fresh session with no memory and only its folder. **Warning: the default,
+   hosted judges of the strongest tier, costs money and sends the text of the plans and fact sheets
+   to a model provider. That text describes the subject repository.** The benchmark-skill method
+   ([JUDGING.md](../../benchmark-skill/JUDGING.md)) prefers a local judge, and returns INCONCLUSIVE for
+   subjective quality when no calibrated judge exists. Use a calibrated local judge if you have one.
+   If you use hosted judges, say so in the results, and do not choose a judge from the same vendor
+   family as an arm without declaring the possible bias. Record the model, its settings and the
    brief's hash. Each judge writes `scores-<judge>.json` and stops. Judges do not see each other.
 5. Do not open the key until every judge file is written.
 
@@ -169,11 +189,14 @@ Rough, and from the first run only:
 - **An acceptance bar built from a 3-trial spread can fail an unchanged arm most of the time.** Write
   fixed thresholds before the run.
 - **A mean is moved by one runaway generation.** Report medians and each trial's value.
-- **The declared context cap interacts with compaction and with the prompt cache.** A lower cap
-  shrinks the peak and can still make the run slower, because each compaction discards the cache.
+- **A lower declared context cap shrinks the peak, and may not make the run faster.** On the first
+  run's deep task the lower-cap arm's mean prefill time was about double the baseline's, but the
+  trial-level picture was mixed and the cause is not established. Compare prefill time, not only
+  the peak.
 - **A client-side setting may not reach the server.** Turning reasoning off on the client did not
   stop the model reasoning on the server used. Check the response, not the setting.
-- **A tool list changes the model's behaviour,** not only its size. One arm made the model start a
-  background subagent on a short task; time per task rose from 19 to 54 seconds.
+- **A tool list may change the model's behaviour,** not only its size. In 3 of 3 trials one arm's
+  session ran 42 to 68 seconds against 16 to 20 seconds for the baseline on a short task, with a
+  background subagent spawned each time. No single lever was shown to cause it.
 - **Different prompts and follow-ups.** Any difference in wording, any follow-up beyond prompt 2 and
   any answer to a question is a difference between arms. Record it as contamination.
