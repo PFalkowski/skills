@@ -41,7 +41,7 @@ It exits non-zero and prints each broken link (`BROKEN <file>:<line> ->
 It prints nothing and exits 0 when every link is valid.
 
 CI runs this, `scripts/check-descriptions.sh`, `scripts/check-state-paths.sh`,
-and the Node tests on every push and pull request
+and the Node tests on every pull request and on every push to main
 (`.github/workflows/checks.yml`).
 
 ## Where skill run logs and state go

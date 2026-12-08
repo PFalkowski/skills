@@ -4,7 +4,7 @@ description: What CI actually runs in this repo, and which of those checks can f
 type: convention
 ---
 
-`.github/workflows/checks.yml` (on `push` and `pull_request`, ubuntu-latest, Node 22) runs a single
+`.github/workflows/checks.yml` (on `pull_request` and on `push` to main, ubuntu-latest, Node 22) runs a single
 `set -e` block:
 
 ```sh
