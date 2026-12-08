@@ -25,7 +25,7 @@ question this skill does not answer; use the description loop in Anthropic's
    infrastructure when it already fits. The bundled runner handles single-turn text;
    tool-using skills need an isolated agent harness and verified end states.
    Subjects run as Sonnet sessions by default; when the skill runs on another model
-   in production and the claim must cover it, that model is a factor on a declared
+   in production, that model is always a factor on a declared
    subsample ([METHOD.md](METHOD.md) § Efficient design). The claim covers only what
    was measured.
 2. Before either run, freeze a primary outcome, practical difference margin, quality
