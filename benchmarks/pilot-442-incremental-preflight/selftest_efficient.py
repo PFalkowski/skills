@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check efficient_run.py's row conversion, early stop, gate regression, invalid runs and saving downgrade on scripted rows."""
 import contextlib
+import fcntl
 import io
 import json
 import sys
@@ -140,6 +141,25 @@ def main():
         count, code, _ = run_loop(tmp, kill_after=1)
         check("a killed session leaves its whole reservation charged, not the one row it wrote",
               code == "killed" and count == 1 and abs(er.spent(ledger) - 2 * 0.6) < 1e-6)
+    with tempfile.TemporaryDirectory() as tmp:
+        lock = (Path(tmp) / "ledger.lock").open("a")
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        count, code, chunks = run_loop(tmp)
+        check("a second runner refuses to start while another holds the lock", code == 4 and count == 0 and chunks == [])
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+        count, code, _ = run_loop(tmp)
+        check("the lock is released after a run, so the next runner starts", code == 0 and count == 114)
+    with tempfile.TemporaryDirectory() as tmp:
+        with er.hold(Path(tmp) / "ledger.jsonl"):
+            held = (Path(tmp) / "ledger.lock").open("a")
+            try:
+                fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                other = "got the lock"
+            except BlockingIOError:
+                other = "refused"
+            held.close()
+        check("hold() takes a real OS lock that another open file cannot get", other == "refused")
     with tempfile.TemporaryDirectory() as tmp:
         for name, cost in (("neutral", 0.05), ("repo-default-flags", 0.07)):
             (Path(tmp) / f"isolation-{name}.jsonl").write_text(json.dumps({"type": "result", "total_cost_usd": cost}) + "\n", encoding="utf-8")

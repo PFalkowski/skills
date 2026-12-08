@@ -51,7 +51,10 @@ What changes in the run:
   stops (exit 4). After the chunk the reservation is settled at the recorded cost, and a session with no row or no cost counts
   at its full budget. A killed run leaves its reservation standing. A run does not start when 40 USD minus the ledger is less
   than that model's planned maximum (Sonnet 21.0, Opus 14.8 USD) minus what its own folder already cost; it reports and exits
-  4. A session can overshoot its budget by one turn. `run` exits 3 on INVALID, 4 at the cap, else by verdict (as `report`).
+  4. The ledger is read again before every chunk, and an exclusive
+  `flock` on `ledger.lock` beside it is held for the whole `scored` command (both isolation checks, Sonnet, Opus); any other
+  run, isolation check or smoke on the same folder refuses to start (exit 4) while it is held. `scored` runs Opus after Sonnet
+  unless Sonnet is INVALID (exit 3) or stopped at the cap (exit 4). A session can overshoot its budget by one turn. `run` exits 3 on INVALID, 4 at the cap, else by verdict (as `report`).
 
 Measured rates (dev rows, 8 clusters, 2 trials each, control and A):
 
@@ -124,11 +127,7 @@ python3 $D/freeze.py --check
 for t in selftest.py selftest_score.py selftest_fence.py selftest_efficient.py; do python3 $D/$t || exit 1; done
 python3 $D/simulate_opus.py 3000
 for s in dev test gate; do python3 $D/selftest.py --splits $s || exit 1; done
-for m in sonnet opus; do
-    python3 $D/efficient_run.py isolation --model $m --state $S/isolation-final-$m --claude $C || exit 1
-done
-python3 $D/efficient_run.py run --model sonnet --state $S/final-sonnet --claude $C || [ $? -ne 3 ] || exit 3
-python3 $D/efficient_run.py run --model opus --state $S/final-opus --claude $C || [ $? -ne 3 ] || exit 3
+python3 $D/efficient_run.py scored --state $S --claude $C        # rerun after INVALID: add --suffix r2
 python3 $D/efficient_run.py report --model sonnet --state $S/final-sonnet
 python3 $D/efficient_run.py report --model opus --state $S/final-opus
 ```
@@ -136,5 +135,5 @@ python3 $D/efficient_run.py report --model opus --state $S/final-opus
 `report` prints each claim's verdict, effect, interval and look, then base quality and the saving check; it exits 0 for
 IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION, 2 for INCONCLUSIVE, 3 for INVALID. Any invalid run, duplicate row or
 more than 15 percent of runs with a permission denial makes the run INVALID and it is rerun in full in a new state folder
-(`final-<model>-<suffix>`, same parent, so the ledger still counts the failed run). Opus runs after Sonnet unless the Sonnet run is
-INVALID (exit 3); an Opus run cannot start when the ledger leaves less than its planned maximum.
+(`final-<model>-<suffix>` through `scored --suffix`, same parent, so the ledger still counts the failed run). An Opus run cannot
+start when the ledger leaves less than its planned maximum.

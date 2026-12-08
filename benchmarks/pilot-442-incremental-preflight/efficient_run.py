@@ -6,6 +6,7 @@
                                                            3 sessions; stops when every claim is decided, a gate regresses, a row
                                                            is invalid or off the pin, or the next chunk could pass the shared cap
   efficient_run.py report --model M --state DIR            the verdict from the recorded rows, plus the declared saving checks
+  efficient_run.py scored --state PARENT --claude BIN     the whole scored run under one lock: both isolation checks, Sonnet, Opus
   efficient_run.py isolation --model M --state DIR --claude BIN   verify_isolation.py, charged to the shared ledger
   efficient_run.py smoke --state DIR --claude BIN          one development case, control and A, Sonnet, in a scratch folder
 
@@ -15,6 +16,8 @@ A run resumes from the rows already in DIR/results.jsonl. Exit code: 0 IMPROVEME
 2 INCONCLUSIVE, 3 INVALID, 4 spend cap reached.
 """
 import argparse
+import contextlib
+import fcntl
 import importlib.util
 import json
 import os
@@ -44,6 +47,31 @@ MODELS = {
     "sonnet": {"id": "claude-sonnet-5-5", "gate_trials": 2, "subsample": None, "session_budget_usd": 0.6},
     "opus": {"id": "claude-opus-5-5", "gate_trials": 1, "subsample": SUBSAMPLE, "looks": [1.0], "session_budget_usd": 1.0, "min_clusters": 12},
 }
+
+
+_HELD = set()
+
+
+@contextlib.contextmanager
+def hold(ledger):
+    """An exclusive OS lock on a file beside the ledger for as long as the block runs; refuses (Stop 4) while another process holds it.
+    The same process may take it again inside its own block, so `scored` can hold it across isolation and both models."""
+    path = Path(ledger).with_suffix(".lock")
+    if path in _HELD:
+        yield
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Stop(4, f"STOP: another run holds {path}")
+        _HELD.add(path)
+        try:
+            yield
+        finally:
+            _HELD.discard(path)
+            fcntl.flock(handle, fcntl.LOCK_UN)
 
 
 class Stop(Exception):
@@ -246,6 +274,15 @@ def subject_env(claude, model, budget):
 
 
 def run(model, state, claude):
+    try:
+        with hold(ledger_path(Path(state).expanduser().resolve())):
+            return run_locked(model, state, claude)
+    except Stop as stop:
+        print(stop.message, flush=True)
+        return stop.code
+
+
+def run_locked(model, state, claude):
     cfg, spec = MODELS[model], experiment(model)
     sched = efficient.schedule(spec)
     pinned = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))["claude_version"]
@@ -292,13 +329,36 @@ def isolation(model, state, claude):
     ledger = ledger_path(state)
     env = subject_env(claude, model, ISOLATION_SESSION_USD)
     try:
-        ident = reserve(ledger, 3 * ISOLATION_SESSION_USD, TOTAL_CAP_USD, f"isolation check, {model}")
+        with hold(ledger):
+            ident = reserve(ledger, 3 * ISOLATION_SESSION_USD, TOTAL_CAP_USD, f"isolation check, {model}")
+            code = subprocess.run([sys.executable, str(HERE / "verify_isolation.py"), str(state)], env=env).returncode
+            settle(ledger, ident, isolation_cost(state))
+            return code
     except Stop as stop:
-        print(stop.message)
+        print(stop.message, flush=True)
         return stop.code
-    code = subprocess.run([sys.executable, str(HERE / "verify_isolation.py"), str(state)], env=env).returncode
-    settle(ledger, ident, isolation_cost(state))
-    return code
+
+
+def scored(parent, claude, suffix=""):
+    """The whole scored run under one lock: isolation for both models, then Sonnet, then Opus unless Sonnet is INVALID or stopped."""
+    parent = Path(parent).expanduser().resolve()
+    tail = f"-{suffix}" if suffix else ""
+    codes = {}
+    try:
+        with hold(parent / "ledger.jsonl"):
+            for model in ("sonnet", "opus"):
+                code = isolation(model, parent / f"isolation-final-{model}{tail}", claude)
+                if code:
+                    return code
+            for model in ("sonnet", "opus"):
+                codes[model] = run(model, parent / f"final-{model}{tail}", claude)
+                if codes[model] in (3, 4):
+                    break
+    except Stop as stop:
+        print(stop.message, flush=True)
+        return stop.code
+    print(json.dumps({"exit_codes": codes}))
+    return max(codes.values())
 
 
 def smoke(state, claude, cases):
@@ -307,7 +367,8 @@ def smoke(state, claude, cases):
     budget = 0.3
     env = subject_env(claude, "sonnet", budget)
     try:
-        run_cells(state, "smoke-sonnet", "dev", cases, ["control", "a"], 1, "sonnet", budget, env, 0.6, state / "ledger.jsonl")
+        with hold(state / "ledger.jsonl"):
+            run_cells(state, "smoke-sonnet", "dev", cases, ["control", "a"], 1, "sonnet", budget, env, 0.6, state / "ledger.jsonl")
     except Stop as stop:
         print(stop.message)
         return stop.code
@@ -320,10 +381,11 @@ def smoke(state, claude, cases):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["schedule", "run", "report", "smoke", "isolation"])
+    parser.add_argument("command", choices=["schedule", "run", "report", "smoke", "isolation", "scored"])
     parser.add_argument("--model", choices=sorted(MODELS), default="sonnet")
     parser.add_argument("--state", type=Path)
     parser.add_argument("--claude", type=Path, help="the Claude Code binary to run subjects with")
+    parser.add_argument("--suffix", default="", help="scored: rerun folder suffix, final-<model>-<suffix>")
     parser.add_argument("--smoke-cases", nargs="+", default=["d01"], help="development cases for the smoke command")
     options = parser.parse_args()
     spec = experiment(options.model)
@@ -335,6 +397,8 @@ def main():
     if not options.state:
         parser.error("--state is required")
     claude = options.claude or Path.home() / ".local/share/claude/versions" / json.loads((HERE / "arms.json").read_text())["claude_version"]
+    if options.command == "scored":
+        return scored(options.state, claude, options.suffix)
     if options.command == "isolation":
         return isolation(options.model, options.state, claude)
     if options.command == "smoke":
