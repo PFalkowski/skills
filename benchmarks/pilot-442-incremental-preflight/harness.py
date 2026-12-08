@@ -192,8 +192,18 @@ def run_trial(spec, arm, trial, workdir, state, timeout=1500, budget="6"):
     return finish(spec, arm, trial, run_dir, transcript, built["key"], problem, time.time() - started)
 
 
+def init_event(path):
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines()[:1]:
+        try:
+            return json.loads(line)
+        except json.JSONDecodeError:
+            pass
+    return {}
+
+
 def finish(spec, arm, trial, run_dir, transcript, key, problem, seconds):
     tools, final, result = parse_stream(transcript)
+    init = init_event(transcript)
     faults = fence_faults(tools, run_dir)
     invalid = []
     if problem:
@@ -211,7 +221,7 @@ def finish(spec, arm, trial, run_dir, transcript, key, problem, seconds):
               "mode": key["mode"], "cost_usd": result.get("total_cost_usd"), "turns": result.get("num_turns"),
               "tokens": sum(usage.get(k, 0) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
               "denials": len(result.get("permission_denials") or []), "escapes": escape_attempts(tools, run_dir),
-              "seconds": round(seconds)}
+              "seconds": round(seconds), "claude_version": init.get("claude_code_version"), "model": init.get("model")}
     return record
 
 

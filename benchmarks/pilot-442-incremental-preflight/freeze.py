@@ -15,7 +15,8 @@ import fixturegen  # noqa: E402
 
 FROZEN = ["arms.json", "decision.json", "AUTHORING.md", "PLAN.md", "fixturegen.py", "grade.py", "harness.py", "score.py",
           "selftest.py", "selftest_score.py", "selftest_fence.py", "validate_cases.py", "verify_isolation.py", "freeze.py", "fakebin/gh", "fakebin/date",
-          "README.md", "plan.json", "plan-output.json", "efficient_run.py", "selftest_efficient.py", "claude_model.sh"]
+          "README.md", "plan.json", "plan-output.json", "efficient_run.py", "selftest_efficient.py", "claude_model.sh",
+          "pinned_efficient.py", "pinned_score.py", "simulate_opus.py"]
 
 
 def key_text(spec):

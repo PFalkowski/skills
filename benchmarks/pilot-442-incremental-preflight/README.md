@@ -18,8 +18,9 @@ text and no run output, before any scored run.
 
 What changes in the run:
 
-- Design: `benchmark-skill/scripts/efficient.py` (one run per case and arm, sequential looks, stratified subsample), driven by
-  `efficient_run.py`. Replaces PLAN.md's 276 Opus sessions (2 trials per case, 3 arms, one look).
+- Design: `efficient.py` (one run per case and arm, sequential looks, stratified subsample), driven by `efficient_run.py`.
+  The folder holds byte-equal copies of `benchmark-skill/scripts/efficient.py` and `score.py` as they were at commit 8e265ce
+  (`pinned_efficient.py`, `pinned_score.py`); every run and scoring path imports only those copies, and both are in the manifest. Replaces PLAN.md's 276 Opus sessions (2 trials per case, 3 arms, one look).
 - Trials: one per test case and arm (was 2). Gate cases keep 2 trials per arm on Sonnet and 1 on Opus. The two trials agreed
   in every one of the 8 dev clusters on both models, but that is dev evidence only. `decision.json` still says `trials: 2`;
   `efficient_run.py` does not read that field and `score.py` is not used for the scored verdict.
@@ -27,17 +28,27 @@ What changes in the run:
   gates 6 x 2 arms x 2 trials, looks at 0.6, 0.8 and 1.0 of the cases (30, 40 and 50), futility 0.05.
 - Production model as a declared factor: `claude-opus-5-5` (nightshift's pre-flight runs in a main session on Opus) on a 25
   percent stratified subsample of the test clusters, 12 of 50 (8 incremental, 4 unchanged-behaviour; picked by seed 442
-  inside `efficient.py`, not by hand: t04, t07, t09, t16, t17, t18, t19, t42 incremental; t29, t35, t37, t39 unchanged), one
-  look, control on all twelve, the six gates once per arm. Its verdict covers Opus on that subsample only.
+  by `efficient_run.subsample`, which is the pick `efficient.py` makes: per stratum, round(0.25 x size) clusters drawn with
+  `Random("442-<stratum>")`; the strata are the two, incremental and unchanged-behaviour, not the 14 families. Python's round
+  sends a half to the even number, which is the one tie-break used: 18 x 0.25 = 4.5 becomes 4; 32 x 0.25 = 8 has none.
+  Picked: t04, t07, t09, t16, t17, t18, t19, t42 incremental; t29, t35, t37, t39 unchanged), one look, control on all twelve,
+  the six gates once per arm, `min_clusters` 12 for this experiment (the experiment holds only its 12 clusters). Its verdict
+  covers Opus on that subsample only; see "Two-model decision".
 - The declared saving and the base-quality non-inferiority check of `decision.json` still apply and are computed by
   `efficient_run.py report`: an IMPROVEMENT or NO_MEANINGFUL_CHANGE becomes INCONCLUSIVE unless both hold.
 - Binary: `arms.json` now pins Claude Code 2.1.335 (2.1.334, used for the 32 Opus pilot rows, is no longer installed; the
-  Sonnet rows used 2.1.335). `efficient_run.py run` refuses any other binary, reads the version and model from every row's
-  transcript init event, and makes the run INVALID (and stops) if any row differs from the pin or the experiment's model.
+  Sonnet rows used 2.1.335). `claude_model.sh` runs `--version` before every session and refuses (exit 97, an invalid
+  row) any other build; the harness writes `claude_version` and `model` from the init event into every row; `efficient_run.py`
+  checks them after every chunk of 3 sessions and stops INVALID if any row differs from the pin or the experiment's model. The
+  updater is off for the run's processes only: `DISABLE_AUTOUPDATER=1` (the switch Claude Code's own messages name), set by the
+  wrapper and the driver; no settings file is touched.
 - Model and budget: `harness.py` and `arms.json` stay as frozen. `claude_model.sh`, set as `CLAUDE_BIN`, replaces the model
   and the 6 USD per-session budget the harness passes (Sonnet 0.60, Opus 1.00 USD per session; the transcripts' init event shows the model).
-- Spend guard: `efficient_run.py run` stops before a batch if spent plus the batch at an assumed worst session (0.17 USD
-  Sonnet, 0.32 Opus) would pass 23 USD (Sonnet) or 17 USD (Opus). The state resumes.
+- Spend guard: one 40 USD cap for both models. The state folders must be named `final-sonnet` and `final-opus` in one parent
+  folder, and the driver sums both. Before each chunk of 3 sessions it requires spent plus every session in the chunk at its
+  `--max-budget-usd` (Sonnet 0.60, Opus 1.00, above the dev maximum of 0.156 and 0.385) to stay within 40 USD; a row with no
+  recorded cost counts at its budget. Otherwise it stops (exit 4) and the state resumes. A session can overshoot its budget by
+  one turn. `run` exits 3 on INVALID, 4 at the cap, else by verdict (as `report`).
 
 Measured rates (dev rows, 8 clusters, 2 trials each, control and A):
 
@@ -55,7 +66,7 @@ on every cluster except the backlog-file one, where leaving the file untouched i
 incremental cluster (it is never told to stamp or copy). The two Sonnet escape attempts counted were a read of the harness's own saved
 tool output and one scratch file under `/tmp/claude-1000`; both were blocked or harmless.
 
-Plan (`plan.json`, `plan-output.json`, 2000 simulations per row, seed 442; B reliable on 70 percent of the 32 incremental
+Plan (`plan.json`, `plan-output.json`, made with `python3 $D/pinned_efficient.py plan $D/plan.json`, 2000 simulations per row, seed 442; B reliable on 70 percent of the 32 incremental
 clusters, as in PLAN.md's sizing; that rate is an assumption, not a measurement):
 
 | Part | Sessions expected / maximum | USD expected / maximum |
@@ -76,11 +87,29 @@ Not measured: B's cost and behaviour on either model; Opus on the other 38 clust
 issues; a human answering pre-flight questions. Isolation was re-checked on 2.1.335 for both models on 2026-12-08: the repository CLAUDE.md is not loaded
 under the harness flags (NONE, in a neutral folder and inside the repository) and is loaded under default flags (FOUND, the positive control).
 
-Smoke run, 2026-12-08, `efficient_run.py smoke` (Sonnet, 2.1.335, dev cases d01 and d04, control and A, one trial, scratch
-state `smoke-sonnet`, not scored): 4 rows, 0.47 USD, no invalid row, every transcript names the pinned version and model.
-d01 (incremental): control fail, A fail on the stamp and copy checks but right on base quality. d04 (unchanged): control fail,
-A pass. The rows convert to efficient.py rows (`control`, `0`). Total spent on pilot sessions: 4.51 USD (dev rows 3.66,
-isolation 0.38, smoke 0.47).
+Smoke runs, 2026-12-08, `efficient_run.py smoke` (Sonnet, 2.1.335, control and A, one trial, scratch state folders, not
+scored). First, dev cases d01 and d04: 4 rows, 0.47 USD. Then, through the chunked path with the cap, version check, version
+and model on every row and the updater off, dev case d02: 2 rows, 0.21 USD, none invalid, each row names 2.1.335 and
+`claude-sonnet-5-5`; control fail, A fail on the stamp and copy checks and right on base quality. The rows convert to
+efficient.py rows (`control`, `0`). Total spent on pilot sessions: 4.72 USD (dev rows 3.66, isolation 0.38, smokes 0.68).
+
+## Two-model decision (manager, 2026-12-08, under the owner's 2026-12-08 model rule)
+
+The skill runs on both models, so both are measured, and the claim is decided as follows:
+
+- Sonnet decides the claim.
+- An Opus REGRESSION blocks, whether from a gate or from the interval, and the text on main is then revised.
+- An Opus IMPROVEMENT extends the claim to Opus on its 12 clusters.
+- An Opus INCONCLUSIVE means the claim excludes Opus: it is reported as "not measured at this power".
+
+Simulated Opus outcomes (`simulate_opus.py`, 3000 simulations per scenario, 12 clusters, control on all, gates passed by both
+arms; unmeasured B rates, so these are assumptions): if B is reliable on 70 percent of incremental clusters, IMPROVEMENT 0.153,
+INCONCLUSIVE "skill not visible" 0.779 (the control-versus-A gap is not above the margin on 4 unchanged clusters),
+"interval straddles the margin" 0.053, "quality floor or critical case" 0.012. If B is no better than A: "skill not visible"
+0.793, "quality floor" 0.204. If B is worse than A by the margin (-0.10 overall): REGRESSION from the interval 0.000 of 3000;
+"skill not visible" 0.789; if B fails every unchanged cluster A passes (-0.32): REGRESSION 0.000, "skill not visible" 0.771.
+So at this size an Opus REGRESSION can come only from a gate (deterministic: a gate A passes and B fails), never from the
+interval, and Opus INCONCLUSIVE is the likely result.
 
 Scored-run command (nothing below has been run):
 
@@ -90,13 +119,14 @@ S=~/.agent-state/skills/benchmark-skill/pilot-442
 C=~/.local/share/claude/versions/2.1.335
 python3 $D/freeze.py --check
 for t in selftest.py selftest_score.py selftest_fence.py selftest_efficient.py; do python3 $D/$t || exit 1; done
+python3 $D/simulate_opus.py 3000
 for s in dev test gate; do python3 $D/selftest.py --splits $s || exit 1; done
 for m in sonnet:claude-sonnet-5-5 opus:claude-opus-5-5; do
     CLAUDE_BIN=$PWD/$D/claude_model.sh PILOT442_REAL_CLAUDE=$C PILOT442_MODEL=${m#*:} \
         python3 $D/verify_isolation.py $S/isolation-final-${m%%:*} || exit 1
 done
-python3 $D/efficient_run.py run --model sonnet --state $S/final-sonnet --claude $C
-python3 $D/efficient_run.py run --model opus --state $S/final-opus --claude $C
+python3 $D/efficient_run.py run --model sonnet --state $S/final-sonnet --claude $C || exit $?
+python3 $D/efficient_run.py run --model opus --state $S/final-opus --claude $C || exit $?
 python3 $D/efficient_run.py report --model sonnet --state $S/final-sonnet
 python3 $D/efficient_run.py report --model opus --state $S/final-opus
 ```

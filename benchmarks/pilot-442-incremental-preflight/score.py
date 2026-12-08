@@ -12,8 +12,7 @@ import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
-_spec = importlib.util.spec_from_file_location("benchmark_skill_score", REPO / "benchmark-skill" / "scripts" / "score.py")
+_spec = importlib.util.spec_from_file_location("benchmark_skill_score", HERE / "pinned_score.py")
 _method = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_method)
 paired_interval = _method.paired_interval
