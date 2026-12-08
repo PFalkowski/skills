@@ -3,6 +3,10 @@
 
   python3 make_spec.py spec --out experiment.json [--per-stratum sweep-handwritten=40 ...]
   python3 make_spec.py opus --spec experiment.json --out experiment-opus.json
+
+The two experiment files of rung 2 are rebuilt by:
+  python3 make_spec.py spec --out experiment-sonnet.json --per-stratum sweep-handwritten=24 handoff-long=24 no-loss=9 keep=20 --control-fraction 1.0
+  python3 make_spec.py opus --spec experiment-sonnet.json --out experiment-opus.json --control-fraction 1.0 --fraction 0.35
   python3 make_spec.py rows --results <state>/look1/results.jsonl <state>/look2/results.jsonl --out rows.jsonl
 
 Strata: sweep-handwritten and handoff-long are the two kinds where the old text leaves room; no-loss holds the
@@ -12,9 +16,11 @@ The mix is the share of each stratum among the 200 frozen test clusters.
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 SEED = 20261208
 EDITS = ["e1", "e2", "e3", "e4"]
 GENERATORS = {"e4": ["e1", "e2", "e3"]}
@@ -80,6 +86,8 @@ def main():
         result = json.loads(Path(args.spec).read_text(encoding="utf-8"))
         result.update(looks=[1.0], arms_per_case=2, gate_trials=1, subsample={"fraction": args.fraction, "seed": SEED},
                       control_fraction=args.control_fraction)
+        import efficient_pinned
+        result["decision"]["min_clusters"] = len(efficient_pinned.schedule(result)["cases"])
     else:
         Path(args.out).write_text("".join(json.dumps(r) + "\n" for r in rows(args.results)), encoding="utf-8")
         return

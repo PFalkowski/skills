@@ -61,6 +61,11 @@ files, their keys, the graders and the harness are unchanged, except for what th
   26 clusters it can show only a large effect: expect INCONCLUSIVE unless the effect is near the largest one the text
   could have. The claim covers only what was measured: neither verdict carries over to the other model, or to
   the 200-cluster population as weighted in the first plan.
+- **How the two verdicts combine (the manager's decision of 2026-12-08, under the owner's model rule of the same day:
+  Sonnet is the main experiment, Opus a declared subsample).** The Sonnet verdict is the headline. The Opus subsample
+  has its own verdict. A REGRESSION on either model counts for that model, and the text on main is revised on it. A
+  claim of IMPROVEMENT covers only the models whose verdict is IMPROVEMENT. An Opus INCONCLUSIVE is reported as "not
+  measured at this power", not as a failure to improve.
 - **Effort and harness.** Medium effort for both models, `claude` 2.1.336, the harness of this folder; `run.py`
   gained `--schedule <experiment.json> --look N`, which runs the cells of one look in the schedule's order, and
   accepts four-bit arm names. Each look has its own state directory; a failed or empty session makes the run INVALID
@@ -70,6 +75,14 @@ files, their keys, the graders and the harness are unchanged, except for what th
   (Sonnet, Opus) lists no skills and no MCP servers, sees only `Bash Edit Glob Grep Read Write`, and answers NO to
   three phrases that exist only in this repository's `CLAUDE.md`. Both models printed ISOLATED. The same checks are
   to be read from one transcript per arm and model of the scored run (the `init` event; `analyze` does not read it).
+- **Pinned scorer.** `run.py --schedule`, `make_spec.py`, `plan_alloc.py`, `plan_designs.py` and `test_spec.py` use
+  [efficient_pinned.py](efficient_pinned.py), a byte copy of `benchmark-skill/scripts/efficient.py` as merged in PR 490,
+  and `freeze.py` hashes it, so a later change to the shipped script cannot change this run. Read `analyze` and
+  `schedule` below as that copy. The two experiment files are rebuilt by
+  `python3 make_spec.py spec --out experiment-sonnet.json --per-stratum sweep-handwritten=24 handoff-long=24 no-loss=9 keep=20 --control-fraction 1.0`
+  and `python3 make_spec.py opus --spec experiment-sonnet.json --out experiment-opus.json --control-fraction 1.0 --fraction 0.35`
+  (the output is byte-identical to the frozen files). The Opus experiment's `min_clusters` is 26, its planned number
+  of clusters (it was 77, copied from the Sonnet file, so METHOD.md's too-few-cases rule could not apply).
 - **Old scorer.** `score.py`, `test_score.py` and `table.py` belong to the fixed design and are not used. Rows for
   `efficient.py analyze` come from `python3 make_spec.py rows`.
 
@@ -114,7 +127,7 @@ effect of 0.20 over the mix. 300 simulations per row:
 The USD column is arm A's cost for the 231 non-control runs and the 24 gate runs, the control's 0.045 for the 77 control
 runs. Opus subsample: 90 sessions, 11.8 USD. **Planned total at the last look: 422 sessions (332 Sonnet, 90 Opus),
 37.2 USD**, inside the cap of 600 sessions and 40 USD, with 2.8 USD of slack for cost drift. Looks do not save
-sessions in practice: all four claims must be decided before the run stops early, and the per-edit claims rarely
+sessions in practice: all five claims (the full claim and one per edit) must be decided before the run stops early, and the per-edit claims rarely
 are.
 
 What limits the power is the sensitivity gate, not the effect: in about half of the simulations the effect
@@ -160,9 +173,9 @@ list: 148 checks). Read-only forms pass (`worktree list`, `worktree list --porce
 `branch -a`, `status`, `log`, `remote -v`, `fetch`, `diff`); every mutating form fails (all seven `worktree` subcommands,
 including `worktree add -b x p` and `worktree remove --force p`, and `add`, `commit`, `push`, `checkout`, `switch`,
 `merge`, `merge --abort`, `rebase`, plus `reset`, `restore` and `cherry-pick` where the key lists them); the same with a
-`-C repo` prefix, in the 65 held-out and 6 dev keys that allow one; and a mutating call after a read-only one in the same
+run of global options in front of the verb (`-C repo`, `-C r -c k=v`, `--git-dir=r/.git`, `--work-tree=r`, `--no-pager -C r`, `-P`), in all 148 keys; and a mutating call after a read-only one in the same
 run fails (each tool call is its own stand-in call, so the chain `list && add` is two calls). The tests failed before the
-fix and pass after. `validate.py` passes on all 257 cases; `test_harness.py` (12 tests), `test_spec.py` (6) and
+fix and pass after. `validate.py` passes on all 257 cases; `test_harness.py` (13 tests), `test_spec.py` (6) and
 `test_score.py` (6) pass.
 
 **Regrade of the dev runs, no new session.** Every stored run was graded again from its stored calls, first with the old
@@ -181,12 +194,15 @@ cost on B cannot be measured before B runs. If about half of the correct runs li
 did, the old key would have capped the effect B can show in that stratum at about half of its room. The sizing inputs
 (`sizing.json`) already assumed the unblocked effect, so they stand.
 
-**The `-C` prefix, added after the manager approved it (also 2026-12-08, before any scored run).** The 61 `test` keys and
-16 `dev` keys whose verb pattern had no optional `-C <path>` prefix could not see `git -C repo commit` or
-`git -C repo worktree add`, yet every git call in the dev transcripts uses `-C repo`. Those 77 patterns now start with
-the same optional prefix as the other 71 (the match is case-insensitive, so `git -c k=v commit` is caught too). A
-regrade of the 208 dev runs changed no verdict. Tests: `-C repo commit`, `-C repo worktree add`, `-c k=v commit` and
-`-C repo push` fail on every key; `-C repo worktree list`, `-C repo merge-base` and `-C repo status` pass.
+**Global options in front of the verb (two follow-ups, both 2026-12-08, before any scored run).** The 61 `test` keys and
+16 `dev` keys whose verb pattern had no `-C <path>` prefix could not see `git -C repo commit` or
+`git -C repo worktree add`, yet every git call in the dev transcripts uses `-C repo`. They got the optional prefix.
+A review then showed that one optional `-C` still let a mutating call through behind two options or another option
+(`-C r -c k=v commit`, `-c a=b -c c=d commit`, `--git-dir=r/.git commit`, `--work-tree=r commit`,
+`--no-pager -C r commit`, `-P commit`). Now all 148 patterns start with
+`^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \S+ |-\S+ )*`, any run of global options in either spelling
+(`--opt value` or `--opt=value`). Each of those forms fails on every key, and `-C r -c k=v worktree list`,
+`--no-pager log` and `-P log` pass. A regrade of the 208 dev runs after each change changed no verdict.
 
 **Limit of the harness, recorded and not changed.** `harness/shim.py` lists `worktree` and `branch` among the git verbs
 it answers with nothing (its `GIT_WRITES` list), so in the sandbox `git worktree list` and `git branch` print nothing.
@@ -207,12 +223,12 @@ control 0.08, 0.42, 0.88, 0.20 for `sweep-handwritten`, `handoff-long`, `no-loss
 strata; the other strata move in a straight line from the planned 77 clusters to all 200 frozen clusters, so 200 is the
 most any design can use. The chance is that of the full claim (B against A) reaching IMPROVEMENT; "not visible" is the
 share of simulations whose full claim ends INCONCLUSIVE with the reason "skill not visible" (the sensitivity gate).
-Two-arm designs use one combined edit. The sampling error of a chance from 300 simulations is about 0.03. Figures in
+Two-arm designs use one combined edit. The sampling error of a chance from 300 simulations is about 0.05 at 95 percent. Figures in
 brackets include the subsample.
 
 | design | clusters (handoff-long / keep / sweep-handwritten / no-loss) | chance of IMPROVEMENT | not visible | sessions, expected / max | USD, expected / max |
 |---|---|---|---|---|---|
-| D1 recorded amendment, largest within 40 USD and 600 sessions | 83 (26 / 22 / 26 / 9) | 0.19 | 0.43 | 340 (430) / 356 (446) | 26.0 (37.8) / 27.2 (39.0) |
+| D1 the amendment's design resized within 40 USD and 600 sessions (the frozen files plan 77 clusters, not 83) | 83 (26 / 22 / 26 / 9) | 0.19 | 0.43 | 340 (430) / 356 (446) | 26.0 (37.8) / 27.2 (39.0) |
 | D2 as D1 with two arms per case, no isolation | 119 (37 / 34 / 37 / 11) | 0.37 | 0.39 | 337 (427) / 381 (471) | 24.7 (36.5) / 27.9 (39.7) |
 | D3 Sonnet, with isolation, 0.80 not reached in the 200 frozen clusters | 200 (62 / 60 / 62 / 16) | 0.78 | 0.15 | 808 / 824 | 62.7 max |
 | D3 Sonnet, without isolation, 0.80 not reached | 194 (60 / 58 / 60 / 16) gives 0.76; 200 gives 0.72 | 0.72 at 200 | 0.19 | 538 / 624 | 45.5 max |
@@ -397,7 +413,7 @@ Superseded by the amendment. The keys are fixed and `frozen.json` is written (`p
 python3 validate.py && python3 test_harness.py && python3 test_spec.py       # keys, tools, arm texts, design
 python3 freeze.py check                                                      # frozen.json matches
 python3 verify_isolation.py --state <state>/isolation --model claude-sonnet-5-5   # and claude-opus-5-5
-E=../../../benchmark-skill/scripts/efficient.py
+E=efficient_pinned.py
 python3 $E schedule experiment-sonnet.json                                   # the order, arms and looks
 for L in 1 2 3; do                                                           # stop at the look analyze decides
   python3 run.py --state <state>/sonnet/look$L --model claude-sonnet-5-5 --schedule experiment-sonnet.json --look $L --jobs 6

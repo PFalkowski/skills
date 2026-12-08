@@ -16,8 +16,8 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "benchmark-skill" / "scripts"))
-import efficient as eff
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import efficient_pinned as eff
 
 FOUR = {"edits": ["e1", "e2", "e3", "e4"], "generators": {"e4": ["e1", "e2", "e3"]}}
 ONE = {"edits": ["e"], "generators": {}}

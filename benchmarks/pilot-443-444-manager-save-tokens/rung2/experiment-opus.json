@@ -346,7 +346,7 @@
  "decision": {
   "margin": 0.1,
   "alpha": 0.05,
-  "min_clusters": 77,
+  "min_clusters": 26,
   "quality_floor": 0.5,
   "ceiling_rate": 0.9,
   "futility": 0.05,

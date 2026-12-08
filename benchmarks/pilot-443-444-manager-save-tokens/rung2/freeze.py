@@ -3,7 +3,7 @@
 
   python3 freeze.py write    # after the last edit, before the first scored run
   python3 freeze.py check    # run.py calls this for any run that includes the test or gate split
-Frozen: arms.json, plan.json, edits.py, make_spec.py, plan_alloc.py, plan_designs.py, sizing.json, sizing-designs.json, experiment-*.json, verify_isolation.py, PREAMBLE.md, AUTHORING.md, compact.txt, grade.py, run.py, score.py,
+Frozen: arms.json, plan.json, edits.py, make_spec.py, plan_alloc.py, plan_designs.py, efficient_pinned.py, sizing.json, sizing-designs.json, experiment-*.json, verify_isolation.py, PREAMBLE.md, AUTHORING.md, compact.txt, grade.py, run.py, score.py,
 validate.py, harness/*, cases/{test,gate}/*, examples/{test,gate}.json, pool-test.json, pool-gate.json, sizes.json, sizes-gate.json.
 """
 import hashlib
@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FILES = ["arms.json", "plan.json", "PREAMBLE.md", "AUTHORING.md", "compact.txt", "grade.py", "run.py", "score.py", "validate.py",
          "pool-test.json", "pool-gate.json", "sizes.json", "sizes-gate.json", "examples/test.json", "examples/gate.json",
-         "edits.py", "make_spec.py", "plan_alloc.py", "plan_designs.py", "sizing.json", "sizing-designs.json", "experiment-sonnet.json", "experiment-opus.json", "verify_isolation.py"]
+         "edits.py", "make_spec.py", "plan_alloc.py", "plan_designs.py", "efficient_pinned.py", "sizing.json", "sizing-designs.json", "experiment-sonnet.json", "experiment-opus.json", "verify_isolation.py"]
 GLOBS = ["harness/*", "cases/test/*.json", "cases/gate/*.json"]
 
 

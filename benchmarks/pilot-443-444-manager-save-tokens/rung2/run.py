@@ -203,8 +203,8 @@ def run_one(task, state, model, effort, arms):
 
 def scheduled_tasks(cases, experiment, look):
     """The (case, arm, trial) cells of one look of the efficient design, in the order efficient.py schedule prints."""
-    sys.path.insert(0, str(REPO / "benchmark-skill" / "scripts"))
-    import efficient
+    sys.path.insert(0, str(HERE))
+    import efficient_pinned as efficient
     sched = efficient.schedule(json.loads(Path(experiment).read_text(encoding="utf-8")))
     ends = sched["looks"]
     if look is None or not 1 <= look <= len(ends):

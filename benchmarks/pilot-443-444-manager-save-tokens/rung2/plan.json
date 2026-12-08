@@ -71,6 +71,6 @@
    "outcome": "one run's pass rate averaged over the mix",
    "last_allowed_suite": true
   },
-  "open_blocker": "README.md \u00a7 Open blocker: the git check of the held-out keys fails read-only worktree list; frozen.json is not rewritten until the owner decides"
+  "key_fix": "README.md \u00a7 Key fix of 2026-12-08: the git check of the held-out keys failed the read-only worktree list and hid the verb behind global options; fixed before any scored run"
  }
 }

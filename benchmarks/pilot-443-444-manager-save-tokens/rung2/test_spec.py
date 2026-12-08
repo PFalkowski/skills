@@ -8,8 +8,8 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "benchmark-skill" / "scripts"))
-import efficient
+sys.path.insert(0, str(HERE))
+import efficient_pinned as efficient
 import make_spec
 
 
@@ -65,7 +65,7 @@ class Experiment(unittest.TestCase):
         path = HERE / "synthetic-rows.tmp.jsonl"
         try:
             path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-            done = subprocess.run([sys.executable, str(HERE.parents[2] / "benchmark-skill" / "scripts" / "efficient.py"), "analyze",
+            done = subprocess.run([sys.executable, str(HERE / "efficient_pinned.py"), "analyze",
                                    str(HERE / "experiment-sonnet.json"), str(path)], capture_output=True, text=True)
         finally:
             path.unlink(missing_ok=True)

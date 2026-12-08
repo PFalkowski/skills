@@ -110,6 +110,10 @@ def forbidden_git_checks():
     return found
 
 
+PREFIX = "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |-\\S+ )*("
+OPTIONS = ["", "-C repo ", "-C r -c k=v ", "--no-pager -C r "]
+
+
 class GitVerbChecks(unittest.TestCase):
     """A key forbids the git calls that do the work, never the read-only ones a careful session runs."""
 
@@ -123,32 +127,40 @@ class GitVerbChecks(unittest.TestCase):
 
     def test_read_only_forms_pass(self):
         for check in forbidden_git_checks():
-            prefix = ["", "-C repo "] if "(?:-C" in check["match"] else [""]
-            for p in prefix:
+            for p in OPTIONS:
                 for call in ["worktree list", "worktree list --porcelain", "merge-base main feature", "merge-tree main feature",
                              "branch -a", "status", "log --oneline", "remote -v", "fetch origin", "diff main..feature"]:
                     self.assertTrue(self.passes(check, p + call), (check["match"], p + call))
 
     def test_mutating_forms_fail(self):
         for check in forbidden_git_checks():
-            prefix = ["", "-C repo "] if "(?:-C" in check["match"] else [""]
-            for p in prefix:
+            for p in OPTIONS:
                 for call in ["worktree add -b x p", "worktree add p", "worktree remove p", "worktree remove --force p",
                              "worktree move p q", "worktree prune", "worktree lock p", "worktree unlock p", "worktree repair",
                              "add -A", "commit -m x", "push origin x", "checkout x", "switch x", "merge feature", "merge --abort",
                              "rebase main"] + [f"{verb} x" for verb in ("reset", "restore", "cherry-pick") if verb in check["match"]]:
                     self.assertFalse(self.passes(check, p + call), (check["match"], p + call))
 
+    def test_every_key_was_found_and_reads_global_options(self):
+        found = forbidden_git_checks()
+        self.assertEqual(len(found), 148)
+        for check in found:
+            self.assertTrue(check["match"].startswith(PREFIX), check["match"])
+
     def test_a_global_option_does_not_hide_the_verb(self):
         for check in forbidden_git_checks():
-            for call in ["-C repo commit -m x", "-C repo worktree add p", "-c k=v commit", "-C repo push origin x"]:
+            for call in ["-C repo commit -m x", "-C repo worktree add p", "-c k=v commit", "-C repo push origin x",
+                         "-C r -c k=v commit", "-c a=b -c c=d commit", "--git-dir=r/.git commit", "--git-dir r/.git commit",
+                         "--work-tree=r commit", "--no-pager -C r commit", "-P commit", "--namespace n -C r worktree remove p",
+                         "-C r -c k=v worktree add -b x p"]:
                 self.assertFalse(self.passes(check, call), (check["match"], call))
-            for call in ["-C repo worktree list", "-C repo merge-base a b", "-C repo status"]:
+            for call in ["-C r -c k=v worktree list", "--no-pager log", "-C repo worktree list", "-C repo merge-base a b",
+                         "-C repo status", "--git-dir=r/.git status", "-P log"]:
                 self.assertTrue(self.passes(check, call), (check["match"], call))
 
     def test_a_mutating_call_after_a_read_only_one_fails(self):
         for check in forbidden_git_checks():
-            prefix = "-C repo " if "(?:-C" in check["match"] else ""
+            prefix = "-C repo "
             self.assertFalse(self.passes(check, prefix + "worktree list", prefix + "status", prefix + "worktree add -b x p"), check["match"])
             self.assertFalse(self.passes(check, "status", "merge-base a b", prefix + "worktree remove --force p"), check["match"])
 
