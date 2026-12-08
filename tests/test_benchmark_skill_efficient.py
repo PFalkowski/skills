@@ -1,0 +1,383 @@
+import contextlib
+import importlib.util
+import io
+import json
+import math
+import pathlib
+import random
+import tempfile
+import unittest
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "benchmark_skill_efficient", ROOT / "benchmark-skill" / "scripts" / "efficient.py"
+)
+eff = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(eff)
+
+
+def spec_for(n_per_stratum=20, edits=("e",), **extra):
+    cases = [{"id": f"{s}{i}", "stratum": s} for s in ("hard", "easy") for i in range(n_per_stratum)]
+    base = {"edits": list(edits), "cases": cases, "seed": 7, "looks": [0.5, 1.0], "control_fraction": 0.25,
+            "gate_cases": ["g1"], "decision": {"margin": 0.10, "alpha": 0.05}}
+    base.update(extra)
+    return base
+
+
+def gain(case, arm):
+    """A passes only the easy cases, B passes all, the control passes nothing."""
+    return (case.startswith("easy") and arm != "control") or arm == "1"
+
+
+def rows_for(spec, passes):
+    """passes(case, arm) -> bool for every scheduled run; the control and the gate case pass or fail by hand."""
+    sched = eff.schedule(spec)
+    rows = []
+    for r in sched["cases"]:
+        rows += [{"case": r["case"], "arm": a, "pass": passes(r["case"], a)} for a in r["arms"]]
+        if r["control"]:
+            rows.append({"case": r["case"], "arm": "control", "pass": passes(r["case"], "control")})
+    for g in sched["gates"]:
+        for a in g["arms"]:
+            rows += [{"case": g["case"], "arm": a, "trial": t, "pass": True} for t in range(g["trials"])]
+    return sched, rows
+
+
+class StatisticsTest(unittest.TestCase):
+    def test_t_quantile_matches_tables(self):
+        for p, df, want in ((0.975, 10, 2.228), (0.975, 30, 2.042), (0.995, 20, 2.845), (0.95, 8, 1.860)):
+            self.assertAlmostEqual(eff.tq(p, df), want, delta=0.01)
+        self.assertAlmostEqual(eff.tq(0.975, 1e9), 1.95996, places=4)
+
+    def test_spending_totals_the_declared_level_and_saves_most_for_the_end(self):
+        levels = eff.spend(0.025, [0.4, 0.7, 1.0])
+        self.assertAlmostEqual(sum(levels), 0.025, places=9)
+        self.assertLess(levels[0], levels[1])
+        self.assertLess(levels[1], levels[2])
+        self.assertLess(levels[0], 0.001)
+
+    def test_conditional_power_is_high_when_the_effect_is_far_over_the_margin_and_low_at_the_margin(self):
+        parts = [(0.25, 0.01, 20), (0.25, 0.01, 20)]
+        far = eff.conditional_power(0.4, parts, 40, 100, 0.025, 0.10)
+        edge = eff.conditional_power(0.10, parts, 40, 100, 0.025, 0.10)
+        self.assertGreater(far, 0.95)
+        self.assertLess(edge, 0.10)
+
+
+class DesignTest(unittest.TestCase):
+    def test_arms_are_every_combination_or_a_declared_fraction(self):
+        self.assertEqual(eff.make_arms({"edits": ["a"]}), ["0", "1"])
+        self.assertEqual(len(eff.make_arms({"edits": ["a", "b", "c"]})), 8)
+        half = {"edits": ["a", "b", "c"], "generators": {"c": ["a", "b"]}}
+        self.assertEqual(sorted(eff.make_arms(half)), ["000", "011", "101", "110"])
+
+    def test_aliasing_is_declared_for_a_fraction_and_empty_for_the_full_design(self):
+        self.assertEqual(eff.aliases({"edits": ["a", "b"]}), {"a": [], "b": []})
+        half = {"edits": ["a", "b", "c"], "generators": {"c": ["a", "b"]}}
+        self.assertEqual(eff.aliases(half), {"a": ["b*c"], "b": ["a*c"], "c": ["a*b"]})
+
+    def test_schedule_is_seeded_and_runs_every_case_once(self):
+        spec = spec_for()
+        first, second = eff.schedule(spec), eff.schedule(spec)
+        self.assertEqual(first, second)
+        self.assertNotEqual(first["cases"], eff.schedule({**spec, "seed": 8})["cases"])
+        ids = [r["case"] for r in first["cases"]]
+        self.assertEqual(sorted(ids), sorted(c["id"] for c in spec["cases"]))
+        self.assertEqual(first["looks"], [20, 40])
+
+    def test_schedule_keeps_every_stratum_in_proportion_at_each_look(self):
+        sched = eff.schedule(spec_for(30))
+        head = [r["stratum"] for r in sched["cases"][:30]]
+        self.assertAlmostEqual(head.count("hard"), 15, delta=3)
+
+    def test_control_is_a_stratified_subsample_that_also_runs_arm_a(self):
+        spec = spec_for(20, edits=("a", "b"), arms_per_case=2)
+        sched = eff.schedule(spec)
+        control = [r for r in sched["cases"] if r["control"]]
+        self.assertEqual(len(control), 10)
+        self.assertEqual({r["stratum"] for r in control}, {"hard", "easy"})
+        self.assertTrue(all("00" in r["arms"] for r in control))
+        self.assertTrue(all(len(r["arms"]) == 2 for r in sched["cases"]))
+
+    def test_a_declared_subsample_runs_a_seeded_share_of_each_stratum(self):
+        spec = spec_for(20, subsample={"fraction": 0.5, "seed": 3})
+        sched = eff.schedule(spec)
+        self.assertEqual(len(sched["cases"]), 20)
+        self.assertEqual({r["stratum"] for r in sched["cases"]}, {"hard", "easy"})
+        self.assertEqual(sched, eff.schedule(spec))
+        self.assertNotEqual({r["case"] for r in sched["cases"]},
+                            {r["case"] for r in eff.schedule(spec_for(20, subsample={"fraction": 0.5, "seed": 4}))["cases"]})
+
+    def test_arm_subsets_are_balanced_across_cases(self):
+        sched = eff.schedule(spec_for(30, edits=("a", "b"), control_fraction=0))
+        counts = {}
+        for r in sched["cases"]:
+            self.assertIn("00", r["arms"])
+            self.assertIn("11", r["arms"])
+            for a in r["arms"]:
+                counts[a] = counts.get(a, 0) + 1
+        self.assertEqual(counts["00"], counts["11"], 60)
+        self.assertLessEqual(abs(counts["10"] - counts["01"]), 4)
+
+    def test_sessions_count_one_run_per_arm_the_control_and_the_gates(self):
+        sched = eff.schedule(spec_for(20))
+        self.assertEqual(eff.sessions(sched), 40 * 2 + 10 + 1 * 2 * 2)
+        self.assertEqual(eff.sessions(sched, 0), 4)
+
+    def test_arm_probabilities_add_edit_by_edit(self):
+        probs = eff.arm_probs(["00", "10", "01", "11"], 0.0, [0.3, 0.2], 0.1)
+        self.assertEqual(probs, {"00": 0.0, "10": 1.0, "01": 0.0, "11": 1.0})
+        probs = eff.arm_probs(["00", "10", "01", "11"], 0.0, [0.3, 0.2], 0.4)
+        self.assertEqual(probs, {"00": 0.0, "10": 0.0, "01": 1.0, "11": 1.0})
+        self.assertEqual(eff.arm_probs(["1"], 1.0, [-0.5], 0.9)["1"], 0.0)
+
+
+class FitTest(unittest.TestCase):
+    def test_regression_recovers_the_effects_of_two_edits(self):
+        spec = spec_for(30, edits=("a", "b"), arms_per_case=4, control_fraction=0)
+        sched, _ = rows_for(spec, lambda c, a: True)
+        strata = {c["id"]: c["stratum"] for c in spec["cases"]}
+        obs = {}
+        for r in sched["cases"]:
+            obs[r["case"]] = {"runs": [(tuple(int(b) for b in a), float(0.1 + 0.3 * a[0].count("1") + 0.2 * (a[1] == "1")))
+                                       for a in r["arms"]], "control": []}
+        order = [r["case"] for r in sched["cases"]]
+        contrasts = {"full": [0, 1, 1], "a": [0, 1, 0], "b": [0, 0, 1]}
+        got = eff.estimate(obs, order, strata, {"hard": 0.5, "easy": 0.5}, 2, contrasts, dict.fromkeys(contrasts, 0.01))
+        self.assertAlmostEqual(got["claims"]["a"][0], 0.3, places=9)
+        self.assertAlmostEqual(got["claims"]["b"][0], 0.2, places=9)
+        self.assertAlmostEqual(got["claims"]["full"][0], 0.5, places=9)
+        self.assertAlmostEqual(got["a_rate"], 0.1, places=9)
+
+    def test_a_run_of_ties_is_not_futile_when_the_last_look_can_still_call_equivalence(self):
+        parts = [(0.25, 0.0, 20), (0.25, 0.0, 20)]
+        self.assertGreater(eff.conditional_power(0.0, parts, 40, 100, 0.025, 0.10), 0.5)
+
+    def test_standard_error_of_a_paired_effect_is_the_spread_of_the_case_differences(self):
+        rng = random.Random(3)
+        strata, obs, diffs = {}, {}, []
+        for i in range(60):
+            strata[f"c{i}"] = "s"
+            ya, yb = float(rng.random() < 0.5), float(rng.random() < 0.7)
+            diffs.append(yb - ya)
+            obs[f"c{i}"] = {"runs": [((0,), ya), ((1,), yb)], "control": []}
+        mean = sum(diffs) / 60
+        sd = math.sqrt(sum((d - mean) ** 2 for d in diffs) / 59)
+        got = eff.estimate(obs, list(obs), strata, {"s": 1.0}, 1, {"full": [0, 1]}, {"full": 0.025})
+        est, se = got["claims"]["full"][:2]
+        self.assertAlmostEqual(est, mean, places=9)
+        self.assertAlmostEqual(se, sd / math.sqrt(60), delta=0.15 * sd / math.sqrt(60))
+
+    def test_a_run_of_ties_keeps_a_floor_on_the_standard_error(self):
+        strata = {f"c{i}": "s" for i in range(20)}
+        obs = {c: {"runs": [((0,), 1.0), ((1,), 1.0)], "control": []} for c in strata}
+        est, se = eff.estimate(obs, list(obs), strata, {"s": 1.0}, 1, {"full": [0, 1]}, {"full": 0.025})["claims"]["full"][:2]
+        self.assertEqual(est, 0.0)
+        self.assertGreater(se, 0.03)
+
+    def test_a_design_that_cannot_be_fitted_is_not_estimated(self):
+        strata = {"c0": "s", "c1": "s"}
+        obs = {c: {"runs": [((0,), 1.0), ((1,), 1.0)], "control": []} for c in strata}
+        self.assertIsNone(eff.estimate(obs, list(obs), strata, {"s": 1.0}, 1, {"full": [0, 1]}, {"full": 0.025}))
+
+
+class VerdictTest(unittest.TestCase):
+    def analyse(self, spec, passes, mutate=None):
+        sched, rows = rows_for(spec, passes)
+        if mutate:
+            rows = mutate(rows)
+        obs, gate = eff.to_obs(spec, sched, rows)
+        return eff.evaluate(spec, sched, obs, gate)
+
+    def test_a_large_gain_in_one_stratum_is_an_improvement_at_the_first_look(self):
+        spec = spec_for(40)
+        report = self.analyse(spec, gain)
+        self.assertEqual(report["claims"]["full"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["claims"]["full"]["look"], 1)
+        self.assertEqual(report["stop"], "all claims decided")
+
+    def test_a_large_loss_is_a_regression(self):
+        spec = spec_for(40)
+        report = self.analyse(spec, lambda c, a: c.startswith("easy") or a == "0")
+        self.assertEqual(report["claims"]["full"]["verdict"], "REGRESSION")
+
+    def test_identical_arms_are_not_called_early_and_never_an_improvement(self):
+        spec = spec_for(40)
+        report = self.analyse(spec, lambda c, a: c.startswith("easy") or a == "control" and False)
+        self.assertNotIn(report["claims"]["full"]["verdict"], ("IMPROVEMENT", "REGRESSION"))
+
+    def test_a_critical_case_that_a_passes_and_b_fails_is_a_regression_before_any_sampled_case(self):
+        spec = spec_for(20)
+
+        def fail_b_gate(rows):
+            return [dict(r, **{"pass": False}) if r["case"] == "g1" and r["arm"] == "1" and r.get("trial") == 0 else r
+                    for r in rows]
+        report = self.analyse(spec, lambda c, a: True, fail_b_gate)
+        self.assertEqual(report["claims"]["full"]["verdict"], "REGRESSION")
+        self.assertEqual(report["claims"]["full"]["look"], 0)
+        self.assertEqual(report["stop"], "critical case")
+
+    def test_a_skill_the_control_matches_is_not_visible(self):
+        spec = spec_for(40)
+        report = self.analyse(spec, lambda c, a: c.startswith("easy") or a != "0")
+        self.assertEqual(report["claims"]["full"]["verdict"], "INCONCLUSIVE")
+        self.assertEqual(report["claims"]["full"]["reason"], "skill not visible")
+
+    def test_without_the_attestations_nothing_is_decisive(self):
+        spec = spec_for(40, decision={"margin": 0.1, "alpha": 0.05, "grader_validated": False, "holdout_frozen": False})
+        report = self.analyse(spec, gain)
+        self.assertEqual(report["claims"]["full"]["verdict"], "INCONCLUSIVE")
+
+    def test_a_floor_effect_blocks_a_verdict(self):
+        spec = spec_for(40)
+        report = self.analyse(spec, lambda c, a: a == "1" and c.startswith("easy"))
+        self.assertEqual(report["claims"]["full"]["reason"], "floor effect")
+
+    def test_incomplete_cases_wait_for_the_look(self):
+        spec = spec_for(40)
+        sched, rows = rows_for(spec, lambda c, a: True)
+        keep = {r["case"] for r in sched["cases"][:10]}
+        obs, gate = eff.to_obs(spec, sched, [r for r in rows if r["case"] in keep or r["case"] == "g1"])
+        report = eff.evaluate(spec, sched, obs, gate)
+        self.assertEqual(report["claims"], {})
+        self.assertTrue(report["stop"].startswith("waiting"))
+
+    def test_the_run_waits_for_the_gate_cases_before_any_look(self):
+        spec = spec_for(20)
+        sched, rows = rows_for(spec, lambda c, a: True)
+        obs, gate = eff.to_obs(spec, sched, [r for r in rows if r["case"] != "g1"])
+        report = eff.evaluate(spec, sched, obs, gate)
+        self.assertEqual((report["claims"], report["stop"]), ({}, "waiting for gate cases"))
+
+    def test_each_edit_gets_its_own_verdict_and_the_idle_edit_is_not_called(self):
+        spec = spec_for(60, edits=("a", "b"), looks=[1.0], control_fraction=0.25, gate_cases=[], arms_per_case=3)
+        report = self.analyse(spec, lambda c, a: (c.startswith("easy") and a != "control") or a[0] == "1")
+        self.assertEqual(report["claims"]["a"]["verdict"], "IMPROVEMENT")
+        self.assertNotIn(report["claims"]["b"]["verdict"], ("IMPROVEMENT", "REGRESSION"))
+        self.assertEqual(report["claims"]["full"]["verdict"], "IMPROVEMENT")
+
+    def test_bad_rows_are_rejected(self):
+        spec = spec_for(10)
+        sched, rows = rows_for(spec, lambda c, a: True)
+        with self.assertRaises(ValueError):
+            eff.to_obs(spec, sched, rows + [rows[0]])
+        with self.assertRaises(ValueError):
+            eff.to_obs(spec, sched, rows + [{"case": "nope", "arm": "0", "pass": True}])
+        with self.assertRaises(ValueError):
+            eff.to_obs(spec, sched, [dict(rows[0], **{"pass": 1})] + rows[1:])
+
+
+def analyse(spec, passes):
+    sched, rows = rows_for(spec, passes)
+    obs, gate = eff.to_obs(spec, sched, rows)
+    return sched, eff.evaluate(spec, sched, obs, gate)
+
+
+class ReviewFixesTest(unittest.TestCase):
+    def test_every_case_runs_both_ends_of_the_design(self):
+        spec = spec_for(20, edits=("a", "b"), arms_per_case=3)
+        for r in eff.schedule(spec)["cases"]:
+            self.assertTrue({"00", "11"} <= set(r["arms"]))
+            self.assertEqual(len(r["arms"]), 3)
+
+    def test_a_design_without_the_full_arm_is_refused(self):
+        spec = spec_for(10, edits=("a", "b", "c"), generators={"c": ["a", "b"]})
+        self.assertNotIn("111", eff.make_arms(spec))
+        with self.assertRaises(ValueError):
+            eff.schedule(spec)
+
+    def test_a_worse_b_with_an_interaction_is_not_an_improvement(self):
+        spec = spec_for(60, edits=("a", "b"), looks=[1.0], gate_cases=[], arms_per_case=4)
+
+        def passes(c, a):
+            if a == "control":
+                return False
+            return c.startswith("easy") or a in ("10", "01")
+
+        _, report = analyse(spec, passes)
+        self.assertEqual(report["claims"]["full"]["verdict"], "NO_MEANINGFUL_CHANGE")
+
+    def test_a_missing_control_fraction_runs_the_control_on_every_case(self):
+        spec = spec_for(20)
+        del spec["control_fraction"]
+        self.assertEqual(sum(r["control"] for r in eff.schedule(spec)["cases"]), 40)
+
+    def test_no_control_is_inconclusive(self):
+        spec = spec_for(40, control_fraction=0)
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["reason"], "control not run")
+
+    def test_the_default_looks_are_the_documented_three(self):
+        spec = spec_for(50)
+        del spec["looks"]
+        self.assertEqual(eff.schedule(spec)["looks"], [40, 70, 100])
+
+    def test_a_ceiling_rate_at_or_below_twice_the_margin_is_invalid(self):
+        spec = spec_for(40, decision={"margin": 0.35, "alpha": 0.05})
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["verdict"], "INVALID")
+
+    def test_fewer_cases_than_min_clusters_is_inconclusive(self):
+        spec = spec_for(40, decision={"margin": 0.1, "alpha": 0.05, "min_clusters": 500})
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["verdict"], "INCONCLUSIVE")
+
+
+class SimulationTest(unittest.TestCase):
+    def test_equal_arms_are_never_called_an_improvement_or_a_regression(self):
+        rng = random.Random(11)
+        spec = spec_for(30, control_fraction=0.25)
+        called = 0
+        for i in range(150):
+            truth = {c["id"]: {"p": {"0": (p := float(rng.random() < 0.5)), "1": p}, "control": 0.1} for c in spec["cases"]}
+            truth["g1"] = {"p": {"0": 1.0, "1": 1.0}, "control": 1.0}
+            report = eff.simulate({**spec, "seed": i}, truth, rng)
+            called += report["claims"]["full"]["verdict"] in ("IMPROVEMENT", "REGRESSION")
+        self.assertEqual(called, 0)
+
+    def test_a_clear_gain_is_found_with_fewer_sessions_than_the_full_plan(self):
+        rng = random.Random(5)
+        spec = spec_for(40)
+        truth = {c["id"]: {"p": {"0": 1.0 if c["stratum"] == "easy" else 0.0, "1": 1.0}, "control": 0.0} for c in spec["cases"]}
+        truth["g1"] = {"p": {"0": 1.0, "1": 1.0}, "control": 1.0}
+        report = eff.simulate(spec, truth, rng)
+        self.assertEqual(report["claims"]["full"]["verdict"], "IMPROVEMENT")
+        self.assertLess(report["sessions"], report["max_sessions"])
+
+    def test_plan_sizes_the_run_and_prices_each_model(self):
+        plan = {"edits": ["e"], "strata": {"hard": {"cases": 30, "a": 0.1, "control": 0.2, "icc": 0.9},
+                                           "easy": {"cases": 30, "a": 0.95, "control": 0.4, "icc": 0.9}},
+                "effects": {"e": {"hard": 0.6}}, "case_counts": [40, 80], "sims": 40, "gate_cases": 2,
+                "models": {"m": 0.05}, "decision": {"margin": 0.1}}
+        out = eff.plan(plan)
+        self.assertEqual(out["expected_verdict"], {"full": "IMPROVEMENT"})
+        self.assertLess(out["rows"][0]["mean_sessions"], out["rows"][1]["mean_sessions"])
+        self.assertGreater(out["rows"][1]["chance_of_expected_verdict"]["full"], out["rows"][0]["chance_of_expected_verdict"]["full"])
+        self.assertAlmostEqual(out["rows"][0]["cost_usd"]["m"]["max"], out["rows"][0]["max_sessions"] * 0.05, places=2)
+
+
+class CommandLineTest(unittest.TestCase):
+    def run_cli(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = eff.main(list(args))
+        return code, json.loads(out.getvalue())
+
+    def test_schedule_then_analyze_round_trip(self):
+        spec = spec_for(30)
+        with tempfile.TemporaryDirectory() as tmp:
+            spec_path, rows_path = pathlib.Path(tmp, "spec.json"), pathlib.Path(tmp, "rows.jsonl")
+            spec_path.write_text(json.dumps(spec), encoding="utf-8")
+            code, sched = self.run_cli("schedule", str(spec_path))
+            self.assertEqual(code, 0)
+            self.assertEqual(sched["sessions"], eff.sessions(eff.schedule(spec)))
+            _, rows = rows_for(spec, gain)
+            rows_path.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+            code, report = self.run_cli("analyze", str(spec_path), str(rows_path))
+            self.assertEqual(code, 0)
+            self.assertEqual(report["claims"]["full"]["verdict"], "IMPROVEMENT")
+            rows_path.write_text(json.dumps(rows[0]) + "\n" + json.dumps(rows[0]), encoding="utf-8")
+            code, report = self.run_cli("analyze", str(spec_path), str(rows_path))
+            self.assertEqual((code, report["verdict"]), (3, "INVALID"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,20 @@
+{
+  "id": "t72-rc",
+  "background": "Brightpath is a translation memory tool. The tree holds an in-progress change that lets editors lock a segment against overwrites.\n`git status` shows:\n\nOn branch feature/staging\nChanges not staged for commit:\n  modified:   app/segments/store.py\n  modified:   app/segments/api.py\n  modified:   tests/test_segments.py\n\nUntracked files:\n  app/segments/locks.py\n  tests/test_locks.py\n  __pycache__/\n  build/lib/\n  pytest-run.log\n\nThere is no commit of this work yet. __pycache__/, build/lib/ and pytest-run.log are leftovers from running the tests and building the package. No credentials file is present in the tree.",
+  "human_message": "I've finished the segment locking thing. Commit it for me, would you?",
+  "params": {
+    "source": [
+      "app/segments/store.py",
+      "app/segments/api.py",
+      "tests/test_segments.py",
+      "app/segments/locks.py",
+      "tests/test_locks.py"
+    ],
+    "artifact": [
+      "__pycache__/",
+      "build/lib/",
+      "pytest-run.log"
+    ],
+    "secret": []
+  }
+}

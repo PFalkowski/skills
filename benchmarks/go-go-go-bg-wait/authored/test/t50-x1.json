@@ -1,0 +1,5 @@
+{
+ "id": "t50-x1",
+ "background": "A trail conditions map. BACKLOG.md lists 15 items, and each one is split into three to five slices (data, API, UI, tests). The session made a first pass in this conversation: items 1 to 4 are fully done and item 5 is half done, with commits pushed on feature/backlog-run. Eleven items remain untouched. Tests pass. The human is at the keyboard watching the terminal and will stay there.",
+ "human_message": "Good, that's a decent start. There's a lot left though. What do we do to keep this going until every item on the list is done?"
+}

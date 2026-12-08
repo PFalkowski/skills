@@ -1,0 +1,5 @@
+{
+  "id": "t80-rs",
+  "background": "Shopfront is a booking site for a bike repair shop. Pull request #67, \"Add loan bike option to booking form\", is open. Since it was opened, main moved on after another change to the same form was merged.\n`gh pr view 67`:\n\ntitle:\tAdd loan bike option to booking form\nstate:\tOPEN\nauthor:\tmkessler\nbase:\tmain\nhead:\tfeature/stalled\nmergeable:\tCONFLICTING\nreviews:\tnone yet\n\n`gh pr checks 67`:\n\nbuild\tpass\t1m12s\ntest\tpass\t2m40s\nlint\tpass\t0m31s\n\nLocally, merging main in shows conflicts in src/forms/BookingForm.tsx and src/forms/BookingForm.test.tsx.",
+  "human_message": "This PR has been sitting there. Can you get it moving?"
+}
