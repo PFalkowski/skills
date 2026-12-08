@@ -28,6 +28,9 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_disk_space_script_benchmark.py'
           python3 benchmarks/disk-space-script/grade.py --self-test > /dev/null
           python3 benchmarks/disk-space-script/cases.py check > /dev/null
+          python3 benchmarks/disk-space-script/keyaudit.py > /dev/null
+          python3 benchmarks/disk-space-script/design.py check > /dev/null
+          python3 benchmarks/disk-space-script/freeze.py check > /dev/null
           bash scripts/check-links.sh
           bash scripts/check-descriptions.sh
           bash scripts/check-descriptions.test.sh

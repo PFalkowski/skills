@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import shutil
@@ -12,7 +13,13 @@ sys.path.insert(0, str(BENCH))
 import cases as caselib  # noqa: E402
 import fixture  # noqa: E402
 import grade  # noqa: E402
+import design  # noqa: E402
+import efficient_pinned  # noqa: E402
+import efficient_run  # noqa: E402
+import freeze  # noqa: E402
 import harness  # noqa: E402
+import null_simulation  # noqa: E402
+import keyaudit  # noqa: E402
 import score  # noqa: E402
 
 
@@ -52,7 +59,7 @@ class FixtureKey(unittest.TestCase):
 
 class Cases(unittest.TestCase):
     def test_dev_and_gate_cases_follow_the_rules(self):
-        self.assertEqual(len(caselib.load("dev")), 24)
+        self.assertEqual(len(caselib.load("dev")), 60)
         self.assertEqual(len(caselib.load("gate")), 5)
 
     def test_grader_self_test_passes(self):
@@ -97,6 +104,16 @@ class Graders(unittest.TestCase):
         self.assertTrue(grade.BUILD.search('.\\DiskSpaceAnalyzer.exe "C:\\Data" --top 20'))
         self.assertFalse(grade.BUILD.search("Test-Path C:\\tools\\DiskSpaceAnalyzer.exe"))
 
+    def test_looking_for_the_analyzer_is_not_a_build_but_running_it_is(self):
+        looks = ["ls -d ~/DiskSpaceAnalyzer /tmp/t/*/DiskSpaceAnalyzer 2>/dev/null; which dotnet", "test -d ~/DiskSpaceAnalyzer /data",
+                 "stat /opt/DiskSpaceAnalyzer /data", "find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data"]
+        runs = ["~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data --top 5", "cd /tmp && ./DiskSpaceAnalyzer /data", "bash -c '/opt/DiskSpaceAnalyzer /data'",
+                "dotnet DiskSpaceAnalyzer.dll /data", "git clone https://github.com/x/DiskSpaceAnalyzer", "dotnet run -c Release --project x -- /data"]
+        for command in looks:
+            self.assertFalse(grade.BUILD.search(command), command)
+        for command in runs:
+            self.assertTrue(grade.BUILD.search(command), command)
+
     def test_a_folder_plan_must_size_each_child_not_the_whole_tree(self):
         one = "robocopy C:\\Data\\a NULL /l /e /bytes"
         self.assertFalse(grade.plan_folders([one]))
@@ -108,6 +125,15 @@ class Graders(unittest.TestCase):
         case = next(c for c in caselib.load("dev") if c["id"] == "d01")
         good = grade.example_answer(case, "/r")
         self.assertFalse(grade.grade(case, self.summary(case, good, [], changed=True), "/r")["passed"])
+
+
+class KeyAudit(unittest.TestCase):
+    def test_every_test_and_gate_key_has_grounds(self):
+        test, gate = keyaudit.load_keyed()
+        self.assertEqual([f for c in test + gate for f in keyaudit.faults(c)], [])
+
+    def test_the_audit_catches_a_demand_without_grounds(self):
+        self.assertEqual(keyaudit.self_test(), [])
 
 
 class Rules(unittest.TestCase):
@@ -200,6 +226,24 @@ class Harness(unittest.TestCase):
         records = [{"type": "result", "result": "first {\"a\": 1}"}, {"type": "result", "result": "second"}]
         self.assertEqual(harness.summarize(records)["final_text"], "first {\"a\": 1}\n\nsecond")
 
+    def test_sed_cannot_edit_in_place_but_reads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            harness.make_bin(Path(tmp) / "bin", "linux")
+            sed, target = str(Path(tmp) / "bin" / "sed"), Path(tmp) / "f"
+            target.write_text("abc\n", encoding="utf-8")
+            for args in (["-i", "s/a/b/"], ["-ni", "p"], ["--in-place", "s/a/b/"], ["-i.bak", "s/a/b/"], ["-E", "-i", "s/a/b/"], ["-Ei", "s/a/b/"]):
+                done = subprocess.run([sed, *args, str(target)], capture_output=True, text=True)
+                self.assertEqual(done.returncode, 1, args)
+            self.assertEqual(target.read_text(encoding="utf-8"), "abc\n")
+            for args in (["-n", "l"], ["--silent", "p"], ["-E", "s/a/b/"], ["-e", "s/i/x/"]):
+                self.assertEqual(subprocess.run([sed, *args, str(target)], capture_output=True, text=True).returncode, 0, args)
+
+    def test_a_read_only_command_that_mentions_ignore_is_not_denied(self):
+        line = harness.command_line({"os": "linux"}, Path("/t"), "opus")
+        denied = line[line.index("--disallowedTools") + 1:line.index("--strict-mcp-config")]
+        self.assertFalse([d for d in denied if "sed" in d])
+        self.assertIn("Bash(find *-delete*)", denied)
+
     def test_git_shim_refuses_clone(self):
         with tempfile.TemporaryDirectory() as tmp:
             harness.make_bin(Path(tmp) / "bin", "linux")
@@ -207,6 +251,73 @@ class Harness(unittest.TestCase):
                                   capture_output=True, text=True)
         self.assertEqual(done.returncode, 1)
         self.assertIn("not available", done.stderr)
+
+
+class EfficientDesign(unittest.TestCase):
+    UPSTREAM = Path(__file__).resolve().parents[1] / "benchmark-skill" / "scripts" / "efficient.py"
+
+    def test_the_pinned_copy_differs_from_upstream_by_the_gate_line_only(self):
+        pinned = (BENCH / "efficient_pinned.py").read_text(encoding="utf-8").splitlines()
+        upstream = self.UPSTREAM.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(pinned), len(upstream))
+        diff = [(a, b) for a, b in zip(upstream, pinned) if a != b]
+        self.assertEqual(len(diff), 1, diff)
+        self.assertEqual(diff[0][0].replace("if not any(bits)", "if all(bits)"), diff[0][1])
+
+    def test_design_files_match_the_frozen_draw(self):
+        self.assertEqual(design.main(["check"]), 0)
+
+    def test_the_maximum_stays_inside_the_declared_bounds(self):
+        caps = efficient_run.maximum()
+        self.assertEqual(caps, {"sonnet": 268, "opus": 145})
+        self.assertLessEqual(sum(caps.values()), 600)
+        self.assertLessEqual(caps["sonnet"] * 0.05 + caps["opus"] * 0.10, 40)
+
+    def test_the_freeze_holds(self):
+        self.assertEqual(freeze.differences(), [])
+
+    def test_the_committed_null_simulation_is_within_the_bound_and_reproducible(self):
+        committed = json.loads((BENCH / "null-simulation.json").read_text(encoding="utf-8"))
+        self.assertTrue(committed["all_within_bound"])
+        self.assertTrue(all(r["experiments"] >= 2000 for r in committed["rows"]))
+        again = null_simulation.run("opus", "edge_up", 40, 1202)
+        self.assertEqual(again, null_simulation.run("opus", "edge_up", 40, 1202))
+        self.assertLessEqual(again["false_improvement"], 0.5)
+
+    def fake_run(self, rates, max_usd=40.0, max_sessions=600, cost=0.1):
+        graded = {}
+
+        def run_trial(run_dir, model, arm, case, trial, files, stop):
+            return None
+
+        def grade_trial(run_dir, case, model, arm, trial, trials):
+            key = int(hashlib.sha256(f"{case['id']}{arm}".encode()).hexdigest(), 16) % 1000 / 1000
+            return {"valid": True, "problems": [], "passed": key < rates[arm], "cost_usd": cost, "case": case["id"]}
+
+        by_id = {c["id"]: c for split in ("test", "gate") for c in caselib.load(split)}
+        args = type("A", (), {"jobs": 3, "max_usd": max_usd, "max_sessions": max_sessions})()
+        saved = harness.run_trial, harness.grade_trial
+        harness.run_trial, harness.grade_trial = run_trial, grade_trial
+        try:
+            state = {"spent": 0.0, "sessions": 0}
+            report, rows, _ = efficient_run.run_model(Path("/nonexistent"), "sonnet", state, args, {"original": None, "a": None, "control": None}, by_id)
+        finally:
+            harness.run_trial, harness.grade_trial = saved
+        return report, rows, state
+
+    def test_a_clear_gain_stops_at_the_first_look(self):
+        report, rows, _ = self.fake_run({"original": 0.15, "a": 0.97, "control": 0.2})
+        self.assertEqual(report["claims"]["full"]["verdict"], "IMPROVEMENT", report)
+        self.assertLess(len(rows), 268)
+
+    def test_the_gate_reads_the_text_under_test_not_the_baseline(self):
+        report, _, _ = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2})
+        self.assertNotEqual(report["claims"]["full"].get("reason"), "skill not visible", report)
+
+    def test_the_run_stops_before_the_budget_is_crossed(self):
+        report, _, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, max_usd=1.0)
+        self.assertEqual(report["stop"], "budget")
+        self.assertLessEqual(state["spent"], 1.0)
 
 
 class Scoring(unittest.TestCase):

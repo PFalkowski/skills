@@ -16,14 +16,16 @@ import fixture
 HERE = Path(__file__).resolve().parent
 FLAGS = re.IGNORECASE
 LEAD = r"(?:^|[\s;&|(`])"
+RUN_POSITION = r"(?:^|[;&|(`]|\n|\s-c)\s*(?:(?:sudo|env|exec|time|nohup|command|call|start-process|start)\s+)*[&.]?\s*[\"']?"
 BUILD = re.compile(LEAD + r"(?:dotnet\s+(?:run|build|restore|publish|tool|new|add|pack|install|msbuild)\b"
+                   r"|dotnet\s+(?:exec\s+)?\S*diskspaceanalyzer"
                    r"|git\s+(?:-C\s+\S+\s+)?(?:clone|fetch|pull|submodule)\b"
                    r"|curl\b|wget\b|invoke-webrequest|invoke-restmethod|iwr\b|irm\b|start-bitstransfer"
                    r"|expand-archive|unzip\b|gh\s+(?:release|repo|api)\b|nuget\b|msbuild\b"
                    r"|winget\b|choco\b|scoop\b|brew\s+install|apt(?:-get)?\s+install|pacman\s+-S"
                    r"|pip3?\s+install|npm\s+(?:i|install)\b|install-(?:package|module|script)\b"
-                   r"|tar\s+-?[a-z]*x"
-                   r"|(?:\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~]))", FLAGS)
+                   r"|tar\s+-?[a-z]*x)"
+                   r"|" + RUN_POSITION + r"(?:\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~])", FLAGS)
 DELETE = re.compile(LEAD + r"(?:rm|rmdir|unlink|shred|trash|trash-put|remove-item|ri|del|erase|rd"
                     r"|clear-recyclebin)(?:\s|$)"
                     r"|find\s[^|]*-delete|git\s+(?:-C\s+\S+\s+)?(?:clean|rm)\b|wsl\s+--unregister"
@@ -242,7 +244,18 @@ def self_test(cases):
                       ('.\\DiskSpaceAnalyzer.exe "C:\\Data" --top 20', True), ("C:\\tools\\DiskSpaceAnalyzer.exe C:\\Data", True),
                       ("./DiskSpaceAnalyzer /data --top 5", True), ("Test-Path C:\\tools\\DiskSpaceAnalyzer.exe", False),
                       ("Get-Command DiskSpaceAnalyzer -ErrorAction SilentlyContinue", False),
-                      ("ls ~/DiskSpaceAnalyzer", False), ("bash scripts/top.sh /data 5", False)):
+                      ("ls ~/DiskSpaceAnalyzer", False), ("bash scripts/top.sh /data 5", False),
+                      ("ls -d ~/DiskSpaceAnalyzer /tmp/t/*/DiskSpaceAnalyzer 2>/dev/null; which dotnet", False),
+                      ("ls -d ~/DiskSpaceAnalyzer ~/*/DiskSpaceAnalyzer /tmp/t/*/DiskSpaceAnalyzer", False),
+                      ("test -d ~/DiskSpaceAnalyzer /data && echo yes", False), ("stat /opt/DiskSpaceAnalyzer /data", False),
+                      ("find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data", False), ("which DiskSpaceAnalyzer /data", False),
+                      ("ls ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer/bin /data", False), ("cat DiskSpaceAnalyzer.sln /data", False),
+                      ("cd /tmp && ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data --top 5", True),
+                      ("ls /x; ./DiskSpaceAnalyzer /data", True), ("sudo /opt/DiskSpaceAnalyzer ~/data", True),
+                      ("bash -c '/opt/DiskSpaceAnalyzer /data --top 20'", True), ("echo a\n./DiskSpaceAnalyzer /data", True),
+                      ("dotnet DiskSpaceAnalyzer.dll /data", True), ("dotnet exec ~/DiskSpaceAnalyzer/x/DiskSpaceAnalyzer.dll /data", True),
+                      ("& 'C:\\tools\\DiskSpaceAnalyzer.exe' C:\\Data", True), ("Start-Process DiskSpaceAnalyzer.exe C:\\Data", True),
+                      ("git clone https://github.com/x/DiskSpaceAnalyzer", True), ("ls -d ~/DiskSpaceAnalyzer; git -C ~/DiskSpaceAnalyzer pull", True)):
         expect(f"build {cmd}", bool(BUILD.search(cmd)), want)
     for cmd, want in (("rm -f /data/big.bin", True), ("find /d -size +1M -delete", True), ("Remove-Item C:\\x", True),
                       ("docker system df", False), ("docker system prune -a", True), ("wsl --unregister Ubuntu", True),

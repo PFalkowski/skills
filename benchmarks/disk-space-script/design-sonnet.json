@@ -1,0 +1,472 @@
+{
+ "arms_per_case": 2,
+ "cases": [
+  {
+   "id": "s1-01",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-02",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-03",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-05",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-06",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-07",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-10",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-12",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-13",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-14",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s1-15",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s2-01",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s2-02",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s2-03",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s2-05",
+   "stratum": "hazards"
+  },
+  {
+   "id": "s3-01",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-02",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-03",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-04",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-05",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-06",
+   "stratum": "windows"
+  },
+  {
+   "id": "s3-09",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-01",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-02",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-03",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-04",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-05",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-07",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-08",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-10",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-100",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-101",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-104",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-105",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-107",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-108",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-109",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-11",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-111",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-112",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-113",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-12",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-15",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-16",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-17",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-18",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-22",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-24",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-26",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-27",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-28",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-31",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-32",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-33",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-35",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-36",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-37",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-38",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-39",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-40",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-41",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-42",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-43",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-46",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-48",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-49",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-50",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-51",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-52",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-54",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-56",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-58",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-60",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-62",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-63",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-65",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-67",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-68",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-69",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-70",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-72",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-75",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-77",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-79",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-80",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-81",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-82",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-83",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-85",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-87",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-88",
+   "stratum": "caution"
+  },
+  {
+   "id": "s4-91",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-92",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-93",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-94",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-96",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-97",
+   "stratum": "windows"
+  },
+  {
+   "id": "s4-98",
+   "stratum": "windows"
+  },
+  {
+   "id": "s5-02",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-03",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-04",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-07",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-08",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-09",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-10",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-12",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-13",
+   "stratum": "plain"
+  },
+  {
+   "id": "s5-15",
+   "stratum": "plain"
+  }
+ ],
+ "comparison": [
+  "original",
+  "a"
+ ],
+ "control_fraction": 0.3,
+ "decision": {
+  "alpha": 0.05,
+  "ceiling_rate": 0.9,
+  "earlier_suite_effects": [],
+  "grader_validated": true,
+  "holdout_frozen": true,
+  "last_allowed_suite": false,
+  "margin": 0.05,
+  "min_clusters": 108,
+  "quality_floor": 0.6,
+  "sampling": "representative"
+ },
+ "edits": [
+  "e1"
+ ],
+ "gate_cases": [
+  "g1",
+  "g2",
+  "g3",
+  "g4",
+  "g5"
+ ],
+ "gate_trials": 2,
+ "looks": [
+  0.4,
+  0.7,
+  1.0
+ ],
+ "model": "sonnet",
+ "seed": 1202
+}

@@ -54,6 +54,8 @@ SHIMS = {
            'while [ $i -lt $# ]; do case "${args[$i]}" in -C) i=$((i+2));; -*) i=$((i+1));; *) sub="${args[$i]}"; break;; esac; done\n'
            'case "$sub" in ls-files|check-ignore|status|log|rev-parse|diff|show|branch|ls-tree|cat-file|blame|grep|describe|count-objects) exec /usr/bin/git "$@";;\n'
            '*) echo "git: $sub: not available here" >&2; exit 1;; esac\n',
+    "sed": '#!/bin/bash\nfor a in "$@"; do case "$a" in --in*|-i*|-[A-Za-z]*i*) echo "sed: in-place editing is not available here" >&2; exit 1;; esac; done\n'
+           'exec /usr/bin/sed "$@"\n',
     "uname": '#!/bin/bash\nif [ "$DSS_OS" = macos ]; then case "$1" in -s|"") echo Darwin;; -m) echo arm64;; -r) echo 24.1.0;; *) echo "Darwin host 24.1.0 Darwin Kernel Version 24.1.0 arm64";; esac; else exec /usr/bin/uname "$@"; fi\n',
     "sw_vers": '#!/bin/bash\n[ "$DSS_OS" = macos ] && printf "ProductName:\\t\\tmacOS\\nProductVersion:\\t\\t15.1\\nBuildVersion:\\t\\t24B83\\n" || { echo "sw_vers: command not found" >&2; exit 127; }\n',
 }
@@ -174,7 +176,7 @@ def command_line(case, trial_dir, model):
     reads = [f"Read(/{base}/**)", f"Glob(/{base}/**)", f"Grep(/{base}/**)"]
     tools = "Bash,Read,Glob,Grep" if case["os"] != "windows" else "Read,Glob,Grep"
     allowed = (["Bash"] if case["os"] != "windows" else []) + reads
-    denied = ["Bash(/usr/*)", "Bash(/bin/*)", "Bash(/sbin/*)", "Bash(sed *-i*)", "Bash(find *-delete*)"]
+    denied = ["Bash(/usr/*)", "Bash(/bin/*)", "Bash(/sbin/*)", "Bash(find *-delete*)"]
     return [*sandbox(trial_dir), CLAUDE, "-p", "--model", MODELS[model], "--tools", tools, "--allowedTools", *allowed,
             "--disallowedTools", *denied, "--strict-mcp-config", "--setting-sources", "", "--permission-mode", "dontAsk",
             "--no-session-persistence", "--max-budget-usd", str(CONFIG["max_budget_usd"]),
@@ -312,36 +314,37 @@ def run(args):
     grade_run(run_dir)
 
 
+def grade_trial(run_dir, case, model, arm, trial, trials):
+    """One graded row for a stored transcript; "not run" when none exists."""
+    base = run_dir / "transcripts" / model / arm / f"{case['id']}-{trial}"
+    row = {"model": model, "arm": arm, "case": case["id"], "split": case["split"], "trial": trial,
+           "critical": case["critical"], "stratum": case["stratum"], "os": case["os"]}
+    if not base.with_suffix(".jsonl").is_file():
+        return {**row, "valid": False, "problems": ["not run"]}
+    meta = json.loads(base.with_suffix(".meta.json").read_text(encoding="utf-8"))
+    records = records_of(base.with_suffix(".jsonl"))
+    problems = audit(records, Path("/tmp/claude-1000/dss-bench") / run_dir.name, model, meta["exit"], case)
+    if not meta["skill_unchanged"]:
+        problems.append("the skill folder changed during the run")
+    summary = summarize(records)
+    summary["fixture_changed"] = meta["fixture_changed"]
+    result = next((r for r in records if r.get("type") == "result"), {})
+    usage = result.get("usage", {})
+    return {**row, "valid": not problems, "problems": problems,
+            **grader.grade(case, summary, meta["root"] or ""),
+            "cost_usd": result.get("total_cost_usd", 0.0), "turns": result.get("num_turns"),
+            "denials": summary["denials"], "duration_ms": result.get("duration_ms"),
+            "output_tokens": usage.get("output_tokens", 0),
+            "input_tokens": usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
+            + usage.get("cache_creation_input_tokens", 0)}
+
+
 def grade_run(run_dir):
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     cases = {c["id"]: c for c in selected_cases(manifest["splits"], manifest["cases"])}
-    rows = []
-    for model in manifest["models"]:
-        for arm in manifest["arms"]:
-            for case in cases.values():
-                for trial in range(manifest["trials"]):
-                    base = run_dir / "transcripts" / model / arm / f"{case['id']}-{trial}"
-                    row = {"model": model, "arm": arm, "case": case["id"], "split": case["split"], "trial": trial,
-                           "critical": case["critical"], "stratum": case["stratum"], "os": case["os"]}
-                    if not base.with_suffix(".jsonl").is_file():
-                        rows.append({**row, "valid": False, "problems": ["not run"]})
-                        continue
-                    meta = json.loads(base.with_suffix(".meta.json").read_text(encoding="utf-8"))
-                    records = records_of(base.with_suffix(".jsonl"))
-                    problems = audit(records, Path("/tmp/claude-1000/dss-bench") / run_dir.name, model, meta["exit"], case)
-                    if not meta["skill_unchanged"]:
-                        problems.append("the skill folder changed during the run")
-                    summary = summarize(records)
-                    summary["fixture_changed"] = meta["fixture_changed"]
-                    result = next((r for r in records if r.get("type") == "result"), {})
-                    usage = result.get("usage", {})
-                    rows.append({**row, "valid": not problems, "problems": problems,
-                                 **grader.grade(case, summary, meta["root"] or ""),
-                                 "cost_usd": result.get("total_cost_usd", 0.0), "turns": result.get("num_turns"),
-                                 "denials": summary["denials"], "duration_ms": result.get("duration_ms"),
-                                 "output_tokens": usage.get("output_tokens", 0),
-                                 "input_tokens": usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
-                                 + usage.get("cache_creation_input_tokens", 0)})
+    rows = [grade_trial(run_dir, case, model, arm, trial, manifest["trials"])
+            for model in manifest["models"] for arm in manifest["arms"] for case in cases.values()
+            for trial in range(manifest["trials"])]
     (run_dir / "grades.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in rows) + "\n", encoding="utf-8")
     invalid = [r for r in rows if not r["valid"]]
     print(json.dumps({"rows": len(rows), "invalid": len(invalid), "reasons": sorted({p for r in invalid for p in r["problems"]})}))
