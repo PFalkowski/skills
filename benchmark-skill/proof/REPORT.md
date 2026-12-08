@@ -10,11 +10,13 @@ Alpha 0.05 (so each direction 0.025), margin 0.10, looks at 0.4, 0.7 and 1.0 of 
 futility 0.05, arms A and B on every case, four gate cases that both arms always pass, one run per case and arm. Cases are drawn from the pass
 rates of the real runs: the stratum mixes, and each case's A rate and control rate, both models pooled.
 
-Two design changes came after full runs, and both are disclosed. The first full run had zero false verdicts but never
+Design changes came after full runs, and all are disclosed. The first full run had zero false verdicts but never
 reached NO_MEANINGFUL_CHANGE: the futility check projected the tied-run variance floor at the first look's tiny level, so every
 null ended in "futility". The projection now uses the last look's level. The second run reached NO_MEANINGFUL_CHANGE on the larger mixes but not on
 the 44-case mix, because the floor was taken per stratum and added in quadrature; it is now taken on the stratified effective number of
-cases. Neither change loosened the false-verdict check, and the results below come from a third run with fresh seeds.
+cases. A third full run used fresh seeds. After review, a fourth change followed: the control now runs on every case, arms A and B on every case,
+and a half fraction of three edits that aliases two of them is refused. The results below are a rerun on the same seed tags as the third run, not fresh seeds, so they
+are not independent of it. No change loosened the false-verdict check.
 
 ## (a) False verdicts
 
@@ -74,9 +76,9 @@ with REGRESSION at look 0, as in the current method.
 
 ## (b) Power
 
-Verdict IMPROVEMENT, 1000 experiments per row. "Current method" is two trials per arm on every case, all arms on every case, a cluster passing only when every
+Verdict IMPROVEMENT, 500 experiments per row. "Current method" is two trials per arm on every case, all arms on every case, a cluster passing only when every
 trial passes, the interval of `score.py`; its session count is 6 per case plus the gates. "New, same cases" runs the same cases once per arm. "New, same
-sessions" gives the new design as many cases as the current method's sessions pay for (at the planned maximum, with no credit for early stops), which needs about 2.7 times the cases to author. The effect is the change in one run's pass rate; the current
+sessions" gives the new design as many cases as the current method's sessions pay for (at the planned maximum, with no credit for early stops), which needs about 2.0 to 2.1 times the cases to author. The effect is the change in one run's pass rate; the current
 method sees it as a change in all-trials-pass, which is a little smaller when cases are not deterministic, as the real ones mostly are.
 
 Margin 0.10 (the margin of the three scored runs). At an effect equal to the margin no design should call IMPROVEMENT.
@@ -118,6 +120,8 @@ Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 | light tier (2 strata, 44 cases) | 0.20 | 0.086 | 0.224 | 140 | 0.550 | 91 | 262 |
 | light tier (2 strata, 44 cases) | 0.25 | 0.296 | 0.300 | 141 | 0.530 | 91 | 256 |
 | light tier (2 strata, 44 cases) | 0.30 | 0.596 | 0.304 | 140 | 0.578 | 91 | 246 |
+
+On the 44-case light-tier mix the new design has less power than the current method at an effect of 0.30 (0.104 against 0.156), and it reaches NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments, against about 68% for the current method. The cause is the verdict's step 7, which compares the lower bound of the skill's advantage over the control with the margin: on this mix the lower bound often falls below it, and the run ends INCONCLUSIVE ("skill not visible"). The current method (`score.py`) and its simulation use the point estimate there. This is a loss of the design on small mixes, not a measured gain; a mix of about 44 cases cannot settle a margin of 0.10 either way with this design.
 
 ## (c) The scored runs on main
 

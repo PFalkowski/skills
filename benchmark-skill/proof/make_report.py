@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
 C = json.loads((HERE / "real_results.json").read_text(encoding="utf-8"))
+MIX_CASES = {"slice": 72, "filing": 78, "tier": 44}
 MIX = {"slice": "slice review (2 strata, 72 cases)", "filing": "filing bar (3 strata, 78 cases)", "tier": "light tier (2 strata, 44 cases)"}
 pct = lambda x, n: f"{100 * x / n:.2f}%"
 
@@ -64,6 +65,10 @@ edge = list(R["boundary"].values())
 idle = [c for claims in R["factorial"].values() for name, c in claims.items()]
 total_null = sum(v["sims"] for v in nulls)
 at = lambda eff, field: max(v[field] for k, v in R["boundary"].items() if k.endswith(f"effect {eff}"))
+power_sims = sorted({x["sims"] for x in R["power"]})
+power_sims_text = str(power_sims[0]) if len(power_sims) == 1 else " to ".join(map(str, (power_sims[0], power_sims[-1])))
+ratios = [x["cases_same_sessions"] / MIX_CASES[x["mix"]] for x in R["power"]]
+ratio_text = f"{min(ratios):.1f}" if f"{min(ratios):.1f}" == f"{max(ratios):.1f}" else f"{min(ratios):.1f} to {max(ratios):.1f}"
 cur = R["current_method_null"]["tier"].get("NO_MEANINGFUL_CHANGE", 0)
 text = f"""# Proof report: efficient design
 
@@ -77,11 +82,13 @@ Alpha 0.05 (so each direction 0.025), margin 0.10, looks at 0.4, 0.7 and 1.0 of 
 futility 0.05, arms A and B on every case, four gate cases that both arms always pass, one run per case and arm. Cases are drawn from the pass
 rates of the real runs: the stratum mixes, and each case's A rate and control rate, both models pooled.
 
-Two design changes came after full runs, and both are disclosed. The first full run had zero false verdicts but never
+Design changes came after full runs, and all are disclosed. The first full run had zero false verdicts but never
 reached NO_MEANINGFUL_CHANGE: the futility check projected the tied-run variance floor at the first look's tiny level, so every
 null ended in "futility". The projection now uses the last look's level. The second run reached NO_MEANINGFUL_CHANGE on the larger mixes but not on
 the 44-case mix, because the floor was taken per stratum and added in quadrature; it is now taken on the stratified effective number of
-cases. Neither change loosened the false-verdict check, and the results below come from a third run with fresh seeds.
+cases. A third full run used fresh seeds. After review, a fourth change followed: the control now runs on every case, arms A and B on every case,
+and a half fraction of three edits that aliases two of them is refused. The results below are a rerun on the same seed tags as the third run, not fresh seeds, so they
+are not independent of it. No change loosened the false-verdict check.
 
 ## (a) False verdicts
 
@@ -103,9 +110,9 @@ with REGRESSION at look 0, as in the current method.
 
 ## (b) Power
 
-Verdict IMPROVEMENT, 1000 experiments per row. "Current method" is two trials per arm on every case, all arms on every case, a cluster passing only when every
+Verdict IMPROVEMENT, {power_sims_text} experiments per row. "Current method" is two trials per arm on every case, all arms on every case, a cluster passing only when every
 trial passes, the interval of `score.py`; its session count is 6 per case plus the gates. "New, same cases" runs the same cases once per arm. "New, same
-sessions" gives the new design as many cases as the current method's sessions pay for (at the planned maximum, with no credit for early stops), which needs about 2.7 times the cases to author. The effect is the change in one run's pass rate; the current
+sessions" gives the new design as many cases as the current method's sessions pay for (at the planned maximum, with no credit for early stops), which needs about {ratio_text} times the cases to author. The effect is the change in one run's pass rate; the current
 method sees it as a change in all-trials-pass, which is a little smaller when cases are not deterministic, as the real ones mostly are.
 
 Margin 0.10 (the margin of the three scored runs). At an effect equal to the margin no design should call IMPROVEMENT.
@@ -114,6 +121,8 @@ Margin 0.10 (the margin of the three scored runs). At an effect equal to the mar
 Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 
 {power_table(0.05)}
+On the 44-case light-tier mix the new design has less power than the current method at an effect of 0.30 ({[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["new_same_cases"]:.3f} against {[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["current"]:.3f}), and it reaches NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments, against about 68% for the current method. The cause is the verdict's step 7, which compares the lower bound of the skill's advantage over the control with the margin: on this mix the lower bound often falls below it, and the run ends INCONCLUSIVE ("skill not visible"). The current method (`score.py`) and its simulation use the point estimate there. This is a loss of the design on small mixes, not a measured gain; a mix of about 44 cases cannot settle a margin of 0.10 either way with this design.
+
 ## (c) The scored runs on main
 
 Re-analysed as if run with the efficient design: seeded case order, one trial drawn at random for each case and arm, the control on every case,
