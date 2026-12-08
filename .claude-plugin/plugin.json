@@ -15,6 +15,7 @@
     "./dead-branch-guard",
     "./desloppify",
     "./disk-space",
+    "./dream",
     "./dump-sessions",
     "./evolve-skill",
     "./fact-check",
