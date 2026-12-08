@@ -4,6 +4,7 @@
   efficient_run.py schedule --model sonnet|opus            the case order, looks and session bounds; no session runs
   efficient_run.py run --model M --state DIR --claude BIN  gates first, then one batch of cases per declared look, stopping
                                                            when every claim is decided, a gate regresses, or the spend cap is near
+  efficient_run.py smoke --model sonnet --state DIR --claude BIN   two development cases, control and A, in a scratch folder
   efficient_run.py report --model M --state DIR            the verdict from the recorded rows, plus the declared saving checks
 
 One state folder per model. A run resumes from the rows already in DIR/results.jsonl.
@@ -29,10 +30,10 @@ _spec.loader.exec_module(efficient)
 
 ARM_BITS = {"control": "control", "a": "0", "b": "1"}
 MODELS = {
-    "sonnet": {"id": "claude-sonnet-5-5", "gate_trials": 2, "subsample": None, "session_budget_usd": "0.6", "assumed_session_max_usd": 0.20,
-               "spend_cap_usd": 20.0},
+    "sonnet": {"id": "claude-sonnet-5-5", "gate_trials": 2, "subsample": None, "session_budget_usd": "0.6", "assumed_session_max_usd": 0.17,
+               "spend_cap_usd": 23.0},
     "opus": {"id": "claude-opus-5-5", "gate_trials": 1, "subsample": {"seed": 442, "fraction": 0.25}, "looks": [1.0],
-             "session_budget_usd": "1.0", "assumed_session_max_usd": 0.45, "spend_cap_usd": 16.0},
+             "session_budget_usd": "1.0", "assumed_session_max_usd": 0.32, "spend_cap_usd": 17.0},
 }
 
 
@@ -76,9 +77,26 @@ def to_rows(results, gates):
     return rows
 
 
-def analyse(spec, sched, results):
+def runtime_problems(state, results, model):
+    """Every row's transcript must name the pinned Claude Code version and the model of this experiment; a change mid-run is INVALID."""
+    pinned = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))["claude_version"]
+    problems, seen = [], set()
+    for r in results:
+        path = Path(state) / "transcripts" / f"{r['case']}__{r['arm']}__{r['trial']}.jsonl"
+        try:
+            init = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+        except (OSError, IndexError, json.JSONDecodeError):
+            problems.append(f"{path.name}: no init event")
+            continue
+        seen.add((init.get("claude_code_version"), init.get("model")))
+        if init.get("claude_code_version") != pinned or init.get("model") != MODELS[model]["id"]:
+            problems.append(f"{path.name}: version {init.get('claude_code_version')} model {init.get('model')}, wanted {pinned} {MODELS[model]['id']}")
+    return problems
+
+
+def analyse(spec, sched, results, extra_problems=()):
     """efficient.py's verdict from the rows, or INVALID for an invalid run, a duplicate cell, or too many permission denials."""
-    problems = [f"{r['case']} {r['arm']} {r['trial']}: {r['invalid']}" for r in results if r["invalid"]]
+    problems = list(extra_problems) + [f"{r['case']} {r['arm']} {r['trial']}: {r['invalid']}" for r in results if r["invalid"]]
     denied = sum(bool(r.get("denials")) for r in results)
     if results and denied / len(results) > 0.15:
         problems.append(f"permission denials in {denied} of {len(results)} runs")
@@ -133,6 +151,9 @@ def harness(state, name, split, cases, arms, trials, env):
 def run(model, state, claude):
     cfg, spec = MODELS[model], experiment(model)
     sched = efficient.schedule(spec)
+    pinned = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))["claude_version"]
+    if Path(claude).name != pinned:
+        sys.exit(f"the binary {claude} is not the pinned version {pinned}")
     state = Path(state).expanduser().resolve()
     state.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "CLAUDE_BIN": str(HERE / "claude_model.sh"), "PILOT442_REAL_CLAUDE": str(claude), "PILOT442_MODEL": cfg["id"],
@@ -153,7 +174,10 @@ def run(model, state, claude):
     if any((g, a, t) not in done for g in gates for a in ("a", "b") for t in range(cfg["gate_trials"])):
         guard(len(gates) * 2 * cfg["gate_trials"])
         harness(state, name, "gate", gates, ["a", "b"], cfg["gate_trials"], env)
-    report = analyse(spec, sched, read_rows(state))
+    def check():
+        return analyse(spec, sched, read_rows(state), runtime_problems(state, read_rows(state), model))
+
+    report = check()
     for i, n_now in enumerate(sched["looks"]):
         if report.get("stop") in ("critical case", "all claims decided", "invalid") or report.get("verdict") == "INVALID":
             break
@@ -166,17 +190,33 @@ def run(model, state, claude):
             harness(state, name, "test", todo_arms, ["a", "b"], 1, env)
         if todo_control:
             harness(state, name, "test", todo_control, ["control"], 1, env)
-        report = analyse(spec, sched, read_rows(state))
+        report = check()
         print(f"look {i + 1} ({n_now} cases): stop={report.get('stop')} spent={spent():.2f} USD", flush=True)
     print(json.dumps(report.get("claims", report), indent=1))
 
 
+def smoke(state, claude, cases):
+    """Two development cases, control and arm A only, one trial, Sonnet, in a scratch state folder; no gate, test or arm B session."""
+    cfg = MODELS["sonnet"]
+    state = Path(state).expanduser().resolve()
+    env = {**os.environ, "CLAUDE_BIN": str(HERE / "claude_model.sh"), "PILOT442_REAL_CLAUDE": str(claude), "PILOT442_MODEL": cfg["id"],
+           "PILOT442_SESSION_BUDGET_USD": cfg["session_budget_usd"]}
+    harness(state, "smoke-sonnet", "dev", cases, ["control", "a"], 1, env)
+    results = read_rows(state)
+    problems = runtime_problems(state, results, "sonnet")
+    print(json.dumps({"rows": [{"case": r["case"], "arm": r["arm"], "passed": r["passed"], "passed_base": r["passed_base"], "invalid": r["invalid"],
+                                "cost_usd": r["cost_usd"], "tokens": r["tokens"]} for r in results], "spent_usd": round(sum(r["cost_usd"] or 0 for r in results), 3),
+                      "runtime_problems": problems, "efficient_rows": to_rows(results, set())}, indent=1))
+    return 1 if problems or any(r["invalid"] for r in results) else 0
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["schedule", "run", "report"])
+    parser.add_argument("command", choices=["schedule", "run", "report", "smoke"])
     parser.add_argument("--model", required=True, choices=sorted(MODELS))
     parser.add_argument("--state", type=Path)
     parser.add_argument("--claude", type=Path, help="the Claude Code binary to run subjects with")
+    parser.add_argument("--smoke-cases", nargs="+", default=["d01", "d04"], help="development cases for the smoke command")
     options = parser.parse_args()
     spec = experiment(options.model)
     sched = efficient.schedule(spec)
@@ -186,11 +226,13 @@ def main():
         return 0
     if not options.state:
         parser.error("--state is required")
+    if options.command == "smoke":
+        return smoke(options.state, options.claude, options.smoke_cases)
     if options.command == "run":
         run(options.model, options.state, options.claude or Path.home() / ".local/share/claude/versions" / json.loads((HERE / "arms.json").read_text())["claude_version"])
         return 0
     results = read_rows(options.state)
-    report = analyse(spec, sched, results)
+    report = analyse(spec, sched, results, runtime_problems(options.state, results, options.model))
     if report.get("verdict") != "INVALID":
         report["extras"] = extras(spec, sched, results, report)
     report["runs"] = len(results)

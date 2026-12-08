@@ -177,3 +177,15 @@ losing a fraction q of the 14 others): p=0.7: 0.86 (q=0.03), 0.63 (q=0.10); p=0.
 Needed: 40 test clusters if B passes at least 0.7 of incremental clusters (0.86 power); 50 for 0.75 power at p=0.7, q=0.10.
 Frozen now: 40 test and 6 gate clusters. Full run: 46 clusters x 2 trials x 3 arms = 276 sessions. Pilot means per session: control
 122,672 tokens at 0.23 USD, A 205,867 at 0.34 USD; B assumed equal to A: about 49 million tokens and 83 USD, about 2 hours at 3 jobs.
+
+## Amendment 2026-12-08: test set enlarged from 40 to 50 clusters (before any scored run)
+
+After the pilot sizing above showed 40 clusters reach about 0.75 chance of the expected verdict against the 0.80 target, an
+author who had read no skill text and no run output (only this plan and AUTHORING.md) added test clusters `t41` to `t50`: 6
+incremental and 4 unchanged-behaviour, in the declared family shares (a quarter of each family, rounded by largest remainder:
+sparse 2; blocker cleared, closed since, flips, over the list limit, no prior, prior too old, prior of another repository and
+user asks full read 1 each). Seeds follow the rule 2000 plus the case number. No arm B session has run and no held-out output
+has been seen. The quota is now 50 clusters (sparse 9, nothing changed 2, comment only 2, blocker cleared 5, closed since 4,
+flips 4, over the list limit 3, two backlog copies 2, every issue touched 1, no prior 5, prior too old 4, prior of another
+repository 3, backlog file 2, user asks full read 4; 32 incremental, 18 unchanged behaviour). The minimum of 30 clusters, the
+margin and every other threshold are unchanged. How the scored run is executed is set in README.md.

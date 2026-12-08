@@ -48,17 +48,21 @@ def verdict(model="sonnet", **kw):
     return spec, sched, report
 
 
-def run_loop(cap=None):
+def run_loop(cap=None, version=None):
     """Drive er.run with a harness that writes scripted rows instead of starting sessions; returns (rows written, exit code)."""
     _, _, everything = rows("sonnet")
     real_harness, real_cap = er.harness, er.MODELS["sonnet"]["spend_cap_usd"]
     arm_of = {"a": "a", "b": "b", "control": "control"}
 
     def fake(state, name, split, cases, arms, trials, env):
+        pinned = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))["claude_version"]
+        (Path(state) / "transcripts").mkdir(exist_ok=True)
         with (Path(state) / "results.jsonl").open("a", encoding="utf-8") as handle:
             for r in everything:
                 if r["case"] in cases and arm_of[r["arm"]] in arms and r["trial"] < trials:
                     handle.write(json.dumps(r) + "\n")
+                    init = {"type": "system", "claude_code_version": version or pinned, "model": "claude-sonnet-5-5"}
+                    (Path(state) / "transcripts" / f"{r['case']}__{r['arm']}__{r['trial']}.jsonl").write_text(json.dumps(init) + "\n", encoding="utf-8")
 
     er.harness = fake
     if cap is not None:
@@ -67,7 +71,7 @@ def run_loop(cap=None):
     try:
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
             try:
-                er.run("sonnet", tmp, "/nonexistent")
+                er.run("sonnet", tmp, "/x/" + json.loads((HERE / "arms.json").read_text(encoding="utf-8"))["claude_version"])
             except SystemExit as stop:
                 code = stop.code
             return len(er.read_rows(tmp)), code
@@ -84,9 +88,9 @@ def main():
             failures.append(name)
 
     spec, sched, report = verdict()
-    check("sonnet schedule has 40 cases, 6 gates, looks at 24, 32 and 40 cases", len(sched["cases"]) == 40 and len(sched["gates"]) == 6 and sched["looks"] == [24, 32, 40])
-    check("sonnet worst case is 144 sessions", er.efficient.sessions(sched) == 144)
-    check("an incremental stamp and copy win is IMPROVEMENT at the first look", report["claims"]["full"]["verdict"] == "IMPROVEMENT" and report["cases_used"] == 24)
+    check("sonnet schedule has 50 cases, 6 gates, looks at 30, 40 and 50 cases", len(sched["cases"]) == 50 and len(sched["gates"]) == 6 and sched["looks"] == [30, 40, 50])
+    check("sonnet worst case is 174 sessions", er.efficient.sessions(sched) == 174)
+    check("an incremental stamp and copy win is IMPROVEMENT at the first look", report["claims"]["full"]["verdict"] == "IMPROVEMENT" and report["cases_used"] == 30)
     check("the saving is met when B reads few bodies", report["extras"]["saving"]["met"] and report["extras"]["base_quality"]["non_inferior"])
     check("no downgrade is recorded", "downgraded_from" not in report["extras"])
     _, _, over = verdict(b_reads_all=True)
@@ -97,14 +101,15 @@ def main():
     check("an invalid run is INVALID", er.analyse(spec, sched, results)["verdict"] == "INVALID")
     check("a duplicate row is INVALID", er.analyse(spec, sched, results[:5] + results[:1])["verdict"] == "INVALID")
     opus_spec, opus_sched, _ = rows("opus")
-    check("opus subsample is 10 clusters (6 incremental, 4 unchanged), 6 gates once per arm, 42 sessions",
-          len(opus_sched["cases"]) == 10 and sorted(r["stratum"] for r in opus_sched["cases"]).count("incremental") == 6
-          and er.efficient.sessions(opus_sched) == 42)
+    check("opus subsample is 12 clusters (8 incremental, 4 unchanged), 6 gates once per arm, 48 sessions",
+          len(opus_sched["cases"]) == 12 and sorted(r["stratum"] for r in opus_sched["cases"]).count("incremental") == 8
+          and er.efficient.sessions(opus_sched) == 48)
     opus = er.analyse(opus_spec, opus_sched, rows("opus")[2])
     opus = er.analyse(opus_spec, opus_sched, rows("opus")[2])
-    check("opus is analysed at one look on its 10 clusters", opus["cases_used"] == 10 and opus["claims"]["full"]["verdict"] == "IMPROVEMENT")
-    check("the run loop stops after the first look and runs 96 scripted sessions", run_loop() == (96, None))
+    check("opus is analysed at one look on its 12 clusters", opus["cases_used"] == 12 and opus["claims"]["full"]["verdict"] == "IMPROVEMENT")
+    check("the run loop stops after the first look and runs 114 scripted sessions", run_loop() == (114, None))
     check("the run loop stops before a batch that would pass the spend cap", run_loop(cap=6.0) == (24, 4))
+    check("a Claude Code version other than the pin stops the run after the first batch", run_loop(version="2.1.999") == (24, None))
     print(f"{len(failures)} failures")
     return 1 if failures else 0
 

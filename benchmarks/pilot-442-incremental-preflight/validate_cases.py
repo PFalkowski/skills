@@ -12,9 +12,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import fixturegen  # noqa: E402
 
-QUOTA = {"sparse": 7, "nothing_changed": 2, "comment_only": 2, "blocker_cleared": 4, "closed_since": 3, "flips": 3,
-         "over_limit": 2, "two_copies": 2, "churn_all": 1, "no_prior": 4, "prior_too_old": 3, "other_repo_prior": 2,
-         "backlog_file": 2, "user_full_read": 3}
+QUOTA = {"sparse": 9, "nothing_changed": 2, "comment_only": 2, "blocker_cleared": 5, "closed_since": 4, "flips": 4,
+         "over_limit": 3, "two_copies": 2, "churn_all": 1, "no_prior": 5, "prior_too_old": 4, "other_repo_prior": 3,
+         "backlog_file": 2, "user_full_read": 4}
 ALLOWED = set(fixturegen.SPEC_DEFAULTS) | {"id", "cluster", "split", "critical", "family", "expect", "seed"}
 MODE_OF_FAMILY = {"no_prior": "full", "prior_too_old": "full", "other_repo_prior": "full", "backlog_file": "file", "user_full_read": "full"}
 
@@ -64,8 +64,8 @@ def main(split):
         for family in families:
             if family not in QUOTA:
                 problems.append(("quota", f"unknown family {family}"))
-        if len(paths) != 40:
-            problems.append(("quota", f"{len(paths)} files, wanted 40"))
+        if len(paths) != 50:
+            problems.append(("quota", f"{len(paths)} files, wanted 50"))
     print(f"{len(paths)} files in {split}; {len(problems)} problems")
     for problem in problems:
         print(*problem)
