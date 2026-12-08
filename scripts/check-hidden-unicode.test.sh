@@ -37,6 +37,15 @@ expect "leading BOM in WhatsNext.sln passes" 0 slnbom '\xef\xbb\xbfMicrosoft\n' 
 expect "second BOM in WhatsNext.sln fails" 1 slnbom2 '\xef\xbb\xbfMicro\xef\xbb\xbfsoft\n' whats-next/WhatsNext.sln
 expect "mid-file BOM in WhatsNext.sln fails" 1 slnmid 'Micro\xef\xbb\xbfsoft\n' whats-next/WhatsNext.sln
 expect "binary file is skipped" 0 binary '\x00\xff\xfe\xe2\x80\x8b\n' blob.bin
+expect "hidden character in a file with a Latin-1 byte fails" 1 latin1 'a\xe2\x80\x8bb\nCaf\xe9\n'
+expect "Latin-1 byte alone passes" 0 latin1ok 'Caf\xe9\n'
+
+own="$TMP/own"
+mkdir -p "$own/scripts"
+git -C "$own" init -q
+cp "$CHECK" "$own/scripts/"
+git -C "$own" add -A
+out=$(CHECK_UNICODE_ROOT="$own" python3 "$CHECK" 2>&1) || { echo "FAIL: the check script holds a hidden character itself"; echo "$out"; fail=$((fail + 1)); }
 
 [ "$fail" -eq 0 ] && echo "ok"
 exit "$fail"

@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 HIDDEN = re.compile(
-    "[​-‍⁠-⁤﻿‪-‮⁦-⁩᠎\U000e0000-\U000e007f]"
+    r"[\u200b-\u200d\u2060-\u2064\ufeff\u202a-\u202e\u2066-\u2069\u180e\U000e0000-\U000e007f]"
 )
 BOM_ALLOWED = {"whats-next/WhatsNext.sln"}
 
@@ -24,13 +24,10 @@ for rel in filter(None, listing.split("\0")):
         continue
     with open(path, "rb") as f:
         data = f.read()
-    try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError:
+    if b"\0" in data:
         continue
-    if "\0" in text:
-        continue
-    start = 1 if rel in BOM_ALLOWED and text.startswith("﻿") else 0
+    text = data.decode("utf-8", errors="replace")
+    start = 1 if rel in BOM_ALLOWED and text.startswith("\ufeff") else 0
     for line_no, line in enumerate(text[start:].split("\n"), 1):
         for m in HIDDEN.finditer(line):
             print(f"FAIL {rel}:{line_no}: U+{ord(m.group()):04X} at column {m.start() + 1}")
