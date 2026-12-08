@@ -37,14 +37,17 @@ const REJECTED = "The user doesn't want to proceed with this tool use"
 const INTERRUPT = '[Request interrupted'
 const TOOL_INTERRUPT = '[Request interrupted by user for tool use'
 const VERIFIER = /verif|refut/i
-const CHANGING = new Set(['revise', 'reopens-requirements', 'needs-another-round'])
-const NOT_CHANGING = new Set(['approved', 'sharp'])
+const CHANGING = new Set(['revise', 'reopens-requirements', 'needs-another-round', 'refuted'])
+const NOT_CHANGING = new Set(['approved', 'sharp', 'confirmed'])
 const STATUSES = ['completed', 'failed', 'killed']
 
 const repoWorkflows = new Map()
 const repoSkills = new Map()
+let pluginPrefix = null
 
 function readRepo() {
+  const manifest = readJson(join(REPO, '.claude-plugin', 'plugin.json'))
+  if (typeof manifest?.name === 'string') pluginPrefix = `${manifest.name}:`
   let files = []
   try {
     files = readdirSync(join(REPO, 'workflows')).filter((f) => f.endsWith('.js')).sort()
@@ -58,7 +61,8 @@ function readRepo() {
 
 function skillName(raw) {
   if (raw == null) return 'unattributed'
-  const name = raw.replace(/^\//, '')
+  let name = raw.replace(/^\//, '')
+  if (pluginPrefix && name.startsWith(pluginPrefix)) name = name.slice(pluginPrefix.length)
   if (!repoSkills.has(name)) repoSkills.set(name, SKILL_NAME.test(name) && existsSync(join(REPO, name, 'SKILL.md')))
   return repoSkills.get(name) ? name : 'other'
 }
@@ -192,7 +196,8 @@ async function readJournal(file, runId) {
       }
     } else if (r?.type === 'result') {
       const name = agents.get(`${runId}/${r.agentId}`) ?? 'other'
-      const verdict = r.result?.verdict
+      const refuted = r.result?.refuted
+      const verdict = typeof refuted === 'boolean' ? (refuted ? 'refuted' : 'confirmed') : (r.result?.verdict ?? r.result?.status)
       for (const s of [flow(workflow), phase(workflow, name)]) {
         s.results++
         if (typeof verdict !== 'string') continue
@@ -278,7 +283,7 @@ async function readTranscript(file, c) {
       const category = c.kind === 'main' && day ? correctionOf(o, previous) : null
       if (category && !(o.uuid && seenCorrections.has(o.uuid))) {
         if (o.uuid) seenCorrections.add(o.uuid)
-        const key = `${c.session}\0${day}\0${category}`
+        const key = `${c.session}\0${day}\0${category}\0${active ?? ''}`
         if (!corrections.has(key)) corrections.set(key, { session: c.session, line, day, category, raw: active })
       }
     }

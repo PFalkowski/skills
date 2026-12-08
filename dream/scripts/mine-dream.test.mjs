@@ -307,6 +307,22 @@ test('a verdict outside the closed lists counts as unclassified', () => {
   assert.deepEqual(r.json.workflows[0].verdicts, { changing: 0, not_changing: 1, unclassified: 1 });
 });
 
+test('refuter results count as verdicts: a status string or a refuted flag', () => {
+  const base = `proj/${S1}`;
+  const results = [{ status: 'refuted' }, { status: 'confirmed' }, { status: 'unverifiable' }, { refuted: true }, { refuted: false }];
+  const r = mine({
+    [`${base}.jsonl`]: [assistant()],
+    [`${base}/workflows/${RUN}.json`]: JSON.stringify({ runId: RUN, workflowName: 'review-loop', status: 'completed' }),
+    [`${base}/subagents/workflows/${RUN}/journal.jsonl`]: results.flatMap((result, i) => [
+      { type: 'started', agentId: `r${i}`, label: `refute:${i}`, phase: 'Verify' },
+      { type: 'result', agentId: `r${i}`, result },
+    ]),
+  });
+  assert.deepEqual(r.json.phases, [
+    { workflow: 'review-loop', phase: 'Verify', agents: 5, verifier_agents: 5, results: 5, verdicts: { changing: 2, not_changing: 2, unclassified: 1 } },
+  ]);
+});
+
 test('a planted correction is found at its session, line, UTC day, category and active skill', () => {
   const r = mine(main(S1, [
     assistant(),
@@ -340,7 +356,23 @@ test('what is not a correction', () => {
   assert.deepEqual(r.json.corrections, []);
 });
 
-test('one correction per session, day and category; a copied record counts once', () => {
+test('two skills corrected in one session and day each keep their correction and their pattern days', () => {
+  const on = (d, session) => main(session, [
+    skillCall(`a${d}`, 'alpha'), human('no, the other file', { timestamp: day(d) }),
+    skillCall(`b${d}`, 'beta'), human('no, wrong branch', { timestamp: day(d) }),
+  ]);
+  const r = mine({ ...on(1, S1), ...on(2, S2), ...on(3, S3) });
+  assert.deepEqual(r.json.patterns, [
+    { skill: 'alpha', category: 'phrase', days: 3, proposable: true },
+    { skill: 'beta', category: 'phrase', days: 3, proposable: true },
+  ]);
+  assert.deepEqual(r.json.corrections.filter((c) => c.session === S1), [
+    { session: S1, line: 2, day: '2026-11-01', category: 'phrase', skill: 'alpha' },
+    { session: S1, line: 4, day: '2026-11-01', category: 'phrase', skill: 'beta' },
+  ]);
+});
+
+test('one correction per session, day, category and skill; a copied record counts once', () => {
   const copied = human('stop', { timestamp: day(2) });
   const r = mine({
     ...main(S1, [assistant(), human('no', { timestamp: day(2) }), assistant(), human('wrong', { timestamp: day(2) }), assistant(), copied]),
@@ -408,6 +440,26 @@ test('names the repo does not define fold to other; phases survive only as liter
   assert.deepEqual(r.json.by_workflow.map((x) => x.workflow), ['review-loop', 'other']);
   assert.deepEqual(r.json.by_phase.map((x) => [x.workflow, x.phase]), [['review-loop', 'Build'], ['review-loop', 'other'], ['other', 'other']]);
   assert.ok(!r.stdout.includes('private'));
+});
+
+test("a skill namespaced by the repo's own plugin keeps its name; another plugin's folds to other", () => {
+  const repo = { ...REPO, '.claude-plugin/plugin.json': JSON.stringify({ name: 'pack', skills: ['./alpha', './beta'] }) };
+  const on = (d, session) => main(session, [
+    skillCall(`t${d}`, 'pack:alpha'),
+    human('no, the other file', { timestamp: day(d) }),
+    typed('pack:beta'),
+    skillCall(`x${d}`, 'elsewhere:alpha'),
+    usage(`m${d}`, d, 0, 0, 0, 'end_turn', { attributionSkill: 'pack:alpha' }),
+  ]);
+  const r = mine({ ...on(1, S1), ...on(2, S2), ...on(3, S3) }, { repo });
+  assert.deepEqual(r.json.skills, [
+    { skill: 'alpha', model: 3, typed: 0 },
+    { skill: 'beta', model: 0, typed: 3 },
+    { skill: 'other', model: 3, typed: 0 },
+  ]);
+  assert.deepEqual(r.json.patterns, [{ skill: 'alpha', category: 'phrase', days: 3, proposable: true }]);
+  assert.deepEqual(r.json.by_skill.map((x) => x.skill), ['alpha']);
+  assert.ok(!r.stdout.includes('pack') && !r.stdout.includes('elsewhere'));
 });
 
 test('private-looking text never reaches the output', () => {

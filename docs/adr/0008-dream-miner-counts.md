@@ -29,7 +29,8 @@ traps that a plain reading of "sum the tokens, list the corrections" walks into:
   token sums, session ids, line numbers and UTC days. No text, label, argument, verdict,
   folder name or path; no wall-clock field, so equal input gives equal bytes. A name the
   repo does not define folds to `other`; a phase survives only as a string literal of a
-  repo workflow.
+  repo workflow. A skill name prefixed with the repo's own plugin name
+  (`<plugin>:<skill>`, from `.claude-plugin/plugin.json`) loses the prefix first.
 - Token usage is counted once per `message.id` machine-wide, from the last record with a
   non-null `stop_reason` (else the last record), and the four usage fields stay
   separate. Workflow totals are sums of the run's agent transcripts, not `totalTokens`.
