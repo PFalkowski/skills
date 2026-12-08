@@ -56,7 +56,7 @@ function record(o) {
         model.set(b.id, b.input.skill.replace(/^\//, ''))
       }
     }
-  } else if (o.type === 'user' && typeof content === 'string') {
+  } else if (o.type === 'user' && typeof content === 'string' && content.startsWith('<command-')) {
     const m = COMMAND_NAME.exec(content)
     if (m) typed.set(o.uuid, m[1])
   }

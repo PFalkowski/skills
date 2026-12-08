@@ -76,6 +76,16 @@ test('quoted lookalikes are not counted', () => {
   assert.deepEqual(usage, {});
 });
 
+test('a typed command counts only when its tags open the record', () => {
+  const relay = `The harness relays the request:\n  ${commandText('alpha')}\nDo step 2.`;
+  const messageFirst = '<command-message>beta</command-message>\n<command-name>/beta</command-name>';
+  const usage = mine({
+    'p/s/subagents/agent-1.jsonl': [{ type: 'user', isSidechain: true, uuid: 'u1', message: { role: 'user', content: relay } }],
+    'p/s.jsonl': [{ type: 'user', uuid: 'u2', message: { role: 'user', content: messageFirst } }],
+  });
+  assert.deepEqual(usage, { beta: { model: 0, typed: 1 } });
+});
+
 test('only the Skill call of parallel tool calls counts', () => {
   const read = { type: 'tool_use', id: 't1', name: 'Read', input: { skill: 'alpha' } };
   const call = modelCall('t2', 'beta');
