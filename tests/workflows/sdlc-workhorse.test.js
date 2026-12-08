@@ -57,7 +57,7 @@ let heads = 0
 const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts) => {
   const L = opts.label
   if (L === 'workspace') return WORKSPACE
-  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [] }
+  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS' }
   if (L === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (L === 'spec') return { problem: 'p', goal: 'g', scope: ['s'], nonGoals: ['n'], successCriteria: ['c'] }
@@ -932,7 +932,7 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
     ['a fast-forward pull', [G + ' pull: Fast-forward']],
     ['a reset', [G + ' reset: moving to HEAD~1']]]) {
     const r = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:green'
-      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [] } : guardSays('red', entries)(p, o) })
+      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [], changes: [], testExitCode: 0 } : guardSays('red', entries)(p, o) })
     await t('Q3/F4: ' + name + ' in the main checkout does not trip the guard', () => !r.slices[0].skipped && r.calls.some(c => c.opts.label === 'green:s1'))
   }
   for (const subject of ['commit: stray', 'commit (amend): stray', 'commit (merge): stray', 'commit (initial): stray']) {
@@ -943,7 +943,7 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
   const mixed = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('green', [G + ' commit: stray', G + ' pull: Fast-forward']) })
   await t('Q3: ...in the green step too, among entries that are not strays', () => /commit: stray/.test(mixed.slices[0].skipped) && !/Fast-forward/.test(mixed.slices[0].skipped) && mixed.mergeReady === false)
   const twoSteps = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:red' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [G + ' pull: Fast-forward'] }
-    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [] } : mkAgent()(p, o) })
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [], changes: [], testExitCode: 0 } : mkAgent()(p, o) })
   await t('Q3: each guard counts from the length the previous one reported', () => !twoSteps.slices[0].skipped)
   const silent = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', null) })
   await t('Q3: a guard that does not report the reflog fails the slice rather than passing it', () => !!silent.slices[0].skipped && silent.mergeReady === false)
@@ -953,6 +953,56 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
   await t('Q3: a workspace step that does not report the reflog length throws before building', () => noBase && /reflogCount/.test(noBase.message))
   const placeNone = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : guardSays('red', null)(p, o) })
   await t('Q3: in place the reflog is not needed', () => !placeNone.slices[0].skipped)
+}
+
+console.log('\nGREEN keeps the RED test — the script judges the changes since RED and a rerun, not the builder\'s claim:')
+{
+  const RED_HEAD = 'hRED'
+  const RED = { testPath: 't.js', testCommand: 'node t.js --slice s1', output: 'FAIL', failedForTheRightReason: true }
+  const keeps = (guard, red = {}, ws = WORKSPACE) => async (p, o) =>
+    o.label === 'workspace' ? ws
+    : o.label === 'red:s1' ? { ...RED, ...red }
+    : o.label === 'guard:s1:red' ? { ok: true, runHead: RED_HEAD, problems: [], reflogCount: 7, reflog: [] }
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS', ...guard }
+    : mkAgent()(p, o)
+  const run = (...a) => runWorkhorse({ args: baseArgs(), agentFn: keeps(...a) })
+  const kept = r => !r.slices[0].skipped && r.slices[0].green === true && r.calls.some(c => c.opts.label === 'review:s1')
+  const broken = (r, text) => !!r.slices[0].skipped && r.slices[0].skipped.includes(text) && !/did not land only on/.test(r.slices[0].skipped) &&
+    r.slices[0].green === false && r.mergeReady === false && !r.calls.some(c => c.opts.label === 'review:s1')
+
+  const plain = await run({})
+  const p = promptFor(plain, 'guard:s1:green')
+  await t('the green guard lists every change since the RED commit, committed or not',
+    () => p.includes(`git -C ${WORKSPACE.path} diff --name-status --no-renames ${RED_HEAD}\``))
+  await t('...and reruns the RED test command', () => p.includes(RED.testCommand))
+  await t('the red guard reruns nothing: the test is meant to fail there', () => !promptFor(plain, 'guard:s1:red').includes(RED.testCommand))
+  await t('a GREEN that keeps the test passes', () => kept(plain))
+  await t('a GREEN that changes code, deletes a non-test file and edits another test passes',
+    async () => kept(await run({ changes: ['M\tsrc/a.js', 'A\tsrc/b.js', 'D\tsrc/latest.js', 'M\ttests/other.test.js'] })))
+  for (const [how, testPath, line] of [
+    ['as given', 't.js', 'M\tt.js'],
+    ['as an absolute path', `${WORKSPACE.path}/t.js`, 'M\tt.js'],
+    ['with a ./ prefix', './t.js', 'M\tt.js'],
+    ['relative to its package', 'tests/a.test.js', 'M\tpkg/tests/a.test.js'],
+    ['with a test name after ::', 'test_x.py::test_y', 'M\ttest_x.py'],
+    ['deleted outright', 't.js', 'D\tt.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', line] }, { testPath })
+    await t(`a GREEN that changes the RED test (path ${how}) fails the slice though it reported a pass`, () => broken(r, line))
+  }
+  for (const f of ['tests/other.js', 'src/__tests__/a.js', 'src/b.test.ts', 'pkg/foo_test.go', 'test_foo.py', 'Foo.Tests/BarTests.cs', 'spec/a_spec.rb']) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'D\t' + f] })
+    await t(`a GREEN that deletes the test file ${f} fails the slice`, () => broken(r, f))
+  }
+  const rerun = await run({ testExitCode: 1, testOutput: 'expected 2, got 1' })
+  await t('a rerun that fails fails the slice though GREEN reported a pass',
+    () => broken(rerun, 'exited 1') && rerun.slices[0].skipped.includes('expected 2, got 1'))
+  for (const [what, gap] of [['the changes', { changes: undefined }], ['the rerun', { testExitCode: undefined }]]) {
+    const r = await run(gap)
+    await t(`a guard that does not report ${what} fails the slice and says so`, () => broken(r, 'did not report the changes since the RED commit'))
+  }
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', reflogCount: 0 }
+  const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: keeps({ changes: ['M\tt.js'] }, {}, inPlaceWs) })
+  await t('in place too, a GREEN that changes the RED test fails the slice', () => broken(place, 'M\tt.js'))
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')
