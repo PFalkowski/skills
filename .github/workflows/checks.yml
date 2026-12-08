@@ -30,6 +30,8 @@ jobs:
           bash scripts/check-descriptions.sh
           bash scripts/check-descriptions.test.sh
           bash scripts/check-template-skills.sh
+          bash scripts/check-skill-lists.sh
+          bash scripts/check-skill-lists.test.sh
           bash scripts/check-codex-policy.sh
           bash scripts/check-state-paths.sh
           bash scripts/check-links.test.sh
