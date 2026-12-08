@@ -37,6 +37,8 @@ jobs:
           bash scripts/check-finding-gate.sh
           bash scripts/check-disclosure-gate.sh
           bash scripts/check-gh-paginate.sh
+          python3 scripts/check-hidden-unicode.py
+          bash scripts/check-hidden-unicode.test.sh
           bash scripts/check-unlisted-tests.sh
           bash scripts/check-unlisted-tests.test.sh
           bash scripts/check-finding-gate.test.sh

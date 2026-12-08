@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+# Fails when a tracked text file holds an invisible or bidirectional-control character.
+# Skill text runs as instructions in an installer's agent, and such characters hide from a diff reader.
+# U+FE00-FE0F is not listed: emoji in the repo use U+FE0F.
+import os
+import re
+import subprocess
+import sys
+
+HIDDEN = re.compile(
+    "[​-‍⁠-⁤﻿‪-‮⁦-⁩᠎\U000e0000-\U000e007f]"
+)
+BOM_ALLOWED = {"whats-next/WhatsNext.sln"}
+
+root = os.environ.get("CHECK_UNICODE_ROOT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+listing = subprocess.run(
+    ["git", "-C", root, "ls-files", "-z"], check=True, capture_output=True
+).stdout.decode("utf-8")
+
+status = 0
+for rel in filter(None, listing.split("\0")):
+    path = os.path.join(root, rel)
+    if not os.path.isfile(path):
+        continue
+    with open(path, "rb") as f:
+        data = f.read()
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        continue
+    if "\0" in text:
+        continue
+    start = 1 if rel in BOM_ALLOWED and text.startswith("﻿") else 0
+    for line_no, line in enumerate(text[start:].split("\n"), 1):
+        for m in HIDDEN.finditer(line):
+            print(f"FAIL {rel}:{line_no}: U+{ord(m.group()):04X} at column {m.start() + 1}")
+            status = 1
+sys.exit(status)
