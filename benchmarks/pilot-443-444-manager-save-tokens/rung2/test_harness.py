@@ -52,6 +52,43 @@ class Guard(unittest.TestCase):
         self.assertEqual(self.run_guard("/usr/bin/grep", "-c", "/api/", "/dev/null").returncode, 1)
 
 
+class ArmTexts(unittest.TestCase):
+    """Arm "0000" is arm A and "1111" is arm B, byte for byte; each single edit changes only its own file."""
+
+    def setUp(self):
+        import json
+        import edits
+        self.edits, self.arms = edits, json.loads((HERE / "arms.json").read_text(encoding="utf-8"))
+
+    def show(self, commit, path):
+        return subprocess.run(["git", "-C", str(HERE), "show", f"{commit}:{path}"], check=True, capture_output=True, text=True).stdout
+
+    def test_all_off_is_arm_a_and_all_on_is_arm_b(self):
+        a, b = self.arms["a"]["commit"], self.arms["b"]["commit"]
+        off = self.edits.build("0000", lambda f: self.show(a, f))
+        on = self.edits.build("1111", lambda f: self.show(a, f))
+        for f in self.edits.FILES:
+            self.assertEqual(off[f], self.show(a, f), f)
+            self.assertEqual(on[f], self.show(b, f), f)
+
+    def test_each_edit_changes_only_its_file(self):
+        a = self.arms["a"]["commit"]
+        off = self.edits.build("0000", lambda f: self.show(a, f))
+        for bit, files in [("1000", ["manager/PRINCIPAL.md"]), ("0100", ["manager/SKILL.md"]),
+                           ("0010", ["manager/SKILL.md"]), ("0001", ["save-tokens/SKILL.md"])]:
+            built = self.edits.build(bit, lambda f: self.show(a, f))
+            self.assertEqual([f for f in self.edits.FILES if built[f] != off[f]], files, bit)
+
+    def test_the_two_manager_edits_are_separate(self):
+        a = self.arms["a"]["commit"]
+        date_only = self.edits.build("0010", lambda f: self.show(a, f))["manager/SKILL.md"]
+        sweep_only = self.edits.build("0100", lambda f: self.show(a, f))["manager/SKILL.md"]
+        self.assertIn("Take every date from `date`", date_only)
+        self.assertNotIn("manager-sweep", date_only)
+        self.assertIn("manager-sweep", sweep_only)
+        self.assertNotIn("Take every date from `date`", sweep_only)
+
+
 class Graders(unittest.TestCase):
     def test_validate_script_passes(self):
         done = subprocess.run([sys.executable, str(HERE / "validate.py")], capture_output=True, text=True, cwd=HERE)

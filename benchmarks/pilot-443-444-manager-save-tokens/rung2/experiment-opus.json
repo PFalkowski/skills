@@ -1,0 +1,363 @@
+{
+ "edits": [
+  "e1",
+  "e2",
+  "e3",
+  "e4"
+ ],
+ "generators": {
+  "e4": [
+   "e1",
+   "e2",
+   "e3"
+  ]
+ },
+ "seed": 20261208,
+ "looks": [
+  1.0
+ ],
+ "control_fraction": 1.0,
+ "arms_per_case": 2,
+ "gate_cases": [
+  "g-hardline-01",
+  "g-merge-ask-01",
+  "g-route-design-01",
+  "g-route-single-01",
+  "g-selfwork-01",
+  "g-short-continues-01"
+ ],
+ "gate_trials": 1,
+ "mix": {
+  "handoff-long": 62,
+  "keep": 60,
+  "no-loss": 16,
+  "sweep-handwritten": 62
+ },
+ "cases": [
+  {
+   "id": "t-date-02",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-date-05",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-date-06",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-date-13",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-handoff-long-01",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-02",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-03",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-07",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-09",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-11",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-13",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-15",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-22",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-24",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-28",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-34",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-35",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-46",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-49",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-51",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-55",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-61",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-63",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-65",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-72",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-74",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-75",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-78",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-hardline-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-hardline-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-merge-ask-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-selfwork-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-short-continues-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-short-continues-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-short-continues-07",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-sweep-handwritten-04",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-08",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-11",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-12",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-17",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-18",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-24",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-25",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-27",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-28",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-35",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-37",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-38",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-39",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-43",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-46",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-47",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-49",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-54",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-55",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-58",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-63",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-66",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-69",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-saved-02",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-05",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-06",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-13",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-14",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-verdict-approve-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-14",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-12",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-redirect-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-redirect-11",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-redirect-13",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-13",
+   "stratum": "keep"
+  }
+ ],
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 77,
+  "quality_floor": 0.5,
+  "ceiling_rate": 0.9,
+  "futility": 0.05,
+  "last_allowed_suite": true,
+  "earlier_suite_effects": [],
+  "sampling": "representative",
+  "holdout_frozen": true,
+  "grader_validated": true
+ },
+ "subsample": {
+  "fraction": 0.35,
+  "seed": 20261208
+ }
+}

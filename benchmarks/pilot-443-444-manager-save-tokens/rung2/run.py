@@ -23,6 +23,7 @@ import threading
 import time
 from pathlib import Path
 
+import edits
 import grade
 
 HERE = Path(__file__).resolve().parent
@@ -86,13 +87,19 @@ def build_fixture(root, case, arm, arms):
     rules = arms["house_rules"]
     house = b"\n\n".join(git_show(rules["commit"], f) for f in rules["files"]).decode("utf-8")
     skill_block = ""
-    if arms[arm]["text_files"]:
-        for name in sorted({Path(f).parts[0] for f in arms[arm]["text_files"]}):
+    factorial = edits.is_arm(arm)
+    if factorial or arms[arm]["text_files"]:
+        for name in sorted({Path(f).parts[0] for f in (edits.FILES if factorial else arms[arm]["text_files"])}):
             (work / "skills" / name).mkdir(parents=True, exist_ok=True)
         for f in arms["support"]["files"]:
             (work / "skills" / f).write_bytes(git_show(arms["support"]["commit"], f))
-        for f in arms[arm]["text_files"]:
-            (work / "skills" / f).write_bytes(git_show(arms[arm]["commit"], f))
+        if factorial:
+            built = edits.build(arm, lambda f: git_show(arms["a"]["commit"], f).decode("utf-8"))
+            for f, text in built.items():
+                (work / "skills" / f).write_bytes(text.encode("utf-8"))
+        else:
+            for f in arms[arm]["text_files"]:
+                (work / "skills" / f).write_bytes(git_show(arms[arm]["commit"], f))
         for skill in case["skills"]:
             body = strip_frontmatter((work / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
             skill_block += (f"\n\n# Skill loaded: {skill}\n\nThe user invoked this skill, or the request calls for it. "
@@ -194,6 +201,23 @@ def run_one(task, state, model, effort, arms):
     return record
 
 
+def scheduled_tasks(cases, experiment, look):
+    """The (case, arm, trial) cells of one look of the efficient design, in the order efficient.py schedule prints."""
+    sys.path.insert(0, str(REPO / "benchmark-skill" / "scripts"))
+    import efficient
+    sched = efficient.schedule(json.loads(Path(experiment).read_text(encoding="utf-8")))
+    ends = sched["looks"]
+    if look is None or not 1 <= look <= len(ends):
+        sys.exit(f"--look must be 1 to {len(ends)}")
+    by_id = {c["id"]: c for c in cases}
+    tasks = []
+    if look == 1:
+        tasks += [(by_id[g["case"]], arm, t) for g in sched["gates"] for arm in g["arms"] for t in range(g["trials"])]
+    for row in sched["cases"][(ends[look - 2] if look > 1 else 0):ends[look - 1]]:
+        tasks += [(by_id[row["case"]], arm, 0) for arm in row["arms"] + (["control"] if row["control"] else [])]
+    return tasks
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--state", required=True, type=Path)
@@ -205,8 +229,12 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--seed", type=int, default=20261202)
     p.add_argument("--cases", nargs="*", help="only these case ids")
+    p.add_argument("--schedule", type=Path, help="scored run of the efficient design: the experiment file; runs the cases up to --look, in its order")
+    p.add_argument("--look", type=int, help="with --schedule: run the cases between the previous look and this one (look 1 also runs the gate cases)")
     p.add_argument("--resume", type=Path, help="pilot only: carry the valid results of an earlier dev run forward and run the rest")
     options = p.parse_args()
+    if options.schedule:
+        options.splits = ["test", "gate"]
     if set(options.splits) & {"test", "gate"}:
         import freeze
         problems = freeze.check()
@@ -219,6 +247,8 @@ def main():
         sys.exit(f"{state}/results.jsonl exists: use a fresh state directory for every run")
     state.mkdir(parents=True, exist_ok=True)
     tasks = [(c, a, t) for c in cases for a in options.arms for t in range(options.trials)]
+    if options.schedule:
+        tasks = scheduled_tasks(cases, options.schedule, options.look)
     carried = []
     if options.resume:
         if options.splits != ["dev"]:
@@ -229,7 +259,8 @@ def main():
                 carried.append(record)
         done = {(r["case"], r["arm"], r["trial"]) for r in carried}
         tasks = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in done]
-    random.Random(options.seed).shuffle(tasks)
+    if not options.schedule:
+        random.Random(options.seed).shuffle(tasks)
     (state / "manifest.json").write_text(json.dumps({"model": options.model, "effort": options.effort, "splits": options.splits,
         "arms": options.arms, "trials": options.trials, "seed": options.seed, "cases": [c["id"] for c in cases],
         "case_hashes": {c["id"]: __import__("hashlib").sha256(Path(c["_path"]).read_bytes()).hexdigest() for c in cases},

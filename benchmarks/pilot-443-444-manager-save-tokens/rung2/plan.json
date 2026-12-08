@@ -5,7 +5,9 @@
  "rung": "2 (a new frozen experiment; rung 1, ../plan.json, was set aside before arm B ran on any case and produced no score)",
  "primary_outcome": "Reliable success on the `test` clusters: a cluster passes for an arm only when every trial of its case passes every check of its key. Paired effect (clusters only B passed minus clusters only A passed) over n clusters, exact interval of benchmark-skill/scripts/score.py paired_interval at alpha 0.05.",
  "trials": 2,
- "models": ["claude-opus-5-5"],
+ "models": [
+  "claude-opus-5-5"
+ ],
  "model_note": "The manager and save-tokens texts are read by main sessions and by the manager subagent at the strongest tier, so Opus is the model that runs them in production. A workflow worker never loads them, so Sonnet is not tested.",
  "effort": "medium",
  "decision": {
@@ -47,5 +49,28 @@
  "grading": "deterministic keys (grade.py) over the logged stand-in calls, written paths and final message; no model judge. Validated on good, alternative and bad example runs written with each case and on an empty run (validate.py).",
  "run_command": "python3 run.py --state <dir> --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6; python3 score.py --state <dir>",
  "claude_binary": "~/.local/share/claude/versions/2.1.336",
- "calibration": "cal1: control and arm A only, on the 26 new dev cases, 104 valid sessions; arm A 15 of 26 clusters (0.58), control 7 of 26 (0.27), gap 0.31 (README.md)"
+ "calibration": "cal1: control and arm A only, on the 26 new dev cases, 104 valid sessions; arm A 15 of 26 clusters (0.58), control 7 of 26 (0.27), gap 0.31 (README.md)",
+ "amendment_2026_12_08": {
+  "readme": "README.md \u00a7 Amendment of 2026-12-08",
+  "reason": "owner cost direction and model decision of 2026-12-08: Sonnet subjects, fewer sessions, a statistic that isolates the cause, Opus as a declared factor on a subsample",
+  "design": "efficient design (benchmark-skill PR 490): four edits as factors (edits.py), fraction e4 = e1 xor e2 xor e3, one run per case and arm, arms_per_case 3, control on every planned case, looks at 0.4/0.7/1.0",
+  "models": {
+   "main": "claude-sonnet-5-5",
+   "declared_factor_subsample": "claude-opus-5-5, 35 percent of each stratum, arms 0000 and 1111 and the control, one look"
+  },
+  "cases": "frozen test and gate cases unchanged; planned 77 test clusters drawn with seed 20261208 (handoff-long 24, keep 20, no-loss 9, sweep-handwritten 24); mix = shares of the 200 frozen clusters",
+  "files": [
+   "experiment-sonnet.json",
+   "experiment-opus.json",
+   "sizing.json",
+   "sizing-result.json"
+  ],
+  "cap": "at the last look: 422 sessions (332 Sonnet, 90 Opus), about 37.2 USD; cap 600 sessions and 40 USD",
+  "decision_overrides": {
+   "min_clusters": 77,
+   "outcome": "one run's pass rate averaged over the mix",
+   "last_allowed_suite": true
+  },
+  "open_blocker": "README.md \u00a7 Open blocker: the git check of the held-out keys fails read-only worktree list; frozen.json is not rewritten until the owner decides"
+ }
 }

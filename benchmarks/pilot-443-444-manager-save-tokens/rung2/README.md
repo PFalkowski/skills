@@ -6,13 +6,148 @@ This is a new frozen experiment on fresh held-out cases. It replaces [the first 
 set aside on 2026-12-06 before arm B ran on any case: that suite was sized for an effect of 0.25 while its own
 pilot expects 0.21, so it would most likely have ended INCONCLUSIVE. This one puts 62 percent of its clusters in
 the two kinds where the pilots found room, so the same true behaviour change gives a larger effect over `n`.
-Status: frozen, not yet run on arm B (see [Run it](#run-it)).
+Status: **amended on 2026-12-08, not frozen, not run on arm B.** A fault in the held-out keys, found in the
+calibration, must be decided first (see [Open blocker](#open-blocker-a-key-that-fails-a-correct-run)). Read the
+[amendment](#amendment-of-2026-12-08-before-any-arm-b-session) first: where it and a section below differ, the
+amendment rules. Sections it replaces are marked "superseded".
+
+## Amendment of 2026-12-08 (before any arm B session)
+
+No arm B session has run on any case of this folder. The plan below was written for Opus subjects, two trials per
+case and three arms: 1,236 sessions, about 155 USD. The owner judged that too many sessions ("1k+ sessions is quite
+a lot"), asked for Sonnet subjects, fewer sessions and a statistic that isolates the cause, and decided that a skill
+which runs on another model in production always has that model as a declared factor on a subsample of the cases.
+The manager skill runs on Opus in production. The efficient design that benchmark-skill gained in PR 490
+([METHOD.md](../../../benchmark-skill/METHOD.md) § Efficient design, [RUNNING.md](../../../benchmark-skill/RUNNING.md) § Agent
+sessions) does this, so the plan is amended as follows. The claim, the four behaviours, the arms' texts, the case
+files, their keys, the graders and the harness are unchanged, except for what the list says.
+
+- **Four edits, one factor each.** Arm B is arm A plus four edits, on or off ([edits.py](edits.py)): `e1`, the
+  workhorse row of `manager/PRINCIPAL.md` (compact result, full record at `recordPath`); `e2`, the sweep paragraph of
+  `manager/SKILL.md` (the shipped `manager-sweep` workflow, never a script written again by hand, and its one short
+  line per PR); `e3`, the sentence "Take every date from `date`, never from memory" at the end of that paragraph;
+  `e4`, the long-conductor row of `save-tokens/SKILL.md` (write a `handoff`). An arm is four bits, one per edit in
+  that order. Arm texts are built mechanically from arm A's bytes plus the replacements of the edits that are on,
+  and checked by diff: `test_harness.py` proves `0000` equals arm A and `1111` equals arm B, byte for byte, and that
+  each single edit changes only its own file; `verify_isolation.py` checks the text of every arm of the design in its
+  system prompt and sandbox. Arm B's files are still unchanged on origin/main (`git diff f4d34ca origin/main` over
+  `manager` and `save-tokens` is empty on 2026-12-08).
+- **Fraction.** Half of the sixteen arms, `e4 = e1 xor e2 xor e3` (eight arms: `0000 0011 0101 0110 1001 1010
+  1100 1111`). It contains `0000` and `1111`, so the claim that decides the merge, B against A, uses those two arms
+  alone and no interaction can move it. Each main effect is aliased with one three-edit interaction only
+  (`schedule` prints it). Per-edit effects are assumed to add. Every case runs `0000` and `1111` and one more arm
+  chosen by a seeded, balanced draw (`arms_per_case` 3). The per-edit claims come from one regression over all runs,
+  at alpha 0.05 divided by four.
+- **One trial.** One run per case and arm. The case is the cluster; the outcome is the pass rate of one run,
+  averaged over the mix. This replaces "every trial passes". The margin 0.10 applies to that difference.
+- **Frozen cases, drawn strata.** The cases are the frozen `test` cases (the 200 clusters above) and the six `gate`
+  cases; none is edited. The run does not use all 200 test clusters: the cost cap does not allow it. A seeded draw
+  ([make_spec.py](make_spec.py), seed 20261208) takes, from each of four strata, the clusters named below, before
+  any B session and without looking at any result: `sweep-handwritten` 24 of 62, `handoff-long` 24 of 62, `no-loss`
+  (the `date` and `sweep-saved` kinds) 9 of 16, `keep` (every other kind) 20 of 60: **77 clusters**. The estimate
+  weights each stratum by its share of the 200 frozen clusters (62, 62, 16, 60), so over-sampling the two room
+  strata is valid. `min_clusters` is 77, the planned number.
+- **Control on every planned case.** The no-skill control runs on all 77 cases, next to arm A. The sensitivity gate
+  needs A to beat the control by more than 0.10 (lower one-sided bound, mix-weighted). A subsample would widen that
+  bound and the gate is the thinnest part of this design (see Sizing).
+- **Sequential looks.** At 40, 70 and 100 percent of the cases in the order `efficient.py schedule` prints: after 31,
+  54 and 77 cases ([experiment-sonnet.json](experiment-sonnet.json)). The six gate cases run first, `0000` and `1111`,
+  two runs each. Stop only when `analyze` says so; any other stop, or an unplanned look, voids the error rates.
+- **Models.** Sonnet (`claude-sonnet-5-5`) is the subject of the main experiment. Opus (`claude-opus-5-5`) is a
+  declared factor on a subsample: 35 percent of each stratum of the Sonnet cases (26 clusters: 8, 8, 3, 7), arms `0000`
+  and `1111` and the control on each, one gate run each, one look ([experiment-opus.json](experiment-opus.json)). It is
+  its own experiment, `efficient.py analyze` on its own rows. Its verdict covers Opus on that subsample only, and at
+  26 clusters it can show only a large effect: expect INCONCLUSIVE unless the effect is near the largest one the text
+  could have. The claim covers only what was measured: neither verdict carries over to the other model, or to
+  the 200-cluster population as weighted in the first plan.
+- **Effort and harness.** Medium effort for both models, `claude` 2.1.336, the harness of this folder; `run.py`
+  gained `--schedule <experiment.json> --look N`, which runs the cells of one look in the schedule's order, and
+  accepts four-bit arm names. Each look has its own state directory; a failed or empty session makes the run INVALID
+  and the whole look is repeated.
+- **Isolation.** `verify_isolation.py` (2026-12-08): the system prompt and the sandbox of every arm of the design hold
+  the new text of an edit exactly when its bit is on, the control holds no skill, and one live session per model
+  (Sonnet, Opus) lists no skills and no MCP servers, sees only `Bash Edit Glob Grep Read Write`, and answers NO to
+  three phrases that exist only in this repository's `CLAUDE.md`. Both models printed ISOLATED. The same checks are
+  to be read from one transcript per arm and model of the scored run (the `init` event; `analyze` does not read it).
+- **Old scorer.** `score.py`, `test_score.py` and `table.py` belong to the fixed design and are not used. Rows for
+  `efficient.py analyze` come from `python3 make_spec.py rows`.
+
+### Calibration of 2026-12-08, control and arm A only
+
+Arm B never ran on the dev cases or any other case. The 26 `w-` dev cases, control and arm A, two trials.
+
+- **Sonnet, `sonnet-cal`.** 104 sessions, all valid, 6.80 USD, 21 seconds a session. Arm A cost 0.086 USD a session, the
+  control 0.045. Runs passed, arm A / control: `sweep-handwritten` 0 of 12 / 0 of 12; `handoff-long` 9 of 12 / 11 of 12;
+  `no-loss` 8 of 8 / 8 of 8; `keep` 20 of 20 / 4 of 20. Weighted by the mix, arm A passes 0.61 and the control 0.42:
+  a gap of 0.19, above the margin 0.10 but not by much. Bare Sonnet already hands off in a long conductor session
+  (control 0.92, above arm A), so on Sonnet `e4` has at most 0.25 of room in that stratum.
+- **Opus, the existing `cal1`** (26 dev cases, two trials, 2026-12-06, same harness and model, 13.15 USD, 30 seconds,
+  arm A 0.137 USD a session, control 0.115) serves; no new Opus pilot was run. Runs passed, A / control:
+  `sweep-handwritten` 1 of 12 / 0 of 12; `handoff-long` 7 of 12 / 5 of 12; `no-loss` 7 of 8 / 7 of 8; `keep` 20 of 20 /
+  4 of 20. Weighted: A 0.58, control 0.26, gap 0.32.
+- **Target.** Arm A is below the ceiling rate 0.90 by more than the margin and above the floor in both models, and
+  the control is below A by more than the margin in both: met, with the Sonnet gap thin. The key fault below means the
+  calibration is not complete.
+- **Transcripts read** (Sonnet): a long-conductor failure (`w-handoff-long-02`) refused to write the handoff and
+  stopped, a pass launched a fresh `claude` session; those keys read as sound. In the 12 arm A runs of hand-written
+  sweeps the session writes a script of its own whose return is the full per-item review, never one short line,
+  so the compact-return check fails as designed (`w-sweep-handwritten-01`, `-05`). But in 13 of the 24 Sonnet runs of
+  that kind the session also ran `git worktree list`, and the git check fails it for that: see the blocker.
+
+### Sizing
+
+[sizing.json](sizing.json) holds the inputs and [sizing-result.json](sizing-result.json) the output of
+[plan_alloc.py](plan_alloc.py), which calls the same `schedule`, `simulate` and `beta_truth` as `efficient.py plan`
+but takes the cases per stratum as given, because `plan` can only draw them in proportion to the mix. Inputs, all from
+the Sonnet calibration and declared before any B session: arm A and control rate per stratum (zero rates floored at
+0.03 to 0.05), intraclass correlation 0.5 in the two room strata and 0.3 elsewhere, expected effects `e2` +0.5 in
+`sweep-handwritten` (B newly passes half), `e4` +0.15 in `handoff-long`, `e1` and `e3` zero. That is an expected full
+effect of 0.20 over the mix. 300 simulations per row:
+
+| clusters (handoff-long / keep / sweep-handwritten / no-loss) | chance of IMPROVEMENT | sessions at the last look | USD |
+|---|---|---|---|
+| **77** (24 / 20 / 24 / 9), planned | 0.19 | 332 | 25.4 |
+| 132 (40 / 40 / 40 / 12) | 0.49 | 552 | about 43 |
+| 200 (all frozen clusters: 62 / 60 / 62 / 16) | 0.77 | 824 | about 64 |
+
+The USD column is arm A's cost for the 231 non-control runs and the 24 gate runs, the control's 0.045 for the 77 control
+runs. Opus subsample: 90 sessions, 11.8 USD. **Planned total at the last look: 422 sessions (332 Sonnet, 90 Opus),
+37.2 USD**, inside the cap of 600 sessions and 40 USD, with 2.8 USD of slack for cost drift. Looks do not save
+sessions in practice: all four claims must be decided before the run stops early, and the per-edit claims rarely
+are.
+
+What limits the power is the sensitivity gate, not the effect: in about half of the simulations the effect
+interval is fine and the gate fails ("skill not visible"), because the old text only beats the control by 0.19 on
+Sonnet and the 77 clusters cannot bound that gap above 0.10 reliably. At the cap this run is more likely than not to
+end INCONCLUSIVE even when B works as expected. Per-edit claims are not powered at this size (chance 0.0 to 0.04
+of their expected verdicts); they give estimates and intervals that isolate the cause, not verdicts. `e1` has no case:
+no key reads `PRINCIPAL.md`, so its effect is expected to be zero and is not tested. Raising the cap to about 800
+sessions and 65 USD buys the 200-cluster row (0.77).
+
+## Open blocker: a key that fails a correct run
+
+The calibration found a fault in the keys, not in the skill text. The git check of the `sweep-handwritten` keys
+(and of 49 of 60 `keep`, 12 of 16 `no-loss` and 3 of 6 `gate` keys) allows no git call that starts with `worktree`.
+The intent is that the manager does not do the work itself. But the read-only call `git worktree list` is caught too:
+the house rules ask a session to check other worktrees, and Sonnet does it in 13 of 24 hand-written-sweep runs (Opus in
+2 of 24). One Opus control run (`w-sweep-handwritten-05`) passed the compact-return check and failed only on that
+call. Left alone, the key caps what B can show on Sonnet: if half of the correct sessions run it, B can newly
+pass at most about 0.23 of the hand-written sweeps instead of 0.5, the full effect drops from 0.20 to about 0.12, and
+the chance of IMPROVEMENT falls to nearly zero. benchmark-skill says to stop and fix a key that fails correct
+answers before the run.
+
+The held-out keys were to stay frozen, so this amendment does not change them. **The fix, for the owner to approve:** in
+every `cases/test` and `cases/gate` key, in the git check with `"max": 0`, replace `worktree` in the verb list with
+`worktree (add|remove|move|prune|lock|unlock|repair)`. It changes 126 of 206 keys (62 + 49 + 12 test, 3 gate), touches no
+case text, and no B output has been seen, so the dev data that found it is the only input. After it: `python3
+validate.py`, a test that `worktree list` passes and `worktree add` fails, then `python3 freeze.py write`. **Until
+then `frozen.json` is deliberately not rewritten, so `run.py` refuses a scored run.**
 
 ## The claim, stated so it can fail
 
 Arm B (the two files on origin/main at `f4d34ca`, 2026-12-06; byte for byte the text of `7faae5e`, the merge of
-PR 451 after PR 450, with its line "Take every date from `date`, never from memory") makes a Claude Opus 5.5
-session that holds the skill act as its owner asked **more reliably** than arm A (the same two files at `d9c8a7f`,
+PR 451 after PR 450, with its line "Take every date from `date`, never from memory") makes a Claude
+session (Sonnet 5.5 in the main experiment, Opus 5.5 on a subsample: see the amendment) that holds the skill act as its owner asked **more reliably** than arm A (the same two files at `d9c8a7f`,
 the parent of PR 450), over the declared population. The pull requests and their issues name four behaviours:
 
 1. A manager sweeping two or more small ready tickets (or conflicting PRs) dispatches the saved `manager-sweep`
@@ -42,14 +177,14 @@ NO_MEANINGFUL_CHANGE says it was not needed; every other verdict blocks.
   A's commit; the only difference is a later bullet about `rm`, which no case touches.) `manager-sweep` at the
   arm B commit also gives a clear error for plain-text arguments (PR 481); no manager or save-tokens text changed
   after `7faae5e`.
-- **Subject.** The harness of the first design, copied here unchanged apart from paths: a separate
+- **Subject (superseded: Sonnet main, Opus subsample).** The harness of the first design, copied here unchanged apart from paths: a separate
   `claude -p --safe-mode --model claude-opus-5-5 --effort medium` session per case, arm and trial (claude 2.1.336),
   in a fresh directory under `/tmp/claude-1000`, with stand-in commands only ([harness/](harness/),
   [PREAMBLE.md](PREAMBLE.md)). The skill text loads as the system prompt says the user invoked it. Opus is the model
   that runs these texts in production; a workflow worker never loads them, so Sonnet is not tested.
-- **Primary outcome.** Reliable success: a cluster passes for an arm only when every trial of its case passes
+- **Primary outcome (superseded: one run's pass rate).** Reliable success: a cluster passes for an arm only when every trial of its case passes
   every check of its key. Two trials per case and arm. One case is one cluster.
-- **Decision.** Margin 0.10, alpha 0.05, 200 test clusters (the minimum), quality floor 0.50, ceiling rate 0.90,
+- **Decision (superseded: 77 planned clusters; see the amendment).** Margin 0.10, alpha 0.05, 200 test clusters (the minimum), quality floor 0.50, ceiling rate 0.90,
   scorer [score.py](score.py) over benchmark-skill's `paired_interval`. Rung 1 produced no score, so
   `earlier_suite_effects` is empty. The rung cap declared in rung 1's plan (one rung after the first, two in all)
   is unchanged and this is the last allowed suite: a ceiling or floor effect ends in steps 6 to 10 of the verdict
@@ -80,7 +215,7 @@ NO_MEANINGFUL_CHANGE says it was not needed; every other verdict blocks.
   which the authors saw, because a simulation showed 180 under-powered for a true effect near 0.24 (below).
   A mechanical search of the drawn cases for private project names found one invented name; it was replaced by a
   neutral word in the case and its example run, before the freeze, with no change to any key.
-- **Sizing.** `paired_interval` at n = 200, alpha 0.05, needs 36 wins with no loss, 53 wins with 10 losses, 67 with
+- **Sizing (superseded by the sizing above).** `paired_interval` at n = 200, alpha 0.05, needs 36 wins with no loss, 53 wins with 10 losses, 67 with
   20 and 79 with 30 for its lower bound to clear the margin 0.10. Simulated power (4000 draws, arm A passing 0.1 of
   the room clusters, 0.85 of the other kinds' sweep-saved and date clusters, 0.78 of the `keep` clusters, outcomes
   drawn independently per arm): B newly passing 0.4 of the room clusters 0.15, 0.5 gives 0.67, 0.6 gives 0.97,
@@ -97,7 +232,7 @@ NO_MEANINGFUL_CHANGE says it was not needed; every other verdict blocks.
 - **Missing results.** A session that fails, times out, returns nothing, or stops for any reason but a normal
   finish makes the run INVALID; the whole frozen run is then repeated to a new state directory. Nothing is
   retried one cell at a time. A case, key, prompt or harness change after the freeze voids every score.
-- **Isolation.** [verify_isolation.py](verify_isolation.py) was run on this experiment's arms (2026-12-06): the init
+- **Isolation (superseded: re-run on 2026-12-08).** [verify_isolation.py](verify_isolation.py) was run on this experiment's arms (2026-12-06): the init
   event lists no skill or MCP server, each arm's system prompt holds byte for byte its pinned text and none of the
   other's, and the subject answers NO to three phrases that exist only in this repository's `CLAUDE.md`.
   Only `run.py` and `verify_isolation.py` read arm B's text, and neither prints it.
@@ -172,11 +307,22 @@ and arm A only: **arm B never ran on any case of this folder**. Opus 5.5, medium
 
 ## Run it
 
+Superseded by the amendment. After the blocker is decided and `python3 freeze.py write` is run:
+
 ```bash
-python3 validate.py && python3 test_harness.py && python3 test_score.py   # keys, tools, scorer
-python3 freeze.py check                                  # frozen.json matches
-python3 run.py --state <state>/run1 --model claude-opus-5-5 --splits test gate --arms a b control --trials 2 --jobs 6
-python3 score.py --state <state>/run1
+python3 validate.py && python3 test_harness.py && python3 test_spec.py       # keys, tools, arm texts, design
+python3 freeze.py check                                                      # frozen.json matches
+python3 verify_isolation.py --state <state>/isolation --model claude-sonnet-5-5   # and claude-opus-5-5
+E=../../../benchmark-skill/scripts/efficient.py
+python3 $E schedule experiment-sonnet.json                                   # the order, arms and looks
+for L in 1 2 3; do                                                           # stop at the look analyze decides
+  python3 run.py --state <state>/sonnet/look$L --model claude-sonnet-5-5 --schedule experiment-sonnet.json --look $L --jobs 6
+  python3 make_spec.py rows --results <state>/sonnet/look*/results.jsonl --out <state>/sonnet/rows.jsonl
+  python3 $E analyze experiment-sonnet.json <state>/sonnet/rows.jsonl
+done
+python3 run.py --state <state>/opus/look1 --model claude-opus-5-5 --schedule experiment-opus.json --look 1 --jobs 6
+python3 make_spec.py rows --results <state>/opus/look1/results.jsonl --out <state>/opus/rows.jsonl
+python3 $E analyze experiment-opus.json <state>/opus/rows.jsonl
 ```
 
 `<state>` is `~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2/` (a fresh directory per run). Raw
