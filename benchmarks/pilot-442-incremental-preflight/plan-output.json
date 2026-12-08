@@ -1,0 +1,69 @@
+{
+ "expected_effect": {
+  "full": 0.455
+ },
+ "expected_verdict": {
+  "full": "IMPROVEMENT"
+ },
+ "rows": [
+  {
+   "cases": 40,
+   "chance_of_expected_verdict": {
+    "full": 0.748
+   },
+   "mean_sessions": 125,
+   "max_sessions": 144,
+   "cost_usd": {
+    "claude-sonnet-5-5": {
+     "expected": 23.06,
+     "max": 26.64
+    },
+    "claude-opus-5-5": {
+     "expected": 42.01,
+     "max": 48.53
+    }
+   }
+  },
+  {
+   "cases": 46,
+   "chance_of_expected_verdict": {
+    "full": 0.797
+   },
+   "mean_sessions": 132,
+   "max_sessions": 162,
+   "cost_usd": {
+    "claude-sonnet-5-5": {
+     "expected": 24.4,
+     "max": 29.97
+    },
+    "claude-opus-5-5": {
+     "expected": 44.44,
+     "max": 54.59
+    }
+   }
+  },
+  {
+   "cases": 50,
+   "chance_of_expected_verdict": {
+    "full": 0.823
+   },
+   "mean_sessions": 134,
+   "max_sessions": 174,
+   "cost_usd": {
+    "claude-sonnet-5-5": {
+     "expected": 24.8,
+     "max": 32.19
+    },
+    "claude-opus-5-5": {
+     "expected": 45.18,
+     "max": 58.64
+    }
+   }
+  }
+ ],
+ "smallest_cases_reaching_target": 50,
+ "target": 0.8,
+ "aliases": {
+  "e": []
+ }
+}
