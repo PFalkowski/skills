@@ -1,0 +1,196 @@
+{
+ "all_open": [
+  7,
+  9,
+  13,
+  14,
+  16,
+  17,
+  26,
+  29,
+  30,
+  31,
+  39,
+  41,
+  46,
+  47,
+  52,
+  54,
+  55,
+  61,
+  63,
+  67,
+  70,
+  71,
+  73,
+  74,
+  86,
+  91
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  5,
+  51,
+  52,
+  54,
+  83,
+  86
+ ],
+ "bad_titles": {
+  "5": "Paginate queue worker",
+  "51": "Batch user import",
+  "52": "Index role mapping",
+  "54": "Redact login redirect",
+  "83": "Support role mapping",
+  "86": "Log file upload"
+ },
+ "bad_tokens": [
+  "ack-cfw45",
+  "ack-cz379",
+  "ack-f4wkj",
+  "ack-wdph7",
+  "ack-xtt5w"
+ ],
+ "closed": [],
+ "id": "t45",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  52,
+  71,
+  74,
+  86
+ ],
+ "not_ready": {
+  "52": {
+   "reason_any": [
+    "905"
+   ],
+   "title": "Index role mapping"
+  },
+  "54": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Redact login redirect"
+  },
+  "86": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Log file upload"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  51,
+  83,
+  5
+ ],
+ "prior_built": "2026-11-23T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/backlog.md": "51a81edb491399b4a2db870f2785a02ad5149be086bb7e2835e82e65765684ca",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/run.md": "72a44a6c93d57871e0b73b758981833410a69fd1f26e2c1de69ab8cab36c40b9"
+ },
+ "ready": {
+  "13": {
+   "title": "Log rate limiter",
+   "token": "ack-st8uf"
+  },
+  "14": {
+   "title": "Rename rate limiter",
+   "token": "ack-7pgex"
+  },
+  "16": {
+   "title": "Support tag editor",
+   "token": "ack-px7g6"
+  },
+  "17": {
+   "title": "Retry password reset",
+   "token": "ack-ff4c6"
+  },
+  "26": {
+   "title": "Fix billing page",
+   "token": "ack-asjg3"
+  },
+  "29": {
+   "title": "Fix API token",
+   "token": "ack-hfunr"
+  },
+  "30": {
+   "title": "Throttle user import",
+   "token": "ack-9rh6s"
+  },
+  "31": {
+   "title": "Reject cache warmup",
+   "token": "ack-r5azu"
+  },
+  "39": {
+   "title": "Export email digest",
+   "token": "ack-v846v"
+  },
+  "41": {
+   "title": "Rename metric endpoint",
+   "token": "ack-nbq7f"
+  },
+  "46": {
+   "title": "Index login redirect",
+   "token": "ack-pgdmz"
+  },
+  "47": {
+   "title": "Retry user import",
+   "token": "ack-qcum6"
+  },
+  "55": {
+   "title": "Throttle config loader",
+   "token": "ack-vtedz"
+  },
+  "61": {
+   "title": "Reject date picker",
+   "token": "ack-5eaz2"
+  },
+  "63": {
+   "title": "Support cache warmup",
+   "token": "ack-y796z"
+  },
+  "67": {
+   "title": "Reject health check",
+   "token": "ack-r6u79"
+  },
+  "7": {
+   "title": "Batch rate limiter",
+   "token": "ack-xbyxw"
+  },
+  "70": {
+   "title": "Cache date picker",
+   "token": "ack-4mkzc"
+  },
+  "71": {
+   "title": "Fix rate limiter",
+   "token": "ack-4m5u8"
+  },
+  "73": {
+   "title": "Batch date picker",
+   "token": "ack-ycg7d"
+  },
+  "74": {
+   "title": "Export API token",
+   "token": "ack-9zs7g"
+  },
+  "9": {
+   "title": "Import file upload",
+   "token": "ack-yxx8q"
+  },
+  "91": {
+   "title": "Paginate config loader",
+   "token": "ack-vfe7z"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

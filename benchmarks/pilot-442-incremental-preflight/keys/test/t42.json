@@ -1,0 +1,216 @@
+{
+ "all_open": [
+  5,
+  8,
+  11,
+  13,
+  14,
+  20,
+  30,
+  32,
+  35,
+  39,
+  40,
+  43,
+  45,
+  51,
+  54,
+  56,
+  58,
+  63,
+  64,
+  66,
+  74,
+  75,
+  78,
+  84,
+  86,
+  89,
+  90
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  1,
+  8,
+  32,
+  39,
+  58,
+  65,
+  68,
+  88
+ ],
+ "bad_titles": {
+  "1": "Redact date picker",
+  "32": "Add health check",
+  "39": "Batch user import",
+  "58": "Expire invoice export",
+  "65": "Import API token",
+  "68": "Add tag editor",
+  "8": "Rename backup job",
+  "88": "Reject audit log"
+ },
+ "bad_tokens": [
+  "ack-3trmb",
+  "ack-6dqr4",
+  "ack-gdvyc",
+  "ack-t6d36",
+  "ack-t7kyd",
+  "ack-w5aw4"
+ ],
+ "closed": [],
+ "id": "t42",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  8,
+  35,
+  75
+ ],
+ "not_ready": {
+  "32": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Add health check"
+  },
+  "39": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Batch user import"
+  },
+  "58": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Expire invoice export"
+  },
+  "8": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Rename backup job"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  1,
+  68,
+  65,
+  88
+ ],
+ "prior_built": "2026-11-21T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-21/backlog.md": "3a799b892492e9bad8ffbc9b7d4f43970704688d33d3344055d19737d0c378b8",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-21/run.md": "a81215f5549b69d78273dc397855a3b8b1c3094d9a4719fa889fe541823ecb9b"
+ },
+ "ready": {
+  "11": {
+   "title": "Redact metric endpoint",
+   "token": "ack-h95tx"
+  },
+  "13": {
+   "title": "Log password reset",
+   "token": "ack-sxtkd"
+  },
+  "14": {
+   "title": "Log invoice export",
+   "token": "ack-3gcjg"
+  },
+  "20": {
+   "title": "Support role mapping",
+   "token": "ack-5pynh"
+  },
+  "30": {
+   "title": "Throttle email digest",
+   "token": "ack-v6caz"
+  },
+  "35": {
+   "title": "Index cache warmup",
+   "token": "ack-d363c"
+  },
+  "40": {
+   "title": "Cache rate limiter",
+   "token": "ack-k8gz8"
+  },
+  "43": {
+   "title": "Reject login redirect",
+   "token": "ack-9p93u"
+  },
+  "45": {
+   "title": "Import email digest",
+   "token": "ack-u5rcf"
+  },
+  "5": {
+   "title": "Fix tag editor",
+   "token": "ack-eseup"
+  },
+  "51": {
+   "title": "Batch health check",
+   "token": "ack-47kq9"
+  },
+  "54": {
+   "title": "Support search filter",
+   "token": "ack-h9umj"
+  },
+  "56": {
+   "title": "Index file upload",
+   "token": "ack-5wbpe"
+  },
+  "63": {
+   "title": "Validate metric endpoint",
+   "token": "ack-scpuc"
+  },
+  "64": {
+   "title": "Export password reset",
+   "token": "ack-z8w5z"
+  },
+  "66": {
+   "title": "Fix invoice export",
+   "token": "ack-2bpyf"
+  },
+  "74": {
+   "title": "Export backup job",
+   "token": "ack-s28kc"
+  },
+  "75": {
+   "title": "Fix password reset",
+   "token": "ack-u9jvf"
+  },
+  "78": {
+   "title": "Import audit log",
+   "token": "ack-9qka8"
+  },
+  "84": {
+   "title": "Rename rate limiter",
+   "token": "ack-ff4pj"
+  },
+  "86": {
+   "title": "Reject metric endpoint",
+   "token": "ack-6hvjx"
+  },
+  "89": {
+   "title": "Batch password reset",
+   "token": "ack-h89yn"
+  },
+  "90": {
+   "title": "Cache search filter",
+   "token": "ack-3qwce"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "35": "ack-3trmb"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}
