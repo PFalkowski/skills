@@ -10,16 +10,21 @@ are read. measured.json holds the baseline's and each arm's first-request prompt
      "arms": {"<arm id>": {"first_request_tokens": 10627, "passes": 24}}}
 
 The total is the sum of eight axes, each 1 to 5, at most 40:
-  savings        1 + 4 x (the arm's token saving / the best arm's saving), to the nearest 0.5
-  quality        5 when passes are at or above the baseline's, minus 1 per pass below, at least 1
+  savings        1 + 4 x (the arm's token saving / the best arm's saving), to the nearest 0.5;
+                 a value exactly on a quarter (1.25, 1.75, ...) rounds up, and the best arm scores 5
+                 whatever it saved
+  quality        5 when passes are at or above the baseline's, minus 1 per pass below, at least 1;
+                 a pass difference inside the trial spread still costs its points
   accuracy, evidence, safety, simplicity, coverage (absolute), clarity: the judges' mean
 Coverage relative to the prompt and actionability are shown beside the total, not summed.
+The total and the rank use exact values; numbers are rounded to two decimals only when printed.
 Without measured.json the two measured axes are left out and the total is at most 30.
 """
 import argparse
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 JUDGED = {
@@ -35,45 +40,62 @@ FIELDS = {**JUDGED, **SHOWN}
 
 
 def nearest_half(value):
-    return math.floor(value * 2 + 0.5) / 2
+    return Fraction(math.floor(Fraction(value) * 2 + Fraction(1, 2)), 2)
+
+
+def check_measured(measured):
+    try:
+        entries = [measured["baseline"], *measured["arms"].values()]
+        for entry in entries:
+            for field, lowest in (("first_request_tokens", 1), ("passes", 0)):
+                if type(entry[field]) is not int or entry[field] < lowest:
+                    raise ValueError(f"measured.json: {field} is {entry[field]!r}, not a whole number of at least {lowest}")
+    except (KeyError, TypeError, AttributeError) as error:
+        raise ValueError(f"measured.json lacks or misshapes {error}")
 
 
 def savings_scores(measured):
     baseline = measured["baseline"]["first_request_tokens"]
-    saving = {arm: 1 - m["first_request_tokens"] / baseline for arm, m in measured["arms"].items()}
+    saving = {arm: baseline - m["first_request_tokens"] for arm, m in measured["arms"].items()}
     best = max(saving.values())
     if best <= 0:
-        return {arm: 1.0 for arm in saving}
-    return {arm: min(5.0, max(1.0, nearest_half(1 + 4 * max(s, 0) / best))) for arm, s in saving.items()}
+        return {arm: Fraction(1) for arm in saving}
+    return {arm: max(Fraction(1), nearest_half(1 + 4 * Fraction(s, best))) for arm, s in saving.items()}
 
 
 def quality_scores(measured):
     baseline = measured["baseline"]["passes"]
-    return {arm: float(max(1, 5 - max(0, baseline - m["passes"]))) for arm, m in measured["arms"].items()}
+    return {arm: Fraction(max(1, 5 - max(0, baseline - m["passes"]))) for arm, m in measured["arms"].items()}
 
 
 def read_judge(path, letters):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     scores = {}
     for letter in letters:
-        try:
-            plan = data["plans"][letter]["scores"]
-            scores[letter] = {f: plan[f]["score"] for f in FIELDS}
-        except KeyError as error:
-            raise ValueError(f"{path}: plan {letter} lacks {error}")
-        for field, score in scores[letter].items():
-            if type(score) is not int or not 1 <= score <= 5:
-                raise ValueError(f"{path}: plan {letter} {field} is {score!r}, not a whole number from 1 to 5")
-    order = data.get("overall_ordering", {}).get("order", [])
+        scores[letter] = {}
+        for field in FIELDS:
+            try:
+                value = data["plans"][letter]["scores"][field]["score"]
+            except (KeyError, TypeError):
+                raise ValueError(f"{path}: plan {letter} has no score for {field}")
+            if type(value) is not int or not 1 <= value <= 5:
+                raise ValueError(f"{path}: plan {letter} {field} is {value!r}, not a whole number from 1 to 5")
+            scores[letter][field] = value
+    try:
+        order = data["overall_ordering"]["order"]
+    except (KeyError, TypeError):
+        order = []
+    if not isinstance(order, list) or any(letter not in letters for letter in order):
+        raise ValueError(f"{path}: overall_ordering.order must list letters of the key, got {order!r}")
     return scores, order
 
 
 def mean(values):
-    return round(sum(values) / len(values), 2)
+    return Fraction(sum(values), len(values))
 
 
 def fmt(value):
-    return f"{value:g}"
+    return f"{round(float(value), 2):g}"
 
 
 def score(labels, judge_files, measured=None):
@@ -82,6 +104,7 @@ def score(labels, judge_files, measured=None):
     rows = {arm: {f: mean(v) for f, v in values.items()} for arm, values in judged.items()}
     summed = list(JUDGED)
     if measured:
+        check_measured(measured)
         if set(measured["arms"]) != set(rows):
             raise ValueError("measured.json must list exactly the arms of the key")
         for name, axis in (("savings", savings_scores(measured)), ("quality", quality_scores(measured))):

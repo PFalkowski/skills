@@ -6,17 +6,21 @@
 PLANS and FACTS each hold one `<arm id>.md` per arm. `replace.json` is a list of
 [find, replacement] pairs: every string that identifies an author (the model or tool where a
 plan names itself, a title that carries the author's name, a list of the other plans). The pairs
-are applied to every plan, fact sheet and wording. Nothing else in a plan is changed.
+are applied to every plan, fact sheet and wording in one pass, the longest string first, so that
+one pair cannot eat another and a replacement is never replaced again. A pair that matches nothing
+is refused, and named by its number (counting from 1), never by its text. Nothing else in a plan
+is changed.
 
 Each arm gets a letter from K upward, drawn with `seed`. Every judge folder holds RUBRIC.md,
 BRIEF.md, plan-<letter>.md and facts-<letter>.md. The judges read in rotated order, so no plan
-is first for two judges or last for two judges. The key (seed, letters, orders, replacement
-counts) goes to --key, which must be outside --out and must not exist. Keep it from the judges
+is first for two judges or last for two judges. There are at most 16 arms. The key (seed,
+letters, orders, replacement counts by pair number) goes to --key, which must be outside --out and must not exist. Keep it from the judges
 until every judge file is written.
 """
 import argparse
 import json
 import random
+import re
 import string
 import sys
 from pathlib import Path
@@ -26,6 +30,8 @@ LABELS = string.ascii_uppercase[string.ascii_uppercase.index("K"):]
 
 
 def assign(arm_ids, seed):
+    if len(arm_ids) > len(LABELS):
+        raise ValueError(f"{len(arm_ids)} arms, but only {len(LABELS)} letters ({LABELS[0]} to {LABELS[-1]}) to give them")
     shuffled = sorted(arm_ids)
     random.Random(seed).shuffle(shuffled)
     return dict(zip(LABELS, shuffled))
@@ -43,12 +49,30 @@ def orders(labels, judges):
     return result
 
 
+def check_pairs(pairs):
+    if not isinstance(pairs, list):
+        raise ValueError("the replacement file must hold a list of [find, replacement] pairs")
+    seen = {}
+    for number, pair in enumerate(pairs, 1):
+        if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(part, str) for part in pair) and pair[0]):
+            raise ValueError(f"replacement pair {number} is not a [find, replacement] pair of strings with a non-empty find")
+        if pair[0] in seen:
+            raise ValueError(f"replacement pair {number} has the same find string as pair {seen[pair[0]]}")
+        seen[pair[0]] = number
+
+
 def scrub(text, pairs):
-    counts = []
-    for find, replacement in pairs:
-        counts.append(text.count(find))
-        text = text.replace(find, replacement)
-    return text, counts
+    counts = [0] * len(pairs)
+    if not pairs:
+        return text, counts
+    index = {find: i for i, (find, _) in enumerate(pairs)}
+    pattern = re.compile("|".join(re.escape(find) for find in sorted(index, key=len, reverse=True)))
+
+    def swap(match):
+        counts[index[match.group()]] += 1
+        return pairs[index[match.group()]][1]
+
+    return pattern.sub(swap, text), counts
 
 
 def wordings(arms, labels):
@@ -80,25 +104,34 @@ def read_each(folder, arm_ids, kind):
 
 
 def blind(arms, plans, facts, pairs, seed, judges, out, rubric, brief):
+    check_pairs(pairs)
     arm_ids = [arm["id"] for arm in arms]
     labels = assign(arm_ids, seed)
     reading = orders(labels, judges)
-    wording = scrub(wordings(arms, labels), pairs)[0]
+    wording, found = scrub(wordings(arms, labels), pairs)
+    totals = list(found)
+    counts = {"wording": dict(enumerate(found, 1))}
     rubric = render(rubric, {"WORDINGS": wording})
-    counts = {}
     clean = {}
     for label, arm_id in labels.items():
         for kind, source in (("plan", plans), ("facts", facts)):
             text, found = scrub(source[arm_id], pairs)
             clean[(kind, label)] = text
-            counts[f"{kind}-{label}"] = dict(zip((find for find, _ in pairs), found))
+            counts[f"{kind}-{label}"] = dict(enumerate(found, 1))
+            totals = [a + b for a, b in zip(totals, found)]
             leaked = [i for i in arm_ids if i in text]
             if leaked:
                 raise ValueError(f"{kind} of plan {label} still contains arm id {leaked[0]!r}: add it to the replacements")
+    unmatched = [str(number) for number, total in enumerate(totals, 1) if total == 0]
+    if unmatched:
+        raise ValueError(f"replacement pair {', '.join(unmatched)} matches nothing once the longer pairs have run: fix or remove it")
     out = Path(out)
+    for judge in reading:
+        if (out / judge).exists():
+            raise ValueError(f"{out / judge} exists; a judge folder is never overwritten")
     for judge, order in reading.items():
         folder = out / judge
-        folder.mkdir(parents=True, exist_ok=False)
+        folder.mkdir(parents=True)
         (folder / "RUBRIC.md").write_text(rubric, encoding="utf-8")
         values = {
             "JUDGE_ID": judge,
@@ -111,7 +144,7 @@ def blind(arms, plans, facts, pairs, seed, judges, out, rubric, brief):
         for label in labels:
             (folder / f"plan-{label}.md").write_text(clean[("plan", label)], encoding="utf-8")
             (folder / f"facts-{label}.md").write_text(clean[("facts", label)], encoding="utf-8")
-    return {"seed": seed, "labels": labels, "orders": reading, "replacements": counts}
+    return {"seed": seed, "labels": labels, "orders": reading, "replacements": counts, "pair_totals": dict(enumerate(totals, 1))}
 
 
 def main(argv=None):
@@ -129,6 +162,10 @@ def main(argv=None):
     if key.exists() or out == key or out in key.parents:
         print(f"blind refused: {key} exists or is inside {out}; the key is never overwritten and stays outside the judges' folders", file=sys.stderr)
         return 2
+    holder = next(path for path in (key.parent, *key.parent.parents) if path.exists())
+    if not holder.is_dir():
+        print(f"blind refused: {holder} is a file, so the key cannot be written under it", file=sys.stderr)
+        return 2
     try:
         arms = json.loads(Path(args.arms).read_text(encoding="utf-8"))["arms"]
         pairs = json.loads(Path(args.replace).read_text(encoding="utf-8"))
@@ -141,7 +178,7 @@ def main(argv=None):
             (HERE / "rubric.md").read_text(encoding="utf-8"),
             (HERE / "judge-prompt.md").read_text(encoding="utf-8"),
         )
-    except (ValueError, FileExistsError) as error:
+    except (ValueError, KeyError, OSError) as error:
         print(f"blind refused: {error}", file=sys.stderr)
         return 2
     key.parent.mkdir(parents=True, exist_ok=True)
@@ -149,8 +186,8 @@ def main(argv=None):
     print("Letters:", ", ".join(sorted(result["labels"])))
     for judge, order in result["orders"].items():
         print(f"  {judge}: {' then '.join(order)}")
-    for name, found in result["replacements"].items():
-        print(f"  {name}: {sum(found.values())} replacements")
+    for number, total in result["pair_totals"].items():
+        print(f"  pair {number}: {total} replacements")
     print(f"Key written to {key}. Do not read it until every judge has finished.")
     return 0
 
