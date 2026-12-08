@@ -1,0 +1,54 @@
+{
+ "claims": {
+  "full": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "futility",
+   "look": 1,
+   "effect": 0.0664,
+   "interval": [
+    -0.1158,
+    0.2486
+   ]
+  }
+ },
+ "looks": [
+  {
+   "look": 1,
+   "cases": 30,
+   "a_rate": 0.327,
+   "b_rate": 0.394,
+   "sensitivity": 0.3272727272727272,
+   "sensitivity_low": 0.2602339495231682,
+   "full": {
+    "effect": 0.0664,
+    "lo": -0.1158,
+    "hi": 0.2486,
+    "verdict": "INCONCLUSIVE"
+   }
+  }
+ ],
+ "cases_used": 30,
+ "stop": "all claims decided",
+ "extras": {
+  "cases_used": 30,
+  "base_quality": {
+   "wins": 1,
+   "losses": 0,
+   "effect": 0.033,
+   "interval": [
+    -0.135,
+    0.195
+   ],
+   "non_inferior": true
+  },
+  "saving": {
+   "incremental_clusters": 19,
+   "median_unneeded_bodies_read_b": 25,
+   "tracker_bytes_ratio_a_over_b": 1.01,
+   "token_ratio_b_over_a": 1.284,
+   "met": false
+  }
+ },
+ "runs": 114,
+ "spent_usd": 15.68
+}
