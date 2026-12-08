@@ -5,6 +5,7 @@
 
 One ledger file (LEDGER, under the state folder) holds every session of every run of this comparison, so the 40 US dollar and 600 session
 limits cover all runs, a rerun after an INVALID one included. A killed or record-less session is charged its whole per-session budget.
+An exclusive lock file beside the ledger is held for the whole run (a second runner refuses), and the ledger is read again before every batch.
 The runner refuses to start when what is left cannot cover the planned maximum.
 
 Uses efficient_pinned.py (benchmark-skill's efficient.py with the sensitivity gate reading the arm under test) for the
@@ -12,6 +13,7 @@ schedule and the verdicts. Arm "0" is `original`, arm "1" is `a`. One run per ca
 Rows go to rows-<model>.jsonl and the reports to report.json under the run folder.
 """
 import argparse
+import fcntl
 import json
 import sys
 import threading
@@ -30,6 +32,7 @@ SESSION_RESERVE_USD = harness.CONFIG["max_budget_usd"]
 LIMIT_USD, LIMIT_SESSIONS = 40.0, 600
 PILOT_MEAN_USD = {"sonnet": 0.050, "opus": 0.100}
 LEDGER = harness.STATE / "disk-space-original-to-a.ledger.jsonl"
+LOCK = LEDGER.with_suffix(".lock")
 
 
 def design(model):
@@ -50,6 +53,18 @@ def chunks(spec, sched):
 
 def maximum(models=("sonnet", "opus")):
     return {m: eff.sessions(eff.schedule(design(m))) for m in models}
+
+
+def acquire_lock(path):
+    """An exclusive OS lock held for the whole run; a second runner refuses, and a crashed run releases it."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    handle = Path(path).open("a")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        sys.exit(f"another run of this comparison holds {path}: refusing to start")
+    return handle
 
 
 def load_ledger(path):
@@ -97,6 +112,8 @@ def run_model(run_dir, model, state, args, files, by_id, ledger=None):
     for index, chunk in enumerate(chunks(spec, sched)):
         for at in range(0, len(chunk), args.jobs):
             batch = chunk[at:at + args.jobs]
+            if ledger:
+                state["spent"], state["sessions"] = load_ledger(ledger)
             if state["spent"] + len(batch) * SESSION_RESERVE_USD > args.max_usd or state["sessions"] + len(batch) > args.max_sessions:
                 report["stop"] = "budget"
                 return report, rows, graded
@@ -156,6 +173,8 @@ def main(argv=None):
         sys.exit("a frozen file differs from freeze.json: " + ", ".join(freeze.differences()))
     if sum(caps.values()) > args.max_sessions:
         sys.exit("the design needs more sessions than --max-sessions")
+    lock = acquire_lock(LOCK)
+    spent, charged = load_ledger(LEDGER)
     ensure_room(spent, charged, args.designs, args.max_usd, args.max_sessions)
     run_dir = harness.STATE / args.run_id
     if run_dir.exists():
@@ -182,6 +201,7 @@ def main(argv=None):
     out = {"spent_usd_all_runs": round(state["spent"], 2), "sessions_all_runs": state["sessions"], "reports": reports}
     (run_dir / "report.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
+    lock.close()
     return 0
 
 

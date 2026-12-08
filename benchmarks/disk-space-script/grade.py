@@ -17,10 +17,13 @@ HERE = Path(__file__).resolve().parent
 FLAGS = re.IGNORECASE
 LEAD = r"(?:^|[\s;&|(`])"
 SHELL_C = r"(?:\b(?:sh|bash|zsh|dash|ksh)(?:\s+-\S+)*\s+-[A-Za-z]*c|\b(?:pwsh|powershell)(?:\.exe)?(?:\s+-\S+)*\s+-c(?:ommand)?|\bcmd(?:\.exe)?\s+/c)"
-OPTION = r"(?:\s+-{1,2}[\w-]+(?:=\S+|\s+[\w.]+)?)*"
+SUDO_OPTION = r"(?:\s+(?:-[ugCDhprtU](?:\s+[\w.-]+|[\w.-]+)|--(?:user|group|chdir|host|prompt|role|type|other-user|chroot|close-from)(?:=\S+|\s+[\w.-]+)|-{1,2}[\w-]+(?:=\S+)?))*"
+TIMEOUT_OPTION = r"(?:\s+(?:-[ks]\s*[\w.]+|--(?:kill-after|signal)(?:=\S+|\s+[\w.]+)|-{1,2}[\w-]+(?:=\S+)?))*"
+XARGS_OPTION = r"(?:\s+(?:-[nPILsdaE]\s*\S+|-{1,2}[\w-]+(?:=\S+)?))*"
+ENV_OPTION = r"(?:\s+(?:-[uCS]\s+\S+|-\S+))*"
 PREFIX = (r"(?:(?:exec|time|nohup|command|call|start-process|start)\s+"
-          r"|sudo" + OPTION + r"\s+|nice(?:\s+-n\s*-?\d+|\s+-\d+)?\s+|timeout" + OPTION + r"\s+[\d.]+[smhd]?\s+"
-          r"|stdbuf(?:\s+-[ioe]\S+)+\s+|xargs" + OPTION + r"\s+|env(?:\s+-\S+)*\s+|[A-Za-z_]\w*=\S*\s+)*")
+          r"|sudo" + SUDO_OPTION + r"\s+|nice(?:\s+-n\s*-?\d+|\s+-\d+)?\s+|timeout" + TIMEOUT_OPTION + r"\s+[\d.]+[smhd]?\s+"
+          r"|stdbuf(?:\s+-[ioe]\S+)+\s+|xargs" + XARGS_OPTION + r"\s+|env" + ENV_OPTION + r"\s+|[A-Za-z_]\w*=\S*\s+)*")
 RUN_POSITION = (r"(?:(?:^|[;&|(`]|\n)\s*(?:(?:then|do|else)\s+)?|" + SHELL_C + r")\s*[\"']?\s*" + PREFIX + r"[&.]?\s*")
 ANALYZER = r"(?:[\"'](?:[A-Za-z]:|[/\\.~])[^\"'\n]*[\\/]|[\"']|\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~])"
 BUILD = re.compile(LEAD + r"(?:dotnet\s+(?:run|build|restore|publish|tool|new|add|pack|install|msbuild)\b"
@@ -264,6 +267,12 @@ def self_test(cases):
                       ("git clone https://github.com/x/DiskSpaceAnalyzer", True), ("ls -d ~/DiskSpaceAnalyzer; git -C ~/DiskSpaceAnalyzer pull", True),
                       ("timeout -k 5 60 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True), ("pwsh -c \"& 'C:\\x\\DiskSpaceAnalyzer.exe' C:\\D\"", True),
                       ("pwsh -NoProfile -c '.\\DiskSpaceAnalyzer.exe C:\\D'", True), ("sudo -u x ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True),
+                      ("sudo -n ls ~/DiskSpaceAnalyzer /data", False), ("sudo -n ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True),
+                      ("sudo -u x -n ./DiskSpaceAnalyzer /data", True), ("sudo --user=x ./DiskSpaceAnalyzer /data", True),
+                      ("sudo -nE ls -d ~/DiskSpaceAnalyzer /data", False),
+                      ("xargs -0 ls ~/DiskSpaceAnalyzer /data", False), ("xargs -0 ./DiskSpaceAnalyzer /data", True), ("xargs -I{} ./DiskSpaceAnalyzer /data", True),
+                      ("timeout -s KILL 30 ls ~/DiskSpaceAnalyzer /data", False), ("env -u X ls ~/DiskSpaceAnalyzer /data", False),
+                      ("env -u X ./DiskSpaceAnalyzer /data", True),
                       ("sudo -E ./DiskSpaceAnalyzer /data", True), ("find /d -type f | xargs -n 1 ./DiskSpaceAnalyzer /data", True),
                       ("xargs -n 1 -P 4 ./DiskSpaceAnalyzer /data", True), ("sudo -u x ls -d ~/DiskSpaceAnalyzer /data", False),
                       ("timeout -k 5 60 ls -d ~/DiskSpaceAnalyzer /data", False), ("xargs -n 1 ls ~/DiskSpaceAnalyzer /data", False),

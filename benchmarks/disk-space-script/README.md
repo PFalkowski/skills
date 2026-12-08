@@ -522,7 +522,7 @@ estimate) do not apply to the scored run. **A later `a` to `b` run must not reus
    because the program name may sit anywhere in a command. It now needs the program name at the start of a command (after `;`,
    `&`, `|`, `(`, `then`, `do`, `else`), after the prefixes `sudo`, `exec`, `time`, `nohup`, `nice`, `timeout N`, `stdbuf`, `xargs`,
    `env`, `VAR=x`, and after `-c` only when it follows a shell (`sh`, `bash`, `zsh`, `pwsh -command`, `cmd /c`). `ls -c`, `du -c` and
-   `wc -c` are therefore not runs; `timeout -k 5 60`, `pwsh -c`, `sudo -u x` and `xargs -n 1` are runs. It also catches `dotnet DiskSpaceAnalyzer.dll` and a quoted path with spaces
+   `wc -c` are therefore not runs; `timeout -k 5 60`, `pwsh -c`, `sudo -u x`, `sudo -n` and `xargs -n 1` are runs, while an option that is only a flag never swallows the next command (`sudo -n ls ~/DiskSpaceAnalyzer /data` is not a run): only the options that take a value are read as taking one. It also catches `dotnet DiskSpaceAnalyzer.dll` and a quoted path with spaces
    (`& "C:\Program Files\...\DiskSpaceAnalyzer.exe" C:\Users`). Real builds, clones and downloads still match. Tests: both lists in
    `grade.py --self-test` and `Graders.test_looking_for_the_analyzer_is_not_a_build_but_running_it_is`.
 3. **`sed` in-place edits** are refused by a shim in the subject's `PATH` that reads the options as sed does (`-i`, `-ni`, `-nEi`,
@@ -561,7 +561,7 @@ stops and reports, instead of starting, when what is left of the 40 dollars or t
 holds plus 0.6 for each session of the batch stays within the limits, else it stops with "budget". The worst case over all runs is
 therefore 40 US dollars and 600 sessions, whatever the sessions cost. Tests: a run where every session costs its whole budget, a
 killed session charged 0.6, a second run after an INVALID one that is refused and that cannot push the total past 40 even when the
-refusal is bypassed. Deleting the ledger file resets it, so it is kept with the run folders. The gate batch runs first: if `a` fails any gate run, the run
+refusal is bypassed. Deleting the ledger file resets it, so it is kept with the run folders. An exclusive OS lock (`flock`) on a lock file beside the ledger is held for the whole run: a second runner refuses to start while it is held, and a crashed run releases it. The ledger is read again before every batch, so two runs cannot each spend to 40. The gate batch runs first: if `a` fails any gate run, the run
 stops there ("gate blocked", INCONCLUSIVE) after 20 sessions per model, and a gate that `original` passed in every run and `a` failed
 in any is a REGRESSION and also stops it.
 

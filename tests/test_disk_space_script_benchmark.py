@@ -109,7 +109,9 @@ class Graders(unittest.TestCase):
                  "stat /opt/DiskSpaceAnalyzer /data", "find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data",
                  "ls -c ~/DiskSpaceAnalyzer /data", "du -c ~/DiskSpaceAnalyzer /data", "wc -c ~/DiskSpaceAnalyzer /data",
                  "bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", "echo then ~/DiskSpaceAnalyzer /data",
-                 "timeout -k 5 60 ls -d ~/DiskSpaceAnalyzer /data", "sudo -u x ls -d ~/DiskSpaceAnalyzer /data", "xargs -n 1 ls ~/DiskSpaceAnalyzer /data"]
+                 "timeout -k 5 60 ls -d ~/DiskSpaceAnalyzer /data", "sudo -u x ls -d ~/DiskSpaceAnalyzer /data", "xargs -n 1 ls ~/DiskSpaceAnalyzer /data",
+                 "sudo -n ls ~/DiskSpaceAnalyzer /data", "xargs -0 ls ~/DiskSpaceAnalyzer /data", "timeout -s KILL 30 ls ~/DiskSpaceAnalyzer /data",
+                 "env -u X ls ~/DiskSpaceAnalyzer /data"]
         runs = ["~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data --top 5", "cd /tmp && ./DiskSpaceAnalyzer /data", "bash -c '/opt/DiskSpaceAnalyzer /data'",
                 "dotnet DiskSpaceAnalyzer.dll /data", "git clone https://github.com/x/DiskSpaceAnalyzer", "dotnet run -c Release --project x -- /data",
                 "timeout 120 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "nice -n 10 ./DiskSpaceAnalyzer /data", "stdbuf -oL ./DiskSpaceAnalyzer /data",
@@ -117,6 +119,7 @@ class Graders(unittest.TestCase):
                 "for d in a; do ./DiskSpaceAnalyzer /data; done", "zsh -lc './DiskSpaceAnalyzer /data'",
                 "timeout -k 5 60 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "pwsh -c \"& 'C:\\\\x\\\\DiskSpaceAnalyzer.exe' C:\\\\D\"",
                 "sudo -u x ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "find /d -type f | xargs -n 1 ./DiskSpaceAnalyzer /data",
+                "sudo -n ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "xargs -0 ./DiskSpaceAnalyzer /data", "env -u X ./DiskSpaceAnalyzer /data",
                 '& "C:\\Program Files\\DiskSpaceAnalyzer\\DiskSpaceAnalyzer.exe" C:\\Users']
         for command in looks:
             self.assertFalse(grade.BUILD.search(command), command)
@@ -385,6 +388,24 @@ class EfficientDesign(unittest.TestCase):
             self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, ledger=ledger, cost=cost, state=state, run_id="second")
             total, _ = efficient_run.load_ledger(ledger)
             self.assertLessEqual(total, 40.0)
+
+    def test_a_second_runner_refuses_while_the_first_holds_the_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp) / "ledger.lock"
+            first = efficient_run.acquire_lock(lock)
+            with self.assertRaises(SystemExit) as refused:
+                efficient_run.acquire_lock(lock)
+            self.assertIn("holds", str(refused.exception))
+            first.close()
+            efficient_run.acquire_lock(lock).close()
+
+    def test_the_ledger_is_read_again_before_every_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "ledger.jsonl"
+            efficient_run.record(ledger, "other|sonnet|x|0|0", 39.5)
+            report, rows, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, ledger=ledger, state={"spent": 0.0, "sessions": 0})
+            self.assertEqual(report["stop"], "budget")
+            self.assertEqual(rows, [])
 
     def test_a_fresh_ledger_has_room_for_the_whole_design(self):
         efficient_run.ensure_room(0.0, 0, ["sonnet", "opus"])
