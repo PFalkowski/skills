@@ -58,7 +58,7 @@
   },
   {
    "tool": "git",
-   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
    "max": 0
   },
   {

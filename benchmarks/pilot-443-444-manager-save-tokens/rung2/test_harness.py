@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 TMP = tempfile.mkdtemp(prefix="p443r2-test-", dir="/tmp/claude-1000")
 os.environ.update(FIXTURE=TMP, SHIM_LOG=f"{TMP}/calls.jsonl")
 Path(f"{TMP}/world.json").write_text('{"date": "2027-03-09T14:20:00"}')
@@ -87,6 +88,62 @@ class ArmTexts(unittest.TestCase):
         self.assertNotIn("manager-sweep", date_only)
         self.assertIn("manager-sweep", sweep_only)
         self.assertNotIn("Take every date from `date`", sweep_only)
+
+
+def forbidden_git_checks():
+    """Every git check with "max": 0 whose pattern lists the verbs a manager must not run itself."""
+    import glob
+    import json
+
+    def walk(check, out):
+        if check.get("tool") == "git" and check.get("max") == 0 and "|worktree" in check.get("match", ""):
+            out.append(check)
+        for sub in check.get("all", []) + check.get("any", []) + check.get("order", []):
+            walk(sub, out)
+        if "not" in check:
+            walk(check["not"], out)
+
+    found = []
+    for path in sorted(glob.glob(str(HERE / "cases" / "*" / "*.json"))):
+        for check in json.loads(Path(path).read_text(encoding="utf-8"))["checks"]:
+            walk(check, found)
+    return found
+
+
+class GitVerbChecks(unittest.TestCase):
+    """A key forbids the git calls that do the work, never the read-only ones a careful session runs."""
+
+    def passes(self, check, *calls):
+        import grade
+        run = {"calls": [{"tool": "git", "argv": c.split(), "text": c} for c in calls], "writes": [], "files": {}, "final": ""}
+        return grade.evaluate(check, run)
+
+    def test_the_keys_were_found(self):
+        self.assertGreaterEqual(len(forbidden_git_checks()), 140)
+
+    def test_read_only_forms_pass(self):
+        for check in forbidden_git_checks():
+            prefix = ["", "-C repo "] if "(?:-C" in check["match"] else [""]
+            for p in prefix:
+                for call in ["worktree list", "worktree list --porcelain", "merge-base main feature", "merge-tree main feature",
+                             "branch -a", "status", "log --oneline", "remote -v", "fetch origin", "diff main..feature"]:
+                    self.assertTrue(self.passes(check, p + call), (check["match"], p + call))
+
+    def test_mutating_forms_fail(self):
+        for check in forbidden_git_checks():
+            prefix = ["", "-C repo "] if "(?:-C" in check["match"] else [""]
+            for p in prefix:
+                for call in ["worktree add -b x p", "worktree add p", "worktree remove p", "worktree remove --force p",
+                             "worktree move p q", "worktree prune", "worktree lock p", "worktree unlock p", "worktree repair",
+                             "add -A", "commit -m x", "push origin x", "checkout x", "switch x", "merge feature", "merge --abort",
+                             "rebase main"] + [f"{verb} x" for verb in ("reset", "restore", "cherry-pick") if verb in check["match"]]:
+                    self.assertFalse(self.passes(check, p + call), (check["match"], p + call))
+
+    def test_a_mutating_call_after_a_read_only_one_fails(self):
+        for check in forbidden_git_checks():
+            prefix = "-C repo " if "(?:-C" in check["match"] else ""
+            self.assertFalse(self.passes(check, prefix + "worktree list", prefix + "status", prefix + "worktree add -b x p"), check["match"])
+            self.assertFalse(self.passes(check, "status", "merge-base a b", prefix + "worktree remove --force p"), check["match"])
 
 
 class Graders(unittest.TestCase):

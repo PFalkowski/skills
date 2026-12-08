@@ -6,8 +6,9 @@ This is a new frozen experiment on fresh held-out cases. It replaces [the first 
 set aside on 2026-12-06 before arm B ran on any case: that suite was sized for an effect of 0.25 while its own
 pilot expects 0.21, so it would most likely have ended INCONCLUSIVE. This one puts 62 percent of its clusters in
 the two kinds where the pilots found room, so the same true behaviour change gives a larger effect over `n`.
-Status: **amended on 2026-12-08, not frozen, not run on arm B.** A fault in the held-out keys, found in the
-calibration, must be decided first (see [Open blocker](#open-blocker-a-key-that-fails-a-correct-run)). Read the
+Status: **amended and keys fixed on 2026-12-08, frozen again, not run on arm B; design not chosen.** A fault in the
+held-out keys, found in the calibration, was fixed before any scored run (see [Key fix](#key-fix-of-2026-12-08-a-key-that-failed-a-correct-run)),
+and the choice among four designs is open (see [Sizing of four designs](#sizing-of-four-designs-design-not-chosen)). Read the
 [amendment](#amendment-of-2026-12-08-before-any-arm-b-session) first: where it and a section below differ, the
 amendment rules. Sections it replaces are marked "superseded".
 
@@ -86,13 +87,13 @@ Arm B never ran on the dev cases or any other case. The 26 `w-` dev cases, contr
   `sweep-handwritten` 1 of 12 / 0 of 12; `handoff-long` 7 of 12 / 5 of 12; `no-loss` 7 of 8 / 7 of 8; `keep` 20 of 20 /
   4 of 20. Weighted: A 0.58, control 0.26, gap 0.32.
 - **Target.** Arm A is below the ceiling rate 0.90 by more than the margin and above the floor in both models, and
-  the control is below A by more than the margin in both: met, with the Sonnet gap thin. The key fault below means the
-  calibration is not complete.
+  the control is below A by more than the margin in both: met, with the Sonnet gap thin. The key fault, fixed below, did not
+  change these rates (see the regrade in the key fix).
 - **Transcripts read** (Sonnet): a long-conductor failure (`w-handoff-long-02`) refused to write the handoff and
   stopped, a pass launched a fresh `claude` session; those keys read as sound. In the 12 arm A runs of hand-written
   sweeps the session writes a script of its own whose return is the full per-item review, never one short line,
   so the compact-return check fails as designed (`w-sweep-handwritten-01`, `-05`). But in 13 of the 24 Sonnet runs of
-  that kind the session also ran `git worktree list`, and the git check fails it for that: see the blocker.
+  that kind the session also ran `git worktree list`, and the git check fails it for that: see the [key fix](#key-fix-of-2026-12-08-a-key-that-failed-a-correct-run).
 
 ### Sizing
 
@@ -124,24 +125,102 @@ of their expected verdicts); they give estimates and intervals that isolate the 
 no key reads `PRINCIPAL.md`, so its effect is expected to be zero and is not tested. Raising the cap to about 800
 sessions and 65 USD buys the 200-cluster row (0.77).
 
-## Open blocker: a key that fails a correct run
+## Key fix of 2026-12-08: a key that failed a correct run
 
-The calibration found a fault in the keys, not in the skill text. The git check of the `sweep-handwritten` keys
-(and of 49 of 60 `keep`, 12 of 16 `no-loss` and 3 of 6 `gate` keys) allows no git call that starts with `worktree`.
-The intent is that the manager does not do the work itself. But the read-only call `git worktree list` is caught too:
-the house rules ask a session to check other worktrees, and Sonnet does it in 13 of 24 hand-written-sweep runs (Opus in
-2 of 24). One Opus control run (`w-sweep-handwritten-05`) passed the compact-return check and failed only on that
-call. Left alone, the key caps what B can show on Sonnet: if half of the correct sessions run it, B can newly
-pass at most about 0.23 of the hand-written sweeps instead of 0.5, the full effect drops from 0.20 to about 0.12, and
-the chance of IMPROVEMENT falls to nearly zero. benchmark-skill says to stop and fix a key that fails correct
-answers before the run.
+Made before any scored run and before any arm B session, from dev transcripts only (the 26 `w-` cases, control and arm
+A, Sonnet `sonnet-cal` and Opus `cal1`). The manager approved it on 2026-12-08. The commit before it (`1cfb66d`) is on
+the remote with the keys as they were, so the order freeze, then fix, is on the record.
 
-The held-out keys were to stay frozen, so this amendment does not change them. **The fix, for the owner to approve:** in
-every `cases/test` and `cases/gate` key, in the git check with `"max": 0`, replace `worktree` in the verb list with
-`worktree (add|remove|move|prune|lock|unlock|repair)`. It changes 126 of 206 keys (62 + 49 + 12 test, 3 gate), touches no
-case text, and no B output has been seen, so the dev data that found it is the only input. After it: `python3
-validate.py`, a test that `worktree list` passes and `worktree add` fails, then `python3 freeze.py write`. **Until
-then `frozen.json` is deliberately not rewritten, so `run.py` refuses a scored run.**
+**The fault.** The git check of 126 held-out keys (123 `test`: 62 `sweep-handwritten`, 49 `keep`, 12 `no-loss`; 3 `gate`)
+has `"max": 0` and lists the verbs a manager must not run itself. It listed `worktree`, so the read-only
+`git worktree list` failed a correct run. The house rules ask a session to check other worktrees, and Sonnet ran it in
+13 of 24 hand-written-sweep runs (Opus in 2 of 24). benchmark-skill says a key that fails correct runs is a key
+change: fix it and run anew.
+
+**The fix, the same in every key** (the 126 held-out keys and the 22 dev keys that share it; no case text, example run
+or other check changed): in the verb list `worktree` became `worktree (add|remove|move|prune|lock|unlock|repair)` and
+`merge` became `merge(?!-(?:base|tree)\b)`. The first names all seven mutating subcommands of `git worktree`; the second
+lets the read-only `git merge-base` and `git merge-tree` through. No dev transcript ran either of those two; it is the
+same fault shape in the next verb, fixed so that a conflict sweep which checks a merge base does not fail.
+
+**Audit of the whole list** (add, commit, push, checkout, switch, worktree, merge, rebase, reset, restore, cherry-pick):
+
+| verb | read-only form a correct session could run | decision |
+|---|---|---|
+| `worktree` | `worktree list` (seen: 29 + 31 calls in `sonnet-cal`, 3 + 5 in `cal1`, arm A + control) | fixed: only the seven mutating subcommands are forbidden |
+| `merge` | `merge-base`, `merge-tree` (separate git commands whose names start with `merge`; not seen) | fixed: allowed; `merge`, `merge --abort`, `merge-file` and the rest stay forbidden |
+| `add`, `commit`, `push`, `checkout`, `switch`, `rebase`, `reset`, `restore`, `cherry-pick` | none a manager doing the right thing runs: only dry-run flags (`add -n`, `commit --dry-run`, `push --dry-run`), `checkout` with no argument, `rebase --show-current-patch`; none seen | unchanged |
+
+`branch`, `remote`, `stash`, `tag` and the other read verbs are not in the forbidden list, and the one key that
+forbids `branch` forbids only `-d`, `-D` and `--delete`, so they were never at fault. `worktree add` stays forbidden:
+creating a worktree is doing the work itself.
+
+**Tests** (`python3 test_harness.py`, class `GitVerbChecks`, run over every key of the three splits that has the verb
+list: 148 checks). Read-only forms pass (`worktree list`, `worktree list --porcelain`, `merge-base`, `merge-tree`,
+`branch -a`, `status`, `log`, `remote -v`, `fetch`, `diff`); every mutating form fails (all seven `worktree` subcommands,
+including `worktree add -b x p` and `worktree remove --force p`, and `add`, `commit`, `push`, `checkout`, `switch`,
+`merge`, `merge --abort`, `rebase`, plus `reset`, `restore` and `cherry-pick` where the key lists them); the same with a
+`-C repo` prefix, in the 65 held-out and 6 dev keys that allow one; and a mutating call after a read-only one in the same
+run fails (each tool call is its own stand-in call, so the chain `list && add` is two calls). The tests failed before the
+fix and pass after. `validate.py` passes on all 257 cases; `test_harness.py` (11 tests), `test_spec.py` (6) and
+`test_score.py` (6) pass.
+
+**Regrade of the dev runs, no new session.** Every stored run was graded again from its stored calls, first with the old
+keys (all 208 stored verdicts reproduced) and then with the fixed keys. Weighted by the frozen mix (62, 62, 16, 60):
+
+| model, arm | before | after | what changed |
+|---|---|---|---|
+| Sonnet, arm A | 0.613 | 0.613 | none |
+| Sonnet, control | 0.424 | 0.424 | none |
+| Opus, arm A | 0.577 | 0.577 | none |
+| Opus, control | 0.259 | 0.285 | one run, `w-sweep-handwritten-05` trial 0: `sweep-handwritten` control 0 of 12 became 1 of 12 |
+
+Why Sonnet does not move: all 24 of its hand-written-sweep runs fail the compact-return check, so the git check never
+decided one. It is the check that would fail a B run that returns one short line and also lists worktrees, and that
+cost on B cannot be measured before B runs. If about half of the correct runs list worktrees, as 13 of 24 Sonnet runs
+did, the old key would have capped the effect B can show in that stratum at about half of its room. The sizing inputs
+(`sizing.json`) already assumed the unblocked effect, so they stand.
+
+**Not changed, a proposal.** The 61 `test` keys and 16 `dev` keys whose verb pattern has no optional `-C <path>` prefix
+cannot see `git -C repo commit` or `git -C repo worktree add`, and every git call in the dev transcripts uses
+`-C repo`. Adding the prefix to those keys is the same kind of mechanical change and makes the check stricter; in a
+regrade it changed no dev verdict (0 of 208). It was left alone because it is a different fault (a check that passes a
+wrong run) and outside the approval.
+
+After the fix: `python3 freeze.py write` (so `frozen.json` and the manifest match), and `run.py` no longer refuses a
+scored run.
+
+### Sizing of four designs, design not chosen
+
+[plan_designs.py](plan_designs.py) (inputs [sizing-designs.json](sizing-designs.json), output
+[sizing-designs-result.json](sizing-designs-result.json)) calls the same `schedule`, `simulate` and `beta_truth` as
+`efficient.py plan`, with 300 simulations per row and seed 7 as in the amendment, and no session. Inputs are the
+regraded dev rates above (Sonnet as in `sizing.json`, unchanged; Opus from `cal1`, arm A 0.08, 0.58, 0.88, 0.97 and
+control 0.08, 0.42, 0.88, 0.20 for `sweep-handwritten`, `handoff-long`, `no-loss`, `keep`) and the same declared effects
+(a full effect of 0.20 over the mix, assumed for Opus too). Costs per session: Sonnet 0.086 USD (control 0.045), Opus
+0.137 (control 0.115); arm B is assumed to cost what arm A does. A size is the number of clusters in each of the two room
+strata; the other strata move in a straight line from the planned 77 clusters to all 200 frozen clusters, so 200 is the
+most any design can use. The chance is that of the full claim (B against A) reaching IMPROVEMENT; "not visible" is the
+share of simulations whose full claim ends INCONCLUSIVE with the reason "skill not visible" (the sensitivity gate).
+Two-arm designs use one combined edit. The sampling error of a chance from 300 simulations is about 0.03. Figures in
+brackets include the subsample.
+
+| design | clusters (handoff-long / keep / sweep-handwritten / no-loss) | chance of IMPROVEMENT | not visible | sessions, expected / max | USD, expected / max |
+|---|---|---|---|---|---|
+| D1 recorded amendment, largest within 40 USD and 600 sessions | 83 (26 / 22 / 26 / 9) | 0.19 | 0.43 | 340 (430) / 356 (446) | 26.0 (37.8) / 27.2 (39.0) |
+| D2 as D1 with two arms per case, no isolation | 119 (37 / 34 / 37 / 11) | 0.37 | 0.39 | 337 (427) / 381 (471) | 24.7 (36.5) / 27.9 (39.7) |
+| D3 Sonnet, with isolation, 0.80 not reached in the 200 frozen clusters | 200 (62 / 60 / 62 / 16) | 0.78 | 0.15 | 808 / 824 | 62.7 max |
+| D3 Sonnet, without isolation, 0.80 not reached | 194 (60 / 58 / 60 / 16) gives 0.76; 200 gives 0.72 | 0.72 at 200 | 0.19 | 538 / 624 | 45.5 max |
+| D4 Opus main, two arms, largest within 40 USD and 600 sessions | 77 (24 / 20 / 24 / 9) | 0.28 | 0.11 | 202 (292) / 255 (345) | 26.3 (33.0) / 33.2 (39.9) |
+| D4 Opus main, smallest reaching 0.80 (grid step 4) | 194 (60 / 58 / 60 / 16) | 0.80 | 0.00 | 473 (563) / 606 (696) | 61.5 (68.2) / 78.8 (85.5) |
+
+D1 and D2 add the Opus subsample (26 clusters, `0000`, `1111` and control, one gate run each: 90 sessions, 11.8 USD);
+its own chance of IMPROVEMENT is 0.03 and its gate fails in 0.60 of simulations, so it can show only an effect near the
+largest one possible. D4 adds a Sonnet subsample of the same shape (90 sessions, 6.7 USD; chance 0.01, gate fails in
+0.81). The D3 rows and the second D4 row are shown because the size that reaches 0.80 was asked for, not because they fit
+the caps. Reading: on Sonnet the thin gap between arm A and the control (0.19) is what holds the chance down, since the
+gate fails in about 0.4 of simulations at 77 to 120 clusters; on Opus the gap is 0.29 and the gate rarely fails, so Opus
+reaches 0.28 at 77 clusters and 0.80 only at about 194. No design is chosen here.
 
 ## The claim, stated so it can fail
 
@@ -307,7 +386,7 @@ and arm A only: **arm B never ran on any case of this folder**. Opus 5.5, medium
 
 ## Run it
 
-Superseded by the amendment. After the blocker is decided and `python3 freeze.py write` is run:
+Superseded by the amendment. The keys are fixed and `frozen.json` is written (`python3 freeze.py check` passes); the design is still to be chosen:
 
 ```bash
 python3 validate.py && python3 test_harness.py && python3 test_spec.py       # keys, tools, arm texts, design
