@@ -42,6 +42,7 @@ it before the run for the frozen values, and add the control's cases afterwards.
 | Field | Meaning |
 |---|---|
 | `ceiling_rate` | The frozen ceiling rate, above twice the margin; otherwise the run is INVALID, as it is with the default when the margin is one third or more. The default is the lower of 0.90 and one minus the margin. |
+| `min_clusters` | The fewest planned cases a verdict may rest on; fewer is INCONCLUSIVE (step 3). Default 1. |
 | `last_allowed_suite` | `true` when the rung cap is reached or no remaining declared rung meets its calibration target; `false` when the ladder goes on. Absent counts as `true`, and the report lists "ladder position" as unchecked. |
 | `earlier_suite_effects` | The observed paired effect (B's rate minus A's) of each earlier suite, as numbers. Use `[]` for the first suite. |
 | `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none. |
@@ -136,3 +137,30 @@ The offline scorer validates completeness, execution pins, frozen-request linkag
 the built-in grades against recorded outputs. It cannot prove that
 a hand-authored manifest is honest or a declared grader is adequate. Audit the producer.
 Exit codes: 0 improvement/practical equivalence, 1 regression, 2 inconclusive, 3 invalid.
+
+## Agent sessions and the efficient design
+
+Run each subject as a `claude -p --model claude-sonnet-5-5` session from a neutral empty folder, with a
+restricted tool list (for example `--tools "" --safe-mode --no-session-persistence`, as
+`benchmarks/pilot-441-light-tier/run.py` does). Never run a subject through the Skill tool or an installed
+skill folder: the installed skills are main's text, so in an after-the-fact run arm B would leak into arm A.
+Each arm's text is that session's system prompt. Before the scored run, read one transcript per arm and
+confirm its init event lists no skills, no tools beyond the list, and that the subject cannot see the
+repository's CLAUDE.md.
+
+```bash
+python3 <skill-dir>/scripts/efficient.py plan plan.json              # sessions and cost by simulation
+python3 <skill-dir>/scripts/efficient.py schedule experiment.json    # order, arms, control cases, looks
+python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
+```
+
+`experiment.json` fields: `edits` (names), `generators` (optional), `cases` (`id`, `stratum`), `gate_cases`,
+`gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
+`alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
+`sampling`, `holdout_frozen`, `grader_validated`). `rows.jsonl` has one object per run:
+`{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
+edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look
+only when all its scheduled runs are in. `analyze` prints each claim's verdict, effect and interval, the look
+that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
+2 otherwise, 3 for INVALID. Plan fields are in `plan()`'s source: `strata` (`cases`, `a`, `control`, `icc`),
+`effects`, `case_counts`, `models` (USD per session), `sims`, `target`.
