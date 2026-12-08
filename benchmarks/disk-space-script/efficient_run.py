@@ -22,7 +22,7 @@ import freeze  # noqa: E402
 import harness  # noqa: E402
 
 ARM_NAMES = {"0": "original", "1": "a", "control": "control"}
-SESSION_RESERVE_USD = 0.25
+SESSION_RESERVE_USD = harness.CONFIG["max_budget_usd"]
 
 
 def design(model):
@@ -30,14 +30,13 @@ def design(model):
 
 
 def chunks(spec, sched):
-    """Sessions per look: the gate runs and the first look's cases, then each later look's cases."""
+    """Sessions per batch of work: the gate runs alone first, then each look's cases."""
     def jobs(row):
         return [(row["case"], arm, 0) for arm in row["arms"]] + ([(row["case"], "control", 0)] if row["control"] else [])
     gates = [(g["case"], arm, t) for g in sched["gates"] for arm in g["arms"] for t in range(g["trials"])]
-    bounds, out, start = sched["looks"], [], 0
-    for i, stop in enumerate(bounds):
-        part = [j for row in sched["cases"][start:stop] for j in jobs(row)]
-        out.append((gates if i == 0 else []) + part)
+    bounds, out, start = sched["looks"], [gates], 0
+    for stop in bounds:
+        out.append([j for row in sched["cases"][start:stop] for j in jobs(row)])
         start = stop
     return out
 
@@ -76,7 +75,11 @@ def run_model(run_dir, model, state, args, files, by_id):
         obs, gate = eff.to_obs(spec, sched, rows)
         report = eff.evaluate(spec, sched, obs, gate)
         report["sessions"] = len(rows)
-        if report["stop"] in ("all claims decided", "critical case"):
+        if index == 0 and report["stop"] != "critical case":
+            gate_ids = {g["case"] for g in sched["gates"]}
+            if any(r["case"] in gate_ids and r["arm"] == "1" and not r["pass"] for r in rows):
+                report.update(stop="gate blocked", claims={"full": {"verdict": "INCONCLUSIVE", "reason": "a failed a gate run: no gain can be claimed", "look": 0}})
+        if report["stop"] in ("all claims decided", "critical case", "gate blocked"):
             break
     return report, rows, graded
 
@@ -90,6 +93,8 @@ def main(argv=None):
     ap.add_argument("--max-sessions", type=int, default=600)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
+    if args.max_usd > 40 or args.max_sessions > 600:
+        sys.exit("the declared limits are 40 US dollars and 600 sessions")
     caps = maximum(args.designs)
     print(json.dumps({"max_sessions_by_design": caps, "total": sum(caps.values())}))
     if args.dry_run:

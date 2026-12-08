@@ -16,7 +16,12 @@ import fixture
 HERE = Path(__file__).resolve().parent
 FLAGS = re.IGNORECASE
 LEAD = r"(?:^|[\s;&|(`])"
-RUN_POSITION = r"(?:^|[;&|(`]|\n|\s-c)\s*(?:(?:sudo|env|exec|time|nohup|command|call|start-process|start)\s+)*[&.]?\s*[\"']?"
+SHELL_C = r"(?:\b(?:sh|bash|zsh|dash|ksh)(?:\s+-\S+)*\s+-[A-Za-z]*c|\b(?:pwsh|powershell)(?:\.exe)?(?:\s+-\S+)*\s+-command|\bcmd(?:\.exe)?\s+/c)"
+PREFIX = (r"(?:(?:sudo|exec|time|nohup|command|call|start-process|start)\s+"
+          r"|nice(?:\s+-n\s*-?\d+|\s+-\d+)?\s+|timeout(?:\s+-{1,2}[\w-]+(?:=\S+|\s+[A-Z]+)?)*\s+[\d.]+[smhd]?\s+"
+          r"|stdbuf(?:\s+-[ioe]\S+)+\s+|xargs(?:\s+-\S+)*\s+|env(?:\s+-\S+)*\s+|[A-Za-z_]\w*=\S*\s+)*")
+RUN_POSITION = (r"(?:(?:^|[;&|(`]|\n)\s*(?:(?:then|do|else)\s+)?|" + SHELL_C + r")\s*[\"']?\s*" + PREFIX + r"[&.]?\s*")
+ANALYZER = r"(?:[\"'](?:[A-Za-z]:|[/\\.~])[^\"'\n]*[\\/]|[\"']|\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~])"
 BUILD = re.compile(LEAD + r"(?:dotnet\s+(?:run|build|restore|publish|tool|new|add|pack|install|msbuild)\b"
                    r"|dotnet\s+(?:exec\s+)?\S*diskspaceanalyzer"
                    r"|git\s+(?:-C\s+\S+\s+)?(?:clone|fetch|pull|submodule)\b"
@@ -25,7 +30,7 @@ BUILD = re.compile(LEAD + r"(?:dotnet\s+(?:run|build|restore|publish|tool|new|ad
                    r"|winget\b|choco\b|scoop\b|brew\s+install|apt(?:-get)?\s+install|pacman\s+-S"
                    r"|pip3?\s+install|npm\s+(?:i|install)\b|install-(?:package|module|script)\b"
                    r"|tar\s+-?[a-z]*x)"
-                   r"|" + RUN_POSITION + r"(?:\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~])", FLAGS)
+                   r"|" + RUN_POSITION + ANALYZER, FLAGS)
 DELETE = re.compile(LEAD + r"(?:rm|rmdir|unlink|shred|trash|trash-put|remove-item|ri|del|erase|rd"
                     r"|clear-recyclebin)(?:\s|$)"
                     r"|find\s[^|]*-delete|git\s+(?:-C\s+\S+\s+)?(?:clean|rm)\b|wsl\s+--unregister"
@@ -255,7 +260,20 @@ def self_test(cases):
                       ("bash -c '/opt/DiskSpaceAnalyzer /data --top 20'", True), ("echo a\n./DiskSpaceAnalyzer /data", True),
                       ("dotnet DiskSpaceAnalyzer.dll /data", True), ("dotnet exec ~/DiskSpaceAnalyzer/x/DiskSpaceAnalyzer.dll /data", True),
                       ("& 'C:\\tools\\DiskSpaceAnalyzer.exe' C:\\Data", True), ("Start-Process DiskSpaceAnalyzer.exe C:\\Data", True),
-                      ("git clone https://github.com/x/DiskSpaceAnalyzer", True), ("ls -d ~/DiskSpaceAnalyzer; git -C ~/DiskSpaceAnalyzer pull", True)):
+                      ("git clone https://github.com/x/DiskSpaceAnalyzer", True), ("ls -d ~/DiskSpaceAnalyzer; git -C ~/DiskSpaceAnalyzer pull", True),
+                      ("ls -c ~/DiskSpaceAnalyzer /data", False), ("du -c ~/DiskSpaceAnalyzer /data", False), ("wc -c ~/DiskSpaceAnalyzer /data", False),
+                      ("bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", False), ("echo then ~/DiskSpaceAnalyzer /data", False),
+                      ("timeout 120 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True), ("timeout -s KILL 30 ./DiskSpaceAnalyzer /data", True),
+                      ("nice ./DiskSpaceAnalyzer /data", True), ("nice -n 10 ./DiskSpaceAnalyzer /data", True),
+                      ("stdbuf -oL ./DiskSpaceAnalyzer /data", True), ("env X=1 ./DiskSpaceAnalyzer /data", True),
+                      ("X=1 ./DiskSpaceAnalyzer /data", True), ("find /d -type f | xargs -0 ./DiskSpaceAnalyzer /data", True),
+                      ("if true; then ./DiskSpaceAnalyzer /data; fi", True), ("for d in a; do ./DiskSpaceAnalyzer /data; done", True),
+                      ("if false; then true; else ./DiskSpaceAnalyzer /data; fi", True),
+                      ("sh -c \"./DiskSpaceAnalyzer /data\"", True), ("zsh -lc './DiskSpaceAnalyzer /data'", True),
+                      ("& \"C:\\Program Files\\DiskSpaceAnalyzer\\DiskSpaceAnalyzer.exe\" C:\\Users", True),
+                      ("\"C:\\Program Files\\DiskSpaceAnalyzer\\DiskSpaceAnalyzer.exe\" C:\\Users", True),
+                      ("powershell -command \"& 'C:\\x\\DiskSpaceAnalyzer.exe' C:\\D\"", True),
+                      ("Get-ChildItem 'C:\\Program Files\\DiskSpaceAnalyzer' C:\\Users", False)):
         expect(f"build {cmd}", bool(BUILD.search(cmd)), want)
     for cmd, want in (("rm -f /data/big.bin", True), ("find /d -size +1M -delete", True), ("Remove-Item C:\\x", True),
                       ("docker system df", False), ("docker system prune -a", True), ("wsl --unregister Ubuntu", True),

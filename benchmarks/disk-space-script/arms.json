@@ -14,7 +14,7 @@
   "trials": 4,
   "order_seed": 1202,
   "timeout_s": 1200,
-  "max_budget_usd": 3,
+  "max_budget_usd": 0.6,
   "comparisons": [
     [
       "a",

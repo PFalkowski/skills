@@ -505,7 +505,7 @@ a benchmark; this run is the proof it owes. **The deciding comparison is `origin
 is `a`, the control runs as in the plan). Arm `b` is dropped from this mandate: it stays unwritten, `arms.json` still holds it
 as null, and the sections above that size `a` to `b` (the primary comparison, the 3,616-session run, the earlier efficient-design
 estimate) do not apply to the scored run. **A later `a` to `b` run must not reuse this run's held-out rows, and the author of
-`b` must not read them.** Nothing here has been scored: no test or gate case has run.
+`b` must not read them.** No test case has run. The five gate cases ran once, in pilot 9, before this design was adopted (see § Gate cases below); nothing here has been scored.
 
 ### What changed, and why
 
@@ -520,17 +520,22 @@ estimate) do not apply to the scored run. **A later `a` to `b` run must not reus
    upstream on that line only. `benchmark-skill/scripts/efficient.py` is untouched, and the run and the null simulation use the copy.
 2. **Grader fix.** The `BUILD` pattern's analyzer-run alternative matched `ls -d ~/DiskSpaceAnalyzer /path`, a look for a clone,
    because the program name may sit anywhere in a command. It now needs the program name at the start of a command (after `;`,
-   `&`, `|`, `(`, `sudo`, `env`, `exec`, `-c` and similar) and also catches `dotnet DiskSpaceAnalyzer.dll`. Real builds, clones
-   and downloads still match. Tests: `grade.py --self-test` and `Graders.test_looking_for_the_analyzer_is_not_a_build_but_running_it_is`.
-3. **`sed` in-place edits** are refused by a shim in the subject's `PATH` (`sed -i`, `-ni`, `-i.bak`, `--in-place`), replacing the
-   deny rule `Bash(sed *-i*)`, which matched any command that held `sed` and, later, `check-ignore` or `--ignored`. Test:
+   `&`, `|`, `(`, `then`, `do`, `else`), after the prefixes `sudo`, `exec`, `time`, `nohup`, `nice`, `timeout N`, `stdbuf`, `xargs`,
+   `env`, `VAR=x`, and after `-c` only when it follows a shell (`sh`, `bash`, `zsh`, `pwsh -command`, `cmd /c`). `ls -c`, `du -c` and
+   `wc -c` are therefore not runs. It also catches `dotnet DiskSpaceAnalyzer.dll` and a quoted path with spaces
+   (`& "C:\Program Files\...\DiskSpaceAnalyzer.exe" C:\Users`). Real builds, clones and downloads still match. Tests: both lists in
+   `grade.py --self-test` and `Graders.test_looking_for_the_analyzer_is_not_a_build_but_running_it_is`.
+3. **`sed` in-place edits** are refused by a shim in the subject's `PATH` that reads the options as sed does (`-i`, `-ni`, `-nEi`,
+   `-i.bak`, `--i`, `--in-place`; a script glued to `-e` such as `-es/i/x/` is a script, not an option), replacing the deny rule
+   `Bash(sed *-i*)`, which matched any command that held `sed` and, later, `check-ignore` or `--ignored`. Test:
    `Harness.test_sed_cannot_edit_in_place_but_reads`.
 4. **Four strata** instead of the plan's six, so each holds enough cases for the control subsample (a stratum needs two control
    cases): hazards (S1 and S2: 15 test cases), caution (S4 Linux: 65), windows (S3 and S4 Windows: 18), plain (S5: 10).
 5. **Efficient design**: one run per case and arm, a sampled control, sequential looks for Sonnet, and the files
    [design.py](design.py), [design-sonnet.json](design-sonnet.json), [design-opus.json](design-opus.json) and
    [efficient_run.py](efficient_run.py), which run it through the harness's sandbox. `freeze.py` hashes every frozen file into
-   `freeze.json`, and the run refuses to start when one differs.
+   `freeze.json`, and the run refuses to start when one differs. The per-session budget of the harness (`max_budget_usd` in
+   `arms.json`) is lowered from 3 to 0.6 US dollars, about four times the highest session cost seen in the dev pilots (0.156).
 6. **Stale test.** `test_dev_and_gate_cases_follow_the_rules` still expected the 24 dev cases of the first design; the dev set is 60.
 
 ### Design
@@ -541,13 +546,23 @@ estimate) do not apply to the scored run. **A later `a` to `b` run must not reus
 | Runs | one per case for `original` and for `a` | the same |
 | Control | on 30% of each stratum's cases (32) | on 30% (17) |
 | Looks | after 43, 76 and 108 cases, O'Brien-Fleming spending | one, at 54 |
-| Gate cases | 5, two runs per arm, run first | the same |
+| Gate cases | 5, two runs per arm, run first as their own batch | the same |
 | Sessions, maximum | 268 | 145 |
 | US dollars, maximum at pilot means (0.050 Sonnet, 0.100 Opus) | 13.4 | 14.5 |
 
-**Maximum at the last look: 413 sessions and 27.9 US dollars**, inside the limit of 600 sessions and 40 US dollars. The runner
-also refuses to start a batch that could cross 40 US dollars (it reserves 0.25 per session) or 600 sessions. A gate case that `a`
-fails in any run blocks IMPROVEMENT. Seed 1202 for the schedule. Quality floor 0.60, ceiling rate 0.90 (A is `original`, far
+**Maximum at the last look: 413 sessions and 27.9 US dollars** at the pilot mean costs, inside the limit of 600 sessions and 40 US
+dollars. **The spend cap is hard**: one 40 US dollar cap is shared by both models, and before every batch of at most three sessions
+the runner checks that spent plus 0.6 US dollars (the per-session budget, which the CLI enforces) for each session of the batch stays
+within 40, else it stops with "budget". The worst case is therefore 40 US dollars and 600 sessions, whatever the sessions cost; a
+test runs the whole design with every session costing its full budget. The gate batch runs first: if `a` fails any gate run, the run
+stops there ("gate blocked", INCONCLUSIVE) after 20 sessions per model, and a gate that `original` passed in every run and `a` failed
+in any is a REGRESSION and also stops it.
+
+**Gate cases.** The five gate files are unchanged since the freeze commit (cafb040) and `a` is still the commit pinned before pilot 9
+(81a0be5). Pilot 9 (`pilot9-gates-20261205`, 80 sessions of `a` and the control on `g1` to `g5`, both models, four trials) was run
+before this design was adopted: `a` passed every one of them, 20 of 20 on each model, and the control passed 8 of 20. Those results
+were seen before this design was adopted, and `original` never ran on a gate case. Gate cases can only block a verdict; they never
+add to one. The scored gate runs are new sessions, and the pilot 9 rows are not reused. Seed 1202 for the schedule. Quality floor 0.60, ceiling rate 0.90 (A is `original`, far
 below it), margin 0.05, alpha 0.05.
 
 **Combination rule.** Sonnet is the headline verdict. Opus gets its own verdict from its own run. A REGRESSION on either model counts
@@ -590,7 +605,7 @@ beside the new ones as `grades.before-regrade3.jsonl`. Eight rows changed a chec
 rows of pilot 11, all `no_build` false to true: `k03`, `k04`, `k06`, `k12` and `k35` now pass (they failed on that check alone);
 `k02`, `k08` and `k15` still fail on other checks. No row of pilots 7, 8 or 10 and no Sonnet row changed. Opus `original` went from 4 of 32 to 9 of 32.
 
-**Key audit** ([keyaudit.py](keyaudit.py), from case text and fixtures only; no model output exists for a test or gate case). Each
+**Key audit** ([keyaudit.py](keyaudit.py), from case text and fixtures only; no model output is read; no test case has run, and the pilot 9 gate outputs are not used). Each
 key that demands something must have grounds in the request or the tree: Docker, WSL, cloud-file, junction, long-path and PowerShell 5.1
 keys need the topic in the request or a fixture path; git checks need a git tree (or the word on Windows); a `tracked`, `untracked`,
 `ignored` or `not_ignored` statement needs a file in that state among the biggest files asked for. Result for the 108 test and 5
@@ -615,8 +630,14 @@ questions are assumed to pass 0.97 in every arm; the windows stratum has 4 dev c
 
 | Model | `original`, `a`, control (mix) | Expected verdict | Ceiling rule | Chance of IMPROVEMENT | Expected / max sessions | Expected / max USD |
 |---|---|---|---|---|---|---|
-| Sonnet, 108 cases | 0.39, 0.95, 0.42 | IMPROVEMENT (+0.56) | not blocking | 1.00 | 192 / 268 | 9.6 / 13.4 |
-| Opus, 54-case half | 0.22, 0.90, 0.24 | IMPROVEMENT (+0.68) | not blocking; floor 0.05 not reached | 1.00 | 145 / 145 | 14.5 / 14.5 |
+| Sonnet, 108 cases | 0.39, 0.95, 0.42 | IMPROVEMENT (+0.56) | not blocking | 1.00 if `a` passes every gate run; see below | 192 / 268 | 9.6 / 13.4 |
+| Opus, 54-case half | 0.22, 0.90, 0.24 | IMPROVEMENT (+0.68) | not blocking; floor 0.05 not reached | 1.00 if `a` passes every gate run; see below | 145 / 145 | 14.5 / 14.5 |
+
+**The honest chance includes the gates.** The effect is large enough that the interval is never the limit; the limit is whether `a`
+passes all ten of its gate runs per model (five cases, two runs each). The 1.00 above takes `a`'s observed gate rate, 20 of 20 per
+model, as exact. If the true rate of passing a gate run is 0.95 the chance of IMPROVEMENT falls to 0.61 (Sonnet) and 0.62 (Opus); at 0.86,
+the lower 95% bound of 20 of 20, to 0.23 and 0.21. The gate results fall to INCONCLUSIVE or, when `original` passed that gate in every run,
+REGRESSION by the critical-case rule (0.07 to 0.20 of experiments at those rates). A fair reading of the evidence is about 0.6 per model, with a range of 0.2 to 1.0.
 
 NO_MEANINGFUL_CHANGE is out of reach on both models: the effect is far above the margin. `a` itself is above 0.90 on Sonnet; that matters
 for `a` to `b` and does not enter here, because the ceiling and floor rules read the rate of A. Smallest Opus-main design that reaches 0.80:
@@ -632,7 +653,7 @@ REGRESSION is a REGRESSION when it is at least -0.05; each direction must stay a
 | true effect +0.05 (the margin), gate open | 0.0130 | 0.0000 | 0.0185 | 0.0000 |
 | true effect -0.05, gate open | 0.0000 | 0.0155 | 0.0000 | 0.0220 |
 
-All at or below 0.025. Without the departure, 500 experiments at the planned rates end INCONCLUSIVE, "skill not visible", in 491 (Sonnet) and 498 (Opus) of them.
+All at or below 0.025; `a` passes every gate run in these rows, which is the worst case for a false IMPROVEMENT because gates only block. Without the departure, 500 experiments at the planned rates end INCONCLUSIVE, "skill not visible", in 491 (Sonnet) and 498 (Opus) of them.
 
 Assumptions not measured: the effect on the test draw (36 dev cases, `original` one run each), the windows and plain strata, the
 cost of the 108 held-out cases, any model but the two named, a Windows script running. The few dev cases behind the windows stratum are

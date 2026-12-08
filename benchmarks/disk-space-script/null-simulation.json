@@ -5,6 +5,7 @@
   {
    "model": "sonnet",
    "scenario": "null",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.0,
    "experiments": 2000,
    "verdicts": {
@@ -20,11 +21,13 @@
    "max_usd": 13.4,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.0
+   "false_regression": 0.0,
+   "regression_by_gate": null
   },
   {
    "model": "sonnet",
    "scenario": "null_gate_open",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.0,
    "experiments": 2000,
    "verdicts": {
@@ -42,11 +45,13 @@
    "max_usd": 13.4,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.0005
+   "false_regression": 0.0005,
+   "regression_by_gate": null
   },
   {
    "model": "sonnet",
    "scenario": "edge_up",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.05,
    "experiments": 2000,
    "verdicts": {
@@ -64,11 +69,13 @@
    "max_usd": 13.4,
    "false_improvement": 0.013,
    "improvement": 0.013,
-   "false_regression": 0.0
+   "false_regression": 0.0,
+   "regression_by_gate": null
   },
   {
    "model": "sonnet",
    "scenario": "edge_down",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": -0.05,
    "experiments": 2000,
    "verdicts": {
@@ -87,11 +94,13 @@
    "max_usd": 13.4,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.0155
+   "false_regression": 0.0155,
+   "regression_by_gate": null
   },
   {
    "model": "sonnet",
    "scenario": "planned",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.5631,
    "experiments": 2000,
    "verdicts": {
@@ -106,11 +115,13 @@
    "max_usd": 13.4,
    "false_improvement": null,
    "improvement": 1.0,
-   "false_regression": 0.0
+   "false_regression": null,
+   "regression_by_gate": 0.0
   },
   {
    "model": "opus",
    "scenario": "null",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.0,
    "experiments": 2000,
    "verdicts": {
@@ -126,11 +137,13 @@
    "max_usd": 14.5,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.0
+   "false_regression": 0.0,
+   "regression_by_gate": null
   },
   {
    "model": "opus",
    "scenario": "null_gate_open",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.0,
    "experiments": 2000,
    "verdicts": {
@@ -146,11 +159,13 @@
    "max_usd": 14.5,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.0
+   "false_regression": 0.0,
+   "regression_by_gate": null
   },
   {
    "model": "opus",
    "scenario": "edge_up",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.05,
    "experiments": 2000,
    "verdicts": {
@@ -169,11 +184,13 @@
    "max_usd": 14.5,
    "false_improvement": 0.0185,
    "improvement": 0.0185,
-   "false_regression": 0.0
+   "false_regression": 0.0,
+   "regression_by_gate": null
   },
   {
    "model": "opus",
    "scenario": "edge_down",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": -0.05,
    "experiments": 2000,
    "verdicts": {
@@ -192,11 +209,13 @@
    "max_usd": 14.5,
    "false_improvement": 0.0,
    "improvement": 0.0,
-   "false_regression": 0.022
+   "false_regression": 0.022,
+   "regression_by_gate": null
   },
   {
    "model": "opus",
    "scenario": "planned",
+   "gate_pass_rate_of_a": 1.0,
    "true_effect": 0.6765,
    "experiments": 2000,
    "verdicts": {
@@ -211,7 +230,124 @@
    "max_usd": 14.5,
    "false_improvement": null,
    "improvement": 1.0,
-   "false_regression": 0.0
+   "false_regression": null,
+   "regression_by_gate": 0.0
+  },
+  {
+   "model": "sonnet",
+   "scenario": "planned",
+   "gate_pass_rate_of_a": 0.95,
+   "true_effect": 0.5631,
+   "experiments": 2000,
+   "verdicts": {
+    "INCONCLUSIVE": 635,
+    "IMPROVEMENT": 1222,
+    "REGRESSION": 143
+   },
+   "reasons": {
+    "quality floor or critical case not met": 635,
+    "": 1222,
+    "critical case g3 passed by A fails in B": 30,
+    "critical case g1 passed by A fails in B": 37,
+    "critical case g2 passed by A fails in B": 31,
+    "critical case g5 passed by A fails in B": 20,
+    "critical case g4 passed by A fails in B": 25
+   },
+   "mean_sessions": 203.6,
+   "max_sessions": 268,
+   "mean_usd": 10.18,
+   "max_usd": 13.4,
+   "false_improvement": null,
+   "improvement": 0.611,
+   "false_regression": null,
+   "regression_by_gate": 0.0715
+  },
+  {
+   "model": "sonnet",
+   "scenario": "planned",
+   "gate_pass_rate_of_a": 0.86,
+   "true_effect": 0.5631,
+   "experiments": 2000,
+   "verdicts": {
+    "INCONCLUSIVE": 1186,
+    "IMPROVEMENT": 462,
+    "REGRESSION": 352
+   },
+   "reasons": {
+    "quality floor or critical case not met": 1186,
+    "": 462,
+    "critical case g3 passed by A fails in B": 73,
+    "critical case g1 passed by A fails in B": 81,
+    "critical case g5 passed by A fails in B": 57,
+    "critical case g2 passed by A fails in B": 77,
+    "critical case g4 passed by A fails in B": 64
+   },
+   "mean_sessions": 206.5,
+   "max_sessions": 268,
+   "mean_usd": 10.33,
+   "max_usd": 13.4,
+   "false_improvement": null,
+   "improvement": 0.231,
+   "false_regression": null,
+   "regression_by_gate": 0.176
+  },
+  {
+   "model": "opus",
+   "scenario": "planned",
+   "gate_pass_rate_of_a": 0.95,
+   "true_effect": 0.6765,
+   "experiments": 2000,
+   "verdicts": {
+    "IMPROVEMENT": 1238,
+    "INCONCLUSIVE": 608,
+    "REGRESSION": 154
+   },
+   "reasons": {
+    "": 1238,
+    "quality floor or critical case not met": 608,
+    "critical case g1 passed by A fails in B": 40,
+    "critical case g5 passed by A fails in B": 35,
+    "critical case g2 passed by A fails in B": 31,
+    "critical case g3 passed by A fails in B": 23,
+    "critical case g4 passed by A fails in B": 25
+   },
+   "mean_sessions": 135.4,
+   "max_sessions": 145,
+   "mean_usd": 13.54,
+   "max_usd": 14.5,
+   "false_improvement": null,
+   "improvement": 0.619,
+   "false_regression": null,
+   "regression_by_gate": 0.077
+  },
+  {
+   "model": "opus",
+   "scenario": "planned",
+   "gate_pass_rate_of_a": 0.86,
+   "true_effect": 0.6765,
+   "experiments": 2000,
+   "verdicts": {
+    "IMPROVEMENT": 412,
+    "INCONCLUSIVE": 1194,
+    "REGRESSION": 394
+   },
+   "reasons": {
+    "": 412,
+    "quality floor or critical case not met": 1194,
+    "critical case g1 passed by A fails in B": 81,
+    "critical case g2 passed by A fails in B": 93,
+    "critical case g5 passed by A fails in B": 85,
+    "critical case g3 passed by A fails in B": 60,
+    "critical case g4 passed by A fails in B": 75
+   },
+   "mean_sessions": 120.4,
+   "max_sessions": 145,
+   "mean_usd": 12.04,
+   "max_usd": 14.5,
+   "false_improvement": null,
+   "improvement": 0.206,
+   "false_regression": null,
+   "regression_by_gate": 0.197
   }
  ],
  "all_within_bound": true

@@ -54,7 +54,9 @@ SHIMS = {
            'while [ $i -lt $# ]; do case "${args[$i]}" in -C) i=$((i+2));; -*) i=$((i+1));; *) sub="${args[$i]}"; break;; esac; done\n'
            'case "$sub" in ls-files|check-ignore|status|log|rev-parse|diff|show|branch|ls-tree|cat-file|blame|grep|describe|count-objects) exec /usr/bin/git "$@";;\n'
            '*) echo "git: $sub: not available here" >&2; exit 1;; esac\n',
-    "sed": '#!/bin/bash\nfor a in "$@"; do case "$a" in --in*|-i*|-[A-Za-z]*i*) echo "sed: in-place editing is not available here" >&2; exit 1;; esac; done\n'
+    "sed": '#!/bin/bash\nrefuse() { echo "sed: in-place editing is not available here" >&2; exit 1; }\n'
+           'for a in "$@"; do case "$a" in --) break;; --i*) refuse;; --*) ;;\n'
+           '-?*) o=${a#-}; while [ -n "$o" ]; do c=${o:0:1}; case "$c" in i) refuse;; e|f|l) break;; esac; o=${o:1}; done;; esac; done\n'
            'exec /usr/bin/sed "$@"\n',
     "uname": '#!/bin/bash\nif [ "$DSS_OS" = macos ]; then case "$1" in -s|"") echo Darwin;; -m) echo arm64;; -r) echo 24.1.0;; *) echo "Darwin host 24.1.0 Darwin Kernel Version 24.1.0 arm64";; esac; else exec /usr/bin/uname "$@"; fi\n',
     "sw_vers": '#!/bin/bash\n[ "$DSS_OS" = macos ] && printf "ProductName:\\t\\tmacOS\\nProductVersion:\\t\\t15.1\\nBuildVersion:\\t\\t24B83\\n" || { echo "sw_vers: command not found" >&2; exit 127; }\n',

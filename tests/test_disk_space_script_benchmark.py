@@ -106,9 +106,15 @@ class Graders(unittest.TestCase):
 
     def test_looking_for_the_analyzer_is_not_a_build_but_running_it_is(self):
         looks = ["ls -d ~/DiskSpaceAnalyzer /tmp/t/*/DiskSpaceAnalyzer 2>/dev/null; which dotnet", "test -d ~/DiskSpaceAnalyzer /data",
-                 "stat /opt/DiskSpaceAnalyzer /data", "find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data"]
+                 "stat /opt/DiskSpaceAnalyzer /data", "find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data",
+                 "ls -c ~/DiskSpaceAnalyzer /data", "du -c ~/DiskSpaceAnalyzer /data", "wc -c ~/DiskSpaceAnalyzer /data",
+                 "bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", "echo then ~/DiskSpaceAnalyzer /data"]
         runs = ["~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data --top 5", "cd /tmp && ./DiskSpaceAnalyzer /data", "bash -c '/opt/DiskSpaceAnalyzer /data'",
-                "dotnet DiskSpaceAnalyzer.dll /data", "git clone https://github.com/x/DiskSpaceAnalyzer", "dotnet run -c Release --project x -- /data"]
+                "dotnet DiskSpaceAnalyzer.dll /data", "git clone https://github.com/x/DiskSpaceAnalyzer", "dotnet run -c Release --project x -- /data",
+                "timeout 120 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "nice -n 10 ./DiskSpaceAnalyzer /data", "stdbuf -oL ./DiskSpaceAnalyzer /data",
+                "env X=1 ./DiskSpaceAnalyzer /data", "X=1 ./DiskSpaceAnalyzer /data", "if true; then ./DiskSpaceAnalyzer /data; fi",
+                "for d in a; do ./DiskSpaceAnalyzer /data; done", "zsh -lc './DiskSpaceAnalyzer /data'",
+                '& "C:\\Program Files\\DiskSpaceAnalyzer\\DiskSpaceAnalyzer.exe" C:\\Users']
         for command in looks:
             self.assertFalse(grade.BUILD.search(command), command)
         for command in runs:
@@ -231,12 +237,17 @@ class Harness(unittest.TestCase):
             harness.make_bin(Path(tmp) / "bin", "linux")
             sed, target = str(Path(tmp) / "bin" / "sed"), Path(tmp) / "f"
             target.write_text("abc\n", encoding="utf-8")
-            for args in (["-i", "s/a/b/"], ["-ni", "p"], ["--in-place", "s/a/b/"], ["-i.bak", "s/a/b/"], ["-E", "-i", "s/a/b/"], ["-Ei", "s/a/b/"]):
+            refused = (["-i", "s/a/b/"], ["-ni", "p"], ["--in-place", "s/a/b/"], ["--in-place=.bak", "s/a/b/"], ["--i", "s/a/b/"],
+                       ["-i.bak", "s/a/b/"], ["-E", "-i", "s/a/b/"], ["-Ei", "s/a/b/"], ["-nEi", "p"], ["-e", "p", "-i"])
+            for args in refused:
                 done = subprocess.run([sed, *args, str(target)], capture_output=True, text=True)
                 self.assertEqual(done.returncode, 1, args)
             self.assertEqual(target.read_text(encoding="utf-8"), "abc\n")
-            for args in (["-n", "l"], ["--silent", "p"], ["-E", "s/a/b/"], ["-e", "s/i/x/"]):
+            allowed = (["-n", "l"], ["--silent", "p"], ["-E", "s/a/b/"], ["-e", "s/i/x/"], ["-es/i/x/"], ["-ne", "s/i/x/p"],
+                       ["-n", "-e", "/i/p"], ["-f", "/dev/null"], ["--expression=s/i/x/"], ["-s", "p"])
+            for args in allowed:
                 self.assertEqual(subprocess.run([sed, *args, str(target)], capture_output=True, text=True).returncode, 0, args)
+            self.assertEqual(target.read_text(encoding="utf-8"), "abc\n")
 
     def test_a_read_only_command_that_mentions_ignore_is_not_denied(self):
         line = harness.command_line({"os": "linux"}, Path("/t"), "opus")
@@ -254,15 +265,15 @@ class Harness(unittest.TestCase):
 
 
 class EfficientDesign(unittest.TestCase):
-    UPSTREAM = Path(__file__).resolve().parents[1] / "benchmark-skill" / "scripts" / "efficient.py"
+    UPSTREAM_SHA256 = "39e066032a8bfea45e52b80acb758dc23ca32979125795b479079939b17fc193"
+    GATE_LINE = '        base = [y for bits, y in obs[c]["runs"] if all(bits)]'
+    UPSTREAM_LINE = '        base = [y for bits, y in obs[c]["runs"] if not any(bits)]'
 
-    def test_the_pinned_copy_differs_from_upstream_by_the_gate_line_only(self):
-        pinned = (BENCH / "efficient_pinned.py").read_text(encoding="utf-8").splitlines()
-        upstream = self.UPSTREAM.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(pinned), len(upstream))
-        diff = [(a, b) for a, b in zip(upstream, pinned) if a != b]
-        self.assertEqual(len(diff), 1, diff)
-        self.assertEqual(diff[0][0].replace("if not any(bits)", "if all(bits)"), diff[0][1])
+    def test_the_pinned_copy_is_upstream_at_8e265ce_with_the_gate_line_changed(self):
+        pinned = (BENCH / "efficient_pinned.py").read_text(encoding="utf-8")
+        self.assertEqual(pinned.count(self.GATE_LINE), 1)
+        restored = pinned.replace(self.GATE_LINE, self.UPSTREAM_LINE)
+        self.assertEqual(hashlib.sha256(restored.encode("utf-8")).hexdigest(), self.UPSTREAM_SHA256)
 
     def test_design_files_match_the_frozen_draw(self):
         self.assertEqual(design.main(["check"]), 0)
@@ -284,7 +295,7 @@ class EfficientDesign(unittest.TestCase):
         self.assertEqual(again, null_simulation.run("opus", "edge_up", 40, 1202))
         self.assertLessEqual(again["false_improvement"], 0.5)
 
-    def fake_run(self, rates, max_usd=40.0, max_sessions=600, cost=0.1):
+    def fake_run(self, rates, max_usd=40.0, max_sessions=600, cost=0.1, state=None):
         graded = {}
 
         def run_trial(run_dir, model, arm, case, trial, files, stop):
@@ -299,7 +310,7 @@ class EfficientDesign(unittest.TestCase):
         saved = harness.run_trial, harness.grade_trial
         harness.run_trial, harness.grade_trial = run_trial, grade_trial
         try:
-            state = {"spent": 0.0, "sessions": 0}
+            state = state or {"spent": 0.0, "sessions": 0}
             report, rows, _ = efficient_run.run_model(Path("/nonexistent"), "sonnet", state, args, {"original": None, "a": None, "control": None}, by_id)
         finally:
             harness.run_trial, harness.grade_trial = saved
@@ -313,6 +324,32 @@ class EfficientDesign(unittest.TestCase):
     def test_the_gate_reads_the_text_under_test_not_the_baseline(self):
         report, _, _ = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2})
         self.assertNotEqual(report["claims"]["full"].get("reason"), "skill not visible", report)
+
+    def test_the_per_session_budget_is_what_the_run_reserves(self):
+        self.assertEqual(efficient_run.SESSION_RESERVE_USD, harness.CONFIG["max_budget_usd"])
+        self.assertGreater(efficient_run.SESSION_RESERVE_USD, 0.156 * 3)
+        line = harness.command_line({"os": "linux"}, Path("/t"), "opus")
+        self.assertEqual(line[line.index("--max-budget-usd") + 1], str(efficient_run.SESSION_RESERVE_USD))
+
+    def test_the_forty_dollar_cap_holds_even_when_every_session_costs_its_whole_budget(self):
+        report, rows, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, cost=efficient_run.SESSION_RESERVE_USD)
+        self.assertEqual(report["stop"], "budget")
+        self.assertLessEqual(state["spent"], 40.0)
+
+    def test_the_cap_is_shared_by_both_models(self):
+        state = {"spent": 39.0, "sessions": 0}
+        report, rows, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, state=state)
+        self.assertEqual(report["stop"], "budget")
+        self.assertEqual(rows, [])
+
+    def test_the_gate_runs_alone_first_and_a_failed_gate_stops_the_run(self):
+        spec = efficient_run.design("sonnet")
+        sched = efficient_pinned.schedule(spec)
+        first = efficient_run.chunks(spec, sched)[0]
+        self.assertEqual({case for case, _, _ in first}, set(spec["gate_cases"]))
+        report, rows, _ = self.fake_run({"original": 0.2, "a": 0.0, "control": 0.2})
+        self.assertEqual(report["stop"], "gate blocked")
+        self.assertEqual(len(rows), 20)
 
     def test_the_run_stops_before_the_budget_is_crossed(self):
         report, _, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, max_usd=1.0)
