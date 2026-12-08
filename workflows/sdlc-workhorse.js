@@ -1341,7 +1341,9 @@ phase('Build')
 // landed anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
 // After GREEN the guard also reports the changes since the RED commit and a rerun of the RED test, and the script
 // fails the step when GREEN changed that test, deleted a test file or left the test failing: the builder's pass is
-// only its own claim.
+// only its own claim. A RED test that is a TLA+ model (.tla or .cfg) is the exception that sdlc-old-fashioned-v2
+// rule 4 sets: GREEN rewrites its actions, so only an invariant or property definition, or a config line naming one,
+// must stay unchanged. formal-check keeps each such definition on one line.
 const LANDED_SCHEMA = {
   type: 'object',
   required: ['ok', 'runHead', 'problems'],
@@ -1354,11 +1356,22 @@ const LANDED_SCHEMA = {
     changes: { type: 'array', items: { type: 'string' }, description: 'When asked: every line the git diff --name-status command prints, exactly as printed.' },
     testExitCode: { type: 'integer', description: 'When asked: the exit code of the rerun test command.' },
     testOutput: { type: 'string', description: 'When asked: the last lines of the rerun test command output.' },
+    modelDiff: { type: 'array', items: { type: 'string' }, description: 'When asked: every line the git diff -U0 command prints, exactly as printed.' },
+    modelChecks: { type: 'array', items: { type: 'string' }, description: 'When asked: every line the git grep command prints, exactly as printed.' },
   },
 }
 const TEST_FILE = /(^|[\/._-])(tests?|specs?)([\/._-]|$)/i
+const MODEL_FILE = /\.(tla|cfg)$/
+const CHECK_LINE = /^\s*(INVARIANTS?|PROPERTY|PROPERTIES)(\s|$)/
+const inRepo = p => {
+  const root = workspace.path.replace(/\\/g, '/').replace(/\/$/, '') + '/'
+  const path = String(p).replace(/\\/g, '/').split('::')[0]
+  return (path.startsWith(root) ? path.slice(root.length) : path).replace(/^(\.\/)+/, '')
+}
 async function landed(slice, step, red = null) {
   const next = inMain ? 4 : 5
+  const testPath = red && inRepo(red.testPath)
+  const model = red && MODEL_FILE.test(testPath)
   const check = await agent(
     `Slice "${slice.id}", step "${step}" just finished. Check where its commits went, with read-only git commands only:\n` +
     `1. \`git -C ${workspace.path} branch --show-current\` must print ${workspace.branch}.\n` +
@@ -1374,9 +1387,14 @@ async function landed(slice, step, red = null) {
       : `4. Run \`git -C ${workspace.mainPath} reflog --format='%H %gs' HEAD\`. It printed ${reflogBase} lines at the last check. Report the number of lines it prints now as reflogCount, and the first (reflogCount minus ${reflogBase}) lines as reflog, exactly as printed. ` +
         `Do not judge them: the script flags an entry only when its subject starts with commit; pull, rebase, checkout, reset and merge entries are not strays. Another session may have synced or switched the main checkout, and that is not this run's doing.\n`) +
     (red
-      ? `${next}. Run \`git -C ${workspace.path} diff --name-status --no-renames ${runHead}\`. It compares the RED commit with the working tree, so it shows committed and uncommitted changes alike. Report every line it prints as changes, exactly as printed.\n` +
+      ? `${next}. Run \`git -c core.quotePath=false -C ${workspace.path} diff --name-status --no-renames ${runHead}\`. It compares the RED commit with the working tree, so it shows committed and uncommitted changes alike. Report every line it prints as changes, exactly as printed.\n` +
         `${next + 1}. From ${workspace.path}, rerun the slice's test with this command, the only one here that is not git: ${red.testCommand}\n` +
-        `Report its exit code as testExitCode and the last lines of its output as testOutput. Do not judge checks ${next} and ${next + 1}, and leave them out of ok and problems: the script judges them.\n`
+        `Report its exit code as testExitCode and the last lines of its output as testOutput.\n` +
+        (model
+          ? `${next + 2}. Run \`git -c core.quotePath=false -C ${workspace.path} diff -U0 --no-renames ${runHead} -- '*.tla' '*.cfg'\` and report every line it prints as modelDiff, exactly as printed. ` +
+            `Then run \`git -C ${workspace.path} grep -h -E 'INVARIANT|PROPERT' ${runHead} -- '*.cfg'\` and report every line it prints as modelChecks, exactly as printed; it prints nothing when no line matches.\n`
+          : '') +
+        `Do not judge checks ${next} to ${model ? next + 2 : next + 1}, and leave them out of ok and problems: the script judges them.\n`
       : '') +
     `\nReport ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
     READ_ONLY_RULE,
@@ -1398,16 +1416,22 @@ async function landed(slice, step, red = null) {
   if (why.length) return { ok: false, why: `commits did not land only on ${workspace.branch} in ${workspace.path} — ${why.join('; ')}` }
   runHead = check.runHead
   if (!red) return { ok: true }
-  if (!Array.isArray(check.changes) || !Number.isInteger(check.testExitCode)) {
-    return { ok: false, why: 'the guard did not report the changes since the RED commit and the rerun of the RED test' }
+  if (!Array.isArray(check.changes) || !Number.isInteger(check.testExitCode) || (model && !(Array.isArray(check.modelDiff) && Array.isArray(check.modelChecks)))) {
+    return { ok: false, why: `the guard did not report the changes since the RED commit and the rerun of the RED test${model ? ', with the model lines' : ''}` }
   }
-  const testPath = String(red.testPath).split('::')[0]
   const touched = check.changes.map(l => l.trim()).filter(l => {
     const file = l.slice(1).trim()
-    return file === testPath || file.endsWith(`/${testPath}`) || testPath.endsWith(`/${file}`) || (l[0] === 'D' && TEST_FILE.test(file))
+    return ((file === testPath || file.endsWith(`/${testPath}`)) && !(model && l[0] === 'M')) || (l[0] === 'D' && TEST_FILE.test(file))
   })
   if (touched.length) why.push(`GREEN changed the RED test ${red.testPath} or deleted a test file: ${touched.join('; ')}`)
   if (check.testExitCode !== 0) why.push(`the RED test failed on rerun, ${red.testCommand} exited ${check.testExitCode}: ${check.testOutput || ''}`)
+  if (model) {
+    const names = check.modelChecks.filter(l => CHECK_LINE.test(l)).flatMap(l => l.replace(CHECK_LINE, '').split(/\W+/)).filter(Boolean)
+    if (!names.length) why.push(`found no INVARIANT or PROPERTY name in a .cfg at the RED commit, so the RED model ${red.testPath} has no check to keep`)
+    const defines = new RegExp(`^\\s*(${names.join('|')})\\b[^=]*==`)
+    const changed = check.modelDiff.filter(l => l.startsWith('-') && !l.startsWith('--- ') && (CHECK_LINE.test(l.slice(1)) || (names.length && defines.test(l.slice(1)))))
+    if (changed.length) why.push(`GREEN changed an invariant or property of the RED model, or the config line naming it: ${changed.join('; ')}`)
+  }
   return why.length ? { ok: false, why: why.join('; ') } : { ok: true }
 }
 // Builders commit, so a plain git diff in the worktree is empty. Reviewers and refuters get the slice's exact range.
