@@ -211,8 +211,24 @@ Read(~/.claude/.credentials.json)
 Read(**/*.pfx)
 Read(**/*.pem)
 Read(**/id_rsa*)
+Read(**/*.key)
 Read(**/appsettings.*.Production.json)
+Read(**/appsettings.Production.json)
+Read(**/*.tfvars)
+Read(**/*.tfstate)
+Read(**/*.tfstate.*)
+Read(~/.netrc)
+Read(~/.npmrc)
+Read(~/.git-credentials)
+Read(~/.config/gh/hosts.yml)
+Read(~/.kube/**)
+Read(~/.docker/config.json)
+Read(~/.gnupg/**)
 ```
+
+The home-folder rules cover the token stores of common tools: git, the GitHub CLI, npm, Docker and
+Kubernetes. Terraform state holds every secret the provider returned, in plain text. Drop
+`*.tfvars` in a tree that commits variable files with nothing secret in them.
 
 Use `~/` or `//` absolute forms in **user** settings. A bare `Read(/secrets/**)` written in user
 settings resolves against the home directory, not against each project — a common silent no-op.
@@ -223,13 +239,58 @@ opens the file itself. See the sandbox note in SKILL.md.
 ### Network exfiltration
 
 ```
-Bash(curl * -d:*)
-Bash(curl * --data:*)
-Bash(wget --post-data:*)
+Bash(curl -d*)
+Bash(curl * -d*)
+Bash(curl --data*)
+Bash(curl * --data*)
+Bash(curl -F*)
+Bash(curl * -F*)
+Bash(curl --form*)
+Bash(curl * --form*)
+Bash(curl -T*)
+Bash(curl * -T*)
+Bash(curl --upload-file*)
+Bash(curl * --upload-file*)
+Bash(curl --json*)
+Bash(curl * --json*)
+Bash(wget --post-*)
+Bash(wget * --post-*)
+Bash(gh gist create:*)
 ```
 
 Optional, and noisy in repos that legitimately POST to local services. Include it where the tree
 holds anything worth exfiltrating; skip it where it will just generate friction.
+
+Each flag needs two rules, one for the flag right after the command and one for it later on. The
+trailing `*` has no space before it, so the rule also covers a value attached to the flag
+(`-da=b`, `--data=a`) and the longer flags that share the prefix (`--data-binary`,
+`--data-urlencode`, `--form-string`, `--post-file`). Measured on 2026-12-08 with `curl` and `wget`
+allowed: 13 upload commands were denied and 3 plain downloads ran. The `gh gist create` rule was
+not measured.
+
+The rules this block held before, `Bash(curl * -d:*)` and `Bash(curl * --data:*)`, denied nothing
+in the same measurement. A deny rule with a `*` in the middle and `:*` at the end is a shape to
+avoid; `deny-rules.test.sh` fails on it.
+
+What stays open: a flag bundled with others (`-sd`), another client (`python`, `nc`, `scp`), and a
+download piped into a shell, which no rule can name because each side of a pipe is matched alone.
+
+### Skipping git hooks
+
+```
+Bash(git * --no-verify)
+Bash(git * --no-verify *)
+Bash(git -c core.hooksPath*)
+Bash(git * core.hooksPath*)
+Bash(git commit -n *)
+Bash(git commit * -n)
+Bash(git commit * -n *)
+```
+
+A pre-commit or pre-push hook is a check somebody installed on purpose, and these are the ways to
+run git past it. An agent that meets a failing hook should fix the cause or stop, not skip it.
+Measured on 2026-12-08: all six spellings tried were denied and a plain commit ran. A bundled short
+flag (`git commit -nm`) is not covered.
 
 ---
 

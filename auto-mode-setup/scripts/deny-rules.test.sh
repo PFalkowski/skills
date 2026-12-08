@@ -126,6 +126,52 @@ else
   echo "PASS: remote branch deletes are in neither ask nor deny, and git branch -D is in ask"
 fi
 
+# --- 2c. Static guard: upload, hook-bypass and secret-file rules present, in a shape that matches --
+
+# Measured on 2026-12-08: a deny rule with a `*` in the middle and `:*` at the end, such as
+# `Bash(curl * -d:*)`, denied none of the commands it reads as covering. The rules below were each
+# measured as denying, so they must stay verbatim and the dead shape must not come back.
+block() { awk -v h="$1" '$0==h{flag=1} flag && /^```$/{c++; if(c==2){exit}; next} flag && c==1 {print}' "$BASELINE"; }
+total=$((total + 1))
+missing=()
+while IFS='|' read -r heading rule; do
+  block "$heading" | grep -qxF "$rule" || missing+=("$heading: $rule")
+done <<'RULES'
+### Network exfiltration|Bash(curl -d*)
+### Network exfiltration|Bash(curl * -d*)
+### Network exfiltration|Bash(curl --data*)
+### Network exfiltration|Bash(curl * --data*)
+### Network exfiltration|Bash(curl -F*)
+### Network exfiltration|Bash(curl * -F*)
+### Network exfiltration|Bash(curl --form*)
+### Network exfiltration|Bash(curl * --form*)
+### Network exfiltration|Bash(curl -T*)
+### Network exfiltration|Bash(curl * -T*)
+### Network exfiltration|Bash(curl --upload-file*)
+### Network exfiltration|Bash(curl * --upload-file*)
+### Network exfiltration|Bash(curl --json*)
+### Network exfiltration|Bash(curl * --json*)
+### Network exfiltration|Bash(wget --post-*)
+### Network exfiltration|Bash(wget * --post-*)
+### Skipping git hooks|Bash(git * --no-verify)
+### Skipping git hooks|Bash(git * --no-verify *)
+### Skipping git hooks|Bash(git -c core.hooksPath*)
+### Skipping git hooks|Bash(git * core.hooksPath*)
+### Skipping git hooks|Bash(git commit -n *)
+### Skipping git hooks|Bash(git commit * -n)
+### Skipping git hooks|Bash(git commit * -n *)
+### Secrets and credentials|Read(**/*.key)
+### Secrets and credentials|Read(**/*.tfstate)
+RULES
+dead_shape="$(awk '/^## The deny list/{flag=1} /^## The allow list/{flag=0} flag' "$BASELINE" | grep -nE '^Bash\(.*\*.*:\*\)' || true)"
+if [ "${#missing[@]}" -gt 0 ] || [ -n "$dead_shape" ]; then
+  [ "${#missing[@]}" -gt 0 ] && { echo "FAIL: measured deny rule(s) missing from BASELINE.md:"; printf '  %s\n' "${missing[@]}"; }
+  [ -n "$dead_shape" ] && { echo "FAIL: deny or ask rule(s) mix a middle '*' with a trailing ':*', a shape measured as matching nothing:"; echo "$dead_shape"; }
+  fail=$((fail + 1))
+else
+  echo "PASS: the upload, hook-bypass and secret-file deny rules are present in a shape measured as denying"
+fi
+
 # --- 3. Static guard: no completeness overclaim about the git-push grant ----------------------
 
 # Measured fact (see #149): bundled short options (-fd, -df) and the colon delete-refspec reach
