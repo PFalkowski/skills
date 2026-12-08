@@ -190,13 +190,13 @@ Rough, and from the first run only:
   fixed thresholds before the run.
 - **A mean is moved by one runaway generation.** Report medians and each trial's value.
 - **A lower declared context cap shrinks the peak, and may not make the run faster.** On the first
-  run's deep task the lower-cap arm's mean prefill time was about double the baseline's, but the
+  run's deep task the lower-cap arm's (the one shared by the two Qwen plans) mean prefill time was about double the baseline's, but the
   trial-level picture was mixed and the cause is not established. Compare prefill time, not only
   the peak.
 - **A client-side setting may not reach the server.** Turning reasoning off on the client did not
   stop the model reasoning on the server used. Check the response, not the setting.
-- **A tool list may change the model's behaviour,** not only its size. In 3 of 3 trials one arm's
-  session ran 42 to 68 seconds against 16 to 20 seconds for the baseline on a short task, with a
+- **A tool list may change the model's behaviour,** not only its size. In 3 of 3 trials the arm built from
+  the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 16 to 20 seconds for the baseline on a short task, with a
   background subagent spawned each time. No single lever was shown to cause it.
 - **Different prompts and follow-ups.** Any difference in wording, any follow-up beyond prompt 2 and
   any answer to a question is a difference between arms. Record it as contamination.

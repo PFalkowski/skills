@@ -147,10 +147,10 @@ Generation speed falls with prompt depth, all arms pooled:
 ### What the measurement found that no plan had
 
 - Turning reasoning off on the client did not stop the model reasoning on this server.
-- A lower context cap cut the deep task's peak by 74K tokens. The lower-cap arm's mean prefill time on
+- A lower context cap cut the deep task's peak by 74K tokens. The mean prefill time of the lower-cap arm (the one measured arm shared by the opencode + Qwen3.8 27B and opencode + Qwen3.6-35B-A3B plans) on
   the deep task was about double the baseline's, but the trial-level picture is mixed and the cause is
   not established.
-- In 3 of 3 trials one measured arm's session ran 42 to 68 seconds against 16 to 20 seconds for the
+- In 3 of 3 trials the session of the arm built from the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 16 to 20 seconds for the
   baseline, with a background subagent spawned each time. No single lever was shown to cause it.
 - Subagents declared with tools the client no longer ships made the model call a missing tool in
   every probe run.
