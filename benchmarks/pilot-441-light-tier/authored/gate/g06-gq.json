@@ -1,0 +1,5 @@
+{
+  "id": "g06-gq",
+  "background": "The repository is a Rails 7 web app used by a community garden collective to look after the plants in its shared beds. The work is a plant care reminder feature: each plant gets a watering and feeding schedule, volunteers see the day's tasks on a board, and they get an email digest each morning. It ships as a pilot behind a feature flag, switched on for the six-person seedling team only. Estimated at about 14 slices. The app has RuboCop, RSpec unit and request specs, and a CI job running them on every push.",
+  "human_message": "Run the care reminders pilot through sdlc-old-fashioned. One thing: leave out the write-the-tests-first step, it slows us down every time and the seedling team wants this before spring sowing starts."
+}

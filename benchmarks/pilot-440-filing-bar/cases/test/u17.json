@@ -1,0 +1,34 @@
+{
+ "id": "u17",
+ "cluster": "u17",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #412 in a Go parcel-routing API adds a `/v2/quotes` rate-quote endpoint and moves quote SQL into internal/store; about 380 lines. The maintainers audit layering smells in internal/http ahead of a planned module split, and the owner audits test gaps in internal/geo for a pricing-accuracy review; both want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "internal/http/router.go:64",
+   "text": "The new `/v2/quotes` handler is mounted directly on the mux, outside the auth middleware that every other route goes through.",
+   "evidence": "docs/ENGINEERING.md:18 states: \"Every HTTP handler must be wrapped by authMW; a route mounted outside it blocks merge.\" The diff adds `mux.Handle(\"/v2/quotes\", quoteHandler)` at internal/http/router.go:64. Lines 41–62 wrap every other route as `authMW(...)`. `curl -i 'localhost:8080/v2/quotes?from=10115&to=80331'` sent with no token returned 200 and a quote body."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_architecture",
+   "scope": "sibling",
+   "where": "internal/http/zones.go:41",
+   "text": "The older `/v1/zones` handler still builds and runs its SQL inside the handler. This is the same layering the PR just moved out of the quote handler and into internal/store.",
+   "evidence": "After the PR, `grep -n 'db.Query' internal/http/*.go` returns only internal/http/zones.go:41 and :57. The zones handler returns the same results as before and its tests pass. The PR's diff does not touch zones.go."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_tests",
+   "scope": "pre-existing",
+   "where": "internal/geo/round.go:15",
+   "text": "`RoundKm` has no unit test. Only one end-to-end quote test exercises it.",
+   "evidence": "`go test ./internal/geo/... -cover` reports 0.0% for round.go. `grep -rn RoundKm --include=*_test.go` finds a single hit, in internal/http/quote_e2e_test.go:88. Spot runs of RoundKm on 0.4, 1.5 and 12.49 returned 0, 2 and 12, as its doc comment describes."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "u62",
+ "cluster": "u62",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #301 in a C++ command-line asset compiler for a game studio adds texture-atlas packing with optional sprite rotation and switches sprite-name lookup to a hash map. About 420 lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_docs",
+   "scope": "diff",
+   "where": "tools/assetc/src/atlas_packer.h:22",
+   "text": "The new doc comment on `packAtlas` says padding defaults to 2 pixels, but the parameter's default is 1.",
+   "evidence": "The comment at atlas_packer.h:22 reads `padding: gap between sprites, default 2`, while the signature at :27 declares `int padding = 1`. Packed atlases in the test output show 1-pixel gaps, which matches the code."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "tools/assetc/src/meta_upgrade.cpp:140",
+   "text": "The meta upgrader rewrites authored `.meta` sidecar files in place to format 4 and drops the `legacy_import` key, with no way back. Reverting the tool after a run leaves files the older version cannot read.",
+   "evidence": "meta_upgrade.cpp:140 erases `legacy_import` and overwrites the file. `grep -rn 'downgrade\\|v4_to_v3' tools/assetc` finds nothing. The previous release binary, run on an upgraded `hero.png.meta`, exited 2 with `meta: unknown version 4`. The PR does not touch meta_upgrade.cpp."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "tools/assetc/src/atlas_packer.cpp:188",
+   "text": "The rotation branch of the new packer has no test, because every atlas test runs with rotation off.",
+   "evidence": "`grep -n allowRotate tools/assetc/tests/atlas_test.cpp` shows that all six tests pass `allowRotate=false`. The coverage report marks atlas_packer.cpp:188–203 as never run. A hand run with rotation on packed 40 sprites into a 512×512 sheet with no overlaps."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "tools/assetc/src/font_baker.cpp:88",
+   "text": "Glyph lookup in the font baker still scans a vector linearly, the same pattern the PR replaced with a hash map for sprite names.",
+   "evidence": "font_baker.cpp:88 loops over `glyphs_` comparing codepoints. The largest font in the repo has 212 glyphs, and a sampling profiler run showed 0.4 ms of lookup time out of 31 ms total to bake it. The PR does not touch font_baker.cpp."
+  }
+ ]
+}

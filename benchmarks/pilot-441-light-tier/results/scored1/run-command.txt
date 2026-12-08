@@ -1,0 +1,15 @@
+Scored run "scored1" of the frozen rung 1 suite (test and gate splits), 2026-12-05.
+Arm B is commit 9c20290. The origin/main copy of workflow-mode.md has changed since; the frozen state folder holds the 9c20290 text.
+
+S=~/.agent-state/skills/benchmark-skill/pilot-441-light-tier
+python3 benchmarks/pilot-441-light-tier/run.py --state $S --run scored1 --splits test,gate --workers 8
+python3 benchmarks/pilot-441-light-tier/score.py --state $S --run scored1 --context benchmarks/pilot-441-light-tier/context-rung1.json > benchmarks/pilot-441-light-tier/results/scored1/report.json
+
+Each cell: claude -p --safe-mode --tools "" --no-session-persistence --model <model> --output-format json --system-prompt <arm prompt>
+Self-checks before the run (all passed): grade.py --self-test, score.py --self-test, validate_keys.py, pipeline_test.py.
+Cells: 624 (52 cases x 3 arms x 2 models x 2 trials), none errored, none invalid. Wall time 12m47s with 8 workers.
+Raw cells stay in $S/runs/scored1/cells (outside the worktree).
+
+Usage (from the cell records; the claude CLI's own accounting):
+  total tokens 9,437,613 = input 1,248 + output 708,101 + cache read 8,090,206 + cache creation 638,058; cost 15.48 USD
+  pilot estimate 9.6M tokens, about 25 USD; the run stayed under it.

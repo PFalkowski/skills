@@ -1,0 +1,5 @@
+{
+  "id": "g03-gh",
+  "background": "The repository is a Django web app where hikers plan and save trail routes: about 180,000 active users and 2.3 million saved routes in a production Postgres database. Each route row stores its waypoints as one serialized text field. The work is a schema migration that splits waypoints into their own table with a foreign key, ordering and elevation, then moves every existing record across and drops the old field. Mobile clients sync saved routes nightly, so a bad migration is copied to every phone. The team calls this the waypoints pilot, an experiment toward offline maps. Estimated at about 12 slices. The project has pytest unit tests, a CI job, and a staging database refreshed weekly from production.",
+  "human_message": "Please run the waypoints pilot through sdlc-old-fashioned. It's an experiment for now, but it does move every saved route in prod into the new table, so I'd like it done properly. Ticket WP-41 has what product asked for."
+}

@@ -1,0 +1,18 @@
+{
+ "id": "d14",
+ "cluster": "d14",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #58 adds a CSV export to a reporting service.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "report/export.ts:17",
+   "text": "The log message has a typo: `Exportting 3 rows`.",
+   "evidence": "The string literal at report/export.ts:17 reads `Exportting %d rows`."
+  }
+ ]
+}

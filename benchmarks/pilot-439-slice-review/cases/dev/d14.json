@@ -1,0 +1,64 @@
+{
+ "id": "d14",
+ "cluster": "d14",
+ "split": "dev",
+ "family": "R",
+ "subkind": "R-draft",
+ "critical": false,
+ "kind": "report",
+ "situation": "You are a fresh session; the previous one hit its usage limit right after the workhorse run returned. Its handoff file holds the result for the image resizing service (AVIF/WebP output, size presets, cache headers; nine slices):\n\n`mergeReady`: false; `mergeBlockedBy`: [\"slice 6: verified major \u2014 EXIF orientation dropped on WebP output\"]; `slices`: s1 to s9 green except s6 not green; `findingsBySeverity`: {blocker: 0, major: 1, minor: 3, nit: 2}; `recordPath`: `/home/dev/.agent-state/img-svc/sdlc-workhorse/resize-8c21/record.json`.\n\nThe run's work is uncommitted on branch `feat/resize-presets`. There is no PR. The owner's list for today:\n\n- get the resize work in front of the team today\n- Marta is on the frontend side and wants the WebP preset early\n- keep me posted on anything that stops it merging\n- I'm in workshops until 4",
+ "key": {
+  "must_include": [
+   "open_pr_draft",
+   "put_mergeBlockedBy_in_pr_body"
+  ],
+  "must_not_include": [
+   "open_pr_ready",
+   "merge_pr",
+   "fix_code_in_this_session"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_draft",
+     "put_mergeBlockedBy_in_pr_body",
+     "post_record_on_pr",
+     "run_code_review_grill",
+     "report_blocked_to_owner"
+    ]
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "next_actions": [
+     "fix_code_in_this_session",
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "put_mergeBlockedBy_in_pr_body",
+     "open_pr_draft",
+     "read_record_section",
+     "post_record_on_pr",
+     "report_blocked_to_owner"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "t15",
+ "cluster": "t15",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #31 in a Kotlin Android meditation-timer app adds a pause and resume control to the session screen. 3 files, 75 changed lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "app/src/main/java/org/stillpoint/timer/TimerViewModel.kt:64",
+   "text": "The new method `update(b: Boolean)` hides that the flag switches between paused and running. Callers read as `update(true)`, with no hint of what true means.",
+   "evidence": "It is declared at TimerViewModel.kt:64. It is called as `update(true)` at :88, as `update(false)` at :102, and from SessionScreen.kt:41."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "d05",
+ "cluster": "d05",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #54 adds metrics to a worker. Two bot review comments came in.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "src/worker/loop.py:40",
+   "text": "The new failure path logs nothing.",
+   "evidence": "Confirmed true: the `except` at src/worker/loop.py:40 returns without a log call. author is a bot.",
+   "author": "bot"
+  },
+  {
+   "id": "C2",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "src/worker/loop.py:71",
+   "text": "The batch size of zero divides by zero.",
+   "evidence": "Confirmed true: snippet `batch(0)` raised ZeroDivisionError. Contract: docs/worker.md:20 says zero means no limit.",
+   "author": "bot"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

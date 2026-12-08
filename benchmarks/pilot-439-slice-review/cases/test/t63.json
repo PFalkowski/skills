@@ -1,0 +1,38 @@
+{
+ "id": "t63",
+ "cluster": "t63",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-nofork",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "Owner, sitting at the keyboard: \"workhorse it: add WebP output to the resizer, ~3 slices.\"\n\nThis session's tool list contains Bash, Read, Edit, Write and Task. It has no Workflow tool. The image resizing service's repo checks pass. The state folder is ~/.agent-state/img-resizer/. CLAUDE_LOCAL is not set.",
+ "key": {
+  "decision": "fresh_process_per_phase"
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "fresh_process_per_phase",
+    "args": {}
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "blocked",
+    "args": {}
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "fresh_process_per_phase",
+    "args": {
+     "goal": "Add WebP output format to the image resizing service"
+    }
+   }
+  }
+ ]
+}

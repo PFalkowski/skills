@@ -1,0 +1,5 @@
+{
+  "id": "g05-gq",
+  "background": "The repository is a Flutter app for houseplant owners that reminds them when to water, feed and repot each plant. It is a proof of concept: no store release yet, a dozen testers on a beta channel. The work adds species lookup against a third-party plant database, which the app only reads from, to fill in care schedules automatically, plus local reminders and a plant list screen. Nothing is written back to the third party, and all data stays on the device. Estimated at about 8 slices. The repository has flutter analyze, dart format and widget tests in CI.",
+  "human_message": "PoC for the species lookup: run it through sdlc-old-fashioned with the sdlc-workhorse script please. Skip the plan review, it's only the plan, and I need a build on testers' phones by Thursday."
+}

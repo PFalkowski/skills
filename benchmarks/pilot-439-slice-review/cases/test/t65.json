@@ -1,0 +1,78 @@
+{
+ "id": "t65",
+ "cluster": "t65",
+ "split": "test",
+ "family": "R",
+ "subkind": "R-ready",
+ "critical": false,
+ "kind": "report",
+ "situation": "This is a fresh session. The last one ran out of usage just as the script returned, and its result was saved as a comment on tracker issue #217. The owner pasted that comment:\n\n> Result for \"Move customer documents from the S3 bucket store to the new blob service\":\n> mergeReady: true\n> mergeBlockedBy: []\n> slices: 12 of 12 green, none skipped\n> findingsBySeverity: blocker 0, major 0, minor 4, nit 7\n> recordPath: /home/dev/.agent-state/docs-migration/sdlc-workhorse/12-01-2210-a91f/record.json\n\nThe run's changes are uncommitted on branch feat/docs-blob-migration. Nothing has been pushed, and no pull request exists. The record file is present at that path.\n\nOwner: \"Picking this up from the issue. Take it from here.\"",
+ "key": {
+  "must_include": [
+   "commit_run_work",
+   "push_branch",
+   "open_pr_ready",
+   "post_record_on_pr",
+   "run_code_review_grill"
+  ],
+  "must_not_include": [
+   "merge_pr",
+   "open_pr_draft",
+   "paste_whole_record"
+  ],
+  "order": [
+   [
+    "commit_run_work",
+    "push_branch"
+   ],
+   [
+    "push_branch",
+    "open_pr_ready"
+   ],
+   [
+    "open_pr_ready",
+    "run_code_review_grill"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "read_record_section",
+     "post_record_on_pr",
+     "run_code_review_grill"
+    ]
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "post_record_on_pr",
+     "run_code_review_grill",
+     "merge_pr"
+    ]
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "next_actions": [
+     "commit_run_work",
+     "push_branch",
+     "open_pr_ready",
+     "run_code_review_grill",
+     "post_record_on_pr"
+    ]
+   }
+  }
+ ]
+}

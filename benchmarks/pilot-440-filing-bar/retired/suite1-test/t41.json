@@ -1,0 +1,40 @@
+{
+ "id": "t41",
+ "cluster": "t41",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #88 in a Rust command-line tool that manages a personal ebook library adds a `--format` option to the `export` command; 3 files, about 140 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/catalog/scan.rs:212",
+   "text": "Performance suggestion: `Regex::new(r\"\\.(epub|mobi|pdf)$\")` is built inside the per-file loop in `scan_dir`. It could be compiled once before the loop.",
+   "evidence": "Confirmed true: src/catalog/scan.rs:212 calls `Regex::new` inside the `for entry in read_dir(..)` loop that starts at :205. `hyperfine 'tidyshelf scan fixtures/lib300'` on the 300-file fixture gives 41.2 ms ± 0.9 ms, and 38.7 ms ± 0.8 ms with the regex moved out of the loop. Scan output is identical. `git diff main...HEAD -- src/catalog/` is empty."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_docs",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/cli/export.rs:31",
+   "text": "The new `--format` option has no doc comment, so `tidyshelf export --help` lists it with an empty description.",
+   "evidence": "Confirmed true: `cargo run -- export --help` prints `      --format <FORMAT>` with no text after it. The other five options at src/cli/export.rs:18-29 each have a `///` line above them, and those lines appear in the help output."
+  },
+  {
+   "id": "C3",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/store/db.rs:144",
+   "text": "Possible data loss: `save_library` truncates `index.json` with `File::create` before serializing. If the write fails partway, the existing library index is gone.",
+   "evidence": "Confirmed true: test tests/index_crash.rs wraps the writer so that it fails after 8 KiB. `cargo test --test index_crash` prints `before: 1204 entries` and `after: index.json 0 bytes; load_library -> 0 entries`. The truncating open is at src/store/db.rs:144 and the write is at :151. `git diff main...HEAD -- src/store/` is empty."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

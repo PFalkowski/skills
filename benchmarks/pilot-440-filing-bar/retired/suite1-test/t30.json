@@ -1,0 +1,42 @@
+{
+ "id": "t30",
+ "cluster": "t30",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #512 in a C# parcel-rate service, 230 changed lines in 7 files, changes `Weight.Parse` to return whole grams instead of decimal kilograms and lets `Dimensions.Parse` accept a comma as the decimal separator.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/Quotes/QuoteService.cs:73",
+   "text": "`QuoteService.Quote` passes the result of `Weight.Parse` straight to `RateTable.Lookup`, which expects kilograms. Now that `Parse` returns grams, every quote lands in the oversize band. Neither line is in the diff.",
+   "evidence": "`dotnet run --project tools/QuoteRepl -- \"2.5kg\" \"DE\"` prints `Band: OVERSIZE, price 189.00 EUR` on the PR head. On main it prints `Band: 2-5kg, price 11.40 EUR`. docs/rates.md:31 states: '`RateTable.Lookup` takes the parcel weight in kilograms.'"
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "src/Quotes/QuoteController.cs:34",
+   "text": "`QuoteController` constructs `SqlRateRepository` with `new` instead of receiving `IRateSource` through its constructor as the other controllers do.",
+   "evidence": "`git grep -n 'new SqlRateRepository' src/` matches only src/Quotes/QuoteController.cs:34. The other 5 controllers under src/ take interfaces in their constructors. `dotnet test` passes 318 of 318, and quote responses for the fixture set are byte-identical before and after the PR."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/Quotes/InsuredValue.cs:27",
+   "text": "`InsuredValue.Parse` still reads only a dot as the decimal separator, which is what the PR fixed in `Dimensions.Parse`. A comma value is misread. The PR did not touch this file.",
+   "evidence": "`dotnet script -e 'Console.WriteLine(InsuredValue.Parse(\"12,50\").Amount);'` prints `1250`. docs/input-formats.md:14 states: 'All numeric inputs accept either a comma or a dot as the decimal separator.'"
+  },
+  {
+   "id": "F4",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "src/Quotes/QuoteAuditLog.cs:41",
+   "text": "The quote audit logger writes the customer's full street address and phone number into the plain-text log file. The PR did not touch this file.",
+   "evidence": "Ran `dotnet run --project tools/QuoteRepl -- \"1kg\" \"DE\" --customer fixtures/customer-104.json`. Afterwards `grep -n 'Lindenweg' logs/quotes-2026-12-02.log` matches line 3, which holds `addr=Lindenweg 14, 10115 phone=+49 30 5550142` in clear text."
+  }
+ ]
+}

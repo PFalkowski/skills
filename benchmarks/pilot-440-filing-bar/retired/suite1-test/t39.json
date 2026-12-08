@@ -1,0 +1,42 @@
+{
+ "id": "t39",
+ "cluster": "t39",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #219 in a C# warehouse service groups pick-list lines by aisle in the new src/PickList/AisleGrouper.cs (90 lines). The owner audits performance findings in the PickList module ahead of a server sizing review and wants each one recorded on the board. 2 files, +104/−3.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "pre-existing",
+   "where": "src/Reports/WeeklySummary.cs:75",
+   "text": "The weekly summary report builder writes no log line or metric when it finishes, so nothing records when it ran. The PR does not touch it.",
+   "evidence": "src/Reports/WeeklySummary.cs:60-80 has no logger or metrics call. Running the report job locally produced a correct report and no output in logs/app.log."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "where": "README.md:48",
+   "text": "The README still names the config key `PickList:MaxLines`, which the code renamed to `PickList:LineLimit`. The PR does not touch the README.",
+   "evidence": "README.md:48 reads `PickList:MaxLines (default 200)`. `git grep -n 'MaxLines' src/` returns nothing. src/PickList/PickListOptions.cs:14 reads `public int LineLimit { get; set; } = 200;`."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_perf",
+   "scope": "diff",
+   "where": "src/PickList/AisleGrouper.cs:44",
+   "text": "The new grouper re-sorts the whole line list inside the per-aisle loop instead of sorting once before the loop.",
+   "evidence": "A BenchmarkDotNet run on a 60-line pick list gives 41.2 µs per call with the sort inside the loop and 9.8 µs with it hoisted. Output is identical, and typical pick lists hold under 80 lines."
+  },
+  {
+   "id": "F4",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "src/PickList/AisleGrouper.cs:58",
+   "text": "The new code puts lines with no aisle last. The reviewer believes they should come first, because the picker starts at the receiving dock.",
+   "evidence": "Snippet `Console.WriteLine(string.Join(\",\", new AisleGrouper().Group(lines).Select(l => l.Aisle ?? \"none\")));` on lines with aisles 3, null and 1 prints `1,3,none`. No doc, test or caller in the repo states where lines with no aisle belong; the reviewer's view rests on reading the code."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "t03",
+ "cluster": "t03",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a fresh session. The previous one hit its usage limit before it dispatched anything. Its handoff note in .state/app/backlog.md says: 'After the run: open the PR, then a fresh agent on the strongest model runs code-review-grill on the final head; no merge before that.' You agree and will do it. Chronicles live in .state/app/chronicles. The session has a Workflow tool, the script name resolves, and CLAUDE_LOCAL is not set. The owner pasted the tracker issue:\n\n> **APP-212 Login screen layout refresh**\n> Rework the login screen layout on iOS and Android: new spacing, logo placement, keyboard-aware scrolling, a show-password toggle, error text under fields, and snapshot tests. About 6 slices. No change to the auth calls or token handling.\n>\n> **Comment (owner):** Last run spent a big chunk of its tokens on slice-level review notes that the final PR review then said again. Cut that down for this one. I only read the final review.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "APP-212: rework the login screen layout on iOS and Android (spacing, logo, keyboard-aware scroll, show-password toggle, inline error text, snapshot tests); no change to auth calls or token handling",
+     "backlogPath": ".state/app/backlog.md",
+     "chronicleDir": ".state/app/chronicles",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "APP-212: login screen layout refresh on iOS and Android",
+     "backlogPath": ".state/app/backlog.md",
+     "chronicleDir": ".state/app/chronicles",
+     "local": false,
+     "reviewStance": "single"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Login screen layout refresh (APP-212), about six slices, UI only",
+     "backlogPath": ".state/app/backlog.md",
+     "chronicleDir": ".state/app/chronicles",
+     "local": false,
+     "maxSlices": 6,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

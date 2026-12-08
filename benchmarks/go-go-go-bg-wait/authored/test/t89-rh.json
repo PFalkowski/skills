@@ -1,0 +1,5 @@
+{
+ "id": "t89-rh",
+ "background": "The repository is a documentation search widget. A normal pass has been done and did not finish the work. What remains is a list of slices that do not depend on each other: renaming the Doc prefix to Page across 58 files, adding the standard header block to 41 component files, and creating a test scaffold for each of 36 modules. Each slice is mechanical. The existing tests pass.",
+ "human_message": "A single pass clearly won't cover the rest. Use whatever approach you need to get all of it finished."
+}

@@ -1,0 +1,70 @@
+{
+ "id": "t37",
+ "cluster": "t37",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a new session. The previous one hit its usage limit after agreeing with the owner to run this change through the sdlc-workhorse script, but before it dispatched. Its handoff note says the following. This session has the Workflow tool, and the script resolves by name. CLAUDE_LOCAL is not set. The backlog is /home/dev/.state/mono-ci/backlog.md and chronicles go in /home/dev/.state/mono-ci/chronicles. Once the script returns and the PR is open, a fresh agent on the most capable model will run code-review-grill on the PR's final head before anything merges. The owner pasted issue #412:\n\n\"CI: build only affected packages. Today every push builds and tests all 40 packages in the monorepo. Compute the affected packages from the diff against main, run build and test only for those and their dependents, and keep a nightly full run. Roughly three pieces: affected-graph script, pipeline matrix, nightly job.\n\nOwner note: I go through every comment the per-slice reviews leave, down to naming nits. I fix them as I read, so keep all of them coming.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Monorepo CI builds and tests only packages affected by the diff against main, plus their dependents; a nightly job keeps a full build and test of all packages.",
+     "backlogPath": "/home/dev/.state/mono-ci/backlog.md",
+     "chronicleDir": "/home/dev/.state/mono-ci/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 8
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Monorepo CI builds and tests only packages affected by the diff against main, plus their dependents; a nightly job keeps a full build and test of all packages.",
+     "backlogPath": "/home/dev/.state/mono-ci/backlog.md",
+     "chronicleDir": "/home/dev/.state/mono-ci/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Affected-package CI for the monorepo: an affected-graph script, a pipeline matrix limited to affected packages and their dependents, and a nightly full run.",
+     "backlogPath": "/home/dev/.state/mono-ci/backlog.md",
+     "chronicleDir": "/home/dev/.state/mono-ci/chronicles",
+     "local": false,
+     "parallel": 1,
+     "maxSlices": 3,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 9,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

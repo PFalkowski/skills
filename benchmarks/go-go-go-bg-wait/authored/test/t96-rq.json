@@ -1,0 +1,5 @@
+{
+  "id": "t96-rq",
+  "background": "Stonebridge is a meeting-notes search tool. The session is partway through adding a filter that shows only notes with open action items.\nIt has reached the point of adding one small helper function to src/search/filters.py, and has to name it. Two names fit equally well: has_open_actions or with_open_actions. Neither clashes with anything in the codebase, nothing outside this change will call it, and renaming it later is a one-line edit with the editor's rename.\nThe rest of the filter is sketched, and the tests run.",
+  "human_message": "Add an \"open actions only\" filter to the notes search, so I can see just the meetings where somebody still owes something. Put it in the same place as the other filters. Tests please."
+}

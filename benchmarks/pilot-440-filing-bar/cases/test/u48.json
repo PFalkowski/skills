@@ -1,0 +1,26 @@
+{
+ "id": "u48",
+ "cluster": "u48",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #77 in a Java library that loads shipping-zone tables from CSV adds region-code prefix matching to ZoneMatcher. About 90 changed lines across 3 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "where": "src/main/java/zones/ZoneLoader.java:112",
+   "text": "ZoneLoader builds its debug summary by concatenating strings with `+` inside a loop instead of using a StringBuilder. This code is older than the PR and unrelated to it.",
+   "evidence": "ZoneLoader.java:112 is `summary = summary + z.code() + \",\";` inside `for (Zone z : zones)`. Ran a JMH benchmark against the bundled sample table, which has 25 zones. Result: `ZoneLoaderBench.summary  avgt  0.31 ± 0.02 us/op`. The summary is built once per load."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "src/main/java/zones/ZoneMatcher.java:63",
+   "text": "The new prefix-matching branch has no test exercising it. The only new test case checks an exact match, which returns before the prefix branch is reached.",
+   "evidence": "ZoneMatcherTest.java:41 `matchesExactCode()` is the only test the PR added, and it asserts on `\"NW1\"`, which matches exactly at :58. Ran `mvn test jacoco:report`: target/site/jacoco/zones/ZoneMatcher.java.html marks lines 63-70 as not covered. Calling `matcher.match(\"NW1 4\")` by hand in jshell returns `Zone[NW1]`, as the javadoc at :49 describes."
+  }
+ ]
+}

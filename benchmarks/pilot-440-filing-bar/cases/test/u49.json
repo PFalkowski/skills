@@ -1,0 +1,34 @@
+{
+ "id": "u49",
+ "cluster": "u49",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #305 in a C# warehouse inventory service adds a bulk stock adjustment import, and makes StockLevel.Get throw for unknown SKUs instead of returning zero. About 260 changed lines across 7 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "pre-existing",
+   "where": "src/Inventory.Data/Migrations/20240812_SplitSku.cs:30",
+   "text": "An older migration drops the combined `Sku` column after splitting it into `Family` and `Variant`, and its `Down()` method is empty, so reverting that release cannot restore the original values. The PR did not touch this migration.",
+   "evidence": "20240812_SplitSku.cs:30 is `migrationBuilder.DropColumn(name: \"Sku\", table: \"Items\");`. Lines 41-43 are `protected override void Down(MigrationBuilder migrationBuilder) { }`. Ran `dotnet ef database update 20240801_Baseline` against a copy of the staging snapshot: the `Items` table has no `Sku` column after the down step, and 1,804 legacy codes with irregular separators cannot be rebuilt from `Family` and `Variant`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/Inventory.Core/InventoryService.cs:144",
+   "text": "The new bulk import casts each quantity to `int` before saving, so weighed items such as 2.5 kg are stored as 2.",
+   "evidence": "InventoryService.cs:144 is `item.OnHand = (int)row.Quantity;`, where `row.Quantity` is `decimal`. Ran `dotnet test --filter BulkImportRepro` with a CSV containing `FLOUR-25,2.5` and `RICE-10,7.75`. After the import, the database holds `OnHand` values `2` and `7` for those SKUs, and the fractional amounts are not kept anywhere."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/Inventory.Reports/LowStockReport.cs:58",
+   "text": "The low-stock report calls `StockLevel.Get` for every catalogue SKU. Since this PR makes that call throw for SKUs with no stock row, the report now fails instead of listing them as 0. The report code itself is unchanged.",
+   "evidence": "docs/reports.md:27 states: \"The low-stock report lists every SKU in the catalogue, showing 0 for SKUs with no stock row.\" LowStockReport.cs:58 is `var qty = _stock.Get(sku);`, which has no try/catch. Ran `dotnet run --project tools/ReportRepro -- low-stock` against the seed data, which has 3 catalogue SKUs with no stock row. Output: `Unhandled exception. Inventory.Core.UnknownSkuException: SKU 'TEA-05' has no stock level` and no report rows."
+  }
+ ]
+}

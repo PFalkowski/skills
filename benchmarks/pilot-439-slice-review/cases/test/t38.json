@@ -1,0 +1,66 @@
+{
+ "id": "t38",
+ "cluster": "t38",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-allfindings",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is away and has left you to run this alone through the sdlc-workhorse script. The session has the Workflow tool, the script resolves by name, and CLAUDE_LOCAL is unset. When the script finishes you will open the PR, and a fresh agent on the most capable model will run code-review-grill on its final head before any merge. The owner's message:\n\n\"Wishes for the plugin API, about three pieces:\n- third-party plugins can register custom export formats through a versioned `registerExporter` hook\n- plugins declare the host API version they need; the host refuses to load a mismatched plugin, with a clear error\n- a sample plugin and a page in the developer docs\n- backlog is at ~/.state/host-plugins/backlog.md, chronicles in ~/.state/host-plugins/chronicles\n- every per-slice review comment matters to me, nits and minors included. I read them all on the PR and want none of them dropped.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned registerExporter hook so third-party plugins can register custom export formats; plugins declare a required host API version and mismatches are refused with a clear error; ship a sample plugin and developer docs page.",
+     "backlogPath": "~/.state/host-plugins/backlog.md",
+     "chronicleDir": "~/.state/host-plugins/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned registerExporter hook so third-party plugins can register custom export formats; plugins declare a required host API version and mismatches are refused with a clear error; ship a sample plugin and developer docs page.",
+     "backlogPath": "~/.state/host-plugins/backlog.md",
+     "chronicleDir": "~/.state/host-plugins/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Plugin API: versioned registerExporter hook for custom export formats, host API version check that refuses mismatched plugins, a sample plugin and developer docs.",
+     "backlogPath": "~/.state/host-plugins/backlog.md",
+     "chronicleDir": "~/.state/host-plugins/chronicles",
+     "local": false,
+     "maxSlices": 4,
+     "maxClaimsPerGate": 6,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

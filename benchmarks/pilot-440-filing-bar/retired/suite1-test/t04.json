@@ -1,0 +1,35 @@
+{
+ "id": "t04",
+ "cluster": "t04",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #318 in an Android field-notes app (Kotlin) moves attachment upload calls out of screens into a repository class, about 240 changed lines. It was graded in an earlier round and the author pushed a fix commit. The owner audits layering slips in the ui package for a planned module split and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "app/src/main/java/org/fieldnotes/db/DraftCleaner.kt:88",
+   "text": "The draft cleanup compares `updated_at`, stored in milliseconds, against a cutoff computed in seconds, so it deletes every saved draft, not only those older than 30 days. The PR did not touch this code.",
+   "evidence": "Ran an instrumented test that inserts three drafts updated 5 minutes, 2 days and 40 days ago, then calls `DraftCleaner.run()`: rows in `draft` before the call 3, after 0. Expected 2 to remain."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_architecture",
+   "scope": "sibling",
+   "where": "app/src/main/java/org/fieldnotes/ui/settings/SettingsViewModel.kt:61",
+   "text": "The settings screen still calls `AttachmentApi.upload` directly from the view model, the same placement the PR moved into `AttachmentRepository` for the editor and gallery screens. It behaves the same either way.",
+   "evidence": "`git grep -n \"AttachmentApi\\.\" app/src/main/java/org/fieldnotes/ui` returns one hit, SettingsViewModel.kt:61; the editor and gallery hits were removed by this PR. The profile photo upload from settings completes normally on an emulator run."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "app/src/main/java/org/fieldnotes/data/AttachmentRepository.kt:54",
+   "text": "The fix commit makes `upload()` return `Result.success(Unit)` when the local file is missing instead of failing with `MissingFileException`, so callers that mark such attachments as orphaned never see the failure.",
+   "evidence": "docs/sync.md:44 states: \"upload() returns a failure with MissingFileException when the local file is gone; callers mark the attachment as orphaned.\" `git grep -n \"MissingFileException\" app/src` finds NoteEditorViewModel.kt:132 (`is MissingFileException -> markOrphaned(id)`) and work/SyncWorker.kt:77 (same branch); with the new return at AttachmentRepository.kt:54 neither branch can be reached."
+  }
+ ],
+ "round": "re-review"
+}

@@ -1,0 +1,37 @@
+{
+ "experiment": "go-go-go-bg-wait",
+ "claim_issue": 433,
+ "change_pr": 459,
+ "arm_a_commit": "3340708^",
+ "arm_b_commit": "3340708",
+ "arm_files": [
+  "go-go-go/SKILL.md"
+ ],
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "trials": 2,
+ "margin": 0.1,
+ "alpha": 0.05,
+ "min_test_clusters": 102,
+ "quality_floor": 0.6,
+ "ceiling_rate": 0.9,
+ "seeds": {
+  "order": 459
+ },
+ "rung_cap_after_first": 2,
+ "ladder": [
+  "rung 1 (this suite): one decision per case in a short message; 48 cases that need the change (kinds N1, N2) and 54 cases of other jobs of the skill that the old text already handles",
+  "rung 1b (if rung 1 is INCONCLUSIVE with neither a ceiling nor a floor because the interval straddles the margin): a new, larger sample of the same population, written by new authors who have seen no output of B, with its size set from rung 1's observed wins and losses",
+  "rung 2 (on a ceiling): the same mix inside long, messy session logs with distracting material and conflicting details",
+  "rung 3 (on a second ceiling): several of the skill's rules in one case, the headless launch among them",
+  "step down (on a floor effect): the old-text rules alone in plain statements, each in its own case"
+ ],
+ "attestations": {
+  "sampling": "representative",
+  "holdout_frozen": true,
+  "grader_validated": true,
+  "basis": "grade.py self-test, validate_keys.py on every frozen key, pipeline_test.py on synthetic runs, audit.py (a blind labeler agrees with the specification on 51 cases), and a read of the raw outputs of the control and arm A on the development cases"
+ },
+ "gate_cases": "5 critical cases in the gate split; they can block a verdict and do not count in the estimate"
+}

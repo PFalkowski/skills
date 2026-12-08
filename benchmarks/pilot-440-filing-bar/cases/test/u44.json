@@ -1,0 +1,43 @@
+{
+ "id": "u44",
+ "cluster": "u44",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #318 in an offline-first Android notes app (Kotlin) adds conflict-aware background sync; about 240 changed lines across 9 files. The PR was grilled before, and since then the author pushed a fix commit (a41c9e2) that reworks the merge step and the database entity.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "app/src/main/kotlin/notes/sync/SyncMerger.kt:88",
+   "text": "The reworked merge replaces the local row with the server row whenever the server's `updatedAt` is newer. It never checks the row's `dirty` flag, so a local edit that has not synced yet is overwritten and lost.",
+   "evidence": "Ran a JVM unit test against an in-memory Room database. It inserts note id=12 with body \"draft v2\", dirty=true, updatedAt=1700000100, then merges a server copy with body \"draft v1\", updatedAt=1700000200. Command: `./gradlew :app:testDebugUnitTest --tests notes.sync.SyncMergerRepro`. Output: `expected body: <draft v2> but was: <draft v1>`, and `SELECT dirty FROM notes WHERE id=12` returns 0. No copy of \"draft v2\" remains in any table."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "app/src/main/kotlin/notes/data/NotesDatabase.kt:21",
+   "text": "The fix commit raises the database version from 6 to 7 and adds the column `lastEditedLocal` to the `Note` entity. It does not commit the regenerated schema export that the contributing guide requires.",
+   "evidence": "CONTRIBUTING.md:58 reads: \"Any change to an @Entity or the database version must commit the regenerated schema JSON under app/schemas/. PRs missing it fail the review gate and are not merged.\" `git diff --stat a41c9e2~1..a41c9e2` lists NotesDatabase.kt and Note.kt and nothing under app/schemas/. `ls app/schemas/notes.data.NotesDatabase/` shows only 1.json through 6.json."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "app/src/main/kotlin/notes/ui/list/NoteListViewModel.kt:34",
+   "text": "The list view model calls the Retrofit `NotesApi` directly for the refresh action instead of going through `NotesRepository`, which mixes the network layer into the UI layer. The PR did not touch this file.",
+   "evidence": "`git grep -n \"NotesApi\" app/src/main/kotlin/notes/ui` returns one hit, NoteListViewModel.kt:34 `private val api: NotesApi`. Every other view model reaches the network only through `NotesRepository`. `git blame` dates the line to a commit from March 2025."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "app/src/main/kotlin/notes/sync/SyncWorker.kt:47",
+   "text": "The new branch that returns `Result.retry()` on an `IOException` writes no log line, so a run that is retried leaves no trace in logcat.",
+   "evidence": "Read SyncWorker.kt:44-48: the `catch (e: IOException)` block contains only `return Result.retry()`. Ran the worker test with the fake server set to drop the connection, then ran `adb logcat -s SyncWorker`: no lines appeared for the retried attempt. The next attempt succeeded and logged `sync ok: 3 notes`."
+  }
+ ],
+ "round": "re-review"
+}

@@ -36,7 +36,9 @@ function folderStore(dir) {
   }
 
   function dropUncommitted(seed) {
-    for (let n = 0; fs.existsSync(pageFile(pageId(seed, n))); n++) fs.unlinkSync(pageFile(pageId(seed, n)));
+    const files = [];
+    for (let n = 0; fs.existsSync(pageFile(pageId(seed, n))); n++) files.push(pageFile(pageId(seed, n)));
+    files.reverse().forEach((file) => fs.unlinkSync(file));
     fs.rmSync(metaTmp, { force: true });
   }
 

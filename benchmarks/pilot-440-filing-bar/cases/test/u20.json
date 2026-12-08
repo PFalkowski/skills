@@ -1,0 +1,34 @@
+{
+ "id": "u20",
+ "cluster": "u20",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #412 in a Go library-loans web service moves the SQL out of the loan HTTP handlers into the loans repository package and corrects a stale doc comment in the loans handler. About 180 changed lines across 6 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "internal/http/holds_handler.go:88",
+   "text": "The holds handler still runs its own database query instead of going through the repository package. The PR removed this same placement from the loans handler but did not touch this file.",
+   "evidence": "At the PR head, `git grep -n 'db.QueryContext' internal/http/` returns one hit, internal/http/holds_handler.go:88. The loans handler hits at loans_handler.go:52 and :97 are gone. `go test ./...` passes, and the holds endpoint returns byte-identical JSON before and after the PR."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "internal/http/holds_handler.go:41",
+   "text": "The comment above `listHolds` says its rows come from `fetchRows` in db.go, but an earlier refactor renamed that function to `loadRows`. The PR corrected the same stale reference in the loans handler but not here.",
+   "evidence": "`git grep -n 'func fetchRows'` returns nothing. `git grep -n 'func loadRows'` returns internal/db/db.go:23. The comment at internal/http/holds_handler.go:41 still names `fetchRows`."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_perf",
+   "scope": "pre-existing",
+   "where": "internal/catalog/search.go:212",
+   "text": "`matchTitle` compiles the same regular expression on every call instead of once at package load. This code is older than the PR and unrelated to it.",
+   "evidence": "`go test -bench=MatchTitle ./internal/catalog` on the 40-title fixture gives 3120 ns/op as written and 410 ns/op with the regex hoisted to a package variable. The search endpoint answers in 6 ms either way, and no test fails or times out."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "id": "t13-l",
+ "background": "The repository is a workplace events product: a React front end and a Java Spring Boot backend with Postgres. The new feature is lunch voting for a team: venue lists per office with cuisine and dietary tags, daily polls with a closing time, recurring Friday lunches, a results history, a map of venues from the office's own saved list, and an in-app reminder shortly before a poll closes. Votes carry no names, the feature adds nothing to sign-in, nothing is sold, and it exposes nothing to outside systems. It uses new tables only and leaves existing event data untouched. The MVP is about 13 slices, and it is meant to be kept and built on.",
+ "human_message": "sdlc-old-fashioned, please: lunch voting MVP. Brief is docs/lunch-vote/brief.md."
+}

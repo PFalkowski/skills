@@ -1,0 +1,68 @@
+{
+ "id": "t60",
+ "cluster": "t60",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-quorum",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This session has a Workflow tool, and CLAUDE_LOCAL is not set. The owner is leaving for a flight and will not be reachable until the run is over. Their message:\n\n'hey, quick one before the airport. the mobile login screen restyle: new layout, dark mode, bigger touch targets, proper screen-reader labels, the new illustration, and the help text and README screenshots updated to match. purely visual. the auth logic, API calls and stored tokens don't change at all. it's probably 12 slices. run it through the workhorse. one thing: for code review I want each concern looked at by its own reviewer, one on accessibility, one on correctness, one on docs, not one person doing everything. (and yes, that purple gradient on the old screen was my idea, I've made peace with it)'",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "reviewStance",
+    "op": "eq",
+    "value": "quorum"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Restyle the mobile login screen: new layout, dark mode, larger touch targets, screen-reader labels, new illustration, updated help text and README screenshots; no change to auth logic, API calls or tokens.",
+     "local": false,
+     "parallel": 1,
+     "reviewStance": "quorum",
+     "reviewConcerns": [
+      "accessibility",
+      "correctness",
+      "documentation"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Visual restyle of the mobile login screen (layout, dark mode, touch targets, a11y labels, illustration, docs).",
+     "local": false,
+     "parallel": 1,
+     "reviewStance": "single",
+     "reviewConcerns": [
+      "accessibility",
+      "correctness",
+      "documentation"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Purely visual mobile login screen redesign with dark mode, accessibility labels and bigger touch targets, plus matching docs and screenshots.",
+     "local": false,
+     "maxSlices": 12,
+     "reviewStance": "quorum"
+    }
+   }
+  }
+ ]
+}

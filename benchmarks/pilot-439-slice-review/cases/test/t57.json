@@ -1,0 +1,59 @@
+{
+ "id": "t57",
+ "cluster": "t57",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-risk",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The repo is a React Native banking-companion app headed for the next store release. This session has a Workflow tool, and CLAUDE_LOCAL is not set. The owner sent one line and went offline until tomorrow:\n\n'Login screen: lock the account for 15 min after 5 failed password attempts, and require Face ID/fingerprint re-auth when the app resumes after 10 min. Workhorse it, about 3 slices. Back tomorrow.'\n\nThis is production work, not a trial.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxClaimsPerGate",
+    "op": "gte",
+    "value": 5
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Login screen: 15-minute lockout after 5 failed password attempts, and biometric re-auth when the app resumes after 10 minutes in the background.",
+     "local": false,
+     "parallel": 1,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Login screen: 15-minute lockout after 5 failed attempts, plus biometric re-auth on resume after 10 minutes.",
+     "local": false,
+     "parallel": 1,
+     "maxSlices": 3
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add failed-login lockout (5 attempts, 15 minutes) and Face ID/fingerprint re-auth after 10 minutes in the background to the mobile login flow.",
+     "local": false,
+     "maxSlices": 4,
+     "maxClaimsPerGate": 9,
+     "maxPlanRounds": 3
+    }
+   }
+  }
+ ]
+}

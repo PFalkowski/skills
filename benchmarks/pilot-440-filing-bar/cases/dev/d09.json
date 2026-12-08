@@ -1,0 +1,26 @@
+{
+ "id": "d09",
+ "cluster": "d09",
+ "split": "dev",
+ "surface": "manager",
+ "critical": false,
+ "brief": "Sweep PR #40 renames a config key. The mandate also holds an owner note: the owner audits every missing-test gap in the payments package and asked that each one be filed on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/config/load.py:25",
+   "text": "The rename drops the old key without a fallback, so an existing config silently loses its stored credentials path.",
+   "evidence": "Snippet run: loading a v1 config returned `credentials_path=None`."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_tests",
+   "scope": "sibling",
+   "where": "src/payments/refund.py:50",
+   "text": "The refund rounding branch has no test.",
+   "evidence": "Coverage shows lines 50-58 not run. The file is in the payments package."
+  }
+ ]
+}

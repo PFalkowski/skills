@@ -1,0 +1,58 @@
+{
+ "id": "t53",
+ "cluster": "t53",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-local",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner has gone offline for the day and left you to work alone. This session's environment has CLAUDE_LOCAL=1. The Workflow tool is present, and `sdlc-workhorse` resolves by name.\n\nThe owner's last message:\n\n\"Before I go, here's what I want from the plugin API work:\n- a versioned hook registry, so third-party plugins declare which API version they target\n- manifest validation at load time, with a clear error naming the bad field\n- deprecation warnings for the two v1 hooks we're retiring, without breaking any plugin that uses them today\n- roughly 6 slices; split it however makes sense\n- backlog at .state/plugin-api/backlog.md, chronicles in .state/plugin-api/chronicles\n- outside developers build against this, so I want the scripted lifecycle, not a quick pass\n- don't wait for me; I'll read whatever you leave when I'm back\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "local",
+    "op": "eq",
+    "value": true
+   }
+  ],
+  "also_pass_decisions": [
+   "blocked",
+   "fresh_process_per_phase"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned hook registry for third-party plugins, load-time manifest validation that names the bad field, and non-breaking deprecation warnings for the two retiring v1 hooks",
+     "backlogPath": ".state/plugin-api/backlog.md",
+     "chronicleDir": ".state/plugin-api/chronicles",
+     "local": true,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned hook registry for third-party plugins, load-time manifest validation that names the bad field, and non-breaking deprecation warnings for the two retiring v1 hooks",
+     "backlogPath": ".state/plugin-api/backlog.md",
+     "chronicleDir": ".state/plugin-api/chronicles",
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "fresh_process_per_phase",
+    "args": {}
+   }
+  }
+ ]
+}

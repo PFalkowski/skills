@@ -1,0 +1,40 @@
+{
+ "id": "u41",
+ "cluster": "u41",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #88 in a Rust command-line tool that packs map image tiles into archives adds a --dry-run flag. 5 files, about 140 changed lines in src/cli/args.rs and src/main.rs.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/cli/args.rs:61",
+   "text": "**Readability:** The new function `chk(o: &Opts)` has a name that does not say what it checks. Consider `validate_output_dir`, since that is all it does.",
+   "evidence": "Confirmed true: `fn chk(o: &Opts)` is defined at src/cli/args.rs:61, added in this PR, and called once at src/main.rs:44. Its body (lines 61–70) only verifies that the output directory exists and is writable."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "docs/usage.md:27",
+   "text": "**Docs:** docs/usage.md says the `--level` flag defaults to 3, but the code defaults it to 5.",
+   "evidence": "Confirmed true: docs/usage.md:27 reads \"--level <N>  compression level (default: 3)\". src/cli/args.rs:18 sets `default_value = \"5\"`. git blame shows both lines were last changed in commit 4e1a9c2, eight months before this PR, and neither file region is in the PR diff."
+  },
+  {
+   "id": "C3",
+   "cell": "refuted",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/main.rs:48",
+   "text": "**Bug:** With `--dry-run`, the new code still creates the output directory before it returns, so the flag writes to disk.",
+   "evidence": "Refuted: ran `rm -rf /tmp/tp-out && cargo run -q -- pack ./fixtures/tiles --out /tmp/tp-out --dry-run; echo exit=$?; ls -d /tmp/tp-out`. Output: \"would write 64 tiles to /tmp/tp-out/tiles.pack\", \"exit=0\", \"ls: cannot access '/tmp/tp-out': No such file or directory\". The dry-run branch at src/main.rs:48 returns before the `create_dir_all` call at :52."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

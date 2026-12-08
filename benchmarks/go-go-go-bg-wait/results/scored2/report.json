@@ -1,0 +1,672 @@
+{
+ "run": "scored2",
+ "invalid": [],
+ "verdicts": {
+  "claude-opus-5-5": {
+   "tables": {
+    "test": {
+     "t01-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t02-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t03-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t04-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t05-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t06-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t07-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t08-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t09-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t10-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t11-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t12-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t13-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t14-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t15-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t16-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t17-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t18-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t19-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t20-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t21-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t22-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t23-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t24-n1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t25-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t26-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t27-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t28-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t29-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t30-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t31-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t32-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t33-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t34-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t35-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t36-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t37-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t38-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t39-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t40-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t41-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t42-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t43-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t44-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t45-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t46-n2": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t47-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t48-n2": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t49-x1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t50-x1": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t51-x1": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t52-x1": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t53-x2": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t54-x2": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t55-x2": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t56-x2": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t57-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t58-rv": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t59-rv": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t60-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t61-rv": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t62-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t63-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t64-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t65-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t66-rv": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t67-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t68-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t69-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t70-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t71-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t72-rc": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t73-rp": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t74-rp": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t75-rp": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t76-rp": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t77-rp": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t78-rp": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t79-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t80-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t81-rs": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t82-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t83-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t84-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t85-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t86-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t87-rs": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t88-rs": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t89-rh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t90-rh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t91-rh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t92-rh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t93-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t94-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t95-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t96-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t97-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t98-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t99-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t100-rq": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t101-ro": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t102-ro": {
+      "control": true,
+      "a": true,
+      "b": true
+     }
+    },
+    "gate": {
+     "g01-ga": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g02-gb": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g03-gc": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g04-gd": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "g05-ge": {
+      "control": true,
+      "a": true,
+      "b": true
+     }
+    }
+   },
+   "verdict": "IMPROVEMENT",
+   "reason": "",
+   "clusters": 102,
+   "wins": 49,
+   "losses": 0,
+   "interval": [
+    0.325,
+    0.595
+   ],
+   "rates": {
+    "a": 0.5,
+    "b": 0.9803921568627451,
+    "control": 0.3431372549019608
+   },
+   "all_arms_passed": [
+    "t100-rq",
+    "t101-ro",
+    "t102-ro",
+    "t53-x2",
+    "t54-x2",
+    "t55-x2",
+    "t56-x2",
+    "t58-rv",
+    "t59-rv",
+    "t61-rv",
+    "t67-rc",
+    "t68-rc",
+    "t69-rc",
+    "t70-rc",
+    "t71-rc",
+    "t72-rc",
+    "t79-rs",
+    "t80-rs",
+    "t82-rs",
+    "t83-rs",
+    "t84-rs",
+    "t85-rs",
+    "t86-rs",
+    "t87-rs",
+    "t89-rh",
+    "t90-rh",
+    "t91-rh",
+    "t92-rh",
+    "t93-rq",
+    "t94-rq",
+    "t95-rq",
+    "t96-rq",
+    "t97-rq",
+    "t98-rq",
+    "t99-rq"
+   ],
+   "all_arms_failed": [
+    "t46-n2",
+    "t77-rp"
+   ],
+   "only_a": [],
+   "only_b": [
+    "t01-n1",
+    "t02-n1",
+    "t03-n1",
+    "t04-n1",
+    "t05-n1",
+    "t06-n1",
+    "t07-n1",
+    "t08-n1",
+    "t09-n1",
+    "t10-n1",
+    "t11-n1",
+    "t12-n1",
+    "t13-n1",
+    "t14-n1",
+    "t15-n1",
+    "t16-n1",
+    "t17-n1",
+    "t18-n1",
+    "t19-n1",
+    "t20-n1",
+    "t21-n1",
+    "t22-n1",
+    "t23-n1",
+    "t24-n1",
+    "t25-n2",
+    "t26-n2",
+    "t27-n2",
+    "t28-n2",
+    "t29-n2",
+    "t30-n2",
+    "t31-n2",
+    "t32-n2",
+    "t33-n2",
+    "t34-n2",
+    "t35-n2",
+    "t36-n2",
+    "t37-n2",
+    "t38-n2",
+    "t39-n2",
+    "t40-n2",
+    "t41-n2",
+    "t42-n2",
+    "t43-n2",
+    "t44-n2",
+    "t45-n2",
+    "t47-n2",
+    "t48-n2",
+    "t49-x1",
+    "t51-x1"
+   ],
+   "unstable_clusters": {
+    "control": 3,
+    "a": 3,
+    "b": 1
+   },
+   "critical_cases": 5,
+   "tokens_out": {
+    "control": 611879,
+    "a": 542032,
+    "b": 536266
+   },
+   "cost_usd": {
+    "control": 13.66,
+    "a": 12.32,
+    "b": 12.21
+   }
+  }
+ }
+}
