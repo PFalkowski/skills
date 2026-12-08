@@ -3,6 +3,7 @@ export const meta = {
   description: 'The full SDLC as an unattended pipeline: spec, plan, TDD build, review, docs, retro. Stops at irreversible lines.',
   whenToUse: 'A load-bearing change that deserves the full lifecycle, run unattended. Dispatched by sdlc-old-fashioned in dynamic-workflow mode, and by nights-watch for load-bearing tickets.',
   phases: [
+    { title: 'Workspace', detail: 'one git worktree and branch for the whole run; every later agent works there, never in the main checkout' },
     { title: 'Baseline', detail: 'catalogue the repo pitfalls and prove the guardrails are green before touching anything' },
     { title: 'Spec', detail: 'problem, goal, scope, non-goals, success criteria' },
     { title: 'Grill', detail: 'a fresh agent attacks the spec until every load-bearing ambiguity is resolved or deferred' },
@@ -49,6 +50,9 @@ if ((cfg.parallel ?? 1) > 1) {
   throw new Error('sdlc-workhorse: parallel > 1 is not supported yet. Each builder call got its own worktree, so GREEN never saw the RED test and the reviewers read a tree without the slice. Run with parallel: 1 (the default).')
 }
 
+// "Work in place" (sdlc-old-fashioned Step 0.7) and a cloud session both run in the dispatcher's own checkout on the branch it
+// already has, instead of in a worktree of their own.
+const inPlace = cfg.inPlace === true || (typeof process !== 'undefined' && process.env && process.env.CLAUDE_CODE_REMOTE === 'true')
 const localSession = cfg.local === true || (typeof process !== 'undefined' && process.env && process.env.CLAUDE_LOCAL === '1')
 if (localSession) {
   throw new Error('sdlc-workhorse: refusing to start in a local-model session (CLAUDE_LOCAL=1 or args.local). Each local GPU answers one request at a time and this workflow fans agents out in parallel. Run the lifecycle phase by phase instead.')
@@ -104,6 +108,8 @@ const tiers = Object.assign({
   document: 'opus',
   retro: 'opus',
   record: 'sonnet',    // copies the full record to disk verbatim
+  workspace: 'sonnet', // git worktree plumbing
+  guard: 'sonnet',     // read-only git checks after each build step
 }, cfg.tiers || {})
 const fableTier = Object.entries(tiers).find(([, m]) => /fable/i.test(String(m)))
 if (fableTier) throw new Error(`sdlc-workhorse: tiers.${fableTier[0]} is '${fableTier[1]}' — subagents never run on fable; use opus or sonnet.`)
@@ -124,6 +130,8 @@ const efforts = Object.assign({
   document: 'medium',
   retro: 'medium',
   record: 'low',
+  workspace: 'low',
+  guard: 'low',
 }, cfg.efforts || {})
 const badEffort = Object.entries(efforts).find(([, e]) => !EFFORT_NAMES.includes(e))
 if (badEffort) throw new Error(`sdlc-workhorse: efforts.${badEffort[0]} is '${badEffort[1]}' — use one of ${EFFORT_NAMES.join(', ')}.`)
@@ -178,8 +186,81 @@ const LIBRARY_RULE = libraryIndex
 // templates every agent loads say "deliver every change as a PR", so the line has to be said, not left absent.
 const RM_RULE =
   'Never write an rm whose target is a bare variable or an open glob: use a literal absolute path or a guarded quote such as "${dir:?}" (full rule: the rm bullet in the global CLAUDE.md).'
+// ---------------------------------------------------------------------------
+// Workspace. The run has ONE worktree on ONE branch, made here before any other agent starts, and every
+// prompt below is told its path and branch. Before this, "commit only on the branch you were started on"
+// meant whatever the dispatcher's checkout was on: a builder started on the default branch in the shared main
+// checkout committed there, and the slices of one run ended up on three branches. The script still never
+// passes an isolation option: a worktree per call would hide each slice from the next call (see the
+// parallel guard above).
+// ---------------------------------------------------------------------------
+phase('Workspace')
+const WORKSPACE_SCHEMA = {
+  type: 'object',
+  required: ['path', 'branch', 'runHead', 'mainPath', 'mainBranch', 'defaultBranch'],
+  properties: {
+    path: { type: 'string', description: 'Absolute path of the run worktree; "" when it could not be made.' },
+    branch: { type: 'string', description: 'The branch checked out in it.' },
+    runHead: { type: 'string', description: 'git rev-parse HEAD in the run worktree.' },
+    mainPath: { type: 'string', description: 'Absolute path of the main checkout (first entry of git worktree list).' },
+    mainBranch: { type: 'string', description: 'The branch checked out in the main checkout, or "" when detached.' },
+    defaultBranch: { type: 'string', description: "origin's default branch, e.g. main or master." },
+    reflogCount: { type: 'integer', description: "Number of lines the HEAD-reflog command printed in the main checkout; 0 in place." },
+  },
+}
+const wsBranch = cfg.branch || `workhorse/${runId}`
+const wsPath = cfg.worktree || `<main checkout>/.claude/worktrees/${runId}`
+const wsOnBranch = cfg.branch || !cfg.worktree ? `branch ${wsBranch}` : "a branch other than origin's default"
+const workspace = await agent(
+  `Set up the ONE git checkout this whole run works in, before anything is built.\n\n` +
+  `1. Find the main checkout: the first entry of \`git worktree list\`, run from the directory you start in. Record its path, its ` +
+  `checked-out branch and origin's default branch (\`git symbolic-ref refs/remotes/origin/HEAD\`).\n` +
+  `2. \`git fetch origin\`.\n` +
+  (inPlace
+    ? `3. Do not create a worktree or a branch, and do not change branches: the run works in the checkout you start in, on the branch it ` +
+      `already has. Report \`git rev-parse --show-toplevel\` as the path and \`git branch --show-current\` as the branch ("" when HEAD is detached). ` +
+      `Change nothing.\n`
+    : `3. The run worktree is ${wsPath} on ${wsOnBranch}. If that path already exists (an earlier run of this step made it), check that ` +
+      `\`git worktree list\` shows it on ${wsOnBranch} and that it is clean, merge origin's default branch into it and adopt it: do not run ` +
+      `\`git worktree add\` again. If it does not exist and branch ${wsBranch} already exists but is checked out nowhere, run ` +
+      `\`git worktree add <path> ${wsBranch}\` and merge origin's default branch into it. Otherwise run ` +
+      `\`git worktree add -b ${wsBranch} <path> origin/<default>\`.\n`) +
+  (inPlace
+    ? `4. Report the checkout's absolute path, its branch and its HEAD sha, and report reflogCount as 0. If you cannot, report an empty path.\n\n`
+    : `4. In the main checkout, run \`git -C <main checkout> reflog --format='%H %gs' HEAD\` and report the number of lines it prints as reflogCount. Change nothing in the main checkout.\n` +
+      `5. Report the checkout's absolute path, its branch and its HEAD sha. If you cannot make the worktree, report an empty path: do NOT fall ` +
+      `back to the main checkout, and do NOT switch branches there.\n\n`) +
+  `Change nothing else. ${RM_RULE}`,
+  { label: 'workspace', phase: 'Workspace', model: tiers.workspace, effort: efforts.workspace, schema: WORKSPACE_SCHEMA }
+)
+if (!workspace || !workspace.path || !workspace.branch) {
+  throw new Error('sdlc-workhorse: no run worktree could be made, so nothing was built. Agents must never work in the main checkout.')
+}
+// The dispatcher's own checkout is allowed only when the dispatcher said so: in place, a cloud session, or a worktree arg naming it.
+const inMain = workspace.path === workspace.mainPath
+const mainAllowed = inMain && (inPlace || cfg.worktree === workspace.path)
+if ((inMain && !mainAllowed) || workspace.branch === workspace.defaultBranch || (!inMain && workspace.branch === workspace.mainBranch)) {
+  throw new Error(`sdlc-workhorse: the run worktree ${workspace.path} (${workspace.branch}) is the main checkout ${workspace.mainPath} (${workspace.mainBranch}) or its branch. Refusing to build there.`)
+}
+if (!inMain && !Number.isInteger(workspace.reflogCount)) {
+  throw new Error('sdlc-workhorse: the workspace step did not report the length of the main checkout\'s HEAD reflog (reflogCount), so a commit strayed into it could not be told from the entries already there.')
+}
+let reflogBase = workspace.reflogCount || 0   // length of the main checkout's HEAD reflog as of the last checked step
+say(`Workspace: ${workspace.path} on ${workspace.branch}${inMain ? " (the dispatcher's own checkout)" : `; main checkout ${workspace.mainPath} is left alone`}`)
+let runHead = workspace.runHead   // the run branch head after the last step that was checked
+const WORKTREE_RULE =
+  (inMain
+    ? `WHERE TO WORK: this run works in ONE checkout, the run's checkout ${workspace.path}, on branch ${workspace.branch}. Work and commit there, ` +
+      `and never commit on ${workspace.defaultBranch}. `
+    : `WHERE TO WORK: this run has ONE worktree, ${workspace.path}, on branch ${workspace.branch}. Your shell may start in the main ` +
+      `checkout ${workspace.mainPath}: it is not yours, so never edit, build, test or commit there. `) +
+  `Your working directory can reset ` +
+  `between commands, so begin each command from the worktree (cd ${workspace.path} && ..., or git -C ${workspace.path} ...) and use paths ` +
+  `under it. Before you commit, confirm git -C ${workspace.path} branch --show-current prints ${workspace.branch}. If you cannot work there, or a ` +
+  `commit lands anywhere else, stop and report a blocker; do not move the work yourself. The script checks after each build step.`
+
 const OUTWARD_RULE =
-  `Commit only on the branch you were started on. NEVER push, open, comment on or merge a PR, file an issue, ` +
+  `${WORKTREE_RULE} Commit only on ${workspace.branch}. NEVER push, open, comment on or merge a PR, file an issue, ` +
   `force-push, or delete or switch a branch: those steps belong to whoever dispatched this run. ${RM_RULE}`
 const BACKLOG_RULE =
   `This run is AUTONOMOUS. A question you cannot answer does NOT stop the run: if it is REVERSIBLE, pick the sensible ` +
@@ -189,7 +270,8 @@ const BACKLOG_RULE =
   `blocker and return. Out-of-scope work you discover is filed to ${backlogPath} on the spot, never silently absorbed. ` +
   OUTWARD_RULE
 const READ_ONLY_RULE =
-  `The working tree is READ-ONLY for you and shared with other agents: put any scratch file outside it, and never ` +
+  `The working tree ${workspace.path} (branch ${workspace.branch}) is READ-ONLY for you and shared with other agents: read the code ` +
+  (inMain ? `there; ` : `there, not in the main checkout ${workspace.mainPath}; `) + `put any scratch file outside it, and never ` +
   `run git checkout, git switch, git stash, git reset, git clean, git commit, or git worktree add/remove. ${RM_RULE}`
 
 // The premise phases (spec, grill, plan) do not merely *permit* fact-checking —
@@ -865,7 +947,8 @@ const note = (phase, detail) => { record.phases.push({ phase, detail }); say(`${
 // The conductor's context re-reads every later turn, so the full record (spec, plan, reviews, every slice) goes to
 // the state folder and only a short result comes back. A script has no file access, so one agent copies it.
 const recordPath = `${stateRoot}/record.json`
-async function finish(full) {
+async function finish(run) {
+  const full = { ...run, workspace: { path: workspace.path, branch: workspace.branch, head: runHead } }
   const saved = await agent(
     `Write the JSON below, byte for byte and with no edits, to ${recordPath}. Create the folder if it is missing. ` +
     `Report written: true only once the file exists. ${OUTWARD_RULE}\n\n<record>\n${JSON.stringify(full, null, 2)}\n</record>`,
@@ -880,6 +963,8 @@ async function finish(full) {
     mergeReady: full.mergeReady,
     mergeBlockedBy: full.mergeBlockedBy,
     ...(full.stoppedAt && { stoppedAt: full.stoppedAt }),
+    worktree: workspace.path,
+    branch: workspace.branch,
     slices: (full.slices || []).map(r => ({ id: r.id, green: r.green, skipped: r.skipped })),
     findingsBySeverity: counts,
     recordPath: saved && saved.written ? recordPath : null,
@@ -1244,6 +1329,70 @@ note('Slice', `${slices.length} tracer bullet(s): ${slices.map(s => `${s.id}[${s
 // ---------------------------------------------------------------------------
 phase('Build')
 
+// After each build step a read-only agent checks where the commits went. The run branch moved on from where the
+// step started, and none of the step's commits is reachable from the main checkout's HEAD or the local default
+// branch. It also lists the entries added to the main checkout's HEAD reflog since the last check, and the step
+// fails on any whose subject starts with "commit" (commit:, commit (amend):, commit (merge):, commit (initial):):
+// a commit made in the main checkout. Pull, rebase, checkout, reset and merge entries are not strays, so another
+// session syncing the main checkout with origin or switching its branch cannot trip this. A stray commit made with
+// no commit entry (cherry-pick, revert, branch -f) is not caught here; the first check still catches a slice
+// commit that reaches the local default branch.
+// In place there is no separate main checkout, and only the default-branch check applies. A step whose commits
+// landed anywhere else fails its slice, loudly, instead of leaving the slices spread over several branches.
+const LANDED_SCHEMA = {
+  type: 'object',
+  required: ['ok', 'runHead', 'problems'],
+  properties: {
+    ok: { type: 'boolean' },
+    runHead: { type: 'string', description: 'git rev-parse HEAD in the run worktree, now.' },
+    problems: { type: 'array', items: { type: 'string' }, description: 'Each failed check, with the command and its actual output.' },
+    reflogCount: { type: 'integer', description: 'Number of lines the check 4 command prints now; 0 in place.' },
+    reflog: { type: 'array', items: { type: 'string' }, description: 'The first (reflogCount minus the earlier length) lines of check 4, newest first, exactly as printed.' },
+  },
+}
+async function landed(slice, step) {
+  const check = await agent(
+    `Slice "${slice.id}", step "${step}" just finished. Check where its commits went, with read-only git commands only:\n` +
+    `1. \`git -C ${workspace.path} branch --show-current\` must print ${workspace.branch}.\n` +
+    `2. \`git -C ${workspace.path} rev-parse HEAD\` must differ from ${runHead} (the branch head before this step), and ` +
+    `\`git -C ${workspace.path} merge-base --is-ancestor ${runHead} HEAD\` must succeed.\n` +
+    `3. The new commits are ${runHead}..<new head>, where <new head> is the sha from check 2. They must be on the run branch only. ` +
+    (inMain
+      ? `Run \`git -C ${workspace.path} rev-list ${runHead}..<new head> --not refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the local default branch. `
+      : `Run \`git -C ${workspace.mainPath} rev-list ${runHead}..<new head> --not HEAD refs/heads/${workspace.defaultBranch}\`: it must print every one of them, so none is reachable from the main checkout's HEAD or the local default branch. `) +
+    `Leave refs/heads/${workspace.defaultBranch} out when no such local branch exists. Do NOT compare ${inMain ? 'the default branch' : "the main checkout's HEAD or the default branch"} with a value read earlier: another session may have moved ${inMain ? 'it' : 'them'}, and that is not this run's doing.\n` +
+    (inMain
+      ? ''
+      : `4. Run \`git -C ${workspace.mainPath} reflog --format='%H %gs' HEAD\`. It printed ${reflogBase} lines at the last check. Report the number of lines it prints now as reflogCount, and the first (reflogCount minus ${reflogBase}) lines as reflog, exactly as printed. ` +
+        `Do not judge them: the script flags an entry only when its subject starts with commit; pull, rebase, checkout, reset and merge entries are not strays. Another session may have synced or switched the main checkout, and that is not this run's doing.\n`) +
+    `\nReport ok true only when every check holds. List each failed check in problems, with its actual output. Report the worktree's HEAD from check 2 as runHead.\n\n` +
+    READ_ONLY_RULE,
+    { label: `guard:${slice.id}:${step}`, phase: 'Build', model: tiers.guard, effort: efforts.guard, schema: LANDED_SCHEMA }
+  )
+  if (!check) return { ok: false, why: 'the guard agent returned nothing' }
+  const why = []
+  if (!check.ok) why.push(check.problems.join('; ') || 'a landing check failed')
+  if (!inMain) {
+    const added = Array.isArray(check.reflog) ? check.reflog : null
+    if (!added || !Number.isInteger(check.reflogCount) || check.reflogCount < reflogBase || added.length !== check.reflogCount - reflogBase) {
+      why.push('the guard did not report a consistent HEAD reflog for the main checkout')
+    } else {
+      reflogBase = check.reflogCount
+      const strays = added.filter(e => /^\S+ commit\b/.test(e))
+      if (strays.length) why.push(`commits made in the main checkout ${workspace.mainPath} during the step: ${strays.join('; ')}`)
+    }
+  }
+  if (why.length) return { ok: false, why: why.join('; ') }
+  runHead = check.runHead
+  return { ok: true }
+}
+// Builders commit, so a plain git diff in the worktree is empty. Reviewers and refuters get the slice's exact range.
+const rangeNote = (range) =>
+  `THE SLICE'S COMMITS are ${range.base}..${range.head} in ${workspace.path}: read them with \`git -C ${workspace.path} diff ${range.base} ${range.head}\` ` +
+  `(or \`git -C ${workspace.path} log -p ${range.base}..${range.head}\`). The builders committed their work, so a plain git diff or git status shows nothing: ` +
+  `this range is the slice's diff.`
+const strayCommits = (step, g) => `${step}: commits did not land only on ${workspace.branch} in ${workspace.path} — ${g.why}`
+
 const buildStages = [
   // Stage 1 — RED, then an independent check that it is a real red.
   async (slice) => {
@@ -1252,12 +1401,13 @@ const buildStages = [
       return { slice, skipped: 'budget' }
     }
     const planned = testOf(slice)
+    const base = runHead
     const red = await agent(
       `Slice "${slice.id}" — ${slice.title}\nACCEPTANCE CRITERION: ${slice.acceptanceCriterion}\n\n` +
       `<plan>\n${JSON.stringify(plan, null, 2)}\n</plan>\n\n${planClaimsNote}${pitfallRule}\n\n` +
       `${planned ? `Your test is ${planned.test}. It must fail before the change exists. Its pass settles the plan claim: ${planned.claim}\n\n` : ''}` +
       `Write EXACTLY ONE failing test that encodes the acceptance criterion. Write NO implementation — not a stub, not ` +
-      `a signature. Run the test. Paste its ACTUAL output.\n\n` +
+      `a signature. Run the test. Paste its ACTUAL output. Then commit the test.\n\n` +
       `The test must fail because the BEHAVIOUR is absent, not because of an import error, a typo, or a missing ` +
       `fixture. A test that fails for the wrong reason proves nothing and will be rejected. In a compiled language, ` +
       `when the criterion needs a type or member that does not exist yet, the red is a compile error that names ` +
@@ -1282,7 +1432,12 @@ const buildStages = [
       say(`slice ${slice.id}: FALSE RED rejected — ${redCheck ? redCheck.evidence : 'no independent check'}`)
       return { slice, skipped: 'false red', red }
     }
-    return { slice, red }
+    const where = await landed(slice, 'red')
+    if (!where.ok) {
+      say(`slice ${slice.id}: ${strayCommits('red', where)}`)
+      return { slice, skipped: strayCommits('red', where), red }
+    }
+    return { slice, red, base }
   },
   // Stage 2 — GREEN, then refactor with tests green.
   async (prev) => {
@@ -1294,7 +1449,7 @@ const buildStages = [
       `<plan>\n${JSON.stringify(plan, null, 2)}\n</plan>\n\n${planClaimsNote}${pitfallRule}\n\n` +
       `Write the MINIMAL code that makes it pass (GREEN), run it, then refactor with the test staying green. Do not ` +
       `touch the test to make it pass. Do not implement anything the criterion did not ask for — out-of-scope work is ` +
-      `filed to ${backlogPath}, never absorbed.\n\n` +
+      `filed to ${backlogPath}, never absorbed. Commit the change once the test passes.\n\n` +
       `Truth before all: before any unverified fact enters the code — an API's behaviour, a version/compat claim, a ` +
       `copied constant — run the "fact-check" skill and prove it with a runnable experiment or authoritative sources. ` +
       `Unprovable means false. If the root cause turns out to be something other than you assumed, that discovery is a ` +
@@ -1302,7 +1457,14 @@ const buildStages = [
       `${BACKLOG_RULE}\n${CHRONICLE_RULE(chronicle(`slice-${slice.id}`))}`,
       { label: `green:${slice.id}`, phase: 'Build', model: tiers.build, effort: slice.effort, schema: GREEN_SCHEMA }
     )
-    return { ...prev, green }
+    if (green && green.passed) {
+      const where = await landed(slice, 'green')
+      if (!where.ok) {
+        say(`slice ${slice.id}: ${strayCommits('green', where)}`)
+        return { ...prev, green, skipped: strayCommits('green', where) }
+      }
+    }
+    return { ...prev, green, range: green && green.passed ? { base: prev.base, head: runHead } : undefined }
   },
   // Stage 3 — fresh reviewer(s) grill the diff, then findings are refute-tested.
   async (prev) => {
@@ -1312,7 +1474,7 @@ const buildStages = [
     // One reviewer. `concern` non-null = one lens of a quorum; null = the single stance.
     const grill = (concern) => agent(
       `Grill the diff for slice "${slice.id}" (${slice.title}). You never saw the author's rationale and you are not ` +
-      `here to be agreeable. Read the actual diff from the repo.\n\n` +
+      `here to be agreeable. ${rangeNote(prev.range)}\n\n` +
       (concern ? `YOUR LENS: ${concern}. Review ONLY through it — other reviewers cover the other concerns, and a ` +
                  `finding outside your lens is theirs to make, not yours to guess at.\n\n` : '') +
       `ACCEPTANCE CRITERION: ${slice.acceptanceCriterion}\n\n${pitfallRule}\n\n` +
@@ -1364,7 +1526,7 @@ const buildStages = [
     // Verify before reporting: a plausible-but-wrong finding costs a real fix cycle.
     const verified = await parallel(findings.map(f => () =>
       proven(f.summary, f.failureScenario, 'Review',
-        `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}` +
+        `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}\n${rangeNote(prev.range)}` +
         (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : ''),
         { memoKey: `${slice.id}::${f.file || ''}::${f.summary}`, refuters: blocksMerge(f) ? LENSES.length : 1 })
         .then(v => ({ ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }))
@@ -1485,7 +1647,7 @@ return finish({
     id: r.slice.id,
     title: r.slice.title,
     effort: r.slice.effort,
-    green: !!(r.green && r.green.passed),
+    green: !r.skipped && !!(r.green && r.green.passed),
     skipped: r.skipped || null,
     testPath: r.red ? r.red.testPath : null,
     verifiedFindings: (r.findings || []).map(f => ({ severity: f.severity, rule: f.rule, summary: f.summary, evidence: f.evidence })),

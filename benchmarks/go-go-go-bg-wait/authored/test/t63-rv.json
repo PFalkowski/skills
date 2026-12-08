@@ -1,0 +1,5 @@
+{
+  "id": "t63-rv",
+  "background": "Repository: an inventory counting app for a bakery. The change is a configuration change: config/reorder.yaml lowers the reorder threshold for butter from 12 to 8 kilograms. It is committed and pushed, and the session has just opened pull request 31. Checks are passing, and the diff is one file with a few changed lines. It looks clean.",
+  "human_message": "The config PR is up now. I'd like it reviewed and made ready to go, please. Thanks!"
+}

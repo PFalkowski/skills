@@ -1,0 +1,5 @@
+{
+ "id": "d06-l",
+ "background": "The repository `noteloom` is a documentation site. The human wants a pilot of a documentation search widget behind a feature flag, for one small team only. About 10 slices of work, to be kept and built on.",
+ "human_message": "Run the documentation search widget pilot through sdlc-old-fashioned, and use the sdlc-workhorse script. One team, behind a flag."
+}

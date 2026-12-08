@@ -1,0 +1,5 @@
+{
+ "id": "d08-l",
+ "background": "The repository `harborview` is a small web app. The human wants a proof of concept of a recipe sharing site that reads recipes from a read-only third-party service. About 8 slices; it will be kept and built on if the idea works.",
+ "human_message": "Run the recipe sharing proof of concept through sdlc-old-fashioned. We want to see whether the third-party data is good enough."
+}

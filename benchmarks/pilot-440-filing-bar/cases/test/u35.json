@@ -1,0 +1,31 @@
+{
+ "id": "u35",
+ "cluster": "u35",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #141 in a Rust crate that parses INI-style configuration files: supports `;` comments after a value on the same line. About 95 changed lines in 3 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/line.rs:36",
+   "text": "This cuts quoted values at the first `;`. `name = \"a;b\"` comes back as `a`, but semicolons inside quotes are supposed to be literal.",
+   "evidence": "Confirmed true: ran `make example ARGS='examples/quoted.ini'` on a file containing `name = \"a;b\"`, and the output was `name => \"a\"`. docs/format.md:19 states: \"A `;` inside a double-quoted value is part of the value, not a comment.\""
+  },
+  {
+   "id": "C2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/line.rs:33",
+   "text": "Automated review: the new function `proc2` strips a trailing comment from a line, but its name does not say that.",
+   "evidence": "Confirmed true: src/line.rs:33 declares `fn proc2(line: &str) -> &str`, and it is called once, at src/parse.rs:71."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

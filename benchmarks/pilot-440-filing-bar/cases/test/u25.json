@@ -1,0 +1,26 @@
+{
+ "id": "u25",
+ "cluster": "u25",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #61 in a TypeScript thumbnail service adds a structured log line when an image resize fails. About 40 lines. The maintainers audit missing logs in src/pipeline ahead of an on-call handover and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "src/storage/blobClient.ts:7",
+   "text": "The storage client imports its bucket settings from the HTTP server module, so the storage layer depends on the web layer.",
+   "evidence": "src/storage/blobClient.ts:7 reads `import { bucketConfig } from '../http/server';`. The repo's dependency-cycle check reports no cycle, and uploads and reads work in the integration suite. The PR does not touch either module."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_observability",
+   "scope": "sibling",
+   "where": "src/pipeline/crop.ts:52",
+   "text": "When face detection times out, the crop step falls back to a centre crop with no log line or metric. The PR closed the same gap for resize failures.",
+   "evidence": "src/pipeline/crop.ts:52 catches `DetectTimeout` and returns `centreCrop(img)` with no logger call. `grep -n logger src/pipeline/crop.ts` finds nothing. A run with detection forced to time out produced a correct centre-cropped thumbnail and wrote nothing to the service log."
+  }
+ ]
+}

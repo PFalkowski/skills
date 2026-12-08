@@ -1,0 +1,40 @@
+{
+ "id": "u47",
+ "cluster": "u47",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #431 in a journaling app for iOS (Swift) moves entry saving to a new `EntryStore` writer. About 280 changed lines across 7 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "author": "human",
+   "where": "JournalKit/Storage/AttachmentIndex.swift:112",
+   "text": "Same truncate-then-write pattern in `AttachmentIndex.persist()`, which this PR doesn't touch. If the write fails there, the attachment index gets wiped.",
+   "evidence": "Confirmed true: JournalKit/Storage/AttachmentIndex.swift:112 truncates `attachments.idx`, and the write follows at :115. The file is not in the PR diff. A test run with `FailingFileSystem` injecting `ENOSPC` on the first write shrinks the index from 41 entries (6,702 bytes) to 0 bytes. Afterwards the app shows every entry with no photos."
+  },
+  {
+   "id": "C2",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "human",
+   "where": "JournalKit/Storage/EntryStore.swift:89",
+   "text": "Hey, the new `save(_:)` truncates the entry file before it encodes the body, so if the write fails partway the user's entry is just gone. Can we write to a temp file and swap it in?",
+   "evidence": "Confirmed true: EntryStore.swift:89 opens the file with `FileHandle(forWritingTo:)` and calls `truncate(atOffset: 0)` before `write(contentsOf:)` at :93. A test run with `FailingFileSystem` injecting `ENOSPC` on the first write: before the save, entry-0412.json is 2,318 bytes. After the thrown error it is 0 bytes, and `EntryStore.load(id: 412)` throws `dataCorrupted`."
+  },
+  {
+   "id": "C3",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "author": "human",
+   "where": "App/Settings/SettingsView.swift:77",
+   "text": "While I was in here: `SettingsView` has a hard-coded English label, and CONTRIBUTING says that isn't allowed. It's not from this PR; it's been there a while.",
+   "evidence": "Confirmed true: CONTRIBUTING.md:31 reads \"Every user-visible string goes through Localizable.strings. A change that adds a hard-coded UI string fails review and cannot be merged.\" App/Settings/SettingsView.swift:77 is `Text(\"Export all entries\")`, and `grep -n 'Export all entries' App/Resources/*.lproj/Localizable.strings` returns nothing. `git blame` dates the line to commit b72d0e5 (August 2025). The PR does not change App/Settings/."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

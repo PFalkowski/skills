@@ -1,0 +1,31 @@
+{
+ "id": "t45",
+ "cluster": "t45",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #77 in the C firmware of a greenhouse climate controller adds a driver for an SHT-series humidity sensor; 4 files, about 210 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "author": "bot",
+   "where": "src/ctrl/fan.c:94",
+   "text": "`fan_set_duty()` clamps the requested duty to 0–99, so a request for 100% never drives the fan fully on.",
+   "evidence": "Confirmed true: the host-side harness `./build/host/fan_test 100` prints `pwm_compare=990 period=1000 pin_hold=0`. docs/fan-control.md:22 states 'duty 100 means full on; the PWM output is held high'. The clamp `if (duty > 99) duty = 99;` is at src/ctrl/fan.c:94, and `git diff main...HEAD -- src/ctrl/` is empty."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_architecture",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/drivers/hum_sht.c:15",
+   "text": "The new driver includes `ctrl/climate.h` only to reuse its `pct_t` typedef. That makes a sensor driver depend on the control layer.",
+   "evidence": "Confirmed true: `grep -n '#include' src/drivers/*.c` shows the other six drivers include only `hal/*.h`, while hum_sht.c:15 includes `ctrl/climate.h`. The only symbol it uses from that header is `pct_t`, and `hal/types.h:12` defines an identical `uint8_t` alias. The build and all 84 unit tests pass either way."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

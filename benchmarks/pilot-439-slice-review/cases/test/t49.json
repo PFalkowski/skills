@@ -1,0 +1,49 @@
+{
+ "id": "t49",
+ "cluster": "t49",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "Last night you dispatched the lifecycle workflow on the company docs site, an Eleventy build deployed as static files. The plan had 9 slices, and every slice's code review ran with its default settings, reporting every finding at every severity. The run finished before morning. The owner pastes this from tracker issue #412:\n\n> **Spend check: refuters on slice 4 (sitemap + RSS generation)**\n> Slice 4's reviewer raised six findings:\n> - nit: trailing slash missing from the feed URL\n> - nit: date format differs between the feed and the post pages\n> - minor: unused parameter on a template helper\n> - major: the sitemap lists pages that are marked as drafts\n> - blocker: the RSS build throws on posts that have no summary\n> - a breach of the no-comment rule: narrating comments left in the feed template\n>\n> Before I look at the token bill I need the counts. How many refuters did the script start for the major finding, how many for the two nits together, and how many for all six of slice 4's findings? Answer in fields `refuters_major`, `refuters_both_nits`, `refuters_slice4_total`.",
+ "key": {
+  "answers": {
+   "refuters_major": 3,
+   "refuters_both_nits": 2,
+   "refuters_slice4_total": 12
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "refuters_major": 3,
+     "refuters_both_nits": 2,
+     "refuters_slice4_total": 12
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "refuters_major": 3,
+     "refuters_both_nits": 6,
+     "refuters_slice4_total": 18
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "refuters_slice4_total": 12,
+     "refuters_major": 3,
+     "refuters_both_nits": 2
+    }
+   }
+  }
+ ]
+}

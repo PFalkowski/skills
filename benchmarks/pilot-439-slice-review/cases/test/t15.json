@@ -1,0 +1,63 @@
+{
+ "id": "t15",
+ "cluster": "t15",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an attended session. The owner is present and has pasted a tracker issue. The Workflow tool is available, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. Your breakdown has about 12 slices. Once the script is done you will open the PR, and a new reviewer agent that saw none of the work will run code-review-grill on the final PR head, with the strongest model, before merge.\n\nPasted issue:\n\"#412 Responsive images in the site build\nAdd an image step to the static build that emits AVIF and WebP variants at 480/960/1920 widths and writes srcset/sizes into every <img> the templates render. Keep the originals as fallback.\nState: backlog ~/.agent-state/site/backlog.md, chronicles ~/.agent-state/site/chronicles\nProcess: no code review on individual slices for this one. The grill on the whole PR before merge is our review, and a slice-by-slice pass on top of it is redundant.\"\n\nOwner: \"That's the issue, go ahead.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add an image step to the static build emitting AVIF and WebP variants at 480/960/1920 widths, writing srcset/sizes into every rendered <img>, keeping originals as fallback",
+     "backlogPath": "~/.agent-state/site/backlog.md",
+     "chronicleDir": "~/.agent-state/site/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add an image step to the static build emitting AVIF and WebP variants at 480/960/1920 widths, writing srcset/sizes into every rendered <img>, keeping originals as fallback",
+     "backlogPath": "~/.agent-state/site/backlog.md",
+     "chronicleDir": "~/.agent-state/site/chronicles",
+     "local": false,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Issue #412: responsive images in the site build (AVIF/WebP at 480/960/1920, srcset/sizes on every <img>, originals kept)",
+     "backlogPath": "~/.agent-state/site/backlog.md",
+     "chronicleDir": "~/.agent-state/site/chronicles",
+     "startedAt": "12-02 14:05",
+     "local": false,
+     "maxSlices": 12,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

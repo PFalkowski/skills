@@ -5,14 +5,14 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { isDeepStrictEqual } = require('node:util');
 const { PalaceError, UsageError } = require('./errors.js');
-const { home } = require('./scopes.js');
+const { absolute, home } = require('./scopes.js');
 const { readMachine, readSettings, boundFolders } = require('./palace.js');
 
 const PLAIN_KIND = /^[a-z][a-z0-9-]{0,31}$/;
 const MOMENT_PHRASES = { 'on-request': 'when the user asks', 'after-decision': 'after a decision', 'end-of-task': 'at the end of a task' };
 const HEADER = 'memory-palace: the user keeps a memory palace on this machine. Load the memory-palace skill to save to it or recall from it.';
 
-const settingsFile = (env) => path.join(env.CLAUDE_CONFIG_DIR || path.join(home(env), '.claude'), 'settings.json');
+const settingsFile = (env) => path.join(absolute(env, 'CLAUDE_CONFIG_DIR') || path.join(home(env), '.claude'), 'settings.json');
 
 const isOwn = (handler) =>
   handler?.type === 'command' && Array.isArray(handler.args) && handler.args.length === 2 && handler.args.every((arg) => typeof arg === 'string') &&

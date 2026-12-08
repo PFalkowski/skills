@@ -1,0 +1,34 @@
+{
+ "id": "u59",
+ "cluster": "u59",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #412 in a Go parking-reservation web service adds expiry for reservation holds; about 260 changed lines across 7 files. The owner audits layering smells in the reservations service ahead of a planned module split and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "want_low_architecture",
+   "scope": "diff",
+   "where": "internal/http/holds.go:88",
+   "text": "The new holds handler imports `internal/store/sqlite` and queries it directly instead of going through the `reservations.Repo` interface the other handlers use.",
+   "evidence": "`grep -rn 'internal/store/sqlite' internal/http/` returns only internal/http/holds.go:9; the other five handlers in internal/http/ import `internal/reservations` and call `Repo` methods. `go test ./...` passes (142 tests) and the handler returns the same rows as the Repo path on the fixture database."
+  },
+  {
+   "id": "F2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "internal/http/holds.go:104",
+   "text": "The new local variable holding the hold's expiry deadline is named `t2`, which tells the reader nothing about what it holds.",
+   "evidence": "`t2` is declared at internal/http/holds.go:104 and read at :109 and :115; no other variable in the function carries a time value."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "where": "internal/reservations/price.go:52",
+   "text": "The price calculation rounds the duration to the nearest hour, so a 90-minute booking is billed as 2 hours but an 80-minute one as 1 hour. This PR did not touch price.go.",
+   "evidence": "Ran `go run ./scratch/price_check.go` calling `reservations.Price(80*time.Minute, 300)`: output `price=300` (one hour at 300 cents). docs/pricing.md:14 states \"Any started hour is billed as a full hour.\", so the expected result is `price=600`. `git log --oneline -- internal/reservations/price.go` shows its last change 8 months ago."
+  }
+ ]
+}

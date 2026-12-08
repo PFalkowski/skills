@@ -1,0 +1,5 @@
+{
+ "id": "t11-l",
+ "background": "The repository is a small Elixir/Phoenix app the facilities team uses for office chores such as desk moves and supply runs. Version 0 of a plant care reminder: the team lists the office's plants with a watering and feeding schedule for each, a 'due today' page shows what needs doing, and anyone can mark a plant as done. Nothing is sold; it uses the app's existing sign-in and adds none; nothing is offered outside the office network; and it keeps its own new tables without touching the existing ones. About 8 slices. The facilities team wants to keep it and add repotting reminders and plant photos later.",
+ "human_message": "Plant care reminders, version 0. Through sdlc-old-fashioned please, with sdlc-workhorse doing the running. Keep it small: it's forty-odd plants and one team."
+}

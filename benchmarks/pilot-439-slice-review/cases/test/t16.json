@@ -1,0 +1,66 @@
+{
+ "id": "t16",
+ "cluster": "t16",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor of an autonomous run. The owner has left for the weekend, and the message below is the last one they wrote. This session has the Workflow tool, sdlc-workhorse resolves by name, and CLAUDE_LOCAL is not set. The task is a dark-mode theme for the docs site's static build: CSS custom properties, a toggle that remembers the choice in localStorage, and a prefers-color-scheme default. That comes to about 6 slices. Backlog is at ~/state/docs-site/backlog.md and chronicles at ~/state/docs-site/chronicles. When the run comes back you open the PR, and a new agent with no part in the work runs code-review-grill on the final head with the strongest model before merge. Owner: \"ok heading out, the cat knocked my coffee onto the router so I might be offline anyway lol. for the dark mode thing please don't bother with reviews on each slice, the grill on the PR at the end does that job. see you monday\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a dark-mode theme to the docs site's static build using CSS custom properties, a toggle persisted in localStorage, and a prefers-color-scheme default",
+     "backlogPath": "~/state/docs-site/backlog.md",
+     "chronicleDir": "~/state/docs-site/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a dark-mode theme to the docs site's static build using CSS custom properties, a toggle persisted in localStorage, and a prefers-color-scheme default",
+     "backlogPath": "~/state/docs-site/backlog.md",
+     "chronicleDir": "~/state/docs-site/chronicles",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Docs site dark mode: CSS custom properties, localStorage-backed toggle, prefers-color-scheme default",
+     "backlogPath": "~/state/docs-site/backlog.md",
+     "chronicleDir": "~/state/docs-site/chronicles",
+     "startedAt": "12-02 18:30",
+     "local": false,
+     "maxSlices": 8,
+     "tiers": {
+      "document": "sonnet"
+     },
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

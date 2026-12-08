@@ -1,0 +1,26 @@
+{
+ "id": "t57",
+ "cluster": "t57",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #88 in a Go command-line tool that renames photos by their EXIF capture date. It moves the date-pattern regex compile out of the per-file loop in `rename.go` and adds a fallback to the file's modification time when EXIF is absent. 3 files, +41/−17.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "internal/scan/filter.go:57",
+   "text": "`matchesSkipList` compiles the skip-pattern regex inside the per-file loop. This is the same shape the PR fixed in `rename.go`, but the PR did not change this function.",
+   "evidence": "Timed on a 40-file fixture directory: 0.31 ms per call with the compile inside the loop, 0.12 ms with it hoisted. The whole run took 48 ms either way, and nothing fails or times out."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "internal/rename/rename.go:112",
+   "text": "The new modification-time fallback, taken when a photo has no EXIF date, writes no log or verbose line. A user cannot see which photos were named from mtime.",
+   "evidence": "Ran `photoren --verbose ./fixtures/noexif` on 3 images without EXIF data. All 3 were renamed correctly from mtime, and the verbose output shows only the final names. A grep for `log.` and `vlog` in rename.go:98-130 finds no call on the fallback path."
+  }
+ ]
+}

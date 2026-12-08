@@ -1,0 +1,27 @@
+{
+ "id": "u15",
+ "cluster": "u15",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #119 in a Swift iOS workout-logging app adds a pace summary to the session screen; about 130 changed lines across 4 files. The PR was graded before, and the author has since pushed a fix commit.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "Sources/Session/PaceCalculator.swift:38",
+   "text": "The reviewer believes average pace should leave out paused intervals. The pace calculation in the fix commit divides by wall-clock time, pauses included.",
+   "evidence": "Ran `swift test --filter PaceCalculatorTests/testPausedSession` on a 5 km session of 30 min moving plus 5 min paused; the output was `pace=7:00/km`. Searched README.md, docs/ and the test names for 'pause' and 'pace': no text says whether pauses belong in the average. The reviewer's reading of the code is the only basis for the claim."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "Sources/Session/SessionSummaryView.swift:52",
+   "text": "The fix commit adds `Text(\"Workout saved\")`, a hard-coded user-facing string that does not go through localization.",
+   "evidence": "docs/REVIEW_RULES.md:8 reads: 'Every user-facing string goes through `String(localized:)` or `NSLocalizedString`. A PR that adds a hard-coded user-facing string is not approved for merge.' `git diff 7c03f2a..HEAD -- Sources/` shows the literal at SessionSummaryView.swift:52, and `grep -n 'Workout saved' Resources/Localizable.xcstrings` returns nothing."
+  }
+ ],
+ "round": "re-review"
+}

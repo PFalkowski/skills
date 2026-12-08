@@ -1,0 +1,26 @@
+{
+ "id": "t36",
+ "cluster": "t36",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #301 in a Ruby money-formatting gem changes `Amount.parse` in lib/amount.rb (lines 10–31) to return nil for blank input instead of raising `ArgumentError`. 1 file, +14/−6.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "lib/importer/csv_row.rb:52",
+   "text": "The CSV importer calls `Amount.parse(cell).cents` and rescues only `ArgumentError`. A blank amount now raises `NoMethodError` and aborts the whole import instead of skipping the row.",
+   "evidence": "Ran `ruby -Ilib -e 'require \"importer\"; p Importer.run(\"spec/fixtures/blank_amount.csv\").skipped_rows'`. Output: `lib/importer/csv_row.rb:52:in 'parse_amount': undefined method 'cents' for nil (NoMethodError)`. On the base branch the same command prints `[3]`. docs/importer.md:17 states: 'Rows with a blank amount are skipped and listed in `skipped_rows`.'"
+  },
+  {
+   "id": "F2",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "lib/amount.rb:12",
+   "text": "The changed line ends in trailing whitespace.",
+   "evidence": "`bundle exec rubocop lib/amount.rb` reports `lib/amount.rb:12:41: C: Layout/TrailingWhitespace: Trailing whitespace detected.`"
+  }
+ ]
+}

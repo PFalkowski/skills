@@ -1,0 +1,26 @@
+{
+ "id": "t06",
+ "cluster": "t06",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #45 in a Rust command-line log compressor reads the directory listing once during rotation instead of once per file, about 90 changed lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "src/cli/args.rs:37",
+   "text": "The new help text for `--level` reads \"Compresion level (1-9)\", misspelling \"Compression\".",
+   "evidence": "`cargo run -- --help` prints `--level <N>  Compresion level (1-9)`; the string is on src/cli/args.rs:37."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "src/prune.rs:41",
+   "text": "The prune command still calls `fs::read_dir` once per candidate file, the same repeated listing the PR removed from rotation; on typical log directories the extra time is small.",
+   "evidence": "Timed `logpack prune --keep 5` on a directory of 12 log files with `hyperfine`: mean 3.1 ms, against 1.9 ms with a patched build that lists once. Both runs remove the same 7 files and exit 0."
+  }
+ ]
+}

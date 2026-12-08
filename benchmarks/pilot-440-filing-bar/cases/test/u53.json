@@ -1,0 +1,31 @@
+{
+ "id": "u53",
+ "cluster": "u53",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #19 in the C firmware for a wall thermostat controller stores user calibration offsets in flash so they survive a reboot. 3 files, about 120 changed lines in src/cal_store.c and src/cal_store.h.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/cal_store.c:64",
+   "text": "The save writes 12 bytes, but `cal_t` is 16 bytes, so the fourth offset never reaches flash. After a reboot it comes back as garbage.",
+   "evidence": "Confirmed true: src/cal_store.c:64 calls `flash_write(CAL_ADDR, &cal, 12)`, and `printf(\"%zu\\n\", sizeof(cal_t))` in the host build prints 16. `make test-host && ./build/host/cal_store_test` against the simulated flash prints \"saved: 12 -3 7 4\" and then \"after reboot: 12 -3 7 -1\". The last value is the erased-flash pattern 0xFFFF read as int16."
+  },
+  {
+   "id": "C2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/cal_store.h:9",
+   "text": "**Naming:** `#define CAL_TMP2 0x0801F800` does not say that this is the flash sector address for calibration data. Consider `CAL_FLASH_SECTOR_ADDR`.",
+   "evidence": "Confirmed true: `CAL_TMP2` is defined at src/cal_store.h:9, added in this PR, and is used only as the flash address in src/cal_store.c:41 and :64."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

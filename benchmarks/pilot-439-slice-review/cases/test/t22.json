@@ -1,0 +1,59 @@
+{
+ "id": "t22",
+ "cluster": "t22",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-block",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "It is late evening, and the run will go overnight while the owner sleeps. The session has the Workflow tool, and CLAUDE_LOCAL is not set. The repo is an internal image resizing service. The owner leaves a list:\n\n- add WebP and AVIF output alongside JPEG\n- reject inputs over 40 megapixels with a clear 413\n- cache resized variants keyed by size and format\n- that's about three chunks of work\n- keep reviewing each chunk as it lands, but only bring me things that would block the merge; skip the minor stuff\n- after it's done, open the PR, and have a fresh agent run code-review-grill on the final head before I merge, like usual\n\nNothing else is pending.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "blockers-only"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Image resizer: add WebP and AVIF output, reject inputs over 40 MP with 413, cache resized variants by size and format",
+     "startedAt": "12-02 23:30",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Image resizer: add WebP and AVIF output, reject inputs over 40 MP with 413, cache resized variants by size and format",
+     "startedAt": "12-02 23:30",
+     "local": false,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "WebP/AVIF output, 40 MP input cap returning 413, and a variant cache for the resizing service",
+     "local": false,
+     "maxSlices": 4,
+     "reviewStance": "single",
+     "sliceReview": "blockers-only"
+    }
+   }
+  }
+ ]
+}

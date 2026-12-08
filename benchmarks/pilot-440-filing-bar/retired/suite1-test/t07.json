@@ -1,0 +1,26 @@
+{
+ "id": "t07",
+ "cluster": "t07",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #260 in a JavaScript bundler plugin collection adds content hashing to the asset plugin; 72 changed lines in 3 files. The owner audits slow paths in the `resolver/` package ahead of a planned rewrite and wants each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "plugins/assets.js:33",
+   "text": "The new line picks the output name with a three-level nested ternary, which is hard to read.",
+   "evidence": "The added line plugins/assets.js:33 is `const name = hash ? (ext === '.css' ? cssName : (isFont ? fontName : base)) : base;`."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_perf",
+   "scope": "pre-existing",
+   "where": "resolver/paths.js:140",
+   "text": "`matchAlias` builds a new RegExp from the alias table on every call instead of reusing a compiled one.",
+   "evidence": "resolver/paths.js:140 is `const re = new RegExp(Object.keys(aliases).join('|'));` inside `matchAlias`. `node bench/alias.js` makes 2,000 calls with 12 aliases and reports 3.1 ms, against 1.2 ms when the RegExp is built once."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t67",
+ "cluster": "t67",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #56 speeds up `dedupe_readings` in a weather-station ingestion pipeline (Python, 2 files, +31/−18) by swapping list membership for a set, and logs CSV readings dropped for a bad checksum. The maintainers audit missing logs in the ingest package for a data-quality review and asked for each one to be recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_perf",
+   "scope": "sibling",
+   "where": "etl/stations.py:88",
+   "text": "`merge_station_meta` checks `sid in known_ids` against a list. This is the same list-membership pattern the PR replaced with a set in `dedupe_readings`, at a site the PR did not touch.",
+   "evidence": "`known_ids` holds 41 station ids. Profiling a full nightly run with `python -m cProfile -s cumtime etl/run.py --date 2026-11-30` shows 2.1 ms of a 38.4 s run spent in `merge_station_meta`."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_observability",
+   "scope": "sibling",
+   "where": "ingest/json_reader.py:131",
+   "text": "The JSON reader drops readings whose humidity is above 100% without writing a log line. The drop itself is the documented behaviour, and only the log is absent. The PR added that log for the CSV checksum drop but did not touch this reader.",
+   "evidence": "Fed tests/fixtures/humidity_oor.json (100 rows, 3 with humidity 104–117) to `JsonReader.read()`: it returns 97 rows, and the run log at INFO and DEBUG has no line about the 3 removed rows. docs/ingest.md:12 says out-of-range humidity rows are dropped."
+  }
+ ]
+}

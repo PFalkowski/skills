@@ -1,0 +1,42 @@
+{
+ "id": "t65",
+ "cluster": "t65",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #88 in a TypeScript date-parsing library (5 files, +142/−37) changes `parseDuration`: it now rounds fractional units instead of truncating them, throws `RangeError` on an empty string, logs at debug level when it falls back to the English unit table, and drops its import from the CLI layer.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/interval.ts:64",
+   "text": "`parseInterval` still truncates fractional units, the same defect this PR fixed in `parseDuration`, so \"1.5d\" parses as one day. The PR did not touch this function.",
+   "evidence": "Ran `node -e \"console.log(require('./dist').parseInterval('1.5d'))\"` on the PR head: prints `86400000`, expected `129600000`. docs/api.md:71 says \"fractional values are accepted for every unit, e.g. `1.5d` is 36 hours\"."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/cli/flags.ts:112",
+   "text": "The CLI passes an empty string to `parseDuration` when `--timeout` is omitted. With the new `RangeError` on empty input, `dateflux wait` without `--timeout` now crashes instead of waiting with no limit.",
+   "evidence": "src/cli/flags.ts:112 calls `parseDuration(opts.timeout ?? \"\")`, and the PR does not change this line. Ran `node dist/cli.js wait --until 2026-12-02T10:00` on the PR head: exits 1 with `RangeError: empty duration` at src/parse.ts:38. On main the same command waits normally. docs/cli.md:30 says \"omitting --timeout means no timeout\"."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_observability",
+   "scope": "sibling",
+   "where": "src/interval.ts:91",
+   "text": "When `parseInterval` falls back to the English unit table for an unknown locale, it writes no debug line. The PR added that line on the matching path in `parseDuration`.",
+   "evidence": "Ran `parseInterval('3 Tage', { locale: 'xx' })` with `DEBUG=dateflux:*`: the call returns the parsed value and prints nothing. `parseDuration` on the same input prints `dateflux:parse locale xx unknown, using en`."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_architecture",
+   "scope": "sibling",
+   "where": "src/humanize.ts:4",
+   "text": "`src/humanize.ts` imports `colorize` from the CLI layer (`src/cli/colors.ts`), so library code depends on the command-line package. The PR removed the same kind of import from `src/parse.ts` but left this one.",
+   "evidence": "`rg -n \"from './cli\" src/*.ts` on the PR head matches only src/humanize.ts:4. `colorize` is used once, at src/humanize.ts:58, and returns its input unchanged when stdout is not a TTY. Output of the library tests is identical with and without the import."
+  }
+ ]
+}

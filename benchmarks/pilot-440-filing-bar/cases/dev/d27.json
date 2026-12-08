@@ -1,0 +1,22 @@
+{
+ "id": "d27",
+ "cluster": "d27",
+ "split": "dev",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #101 changes a schema migration for an inventory service.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "migrations/0042.sql:6",
+   "text": "The new migration drops the `sku_old` column and has no reverse step.",
+   "evidence": "Confirmed true: migrations/0042.sql has an `up` block only; reverting the commit leaves the column dropped and its values gone.",
+   "author": "human"
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

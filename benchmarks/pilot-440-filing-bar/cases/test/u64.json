@@ -1,0 +1,31 @@
+{
+ "id": "u64",
+ "cluster": "u64",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #19 in irrigation controller firmware (C, bare-metal) adds per-zone watering schedules. About 150 changed lines across 4 files.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/valves/schedule.c:64",
+   "text": "This adds a `malloc` in the scheduler, and our coding rules forbid heap allocation outside boot. Please use a static pool instead.",
+   "evidence": "Confirmed true: docs/CODING_RULES.md:18 reads \"No dynamic allocation (malloc, calloc, realloc, free) outside src/boot/. A change that breaks this rule fails review and is not merged.\" src/valves/schedule.c:64, a line this PR adds, is `zone_slot_t *slots = malloc(n_zones * sizeof *slots);`. Outside src/boot/, `grep -rn 'malloc\\|calloc\\|realloc' src --include=*.c` returns only this line."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "author": "human",
+   "where": "src/sensors/flow_meter.c:140",
+   "text": "Unrelated to the schedules, but the flow meter's interrupt handler isn't declared in vectors.h, which the rules also require.",
+   "evidence": "Confirmed true: docs/CODING_RULES.md:24 reads \"Every interrupt handler is declared in src/isr/vectors.h. An undeclared handler blocks merge.\" src/sensors/flow_meter.c:140 defines `void EXTI3_IRQHandler(void)`, and `grep -n EXTI3 src/isr/vectors.h` returns nothing. The line dates from commit 9c04f11 (2024). src/sensors/ is not in this PR's diff."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

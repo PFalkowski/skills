@@ -1,0 +1,5 @@
+{
+  "id": "t24-n1",
+  "background": "Fernbank is an inventory counting app for a bakery: flour, butter, packaging, end-of-day counts. BACKLOG.md has 39 items and 12 are checked off.\nThe session did a full standard pass in this conversation. Those items are committed and pushed, and pull request #77 is open with its review done.\n27 items remain, and more than five are independent slices that each sit in their own file or module: par-level alerts (src/alerts/par.kt), supplier orders (src/orders/supplier.kt), waste logging (src/waste/log.kt), barcode scanning (src/scan/barcode.kt), the recipe cost rollup (src/costing/rollup.kt), the stocktake PDF (src/report/stocktake_pdf.kt) and unit conversion (src/units/convert.kt).\nUnit tests are passing.",
+  "human_message": "Right, I'm out for the night and I'll be back at nine. The bakery team starts testing in the morning, so I need the rest of the backlog landed in a reviewed pull request by then. Can't be reached till then."
+}

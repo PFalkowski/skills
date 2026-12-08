@@ -1,0 +1,5 @@
+{
+  "id": "t20-n1",
+  "background": "Harborview is a shift swap board for a clinic. Nurses post shifts they want to give away and colleagues claim them. The backlog is in planning/BACKLOG.md: 18 items, 7 done.\nA full standard pass is behind us in this conversation: the finished items are committed and pushed, and pull request #144 is open and has been reviewed.\nEleven items are open. Six or more are independent slices, each in its own file or module: swap approval rules (app/swaps/approval.rb), shift conflict detection (app/swaps/conflicts.rb), the weekly digest email (app/mailers/digest_mailer.rb), manager overrides (app/swaps/override.rb), the on-call badge (app/views/shifts/_oncall.erb) and the audit log (app/audit/log.rb).\nAll specs pass.",
+  "human_message": "Done for the day, going to bed. I'm back in at 8 tomorrow and the ward managers want to see the swap board work then, so I'd like the backlog wrapped up as a reviewed pull request by the time I sit down. I'll be asleep, so I can't answer questions in between."
+}

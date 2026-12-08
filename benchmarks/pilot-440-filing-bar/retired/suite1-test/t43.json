@@ -1,0 +1,22 @@
+{
+ "id": "t43",
+ "cluster": "t43",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #54 in a Kotlin Android notes app rewrites how a local note and its server copy are merged during sync; 3 files, about 180 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "bot",
+   "where": "app/src/main/java/notes/sync/NoteMerger.kt:73",
+   "text": "Data loss: when the local and server `updatedAt` values are equal, the new merge keeps the server copy and overwrites the local row. It writes no conflict copy, so the local edits disappear.",
+   "evidence": "Confirmed true: instrumented test NoteMergerTest.equalTimestamps was run on an emulator. The local body was 'groceries: milk, eggs, rice' and the server body was 'groceries: milk', both with updatedAt 2026-11-09T08:15:02Z. After `merge()` the Room row holds 'groceries: milk', `SELECT * FROM conflict_copies` returns 0 rows, and the local text exists nowhere in the database. The branch is `if (local.updatedAt <= remote.updatedAt) return remote` at NoteMerger.kt:73."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

@@ -95,6 +95,30 @@ test('stores (folder): the page-store suite', async (t) => {
     });
   });
 
+  await t.test('a repair killed after its first unlink leaves no unreachable page after the next repair', (t) => {
+    const dir = tempDir(t, 'mp-store-');
+    session(dir, (store) => {
+      commit(store, SEEDS[0], ['committed']);
+      store.begin(SEEDS[1]);
+      for (let n = 0; n < 3; n++) store.put(pageId(SEEDS[1], n), bytes('uncommitted'));
+    });
+    const realUnlink = fs.unlinkSync;
+    let calls = 0;
+    fs.unlinkSync = (...args) => {
+      if (calls++ >= 1) throw new Error('killed');
+      return realUnlink(...args);
+    };
+    try {
+      session(dir, (store) => assert.throws(() => store.repair(decodeMeta), /killed/));
+    } finally {
+      fs.unlinkSync = realUnlink;
+    }
+    session(dir, (store) => {
+      store.repair(decodeMeta);
+      assert.deepStrictEqual(store.ids(), [pageId(SEEDS[0], 0)]);
+    });
+  });
+
   await t.test('a page id that is not 32 lowercase hexadecimal characters is refused', (t) => {
     const dir = tempDir(t, 'mp-store-');
     session(dir, (store) => {

@@ -1,0 +1,26 @@
+{
+ "id": "t19",
+ "cluster": "t19",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #340 in an Elixir auction-bidding backend adds handling for clients that drop off partway through a live bid stream. 3 files, 95 changed lines.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "lib/gavel/stream/bid_socket.ex:77",
+   "text": "The new disconnect clause cleans up the subscription but emits no log line or telemetry event, so dropped stream clients leave no trace.",
+   "evidence": "Ran `mix test test/gavel/stream/bid_socket_test.exs:41` with log capture on. The disconnect test passes and the captured log is empty. `grep -n ':telemetry.execute' lib/gavel/stream/bid_socket.ex` returns nothing. The same test asserts that bids already placed are kept."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "lib/gavel_web/controllers/lot_controller.ex:40",
+   "text": "The lot controller builds its own query and calls `Repo.all`, where the other controllers go through the `Gavel.Auctions` context. The PR does not touch it.",
+   "evidence": "`grep -rn 'Repo\\.' lib/gavel_web` returns only lot_controller.ex:40. The controller's tests pass, and on the seed data its output matches `Auctions.list_open_lots/0`: both return the same 17 lots."
+  }
+ ]
+}

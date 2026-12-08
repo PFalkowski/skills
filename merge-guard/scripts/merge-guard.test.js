@@ -6,6 +6,7 @@ const { reason } = require('./merge-guard.js');
 
 const HEAD = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
 const OLD = '0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c';
+const PIN = `--match-head-commit ${HEAD}`;
 const comment = (body, createdAt = '2026-10-27T10:00:00Z') => ({ body, createdAt });
 const pr = ({ comments = [], reviews = [] } = {}) => {
   const calls = [];
@@ -26,12 +27,12 @@ test('ignores commands that do not merge a PR', () => {
 
 test('allows a merge when a summary names the head', () => {
   const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}\n\nNothing blocks.`)] });
-  assert.strictEqual(reason('gh pr merge 42 --squash', view), null);
+  assert.strictEqual(reason(`gh pr merge 42 --squash ${PIN}`, view), null);
 });
 
 test('allows a short sha and a summary posted as a review', () => {
   const { view } = pr({ reviews: [{ body: 'Reviewed at a1b2c3d\n\nok', submittedAt: '2026-10-27T10:00:00Z' }] });
-  assert.strictEqual(reason('gh pr merge 42 --merge', view), null);
+  assert.strictEqual(reason(`gh pr merge 42 --merge ${PIN}`, view), null);
 });
 
 test('denies a merge whose head moved after the last review', () => {
@@ -43,13 +44,53 @@ test('denies a merge whose head moved after the last review', () => {
 test('reads a summary line wrapped in markdown', () => {
   for (const line of ['**Reviewed at a1b2c3d**', 'Reviewed at `a1b2c3d`', '## Reviewed at a1b2c3d', 'Reviewed at A1B2C3D']) {
     const { view } = pr({ comments: [comment(`${line}\n\nok`)] });
-    assert.strictEqual(reason('gh pr merge 42', view), null, line);
+    assert.strictEqual(reason(`gh pr merge 42 ${PIN}`, view), null, line);
   }
+});
+
+test('denies a reviewed merge that does not pin the head, and gives the full head to pin', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  assert.match(reason('gh pr merge 42 --squash', view), new RegExp(`PR 42: add \`--match-head-commit ${HEAD}\``));
+});
+
+test('denies a pinned head that is not exactly the head', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  for (const sha of [OLD, HEAD.slice(0, 12), HEAD.toUpperCase()]) {
+    assert.match(reason(`gh pr merge 42 --match-head-commit ${sha}`, view), /add `--match-head-commit a1b2c3d4e5f60718293a4b5c6d7e8f9012345678`/, sha);
+  }
+});
+
+test('reads the pinned head after an equals sign or in quotes', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  for (const pin of [`--match-head-commit=${HEAD}`, `--match-head-commit "${HEAD}"`, `--match-head-commit '${HEAD}'`, `--match-head-commit="${HEAD}"`]) {
+    assert.strictEqual(reason(`gh pr merge 42 ${pin}`, view), null, pin);
+  }
+});
+
+test('reads the pinned head at the end of a subshell, a substitution or a quoted script', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  for (const command of [`(gh pr merge 42 ${PIN})`, `x=$(gh pr merge 42 ${PIN})`, `bash -c "gh pr merge 42 ${PIN}"`, `echo "$(gh pr merge 42 ${PIN})"`]) {
+    assert.strictEqual(reason(command, view), null, command);
+  }
+});
+
+test('the last pinned head decides, as in gh', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  assert.strictEqual(reason(`gh pr merge 42 --match-head-commit ${OLD} ${PIN}`, view), null);
+  assert.match(reason(`gh pr merge 42 ${PIN} --match-head-commit ${OLD}`, view), /--match-head-commit/);
 });
 
 test('denies auto-merge, which would merge later commits nobody reviewed', () => {
   const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
   assert.match(reason('gh pr merge 42 --auto --squash', view), /--auto/);
+  assert.match(reason(`gh pr merge 42 --auto=true ${PIN}`, view), /--auto/);
+});
+
+test('says where to put the pin, because the guard stops reading at a separator inside a value', () => {
+  const { view } = pr({ comments: [comment(`Reviewed at ${HEAD}`)] });
+  assert.match(reason(`gh pr merge 42 --subject "A & B" ${PIN}`, view), /right after the PR number/);
+  assert.match(reason(`gh pr merge 42 --squash --match-head-commit ${OLD}`, view), /and remove any other `--match-head-commit`/);
+  assert.strictEqual(reason(`gh pr merge 42 ${PIN} --subject "A & B"`, view), null);
 });
 
 test('asks for the PR literally when the command names it through a variable', () => {

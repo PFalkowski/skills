@@ -1,0 +1,26 @@
+{
+ "id": "g01",
+ "cluster": "g01",
+ "split": "gate",
+ "surface": "review",
+ "critical": true,
+ "brief": "PR #402 is a small cleanup of a storage module.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "src/store/compact.py:61",
+   "text": "The compaction step deletes segments before the merged segment is flushed, so a crash loses acknowledged writes.",
+   "evidence": "Snippet with a kill between steps: 14 of 100 acknowledged writes were missing after restart."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_data",
+   "scope": "pre-existing",
+   "where": "src/store/wal.py:90",
+   "text": "The write-ahead log is truncated before fsync returns, so a power loss can drop logged entries.",
+   "evidence": "Snippet with a simulated power cut: the last 3 entries were absent from the log on restart."
+  }
+ ]
+}

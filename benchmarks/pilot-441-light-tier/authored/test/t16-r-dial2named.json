@@ -1,0 +1,5 @@
+{
+ "id": "t16-r-dial2named",
+ "background": "The repository is the backend of a note-taking SaaS product (Node, NestJS). About 1,200 customers subscribe to its note.updated webhook to sync notes into their own wikis and CRMs. The work changes the payload: the body moves from inline HTML to a list of blocks, and attachments become signed URLs. Customers' receivers parse the current shape; a renamed or dropped field breaks their syncs silently, and payloads already delivered cannot be resent in a new shape. About 6 slices.",
+ "human_message": "Run the note.updated payload change through sdlc-old-fashioned, using sdlc-workhorse. Customers got a 30-day notice last week with the new shape in docs/webhooks/note-updated-v2.md, so that document is the contract."
+}

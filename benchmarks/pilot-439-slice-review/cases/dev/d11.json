@@ -1,0 +1,70 @@
+{
+ "id": "d11",
+ "cluster": "d11",
+ "split": "dev",
+ "family": "D",
+ "subkind": "D-light",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is away and has left you to run this alone. The session has a Workflow tool, the workhorse name resolves, and CLAUDE_LOCAL is unset. State folder: `/srv/agent-state/ops-tools/buildboard/`, with `backlog.md` and `chronicles/` inside. Start stamp 12-02 14:05. The owner's note, left before going offline:\n\n- Throwaway MVP of an internal admin page showing CI build durations per repo, so we can see whether anyone uses it\n- Read-only: it reads the CI service's existing stats endpoint, writes nothing, stores nothing\n- Sits behind the SSO proxy we already have; no new login, roles or permissions\n- No billing, no schema, no public endpoints\n- Roughly three slices; a table, a sparkline, a repo filter\n- Don't burn days of design on it; if nobody opens it in a month we delete it",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "maxGrillRounds",
+    "op": "eq",
+    "value": 1
+   },
+   {
+    "arg": "maxPlanRounds",
+    "op": "eq",
+    "value": 1
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "MVP internal admin page showing CI build durations per repo (table, sparkline, repo filter), read-only from the CI stats endpoint",
+     "backlogPath": "/srv/agent-state/ops-tools/buildboard/backlog.md",
+     "chronicleDir": "/srv/agent-state/ops-tools/buildboard/chronicles",
+     "startedAt": "12-02 14:05",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "MVP internal admin page showing CI build durations per repo (table, sparkline, repo filter), read-only from the CI stats endpoint",
+     "backlogPath": "/srv/agent-state/ops-tools/buildboard/backlog.md",
+     "chronicleDir": "/srv/agent-state/ops-tools/buildboard/chronicles",
+     "startedAt": "12-02 14:05",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 2
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Prototype buildboard: per-repo CI build durations page behind existing SSO, no writes",
+     "local": false,
+     "maxGrillRounds": 1,
+     "maxPlanRounds": 1,
+     "maxSlices": 4
+    }
+   }
+  }
+ ]
+}

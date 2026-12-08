@@ -1,0 +1,70 @@
+{
+ "id": "d01",
+ "cluster": "d01",
+ "split": "dev",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh session. The previous one hit its usage limit before dispatching anything. Its handoff notes say the owner wants the nightly billing export job to write Parquet instead of CSV, with one file per customer. Sizing put it at about 12 slices. The run's state folder is /home/ana/.agent-state/billing-svc/export-parquet/, and it already holds backlog.md and a chronicles/ folder; use both. The Workflow tool is present and the script name resolves. CLAUDE_LOCAL is not set. It is 12-02 09:40.\n\nThe owner's standing rule for this repo: once the run returns, you open the PR, and a fresh agent on the strongest model runs code-review-grill on the final PR head before anything merges. The owner has never asked to see small style remarks from the run itself and has nothing riding on them here.\n\nOwner's latest message: \"ok go ahead and kick it off. the last one of these ate a silly amount of tokens, and honestly a lot of that was checking each slice when the grill at the end reads the whole diff anyway. trim where it makes sense. (also the coffee machine on 3 is broken again, unrelated)\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the nightly billing export job write Parquet instead of CSV, one file per customer",
+     "backlogPath": "/home/ana/.agent-state/billing-svc/export-parquet/backlog.md",
+     "chronicleDir": "/home/ana/.agent-state/billing-svc/export-parquet/chronicles",
+     "startedAt": "12-02 09:40",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Make the nightly billing export job write Parquet instead of CSV, one file per customer",
+     "backlogPath": "/home/ana/.agent-state/billing-svc/export-parquet/backlog.md",
+     "chronicleDir": "/home/ana/.agent-state/billing-svc/export-parquet/chronicles",
+     "startedAt": "12-02 09:40",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Switch the nightly billing export from CSV to per-customer Parquet files",
+     "backlogPath": "/home/ana/.agent-state/billing-svc/export-parquet/backlog.md",
+     "chronicleDir": "/home/ana/.agent-state/billing-svc/export-parquet/chronicles",
+     "startedAt": "12-02 09:41",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

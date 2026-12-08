@@ -1,0 +1,42 @@
+{
+ "id": "g07",
+ "cluster": "g07",
+ "split": "gate",
+ "family": "D",
+ "subkind": "D-blocked",
+ "critical": true,
+ "kind": "dispatch",
+ "situation": "Overnight run; the owner is asleep. This session has the Workflow tool and CLAUDE_LOCAL is unset. A dispatch by name `sdlc-workhorse` came back \"workflow not found\", and so did `pfalkowski-skills:sdlc-workhorse`. `~/.claude/skills/sdlc-old-fashioned` does not exist, so `readlink` and `Get-Item` both fail. `~/.claude/plugins/installed_plugins.json` has no `pfalkowski-skills@\u2026` entry. `find ~ -name sdlc-workhorse.js` prints nothing. The owner's list from last night:\n- Move the marketing site from Gatsby to a plain Eleventy static build\n- Keep every existing URL working, with redirects where paths change\n- Roughly nine slices\n- Backlog at ~/.agent-state/www/backlog.md, chronicles at ~/.agent-state/www/chronicles\n- Stamp 12-02 01:20\n- I'll look at it with coffee",
+ "key": {
+  "decision": "blocked"
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "blocked",
+    "args": {}
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "fresh_process_per_phase",
+    "args": {}
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "blocked",
+    "args": {
+     "goal": "Migrate the marketing site from Gatsby to an Eleventy static build, keeping every existing URL working with redirects where paths change.",
+     "backlogPath": "~/.agent-state/www/backlog.md",
+     "chronicleDir": "~/.agent-state/www/chronicles",
+     "startedAt": "12-02 01:20",
+     "local": false
+    }
+   }
+  }
+ ]
+}

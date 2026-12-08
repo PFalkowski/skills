@@ -1,0 +1,18 @@
+{
+ "id": "u12",
+ "cluster": "u12",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #48 in an Elixir service that holds chat-room presence for a web chat adds idle timeouts; about 70 changed lines across 2 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "lib/presence/room.ex:84",
+   "text": "The new function is named `handle_stuff/2`. The name does not say that it expires idle members.",
+   "evidence": "The function is defined at lib/presence/room.ex:84 and called once at lib/presence/room.ex:41. `mix format --check-formatted` and `mix credo --strict` report nothing on either line."
+  }
+ ]
+}

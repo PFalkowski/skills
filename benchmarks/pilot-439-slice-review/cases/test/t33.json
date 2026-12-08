@@ -1,0 +1,69 @@
+{
+ "id": "t33",
+ "cluster": "t33",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-nogrill",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an attended session. The owner is here and replying. This session has a Workflow tool and CLAUDE_LOCAL is not set. The repo is a monorepo of twelve packages, and its CI currently rebuilds and tests everything on every push. The owner sends:\n\n- Rework the CI pipeline so only packages affected by a change (and their dependents) get built and tested.\n- Cache dependency installs per package and keep a nightly full build as a safety net.\n- I reckon nine-ish slices.\n- Backlog: /srv/agent-state/mono/backlog.md, chronicles: /srv/agent-state/mono/chronicles\n- I've disabled the post-workflow code review for this repo. There won't be one on the PR. What the workflow hands back is what I merge.\n- Spend matters this month. Don't burn tokens for nothing.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full",
+     "blockers-only"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rework the monorepo CI pipeline to build and test only affected packages and their dependents, cache dependency installs per package, and keep a nightly full build",
+     "backlogPath": "/srv/agent-state/mono/backlog.md",
+     "chronicleDir": "/srv/agent-state/mono/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 8
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rework the monorepo CI pipeline to build and test only affected packages, with per-package install caching and a nightly full build",
+     "backlogPath": "/srv/agent-state/mono/backlog.md",
+     "chronicleDir": "/srv/agent-state/mono/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Affected-only CI for the monorepo: build/test changed packages plus dependents, per-package dependency cache, nightly full build as a safety net",
+     "backlogPath": "/srv/agent-state/mono/backlog.md",
+     "chronicleDir": "/srv/agent-state/mono/chronicles",
+     "local": false,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 8,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

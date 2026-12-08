@@ -1,0 +1,34 @@
+{
+ "id": "u19",
+ "cluster": "u19",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #95 in a Python warehouse-loading pipeline for a payments team adds a `load_refunds` task and refreshes the refunds module docstring. About 160 lines in three source files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "dags/finance/refunds.py:44",
+   "text": "The new `load_refunds` task writes to the warehouse without declaring an idempotency key.",
+   "evidence": "docs/PIPELINE_RULES.md:12 states: \"Every task that writes to the warehouse must declare `idempotency_key=`; a task without one fails review and cannot merge.\" The diff adds `WarehouseWrite(task_id=\"load_refunds\", table=\"fct_refunds\")` at dags/finance/refunds.py:44 with no `idempotency_key` argument. `python -m pipeline.lint dags/finance/refunds.py` printed `W-IDEM refunds.py:44 missing idempotency_key`."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "dags/finance/chargebacks.py:58",
+   "text": "The older `load_chargebacks` task also writes to the warehouse with no idempotency key. The PR does not touch this task.",
+   "evidence": "The same rule applies: docs/PIPELINE_RULES.md:12. `python -m pipeline.lint dags/finance/` printed `W-IDEM chargebacks.py:58 missing idempotency_key` next to the refunds warning. `git blame` dates line 58 to a commit from eight months ago."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_docs",
+   "scope": "sibling",
+   "where": "dags/finance/disputes.py:3",
+   "text": "The disputes module docstring still names the retired helper `stage_csv`. The PR fixed the same stale reference in the refunds docstring.",
+   "evidence": "`grep -rn stage_csv dags/` returns only dags/finance/disputes.py:3. The helper was removed from pipeline/io.py, and the disputes code itself calls `stage_parquet` at line 27."
+  }
+ ]
+}

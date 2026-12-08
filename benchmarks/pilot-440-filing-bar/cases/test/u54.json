@@ -1,0 +1,34 @@
+{
+ "id": "u54",
+ "cluster": "u54",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #77 in an Elixir chat server changes the presence wire encoder to v2, adding a version byte and a decoder for both layouts. About 260 lines across the wire and presence modules.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "sibling",
+   "where": "lib/chat/wire/typing.ex:30",
+   "text": "The typing-indicator encoder writes its newer frame layout with no version byte, the gap the PR fixed for presence. Reverting that encoder's commit would leave nodes unable to read frames already queued.",
+   "evidence": "lib/chat/wire/typing.ex:30 emits `<<room_id::64, user_id::64, ts::32>>` with no leading version byte; the previous layout was `<<user_id::64, room_id::64>>`. A current typing frame fed to the decoder from the prior commit, checked out in a scratch worktree, returned `{:error, :badarg}`. There is no reverse conversion anywhere under lib/chat/wire. The PR does not touch typing.ex."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_beh",
+   "scope": "pre-existing",
+   "where": "lib/chat/rooms.ex:91",
+   "text": "Room lookup compares names case-sensitively, so `General` and `general` resolve to different rooms.",
+   "evidence": "docs/protocol.md:58 states: \"Room names are case-insensitive; `Lobby` and `lobby` name the same room.\" In `iex -S mix`, `Rooms.lookup(\"General\")` returned `{:error, :not_found}` while `Rooms.lookup(\"general\")` returned `{:ok, %Room{id: 3}}`. lib/chat/rooms.ex:91 uses `==` on the raw name. The PR does not touch rooms.ex."
+  },
+  {
+   "id": "F3",
+   "cell": "blk_beh_snippet",
+   "scope": "diff",
+   "where": "lib/chat/wire/presence.ex:64",
+   "text": "The new v2 presence decoder maps the `away` status to `offline`.",
+   "evidence": "docs/protocol.md:73 lists `online`, `away` and `offline` as three distinct presence states. In `iex -S mix` on the PR head, `Presence.decode(Presence.encode(%{user: 5, status: :away}))` returned `%{user: 5, status: :offline}`; on main it returned `:away`. The v2 clause at lib/chat/wire/presence.ex:64 has no `away` case and falls through to `:offline`."
+  }
+ ]
+}

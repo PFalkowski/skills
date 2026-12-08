@@ -1,0 +1,22 @@
+{
+ "id": "t53",
+ "cluster": "t53",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #403 in a TypeScript monorepo of bundler plugins adds a synchronous alias-resolver export to packages/resolver; 3 files, +71/−0 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "author": "bot",
+   "where": "packages/resolver/src/index.ts:18",
+   "text": "The PR adds the public export `resolveAliasSync` but no changeset under .changeset/, which the contributing guide requires before merge.",
+   "evidence": "Confirmed true: CONTRIBUTING.md:42 reads 'Any change to a public export under packages/*/src must include a changeset in .changeset/; PRs without one are not merged.' `git diff --name-only main...HEAD` lists packages/resolver/src/index.ts, packages/resolver/src/sync.ts and packages/resolver/test/sync.test.ts, and nothing under .changeset/. index.ts:18 is `export { resolveAliasSync } from './sync';`."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

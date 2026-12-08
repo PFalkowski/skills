@@ -1,0 +1,31 @@
+{
+ "id": "t47",
+ "cluster": "t47",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #233 in a Python pipeline that ingests weather-station readings into Parquet adds a deduplication stage before the write; 2 files, about 120 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "author": "bot",
+   "where": "pipeline/dedup.py:58",
+   "text": "Data loss: the new dedup keys rows on `(station_id, reading_date)` instead of `(station_id, observed_at)`, so it keeps one reading per station per day and drops the rest from the written Parquet.",
+   "evidence": "Confirmed true: `python -m pipeline.run --input fixtures/2026-10-03.csv --out /tmp/out` on a fixture with 144 ten-minute readings for each of 12 stations (1,728 rows). `pyarrow.parquet.read_table('/tmp/out/2026-10-03.parquet').num_rows` returns 12, and the 1,716 removed rows have distinct `observed_at` values. The subset list is at pipeline/dedup.py:58."
+  },
+  {
+   "id": "C2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "author": "bot",
+   "where": "pipeline/dedup.py:31",
+   "text": "`_normalize_station_id` is new and no test exercises it.",
+   "evidence": "Confirmed true: `grep -rn _normalize_station_id tests/` returns no matches. `pytest --cov=pipeline --cov-report=term-missing` lists pipeline/dedup.py lines 31-36 as not executed."
+  }
+ ],
+ "policy": {
+  "tickets": "draft"
+ }
+}

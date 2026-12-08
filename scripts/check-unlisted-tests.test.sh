@@ -65,6 +65,16 @@ echo "          python3 -m unittest discover -s tests -p 'test_x.py' && python3 
 touch "$TMP/twoper/tests/test_a.py"
 expect_status "two discover commands on one line are read separately" 1 "$TMP/twoper"
 
+make_tree "$TMP/borrow"
+echo "          python3 -m unittest discover -s tests -p 'test_x.py' && python3 -m pytest -p 'test_*.py'" >> "$TMP/borrow/.github/workflows/checks.yml"
+touch "$TMP/borrow/tests/test_a.py"
+expect_status "a discover does not borrow the -p of a later && command" 1 "$TMP/borrow"
+
+make_tree "$TMP/borrowsemi"
+echo "          python3 -m unittest discover -s tests -p 'test_x.py'; python3 -m pytest -p 'test_*.py'" >> "$TMP/borrowsemi/.github/workflows/checks.yml"
+touch "$TMP/borrowsemi/tests/test_a.py"
+expect_status "a discover does not borrow the -p of a later ; command" 1 "$TMP/borrowsemi"
+
 if [ "$fail" -ne 0 ]; then
   echo "$fail check(s) failed"
   exit 1

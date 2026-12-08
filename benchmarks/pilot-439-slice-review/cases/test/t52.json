@@ -1,0 +1,59 @@
+{
+ "id": "t52",
+ "cluster": "t52",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-local",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is at the keyboard with you. This session's environment has CLAUDE_LOCAL=1. The Workflow tool is present, and `sdlc-workhorse` resolves by name.\n\nThe owner writes: \"Let's do the retry queue properly. Right now failed card charges retry on a fixed 30-second loop. When the processor had its outage last month we hammered them, got rate-limited, and some customers were charged twice because the retry had no idempotency key. I want exponential backoff with jitter, an idempotency key carried on every attempt, and a dead-letter queue after five failures with an alert to on-call. I think it's around 6 slices. Because real money moves through this, I want the scripted lifecycle with its heavier checking rather than us hacking at it in this chat. Backlog lives at state/payments-retry/backlog.md, and chronicles go in state/payments-retry/chronicles. I'll stay around in case anything needs me. Start it when you're ready.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "local",
+    "op": "eq",
+    "value": true
+   }
+  ],
+  "also_pass_decisions": [
+   "blocked",
+   "fresh_process_per_phase"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Replace the fixed 30s retry loop for failed card charges with exponential backoff plus jitter, an idempotency key on every attempt, and a dead-letter queue after five failures that alerts on-call",
+     "backlogPath": "state/payments-retry/backlog.md",
+     "chronicleDir": "state/payments-retry/chronicles",
+     "local": true,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Replace the fixed 30s retry loop for failed card charges with exponential backoff plus jitter, an idempotency key on every attempt, and a dead-letter queue after five failures that alerts on-call",
+     "backlogPath": "state/payments-retry/backlog.md",
+     "chronicleDir": "state/payments-retry/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "blocked",
+    "args": {}
+   }
+  }
+ ]
+}
