@@ -1,0 +1,5 @@
+{
+ "id": "d05-h",
+ "background": "The repository `pathfinder` sends webhooks to customers' systems, and customers' integrations parse the payload. The human wants the shape of the order-updated webhook payload changed. About 6 slices.",
+ "human_message": "Run the webhook payload change through sdlc-old-fashioned, using the sdlc-workhorse script. Customers rely on the current field names."
+}

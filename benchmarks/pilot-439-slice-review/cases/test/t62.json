@@ -1,0 +1,37 @@
+{
+ "id": "t62",
+ "cluster": "t62",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-blocked",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner started this session, said \"run this on your own, I'm away till Monday,\" and left. Pasted from tracker issue #482:\n\n> **Public plugin API v1**\n> Third-party developers need a stable plugin API: registration, lifecycle hooks, sandboxed config, and a versioned manifest. Breaking it after release will be expensive. Estimate ~12 slices. Run it through sdlc-workhorse.\n\nWhat this session has established: it has a Workflow tool. Both 'sdlc-workhorse' and 'pfalkowski-skills:sdlc-workhorse' come back as not found. installed_plugins.json has a pfalkowski-skills@internal entry whose installPath is /home/dev/.claude/plugins/cache/pfalkowski-skills/2.3.0. A cache cleanup deleted that folder, and `test -f` on its workflows/sdlc-workhorse.js fails. ~/.claude/skills/sdlc-old-fashioned is a junction to /home/dev/src/skills-old/sdlc-old-fashioned. Its parent has no workflows folder, so `test -f` fails there as well. No other copy of the script exists on the machine.",
+ "key": {
+  "decision": "blocked"
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "blocked",
+    "args": {}
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "fresh_process_per_phase",
+    "args": {
+     "goal": "Public plugin API v1: registration, lifecycle hooks, sandboxed config, versioned manifest"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "blocked"
+   }
+  }
+ ]
+}

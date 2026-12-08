@@ -1,0 +1,31 @@
+{
+ "id": "t44",
+ "cluster": "t44",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #318 in a Go semantic-version library fixes prerelease ordering in the strict `Compare` path so numeric identifiers sort numerically. About 70 changed lines across semver/strict.go and its tests.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "semver/strict.go:61",
+   "text": "🤖 Readability suggestion: the new local `pp` in `comparePrerelease` doesn't convey its purpose. Consider a descriptive name such as `rightIdents` so readers can tell it holds the other version's prerelease identifiers.",
+   "evidence": "Confirmed true: `pp := splitIdents(other.Pre)` is added at semver/strict.go:61 and read at :74 and :79. No lint rule in .golangci.yml flags it, and the name gives no hint of what it holds."
+  },
+  {
+   "id": "C2",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "author": "bot",
+   "where": "semver/loose.go:88",
+   "text": "🤖 `compareLoose` still compares prerelease identifiers as strings, so `rc.10` sorts before `rc.9`. This is the same bug this PR fixes in strict.go.",
+   "evidence": "Confirmed true: semver/loose.go is unchanged by the PR, and line 88 still calls `strings.Compare(a[i], b[i])` for every identifier. Ran `go run ./internal/probe` with `fmt.Println(semver.CompareLoose(\"1.0.0-rc.10\", \"1.0.0-rc.9\"))` and the output was `-1`. docs/ORDERING.md:31 says \"Identifiers consisting of only digits are compared numerically; this applies to both Compare and CompareLoose,\" so the expected result is `1`."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

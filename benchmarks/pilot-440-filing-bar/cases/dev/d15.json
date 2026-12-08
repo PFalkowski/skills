@@ -1,0 +1,18 @@
+{
+ "id": "d15",
+ "cluster": "d15",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #203 reworks a cache layer for a game server.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "unc_beh",
+   "scope": "diff",
+   "where": "server/cache.rs:210",
+   "text": "The reviewer thinks evicting the oldest entry first is the wrong policy for this cache. No document says which policy is expected.",
+   "evidence": "Reading of server/cache.rs:200-225 only; no contract and no run."
+  }
+ ]
+}

@@ -24,8 +24,10 @@ question this skill does not answer; use the description loop in Anthropic's
    references, model, harness, tools and resource budget. Reuse the project's eval
    infrastructure when it already fits. The bundled runner handles single-turn text;
    tool-using skills need an isolated agent harness and verified end states.
-   Test the model that runs the skill in production; if a stand-in is used, name it
-   in the report and limit the claim to that model.
+   Subjects run as Sonnet sessions by default; when the skill runs on another model
+   in production and the claim must cover it, that model is a factor on a declared
+   subsample ([METHOD.md](METHOD.md) § Efficient design). The claim covers only what
+   was measured.
 2. Before either run, freeze a primary outcome, practical difference margin, quality
    floor, critical regression gates, independent sampling units, trial count,
    stopping rule, ceiling rate (above twice the margin) and difficulty ladder. Read
@@ -79,6 +81,17 @@ gate yourself from § Ceiling and floor effects before you trust the verdict.
 
 For subjective outputs, read [JUDGING.md](JUDGING.md): calibrated blind comparisons,
 order reversal and disagreement handling are required before decisive use.
+
+## Efficient design
+
+Use it when each run is an agent session, so sessions are the cost, and the claim is about the
+pass rate of one run. Keep the fixed design for the local text runner and for a claim that every
+repeat passes. [METHOD.md](METHOD.md) § Efficient design defines it; `scripts/efficient.py` plans
+(`plan`), schedules (`schedule`) and scores (`analyze`) it; [proof/REPORT.md](proof/REPORT.md) holds its
+false-verdict rates, power and sessions saved. Before the first session, freeze in the experiment
+file: strata and mix, edits (and the fraction's aliasing), seed, looks, control fraction, gate
+cases, margin, alpha, ceiling and the decision flags. Run the cases in the order `schedule` prints,
+call `analyze` at each declared look, and stop only when it says so.
 
 ## Run and decide
 

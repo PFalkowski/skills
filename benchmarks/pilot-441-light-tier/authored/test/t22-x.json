@@ -1,0 +1,5 @@
+{
+ "id": "t22-x",
+ "background": "The repository is a Rust command-line tool for converting GPX tracks. README.md, in its Installation section, says 'cargo isntall gpxconv'. The team runs sdlc-old-fashioned for its feature work.",
+ "human_message": "sdlc-old-fashioned please. README typo: in the Installation section, 'isntall' should be 'install'. Just that one word."
+}

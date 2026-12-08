@@ -1,0 +1,5 @@
+{
+ "id": "t37-n2",
+ "background": "The repository is a team lunch voting tool in Kotlin with Gradle. Its backlog file has 25 open items. ./gradlew test passes. The working tree is clean and no pull request is open. The human is at the keyboard. A colleague named Priya will run the work from her own computer over the weekend.",
+ "human_message": "Priya's taking the backlog over the weekend and I'll be offline then. Could you draft her a brief note with the precise command to run so it goes through the whole list unattended and finishes with a reviewed PR? Only the note, we're not starting it now."
+}

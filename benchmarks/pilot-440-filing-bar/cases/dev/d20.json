@@ -1,0 +1,18 @@
+{
+ "id": "d20",
+ "cluster": "d20",
+ "split": "dev",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #66 adds a column to a users table in a Rails app.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "sibling",
+   "where": "db/migrate/20240301_drop_legacy.rb:5",
+   "text": "An earlier migration in the same series drops the legacy_email column and has an empty `down` step.",
+   "evidence": "The `down` method at db/migrate/20240301_drop_legacy.rb:9 is `end` with no body, so a rollback leaves the column gone and its data lost."
+  }
+ ]
+}

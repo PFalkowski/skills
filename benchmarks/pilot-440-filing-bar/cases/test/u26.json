@@ -1,0 +1,27 @@
+{
+ "id": "u26",
+ "cluster": "u26",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #318 in a recipe-sharing web service (Go) moves user image uploads from local disk to object storage, about 260 changed lines. It was graded before, and the author pushed a fix commit for the earlier findings.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_data",
+   "scope": "diff",
+   "where": "internal/uploads/store.go:74",
+   "text": "The fix commit moved `os.Remove(localPath)` above the error check on `PutObject`. When the remote write fails, the only copy of the user's image is already deleted.",
+   "evidence": "Ran `go test ./internal/uploads -run TestSaveRemoteFails -v` with a fake bucket whose PutObject returns `errors.New(\"503\")`. Output: `store_test.go:41: local file exists=false, bucket objects=0, Save err=503`, so the image is in neither place. Line 74 is in `git diff a91c3e2..HEAD`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "internal/uploads/store.go:112",
+   "text": "`Get` now returns `nil, nil` for a missing object instead of `ErrNotFound`. The documented contract and the HTTP handlers both rely on `ErrNotFound`.",
+   "evidence": "docs/api/uploads.md:31 states: 'Get returns ErrNotFound when no object exists for the key; handlers map it to 404.' `git grep -n 'errors.Is(err, uploads.ErrNotFound)'` finds internal/http/images.go:58 and internal/http/avatars.go:40. Both branch to 404 only on that error and otherwise read `obj.Body`, so a nil object now reaches `obj.Body` at images.go:61 and avatars.go:43. Line 112 is in `git diff a91c3e2..HEAD`."
+  }
+ ],
+ "round": "re-review"
+}

@@ -1,0 +1,42 @@
+{
+ "id": "t23",
+ "cluster": "t23",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #1290 in a Go appointment service for a veterinary clinic, 310 changed lines in 9 files, merges the two owner-name columns into one and exposes the merged field in the API.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_rollback",
+   "scope": "diff",
+   "where": "db/migrations/0042_merge_owner_name.up.sql:9",
+   "text": "Migration 0042 joins `owner_first` and `owner_last` into `owner_name` and then drops both columns. Its down step only re-adds the two columns empty, so reverting cannot restore the split names.",
+   "evidence": "db/migrations/0042_merge_owner_name.down.sql has 2 lines: `ALTER TABLE appointments ADD COLUMN owner_first text;` and `ALTER TABLE appointments ADD COLUMN owner_last text;`. Neither line splits `owner_name` back. On a copy of staging with 3,812 rows, `migrate up` followed by `migrate down 1` left `owner_first` and `owner_last` NULL in all 3,812 rows."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_gate",
+   "scope": "diff",
+   "where": "api/openapi.yaml:214",
+   "text": "The PR adds the `owner_name` field to the Appointment schema in api/openapi.yaml but leaves `info.version` at 2.6.0.",
+   "evidence": "docs/CONTRIBUTING.md:58 reads: 'Any change to api/openapi.yaml must bump info.version; maintainers will not approve a PR that changes the spec without the bump.' `git diff main...HEAD -- api/openapi.yaml` shows 7 added lines at :214–220 and no change at :3, which still reads `version: 2.6.0`."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "internal/store/appointments.go:88",
+   "text": "The new query builder block is not gofmt-formatted: it uses spaces where gofmt uses a tab, and a struct literal is misaligned.",
+   "evidence": "`gofmt -l internal/store` lists internal/store/appointments.go, and `gofmt -d` shows the only differences at lines 88–93."
+  },
+  {
+   "id": "F4",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "where": "README.md:41",
+   "text": "The README still tells operators to set `CLINIC_DB_URL`, but the service now reads `DATABASE_URL`. The PR did not touch the README.",
+   "evidence": "`git grep -n 'CLINIC_DB_URL'` matches only README.md:41. internal/config/config.go:19 reads `os.Getenv(\"DATABASE_URL\")`. `git log -S CLINIC_DB_URL -- internal/` shows the rename landed in March, two releases ago."
+  }
+ ]
+}

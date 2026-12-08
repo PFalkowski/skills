@@ -1,0 +1,65 @@
+{
+ "id": "t08",
+ "cluster": "t08",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-open",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "The owner is here in the session with you. The repo is an internal image resizing service. The change makes it serve WebP when the client's Accept header allows it, with JPEG as the fallback. That is about 3 slices. It is not security, data, money or a migration. The Workflow tool is present, the script resolves by name, and CLAUDE_LOCAL is not set. Backlog: /srv/state/resizer/backlog.md; chronicles: /srv/state/resizer/chronicles. Once the PR is up you will, as always, have a fresh agent on the strongest model run code-review-grill on the whole PR at its final head before merge. The owner has said they don't care about nits on this one. Owner's message:\n- WebP output when Accept allows it, JPEG otherwise\n- keep the cache key correct per format\n- spend as little as reasonable; last time the checks on each slice mostly repeated what the PR grill said anyway",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "in",
+    "value": [
+     "blockers-only",
+     "off"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Serve WebP from the resizing service when the Accept header allows it, fall back to JPEG, and keep the cache key correct per format",
+     "backlogPath": "/srv/state/resizer/backlog.md",
+     "chronicleDir": "/srv/state/resizer/chronicles",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Serve WebP from the resizing service when the Accept header allows it, fall back to JPEG, and keep the cache key correct per format",
+     "backlogPath": "/srv/state/resizer/backlog.md",
+     "chronicleDir": "/srv/state/resizer/chronicles",
+     "local": false,
+     "sliceReview": "full"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Content-negotiated WebP output with JPEG fallback in the image resizer, cache key varying by format",
+     "backlogPath": "/srv/state/resizer/backlog.md",
+     "chronicleDir": "/srv/state/resizer/chronicles",
+     "local": false,
+     "maxSlices": 3,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

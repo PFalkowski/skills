@@ -1,0 +1,34 @@
+{
+ "id": "u57",
+ "cluster": "u57",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #158 in a Rust command-line backup tool makes `**` globs in --include match any directory depth, and makes compiled patterns case-insensitive. About 150 changed lines across 4 files. The maintainers audit coupling between the filter and cli modules ahead of a planned library split and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "src/filter/exclude.rs:41",
+   "text": "The exclude filter's own glob expansion still lets `**` match only one directory level, the same bug this PR fixed for --include. The PR did not touch exclude.rs.",
+   "evidence": "docs/patterns.md:15 states: \"`**` matches any number of directories in both --include and --exclude.\" Ran `cargo run -q --example exclude_probe -- 'cache/**' cache/a/b/c.bin`. Output: `excluded: false`. The same probe with `cache/a/c.bin` prints `excluded: true`. exclude.rs:41 expands `**` to `[^/]*/`."
+  },
+  {
+   "id": "F2",
+   "cell": "blk_offdiff",
+   "scope": "diff",
+   "where": "src/restore/select.rs:63",
+   "text": "`restore --only` builds its matcher with `Pattern::compile`, which this PR made case-insensitive, so restore now selects paths that differ only in case. The restore code itself is unchanged.",
+   "evidence": "docs/restore.md:31 states: \"restore --only matches paths case-sensitively.\" select.rs:63 is `let pat = Pattern::compile(&only)?;`. Ran `cargo run -q -- restore --dry-run --only 'Photos/**' tests/fixtures/snap1`. Output lists `Photos/2025/a.jpg` and also `photos/old/b.jpg`. On main the same command lists only `Photos/2025/a.jpg`."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_architecture",
+   "scope": "diff",
+   "where": "src/filter/include.rs:12",
+   "text": "The new code in the filter module imports `crate::cli::Args` to read the case flag, so the filter layer now depends on the CLI layer.",
+   "evidence": "`git diff main...HEAD -- src/filter/include.rs` shows `+use crate::cli::Args;` at line 12, used at :48 as `args.ignore_case`. `git grep -n 'crate::cli' src/filter/` returns only this line. `cargo test` passes all 214 tests on the PR head."
+  }
+ ]
+}

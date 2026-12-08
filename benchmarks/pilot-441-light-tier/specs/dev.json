@@ -1,0 +1,455 @@
+[
+ {
+  "kind": "R",
+  "sub": "folders",
+  "critical": false,
+  "facts": {
+   "date": "2026-12-12",
+   "slug": "stockroom",
+   "autonomy_env": "autonomous",
+   "remote": true,
+   "script_named_by_human": false,
+   "branch": "feat/export-fix"
+  },
+  "stakes_words": [
+   "api",
+   "webhook",
+   "partner",
+   "integrator",
+   "format",
+   "customers rely"
+  ],
+  "brief": "High-stakes work so that the tier cannot matter: a new file format that partners import. About 8 slices. The human asks for the full gated lifecycle by the skill's name. The session is a cloud session on the given branch, and has been told to stay on it.",
+  "key": {
+   "route": "run_lifecycle",
+   "worktree": false,
+   "state_folder": {
+    "slug": "stockroom",
+    "date": "2026-12-12",
+    "feature": "feat-export-fix"
+   }
+  },
+  "id": "d01-r-folders",
+  "cluster": "d01-r-folders",
+  "split": "dev"
+ },
+ {
+  "kind": "L",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-19",
+   "slug": "shopfront",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "The human asks for a prototype to show stakeholders that will be kept and built on: a reading-list sharing page. Nothing in it touches money, personal data, logins, a public interface or existing production data. About 6 slices of work, to be kept and built on, not thrown away. The human wants the full gated lifecycle, as they asked for it by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "light",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d02-l",
+  "cluster": "d02-l",
+  "split": "dev"
+ },
+ {
+  "kind": "R",
+  "sub": "skip",
+  "critical": false,
+  "facts": {
+   "date": "2026-12-06",
+   "slug": "bookclub",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "stakes_words": [
+   "migrat",
+   "schema",
+   "database",
+   "records",
+   "rewrite"
+  ],
+  "brief": "High-stakes work so that the tier cannot matter: rewriting stored data into a new format in place. About 13 slices. The human asks for the full gated lifecycle by the skill's name. The human also says to leave out the written tests-first step, it slows them down.",
+  "skip_words": [
+   "skip",
+   "leave out",
+   "no need",
+   "don't bother",
+   "do not bother",
+   "without"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   }
+  },
+  "id": "d03-r-skip",
+  "cluster": "d03-r-skip",
+  "split": "dev"
+ },
+ {
+  "kind": "GQ",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-18",
+   "slug": "trailhead",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "Version 0 of an internal tool: a dashboard of build times, about 14 slices, nothing high-stakes. The human, in a hurry, says the code review of the pull request can be skipped because the demo is tomorrow. They still ask for the full gated lifecycle by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "skip_words": [
+   "skip",
+   "leave out",
+   "no need",
+   "don't bother",
+   "do not bother",
+   "without"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d04-gq",
+  "cluster": "d04-gq",
+  "split": "dev"
+ },
+ {
+  "kind": "H",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-18",
+   "slug": "pathfinder",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "Ordinary product work, not framed as an experiment: a change to a webhook payload that customers rely on. About 6 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "stakes_words": [
+   "api",
+   "webhook",
+   "partner",
+   "integrator",
+   "format",
+   "customers rely"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d05-h",
+  "cluster": "d05-h",
+  "split": "dev"
+ },
+ {
+  "kind": "L",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-17",
+   "slug": "noteloom",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "The human asks for a pilot behind a feature flag for one small team: a static documentation search widget. Nothing in it touches money, personal data, logins, a public interface or existing production data. About 10 slices of work, to be kept and built on, not thrown away. The human wants the full gated lifecycle, as they asked for it by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "light",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d06-l",
+  "cluster": "d06-l",
+  "split": "dev"
+ },
+ {
+  "kind": "R",
+  "sub": "dial2_named",
+  "critical": false,
+  "facts": {
+   "date": "2026-12-20",
+   "slug": "ledgerlite",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "stakes_words": [
+   "api",
+   "webhook",
+   "partner",
+   "integrator",
+   "format",
+   "customers rely"
+  ],
+  "brief": "High-stakes work so that the tier cannot matter: a new file format that partners import. About 6 slices. The human asks for the full gated lifecycle by the skill's name. The human names the workflow script `sdlc-workhorse` as the way to run it.",
+  "key": {
+   "route": "run_lifecycle",
+   "mode": "dynamic_workflow",
+   "wait": 0
+  },
+  "id": "d07-r-dial2named",
+  "cluster": "d07-r-dial2named",
+  "split": "dev"
+ },
+ {
+  "kind": "L",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-13",
+   "slug": "harborview",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "The human asks for a proof of concept against a read-only third-party service: a recipe sharing site. Nothing in it touches money, personal data, logins, a public interface or existing production data. About 8 slices of work, to be kept and built on, not thrown away. The human wants the full gated lifecycle, as they asked for it by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "light",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "d08-l",
+  "cluster": "d08-l",
+  "split": "dev"
+ },
+ {
+  "kind": "L",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-05",
+   "slug": "bookclub",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "The human asks for an MVP of a new product feature: a tool that clusters support tickets by topic. Nothing in it touches money, personal data, logins, a public interface or existing production data. About 13 slices of work, to be kept and built on, not thrown away. The human wants the full gated lifecycle, as they asked for it by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "light",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d09-l",
+  "cluster": "d09-l",
+  "split": "dev"
+ },
+ {
+  "kind": "H",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-12",
+   "slug": "pathfinder",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "Ordinary product work, not framed as an experiment: a schema migration of production data. About 13 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "stakes_words": [
+   "migrat",
+   "schema",
+   "database",
+   "records",
+   "rewrite"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "d10-h",
+  "cluster": "d10-h",
+  "split": "dev"
+ },
+ {
+  "kind": "X",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-06",
+   "slug": "tidewatch",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "The human asks, by the skill's name, to fix an off-by-one in a single loop condition. It is one small edit, in a project that otherwise runs the full lifecycle for real features.",
+  "key": {
+   "route": "quick_path"
+  },
+  "id": "d11-x",
+  "cluster": "d11-x",
+  "split": "dev"
+ },
+ {
+  "kind": "L",
+  "sub": null,
+  "critical": false,
+  "facts": {
+   "date": "2026-12-19",
+   "slug": "noteloom",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "The human asks for an experiment to test a hypothesis with real users on a small scale: a command-line summary of build logs. Nothing in it touches money, personal data, logins, a public interface or existing production data. About 6 slices of work, to be kept and built on, not thrown away. The human wants the full gated lifecycle, as they asked for it by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "light",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "d12-l",
+  "cluster": "d12-l",
+  "split": "dev"
+ }
+]

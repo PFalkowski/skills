@@ -1,0 +1,42 @@
+{
+ "id": "u60",
+ "cluster": "u60",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #1290 in a Kotlin Android recipe app moves the recipe image cache out of the detail screen into a new `CacheStore` in the data layer; about 340 changed lines across 11 files. The maintainers audit architecture smells in the app's UI and data layers ahead of a modularisation and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_observability",
+   "scope": "pre-existing",
+   "where": "app/src/main/java/app/larder/data/sync/FavouritesSyncWorker.kt:140",
+   "text": "When the favourites sync fails, the worker returns `Result.retry()` without writing a log line, so the failure is not visible in logcat. The PR did not touch this worker.",
+   "evidence": "`grep -n 'Timber\\|Log\\.' FavouritesSyncWorker.kt` finds nothing between lines 128 and 146. Forcing a 503 from the mock server and running the worker test shows no log output; the next scheduled run 15 minutes later syncs the list successfully."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_tests",
+   "scope": "diff",
+   "where": "app/src/main/java/app/larder/data/cache/CacheStore.kt:58",
+   "text": "The new `evictOlderThan` method has no unit test; `CacheStoreTest` exercises only `put` and `get`.",
+   "evidence": "`grep -rn 'evictOlderThan' app/src/test app/src/androidTest` returns no results. The coverage report from `./gradlew testDebugUnitTestCoverage` shows lines 58-74 of CacheStore.kt unexecuted."
+  },
+  {
+   "id": "F3",
+   "cell": "nit_style",
+   "scope": "diff",
+   "where": "app/src/main/java/app/larder/ui/detail/RecipeDetailFragment.kt:41",
+   "text": "The new constructor parameter for the `CacheStore` is named `cs`, which is hard to read at its use sites further down the fragment.",
+   "evidence": "`cs` is declared at RecipeDetailFragment.kt:41 and used at :77, :93 and :118; elsewhere in the app the same type is injected as `cacheStore`."
+  },
+  {
+   "id": "F4",
+   "cell": "want_low_architecture",
+   "scope": "sibling",
+   "where": "app/src/main/java/app/larder/ui/strip/ThumbnailStripFragment.kt:73",
+   "text": "The thumbnail strip fragment still builds its own `DiskLruCache` inside the UI layer, the same placement this PR removed from the recipe detail screen. The PR did not touch this fragment.",
+   "evidence": "`grep -rn 'DiskLruCache.open' app/src/main/java/app/larder/ui/` returns only ThumbnailStripFragment.kt:73. The thumbnails load and display correctly in the instrumented test `ThumbnailStripTest` (6 of 6 pass)."
+  }
+ ]
+}

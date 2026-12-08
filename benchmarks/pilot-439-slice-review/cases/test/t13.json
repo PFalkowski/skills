@@ -1,0 +1,64 @@
+{
+ "id": "t13",
+ "cluster": "t13",
+ "split": "test",
+ "family": "N",
+ "subkind": "N-off",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor in an attended session, and the owner is at the keyboard. This session has the Workflow tool, the sdlc-workhorse script resolves by its name, and CLAUDE_LOCAL is not set. The change is a nightly billing export job that writes one CSV of the previous day's invoices per customer to the reports bucket. Your sketch splits it into about 3 slices. State for this repo lives in ~/.agent-state/billing-export/, with backlog.md and a chronicles folder there. After the script returns, you will open the PR and start a new reviewer agent that has seen none of the work. That agent runs code-review-grill on the final PR head with the strongest model before anything merges. The owner has never asked to see small style findings on this repo. Owner: \"Go. No reviewing each slice, the grill on the PR covers that.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "eq",
+    "value": "off"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a nightly billing export job that writes one CSV of the previous day's invoices per customer to the reports bucket",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "local": false,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a nightly billing export job that writes one CSV of the previous day's invoices per customer to the reports bucket",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "local": false,
+     "sliceReview": "blockers-only"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Nightly job exporting per-customer CSVs of yesterday's invoices to the reports bucket",
+     "backlogPath": "~/.agent-state/billing-export/backlog.md",
+     "chronicleDir": "~/.agent-state/billing-export/chronicles",
+     "startedAt": "12-02 10:15",
+     "local": false,
+     "maxSlices": 4,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  }
+ ]
+}

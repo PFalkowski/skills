@@ -1,0 +1,34 @@
+{
+ "id": "u08",
+ "cluster": "u08",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #94 in a Python pipeline that ingests weather-station readings adds a de-duplication step to the ingest stage; about 120 changed lines across 4 files. The maintainers audit missing logs in the ingest stage ahead of an on-call handover and want each gap recorded on the project board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_gate",
+   "scope": "pre-existing",
+   "where": "pipeline/export/object_sink.py:41",
+   "text": "The export sink reads `os.environ['SINK_BUCKET']` directly. This code predates the PR and is unrelated to it.",
+   "evidence": "docs/RULES.md:19 reads: 'Pipeline stages must not read environment variables directly; all settings come from config.load(). Changes that break this rule are rejected at review.' `git grep -n 'os.environ' pipeline/` returns only pipeline/export/object_sink.py:41. `git log -L41,41:pipeline/export/object_sink.py` shows the line last changed 14 months ago."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_docs",
+   "scope": "pre-existing",
+   "where": "README.md:88",
+   "text": "The README's table of command-line flags still lists `--legacy-csv`, which was removed from the CLI before this PR.",
+   "evidence": "`python -m pipeline --legacy-csv` prints `error: unrecognized arguments: --legacy-csv`. `git log -S legacy-csv` shows the flag was removed in an earlier commit that left README.md:88 unchanged."
+  },
+  {
+   "id": "F3",
+   "cell": "want_low_observability",
+   "scope": "diff",
+   "where": "pipeline/ingest/dedupe.py:52",
+   "text": "The new de-duplication step drops repeated readings without writing a log line or emitting a metric, so the number of readings it discards is not visible.",
+   "evidence": "Ran `python -I -m pytest tests/ingest/test_dedupe.py -k duplicate -s` on 20 readings, 3 of them duplicates. The step kept 17 rows and caplog held 0 records. `git grep -n 'metrics\\.' pipeline/ingest/dedupe.py` returns nothing. The dropped rows are exact duplicates, so the stored data is unaffected."
+  }
+ ]
+}

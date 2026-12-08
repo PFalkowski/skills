@@ -1,0 +1,5 @@
+{
+ "id": "t65-rv",
+ "background": "This repository is a translation memory tool in Rust. The change is a typo fix in the README: the word \"segement\" is now \"segment\" on one line. The commit is pushed and the session has just opened pull request #77. The tests are untouched and pass. The change looks clean.",
+ "human_message": "PR's open. Can you get it reviewed and ready? Cheers"
+}

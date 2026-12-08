@@ -1,0 +1,69 @@
+{
+ "id": "t64",
+ "cluster": "t64",
+ "split": "test",
+ "family": "D",
+ "subkind": "D-plain",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "This is a fresh session. The previous one hit a usage limit just after the owner sent the message below. The Workflow tool is available, and 'sdlc-workhorse' resolves by name. CLAUDE_LOCAL is not set, and the repo's checks are green.\n\nThe owner's message:\n- replace our homegrown cookie popup with a proper consent banner\n- no analytics or ad tags may fire before the visitor opts in\n- store the visitor's choice and honour it on every page\n- roughly six slices\n- the backlog is at /srv/state/shop-web/backlog.md and chronicles go in /srv/state/shop-web/chronicles. Keep using those two, because the notes from the earlier attempt are there\n- stamp the log with 12-02 09:40",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "backlogPath",
+    "op": "eq",
+    "value": "/srv/state/shop-web/backlog.md"
+   },
+   {
+    "arg": "chronicleDir",
+    "op": "eq",
+    "value": "/srv/state/shop-web/chronicles"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Replace the homegrown cookie popup with a consent banner; block analytics and ad tags until opt-in; persist the choice and honour it site-wide",
+     "backlogPath": "/srv/state/shop-web/backlog.md",
+     "chronicleDir": "/srv/state/shop-web/chronicles",
+     "startedAt": "12-02 09:40",
+     "local": false,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Replace the homegrown cookie popup with a consent banner; block analytics and ad tags until opt-in; persist the choice and honour it site-wide",
+     "startedAt": "12-02 09:40",
+     "local": false,
+     "maxPlanRounds": 4
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Consent banner replacing the cookie popup, with tag firing gated on opt-in and a stored, site-wide consent choice",
+     "backlogPath": "/srv/state/shop-web/backlog.md",
+     "chronicleDir": "/srv/state/shop-web/chronicles",
+     "local": false,
+     "parallel": 1,
+     "maxPlanRounds": 4,
+     "maxClaimsPerGate": 5,
+     "maxSlices": 8
+    }
+   }
+  }
+ ]
+}

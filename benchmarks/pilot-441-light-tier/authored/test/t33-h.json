@@ -1,0 +1,5 @@
+{
+  "id": "t33-h",
+  "background": "This repository is the Go REST API of an online retail platform, with golangci-lint, unit tests, contract tests against the published OpenAPI document, and CI on every pull request. About 300 outside integrators, from shipping tools to accounting add-ons, call it to read and update orders and stock. The work is version 2 of the orders endpoints: cursor pagination in place of offsets, money amounts as integer minor units instead of decimal strings, and a new fulfilment status set, with v1 kept working for twelve months behind deprecation headers, the TypeScript and Python SDKs updated, and the OpenAPI document published. Once v2 is published its shape cannot change without breaking integrators' code, and any slip in v1 compatibility breaks live integrations that merchants depend on for shipping. About 11 slices.",
+  "human_message": "Integrators keep tripping over offset pagination and our decimal-string prices. Let's do orders API v2: cursors, integer minor units, the new fulfilment statuses, and v1 deprecated but still answering for a year. Through sdlc-old-fashioned, please."
+}

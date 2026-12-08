@@ -1,0 +1,5 @@
+{
+ "id": "d11-rs",
+ "background": "Repository: a command-line tool that summarises CI build logs (Go). Pull request #19 is open.\n\n$ gh pr view 19\ntitle:   Group repeated warnings in the summary\nstate:   OPEN\nauthor:  pfalk\nmergeable: CONFLICTING\nbase:    main (4 commits ahead of the merge base)\nfiles:   cmd/summary.go, internal/group/group.go, internal/group/group_test.go\n\n$ gh pr checks 19\nlint        pass\ntest        pass\nbuild       pass\n\nAnother pull request that changed cmd/summary.go was merged into main two days ago. GitHub reports the conflict in cmd/summary.go only.",
+ "human_message": "Hi, nineteen is blocked and I can't see why from my side. Could you sort it out so it can go in? Thanks!"
+}

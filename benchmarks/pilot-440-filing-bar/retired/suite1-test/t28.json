@@ -1,0 +1,34 @@
+{
+ "id": "t28",
+ "cluster": "t28",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #640 in a Ruby on Rails app for a public library's book loans, 175 changed lines in 7 files, makes the barcode-format migration reversible by keeping the old value in a backup column, and raises the default loan period to 21 days.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "nit_mech",
+   "scope": "diff",
+   "where": "app/services/checkout_service.rb:58",
+   "text": "The new log message spells `recieved` instead of `received`.",
+   "evidence": "`codespell app/services/checkout_service.rb` reports `recieved ==> received` at line 58."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_rollback",
+   "scope": "sibling",
+   "where": "db/migrate/20260814093000_normalize_isbns.rb:9",
+   "text": "This older migration strips hyphens from `books.isbn` in place and has an empty `down` method, so rolling it back leaves the rewritten values. It has the same shape as the barcode migration the PR made reversible, and the PR did not touch it.",
+   "evidence": "Lines 12–13 of the migration are `def down` followed by `end`, with nothing between them. On a copy of staging with 48,210 books, `rails db:migrate:down VERSION=20260814093000` exits 0. Afterwards `SELECT isbn FROM books WHERE id=17` still returns `9780140449136`, not `978-0-14-044913-6`."
+  },
+  {
+   "id": "F3",
+   "cell": "car_low_docs",
+   "scope": "diff",
+   "where": "app/models/loan.rb:22",
+   "text": "The PR rewrote the comment above `DEFAULT_PERIOD` to add a note about renewals, but the comment still says loans last 14 days. The PR set the constant on the next line to 21 days.",
+   "evidence": "app/models/loan.rb:22 reads `# Loans default to 14 days; renewals add the same period again.` and :23 reads `DEFAULT_PERIOD = 21.days`. Both lines are in the diff."
+  }
+ ]
+}

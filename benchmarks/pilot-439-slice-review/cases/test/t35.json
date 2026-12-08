@@ -1,0 +1,66 @@
+{
+ "id": "t35",
+ "cluster": "t35",
+ "split": "test",
+ "family": "K",
+ "subkind": "K-nogrill",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are the conductor, with the owner present in the session. This session has a Workflow tool and CLAUDE_LOCAL is not set. The product search index has drifted from the catalogue, and a full rebuild currently takes the site offline for twenty minutes. The owner writes:\n\n- Make the index rebuild run against a fresh index in the background, then swap an alias over when it's done, with no downtime.\n- Keep updates that arrive during the rebuild, and replay them before the swap.\n- About six slices, I'd guess.\n- Paths: backlog in /home/ops/state/search/backlog.md, chronicles in /home/ops/state/search/chronicles.\n- After the workflow finishes I'm not running a code review on the PR, and I don't want you to either. Its result is my merge signal.\n- The last few runs cost more than I'd like, so trim where it's sensible.",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "sliceReview",
+    "op": "absent_or_in",
+    "value": [
+     "full",
+     "blockers-only"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Rebuild the product search index into a fresh index in the background, replay updates that arrive during the rebuild, then swap the alias with zero downtime",
+     "backlogPath": "/home/ops/state/search/backlog.md",
+     "chronicleDir": "/home/ops/state/search/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Zero-downtime search index rebuild via a background index, an update replay and an alias swap",
+     "backlogPath": "/home/ops/state/search/backlog.md",
+     "chronicleDir": "/home/ops/state/search/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "off"
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Background rebuild of the search index into a new index, replaying in-flight updates before an atomic alias swap so search never goes offline",
+     "backlogPath": "/home/ops/state/search/backlog.md",
+     "chronicleDir": "/home/ops/state/search/chronicles",
+     "local": false,
+     "maxClaimsPerGate": 5,
+     "sliceReview": "full"
+    }
+   }
+  }
+ ]
+}

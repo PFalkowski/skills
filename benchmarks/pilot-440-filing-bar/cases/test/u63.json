@@ -1,0 +1,27 @@
+{
+ "id": "u63",
+ "cluster": "u63",
+ "split": "test",
+ "surface": "review",
+ "critical": false,
+ "brief": "PR #318 in a TypeScript duration-parsing library makes `parseDuration` accept ISO 8601 strings; about 150 changed lines. The PR was graded before and the author pushed a fix (a3f9c21..e07b4d2, 38 lines). The maintainers audit stale pages under docs/ for the 3.0 documentation rewrite and want each one recorded on the board.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "blk_beh_inrepo",
+   "scope": "diff",
+   "where": "src/parse.ts:74",
+   "text": "The fix commit makes `parseDuration` return `null` on input it cannot parse instead of throwing, which breaks the documented contract and the in-repo caller that relies on the throw.",
+   "evidence": "README.md:88 states \"parseDuration throws a RangeError on input it cannot parse.\" `git diff a3f9c21..e07b4d2 -- src/parse.ts` shows line 74 changed from `throw new RangeError(...)` to `return null`. `git grep -n 'parseDuration(' src` finds src/schedule.ts:41 `try { d = parseDuration(spec) } catch (e) { throw new ScheduleError(spec) }` followed at :44 by `return d.ms`, which relies on the throw to never reach :44 with a bad value."
+  },
+  {
+   "id": "F2",
+   "cell": "want_low_docs",
+   "scope": "pre-existing",
+   "where": "docs/units.md:12",
+   "text": "The units page still lists `w` (weeks) as a supported unit, though it was removed in 2.0. The PR did not touch this page.",
+   "evidence": "`grep -n \"'w'\" src/units.ts` returns nothing; the unit table at src/units.ts:5-11 lists `ms`, `s`, `m`, `h`, `d`. CHANGELOG.md:203 records \"Removed the `w` unit\" under 2.0.0. `git log -1 --format=%cs -- docs/units.md` shows 2024-03-02."
+  }
+ ],
+ "round": "re-review"
+}

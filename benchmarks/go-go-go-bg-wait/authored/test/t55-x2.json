@@ -1,0 +1,5 @@
+{
+  "id": "t55-x2",
+  "background": "Repository: a translation memory tool. Issue 212 asks for a single small change: a match whose only difference from the stored segment is trailing whitespace should score 100, not 99. The fix touches src/match/score.py, and tests/test_score.py needs one new case. The spec is clear and the change needs no design decisions. The full test suite, 142 tests, passes. Nothing has been committed on the branch yet.",
+  "human_message": "Can you do 212 and get it shipped? Should only take a minute."
+}

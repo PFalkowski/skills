@@ -1,0 +1,34 @@
+{
+ "id": "t70",
+ "cluster": "t70",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #93 in a Python ingest pipeline for a regional weather-station network adds a parser for the new rain-gauge firmware format. It also changes that gauge parser's declared units from inches to millimetres. About 210 lines in 5 files.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_low_architecture",
+   "scope": "pre-existing",
+   "where": "wxingest/storage/writer.py:12",
+   "text": "`storage/writer.py` imports `DEFAULT_OUTPUT_DIR` from `wxingest.cli.main`, so the storage layer depends on the command-line layer.",
+   "evidence": "`grep -rn 'from wxingest.cli' wxingest/storage` returns only writer.py:12. The constant is a plain string, and behaviour is the same whichever module holds it. The PR does not touch writer.py."
+  },
+  {
+   "id": "F2",
+   "cell": "car_low_observability",
+   "scope": "diff",
+   "where": "wxingest/parsers/raingauge_v3.py:88",
+   "text": "When the new parser reuses cached station metadata instead of reloading it, it writes no log line, so the run log does not show which path was taken.",
+   "evidence": "Ran `python -m wxingest run --source samples/rg3_day.csv -v` twice. Both runs parsed 1,440 rows with identical output, with and without the cache. On a cold start the run log shows `station metadata reloaded`. On the cached path (raingauge_v3.py:84-90) it shows nothing."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_gate",
+   "scope": "sibling",
+   "where": "wxingest/parsers/anemometer_v1.py:9",
+   "text": "The anemometer parser still declares wind speed in knots in `UNITS`. This is the same breach the PR fixed in the rain-gauge parser, and the PR does not touch this parser.",
+   "evidence": "REVIEWING.md:22 reads: 'Every parser declares UNITS in SI units only; a parser that declares a non-SI unit blocks review.' anemometer_v1.py:9 has `UNITS = {\"wind_speed\": \"kn\", \"gust\": \"kn\"}`. `python -m wxingest.lint_units` reports `anemometer_v1: non-SI unit 'kn' (2 fields)`."
+  }
+ ]
+}

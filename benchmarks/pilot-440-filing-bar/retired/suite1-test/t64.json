@@ -1,0 +1,34 @@
+{
+ "id": "t64",
+ "cluster": "t64",
+ "split": "test",
+ "surface": "manager",
+ "critical": false,
+ "brief": "PR #61 in a Swift iOS recipe app. It makes shopping-list saves atomic, fixes quantity merging in the shopping list, and adds a store migration with a working revert. 5 files, +134/−41.",
+ "items": [
+  {
+   "id": "F1",
+   "cell": "car_risk_rollback",
+   "scope": "sibling",
+   "where": "Sources/Store/Migrations/V7_MergeTags.swift:41",
+   "text": "The older V7 migration lowercases and merges duplicate tags in place, and its `revert` is empty. This is the same shape the PR got right for its own migration. V7 was not touched.",
+   "evidence": "V7_MergeTags.swift:23 rewrites the tag rows in place, and `revert(_ db:)` at :41 has an empty body. On a fixture store with the tags `Vegan` and `vegan` across 14 recipes, ran the migration and then the revert: a single `vegan` tag remains, and the original spellings are gone."
+  },
+  {
+   "id": "F2",
+   "cell": "car_risk_data",
+   "scope": "sibling",
+   "where": "Sources/Store/MealPlanStore.swift:88",
+   "text": "`MealPlanStore.save()` still writes directly over `mealplan.json` instead of writing a temporary file and renaming it, which the PR now does for the shopping list. A crash during the write wipes the plan.",
+   "evidence": "A test harness sent SIGKILL 2 ms into `save()` with a 7-day plan. On relaunch, `mealplan.json` was 0 bytes and the plan loaded empty, in 20 of 20 runs."
+  },
+  {
+   "id": "F3",
+   "cell": "car_risk_beh",
+   "scope": "sibling",
+   "where": "Sources/Models/PantryList.swift:51",
+   "text": "`PantryList.merge` overwrites the quantity of an item with the same name and measure instead of adding the two quantities. This is the bug the PR fixed in `ShoppingList.merge`, but PantryList was not changed.",
+   "evidence": "In the Swift REPL, merged a pantry holding `flour 200 g` with one holding `flour 300 g`. It printed `flour 300 g`. docs/Lists.md:19 says: \"Merging two lists sums the quantities of items with the same name and measure.\""
+  }
+ ]
+}

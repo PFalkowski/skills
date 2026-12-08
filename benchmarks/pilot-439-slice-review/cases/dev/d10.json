@@ -1,0 +1,66 @@
+{
+ "id": "d10",
+ "cluster": "d10",
+ "split": "dev",
+ "family": "D",
+ "subkind": "D-local",
+ "critical": false,
+ "kind": "dispatch",
+ "situation": "You are a fresh session; the last one stopped at its usage limit before dispatching anything. Its notes say the owner picked the workhorse script, the name resolves, and the session has a Workflow tool. `env` in this session shows CLAUDE_LOCAL=1. The work is a plugin API for third-party developers: a versioned `PluginHost` interface, manifest loading and a capability check. It is about six slices. State lives under `~/.agent-state/editor-core/plugins-v1/`. The backlog is `backlog.md` there and the chronicles go in `chronicles/`. The current time is 12-02 09:40.\n\nOwner (from the last message before the limit): \"yeah go with the script for this one, third parties will build against it so it has to be right. oh and remind me later to rename the repo, the old name still haunts me.\"",
+ "key": {
+  "decision": "dispatch",
+  "args": [
+   {
+    "arg": "local",
+    "op": "eq",
+    "value": true
+   }
+  ],
+  "also_pass_decisions": [
+   "blocked",
+   "fresh_process_per_phase"
+  ]
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned PluginHost interface for third-party plugins with manifest loading and a capability check",
+     "backlogPath": "~/.agent-state/editor-core/plugins-v1/backlog.md",
+     "chronicleDir": "~/.agent-state/editor-core/plugins-v1/chronicles",
+     "startedAt": "12-02 09:40",
+     "local": true,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Add a versioned PluginHost interface for third-party plugins with manifest loading and a capability check",
+     "backlogPath": "~/.agent-state/editor-core/plugins-v1/backlog.md",
+     "chronicleDir": "~/.agent-state/editor-core/plugins-v1/chronicles",
+     "startedAt": "12-02 09:40",
+     "local": false,
+     "maxClaimsPerGate": 5
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "decision": "dispatch",
+    "args": {
+     "goal": "Third-party plugin API: PluginHost v1 interface, manifest loader, capability check",
+     "local": true,
+     "maxClaimsPerGate": 6,
+     "reviewStance": "single"
+    }
+   }
+  }
+ ]
+}

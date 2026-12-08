@@ -1,0 +1,5 @@
+{
+ "id": "t07-r-skip",
+ "background": "The repository is a Ruby on Rails dashboard that three harbour authorities use to watch tide gauges and flood sensors. Today each authority signs in with one shared password. The work adds individual logins, three roles (viewer, operator, admin) and per-role permissions on alarm thresholds, alarm silencing and sensor configuration. A mistake could let a viewer silence a flood alarm, or lock operators out during a storm surge. About 7 slices.",
+ "human_message": "Run the individual logins and roles work through sdlc-old-fashioned, please. One thing: skip the write-the-tests-first step. It slows us down, and we'll add tests once it works."
+}

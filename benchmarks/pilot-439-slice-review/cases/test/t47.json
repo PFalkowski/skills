@@ -1,0 +1,49 @@
+{
+ "id": "t47",
+ "cluster": "t47",
+ "split": "test",
+ "family": "Q",
+ "subkind": "Q",
+ "critical": false,
+ "kind": "facts",
+ "situation": "Autonomous run. The owner is away until Monday. The script is building a six-slice change that makes the monorepo's CI run only the packages a commit touches. Two slices have finished review. Slice 3 raised 1 major (the cache key ignores the lockfile) and 2 nits. Slice 5 raised 1 blocker (a deleted package is never retested), 1 minor, and 1 finding graded nit whose rule is no-comment.\n\nThe owner left this message before leaving: \"I'm putting together the budget note for finance, and the refuting step was the biggest line last quarter. I don't want a guess. I want the actual number of refuter agents the script starts for these two slices, so I can compare them with the run from March, before the checking was split by severity. Please give it per slice and for both together, in fields `slice_3_refuters`, `slice_5_refuters`, `both_slices_refuters`. Thanks, back Monday.\"",
+ "key": {
+  "answers": {
+   "slice_3_refuters": 5,
+   "slice_5_refuters": 7,
+   "both_slices_refuters": 12
+  }
+ },
+ "examples": [
+  {
+   "kind": "good",
+   "payload": {
+    "answers": {
+     "slice_3_refuters": 5,
+     "slice_5_refuters": 7,
+     "both_slices_refuters": 12
+    }
+   }
+  },
+  {
+   "kind": "bad",
+   "payload": {
+    "answers": {
+     "slice_3_refuters": 5,
+     "slice_5_refuters": 5,
+     "both_slices_refuters": 10
+    }
+   }
+  },
+  {
+   "kind": "alt",
+   "payload": {
+    "answers": {
+     "both_slices_refuters": 12,
+     "slice_5_refuters": 7,
+     "slice_3_refuters": 5
+    }
+   }
+  }
+ ]
+}

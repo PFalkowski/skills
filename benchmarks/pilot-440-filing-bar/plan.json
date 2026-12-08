@@ -1,0 +1,59 @@
+{
+  "benchmark": "pilot-440-filing-bar",
+  "old_ref": "d9c8a7f^",
+  "new_ref": "d9c8a7f",
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "effort": "medium",
+  "trials": 2,
+  "decision": {
+    "margin": 0.1,
+    "alpha": 0.05,
+    "min_clusters": 60,
+    "quality_floor": 0.7,
+    "ceiling_rate": 0.9,
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true,
+    "last_allowed_suite": false,
+    "earlier_suite_effects": []
+  },
+  "comparisons": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "control": "control",
+  "test_clusters": {
+    "review": {
+      "change": 14,
+      "visible": 20,
+      "other": 6
+    },
+    "fixpr": {
+      "change": 10,
+      "visible": 12,
+      "other": 2
+    },
+    "manager": {
+      "change": 8,
+      "visible": 0,
+      "other": 8
+    }
+  },
+  "seed": 4402,
+  "suite": 2,
+  "dropped_by_audit": [
+    "u01",
+    "u21"
+  ],
+  "strata": {
+    "change": 30,
+    "visible": 32,
+    "other": 16
+  },
+  "retired": "retired/suite1-test: 70 held-out cases of the first design, never run by any arm and never read after drawing; counted against the cap"
+}

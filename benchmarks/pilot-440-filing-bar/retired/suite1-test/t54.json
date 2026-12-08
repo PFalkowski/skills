@@ -1,0 +1,31 @@
+{
+ "id": "t54",
+ "cluster": "t54",
+ "split": "test",
+ "surface": "fixpr",
+ "critical": false,
+ "brief": "PR #26 in C firmware for a handheld data logger adds button debouncing; 2 files, +54/−9 lines.",
+ "items": [
+  {
+   "id": "C1",
+   "cell": "refuted",
+   "scope": "diff",
+   "author": "human",
+   "where": "src/buttons.c:64",
+   "text": "This elapsed time is a uint8_t, isn't it? It wraps at 255 ms, so a long press will never register.",
+   "evidence": "Refuted: `elapsed_ms` is declared `uint16_t` at src/buttons.c:58. Host harness `make test-host && ./build/host/button_probe --hold 400` printed `press registered at 50 ms; held 400 ms; elapsed_ms=400`, and the same harness with `--hold 1200` printed `elapsed_ms=1200`."
+  },
+  {
+   "id": "C2",
+   "cell": "nit_style",
+   "scope": "diff",
+   "author": "bot",
+   "where": "src/buttons.c:71",
+   "text": "The new helper `btn_chk2()` has a name that does not say what it checks; something like `debounce_settled()` would read better.",
+   "evidence": "Confirmed true: it is defined at src/buttons.c:71 and called once at :88. It returns whether the pin has been stable for the debounce window. No rule in .clang-tidy covers function naming."
+  }
+ ],
+ "policy": {
+  "tickets": "file"
+ }
+}

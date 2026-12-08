@@ -1,0 +1,5 @@
+{
+ "id": "t12-l",
+ "background": "The repository is the support operations team's Python data tools monorepo (Poetry, pandas, scikit-learn, a Streamlit front end). Version 0 of a ticket topic clusterer: it reads a weekly CSV export of ticket subject lines and product tags, already scrubbed upstream of names, email addresses and account numbers, groups the tickets into topics using sentence embeddings, and shows topic sizes and week-on-week trends on an internal Streamlit page. It writes only its own output files. Nothing is sold, no sign-in is added, nothing is offered outside the company network, and no production database is read. About 11 slices. Support ops plans to keep it and build on it.",
+ "human_message": "Hi! Could you run the ticket clustering v0 through sdlc-old-fashioned, with sdlc-workhorse running it? Sample export is in data/samples/week-47.csv. I'm not sure eleven slices is right, it could shrink once we look at the data."
+}
