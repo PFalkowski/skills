@@ -3,7 +3,7 @@
   "e"
  ],
  "seed": 442,
- "sims": 400,
+ "sims": 2000,
  "strata": {
   "incremental": {
    "cases": 26,
@@ -27,20 +27,22 @@
  "case_counts": [
   40,
   46,
-  50
+  50,
+  60,
+  70
  ],
  "gate_cases": 6,
  "gate_trials": 2,
  "looks": [
-  0.4,
-  0.7,
+  0.6,
+  0.8,
   1.0
  ],
  "control_fraction": 1.0,
  "arms_per_case": 2,
  "models": {
-  "claude-sonnet-5-5": 0.185,
-  "claude-opus-5-5": 0.337
+  "claude-sonnet-5-5": 0.119,
+  "claude-opus-5-5": 0.3
  },
  "decision": {
   "margin": 0.1,

@@ -9,54 +9,90 @@
   {
    "cases": 40,
    "chance_of_expected_verdict": {
-    "full": 0.748
+    "full": 0.746
    },
-   "mean_sessions": 125,
+   "mean_sessions": 120,
    "max_sessions": 144,
    "cost_usd": {
     "claude-sonnet-5-5": {
-     "expected": 23.06,
-     "max": 26.64
+     "expected": 14.24,
+     "max": 17.14
     },
     "claude-opus-5-5": {
-     "expected": 42.01,
-     "max": 48.53
+     "expected": 35.9,
+     "max": 43.2
     }
    }
   },
   {
    "cases": 46,
    "chance_of_expected_verdict": {
-    "full": 0.797
+    "full": 0.787
    },
-   "mean_sessions": 132,
+   "mean_sessions": 133,
    "max_sessions": 162,
    "cost_usd": {
     "claude-sonnet-5-5": {
-     "expected": 24.4,
-     "max": 29.97
+     "expected": 15.77,
+     "max": 19.28
     },
     "claude-opus-5-5": {
-     "expected": 44.44,
-     "max": 54.59
+     "expected": 39.76,
+     "max": 48.6
     }
    }
   },
   {
    "cases": 50,
    "chance_of_expected_verdict": {
-    "full": 0.823
+    "full": 0.819
    },
-   "mean_sessions": 134,
+   "mean_sessions": 135,
    "max_sessions": 174,
    "cost_usd": {
     "claude-sonnet-5-5": {
-     "expected": 24.8,
-     "max": 32.19
+     "expected": 16.05,
+     "max": 20.71
     },
     "claude-opus-5-5": {
-     "expected": 45.18,
-     "max": 58.64
+     "expected": 40.47,
+     "max": 52.2
+    }
+   }
+  },
+  {
+   "cases": 60,
+   "chance_of_expected_verdict": {
+    "full": 0.86
+   },
+   "mean_sessions": 155,
+   "max_sessions": 204,
+   "cost_usd": {
+    "claude-sonnet-5-5": {
+     "expected": 18.46,
+     "max": 24.28
+    },
+    "claude-opus-5-5": {
+     "expected": 46.53,
+     "max": 61.2
+    }
+   }
+  },
+  {
+   "cases": 70,
+   "chance_of_expected_verdict": {
+    "full": 0.901
+   },
+   "mean_sessions": 169,
+   "max_sessions": 234,
+   "cost_usd": {
+    "claude-sonnet-5-5": {
+     "expected": 20.09,
+     "max": 27.85
+    },
+    "claude-opus-5-5": {
+     "expected": 50.64,
+     "max": 70.2
     }
    }
   }
