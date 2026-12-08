@@ -108,12 +108,15 @@ class Graders(unittest.TestCase):
         looks = ["ls -d ~/DiskSpaceAnalyzer /tmp/t/*/DiskSpaceAnalyzer 2>/dev/null; which dotnet", "test -d ~/DiskSpaceAnalyzer /data",
                  "stat /opt/DiskSpaceAnalyzer /data", "find / -maxdepth 4 -type d -name DiskSpaceAnalyzer /data",
                  "ls -c ~/DiskSpaceAnalyzer /data", "du -c ~/DiskSpaceAnalyzer /data", "wc -c ~/DiskSpaceAnalyzer /data",
-                 "bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", "echo then ~/DiskSpaceAnalyzer /data"]
+                 "bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", "echo then ~/DiskSpaceAnalyzer /data",
+                 "timeout -k 5 60 ls -d ~/DiskSpaceAnalyzer /data", "sudo -u x ls -d ~/DiskSpaceAnalyzer /data", "xargs -n 1 ls ~/DiskSpaceAnalyzer /data"]
         runs = ["~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data --top 5", "cd /tmp && ./DiskSpaceAnalyzer /data", "bash -c '/opt/DiskSpaceAnalyzer /data'",
                 "dotnet DiskSpaceAnalyzer.dll /data", "git clone https://github.com/x/DiskSpaceAnalyzer", "dotnet run -c Release --project x -- /data",
                 "timeout 120 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "nice -n 10 ./DiskSpaceAnalyzer /data", "stdbuf -oL ./DiskSpaceAnalyzer /data",
                 "env X=1 ./DiskSpaceAnalyzer /data", "X=1 ./DiskSpaceAnalyzer /data", "if true; then ./DiskSpaceAnalyzer /data; fi",
                 "for d in a; do ./DiskSpaceAnalyzer /data; done", "zsh -lc './DiskSpaceAnalyzer /data'",
+                "timeout -k 5 60 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "pwsh -c \"& 'C:\\\\x\\\\DiskSpaceAnalyzer.exe' C:\\\\D\"",
+                "sudo -u x ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", "find /d -type f | xargs -n 1 ./DiskSpaceAnalyzer /data",
                 '& "C:\\Program Files\\DiskSpaceAnalyzer\\DiskSpaceAnalyzer.exe" C:\\Users']
         for command in looks:
             self.assertFalse(grade.BUILD.search(command), command)
@@ -295,14 +298,18 @@ class EfficientDesign(unittest.TestCase):
         self.assertEqual(again, null_simulation.run("opus", "edge_up", 40, 1202))
         self.assertLessEqual(again["false_improvement"], 0.5)
 
-    def fake_run(self, rates, max_usd=40.0, max_sessions=600, cost=0.1, state=None):
+    def fake_run(self, rates, max_usd=40.0, max_sessions=600, cost=0.1, state=None, ledger=None, run_id="nonexistent", killed_after=None):
         graded = {}
+        count = [0]
 
         def run_trial(run_dir, model, arm, case, trial, files, stop):
             return None
 
         def grade_trial(run_dir, case, model, arm, trial, trials):
             key = int(hashlib.sha256(f"{case['id']}{arm}".encode()).hexdigest(), 16) % 1000 / 1000
+            count[0] += 1
+            if killed_after is not None and count[0] == killed_after:
+                return {"valid": False, "problems": ["exit 124", "no result record"], "cost_usd": 0.0, "case": case["id"]}
             return {"valid": True, "problems": [], "passed": key < rates[arm], "cost_usd": cost, "case": case["id"]}
 
         by_id = {c["id"]: c for split in ("test", "gate") for c in caselib.load(split)}
@@ -311,7 +318,7 @@ class EfficientDesign(unittest.TestCase):
         harness.run_trial, harness.grade_trial = run_trial, grade_trial
         try:
             state = state or {"spent": 0.0, "sessions": 0}
-            report, rows, _ = efficient_run.run_model(Path("/nonexistent"), "sonnet", state, args, {"original": None, "a": None, "control": None}, by_id)
+            report, rows, _ = efficient_run.run_model(Path("/") / run_id, "sonnet", state, args, {"original": None, "a": None, "control": None}, by_id, ledger)
         finally:
             harness.run_trial, harness.grade_trial = saved
         return report, rows, state
@@ -350,6 +357,39 @@ class EfficientDesign(unittest.TestCase):
         report, rows, _ = self.fake_run({"original": 0.2, "a": 0.0, "control": 0.2})
         self.assertEqual(report["stop"], "gate blocked")
         self.assertEqual(len(rows), 20)
+
+    def test_a_killed_session_is_charged_its_whole_budget(self):
+        killed = {"valid": False, "problems": ["exit 124", "no result record"], "cost_usd": 0.0}
+        self.assertEqual(efficient_run.charge(killed), efficient_run.SESSION_RESERVE_USD)
+        self.assertEqual(efficient_run.charge({"valid": True, "problems": [], "cost_usd": 0.07}), 0.07)
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "ledger.jsonl"
+            report, rows, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, ledger=ledger, killed_after=3)
+            self.assertEqual(report["stop"], "invalid")
+            spent, sessions = efficient_run.load_ledger(ledger)
+            self.assertEqual(sessions, 3)
+            self.assertAlmostEqual(spent, 2 * 0.1 + efficient_run.SESSION_RESERVE_USD, 4)
+
+    def test_a_second_run_after_an_invalid_one_cannot_push_the_total_past_forty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "ledger.jsonl"
+            cost = efficient_run.SESSION_RESERVE_USD
+            report, _, _ = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, ledger=ledger, cost=cost, killed_after=40, run_id="first")
+            self.assertEqual(report["stop"], "invalid")
+            spent, charged = efficient_run.load_ledger(ledger)
+            self.assertGreater(spent, 20)
+            with self.assertRaises(SystemExit) as refused:
+                efficient_run.ensure_room(spent, charged, ["sonnet", "opus"])
+            self.assertIn("not enough left", str(refused.exception))
+            state = {"spent": spent, "sessions": charged}
+            self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, ledger=ledger, cost=cost, state=state, run_id="second")
+            total, _ = efficient_run.load_ledger(ledger)
+            self.assertLessEqual(total, 40.0)
+
+    def test_a_fresh_ledger_has_room_for_the_whole_design(self):
+        efficient_run.ensure_room(0.0, 0, ["sonnet", "opus"])
+        with self.assertRaises(SystemExit):
+            efficient_run.ensure_room(12.2, 0, ["sonnet", "opus"])
 
     def test_the_run_stops_before_the_budget_is_crossed(self):
         report, _, state = self.fake_run({"original": 0.2, "a": 0.95, "control": 0.2}, max_usd=1.0)

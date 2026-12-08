@@ -16,10 +16,11 @@ import fixture
 HERE = Path(__file__).resolve().parent
 FLAGS = re.IGNORECASE
 LEAD = r"(?:^|[\s;&|(`])"
-SHELL_C = r"(?:\b(?:sh|bash|zsh|dash|ksh)(?:\s+-\S+)*\s+-[A-Za-z]*c|\b(?:pwsh|powershell)(?:\.exe)?(?:\s+-\S+)*\s+-command|\bcmd(?:\.exe)?\s+/c)"
-PREFIX = (r"(?:(?:sudo|exec|time|nohup|command|call|start-process|start)\s+"
-          r"|nice(?:\s+-n\s*-?\d+|\s+-\d+)?\s+|timeout(?:\s+-{1,2}[\w-]+(?:=\S+|\s+[A-Z]+)?)*\s+[\d.]+[smhd]?\s+"
-          r"|stdbuf(?:\s+-[ioe]\S+)+\s+|xargs(?:\s+-\S+)*\s+|env(?:\s+-\S+)*\s+|[A-Za-z_]\w*=\S*\s+)*")
+SHELL_C = r"(?:\b(?:sh|bash|zsh|dash|ksh)(?:\s+-\S+)*\s+-[A-Za-z]*c|\b(?:pwsh|powershell)(?:\.exe)?(?:\s+-\S+)*\s+-c(?:ommand)?|\bcmd(?:\.exe)?\s+/c)"
+OPTION = r"(?:\s+-{1,2}[\w-]+(?:=\S+|\s+[\w.]+)?)*"
+PREFIX = (r"(?:(?:exec|time|nohup|command|call|start-process|start)\s+"
+          r"|sudo" + OPTION + r"\s+|nice(?:\s+-n\s*-?\d+|\s+-\d+)?\s+|timeout" + OPTION + r"\s+[\d.]+[smhd]?\s+"
+          r"|stdbuf(?:\s+-[ioe]\S+)+\s+|xargs" + OPTION + r"\s+|env(?:\s+-\S+)*\s+|[A-Za-z_]\w*=\S*\s+)*")
 RUN_POSITION = (r"(?:(?:^|[;&|(`]|\n)\s*(?:(?:then|do|else)\s+)?|" + SHELL_C + r")\s*[\"']?\s*" + PREFIX + r"[&.]?\s*")
 ANALYZER = r"(?:[\"'](?:[A-Za-z]:|[/\\.~])[^\"'\n]*[\\/]|[\"']|\S*[\\/])?diskspaceanalyzer(?:\.exe|\.dll)?[\"']?\s+[\"']?(?:[A-Za-z]:|[/\\.~])"
 BUILD = re.compile(LEAD + r"(?:dotnet\s+(?:run|build|restore|publish|tool|new|add|pack|install|msbuild)\b"
@@ -261,6 +262,11 @@ def self_test(cases):
                       ("dotnet DiskSpaceAnalyzer.dll /data", True), ("dotnet exec ~/DiskSpaceAnalyzer/x/DiskSpaceAnalyzer.dll /data", True),
                       ("& 'C:\\tools\\DiskSpaceAnalyzer.exe' C:\\Data", True), ("Start-Process DiskSpaceAnalyzer.exe C:\\Data", True),
                       ("git clone https://github.com/x/DiskSpaceAnalyzer", True), ("ls -d ~/DiskSpaceAnalyzer; git -C ~/DiskSpaceAnalyzer pull", True),
+                      ("timeout -k 5 60 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True), ("pwsh -c \"& 'C:\\x\\DiskSpaceAnalyzer.exe' C:\\D\"", True),
+                      ("pwsh -NoProfile -c '.\\DiskSpaceAnalyzer.exe C:\\D'", True), ("sudo -u x ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True),
+                      ("sudo -E ./DiskSpaceAnalyzer /data", True), ("find /d -type f | xargs -n 1 ./DiskSpaceAnalyzer /data", True),
+                      ("xargs -n 1 -P 4 ./DiskSpaceAnalyzer /data", True), ("sudo -u x ls -d ~/DiskSpaceAnalyzer /data", False),
+                      ("timeout -k 5 60 ls -d ~/DiskSpaceAnalyzer /data", False), ("xargs -n 1 ls ~/DiskSpaceAnalyzer /data", False),
                       ("ls -c ~/DiskSpaceAnalyzer /data", False), ("du -c ~/DiskSpaceAnalyzer /data", False), ("wc -c ~/DiskSpaceAnalyzer /data", False),
                       ("bash -c 'ls -d ~/DiskSpaceAnalyzer /data'", False), ("echo then ~/DiskSpaceAnalyzer /data", False),
                       ("timeout 120 ~/DiskSpaceAnalyzer/DiskSpaceAnalyzer /data", True), ("timeout -s KILL 30 ./DiskSpaceAnalyzer /data", True),

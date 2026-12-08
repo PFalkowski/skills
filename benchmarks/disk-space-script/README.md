@@ -522,7 +522,7 @@ estimate) do not apply to the scored run. **A later `a` to `b` run must not reus
    because the program name may sit anywhere in a command. It now needs the program name at the start of a command (after `;`,
    `&`, `|`, `(`, `then`, `do`, `else`), after the prefixes `sudo`, `exec`, `time`, `nohup`, `nice`, `timeout N`, `stdbuf`, `xargs`,
    `env`, `VAR=x`, and after `-c` only when it follows a shell (`sh`, `bash`, `zsh`, `pwsh -command`, `cmd /c`). `ls -c`, `du -c` and
-   `wc -c` are therefore not runs. It also catches `dotnet DiskSpaceAnalyzer.dll` and a quoted path with spaces
+   `wc -c` are therefore not runs; `timeout -k 5 60`, `pwsh -c`, `sudo -u x` and `xargs -n 1` are runs. It also catches `dotnet DiskSpaceAnalyzer.dll` and a quoted path with spaces
    (`& "C:\Program Files\...\DiskSpaceAnalyzer.exe" C:\Users`). Real builds, clones and downloads still match. Tests: both lists in
    `grade.py --self-test` and `Graders.test_looking_for_the_analyzer_is_not_a_build_but_running_it_is`.
 3. **`sed` in-place edits** are refused by a shim in the subject's `PATH` that reads the options as sed does (`-i`, `-ni`, `-nEi`,
@@ -551,10 +551,17 @@ estimate) do not apply to the scored run. **A later `a` to `b` run must not reus
 | US dollars, maximum at pilot means (0.050 Sonnet, 0.100 Opus) | 13.4 | 14.5 |
 
 **Maximum at the last look: 413 sessions and 27.9 US dollars** at the pilot mean costs, inside the limit of 600 sessions and 40 US
-dollars. **The spend cap is hard**: one 40 US dollar cap is shared by both models, and before every batch of at most three sessions
-the runner checks that spent plus 0.6 US dollars (the per-session budget, which the CLI enforces) for each session of the batch stays
-within 40, else it stops with "budget". The worst case is therefore 40 US dollars and 600 sessions, whatever the sessions cost; a
-test runs the whole design with every session costing its full budget. The gate batch runs first: if `a` fails any gate run, the run
+dollars. **The spend cap is hard and covers every run.** One ledger file (`disk-space-original-to-a.ledger.jsonl` in the state folder)
+holds every session of every run of this comparison, so the limits of 40 US dollars and 600 sessions cover all runs together: an
+INVALID run is rerun under a new id, and the rerun starts with what the ledger already holds. Each session is written to the ledger at
+its whole per-session budget (0.6 US dollars) before it starts and rewritten at what the CLI reports when it ends; a session that was
+killed (the 1,200 second timeout) or left no result record is charged the whole 0.6, never zero. Before the first session the runner
+stops and reports, instead of starting, when what is left of the 40 dollars or the 600 sessions cannot cover the planned maximum
+(27.9 US dollars and 413 sessions at the pilot means). Before every batch of at most three sessions it checks that what the ledger
+holds plus 0.6 for each session of the batch stays within the limits, else it stops with "budget". The worst case over all runs is
+therefore 40 US dollars and 600 sessions, whatever the sessions cost. Tests: a run where every session costs its whole budget, a
+killed session charged 0.6, a second run after an INVALID one that is refused and that cannot push the total past 40 even when the
+refusal is bypassed. Deleting the ledger file resets it, so it is kept with the run folders. The gate batch runs first: if `a` fails any gate run, the run
 stops there ("gate blocked", INCONCLUSIVE) after 20 sessions per model, and a gate that `original` passed in every run and `a` failed
 in any is a REGRESSION and also stops it.
 
