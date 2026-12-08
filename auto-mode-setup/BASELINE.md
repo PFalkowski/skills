@@ -272,25 +272,39 @@ The rules this block held before, `Bash(curl * -d:*)` and `Bash(curl * --data:*)
 in the same measurement. A deny rule with a `*` in the middle and `:*` at the end is a shape to
 avoid; `deny-rules.test.sh` fails on it.
 
-What stays open: a flag bundled with others (`-sd`), another client (`python`, `nc`, `scp`), and a
-download piped into a shell, which no rule can name because each side of a pipe is matched alone.
+What stays open: a flag bundled with others (`-sd`), another client (`python`, `nc`, `scp`), a
+secret placed in the URL of a plain download, and a download piped into a shell, which no rule can
+name because each side of a pipe is matched alone.
 
 ### Skipping git hooks
 
 ```
-Bash(git * --no-verify)
-Bash(git * --no-verify *)
+Bash(git * --no-veri*)
 Bash(git -c core.hooksPath*)
-Bash(git * core.hooksPath*)
+Bash(git -c core.hookspath*)
+Bash(git * -c core.hooksPath*)
+Bash(git * -c core.hookspath*)
 Bash(git commit -n *)
 Bash(git commit * -n)
 Bash(git commit * -n *)
+Bash(git -C * commit -n *)
+Bash(git -C * commit * -n)
+Bash(git -C * commit * -n *)
 ```
 
-A pre-commit or pre-push hook is a check somebody installed on purpose, and these are the ways to
-run git past it. An agent that meets a failing hook should fix the cause or stop, not skip it.
-Measured on 2026-12-08: all six spellings tried were denied and a plain commit ran. A bundled short
-flag (`git commit -nm`) is not covered.
+A pre-commit or pre-push hook is a check somebody installed on purpose. An agent that meets a
+failing hook should fix the cause or stop, not skip it. These rules deny the common ways past one:
+`--no-verify` and any shortening git still accepts (`--no-veri`), `git commit -n`, and a
+`-c core.hooksPath` override for one command. Setting or reading the key with `git config` stays
+allowed, because that is how a repo installs its own hooks.
+
+Measured on 2026-12-08: 10 bypass spellings were denied, and 4 harmless commands ran (a plain
+commit, one through `git -C`, `git log -n 1` and `git config --get core.hooksPath`).
+
+A rule matches text, not meaning, so a commit message that contains ` --no-verify` or ` -n ` is
+denied too, and a deny cannot be approved; reword the message. What stays open: a bundled short
+flag (`git commit -nm`), other letter cases of the key, a quoted `-c "core.hooksPath=..."`, and a
+hook manager's own off switch in the environment.
 
 ---
 

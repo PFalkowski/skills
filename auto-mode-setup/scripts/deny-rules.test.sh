@@ -129,8 +129,9 @@ fi
 # --- 2c. Static guard: upload, hook-bypass and secret-file rules present, in a shape that matches --
 
 # Measured on 2026-12-08: a deny rule with a `*` in the middle and `:*` at the end, such as
-# `Bash(curl * -d:*)`, denied none of the commands it reads as covering. The rules below were each
-# measured as denying, so they must stay verbatim and the dead shape must not come back.
+# `Bash(curl * -d:*)`, denied none of the commands it reads as covering. The Bash rules below were
+# each measured as denying, so they must stay verbatim and the dead shape must not come back. The
+# Read rules are pinned so a deletion is noticed; only *.key and *.tfstate were measured.
 block() { awk -v h="$1" '$0==h{flag=1} flag && /^```$/{c++; if(c==2){exit}; next} flag && c==1 {print}' "$BASELINE"; }
 total=$((total + 1))
 missing=()
@@ -153,15 +154,29 @@ done <<'RULES'
 ### Network exfiltration|Bash(curl * --json*)
 ### Network exfiltration|Bash(wget --post-*)
 ### Network exfiltration|Bash(wget * --post-*)
-### Skipping git hooks|Bash(git * --no-verify)
-### Skipping git hooks|Bash(git * --no-verify *)
+### Skipping git hooks|Bash(git * --no-veri*)
 ### Skipping git hooks|Bash(git -c core.hooksPath*)
-### Skipping git hooks|Bash(git * core.hooksPath*)
+### Skipping git hooks|Bash(git -c core.hookspath*)
+### Skipping git hooks|Bash(git * -c core.hooksPath*)
+### Skipping git hooks|Bash(git * -c core.hookspath*)
 ### Skipping git hooks|Bash(git commit -n *)
 ### Skipping git hooks|Bash(git commit * -n)
 ### Skipping git hooks|Bash(git commit * -n *)
+### Skipping git hooks|Bash(git -C * commit -n *)
+### Skipping git hooks|Bash(git -C * commit * -n)
+### Skipping git hooks|Bash(git -C * commit * -n *)
 ### Secrets and credentials|Read(**/*.key)
+### Secrets and credentials|Read(**/appsettings.Production.json)
+### Secrets and credentials|Read(**/*.tfvars)
 ### Secrets and credentials|Read(**/*.tfstate)
+### Secrets and credentials|Read(**/*.tfstate.*)
+### Secrets and credentials|Read(~/.netrc)
+### Secrets and credentials|Read(~/.npmrc)
+### Secrets and credentials|Read(~/.git-credentials)
+### Secrets and credentials|Read(~/.config/gh/hosts.yml)
+### Secrets and credentials|Read(~/.kube/**)
+### Secrets and credentials|Read(~/.docker/config.json)
+### Secrets and credentials|Read(~/.gnupg/**)
 RULES
 dead_shape="$(awk '/^## The deny list/{flag=1} /^## The allow list/{flag=0} flag' "$BASELINE" | grep -nE '^Bash\(.*\*.*:\*\)' || true)"
 if [ "${#missing[@]}" -gt 0 ] || [ -n "$dead_shape" ]; then
