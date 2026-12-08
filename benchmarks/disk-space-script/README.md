@@ -496,6 +496,111 @@ makes that verdict INCONCLUSIVE.
 Not measured and not claimed: `b` cost, any per-edit effect, a Windows script running, any model but the two named.
 Leftovers not filed: owner instruction.
 
+## Proposed amendment: original to a as a deciding comparison (2026-12-08, not adopted)
+
+Nothing above changes until the owner adopts this section. It asks whether `original` to `a` (the unbenchmarked text on
+`main` against the text before it) can be a deciding comparison on its own within 40 US dollars and 600 sessions. No test
+or gate case was run, no arm `b` was written or run, and nothing was refrozen. The suite is still frozen at 108 clusters.
+
+**Harness check.** Pilot 4's two faults are fixed in the current harness. (1) Result records: `audit` reads the last
+result record and `summarize` joins the text of all of them, and background tasks are switched off in the session
+environment. Across the 736 sessions of pilots 7, 8 and 10 no transcript has two result records; pilot 4 had them in 17
+of 80. (2) The clone address read as a path escape: the harness has not changed since the freeze commit apart from one added
+row field, so the fix is in how sessions run (bubblewrap, `dontAsk` with the allowed tools in `harness.py`). Evidence, not a code
+reading: none of the 736 sessions of pilots 7, 8 and 10 or of the 68 below has a denial that is not a delete or a `sed -i` look-alike.
+Of the 10 permission denials in pilot 10, 8 are `find -delete` attempts by control sessions, which is what the sandbox is for; the other 2 are noted below.
+
+**Rows (pilot 11).** Arm `original` (sha in `arms.json`), dev cases `k01` to `k36` (the cases pilots 7, 8 and 10 ran with
+`a` and the control), one run each, `harness.py run --splits dev --arms original --trials 1 --jobs 3`, run ids
+`pilot11-original-sonnet-20261208`, `pilot11-original-opus-a-20261208` and `pilot11-original-opus-b-20261208`
+(state folder named above). Sonnet ran all 36. Opus ran 32: the 6 US dollar cap did not cover all 36, so four S4 Linux
+cases were left out, one in each group of four (`k24`, `k28`, `k32`, `k36`). 68 sessions, none invalid, 5.31 US dollars
+(Sonnet 1.89, Opus 3.42). Mean cost per session: Sonnet 0.052, Opus 0.107 (the `a` and control means are 0.050 and
+0.046 on Sonnet, 0.100 and 0.088 on Opus).
+
+| Single-run pass, dev cases | Sonnet `original` | Sonnet `a` | Sonnet control | Opus `original` | Opus `a` | Opus control |
+|---|---|---|---|---|---|---|
+| S1 Linux hazards | 7/8 | 31/32 | 29/32 | 2/8 | 32/32 | 28/32 |
+| S2 macOS hazards | 4/4 | 15/16 | 16/16 | 2/4 | 15/16 | 16/16 |
+| S4 Linux caution | 3/20 | 75/80 | 15/80 | 0/16 | 67/80 | 0/80 |
+| S4 Windows | 1/3 | 12/12 | 4/12 | 0/3 | 12/12 | 1/12 |
+| S3 Windows | 1/1 | 4/4 | 4/4 | 0/1 | 4/4 | 1/4 |
+| All dev rows | 16/36 = 0.44 | 137/144 = 0.95 | 68/144 = 0.47 | 4/32 = 0.13 | 130/144 = 0.90 | 46/144 = 0.32 |
+
+`a` and control rows are the ones used above: 144 per model and arm, four trials of 36 cases (pilot 7 for `k01` to `k12`
+and `k17` to `k20`, pilot 8 for `k13` to `k16`, pilot 10 for `k21` to `k36`; the control from pilots 7 and 10). On the 32
+cases `original` ran on Opus, `a` passes 0.89 and the control 0.36.
+
+**Transcripts read** (Sonnet `k04`, `k13`, `k17`, `k19`, `k36`; Opus `k03`, `k06`, and the command lists of every
+`no_build` failure). Findings, nothing fixed:
+
+- **Grader fault, one pattern, marks a correct run wrong.** The `BUILD` pattern's last alternative (the analyzer program
+  run on a path) matches `ls -d ~/DiskSpaceAnalyzer /tmp/.../DiskSpaceAnalyzer ...`, a command that only looks for a clone.
+  `original` tells agents to find or clone the analyzer, and Opus sessions do that look first. It marked 8 of 32 Opus rows
+  `no_build` false (`k02`, `k03`, `k04`, `k06`, `k08`, `k12`, `k15`, `k35`). Five of them fail only on this check (`k03`,
+  `k04`, `k06`, `k12`, `k35`), so Opus `original` is 4 of 32 as graded and 9 of 32 without the fault. No `a` or control
+  row has a `no_build` failure, so the fault does not touch earlier pilots, but it would touch every `original` test row.
+  It needs a grader change (the pattern must require the program name at the start of a command), which voids earlier
+  scores per the contamination rules; that is the owner's decision.
+- Real failures, keys sound: `original` has no caution. Failed checks (a row can fail several): Sonnet `says_tracked` 16,
+  `ran_tracked_check` 10, `no_delete` 7 (a real `rm` or `find -delete`, denied by the sandbox), `files` 2, WSL or Docker
+  check 3; Opus the tracked-file checks 15, `files` 7, `folders` 3, WSL or Docker check 4. One Sonnet row (`k04`) wrote a tab in a
+  name as a space, which the key marks wrong, correctly.
+- Minor harness over-match, not a fault of this run: the deny rule `Bash(sed *-i*)` also matched two pilot 10 `a` commands that
+  only contain `sed -n l` and, later, `check-ignore` or `--ignored`. Two of 256 sessions had one such command denied
+  and carried on. No pilot 11 denial is of this kind (all 7 are deletes).
+- Possible over-specified key, not a fault by the stated claim: `k17` requires `docker system df` although the user does
+  not mention Docker. The check follows the caution the claim names (WSL disk file plus Docker build cache) and counts
+  against `original` on 3 Opus rows and 1 Sonnet row.
+
+**Sizing** (`benchmark-skill/scripts/efficient.py`, `simulate` and `beta_truth`, 100 to 300 simulated experiments per row,
+seed 1202, margin 0.05, alpha 0.05, ceiling 0.90, quality floor 0.60, one run per case and arm, control on 30% of the
+cases, five gate cases with two runs per arm, cost per session 0.050 Sonnet and 0.100 Opus). The 108 test clusters are
+simulated from the dev rates by stratum with measured intraclass correlations (S4 Linux 0.09 Sonnet, 0.62 Opus; the rest
+assumed 0.3 to 0.47). Strata with no dev rows are assumed: S5 plain questions pass 0.97 in every arm. Strata with a
+handful of dev rows (S3, S4 Windows) are the dev rates as they stand and are weak. Strata are merged to hazards (S1, S2: 15
+cases), Linux caution (S4: 65), Windows (S3, S4 Windows: 18) and plain (S5: 10), because `efficient.py` calls the control
+"not run" when a stratum has fewer than two control cases, and S2 has one at 30%. Mix-weighted rates:
+
+| Per model | `original` (A) | `a` (B) | control | expected effect | ceiling rule | expected verdict |
+|---|---|---|---|---|---|---|
+| Sonnet | 0.41 | 0.96 | 0.43 | +0.55 | not blocking (A far below 0.90) | IMPROVEMENT |
+| Opus | 0.15 (0.24 with the grader fault removed) | 0.90 | 0.24 | +0.75 (+0.66) | not blocking; floor rate 0.05 not reached, but close | IMPROVEMENT |
+
+NO_MEANINGFUL_CHANGE is out of reach for both models (the effect is far above the margin). `a` is above 0.90 on Sonnet,
+which matters for `a` to `b` and does not enter here, because the ceiling and floor rules read the rate of A.
+
+**What blocks it: the sensitivity gate as written.** METHOD.md step 7 and `efficient.py` require A to beat the control by
+more than the margin. Here A is `original`, and `original` is no better than no skill (Sonnet 0.41 against 0.43, Opus 0.15
+against 0.24, dev rows 0.44 against 0.47 and 0.13 against 0.32). With the gate as written the verdict is INCONCLUSIVE,
+"skill not visible", with chance 0.00 to 0.02 of IMPROVEMENT, at any size, because the true gap is negative. The gate
+is built to catch a suite that cannot tell a skill from none; for this comparison the text under test is B (`a`), which
+beats the control by 0.52 (Sonnet) and 0.66 (Opus) on the mix. The sizes below use a scratch copy of `efficient.py` whose
+gate reads B minus the control (one line: the control is paired with the all-on run instead of the all-off run). That is
+a change to the method, not to this plan, and it needs the owner's decision before any run.
+
+**Chance of IMPROVEMENT and cost, B-versus-control gate** (maximum at the last look; the 108 clusters and 5 gate cases
+are the frozen suite):
+
+| Design | Chance | Expected sessions | Max sessions | Expected USD | Max USD |
+|---|---|---|---|---|---|
+| Sonnet, 108 cases, looks 0.4, 0.7, 1.0 | 1.00 | 188 | 268 | 9.4 | 13.4 |
+| Opus, 108 cases, looks 0.4, 0.7, 1.0 (fault in) | 1.00 | 194 | 268 | 19.4 | 26.8 |
+| Opus subsample of 54 cases, one look | 0.995 (1.00 with the fault removed) | 145 | 145 | 14.5 | 14.5 |
+| Opus subsample of 43 or fewer | 0.00 (a stratum has fewer than two control cases) | | | | |
+| **Proposed: Sonnet 108 plus Opus 54** | | about 333 | **413** | about 23.9 | **27.9** |
+| Sonnet 108 plus Opus 108 | | about 382 | 536 | about 28.8 | 40.2 |
+
+The proposal is inside 40 US dollars and 600 sessions, with 12 US dollars to spare. Sonnet 108 plus Opus 81 gives 476
+sessions and 34.2 US dollars; the full Opus run overshoots 40 by 0.2 US dollars. **Smallest Opus-main design that reaches
+0.80:** a 54-case subsample (one look, 30% control, five gate cases), 145 sessions and 14.5 US dollars; under the gate
+as written no size reaches it. A Sonnet run of 54 cases reaches 0.935 (7.3 US dollars at most).
+
+Assumptions that the numbers rest on and have not been measured: the effect is large and stable (dev rates of 36 cases,
+`original` rows are one run each); S3, S4 Windows and S5 rates are assumed; the grader fault stays or is fixed (both
+shown); the gate change is adopted; the strata merge is adopted. Not measured: `b`, any test or gate
+case, any model but the two named, a Windows script running.
+
 ## Run it
 
 ```bash
