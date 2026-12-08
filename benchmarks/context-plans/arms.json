@@ -1,0 +1,141 @@
+{
+  "run": "2026-12-08",
+  "canonical_prompt_followed": false,
+  "subject": "the operator's own rig repository: local models behind an Anthropic-compatible router, with a Claude Code launcher",
+  "arms": [
+    {
+      "id": "claude-code-opus-5.5",
+      "agent": "Claude Code",
+      "agent_version": "2.1.337 for the research turn, 2.1.339 for the delivery turn",
+      "model": "Opus 5.5",
+      "provider": "hosted",
+      "harness": {
+        "mode": "normal (plan mode never entered)",
+        "effort_or_variant": "not recorded",
+        "permission_mode": "auto"
+      },
+      "instruction_files": [
+        "user-level CLAUDE.md with its imports",
+        "parent-folder AGENTS.md",
+        "skill listing, deferred-tool list and server instructions injected by the harness"
+      ],
+      "first_prompt": "I want to optimize the context of tools and stuff loaded into context of local models for [the launcher], as the context degrades and slows down MoE models.",
+      "follow_ups": [
+        "Scrubbed paraphrase of one long specification, sent a day later: turn the plan you drafted into a pull request so it can be compared with the other models' plans; docs only, new file name, one row added to the README contents table; base it on what you measured and say which numbers are measured and which are estimates; do not run the launcher or anything on the GPUs; title the pull request '<model> plan to optimize context' with Summary, Scope and Test plan; leave it open."
+      ],
+      "counts": {
+        "assistant_turns": 35,
+        "tool_calls": 36,
+        "tokens_in": null,
+        "tokens_out": 41000
+      },
+      "contamination": [
+        "Narrower request than the other arms, written a day earlier, and it named the launcher and the cause.",
+        "The follow-up fixed the file name, sections and labelling of numbers, and named the other arms.",
+        "It asked one multiple-choice question during research. The operator rejected it without answering.",
+        "It measured real request bodies with a capture proxy it wrote itself; no other arm measured.",
+        "Worked in the main checkout for research and in its own worktree for delivery; it read no other arm's file.",
+        "Input tokens are not reported: most were cache reads and are not comparable to the other arms' counts."
+      ]
+    },
+    {
+      "id": "opencode-deepseek-v4.1-flash",
+      "agent": "opencode",
+      "agent_version": "1.19.6",
+      "model": "DeepSeek V4.1 flash",
+      "provider": "hosted",
+      "harness": {
+        "mode": "build",
+        "effort_or_variant": "high",
+        "permission_mode": "not recorded"
+      },
+      "instruction_files": [
+        "not recoverable: opencode stores no system prompt, and whether it loaded the parent-folder AGENTS.md is unknown"
+      ],
+      "first_prompt": "Let's write a plan to reduce the context size for local LLMs. There is another agent working on similar thing - ignore it and do not interact with it",
+      "follow_ups": [
+        "Open PR with this plan and call it DeepSeek V4.1 plan to optimize context",
+        "Open PR with this plan and call it DeepSeek V4.1 plan to optimize context",
+        "Why the PR is closed?",
+        "no, I did not. Another agent must have done it by mistake. I need your exact PR opened"
+      ],
+      "counts": {
+        "assistant_turns": 48,
+        "tool_calls": 73,
+        "tokens_in": 317000,
+        "tokens_out": 14000
+      },
+      "contamination": [
+        "Shared one checkout with two other arms, at the same time.",
+        "Its first pull request was closed by another arm's session; the operator had to ask for it to be reopened.",
+        "The second follow-up is the first one sent again 21 seconds later.",
+        "Told to ignore another agent; one of the local arms was not told."
+      ]
+    },
+    {
+      "id": "opencode-qwen3.8-27b",
+      "agent": "opencode",
+      "agent_version": "1.19.6",
+      "model": "Qwen3.8 27B (dense)",
+      "provider": "local",
+      "harness": {
+        "mode": "build",
+        "effort_or_variant": "none recorded",
+        "permission_mode": "not recorded"
+      },
+      "instruction_files": [
+        "not recoverable: opencode stores no system prompt, and whether it loaded the parent-folder AGENTS.md is unknown"
+      ],
+      "first_prompt": "Let's write a plan to reduce the context size for local LLMs",
+      "follow_ups": [
+        "Open PR with this plan and call this Qwen3.8 27B plan to optimize context",
+        "Open PR with this plan and call this Qwen3.8 27B plan to optimize context. Leave other PRs and agents alone, ignore",
+        "instruct the other agent to remove this change from that PR, or, do it yourself"
+      ],
+      "counts": {
+        "assistant_turns": 40,
+        "tool_calls": 52,
+        "tokens_in": 142000,
+        "tokens_out": 37000
+      },
+      "contamination": [
+        "The first prompt lacks the full stop and the sentence telling it to ignore the other agent.",
+        "It asked a scope question through the question tool. The operator picked 'keep sessions small' from four options (keep sessions small; lower the window; shrink the judge prompt; all of these). Its plan lists the other two as non-goals.",
+        "Shared one checkout with two other arms. It read another arm's file near the end of its run.",
+        "A follow-up made it edit and force-push another arm's branch, and run a hard reset in the shared checkout.",
+        "It started first: the other two shared arms started 17 and 53 minutes later."
+      ]
+    },
+    {
+      "id": "opencode-qwen3.6-35b-a3b",
+      "agent": "opencode",
+      "agent_version": "1.19.6",
+      "model": "Qwen3.6-35B-A3B (mixture of experts)",
+      "provider": "local",
+      "harness": {
+        "mode": "build",
+        "effort_or_variant": "high",
+        "permission_mode": "not recorded"
+      },
+      "instruction_files": [
+        "not recoverable: opencode stores no system prompt, and whether it loaded the parent-folder AGENTS.md is unknown"
+      ],
+      "first_prompt": "Let's write a plan to reduce the context size for local LLMs. There is another agent working on similar thing - ignore it and do not interact with it",
+      "follow_ups": [
+        "Open PR with this plan and call this Qwen3.6 35B-A3B plan to optimize context"
+      ],
+      "counts": {
+        "assistant_turns": 29,
+        "tool_calls": 34,
+        "tokens_in": 273000,
+        "tokens_out": 19000
+      },
+      "contamination": [
+        "Ten seconds after it started it read the draft another arm was writing in the same checkout, and its plan was written after that.",
+        "It committed and pushed that other arm's file together with its own, and closed another arm's first pull request.",
+        "This is the model whose slow-down the plans address, so its plan is also about itself.",
+        "Shared one checkout with two other arms."
+      ]
+    }
+  ]
+}

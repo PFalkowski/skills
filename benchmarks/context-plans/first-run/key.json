@@ -1,0 +1,8 @@
+{
+ "labels": {
+  "K": "claude-code-opus-5.5",
+  "L": "opencode-qwen3.6-35b-a3b",
+  "M": "opencode-qwen3.8-27b",
+  "N": "opencode-deepseek-v4.1-flash"
+ }
+}
