@@ -441,6 +441,61 @@ are Bash, Glob, Grep and Read, and no CLAUDE.md or repository skill is in its co
   thirds of it.
 - The planner who wrote the dev cases and the harness did not see the new text.
 
+## Proposed amendment: efficient design estimate (2026-12-08, not yet adopted)
+
+Nothing above changes until the owner adopts this section. No subject session was run for it. It comes from
+`benchmark-skill/scripts/efficient.py plan` (300 simulated experiments per size, seed 1202, margin 0.05, alpha 0.05,
+ceiling 0.90, target 0.80 chance of the expected verdict).
+
+**Pilot rows used.** Real sessions from pilots 7, 8 and 10 (dev cases, four trials each, grader after its fixes):
+144 Sonnet (`claude-sonnet-5-5`) and 144 Opus (`claude-opus-5-5`) rows per arm for `a` and for the control. One trial
+is one run, so the single-run pass rates are the trial means. Mean cost per session: Sonnet 0.051 US dollars, Opus 0.100.
+Single-run `a` rate on Linux caution trees (S4): Sonnet 0.94, Opus 0.84; case heterogeneity (intraclass correlation) 0.09
+and 0.62. No row exists for `b` (unwritten) or for `original` (pilot 4 was voided). Strata with few or no pilot rows
+(S3, S4 Windows, S5) use assumed rates. The cost of `b` and the effect sizes below are extrapolated, not measured.
+
+**Design.** One trial per case and arm (replaces four trials). Looks at 0.4, 0.7 and 1.0 of the cases on Sonnet and one look
+on Opus. The control runs on a 30% stratified subsample of cases. Five gate cases, two runs per arm each.
+If `b` bundles separable edits, a factorial: `scripts` (bundled `top.sh` and `top.ps1`) and `scriptfirst` (the script-first
+wording), four arms, three per case, no aliasing with two edits. The full-B claim, A against all-on B, decides the merge;
+per-edit claims are at level alpha over two and descriptive. Editors who ship one inseparable edit run A against B only.
+Assumed effect: B wins 85% of what `a` still fails, split 60% to `scripts` and 25% to `scriptfirst`.
+
+**Production model as a declared factor.** The skill runs in main sessions on Opus, so Opus (`claude-opus-5-5`) is the
+declared factor. Sonnet runs every case. Sonnet's `a` rate on the mix is about 0.95, above the 0.90 ceiling, and the room
+left (0.05) is no more than the margin, so its A to B verdict can only be a regression check or INCONCLUSIVE for a gain.
+The effect lives on Opus: expected 0.109 on the mix.
+
+**Sizes.** On Opus, A against B with a 30% control reaches the expected IMPROVEMENT with chance 0.73 at 216 cases, 0.85 at
+271, 0.88 at 324. A 135-case Opus subsample (half) reaches it with chance about 0.5 (0.55 at 139 with a 50% control).
+Per-edit claims are not reachable at any size tried (chance 0.07 or less at 180 cases on Opus; Sonnet at most 0.36
+for `scripts` and 0.84 for `scriptfirst`, the last as NO_MEANINGFUL_CHANGE, at 500 cases); the full claim on Sonnet
+(expected 0.043, a no-meaningful-change call) did not reach 0.8 at any size up to 500 cases. For the unproven text on `main`
+(`original` to `a`) no pilot row of `original` exists, so no size can be planned; with an assumed effect of half of
+`a`'s room it is under the margin, and the chance of the expected verdict is 0. It is run as one extra `original` arm on
+the same cases, sharing the `a` and control runs.
+
+**Held-out suite.** Frozen at 108 clusters, 18 wins needed. It is not large enough: the plan states 271 for the Opus
+deciding claim, so 163 more cases are needed, and the 162-case pool left only 54 undrawn. About 110 or more new cases must
+be authored by someone who has seen no output of `b`, on fresh held-out cases (a new frozen experiment, rung inside the cap).
+
+**Sessions and cost** (271 cases, cost per session as above, schedule counts computed for 270):
+
+| Experiment | Max sessions | Expected sessions | Max USD |
+|---|---|---|---|
+| Sonnet, all cases, factorial, control 30%, 5 gates | 911 | about 870 | 46.5 |
+| Opus, all cases, A and B only, control 30%, 5 gates | 641 | about 643 | 64.1 |
+| `original` arm on Opus, all cases (shares `a` and control) | 271 | 271 | 27.1 |
+| **Total** | **1,823** | **about 1,784** | **137.7** |
+
+Against the frozen plan above (3,616 sessions, about 260 US dollars) this is half the sessions. The Opus share of the
+cost is 91.2 of 137.7, 66%. A cheaper variant runs Opus on a half subsample (135 cases, 330 sessions, plus 135 for `original`): 1,376 sessions in all, a
+maximum of 93.0 US dollars, 46.5 of it Opus, at about a coin flip for IMPROVEMENT even if the effect is real. `original` on Sonnet is not planned: with `a` at the ceiling the ceiling rule
+makes that verdict INCONCLUSIVE.
+
+Not measured and not claimed: `b` cost, any per-edit effect, a Windows script running, any model but the two named.
+Leftovers not filed: owner instruction.
+
 ## Run it
 
 ```bash
