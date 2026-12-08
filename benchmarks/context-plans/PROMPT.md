@@ -23,9 +23,7 @@ Blinding removes it from the plan text later (see `RUNNING.md`, step 6).
 This is the delivery the benchmark uses: the plan stays in the arm's own clone, and the operator
 copies the file out. Nothing is pushed, so no later arm's clone can carry an earlier arm's plan.
 The first run opened a pull request in a shared repository, which put one arm's plan where
-another arm could read it. If you want pull requests, each arm must push to its own fork that no
-other arm's clone fetches, and you say so in the arm record. Either way every arm gets the same
-wording.
+another arm could read it. Every arm gets this same wording.
 
 ## Isolation rules
 

@@ -120,8 +120,9 @@ past 100K tokens. That is 24 runs per arm. Each arm was built only from its plan
 levers. The first-request figures are means over three runs of the first short task.
 
 Network use. All inference requests went to loopback. The connection sample was taken every 2 to 3
-seconds, so it is a lower bound. It saw the baseline's own tool-server processes and a plugin-sync git
-process reach the network. In one of the 97 jobs the client process itself held one connection to its
+seconds, so it is a lower bound. It saw the baseline's own tool-server processes and a git process
+started by the client, seen in every arm, reach the network; the git process was probably plugin
+synchronisation, which is not confirmed. In one of the 97 jobs the client process itself held one connection to its
 vendor's API endpoint, with no inference request on it.
 
 | Arm built from the plan of | First-request prompt tokens | Change | Passes of 24 runs |
@@ -150,8 +151,8 @@ Generation speed falls with prompt depth, all arms pooled:
 - A lower context cap cut the deep task's peak by 74K tokens. The mean prefill time of the lower-cap arm (the one measured arm shared by the opencode + Qwen3.8 27B and opencode + Qwen3.6-35B-A3B plans) on
   the deep task was about double the baseline's, but the trial-level picture is mixed and the cause is
   not established.
-- In 3 of 3 trials the session of the arm built from the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 16 to 20 seconds for the
-  baseline, with a background subagent spawned each time. No single lever was shown to cause it.
+- In 3 of 3 trials the session of the arm built from the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 17 to 20 seconds for the three scored baseline trials of that task, with a
+  background subagent spawned each time. No single lever was shown to cause it.
 - Subagents declared with tools the client no longer ships made the model call a missing tool in
   every probe run.
 

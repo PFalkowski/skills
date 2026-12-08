@@ -6,10 +6,13 @@
 PLANS and FACTS each hold one `<arm id>.md` per arm. `replace.json` is a list of
 [find, replacement] pairs: every string that identifies an author (the model or tool where a
 plan names itself, a title that carries the author's name, a list of the other plans). The pairs
-are applied to every plan, fact sheet and wording in one pass, the longest string first, so that
-one pair cannot eat another and a replacement is never replaced again. A pair that matches nothing
-is refused, and named by its number (counting from 1), never by its text. Nothing else in a plan
-is changed.
+are applied to every plan, fact sheet and wording, the longest find string first, each only to text
+that no earlier pair has replaced, so that a short string cannot cut into a longer one and a
+replacement is never replaced again. Then every judge-visible plan, fact sheet and wording is
+checked: the run is refused if any find string or any arm id is still in one. A pair that matches
+nothing or that survives is refused and named by its number (counting from 1), never by its text.
+Not detected: a fragment of an author string that is not itself a find string, so list the whole
+string. Nothing else in a plan is changed.
 
 Each arm gets a letter from K upward, drawn with `seed`. Every judge folder holds RUBRIC.md,
 BRIEF.md, plan-<letter>.md and facts-<letter>.md. The judges read in rotated order, so no plan
@@ -19,8 +22,8 @@ until every judge file is written.
 """
 import argparse
 import json
+import os
 import random
-import re
 import string
 import sys
 from pathlib import Path
@@ -63,16 +66,22 @@ def check_pairs(pairs):
 
 def scrub(text, pairs):
     counts = [0] * len(pairs)
-    if not pairs:
-        return text, counts
-    index = {find: i for i, (find, _) in enumerate(pairs)}
-    pattern = re.compile("|".join(re.escape(find) for find in sorted(index, key=len, reverse=True)))
-
-    def swap(match):
-        counts[index[match.group()]] += 1
-        return pairs[index[match.group()]][1]
-
-    return pattern.sub(swap, text), counts
+    parts = [(text, False)]
+    for i in sorted(range(len(pairs)), key=lambda i: -len(pairs[i][0])):
+        find, replacement = pairs[i]
+        found = []
+        for chunk, done in parts:
+            if done:
+                found.append((chunk, True))
+                continue
+            pieces = chunk.split(find)
+            counts[i] += len(pieces) - 1
+            for k, piece in enumerate(pieces):
+                if k:
+                    found.append((replacement, True))
+                found.append((piece, False))
+        parts = found
+    return "".join(chunk for chunk, _ in parts), counts
 
 
 def wordings(arms, labels):
@@ -106,6 +115,9 @@ def read_each(folder, arm_ids, kind):
 def blind(arms, plans, facts, pairs, seed, judges, out, rubric, brief):
     check_pairs(pairs)
     arm_ids = [arm["id"] for arm in arms]
+    repeated = sorted({i for i in arm_ids if arm_ids.count(i) > 1})
+    if repeated:
+        raise ValueError(f"arm id {repeated[0]!r} is used by more than one arm")
     labels = assign(arm_ids, seed)
     reading = orders(labels, judges)
     wording, found = scrub(wordings(arms, labels), pairs)
@@ -119,9 +131,14 @@ def blind(arms, plans, facts, pairs, seed, judges, out, rubric, brief):
             clean[(kind, label)] = text
             counts[f"{kind}-{label}"] = dict(enumerate(found, 1))
             totals = [a + b for a, b in zip(totals, found)]
-            leaked = [i for i in arm_ids if i in text]
-            if leaked:
-                raise ValueError(f"{kind} of plan {label} still contains arm id {leaked[0]!r}: add it to the replacements")
+    visible = {"wording": wording, **{f"{kind} of plan {label}": text for (kind, label), text in clean.items()}}
+    for name, text in visible.items():
+        leaked = [i for i in arm_ids if i in text]
+        if leaked:
+            raise ValueError(f"{name} still contains arm id {leaked[0]!r}: add it to the replacements")
+        left = [str(number) for number, (find, _) in enumerate(pairs, 1) if find in text]
+        if left:
+            raise ValueError(f"the find string of replacement pair {', '.join(left)} is still in {name} after replacing: fix the pair")
     unmatched = [str(number) for number, total in enumerate(totals, 1) if total == 0]
     if unmatched:
         raise ValueError(f"replacement pair {', '.join(unmatched)} matches nothing once the longer pairs have run: fix or remove it")
@@ -163,8 +180,8 @@ def main(argv=None):
         print(f"blind refused: {key} exists or is inside {out}; the key is never overwritten and stays outside the judges' folders", file=sys.stderr)
         return 2
     holder = next(path for path in (key.parent, *key.parent.parents) if path.exists())
-    if not holder.is_dir():
-        print(f"blind refused: {holder} is a file, so the key cannot be written under it", file=sys.stderr)
+    if not holder.is_dir() or not os.access(holder, os.W_OK | os.X_OK):
+        print(f"blind refused: {holder} is not a folder the key can be written under", file=sys.stderr)
         return 2
     try:
         arms = json.loads(Path(args.arms).read_text(encoding="utf-8"))["arms"]

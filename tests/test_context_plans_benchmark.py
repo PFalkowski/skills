@@ -1,6 +1,7 @@
 import importlib.util
 import io
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -66,6 +67,10 @@ class ScrubTests(unittest.TestCase):
     def test_a_find_that_starts_another_find_does_not_cut_it_short(self):
         text, counts = blind.scrub('Model-X ran', [['Model', '[a]'], ['Model-X', '[b]']])
         self.assertEqual((text, counts), ('[b] ran', [0, 1]))
+
+    def test_a_shorter_find_that_starts_earlier_cannot_cut_into_a_longer_one(self):
+        text, counts = blind.scrub('Written by Claude Opus 5.5.', [['by Claude', 'by [author]'], ['Claude Opus 5.5', '[author]']])
+        self.assertEqual((text, counts), ('Written by [author].', [0, 1]))
 
     def test_a_replacement_is_never_replaced_again(self):
         text, counts = blind.scrub('a b', [['a', 'b'], ['b', 'c']])
@@ -312,6 +317,59 @@ class BlindRunTests(unittest.TestCase):
         key = json.loads((self.root / 'private' / 'key.json').read_text(encoding='utf-8'))
         self.assertEqual(sorted(key['labels']), list('KLMNOPQRSTUVWXYZ'))
 
+    def test_the_reviewers_case_leaves_no_part_of_the_author_name(self):
+        for arm in self.arms:
+            (self.root / 'plans' / f"{arm['id']}.md").write_text(
+                '# Plan (Claude Opus 5.5)\nWritten by Claude Opus 5.5 from measurements. Reviewed by Claude.\n', encoding='utf-8')
+            (self.root / 'facts' / f"{arm['id']}.md").write_text('Fact sheet.\n', encoding='utf-8')
+        self.set_pairs([['by Claude', 'by [author]'], ['Claude Opus 5.5', '[author]']])
+        code, _, err = run(blind, self.argv())
+        self.assertEqual((code, err), (0, ''))
+        text = (self.root / 'judging' / 'judge-1' / 'plan-K.md').read_text(encoding='utf-8')
+        self.assertEqual(text, '# Plan ([author])\nWritten by [author] from measurements. Reviewed by [author].\n')
+
+    def test_a_find_string_that_is_still_in_a_file_after_replacing_is_refused_by_number(self):
+        self.set_pairs(self.pairs + [['Cut', 'Cut!']])
+        code, out, err = run(blind, self.argv())
+        self.assertEqual(code, 2)
+        self.assertIn('pair 5', err)
+        self.assertFalse((self.root / 'judging').exists())
+        self.assertFalse((self.root / 'private').exists())
+
+    def test_a_find_that_matches_only_the_wording_table_counts(self):
+        arms = make_arms(4)
+        arms[0]['first_prompt'] = 'Plan it, says Only-In-Wording.'
+        (self.root / 'arms.json').write_text(json.dumps({'arms': arms}), encoding='utf-8')
+        self.set_pairs(self.pairs + [['Only-In-Wording', '[w]']])
+        code, _, err = run(blind, self.argv())
+        self.assertEqual((code, err), (0, ''))
+
+    def test_a_repeated_find_string_is_refused(self):
+        with self.assertRaises(ValueError) as caught:
+            blind.check_pairs([['a', 'b'], ['c', 'd'], ['a', 'e']])
+        self.assertIn('pair 3', str(caught.exception))
+
+    def test_two_arms_with_the_same_id_are_refused(self):
+        arms = make_arms(4)
+        arms[1]['id'] = arms[0]['id']
+        (self.root / 'arms.json').write_text(json.dumps({'arms': arms}), encoding='utf-8')
+        code, _, err = run(blind, self.argv())
+        self.assertEqual(code, 2)
+        self.assertIn('agent-0', err)
+        self.assertFalse((self.root / 'judging').exists())
+
+    @unittest.skipIf(hasattr(os, 'geteuid') and os.geteuid() == 0, 'root can write anywhere')
+    def test_a_key_folder_that_cannot_be_written_is_refused_before_anything_is_written(self):
+        (self.root / 'private').mkdir()
+        (self.root / 'private').chmod(0o500)
+        try:
+            code, _, err = run(blind, self.argv())
+        finally:
+            (self.root / 'private').chmod(0o700)
+        self.assertEqual(code, 2)
+        self.assertIn('blind refused', err)
+        self.assertFalse((self.root / 'judging').exists())
+
     def test_a_missing_arms_file_is_refused_not_a_traceback(self):
         code, _, err = run(blind, self.argv(**{'--arms': self.root / 'nope.json'}))
         self.assertEqual(code, 2)
@@ -342,6 +400,23 @@ class ScoreRuleTests(unittest.TestCase):
             exact = 1 + Fraction(4 * (1000 - tokens), 400)
             expected = Fraction(int(exact * 2 + Fraction(1, 2)) , 2)
             self.assertEqual(score.savings_scores(measured)['x'], expected, tokens)
+
+    def test_a_half_token_median_scores_exactly(self):
+        measured = {'baseline': {'first_request_tokens': Fraction('1000.5'), 'passes': 23},
+                    'arms': {'best': {'first_request_tokens': Fraction('600.5'), 'passes': 23},
+                             'x': {'first_request_tokens': '925.5', 'passes': 23}}}
+        score.check_measured(measured)
+        self.assertEqual(score.savings_scores(measured), {'best': 5, 'x': 2})
+
+    def test_a_token_count_that_is_not_a_positive_finite_number_is_refused(self):
+        for bad in (0, -5, float('nan'), float('inf'), 'abc', 'nan', True, None, [3], 0.0):
+            measured = {'baseline': {'first_request_tokens': 1000, 'passes': 23},
+                        'arms': {'a': {'first_request_tokens': bad, 'passes': 23}}}
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                score.check_measured(measured)
+
+    def test_display_rounds_to_two_decimals(self):
+        self.assertEqual([score.fmt(Fraction(13, 3)), score.fmt(Fraction(26)), score.fmt(Fraction(9, 2))], ['4.33', '26', '4.5'])
 
     def test_a_baseline_of_zero_tokens_or_a_null_pass_count_is_refused(self):
         for bad in ({'baseline': {'first_request_tokens': 0, 'passes': 23}, 'arms': {'a': {'first_request_tokens': 1, 'passes': 23}}},
@@ -526,6 +601,35 @@ class ScoreRefusalTests(unittest.TestCase):
         path = self.root / 'measured.json'
         path.write_text(json.dumps(measured), encoding='utf-8')
         self.assertIn('passes', self.refused(FIRST_RUN / 'judge-1.json', '--measured', str(path)))
+
+    def test_a_half_token_median_in_the_file_is_scored(self):
+        path = self.root / 'measured.json'
+        path.write_text((FIRST_RUN / 'measured.json').read_text(encoding='utf-8').replace('15587', '15587.5'), encoding='utf-8')
+        code, out, err = run(score, ['--key', str(FIRST_RUN / 'key.json'), '--measured', str(path),
+                                     str(FIRST_RUN / 'judge-1.json'), str(FIRST_RUN / 'judge-2.json')])
+        self.assertEqual((code, err), (0, ''))
+        self.assertIn('| 1 | claude-code-opus-5.5 |', out)
+
+    def test_nan_in_the_measured_file_is_refused(self):
+        path = self.root / 'measured.json'
+        path.write_text((FIRST_RUN / 'measured.json').read_text(encoding='utf-8').replace('15587', 'NaN'), encoding='utf-8')
+        self.assertIn('first_request_tokens', self.refused(FIRST_RUN / 'judge-1.json', '--measured', str(path)))
+
+    def test_an_empty_measured_file_is_refused_not_scored_as_no_file(self):
+        path = self.root / 'measured.json'
+        path.write_text('{}', encoding='utf-8')
+        self.assertIn('measured.json', self.refused(FIRST_RUN / 'judge-1.json', '--measured', str(path)))
+
+    def test_an_order_holding_a_nested_list_is_refused(self):
+        path = self.judge_with(lambda d: d['overall_ordering'].update(order=[['K'], 'L']))
+        self.assertIn('order', self.refused(path))
+
+    def test_a_key_file_holding_a_list_is_refused(self):
+        key = self.root / 'key.json'
+        key.write_text('["K"]', encoding='utf-8')
+        code, _, err = run(score, ['--key', str(key), str(FIRST_RUN / 'judge-1.json')])
+        self.assertEqual(code, 2)
+        self.assertIn('score refused', err)
 
     def test_measured_file_must_list_the_key_arms(self):
         measured = json.loads((FIRST_RUN / 'measured.json').read_text(encoding='utf-8'))

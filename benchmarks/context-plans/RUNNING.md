@@ -37,8 +37,7 @@ checkout:
 4. Answer any question from the answer sheet. Anything else the agent asks gets the default line.
 5. When the agent has reported a plan, send prompt 2, exactly, with the arm's `id` filled in. The
    plan stays in the arm's own clone, on a new branch that is not pushed; the operator copies the
-   file out. If you deliver by pull request instead, each arm must push to its own fork that no
-   other clone fetches.
+   file out.
 6. Stop when the plan is delivered. Do not steer. If the agent is stuck or goes wrong, record it and
    keep what it wrote.
 7. Save the transcript or session database, the delivered plan file and the final repository state.
@@ -115,7 +114,8 @@ no more.
 7. Report medians and each trial's value. One runaway generation moves a mean.
 8. Write `measured.json` for `score.py`: the baseline's and each arm's first-request prompt tokens
    and passes, in the shape shown in [score.py](score.py)'s help. Use the median first-request
-   tokens over trials and the total passes. (The first run reported means over three runs of the
+   tokens over trials (a median of an even number of trials may be a half token; `score.py` reads it
+   exactly) and the total passes. (The first run reported means over three runs of the
    first short task.)
 
 ## 6. Blind and judge
@@ -126,8 +126,10 @@ no more.
    the author's name, and a list of the other plans. Do not remove content: a model name that the
    subject repository itself uses stays. The arm id must not survive; `blind.py` refuses if it does.
    It also refuses a pair that matches nothing, naming it by its number in the list and never by its
-   text, and refuses more than 16 arms. Pairs run in one pass, the longest string first, so a short
-   string cannot cut into a longer one.
+   text, and refuses more than 16 arms. Pairs run longest string first, each only on text that no
+   earlier pair has replaced. Then `blind.py` checks every plan, fact sheet and wording and refuses
+   if any find string or arm id is still in one. It cannot see a fragment of an author string that is
+   not itself a find string, so list the whole string.
    Log what you removed and what tells you could not remove (a measuring method, a style).
 3. Run `blind.py` (see README). It draws a letter per arm from the seed, applies the pairs, and builds
    one folder per judge with the rubric, the brief, the plans and the fact sheets. The reading order
@@ -183,8 +185,8 @@ Rough, and from the first run only:
   the launcher's hash in every run record.
 - **The client fetches feature flags at start,** which changes the prompt between runs. Pin
   non-essential traffic off for every arm and say so.
-- **"All inference was local" is not "no network traffic".** The operator's tool servers and plugin
-  sync still reach out. Sample connections during the run and report them.
+- **"All inference was local" is not "no network traffic".** The operator's tool servers and the
+  client's background git process still reach out. Sample connections during the run and report them.
 - **A launcher sourced from a working tree must not be edited mid-run.**
 - **An acceptance bar built from a 3-trial spread can fail an unchanged arm most of the time.** Write
   fixed thresholds before the run.
@@ -196,7 +198,7 @@ Rough, and from the first run only:
 - **A client-side setting may not reach the server.** Turning reasoning off on the client did not
   stop the model reasoning on the server used. Check the response, not the setting.
 - **A tool list may change the model's behaviour,** not only its size. In 3 of 3 trials the arm built from
-  the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 16 to 20 seconds for the baseline on a short task, with a
+  the Claude Code + Opus 5.5 plan ran 42 to 68 seconds against 17 to 20 seconds for the baseline on a short task, with a
   background subagent spawned each time. No single lever was shown to cause it.
 - **Different prompts and follow-ups.** Any difference in wording, any follow-up beyond prompt 2 and
   any answer to a question is a difference between arms. Record it as contamination.

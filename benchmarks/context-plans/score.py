@@ -4,7 +4,8 @@
 
 KEY.json is the file blind.py wrote: it maps each plan letter to an arm id. Each JUDGE.json is
 a judge's output in the shape judge-prompt.md describes; only the scores and the overall order
-are read. measured.json holds the baseline's and each arm's first-request prompt tokens and passes:
+are read. measured.json holds the baseline's and each arm's first-request prompt tokens (a median may be a
+half token: any positive number is read exactly as written) and passes:
 
     {"baseline": {"first_request_tokens": 15587, "passes": 23},
      "arms": {"<arm id>": {"first_request_tokens": 10627, "passes": 24}}}
@@ -43,20 +44,34 @@ def nearest_half(value):
     return Fraction(math.floor(Fraction(value) * 2 + Fraction(1, 2)), 2)
 
 
+def exact(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float, str, Fraction)):
+        raise ValueError(f"{value!r} is not a number")
+    try:
+        return Fraction(value)
+    except (ValueError, OverflowError):
+        raise ValueError(f"{value!r} is not a finite number")
+
+
 def check_measured(measured):
     try:
         entries = [measured["baseline"], *measured["arms"].values()]
         for entry in entries:
-            for field, lowest in (("first_request_tokens", 1), ("passes", 0)):
-                if type(entry[field]) is not int or entry[field] < lowest:
-                    raise ValueError(f"measured.json: {field} is {entry[field]!r}, not a whole number of at least {lowest}")
+            try:
+                positive = exact(entry["first_request_tokens"]) > 0
+            except ValueError as error:
+                raise ValueError(f"measured.json: first_request_tokens: {error}")
+            if not positive:
+                raise ValueError(f"measured.json: first_request_tokens is {entry['first_request_tokens']!r}, not above 0")
+            if type(entry["passes"]) is not int or entry["passes"] < 0:
+                raise ValueError(f"measured.json: passes is {entry['passes']!r}, not a whole number of at least 0")
     except (KeyError, TypeError, AttributeError) as error:
         raise ValueError(f"measured.json lacks or misshapes {error}")
 
 
 def savings_scores(measured):
-    baseline = measured["baseline"]["first_request_tokens"]
-    saving = {arm: baseline - m["first_request_tokens"] for arm, m in measured["arms"].items()}
+    baseline = exact(measured["baseline"]["first_request_tokens"])
+    saving = {arm: baseline - exact(m["first_request_tokens"]) for arm, m in measured["arms"].items()}
     best = max(saving.values())
     if best <= 0:
         return {arm: Fraction(1) for arm in saving}
@@ -85,7 +100,7 @@ def read_judge(path, letters):
         order = data["overall_ordering"]["order"]
     except (KeyError, TypeError):
         order = []
-    if not isinstance(order, list) or any(letter not in letters for letter in order):
+    if not isinstance(order, list) or any(not isinstance(letter, str) or letter not in letters for letter in order):
         raise ValueError(f"{path}: overall_ordering.order must list letters of the key, got {order!r}")
     return scores, order
 
@@ -103,7 +118,7 @@ def score(labels, judge_files, measured=None):
     judged = {arm: {f: [scores[letter][f] for scores, _ in judges] for f in FIELDS} for letter, arm in labels.items()}
     rows = {arm: {f: mean(v) for f, v in values.items()} for arm, values in judged.items()}
     summed = list(JUDGED)
-    if measured:
+    if measured is not None:
         check_measured(measured)
         if set(measured["arms"]) != set(rows):
             raise ValueError("measured.json must list exactly the arms of the key")
@@ -148,8 +163,11 @@ def main(argv=None):
     ap.add_argument("judges", nargs="+", help="the judges' JSON files")
     args = ap.parse_args(argv)
     try:
-        labels = json.loads(Path(args.key).read_text(encoding="utf-8"))["labels"]
-        measured = json.loads(Path(args.measured).read_text(encoding="utf-8")) if args.measured else None
+        key = json.loads(Path(args.key).read_text(encoding="utf-8"))
+        labels = key.get("labels") if isinstance(key, dict) else None
+        if not isinstance(labels, dict) or not labels:
+            raise ValueError(f"{args.key} must hold an object with a non-empty 'labels' object")
+        measured = json.loads(Path(args.measured).read_text(encoding="utf-8"), parse_float=Fraction) if args.measured else None
         rows, summed, judged, judges = score(labels, args.judges, measured)
     except (ValueError, KeyError, OSError) as error:
         print(f"score refused: {error}", file=sys.stderr)
