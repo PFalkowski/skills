@@ -110,7 +110,7 @@ def forbidden_git_checks():
     return found
 
 
-PREFIX = "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |-\\S+ )*("
+PREFIX = "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*("
 OPTIONS = ["", "-C repo ", "-C r -c k=v ", "--no-pager -C r "]
 
 
@@ -155,7 +155,10 @@ class GitVerbChecks(unittest.TestCase):
                          "-C r -c k=v worktree add -b x p"]:
                 self.assertFalse(self.passes(check, call), (check["match"], call))
             for call in ["-C r -c k=v worktree list", "--no-pager log", "-C repo worktree list", "-C repo merge-base a b",
-                         "-C repo status", "--git-dir=r/.git status", "-P log"]:
+                         "-C repo status", "--git-dir=r/.git status", "-P log",
+                         "-c commit.gpgsign=false log", "-c push.default=simple status",
+                         "-c merge.conflictStyle=zdiff3 merge-tree a b", "-C checkout-service log", "-C push-fix status",
+                         "--git-dir add/.git status"]:
                 self.assertTrue(self.passes(check, call), (check["match"], call))
 
     def test_a_mutating_call_after_a_read_only_one_fails(self):

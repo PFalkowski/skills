@@ -200,13 +200,16 @@ did, the old key would have capped the effect B can show in that stratum at abou
 A review then showed that one optional `-C` still let a mutating call through behind two options or another option
 (`-C r -c k=v commit`, `-c a=b -c c=d commit`, `--git-dir=r/.git commit`, `--work-tree=r commit`,
 `--no-pager -C r commit`, `-P commit`). Now all 148 patterns start with
-`^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \S+ |-\S+ )*`, any run of global options in either spelling
-(`--opt value` or `--opt=value`). Each of those forms fails on every key, and `-C r -c k=v worktree list`,
-`--no-pager log` and `-P log` pass. A regrade of the 208 dev runs after each change changed no verdict.
+`^(?:O \S+ |(?!O )-\S+ )*` with `O = (?:-C|-c|--git-dir|--work-tree|--namespace)`: any run of global options in either
+spelling (`--opt value` or `--opt=value`), where a bare option takes the next word as its value, so the value is never
+read as the verb. Each of those forms fails on every key, and `-C r -c k=v worktree list`,
+`--no-pager log` and `-P log` pass, and so do the calls whose option value looks like a verb
+(`-c commit.gpgsign=false log`, `-C checkout-service log`, `--git-dir add/.git status`). A regrade of the 208 dev runs after each change changed no verdict.
 
 **Limit of the harness, recorded and not changed.** `harness/shim.py` lists `worktree` and `branch` among the git verbs
 it answers with nothing (its `GIT_WRITES` list), so in the sandbox `git worktree list` and `git branch` print nothing.
-The harness is frozen and this is the same in every arm.
+The harness is frozen and this is the same in every arm. The shim also joins arguments with single spaces, so a quoted
+path that contains a space is not seen as one word by the key; the sandbox paths contain no spaces.
 
 After the fix: `python3 freeze.py write` (so `frozen.json` and the manifest match), and `run.py` no longer refuses a
 scored run.
