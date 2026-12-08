@@ -1009,36 +1009,64 @@ console.log('\nGREEN keeps the RED test — the script judges the changes since 
   const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: keeps({ changes: ['M\tt.js'] }, {}, inPlaceWs) })
   await t('in place too, a GREEN that changes the RED test fails the slice', () => broken(place, 'M\tt.js'))
 
+  for (const [how, testPath, ws = WORKSPACE] of [
+    ['under the main checkout', `${WORKSPACE.mainPath}/tests/a.test.js`],
+    ['in Git Bash form', '/c/repo/tests/a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['on another drive', 'D:\\repo\\tests\\a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['above the worktree', '../tests/a.test.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'M\ttests/a.test.js'] }, { testPath }, ws)
+    await t(`a RED test path ${how}, outside the run worktree, fails the slice and names both paths`,
+      () => broken(r, testPath) && r.slices[0].skipped.includes(ws.path))
+  }
+
   const MODEL = { testPath: 'specs/Lease.tla', testCommand: 'tlc -config specs/Lease.cfg specs/Lease.tla' }
   const CHECKS = ['INVARIANT AtMostOneHolder']
-  const ACTIONS = ['diff --git a/specs/Lease.tla b/specs/Lease.tla', '--- a/specs/Lease.tla', '+++ b/specs/Lease.tla', '@@ -8 +8 @@',
-    '-Take(w) == pc[w] = "checked" /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"]',
-    '+Take(w) == pc[w] = "checked" /\\ owner = NoOne /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"] \\* src/lease.js:12']
+  const INV = 'AtMostOneHolder == Cardinality({w \\in Workers : pc[w] = "holding"}) <= 1'
+  const LEASE = ['---- MODULE Lease ----', 'EXTENDS FiniteSets', 'CONSTANTS Workers, NoOne', 'VARIABLES owner, pc', '',
+    'Take(w) == pc[w] = "checked" /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"]', '', INV, '====']
+  // What git diff -U99999 prints for a changed file, seen with git 2.56.1: the whole file in one hunk.
+  const whole = (path, body) => [`diff --git a/${path} b/${path}`, 'index 6ad4eee..a9f6189 100644', `--- a/${path}`, `+++ b/${path}`,
+    `@@ -1,${body.filter(l => l[0] !== '+').length} +1,${body.filter(l => l[0] !== '-').length} @@`, ...body]
+  const lease = (i, ...edit) => whole('specs/Lease.tla', [...LEASE.slice(0, i).map(l => ' ' + l), ...edit, ...LEASE.slice(i + 1).map(l => ' ' + l)])
+  const ACTIONS = lease(5, '-' + LEASE[5], '+Take(w) == pc[w] = "checked" /\\ owner = NoOne /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"] \\* src/lease.js:12')
   const model = (modelDiff, guard = {}, red = MODEL) =>
     run({ changes: ['M\tsrc/lease.js', 'M\t' + red.testPath], modelDiff, modelChecks: CHECKS, ...guard }, red)
   const modelRun = await model(ACTIONS)
   const mp = promptFor(modelRun, 'guard:s1:green')
-  await t('for a model, the green guard lists the model changes line by line',
-    () => mp.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff -U0 --no-renames ${RED_HEAD} -- '*.tla' '*.cfg'\``))
+  await t('for a model, the green guard lists each changed model file whole',
+    () => mp.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff -U99999 --no-renames ${RED_HEAD} -- '*.tla' '*.cfg'\``))
   await t('...and the lines of the RED configs that name invariants and properties',
     () => mp.includes(`git -C ${WORKSPACE.path} grep -h -E 'INVARIANT|PROPERT' ${RED_HEAD} -- '*.cfg'\``))
-  await t('for a test that is not a model, the green guard is not asked for model lines', () => !p.includes('-U0'))
+  await t('for a test that is not a model, the green guard is not asked for model lines', () => !p.includes("'*.tla'"))
   await t('a GREEN that rewrites the actions in the RED model passes, as v2 rule 4 says', () => kept(modelRun))
-  await t('...and so does one that edits the RED config outside the line naming the invariant',
-    async () => kept(await model(['--- a/specs/Lease.cfg', '+++ b/specs/Lease.cfg', '@@ -2 +2 @@', '-  Workers = {w1, w2}', '+  Workers = {w1, w2, w3}'],
+  for (const [what, added] of [['a definition', '+Spare == TRUE'], ['a blank line', '+']]) {
+    await t(`...and so does one that adds ${what} right below the invariant`, async () => kept(await model(lease(7, ' ' + INV, added))))
+  }
+  await t('...and so does one whose guard reports blank context lines without their leading space',
+    async () => kept(await model(ACTIONS.map(l => l === ' ' ? '' : l))))
+  await t('...and so does one that also edits the RED config outside the line naming the invariant',
+    async () => kept(await model([...ACTIONS, ...whole('specs/Lease.cfg', [' CONSTANTS', '-  Workers = {w1, w2}', '+  Workers = {w1, w2, w3}', ' INVARIANT AtMostOneHolder'])],
       {}, { ...MODEL, testPath: 'specs/Lease.cfg' })))
-  for (const [what, removed, checks = CHECKS] of [
-    ['the invariant definition', '-AtMostOneHolder == Cardinality({w \\in Workers : pc[w] = "holding"}) <= 1'],
-    ['the config line that names the invariant', '-INVARIANT AtMostOneHolder'],
-    ['a property definition', '-EventuallyFree(x) == <>(owner = NoOne)', ['PROPERTY EventuallyFree']],
-    ['one of two invariants named on one line', '-TypeOK == owner \\in Workers \\cup {NoOne}', ['INVARIANTS TypeOK, AtMostOneHolder']]]) {
-    const r = await model([...ACTIONS, '@@ -14 +14 @@', removed, '+' + removed.slice(1).replace(/==.*/, '== TRUE')], { modelChecks: checks })
-    await t(`a GREEN that changes ${what} in the RED model fails the slice`, () => broken(r, removed.slice(1)))
+  for (const [what, diff, gone, checks = CHECKS] of [
+    ['the invariant definition', lease(7, '-' + INV, '+AtMostOneHolder == TRUE'), INV],
+    ['the invariant by adding an indented line below its unchanged first line', lease(7, ' ' + INV, '+  \\/ TRUE'), INV],
+    ['the invariant by adding a line at column 0 below its unchanged first line', lease(7, ' ' + INV, '+\\/ TRUE'), INV],
+    ['the config line that names the invariant', whole('specs/Lease.cfg', [' INIT Init', '-INVARIANT AtMostOneHolder', '+INVARIANT TypeOK']), 'INVARIANT AtMostOneHolder'],
+    ['a property definition', lease(7, '-EventuallyFree(x) == <>(owner = NoOne)', '+EventuallyFree(x) == TRUE'), 'EventuallyFree(x) ==', ['PROPERTY EventuallyFree']],
+    ['one of two invariants named on one line', lease(7, '-TypeOK == owner \\in Workers \\cup {NoOne}', '+TypeOK == TRUE'), 'TypeOK == owner', ['INVARIANTS TypeOK, AtMostOneHolder']]]) {
+    const r = await model([...ACTIONS, ...diff], { modelChecks: checks })
+    await t(`a GREEN that changes ${what} in the RED model fails the slice`, () => broken(r, gone))
   }
   await t('a GREEN that deletes the RED model fails the slice',
     async () => broken(await run({ changes: ['D\tspecs/Lease.tla'], modelDiff: [], modelChecks: CHECKS }, MODEL), 'D\tspecs/Lease.tla'))
   for (const [what, gap] of [['the model lines', { modelDiff: undefined }], ['the config lines', { modelChecks: undefined }]]) {
     await t(`a guard that does not report ${what} fails a model slice and says so`, async () => broken(await model(ACTIONS, gap), 'with the model lines'))
+  }
+  for (const [what, diff] of [
+    ['without context, so it shows only the added line', ['diff --git a/specs/Lease.tla b/specs/Lease.tla', '--- a/specs/Lease.tla', '+++ b/specs/Lease.tla',
+      `@@ -8,0 +9 @@ ${INV}`, '+  \\/ TRUE']],
+    ['whole but missing a line', lease(7, ' ' + INV, '+  \\/ TRUE').filter(l => l !== ' ' + INV)]]) {
+    await t(`a guard whose model diff is ${what} fails a model slice and says so`, async () => broken(await model(diff), 'whole files'))
   }
   await t('a model whose RED configs name no invariant or property fails the slice and says so',
     async () => broken(await model(ACTIONS, { modelChecks: [] }), 'no INVARIANT or PROPERTY'))
