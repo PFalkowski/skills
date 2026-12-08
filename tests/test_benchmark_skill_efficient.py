@@ -113,9 +113,12 @@ class DesignTest(unittest.TestCase):
         sched = eff.schedule(spec_for(30, edits=("a", "b"), control_fraction=0))
         counts = {}
         for r in sched["cases"]:
+            self.assertIn("00", r["arms"])
+            self.assertIn("11", r["arms"])
             for a in r["arms"]:
                 counts[a] = counts.get(a, 0) + 1
-        self.assertLessEqual(max(counts.values()) - min(counts.values()), 4)
+        self.assertEqual(counts["00"], counts["11"], 60)
+        self.assertLessEqual(abs(counts["10"] - counts["01"]), 4)
 
     def test_sessions_count_one_run_per_arm_the_control_and_the_gates(self):
         sched = eff.schedule(spec_for(20))
@@ -248,7 +251,7 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual((report["claims"], report["stop"]), ({}, "waiting for gate cases"))
 
     def test_each_edit_gets_its_own_verdict_and_the_idle_edit_is_not_called(self):
-        spec = spec_for(60, edits=("a", "b"), looks=[1.0], control_fraction=0.25, gate_cases=[])
+        spec = spec_for(60, edits=("a", "b"), looks=[1.0], control_fraction=0.25, gate_cases=[], arms_per_case=3)
         report = self.analyse(spec, lambda c, a: (c.startswith("easy") and a != "control") or a[0] == "1")
         self.assertEqual(report["claims"]["a"]["verdict"], "IMPROVEMENT")
         self.assertNotIn(report["claims"]["b"]["verdict"], ("IMPROVEMENT", "REGRESSION"))
@@ -263,6 +266,59 @@ class VerdictTest(unittest.TestCase):
             eff.to_obs(spec, sched, rows + [{"case": "nope", "arm": "0", "pass": True}])
         with self.assertRaises(ValueError):
             eff.to_obs(spec, sched, [dict(rows[0], **{"pass": 1})] + rows[1:])
+
+
+def analyse(spec, passes):
+    sched, rows = rows_for(spec, passes)
+    obs, gate = eff.to_obs(spec, sched, rows)
+    return sched, eff.evaluate(spec, sched, obs, gate)
+
+
+class ReviewFixesTest(unittest.TestCase):
+    def test_every_case_runs_both_ends_of_the_design(self):
+        spec = spec_for(20, edits=("a", "b"), arms_per_case=3)
+        for r in eff.schedule(spec)["cases"]:
+            self.assertTrue({"00", "11"} <= set(r["arms"]))
+            self.assertEqual(len(r["arms"]), 3)
+
+    def test_a_design_without_the_full_arm_is_refused(self):
+        spec = spec_for(10, edits=("a", "b", "c"), generators={"c": ["a", "b"]})
+        self.assertNotIn("111", eff.make_arms(spec))
+        with self.assertRaises(ValueError):
+            eff.schedule(spec)
+
+    def test_a_worse_b_with_an_interaction_is_not_an_improvement(self):
+        spec = spec_for(60, edits=("a", "b"), looks=[1.0], gate_cases=[], arms_per_case=4)
+
+        def passes(c, a):
+            if a == "control":
+                return False
+            return c.startswith("easy") or a in ("10", "01")
+
+        _, report = analyse(spec, passes)
+        self.assertEqual(report["claims"]["full"]["verdict"], "NO_MEANINGFUL_CHANGE")
+
+    def test_a_missing_control_fraction_runs_the_control_on_every_case(self):
+        spec = spec_for(20)
+        del spec["control_fraction"]
+        self.assertEqual(sum(r["control"] for r in eff.schedule(spec)["cases"]), 40)
+
+    def test_no_control_is_inconclusive(self):
+        spec = spec_for(40, control_fraction=0)
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["reason"], "control not run")
+
+    def test_the_default_looks_are_the_documented_three(self):
+        spec = spec_for(50)
+        del spec["looks"]
+        self.assertEqual(eff.schedule(spec)["looks"], [40, 70, 100])
+
+    def test_a_ceiling_rate_at_or_below_twice_the_margin_is_invalid(self):
+        spec = spec_for(40, decision={"margin": 0.35, "alpha": 0.05})
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["verdict"], "INVALID")
+
+    def test_fewer_cases_than_min_clusters_is_inconclusive(self):
+        spec = spec_for(40, decision={"margin": 0.1, "alpha": 0.05, "min_clusters": 500})
+        self.assertEqual(analyse(spec, gain)[1]["claims"]["full"]["verdict"], "INCONCLUSIVE")
 
 
 class SimulationTest(unittest.TestCase):

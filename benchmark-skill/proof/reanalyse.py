@@ -21,7 +21,7 @@ ORIGINAL = {
     ("440", "claude-opus-5-5"): ("IMPROVEMENT", 0.70), ("440", "claude-sonnet-5-5"): ("IMPROVEMENT", 0.70),
     ("441", "claude-opus-5-5"): ("REGRESSION", 0.60), ("441", "claude-sonnet-5-5"): ("INCONCLUSIVE", 0.60),
 }
-LOOKS, CONTROL = [0.4, 0.7, 1.0], 0.25
+LOOKS, CONTROL = [0.4, 0.7, 1.0], 1.0
 
 
 def one(bench, model, seed):

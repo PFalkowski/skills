@@ -21,7 +21,7 @@ REAL = json.loads((HERE / "real_runs.json").read_text(encoding="utf-8"))
 MIXES = {"slice": "439", "filing": "440", "tier": "441"}
 GATES = 4
 LOOKS = [0.4, 0.7, 1.0]
-CONTROL = 0.25
+CONTROL = 1.0
 
 
 def pool(bench):
@@ -139,13 +139,13 @@ def factorial(sims, tag="final2-factorial"):
     scenarios = {
         "two edits, both zero": (("e1", "e2"), {}, [0.0, 0.0]),
         "two edits, e1 +0.30, e2 zero": (("e1", "e2"), {}, [0.30, 0.0]),
-        "three edits in a half fraction, e1 +0.30, others zero": (("e1", "e2", "e3"), {"e3": ["e1", "e2"]}, [0.30, 0.0, 0.0]),
-        "three edits in a half fraction, all zero": (("e1", "e2", "e3"), {"e3": ["e1", "e2"]}, [0.0, 0.0, 0.0]),
+        "three edits, full factorial, e1 +0.30, others zero": (("e1", "e2", "e3"), None, [0.30, 0.0, 0.0]),
+        "three edits, full factorial, all zero": (("e1", "e2", "e3"), None, [0.0, 0.0, 0.0]),
     }
     for label, (edits, gens, deltas) in scenarios.items():
         counts = {}
         for i in range(sims):
-            r = new_design("filing", deltas, f"{tag}-{label}-{i}", edits=edits, generators=gens)
+            r = new_design("filing", deltas, f"{tag}-{label}-{i}", edits=edits, generators=gens, per=len(edits) + 1)
             for claim, c in r["claims"].items():
                 counts.setdefault(claim, {}).setdefault(c["verdict"], 0)
                 counts[claim][c["verdict"]] += 1

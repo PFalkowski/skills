@@ -42,6 +42,7 @@ it before the run for the frozen values, and add the control's cases afterwards.
 | Field | Meaning |
 |---|---|
 | `ceiling_rate` | The frozen ceiling rate, above twice the margin; otherwise the run is INVALID, as it is with the default when the margin is one third or more. The default is the lower of 0.90 and one minus the margin. |
+| `min_clusters` | The fewest planned cases a verdict may rest on; fewer is INCONCLUSIVE (step 3). Default 1. |
 | `last_allowed_suite` | `true` when the rung cap is reached or no remaining declared rung meets its calibration target; `false` when the ladder goes on. Absent counts as `true`, and the report lists "ladder position" as unchecked. |
 | `earlier_suite_effects` | The observed paired effect (B's rate minus A's) of each earlier suite, as numbers. Use `[]` for the first suite. |
 | `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none. |
@@ -155,7 +156,7 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 
 `experiment.json` fields: `edits` (names), `generators` (optional), `cases` (`id`, `stratum`), `gate_cases`,
 `gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
-`alpha`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
+`alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
 `sampling`, `holdout_frozen`, `grader_validated`). `rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look

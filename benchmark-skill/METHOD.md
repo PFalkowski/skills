@@ -245,13 +245,18 @@ design the cases cannot fit is not estimable, and no look decides on it.
 
 **Edits.** When B bundles separable edits, each edit is a factor, on or off. Arms are every combination or a
 fraction (`"generators": {"e3": ["e1", "e2"]}` sets e3 to e1 xor e2). `schedule` prints each main effect's
-aliases: interactions it cannot be told from. Effects are assumed to add. Each case runs a seeded, balanced
-subset of arms (`arms_per_case`, default 2). One model estimates each edit and the full-B contrast, the sum
-of the edit effects. The full-B claim has level alpha; each edit's claim has alpha divided by the number of
-edits. With one edit this is A against B.
+aliases: interactions it cannot be told from. Per-edit effects are assumed to add. Every case runs arm A
+(all edits off) and arm B (all on), plus a seeded, balanced subset of the other arms so that the total is
+`arms_per_case` (default the number of edits plus one). The full-B claim, the one that decides merging, is
+the difference between those two arms alone, so no interaction can move it; a design without the all-on arm
+is refused. The per-edit claims come from one model over all runs. The full-B claim has level alpha; each
+edit's claim has alpha divided by the number of edits. With one edit this is A against B.
 
-**Control.** A seeded random subsample of each stratum (`control_fraction`, default 0.25) runs the control
-and arm A. It feeds step 7 only: A minus control, averaged over the mix, must exceed the margin.
+**Control.** The control runs on every case by default (`control_fraction`, default 1.0), next to arm A,
+which every case runs. It feeds step 7 only: the one-sided lower bound (level alpha/2) of A minus control,
+averaged over the mix, must exceed the margin. A smaller `control_fraction` runs the control on a seeded
+subsample of each stratum and the bound widens to match, so a subsample passes the gate less often; a
+stratum with fewer than two control cases, or no control run, is INCONCLUSIVE, reason "control not run".
 
 **Looks.** Freeze the look fractions (default 0.4, 0.7, 1.0). Cases run in the seeded order `schedule`
 prints, strata interleaved. Gate cases run first, A and B with `gate_trials` runs each (default 2): step 2
@@ -269,7 +274,8 @@ experiment on that model with `looks` `[1.0]`. Its verdict covers that model on 
 **Size it.** `efficient.py plan` simulates the design from pilot rates (A and control rate per stratum, case
 heterogeneity as an intraclass correlation, expected effect per edit and stratum) and prints, per candidate
 number of cases, the chance of the expected verdict, the sessions and the cost per model. `min_clusters`
-applies to the planned cases, not to the number run when a look stops early.
+applies to the planned cases, not to the number run when a look stops early: fewer planned cases than
+`min_clusters` is INCONCLUSIVE (step 3). A ceiling rate at or below twice the margin is INVALID (step 1).
 
 ## Rewrites and compactions
 

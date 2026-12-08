@@ -62,6 +62,8 @@ def schedule(spec):
     rng = random.Random(spec["seed"])
     arms = make_arms(spec)
     base, full = "0" * len(spec["edits"]), "1" * len(spec["edits"])
+    if full not in arms:
+        raise ValueError("the full-B arm %s is not in the design: the full claim needs it, so choose generators that include it" % full)
     by_stratum = {}
     for c in spec["cases"]:
         by_stratum.setdefault(c["stratum"], []).append(c["id"])
@@ -73,21 +75,20 @@ def schedule(spec):
             by_stratum[s] = [c for c in by_stratum[s] if c in pick]
         ids = rng.sample(by_stratum[s], len(by_stratum[s]))
         keyed += [((i + rng.random()) / len(ids), c, s) for i, c in enumerate(ids)]
-        frac = spec.get("control_fraction", 0)
+        frac = spec.get("control_fraction", 1.0)
         control |= set(rng.sample(ids, max(1, round(frac * len(ids)))) if frac else [])
-    per = min(spec.get("arms_per_case", 2), len(arms))
-    combos, pool, rows = list(itertools.combinations(arms, per)), [], []
+    extra = max(0, min(spec.get("arms_per_case", len(spec["edits"]) + 1), len(arms)) - 2)
+    others = [a for a in arms if a not in (base, full)]
+    combos, pool, rows = list(itertools.combinations(others, extra)), [], []
     for _, cid, s in sorted(keyed):
         if not pool:
             pool = rng.sample(combos, len(combos))
-        run = list(pool.pop())
-        if cid in control and base not in run:
-            run[rng.randrange(len(run))] = base
+        run = [base, full, *pool.pop()]
         rows.append({"case": cid, "stratum": s, "arms": sorted(run), "control": cid in control})
     n = len(rows)
-    looks = [max(1, round(f * n)) for f in spec.get("looks", [1.0])]
+    looks = [max(1, round(f * n)) for f in spec.get("looks", [0.4, 0.7, 1.0])]
     gates = [{"case": g, "arms": [base, full], "trials": spec.get("gate_trials", 2)} for g in spec.get("gate_cases", [])]
-    return {"gates": gates, "cases": rows, "looks": looks, "fractions": spec.get("looks", [1.0])}
+    return {"gates": gates, "cases": rows, "looks": looks, "fractions": spec.get("looks", [0.4, 0.7, 1.0])}
 
 
 def sessions(sched, n_cases=None):
@@ -148,24 +149,37 @@ def effective_cases(parts):
     return 1 / sum(w2 / g for w2, _, g in parts)
 
 
-def estimate(obs, order, strata, mix, k, contrasts, levels):
+def estimate(obs, order, strata, mix, k, contrasts, levels, alpha_ctl=0.025):
     """Mix-weighted risk differences. obs[case] = {"runs": [(bits, y)], "control": [y]}.
+
+    The full-B claim is decided from the all-off and all-on runs alone, so no interaction among the edits
+    can move it; the per-edit claims come from the factorial fit over every run.
 
     The variance is at least what the exact all-tied bound allows (see tied_variance), so a run of ties
     cannot give a zero-width interval.
     """
-    p, fits = k + 1, {}
+    p, fits, ends = k + 1, {}, {}
     for s in sorted(set(strata.values())):
-        got = fit([[((1.0,) + tuple(float(b) for b in bits), y) for bits, y in obs[c]["runs"]]
-                   for c in order if strata[c] == s and obs[c]["runs"]], p)
-        if got is None:
+        cases = [c for c in order if strata[c] == s and obs[c]["runs"]]
+        got = fit([[((1.0,) + tuple(float(b) for b in bits), y) for bits, y in obs[c]["runs"]] for c in cases], p)
+        if got is not None:
+            fits[s] = got
+        ends[s] = fit([[((1.0, float(all(bits))), y) for bits, y in obs[c]["runs"] if all(bits) or not any(bits)]
+                       for c in cases], 2)
+        if ends[s] is None:
             return None
-        fits[s] = got
-    out = {"a_rate": sum(mix[s] * fits[s][0][0] for s in fits),
-           "b_rate": sum(mix[s] * sum(fits[s][0]) for s in fits), "claims": {}}
+    out = {"a_rate": sum(mix[s] * ends[s][0][0] for s in ends),
+           "b_rate": sum(mix[s] * sum(ends[s][0]) for s in ends), "claims": {}}
     for name, c in contrasts.items():
-        est = sum(mix[s] * sum(ci * b for ci, b in zip(c, fits[s][0])) for s in fits)
-        parts = [(mix[s] ** 2, sum(c[i] * fits[s][1][i][j] * c[j] for i in range(p) for j in range(p)), fits[s][2]) for s in fits]
+        if name == "full":
+            use, c = ends, [0.0, 1.0]
+        elif len(fits) == len(ends):
+            use = fits
+        else:
+            continue
+        pc = len(c)
+        est = sum(mix[s] * sum(ci * b for ci, b in zip(c, use[s][0])) for s in use)
+        parts = [(mix[s] ** 2, sum(c[i] * use[s][1][i][j] * c[j] for i in range(pc) for j in range(pc)), use[s][2]) for s in use]
         raw = sum(w2 * v for w2, v, _ in parts)
         floor = tied_variance(levels[name], effective_cases(parts))
         df = raw ** 2 / sum((w2 * v) ** 2 / (g - 1) for w2, v, g in parts) if raw > floor else effective_cases(parts) - 1
@@ -175,9 +189,15 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
         base = [y for bits, y in obs[c]["runs"] if not any(bits)]
         if obs[c]["control"] and base:
             ctl[strata[c]].append(sum(base) / len(base) - sum(obs[c]["control"]) / len(obs[c]["control"]))
-    seen = {s: sum(d) / len(d) for s, d in ctl.items() if d}
-    norm = sum(mix[s] for s in seen)
-    out["sensitivity"] = sum(mix[s] * d for s, d in seen.items()) / norm if seen else None
+    out["sensitivity"] = out["sensitivity_low"] = None
+    seen = {s: d for s, d in ctl.items() if d}
+    if seen and all(len(d) > 1 for d in seen.values()):
+        norm = sum(mix[s] for s in seen)
+        w = {s: mix[s] / norm for s in seen}
+        mean = sum(w[s] * sum(d) / len(d) for s, d in seen.items())
+        var = sum(w[s] ** 2 * sum((x - sum(d) / len(d)) ** 2 for x in d) / (len(d) - 1) / len(d) for s, d in seen.items())
+        df = max(1, sum(len(d) for d in seen.values()) - len(seen))
+        out["sensitivity"], out["sensitivity_low"] = mean, mean - tq(1 - alpha_ctl, df) * math.sqrt(var)
     return out
 
 
@@ -196,7 +216,7 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin):
     return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
-def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, need_control):
+def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
     if hi < -m:
         return "REGRESSION", "interval below -margin"
     ceiling = a_rate >= dec["ceiling_rate"]
@@ -204,7 +224,7 @@ def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, need_control):
         return "INCONCLUSIVE", "floor effect" if a_rate <= m else "ceiling: run the next rung"
     if any(e < -m for e in dec["earlier_suite_effects"]):
         return "INCONCLUSIVE", "earlier loss"
-    if (sens is None and need_control) or (sens is not None and sens <= m):
+    if sens is None or sens <= m:
         return "INCONCLUSIVE", "skill not visible" if sens is not None else "control not run"
     if b_rate < dec["quality_floor"] or blocked:
         return "INCONCLUSIVE", "quality floor or critical case not met"
@@ -242,6 +262,10 @@ def evaluate(spec, sched, obs, gate_obs):
     regressed = [g for g, r in gate_obs.items() if all(r["0"]) and not all(r["1"])]
     blocked = any(not all(r["1"]) for r in gate_obs.values())
     report = {"claims": {}, "looks": [], "cases_used": 0, "stop": None}
+    if dec["ceiling_rate"] <= 2 * m:
+        report.update(claims={c: {"verdict": "INVALID", "reason": "ceiling rate must exceed twice the margin", "look": 0}
+                              for c in contrasts}, stop="invalid")
+        return report
     if regressed and dec["grader_validated"]:
         report.update(claims={c: {"verdict": "REGRESSION", "reason": f"critical case {regressed[0]} passed by A fails in B",
                                   "look": 0} for c in contrasts}, stop="critical case")
@@ -249,15 +273,15 @@ def evaluate(spec, sched, obs, gate_obs):
     if any(g["case"] not in gate_obs for g in sched["gates"]):
         report["stop"] = "waiting for gate cases"
         return report
-    need_control = spec.get("control_fraction", 0) > 0
-    eligible = dec["holdout_frozen"] and dec["grader_validated"] and dec["sampling"] == "representative"
+    eligible = (dec["holdout_frozen"] and dec["grader_validated"] and dec["sampling"] == "representative"
+                and len(strata) >= dec["min_clusters"])
     n_final = sched["looks"][-1]
     for i, n_now in enumerate(sched["looks"]):
         order = [r["case"] for r in sched["cases"][:n_now]]
         if any(c not in obs for c in order):
             report["stop"] = "waiting for look %d" % (i + 1)
             break
-        est = estimate(obs, order, strata, mix, k, contrasts, {c: level[c][i] for c in contrasts})
+        est = estimate(obs, order, strata, mix, k, contrasts, {c: level[c][i] for c in contrasts}, dec["alpha"] / 2)
         last = i == len(sched["looks"]) - 1
         entry = {"look": i + 1, "cases": n_now}
         report["looks"].append(entry)
@@ -268,13 +292,13 @@ def evaluate(spec, sched, obs, gate_obs):
                 for c in contrasts:
                     report["claims"].setdefault(c, {"verdict": "INCONCLUSIVE", "reason": "design not estimable", "look": i + 1})
             continue
-        entry.update(a_rate=round(est["a_rate"], 3), b_rate=round(est["b_rate"], 3), sensitivity=est["sensitivity"])
+        entry.update(a_rate=round(est["a_rate"], 3), b_rate=round(est["b_rate"], 3), sensitivity=est["sensitivity"], sensitivity_low=est["sensitivity_low"])
         for c, (e, se, df, parts) in est["claims"].items():
             if c in report["claims"]:
                 continue
             t = tq(1 - level[c][i], df)
             lo, hi = e - t * se, e + t * se
-            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked, need_control)
+            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity_low"], dec, last, blocked)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
             entry[c] = {"effect": round(e, 4), "lo": round(lo, 4), "hi": round(hi, 4), "verdict": verdict}
@@ -284,6 +308,9 @@ def evaluate(spec, sched, obs, gate_obs):
             elif conditional_power(e, parts, n_now, n_final, level[c][-1], m) < dec["futility"]:
                 report["claims"][c] = {"verdict": "INCONCLUSIVE", "reason": "futility", "look": i + 1, "effect": round(e, 4),
                                        "interval": [round(lo, 4), round(hi, 4)]}
+        if last:
+            for c in contrasts:
+                report["claims"].setdefault(c, {"verdict": "INCONCLUSIVE", "reason": "design not estimable", "look": i + 1})
         if len(report["claims"]) == len(contrasts):
             report["stop"] = "all claims decided"
             break
@@ -399,8 +426,8 @@ def plan(p):
         counts = {s: max(1, round(n * shares[s] / total)) for s in shares}
         base = {"edits": edits, "generators": p.get("generators", {}), "gate_cases": [f"g{i}" for i in range(p.get("gate_cases", 0))],
                 "cases": [{"id": f"{s}{i}", "stratum": s} for s in sorted(counts) for i in range(counts[s])],
-                "looks": p.get("looks", [0.4, 0.7, 1.0]), "control_fraction": p.get("control_fraction", 0.25),
-                "arms_per_case": p.get("arms_per_case", 2), "gate_trials": p.get("gate_trials", 2),
+                "looks": p.get("looks", [0.4, 0.7, 1.0]), "control_fraction": p.get("control_fraction", 1.0),
+                "arms_per_case": p.get("arms_per_case", len(edits) + 1), "gate_trials": p.get("gate_trials", 2),
                 "decision": p.get("decision", {}), "mix": shares}
         hit, used = dict.fromkeys(expected, 0), []
         for _ in range(p.get("sims", 200)):
@@ -450,6 +477,8 @@ def main(argv=None):
     report["aliases"] = aliases(spec)
     print(json.dumps(report, indent=1))
     verdicts = {c["verdict"] for c in report["claims"].values()}
+    if "INVALID" in verdicts:
+        return 3
     if "REGRESSION" in verdicts:
         return 1
     return 0 if verdicts and verdicts <= {"IMPROVEMENT", "NO_MEANINGFUL_CHANGE"} else 2

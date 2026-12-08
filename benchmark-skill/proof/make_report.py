@@ -73,8 +73,8 @@ Everything here is simulated or re-analysed from the three scored runs on main; 
 
 ## Design declared before the proof runs
 
-Alpha 0.05 (so each direction 0.025), margin 0.10, looks at 0.4, 0.7 and 1.0 of the cases, control on 0.25 of each stratum,
-futility 0.05, two arms per case, four gate cases that both arms always pass, one run per case and arm. Cases are drawn from the pass
+Alpha 0.05 (so each direction 0.025), margin 0.10, looks at 0.4, 0.7 and 1.0 of the cases, control on every case,
+futility 0.05, arms A and B on every case, four gate cases that both arms always pass, one run per case and arm. Cases are drawn from the pass
 rates of the real runs: the stratum mixes, and each case's A rate and control rate, both models pooled.
 
 Two design changes came after full runs, and both are disclosed. The first full run had zero false verdicts but never
@@ -116,21 +116,23 @@ Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 {power_table(0.05)}
 ## (c) The scored runs on main
 
-Re-analysed as if run with the efficient design: seeded case order and control subsample, one trial drawn at random for each case and arm, the control on 0.25
-of the cases, gate cases with both trials, {C[next(iter(C))]['seeds']} seeds. Original sessions are 3 arms by 2 trials by every case, gates included, per model.
+Re-analysed as if run with the efficient design: seeded case order, one trial drawn at random for each case and arm, the control on every case,
+gate cases with both trials, {C[next(iter(C))]['seeds']} seeds. Original sessions are 3 arms by 2 trials by every case, gates included, per model.
 
 {real_table()}
 Total: {C['total']['original_sessions']} original sessions against a median of {C['total']['median_sessions']:g} ({100 * C['total']['median_saving']:.0f}% saved).
 The light-tier run on Opus was REGRESSION from a critical gate case that A passed in both trials and B failed; the new design reproduces it at look 0 after the
-gate sessions alone, so that saving is real but specific to a gate stop. Without it the saving is about 72% for the two filing-bar runs, 80% for the two slice-review
-runs and 58% for the light-tier run on Sonnet, whose INCONCLUSIVE ("skill not visible") needs the whole plan to establish. No seed turned the light-tier REGRESSION into IMPROVEMENT, or any other verdict
+gate sessions alone, so that saving is real but specific to a gate stop. Without it the saving is about {100 * C['440 claude-opus-5-5']['median_saving']:.0f}% for the two filing-bar runs, {100 * C['439 claude-opus-5-5']['median_saving']:.0f}% for the two slice-review
+runs and {100 * C['441 claude-sonnet-5-5']['median_saving']:.0f}% for the light-tier run on Sonnet. That run's INCONCLUSIVE ("skill not visible", step 7) comes from the control alone: with the control on
+every case it holds in about 246 of 250 seeds (futility in the rest), with no critical case involved. The control runs on every case because a
+quarter-sized subsample passed the sensitivity gate in about 40% of draws on this run and made several runs fall to INCONCLUSIVE. No seed turned the light-tier REGRESSION into IMPROVEMENT, or any other verdict
 into IMPROVEMENT.
 
 ## Not validated
 
 - No new model session was run. The re-analysis reuses the original outputs, so it shows the verdicts survive one trial per case and arm, not that new sessions behave alike.
 - The simulated cases come from three runs of one author's benchmarks, near-deterministic per case. Cases with more run-to-run noise are covered only by the plan command's Beta generator, which is not checked against real data.
-- Effects of separate edits are assumed to add. Edits that interact, or a fractional design whose aliased interaction is not zero, bias the edit effects and the full-B contrast; this was not simulated.
+- Effects of separate edits are assumed to add. Edits that interact, or a fractional design whose aliased interaction is not zero, bias the edit effects and the full-B contrast; the full-B claim no longer depends on additivity (it is decided from arms A and B alone), but the per-edit claims do, and interactions were not simulated.
 - The estimand is one run's pass rate. A claim that every repeat passes needs the fixed design. The simulated comparison uses effects that fix cases outright.
 - The gate rule is an observed failure and is untested as a population claim; the other-model subsample and the plan command's cost output are unit-tested only.
 - Futility is non-binding and its power cost is part of the rows above; no other futility threshold was tried.
