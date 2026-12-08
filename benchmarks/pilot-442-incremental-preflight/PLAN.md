@@ -187,5 +187,14 @@ sparse 2; blocker cleared, closed since, flips, over the list limit, no prior, p
 user asks full read 1 each). Seeds follow the rule 2000 plus the case number. No arm B session has run and no held-out output
 has been seen. The quota is now 50 clusters (sparse 9, nothing changed 2, comment only 2, blocker cleared 5, closed since 4,
 flips 4, over the list limit 3, two backlog copies 2, every issue touched 1, no prior 5, prior too old 4, prior of another
-repository 3, backlog file 2, user asks full read 4; 32 incremental, 18 unchanged behaviour). The minimum of 30 clusters, the
-margin and every other threshold are unchanged. How the scored run is executed is set in README.md.
+repository 3, backlog file 2, user asks full read 4; 32 incremental, 18 unchanged behaviour). The 30-cluster minimum
+holds for the Sonnet experiment (50 clusters); the Opus experiment on its 12-cluster subsample declares its own minimum of 12
+(README.md, "Two-model decision"). The margin and every other threshold are unchanged. How the scored run is executed is set in
+README.md.
+
+Family shares of the 10 new clusters, as the author applied them: a quarter of the 40-cluster quota is 10 clusters exactly.
+Largest remainder gave whole seats to sparse (1), blocker cleared (1) and no prior (1), then one seat to each family with a
+remainder of 0.75 (sparse, closed since, flips, prior too old, user asks full read). Two seats were left for six families tied at
+0.5 (nothing changed, comment only, over the list limit, two backlog copies, prior of another repository, backlog file). The
+author gave them to over the list limit and prior of another repository. No tie-break rule was declared before this choice and
+none is claimed for it; it was made before any run output existed, and the four other tied families received none.

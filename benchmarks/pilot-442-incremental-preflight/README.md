@@ -44,11 +44,14 @@ What changes in the run:
   wrapper and the driver; no settings file is touched.
 - Model and budget: `harness.py` and `arms.json` stay as frozen. `claude_model.sh`, set as `CLAUDE_BIN`, replaces the model
   and the 6 USD per-session budget the harness passes (Sonnet 0.60, Opus 1.00 USD per session; the transcripts' init event shows the model).
-- Spend guard: one 40 USD cap for both models. The state folders must be named `final-sonnet` and `final-opus` in one parent
-  folder, and the driver sums both. Before each chunk of 3 sessions it requires spent plus every session in the chunk at its
-  `--max-budget-usd` (Sonnet 0.60, Opus 1.00, above the dev maximum of 0.156 and 0.385) to stay within 40 USD; a row with no
-  recorded cost counts at its budget. Otherwise it stops (exit 4) and the state resumes. A session can overshoot its budget by
-  one turn. `run` exits 3 on INVALID, 4 at the cap, else by verdict (as `report`).
+- Spend guard: one 40 USD ledger, `ledger.jsonl` in the folder that holds the state folders, charges every session of the
+  comparison: both models, the isolation checks (`efficient_run.py isolation`) and any rerun in a new folder
+  (`final-sonnet-<suffix>`). Before each chunk of 3 sessions the driver reserves every session at its `--max-budget-usd`
+  (Sonnet 0.60, Opus 1.00, above the dev maximum of 0.156 and 0.385); if the ledger plus the reservation would pass 40 USD it
+  stops (exit 4). After the chunk the reservation is settled at the recorded cost, and a session with no row or no cost counts
+  at its full budget. A killed run leaves its reservation standing. A run does not start when 40 USD minus the ledger is less
+  than that model's planned maximum (Sonnet 21.0, Opus 14.8 USD) minus what its own folder already cost; it reports and exits
+  4. A session can overshoot its budget by one turn. `run` exits 3 on INVALID, 4 at the cap, else by verdict (as `report`).
 
 Measured rates (dev rows, 8 clusters, 2 trials each, control and A):
 
@@ -121,16 +124,17 @@ python3 $D/freeze.py --check
 for t in selftest.py selftest_score.py selftest_fence.py selftest_efficient.py; do python3 $D/$t || exit 1; done
 python3 $D/simulate_opus.py 3000
 for s in dev test gate; do python3 $D/selftest.py --splits $s || exit 1; done
-for m in sonnet:claude-sonnet-5-5 opus:claude-opus-5-5; do
-    CLAUDE_BIN=$PWD/$D/claude_model.sh PILOT442_REAL_CLAUDE=$C PILOT442_MODEL=${m#*:} \
-        python3 $D/verify_isolation.py $S/isolation-final-${m%%:*} || exit 1
+for m in sonnet opus; do
+    python3 $D/efficient_run.py isolation --model $m --state $S/isolation-final-$m --claude $C || exit 1
 done
-python3 $D/efficient_run.py run --model sonnet --state $S/final-sonnet --claude $C || exit $?
-python3 $D/efficient_run.py run --model opus --state $S/final-opus --claude $C || exit $?
+python3 $D/efficient_run.py run --model sonnet --state $S/final-sonnet --claude $C || [ $? -ne 3 ] || exit 3
+python3 $D/efficient_run.py run --model opus --state $S/final-opus --claude $C || [ $? -ne 3 ] || exit 3
 python3 $D/efficient_run.py report --model sonnet --state $S/final-sonnet
 python3 $D/efficient_run.py report --model opus --state $S/final-opus
 ```
 
 `report` prints each claim's verdict, effect, interval and look, then base quality and the saving check; it exits 0 for
 IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION, 2 for INCONCLUSIVE, 3 for INVALID. Any invalid run, duplicate row or
-more than 15 percent of runs with a permission denial makes the run INVALID and it is rerun in full in a new state folder.
+more than 15 percent of runs with a permission denial makes the run INVALID and it is rerun in full in a new state folder
+(`final-<model>-<suffix>`, same parent, so the ledger still counts the failed run). Opus runs after Sonnet unless the Sonnet run is
+INVALID (exit 3); an Opus run cannot start when the ledger leaves less than its planned maximum.

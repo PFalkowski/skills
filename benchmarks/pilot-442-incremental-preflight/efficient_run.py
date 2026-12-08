@@ -6,9 +6,11 @@
                                                            3 sessions; stops when every claim is decided, a gate regresses, a row
                                                            is invalid or off the pin, or the next chunk could pass the shared cap
   efficient_run.py report --model M --state DIR            the verdict from the recorded rows, plus the declared saving checks
+  efficient_run.py isolation --model M --state DIR --claude BIN   verify_isolation.py, charged to the shared ledger
   efficient_run.py smoke --state DIR --claude BIN          one development case, control and A, Sonnet, in a scratch folder
 
-Two models, two state folders named final-sonnet and final-opus in one parent folder; the 40 USD cap covers both.
+One ledger file, ledger.jsonl in the parent of the state folders, charges every session of the comparison: both models, the
+isolation checks and any rerun in a new folder (final-sonnet-<suffix>); the 40 USD cap covers all of it.
 A run resumes from the rows already in DIR/results.jsonl. Exit code: 0 IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 REGRESSION,
 2 INCONCLUSIVE, 3 INVALID, 4 spend cap reached.
 """
@@ -20,6 +22,7 @@ import random
 import statistics
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -33,7 +36,8 @@ _spec.loader.exec_module(efficient)
 
 JOBS = 3
 TOTAL_CAP_USD = 40.0
-LEDGER = ("final-sonnet", "final-opus")
+PLANNED_MAX_USD = {"sonnet": 21.0, "opus": 14.8}
+ISOLATION_SESSION_USD = 1.0
 ARM_BITS = {"control": "control", "a": "0", "b": "1"}
 SUBSAMPLE = {"seed": 442, "fraction": 0.25}
 MODELS = {
@@ -91,11 +95,51 @@ def read_rows(state):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
 
 
-def spent(state, budget):
-    """USD recorded in the state folder and in the other model's folder beside it; a row with no cost counts at its session budget."""
-    state = Path(state)
-    folders = {state} | {state.parent / name for name in LEDGER if state.name in LEDGER}
-    return sum((r["cost_usd"] if r["cost_usd"] is not None else budget) for folder in folders for r in read_rows(folder))
+def ledger_path(state):
+    return Path(state).parent / "ledger.jsonl"
+
+
+def spent(ledger):
+    """USD charged in the ledger file: each reservation counts in full until it is settled with the actual cost."""
+    path = Path(ledger)
+    reserved, settled = {}, {}
+    for line in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
+        entry = json.loads(line)
+        (settled if entry["kind"] == "settle" else reserved)[entry["id"]] = entry["usd"]
+    return sum(settled.get(i, usd) for i, usd in reserved.items())
+
+
+def reserve(ledger, usd, cap, note):
+    """Charge usd for work about to start, or stop when it could pass the cap. A session that dies leaves its reservation standing."""
+    now = spent(ledger)
+    if now + usd > cap:
+        raise Stop(4, f"STOP: {now:.2f} USD charged plus {usd:.2f} for {note} could pass the {cap} USD cap")
+    entry = {"id": uuid.uuid4().hex, "kind": "reserve", "usd": round(usd, 6), "note": note}
+    with Path(ledger).open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry) + "\n")
+    return entry["id"]
+
+
+def settle(ledger, ident, usd):
+    with Path(ledger).open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"id": ident, "kind": "settle", "usd": round(usd, 6)}) + "\n")
+
+
+def isolation_cost(folder, per_session=ISOLATION_SESSION_USD, sessions=3):
+    """Actual USD of verify_isolation's sessions from their result events; a session with no result counts at per_session."""
+    total = 0.0
+    for name in ("neutral", "repo-with-harness-flags", "repo-default-flags"):
+        path = Path(folder) / f"isolation-{name}.jsonl"
+        cost = None
+        for line in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get("type") == "result" and event.get("total_cost_usd") is not None:
+                cost = event["total_cost_usd"]
+        total += cost if cost is not None else per_session
+    return total
 
 
 def to_rows(results, gates):
@@ -176,7 +220,7 @@ def harness(state, name, split, cases, arms, trials, env):
     subprocess.run(command, env=env, check=True)
 
 
-def run_cells(state, name, split, cases, arms, trials, model, budget, env, cap):
+def run_cells(state, name, split, cases, arms, trials, model, budget, env, cap, ledger):
     """Run cases x arms x trials in chunks of at most JOBS sessions. Before a chunk: spent plus every session at its budget must stay
     under the cap. After a chunk: no row may be invalid or off the pin."""
     per_chunk = max(1, JOBS // trials)
@@ -185,11 +229,12 @@ def run_cells(state, name, split, cases, arms, trials, model, budget, env, cap):
         todo = [c for c in cases if any((c, arm, t) not in done for t in range(trials))]
         for i in range(0, len(todo), per_chunk):
             chunk = todo[i:i + per_chunk]
-            need = len(chunk) * trials * budget
-            now = spent(state, budget)
-            if now + need > cap:
-                raise Stop(4, f"STOP: spent {now:.2f} USD plus {need:.2f} for the next chunk at {budget} USD a session could pass the {cap} USD cap")
+            ident = reserve(ledger, len(chunk) * trials * budget, cap, f"the next chunk of {len(chunk) * trials} sessions at {budget} USD each")
             harness(state, name, split, chunk, [arm], trials, env)
+            by = {(r["case"], r["arm"], r["trial"]): r for r in read_rows(state)}
+            actual = sum(by[(c, arm, t)]["cost_usd"] if (c, arm, t) in by and by[(c, arm, t)]["cost_usd"] is not None else budget
+                         for c in chunk for t in range(trials))
+            settle(ledger, ident, actual)
             problems = integrity_problems(read_rows(state), model)
             if problems:
                 raise Stop(3, "INVALID: " + "; ".join(problems[:5]))
@@ -207,32 +252,53 @@ def run(model, state, claude):
     if Path(claude).name != pinned:
         raise Stop(3, f"the binary {claude} is not the pinned version {pinned}")
     state = Path(state).expanduser().resolve()
-    if state.name != f"final-{model}":
-        raise Stop(3, f"the state folder must be named final-{model}, so that the shared cap can see both models")
+    if not state.name.startswith(f"final-{model}"):
+        raise Stop(3, f"the state folder must be named final-{model}, or final-{model}-<suffix> for a rerun")
     state.mkdir(parents=True, exist_ok=True)
+    ledger = ledger_path(state)
     budget = cfg["session_budget_usd"]
     env = subject_env(claude, model, budget)
-    name = f"final-{model}"
+    name = state.name
+    own = sum(r["cost_usd"] if r["cost_usd"] is not None else budget for r in read_rows(state))
+    left = TOTAL_CAP_USD - spent(ledger)
+    if left < PLANNED_MAX_USD[model] - own:
+        print(f"STOP: {left:.2f} USD of the {TOTAL_CAP_USD} USD cap is left, less than the {PLANNED_MAX_USD[model] - own:.2f} USD this run may still need", flush=True)
+        return 4
 
     def check():
         return analyse(spec, sched, read_rows(state), integrity_problems(read_rows(state), model))
 
     try:
-        run_cells(state, name, "gate", [g["case"] for g in sched["gates"]], ["a", "b"], cfg["gate_trials"], model, budget, env, TOTAL_CAP_USD)
+        run_cells(state, name, "gate", [g["case"] for g in sched["gates"]], ["a", "b"], cfg["gate_trials"], model, budget, env, TOTAL_CAP_USD, ledger)
         report = check()
         for i, n_now in enumerate(sched["looks"]):
             if report.get("stop") in ("critical case", "all claims decided") or report.get("verdict") == "INVALID":
                 break
             rows = sched["cases"][:n_now]
-            run_cells(state, name, "test", [r["case"] for r in rows], ["a", "b"], 1, model, budget, env, TOTAL_CAP_USD)
-            run_cells(state, name, "test", [r["case"] for r in rows if r["control"]], ["control"], 1, model, budget, env, TOTAL_CAP_USD)
+            run_cells(state, name, "test", [r["case"] for r in rows], ["a", "b"], 1, model, budget, env, TOTAL_CAP_USD, ledger)
+            run_cells(state, name, "test", [r["case"] for r in rows if r["control"]], ["control"], 1, model, budget, env, TOTAL_CAP_USD, ledger)
             report = check()
-            print(f"look {i + 1} ({n_now} cases): stop={report.get('stop')} spent={spent(state, budget):.2f} USD", flush=True)
+            print(f"look {i + 1} ({n_now} cases): stop={report.get('stop')} charged={spent(ledger):.2f} USD", flush=True)
     except Stop as stop:
         print(stop.message, flush=True)
         return stop.code
     print(json.dumps(report.get("claims", report), indent=1))
     return exit_code(report)
+
+
+def isolation(model, state, claude):
+    """verify_isolation.py for one model, charged to the shared ledger: 3 sessions reserved at 1 USD, settled from the results."""
+    state = Path(state).expanduser().resolve()
+    ledger = ledger_path(state)
+    env = subject_env(claude, model, ISOLATION_SESSION_USD)
+    try:
+        ident = reserve(ledger, 3 * ISOLATION_SESSION_USD, TOTAL_CAP_USD, f"isolation check, {model}")
+    except Stop as stop:
+        print(stop.message)
+        return stop.code
+    code = subprocess.run([sys.executable, str(HERE / "verify_isolation.py"), str(state)], env=env).returncode
+    settle(ledger, ident, isolation_cost(state))
+    return code
 
 
 def smoke(state, claude, cases):
@@ -241,7 +307,7 @@ def smoke(state, claude, cases):
     budget = 0.3
     env = subject_env(claude, "sonnet", budget)
     try:
-        run_cells(state, "smoke-sonnet", "dev", cases, ["control", "a"], 1, "sonnet", budget, env, 0.6)
+        run_cells(state, "smoke-sonnet", "dev", cases, ["control", "a"], 1, "sonnet", budget, env, 0.6, state / "ledger.jsonl")
     except Stop as stop:
         print(stop.message)
         return stop.code
@@ -254,7 +320,7 @@ def smoke(state, claude, cases):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["schedule", "run", "report", "smoke"])
+    parser.add_argument("command", choices=["schedule", "run", "report", "smoke", "isolation"])
     parser.add_argument("--model", choices=sorted(MODELS), default="sonnet")
     parser.add_argument("--state", type=Path)
     parser.add_argument("--claude", type=Path, help="the Claude Code binary to run subjects with")
@@ -269,6 +335,8 @@ def main():
     if not options.state:
         parser.error("--state is required")
     claude = options.claude or Path.home() / ".local/share/claude/versions" / json.loads((HERE / "arms.json").read_text())["claude_version"]
+    if options.command == "isolation":
+        return isolation(options.model, options.state, claude)
     if options.command == "smoke":
         return smoke(options.state, claude, options.smoke_cases)
     if options.command == "run":

@@ -52,30 +52,41 @@ def verdict(model="sonnet", **kw):
     return spec, sched, report
 
 
-def run_loop(cap=None, version=None, folder="final-sonnet"):
+def run_loop(parent, folder="final-sonnet", cap=None, planned=None, version=None, kill_after=None):
     """Drive er.run with a harness that writes scripted rows instead of starting sessions.
-    Returns (rows written, exit code, the chunk sizes seen, spend at the end)."""
+    kill_after: the harness dies after writing that many rows of a chunk, as a killed session would.
+    Returns (rows in the state folder, exit code, chunk sizes seen)."""
     _, _, everything = rows("sonnet")
-    real_harness, real_cap = er.harness, er.TOTAL_CAP_USD
+    real = (er.harness, er.TOTAL_CAP_USD, dict(er.PLANNED_MAX_USD))
     chunks = []
 
     def fake(state, name, split, cases, arms, trials, env):
         chunks.append(len(cases) * len(arms) * trials)
+        written = 0
         with (Path(state) / "results.jsonl").open("a", encoding="utf-8") as handle:
             for r in everything:
                 if r["case"] in cases and r["arm"] in arms and r["trial"] < trials:
+                    if kill_after is not None and written == kill_after:
+                        raise RuntimeError("session killed")
                     handle.write(json.dumps({**r, "claude_version": version or PIN}) + "\n")
+                    written += 1
 
     er.harness = fake
     if cap is not None:
         er.TOTAL_CAP_USD = cap
+    if planned is not None:
+        er.PLANNED_MAX_USD["sonnet"] = planned
+    state = Path(parent) / folder
     try:
-        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
-            state = Path(tmp) / folder
-            code = er.run("sonnet", state, "/x/" + PIN)
-            return len(er.read_rows(state)), code, chunks, er.spent(state, 0.6)
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                code = er.run("sonnet", state, "/x/" + PIN)
+            except RuntimeError:
+                code = "killed"
+        return len(er.read_rows(state)), code, chunks
     finally:
-        er.harness, er.TOTAL_CAP_USD = real_harness, real_cap
+        er.harness, er.TOTAL_CAP_USD = real[0], real[1]
+        er.PLANNED_MAX_USD.update(real[2])
 
 
 def main():
@@ -106,18 +117,33 @@ def main():
     opus = er.analyse(opus_spec, opus_sched, rows("opus")[2])
     opus = er.analyse(opus_spec, opus_sched, rows("opus")[2])
     check("opus is analysed at one look on its 12 clusters", opus["cases_used"] == 12 and opus["claims"]["full"]["verdict"] == "IMPROVEMENT")
-    count, code, chunks, _ = run_loop()
-    check("the run loop stops after the first look, 114 scripted sessions, never a chunk over 3", (count, code) == (114, 0) and max(chunks) <= 3)
-    count, code, chunks, money = run_loop(cap=6.0)
-    check("the run loop stops before a chunk that could cross the cap", code == 4 and money <= 6.0 < money + 3 * 0.6 and count == round(money * 10))
-    other = tempfile.TemporaryDirectory()
-    ledger = Path(other.name)
-    (ledger / "final-opus").mkdir()
-    (ledger / "final-opus" / "results.jsonl").write_text(json.dumps({**rows("opus")[2][0], "cost_usd": 39.5}) + "\n", encoding="utf-8")
-    check("spend is counted across both models' folders", abs(er.spent(ledger / "final-sonnet", 0.6) - 39.5) < 1e-9)
-    other.cleanup()
-    count, code, _, _ = run_loop(version="2.1.999")
-    check("a row off the pinned version stops the run INVALID after its first chunk", code == 3 and count <= 3)
+    with tempfile.TemporaryDirectory() as tmp:
+        count, code, chunks = run_loop(tmp)
+        check("the run loop stops after the first look, 114 scripted sessions, never a chunk over 3", (count, code) == (114, 0) and max(chunks) <= 3)
+        check("the ledger holds the actual cost of every session (0.1 each)", abs(er.spent(Path(tmp) / "ledger.jsonl") - 11.4) < 1e-6)
+    with tempfile.TemporaryDirectory() as tmp:
+        count, code, chunks = run_loop(tmp, cap=6.0, planned=0.0)
+        money = er.spent(Path(tmp) / "ledger.jsonl")
+        check("the run loop stops before a chunk that could cross the cap", code == 4 and money <= 6.0 < money + 3 * 0.6 and count == round(money * 10))
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Path(tmp) / "ledger.jsonl"
+        count, code, _ = run_loop(tmp, version="2.1.999")
+        first = er.spent(ledger)
+        check("a row off the pinned version stops the run INVALID after its first chunk", code == 3 and count <= 3)
+        count2, code2, chunks2 = run_loop(tmp, folder="final-sonnet-r2", cap=first + 5.0)
+        check("a rerun after INVALID in a new folder sees the earlier spend and will not start when the rest cannot cover the plan",
+              code2 == 4 and count2 == 0 and chunks2 == [] and first > 0)
+        count3, code3, _ = run_loop(tmp, folder="final-sonnet-r3", cap=er.TOTAL_CAP_USD)
+        check("a rerun with enough left runs and its spend adds to the ledger", code3 == 0 and er.spent(ledger) > first + 11)
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Path(tmp) / "ledger.jsonl"
+        count, code, _ = run_loop(tmp, kill_after=1)
+        check("a killed session leaves its whole reservation charged, not the one row it wrote",
+              code == "killed" and count == 1 and abs(er.spent(ledger) - 2 * 0.6) < 1e-6)
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, cost in (("neutral", 0.05), ("repo-default-flags", 0.07)):
+            (Path(tmp) / f"isolation-{name}.jsonl").write_text(json.dumps({"type": "result", "total_cost_usd": cost}) + "\n", encoding="utf-8")
+        check("an isolation session with no result counts at its full 1 USD", abs(er.isolation_cost(tmp) - (0.05 + 0.07 + 1.0)) < 1e-9)
     check("the opus experiment is its 12 sampled clusters with min_clusters 12", er.MODELS["opus"]["min_clusters"] == 12 and len(er.experiment("opus")["cases"]) == 12)
     print(f"{len(failures)} failures")
     return 1 if failures else 0
