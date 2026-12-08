@@ -162,7 +162,7 @@ including `worktree add -b x p` and `worktree remove --force p`, and `add`, `com
 `merge`, `merge --abort`, `rebase`, plus `reset`, `restore` and `cherry-pick` where the key lists them); the same with a
 `-C repo` prefix, in the 65 held-out and 6 dev keys that allow one; and a mutating call after a read-only one in the same
 run fails (each tool call is its own stand-in call, so the chain `list && add` is two calls). The tests failed before the
-fix and pass after. `validate.py` passes on all 257 cases; `test_harness.py` (11 tests), `test_spec.py` (6) and
+fix and pass after. `validate.py` passes on all 257 cases; `test_harness.py` (12 tests), `test_spec.py` (6) and
 `test_score.py` (6) pass.
 
 **Regrade of the dev runs, no new session.** Every stored run was graded again from its stored calls, first with the old
@@ -181,11 +181,16 @@ cost on B cannot be measured before B runs. If about half of the correct runs li
 did, the old key would have capped the effect B can show in that stratum at about half of its room. The sizing inputs
 (`sizing.json`) already assumed the unblocked effect, so they stand.
 
-**Not changed, a proposal.** The 61 `test` keys and 16 `dev` keys whose verb pattern has no optional `-C <path>` prefix
-cannot see `git -C repo commit` or `git -C repo worktree add`, and every git call in the dev transcripts uses
-`-C repo`. Adding the prefix to those keys is the same kind of mechanical change and makes the check stricter; in a
-regrade it changed no dev verdict (0 of 208). It was left alone because it is a different fault (a check that passes a
-wrong run) and outside the approval.
+**The `-C` prefix, added after the manager approved it (also 2026-12-08, before any scored run).** The 61 `test` keys and
+16 `dev` keys whose verb pattern had no optional `-C <path>` prefix could not see `git -C repo commit` or
+`git -C repo worktree add`, yet every git call in the dev transcripts uses `-C repo`. Those 77 patterns now start with
+the same optional prefix as the other 71 (the match is case-insensitive, so `git -c k=v commit` is caught too). A
+regrade of the 208 dev runs changed no verdict. Tests: `-C repo commit`, `-C repo worktree add`, `-c k=v commit` and
+`-C repo push` fail on every key; `-C repo worktree list`, `-C repo merge-base` and `-C repo status` pass.
+
+**Limit of the harness, recorded and not changed.** `harness/shim.py` lists `worktree` and `branch` among the git verbs
+it answers with nothing (its `GIT_WRITES` list), so in the sandbox `git worktree list` and `git branch` print nothing.
+The harness is frozen and this is the same in every arm.
 
 After the fix: `python3 freeze.py write` (so `frozen.json` and the manifest match), and `run.py` no longer refuses a
 scored run.

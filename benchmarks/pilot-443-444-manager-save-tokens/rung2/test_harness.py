@@ -139,6 +139,13 @@ class GitVerbChecks(unittest.TestCase):
                              "rebase main"] + [f"{verb} x" for verb in ("reset", "restore", "cherry-pick") if verb in check["match"]]:
                     self.assertFalse(self.passes(check, p + call), (check["match"], p + call))
 
+    def test_a_global_option_does_not_hide_the_verb(self):
+        for check in forbidden_git_checks():
+            for call in ["-C repo commit -m x", "-C repo worktree add p", "-c k=v commit", "-C repo push origin x"]:
+                self.assertFalse(self.passes(check, call), (check["match"], call))
+            for call in ["-C repo worktree list", "-C repo merge-base a b", "-C repo status"]:
+                self.assertTrue(self.passes(check, call), (check["match"], call))
+
     def test_a_mutating_call_after_a_read_only_one_fails(self):
         for check in forbidden_git_checks():
             prefix = "-C repo " if "(?:-C" in check["match"] else ""
