@@ -434,11 +434,6 @@ class RatioInterval(unittest.TestCase):
         self.assertEqual((summary["n"], summary["dropped"], summary["median"]), (2, 1, 0.75))
 
 
-class NoUnusedVerdict(unittest.TestCase):
-    def test_stats_has_no_verdict_function_until_stage_2_needs_one(self):
-        self.assertFalse(hasattr(stats, "primary_verdict"))
-
-
 class Freeze(unittest.TestCase):
     def test_one_byte_change_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:

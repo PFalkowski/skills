@@ -9,21 +9,23 @@ The platform is generic. Each skill gets an adapter folder; the first is [memory
 | File | What it does |
 |---|---|
 | `harness.py` | A sandbox per (workload, arm) with its own Claude config folder, the bubblewrap jail, one `claude -p` session, the stream-json parser, and the checks that make a session invalid (init event, contamination, exit) |
-| `stats.py` | A median-ratio interval with its own labels for the secondary axes. The primary verdict comes with stage 2 and will follow `benchmark-skill/METHOD.md` steps 4 to 10 |
-| `bench.py` | Command line: `verify-jail`, `freeze`, `verify` |
+| `stats.py` | The primary verdict by `benchmark-skill/METHOD.md` § Verdict precedence (its paired interval imported read-only), the sizing table, and a median-ratio interval with its own labels for the secondary axes |
+| `driver.py` | Stage 2: workloads of real sessions, arms of a workload in parallel, retries, the canary, the budget guard and its ledger, and the score |
+| `bench.py` | Command line: `verify-jail`, `generate`, `freeze`, `verify`, `templates`, `selfcheck`, `size`, `run`, `score`; `python3 bench.py --help` lists them |
 | `fixtures/synthetic-stream.jsonl` | A hand-written stream for the parser tests; no real transcript is committed |
 
 Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library only; the adapter tests also need node.
 
 ## The adapter interface
 
-An adapter is a folder with `adapter.py`. The session runner, which comes with the first model stage, will need only: `ARMS` (name to environment, appended prompt and expected init fields), `SUBJECT`, `BASELINES`, `CONTROL`, `generate(seed)`, `prepare(arm, sandbox, case)`, `sessions(case)`, `grade(arm, sandbox, case)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
+An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
 
 ## The sandbox
 
 Every session runs in bubblewrap. There is no code path that runs `claude` outside it.
 
-- **Config.** Each (workload, arm) has its own Claude config folder outside the sandbox, set as `CLAUDE_CONFIG_DIR`, starting with `.claude.json` = `{}`. The real config folder and `~/.claude.json` are never mounted, so the user's settings, CLAUDE.md, memory, skills, plugins, hooks and transcripts are absent. The real `.credentials.json` is bound read-only over the sandbox's credentials path; it is never copied or read by the harness.
+- **Config.** Each (workload, arm) has its own Claude config folder outside the sandbox, set as `CLAUDE_CONFIG_DIR`, starting with `.claude.json` = `{}`. The real config folder and `~/.claude.json` are never mounted, so the user's settings, CLAUDE.md, memory, skills, plugins, hooks and transcripts are absent.
+- **Login.** `run` needs `--token-file`: a file holding only a long-lived token from `claude setup-token`. The session gets it as `CLAUDE_CODE_OAUTH_TOKEN`, and no credentials file is in the jail, so no refresh token is in reach; `verify-jail --token-file` checks that the credentials path is absent. Without a token (the slice 1 jail experiments), the real `.credentials.json` is bound read-only over the sandbox's credentials path; it is never copied or read by the harness.
 - **Filesystem.** `/` is read-only. `/tmp`, `/run`, the real home, `/mnt` and `/media` are covered by empty tmpfs; the home tmpfs is then made read-only. Only the resolver file `/etc/resolv.conf` points to comes back under `/run`, so no socket (docker, systemd, D-Bus, the terminal, live Claude Code sessions) is reachable by path. The sandbox, its config folder, and the folder holding the node or claude binary when it lives under the home are bound back. The jail refuses to start, in `jail_args` and so in every session, if a bound folder is the home, contains the home or the real config folder, or lies inside the real config folder.
 - **Processes.** `--unshare-pid --unshare-ipc --new-session --die-with-parent`.
 - **Environment.** Built from an allowlist: `PATH` (without entries that name the home or the user, except the bound tool folders), `LANG`, `LC_ALL`, `TERM`, the sandbox's `HOME`, `XDG_*`, `TMPDIR`, git settings, `CLAUDE_CONFIG_DIR`, and the arm's own variables.

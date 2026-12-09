@@ -16,6 +16,7 @@ STATE = Path(os.environ.get("VB_STATE") or HOME / ".agent-state" / "skills" / "b
 CLAUDE = os.path.realpath(os.environ.get("VB_CLAUDE") or next(
     (c for c in ("/usr/lib/claude-code/claude", shutil.which("claude")) if c and Path(c).exists()), "claude"))
 TOOLS = ("Bash", "Read", "Write", "Edit")
+TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
 ENV_PASS = ("PATH", "LANG", "LC_ALL", "TERM")
 SANDBOX_ENV = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "TMPDIR",
                "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM", "GIT_TERMINAL_PROMPT", "CLAUDE_CONFIG_DIR")
@@ -28,8 +29,11 @@ LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell
 
 
 class Sandbox:
-    def __init__(self, root, config):
-        self.root, self.config, self.home = root, config, root / "home"
+    """`token` is a long-lived login token from `claude setup-token`: with it the session gets the token in its environment
+    and no credentials file, so no refresh token is in reach. Without it the real credentials file is bound read-only."""
+
+    def __init__(self, root, config, token=None):
+        self.root, self.config, self.home, self.token = root, config, root / "home", token
 
     def new_work(self):
         work = self.root / f"work-{len(list(self.root.glob('work-*'))) + 1}"
@@ -46,14 +50,24 @@ class Sandbox:
             shutil.rmtree(path)
 
 
-def new_sandbox(base, name):
+def new_sandbox(base, name, token=None):
     root, config = base / "sandboxes" / name, base / "configs" / name
     if config.resolve().is_relative_to(REAL_CONFIG.resolve()):
         raise ValueError(f"a sandbox config folder may not lie inside the real config folder: {config}")
     for folder in (root / "home", root / "run", config):
         folder.mkdir(parents=True, mode=0o700)
     (config / ".claude.json").write_text("{}")
-    return Sandbox(root, config)
+    return Sandbox(root, config, token)
+
+
+def read_token(path):
+    path = Path(path)
+    if path.resolve().is_relative_to(REAL_CONFIG.resolve()):
+        raise ValueError("the token file may not lie inside the real config folder")
+    token = path.read_text(encoding="utf-8").strip()
+    if not token or any(c.isspace() for c in token):
+        raise ValueError(f"{path} must hold one token from `claude setup-token` and nothing else")
+    return token
 
 
 def _jail_files(sb):
@@ -98,9 +112,10 @@ def jail_args(sb, workdir):
     for folder in tools:
         args += ["--ro-bind", str(folder), str(folder)]
     args += ["--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf",
-             "--bind", str(sb.root), str(sb.root), "--bind", str(sb.config), str(sb.config),
-             "--ro-bind", str(REAL_CONFIG / ".credentials.json"), str(sb.config / ".credentials.json"),
-             "--remount-ro", str(HOME), "--chdir", str(workdir)]
+             "--bind", str(sb.root), str(sb.root), "--bind", str(sb.config), str(sb.config)]
+    if not sb.token:
+        args += ["--ro-bind", str(REAL_CONFIG / ".credentials.json"), str(sb.config / ".credentials.json")]
+    args += ["--remount-ro", str(HOME), "--chdir", str(workdir)]
     return args
 
 
@@ -119,6 +134,8 @@ def session_env(sb, arm_env):
                XDG_STATE_HOME=str(sb.home / ".local" / "state"), XDG_CACHE_HOME=str(sb.home / ".cache"),
                XDG_RUNTIME_DIR=str(sb.root / "run"), TMPDIR="/tmp", GIT_CONFIG_GLOBAL=str(sb.home / ".gitconfig"),
                GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0", CLAUDE_CONFIG_DIR=str(sb.config))
+    if sb.token:
+        env[TOKEN_ENV] = sb.token
     return {**env, **arm_env}
 
 
@@ -274,7 +291,7 @@ print(json.dumps({"env": dict(os.environ), "sockets": sockets, "systemctl_rc": s
                   "mounts": {m: ls(m) for m in ("/mnt", "/media", "/run/media")}, "home_entries": ls(spec["home"]),
                   "present": [p for p in spec["absent"] if os.path.lexists(p)],
                   "config_mkdir": attempt(lambda: os.mkdir(spec["config"])),
-                  "credentials_append": attempt(lambda: open(spec["credentials"], "a").close()),
+                  "credentials_append": attempt(lambda: open(spec["credentials"], "a").close()) if spec["credentials"] else "no file",
                   "resolve": {h: resolve(h) for h in spec["hosts"]},
                   "resolve4": {h: resolve(h, socket.AF_INET) for h in spec["hosts"]},
                   "resolve6": {h: resolve(h, socket.AF_INET6) for h in spec["hosts"]}}))
@@ -314,12 +331,15 @@ def jail_problems(report, facts):
     return problems
 
 
-def verify_jail(base, repo):
-    """Build a jail exactly like a session's and check from inside that it holds. Fails closed: any error is a problem."""
-    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}")
+def verify_jail(base, repo, token=None):
+    """Build a jail exactly like a session's and check from inside that it holds. Fails closed: any error is a problem.
+    With a token there must be no credentials file in the jail at all."""
+    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token)
     try:
-        spec = {"home": str(HOME), "config": str(REAL_CONFIG), "credentials": str(sb.config / ".credentials.json"),
-                "absent": [str(p) for p in (REAL_CONFIG, HOME / ".claude.json", REAL_CONFIG / "CLAUDE.md", repo)],
+        credentials = sb.config / ".credentials.json"
+        spec = {"home": str(HOME), "config": str(REAL_CONFIG), "credentials": None if token else str(credentials),
+                "absent": [str(p) for p in (REAL_CONFIG, HOME / ".claude.json", REAL_CONFIG / "CLAUDE.md", repo,
+                                            *([credentials] if token else []))],
                 "hosts": [*BLOCKED_HOSTS, MODEL_API]}
         env = session_env(sb, {})
         argv = jail_args(sb, sb.root) + ["--", "python3", "-I", "-c", JAIL_PROBE, json.dumps(spec)]
