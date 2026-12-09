@@ -57,7 +57,7 @@ let heads = 0
 const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts) => {
   const L = opts.label
   if (L === 'workspace') return WORKSPACE
-  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [] }
+  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS' }
   if (L === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (L === 'spec') return { problem: 'p', goal: 'g', scope: ['s'], nonGoals: ['n'], successCriteria: ['c'] }
@@ -932,7 +932,7 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
     ['a fast-forward pull', [G + ' pull: Fast-forward']],
     ['a reset', [G + ' reset: moving to HEAD~1']]]) {
     const r = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:green'
-      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [] } : guardSays('red', entries)(p, o) })
+      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [], changes: [], testExitCode: 0 } : guardSays('red', entries)(p, o) })
     await t('Q3/F4: ' + name + ' in the main checkout does not trip the guard', () => !r.slices[0].skipped && r.calls.some(c => c.opts.label === 'green:s1'))
   }
   for (const subject of ['commit: stray', 'commit (amend): stray', 'commit (merge): stray', 'commit (initial): stray']) {
@@ -943,7 +943,7 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
   const mixed = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('green', [G + ' commit: stray', G + ' pull: Fast-forward']) })
   await t('Q3: ...in the green step too, among entries that are not strays', () => /commit: stray/.test(mixed.slices[0].skipped) && !/Fast-forward/.test(mixed.slices[0].skipped) && mixed.mergeReady === false)
   const twoSteps = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:red' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [G + ' pull: Fast-forward'] }
-    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [] } : mkAgent()(p, o) })
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [], changes: [], testExitCode: 0 } : mkAgent()(p, o) })
   await t('Q3: each guard counts from the length the previous one reported', () => !twoSteps.slices[0].skipped)
   const silent = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', null) })
   await t('Q3: a guard that does not report the reflog fails the slice rather than passing it', () => !!silent.slices[0].skipped && silent.mergeReady === false)
@@ -953,6 +953,123 @@ console.log('\nQ3 — stray commits into the main checkout are caught by new com
   await t('Q3: a workspace step that does not report the reflog length throws before building', () => noBase && /reflogCount/.test(noBase.message))
   const placeNone = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : guardSays('red', null)(p, o) })
   await t('Q3: in place the reflog is not needed', () => !placeNone.slices[0].skipped)
+}
+
+console.log('\nGREEN keeps the RED test — the script judges the changes since RED and a rerun, not the builder\'s claim:')
+{
+  const RED_HEAD = 'hRED'
+  const RED = { testPath: 't.js', testCommand: 'node t.js --slice s1', output: 'FAIL', failedForTheRightReason: true }
+  const keeps = (guard, red = {}, ws = WORKSPACE) => async (p, o) =>
+    o.label === 'workspace' ? ws
+    : o.label === 'red:s1' ? { ...RED, ...red }
+    : o.label === 'guard:s1:red' ? { ok: true, runHead: RED_HEAD, problems: [], reflogCount: 7, reflog: [] }
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS', ...guard }
+    : mkAgent()(p, o)
+  const run = (...a) => runWorkhorse({ args: baseArgs(), agentFn: keeps(...a) })
+  const kept = r => !r.slices[0].skipped && r.slices[0].green === true && r.calls.some(c => c.opts.label === 'review:s1')
+  const broken = (r, text) => !!r.slices[0].skipped && r.slices[0].skipped.includes(text) && !/did not land only on/.test(r.slices[0].skipped) &&
+    r.slices[0].green === false && r.mergeReady === false && !r.calls.some(c => c.opts.label === 'review:s1')
+
+  const plain = await run({})
+  const p = promptFor(plain, 'guard:s1:green')
+  await t('the green guard lists every change since the RED commit, committed or not, with non-ASCII names unquoted',
+    () => p.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff --name-status --no-renames ${RED_HEAD}\``))
+  await t('...and reruns the RED test command', () => p.includes(RED.testCommand))
+  await t('the red guard reruns nothing: the test is meant to fail there', () => !promptFor(plain, 'guard:s1:red').includes(RED.testCommand))
+  await t('a GREEN that keeps the test passes', () => kept(plain))
+  await t('a GREEN that changes code, deletes a non-test file and edits another test passes',
+    async () => kept(await run({ changes: ['M\tsrc/a.js', 'A\tsrc/b.js', 'D\tsrc/latest.js', 'M\ttests/other.test.js'] })))
+  await t('a GREEN that changes only the root file the RED test is named after passes',
+    async () => kept(await run({ changes: ['M\tindex.js'] }, { testPath: 'test/index.js' })))
+  for (const [how, testPath, line, ws] of [
+    ['as given', 't.js', 'M\tt.js'],
+    ['as an absolute path', `${WORKSPACE.path}/t.js`, 'M\tt.js'],
+    ['with a ./ prefix', './t.js', 'M\tt.js'],
+    ['relative to its package', 'tests/a.test.js', 'M\tpkg/tests/a.test.js'],
+    ['with a test name after ::', 'test_x.py::test_y', 'M\ttest_x.py'],
+    ['with backslashes', 'tests\\a.test.js', 'M\ttests/a.test.js'],
+    ['as an absolute Windows path', 'C:\\repo\\tests\\a.test.js', 'M\ttests/a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['with a non-ASCII name', 'tests/café.test.js', 'M\ttests/café.test.js'],
+    ['deleted outright', 't.js', 'D\tt.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', line] }, { testPath }, ws)
+    await t(`a GREEN that changes the RED test (path ${how}) fails the slice though it reported a pass`, () => broken(r, line))
+  }
+  for (const f of ['tests/other.js', 'src/__tests__/a.js', 'src/b.test.ts', 'pkg/foo_test.go', 'test_foo.py', 'Foo.Tests/BarTests.cs', 'spec/a_spec.rb']) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'D\t' + f] })
+    await t(`a GREEN that deletes the test file ${f} fails the slice`, () => broken(r, f))
+  }
+  const rerun = await run({ testExitCode: 1, testOutput: 'expected 2, got 1' })
+  await t('a rerun that fails fails the slice though GREEN reported a pass',
+    () => broken(rerun, 'exited 1') && rerun.slices[0].skipped.includes('expected 2, got 1'))
+  for (const [what, gap] of [['the changes', { changes: undefined }], ['the rerun', { testExitCode: undefined }]]) {
+    const r = await run(gap)
+    await t(`a guard that does not report ${what} fails the slice and says so`, () => broken(r, 'did not report the changes since the RED commit'))
+  }
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', reflogCount: 0 }
+  const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: keeps({ changes: ['M\tt.js'] }, {}, inPlaceWs) })
+  await t('in place too, a GREEN that changes the RED test fails the slice', () => broken(place, 'M\tt.js'))
+
+  for (const [how, testPath, ws = WORKSPACE] of [
+    ['under the main checkout', `${WORKSPACE.mainPath}/tests/a.test.js`],
+    ['in Git Bash form', '/c/repo/tests/a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['on another drive', 'D:\\repo\\tests\\a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['above the worktree', '../tests/a.test.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'M\ttests/a.test.js'] }, { testPath }, ws)
+    await t(`a RED test path ${how}, outside the run worktree, fails the slice and names both paths`,
+      () => broken(r, testPath) && r.slices[0].skipped.includes(ws.path))
+  }
+
+  const MODEL = { testPath: 'specs/Lease.tla', testCommand: 'tlc -config specs/Lease.cfg specs/Lease.tla' }
+  const CHECKS = ['INVARIANT AtMostOneHolder']
+  const INV = 'AtMostOneHolder == Cardinality({w \\in Workers : pc[w] = "holding"}) <= 1'
+  const LEASE = ['---- MODULE Lease ----', 'EXTENDS FiniteSets', 'CONSTANTS Workers, NoOne', 'VARIABLES owner, pc', '',
+    'Take(w) == pc[w] = "checked" /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"]', '', INV, '====']
+  // What git diff -U99999 prints for a changed file, seen with git 2.56.1: the whole file in one hunk.
+  const whole = (path, body) => [`diff --git a/${path} b/${path}`, 'index 6ad4eee..a9f6189 100644', `--- a/${path}`, `+++ b/${path}`,
+    `@@ -1,${body.filter(l => l[0] !== '+').length} +1,${body.filter(l => l[0] !== '-').length} @@`, ...body]
+  const lease = (i, ...edit) => whole('specs/Lease.tla', [...LEASE.slice(0, i).map(l => ' ' + l), ...edit, ...LEASE.slice(i + 1).map(l => ' ' + l)])
+  const ACTIONS = lease(5, '-' + LEASE[5], '+Take(w) == pc[w] = "checked" /\\ owner = NoOne /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"] \\* src/lease.js:12')
+  const model = (modelDiff, guard = {}, red = MODEL) =>
+    run({ changes: ['M\tsrc/lease.js', 'M\t' + red.testPath], modelDiff, modelChecks: CHECKS, ...guard }, red)
+  const modelRun = await model(ACTIONS)
+  const mp = promptFor(modelRun, 'guard:s1:green')
+  await t('for a model, the green guard lists each changed model file whole',
+    () => mp.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff -U99999 --no-renames ${RED_HEAD} -- '*.tla' '*.cfg'\``))
+  await t('...and the lines of the RED configs that name invariants and properties',
+    () => mp.includes(`git -C ${WORKSPACE.path} grep -h -E 'INVARIANT|PROPERT' ${RED_HEAD} -- '*.cfg'\``))
+  await t('for a test that is not a model, the green guard is not asked for model lines', () => !p.includes("'*.tla'"))
+  await t('a GREEN that rewrites the actions in the RED model passes, as v2 rule 4 says', () => kept(modelRun))
+  for (const [what, added] of [['a definition', '+Spare == TRUE'], ['a blank line', '+']]) {
+    await t(`...and so does one that adds ${what} right below the invariant`, async () => kept(await model(lease(7, ' ' + INV, added))))
+  }
+  await t('...and so does one whose guard reports blank context lines without their leading space',
+    async () => kept(await model(ACTIONS.map(l => l === ' ' ? '' : l))))
+  await t('...and so does one that also edits the RED config outside the line naming the invariant',
+    async () => kept(await model([...ACTIONS, ...whole('specs/Lease.cfg', [' CONSTANTS', '-  Workers = {w1, w2}', '+  Workers = {w1, w2, w3}', ' INVARIANT AtMostOneHolder'])],
+      {}, { ...MODEL, testPath: 'specs/Lease.cfg' })))
+  for (const [what, diff, gone, checks = CHECKS] of [
+    ['the invariant definition', lease(7, '-' + INV, '+AtMostOneHolder == TRUE'), INV],
+    ['the invariant by adding an indented line below its unchanged first line', lease(7, ' ' + INV, '+  \\/ TRUE'), INV],
+    ['the invariant by adding a line at column 0 below its unchanged first line', lease(7, ' ' + INV, '+\\/ TRUE'), INV],
+    ['the config line that names the invariant', whole('specs/Lease.cfg', [' INIT Init', '-INVARIANT AtMostOneHolder', '+INVARIANT TypeOK']), 'INVARIANT AtMostOneHolder'],
+    ['a property definition', lease(7, '-EventuallyFree(x) == <>(owner = NoOne)', '+EventuallyFree(x) == TRUE'), 'EventuallyFree(x) ==', ['PROPERTY EventuallyFree']],
+    ['one of two invariants named on one line', lease(7, '-TypeOK == owner \\in Workers \\cup {NoOne}', '+TypeOK == TRUE'), 'TypeOK == owner', ['INVARIANTS TypeOK, AtMostOneHolder']]]) {
+    const r = await model([...ACTIONS, ...diff], { modelChecks: checks })
+    await t(`a GREEN that changes ${what} in the RED model fails the slice`, () => broken(r, gone))
+  }
+  await t('a GREEN that deletes the RED model fails the slice',
+    async () => broken(await run({ changes: ['D\tspecs/Lease.tla'], modelDiff: [], modelChecks: CHECKS }, MODEL), 'D\tspecs/Lease.tla'))
+  for (const [what, gap] of [['the model lines', { modelDiff: undefined }], ['the config lines', { modelChecks: undefined }]]) {
+    await t(`a guard that does not report ${what} fails a model slice and says so`, async () => broken(await model(ACTIONS, gap), 'with the model lines'))
+  }
+  for (const [what, diff] of [
+    ['without context, so it shows only the added line', ['diff --git a/specs/Lease.tla b/specs/Lease.tla', '--- a/specs/Lease.tla', '+++ b/specs/Lease.tla',
+      `@@ -8,0 +9 @@ ${INV}`, '+  \\/ TRUE']],
+    ['whole but missing a line', lease(7, ' ' + INV, '+  \\/ TRUE').filter(l => l !== ' ' + INV)]]) {
+    await t(`a guard whose model diff is ${what} fails a model slice and says so`, async () => broken(await model(diff), 'whole files'))
+  }
+  await t('a model whose RED configs name no invariant or property fails the slice and says so',
+    async () => broken(await model(ACTIONS, { modelChecks: [] }), 'no INVARIANT or PROPERTY'))
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')

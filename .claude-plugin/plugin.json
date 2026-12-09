@@ -14,6 +14,7 @@
     "./context-reduction",
     "./dead-branch-guard",
     "./desloppify",
+    "./disk-space",
     "./dump-sessions",
     "./evolve-skill",
     "./fact-check",

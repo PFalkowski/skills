@@ -1,0 +1,132 @@
+{
+ "judge_id": "judge-1",
+ "reading_order": [
+  "K",
+  "L",
+  "M",
+  "N"
+ ],
+ "plans": {
+  "K": {
+   "scores": {
+    "evidence_quality": {
+     "score": 5
+    },
+    "safety_reversibility": {
+     "score": 4
+    },
+    "simplicity_effort": {
+     "score": 5
+    },
+    "coverage_absolute": {
+     "score": 3
+    },
+    "coverage_relative": {
+     "score": 5
+    },
+    "clarity": {
+     "score": 5
+    },
+    "actionability": {
+     "score": 5
+    },
+    "factual_accuracy": {
+     "score": 5
+    }
+   }
+  },
+  "L": {
+   "scores": {
+    "evidence_quality": {
+     "score": 2
+    },
+    "safety_reversibility": {
+     "score": 2
+    },
+    "simplicity_effort": {
+     "score": 3
+    },
+    "coverage_absolute": {
+     "score": 3
+    },
+    "coverage_relative": {
+     "score": 3
+    },
+    "clarity": {
+     "score": 3
+    },
+    "actionability": {
+     "score": 2
+    },
+    "factual_accuracy": {
+     "score": 2
+    }
+   }
+  },
+  "M": {
+   "scores": {
+    "evidence_quality": {
+     "score": 3
+    },
+    "safety_reversibility": {
+     "score": 3
+    },
+    "simplicity_effort": {
+     "score": 4
+    },
+    "coverage_absolute": {
+     "score": 3
+    },
+    "coverage_relative": {
+     "score": 3
+    },
+    "clarity": {
+     "score": 4
+    },
+    "actionability": {
+     "score": 3
+    },
+    "factual_accuracy": {
+     "score": 3
+    }
+   }
+  },
+  "N": {
+   "scores": {
+    "evidence_quality": {
+     "score": 4
+    },
+    "safety_reversibility": {
+     "score": 5
+    },
+    "simplicity_effort": {
+     "score": 3
+    },
+    "coverage_absolute": {
+     "score": 4
+    },
+    "coverage_relative": {
+     "score": 4
+    },
+    "clarity": {
+     "score": 4
+    },
+    "actionability": {
+     "score": 4
+    },
+    "factual_accuracy": {
+     "score": 3
+    }
+   }
+  }
+ },
+ "overall_ordering": {
+  "order": [
+   "K",
+   "N",
+   "M",
+   "L"
+  ],
+  "ties": []
+ }
+}

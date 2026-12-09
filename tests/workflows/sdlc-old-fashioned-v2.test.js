@@ -48,7 +48,7 @@ const isRule = l => /^\d+\. /.test(l)
 const mkAgent = ({ blockLines, grillWritesCriteria }) => async (prompt, { label }) => {
   if (label === 'workspace') return { path: '/repo/.claude/worktrees/run', branch: 'workhorse/run', runHead: 'h0', mainPath: '/repo',
     mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0', reflogCount: 7 }
-  if (label.startsWith('guard:')) return { ok: true, runHead: 'h1', problems: [], reflogCount: 7, reflog: [] }
+  if (label.startsWith('guard:')) return { ok: true, runHead: 'h1', problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0 }
   if (label === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (label === 'spec') {

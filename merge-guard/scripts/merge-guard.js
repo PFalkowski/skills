@@ -8,6 +8,7 @@ const MERGE = new RegExp(String.raw`(?=(\bgh(?:\.exe)?${REPO}${GAP}pr${REPO}${GA
 const SPLIT = /[\\`]\r?(?:\n|$)/;
 const VALUED = new Set(['-A', '--author-email', '-b', '--body', '-F', '--body-file', '-t', '--subject']);
 const REVIEWED = /^[#>*\s]*Reviewed at\s+`?([0-9a-f]{7,40})\b/im;
+const GH_TIMEOUT_MS = Number(process.env.MERGE_GUARD_GH_TIMEOUT_MS) || 20000;
 const PROSE = ' If this text is prose rather than a command, pass it through a file instead.';
 
 const unquote = (word) => word.replace(/^(["'])(.*)\1$/s, '$2');
@@ -50,9 +51,13 @@ function reason(command, view) {
   return null;
 }
 
-const view = (number, repo) => JSON.parse(execFileSync('gh',
-  ['pr', 'view', number, ...(repo ? ['--repo', repo] : []), '--json', 'headRefOid,comments,reviews'],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+const view = (number, repo) => {
+  const pr = JSON.parse(execFileSync('gh',
+    ['pr', 'view', number, ...(repo ? ['--repo', repo] : []), '--json', 'headRefOid,comments,reviews'],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: GH_TIMEOUT_MS, killSignal: 'SIGKILL' }));
+  if (typeof pr?.headRefOid !== 'string' || !Array.isArray(pr.comments) || !Array.isArray(pr.reviews)) throw new Error('gh returned no PR data');
+  return pr;
+};
 
 if (require.main === module) {
   let raw = '';
@@ -60,7 +65,8 @@ if (require.main === module) {
   process.stdin.on('end', () => {
     let command;
     try { command = JSON.parse(raw).tool_input?.command ?? ''; } catch { return; }
-    const why = reason(command, view);
+    let why;
+    try { why = reason(command, view); } catch (error) { why = `merge-guard failed: ${error.message}`; }
     if (why) process.stdout.write(JSON.stringify({
       hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: why },
     }));
