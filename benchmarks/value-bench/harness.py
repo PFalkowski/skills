@@ -24,7 +24,7 @@ BLOCKED_HOSTS = ("platform.claude.com", "github.com", "api.github.com", "raw.git
 MODEL_API = "api.anthropic.com"
 LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell-snapshots/", "file-history/", "debug/", "todos/",
                "cache/", "statsig/", "telemetry/", "paste-cache/", "ide/", "jobs/", "tasks/", "plans/", "child-logs/",
-               "bridge-spawn/", "state/", "daemon", "backups/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
+               "bridge-spawn/", "state/", "daemon", "backups/", "skills/synced/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
 
 
 class Sandbox:

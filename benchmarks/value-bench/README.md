@@ -1,0 +1,44 @@
+# value-bench
+
+`benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
+
+The platform is generic. Each skill gets an adapter folder; the first is [memory-palace/](memory-palace/README.md).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `harness.py` | A sandbox per (workload, arm) with its own Claude config folder, the bubblewrap jail, one `claude -p` session, the stream-json parser, and the checks that make a session invalid (init event, contamination, exit) |
+| `stats.py` | METHOD.md's paired interval (imported from `benchmark-skill/scripts/score.py`) and its verdict steps for the primary endpoint; a median-ratio interval with its own labels for the secondary axes |
+| `bench.py` | Command line: `verify-jail`, `freeze`, `verify` |
+| `fixtures/synthetic-stream.jsonl` | A hand-written stream for the parser tests; no real transcript is committed |
+
+Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library only; the adapter tests also need node.
+
+## The adapter interface
+
+An adapter is a folder with `adapter.py`. The platform needs only: `ARMS` (name to environment, appended prompt and expected init fields), `SUBJECT`, `BASELINES`, `CONTROL`, `generate(seed)`, `prepare(arm, sandbox, case)`, `sessions(case)`, `grade(arm, sandbox, case)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
+
+## The sandbox
+
+Every session runs in bubblewrap. There is no code path that runs `claude` outside it.
+
+- **Config.** Each (workload, arm) has its own Claude config folder outside the sandbox, set as `CLAUDE_CONFIG_DIR`, starting with `.claude.json` = `{}`. The real config folder and `~/.claude.json` are never mounted, so the user's settings, CLAUDE.md, memory, skills, plugins, hooks and transcripts are absent. The real `.credentials.json` is bound read-only over the sandbox's credentials path; it is never copied or read by the harness.
+- **Filesystem.** `/` is read-only. `/tmp`, `/run`, the real home, `/mnt` and `/media` are covered by empty tmpfs; the home tmpfs is then made read-only. Only the resolver file `/etc/resolv.conf` points to comes back under `/run`, so no socket (docker, systemd, D-Bus, the terminal, live Claude Code sessions) is reachable by path. The sandbox, its config folder, and the folders of node or claude when they live under the home are bound back.
+- **Processes.** `--unshare-pid --unshare-ipc --new-session --die-with-parent`.
+- **Environment.** Built from an allowlist: `PATH`, `LANG`, `LC_ALL`, `TERM`, the sandbox's `HOME`, `XDG_*`, `TMPDIR`, git settings, `CLAUDE_CONFIG_DIR`, and the arm's own variables.
+- **Network.** Shared, because the model API needs it. `/etc/hosts` and `nsswitch.conf` are replaced so that code-hosting sites and `platform.claude.com`, the only OAuth token endpoint, resolve to 127.0.0.1. A session can then never refresh the login token, so it cannot rotate the refresh token the user's own sessions hold.
+- **Sessions.** `--no-session-persistence`, `--setting-sources ""`, `--strict-mcp-config`, `--disable-slash-commands`, tools `Bash,Read,Write,Edit`, a $1 cap, a fresh empty work folder per session. The exact command line is recorded per session.
+- **Residual risk.** Abstract Unix sockets live in the network namespace, which stays shared. `DISPLAY` is not passed, so a session would have to aim at one on purpose. A checkout outside the home is visible read-only.
+
+`python3 benchmarks/value-bench/bench.py verify-jail` builds a jail exactly like a session's, runs a probe inside it, and fails closed. It checks that no socket is under `/run`, `systemctl --user` fails, the pid and ipc namespaces are new, the environment is the allowlist, `/mnt`, `/media` and `/run/media` are empty, the real home shows nothing but the bound folders, the real config folder, `~/.claude.json`, the user's CLAUDE.md and the repository are absent, a write to the real config path fails, the credentials file is read-only, the blocked hosts resolve to 127.0.0.1 and the model API does not. Around the probe it lists the real config folder and `~/.claude.json` (name, size, modification time) and fails if an entry changed outside the paths live sessions write, or if a changed file names the sandbox. Run it before every batch of model sessions.
+
+### What the first jailed sessions showed (2026-12-09, Claude Code 2.1.340)
+- A session runs with a fresh config folder, `.claude.json` = `{}`, the credentials file read-only and `platform.claude.com` blocked; so do four in parallel.
+- Under `--no-session-persistence`, an oversized tool output (over about 100 KB) is still saved, under the sandbox's config folder at `projects/<project>/<session>/tool-results/`, and the agent reads it with `Read`. The contamination rule allows that folder.
+- A `CLAUDE.md` planted in the work folder does not load under `--setting-sources ""`.
+- A canary session asked about phrases that exist only in the user's real CLAUDE.md and auto memory answered NO to each.
+
+## State
+
+Raw transcripts, sandboxes and run records live outside the repository, in `~/.agent-state/skills/benchmark-skill/value-bench/`; set `VB_STATE` or pass `--state` to move them. `VB_CLAUDE` names the Claude Code binary.
