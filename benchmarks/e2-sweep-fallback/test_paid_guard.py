@@ -54,9 +54,10 @@ class Guard(unittest.TestCase):
     def test_the_default_binary_is_the_tripwire_and_a_child_that_reaches_it_fails_closed(self):
         self.assertEqual(os.environ["BENCH_CLAUDE"], str(paid_guard.TRIPWIRE))
         self.assertEqual(run.CLAUDE, str(paid_guard.TRIPWIRE))
-        done = subprocess.run([sys.executable, str(paid_guard.TRIPWIRE), "-p", "hello"], capture_output=True, text=True)
-        self.assertNotEqual(done.returncode, 0)
-        self.assertIn(BILLED, done.stderr)
+        child = paid_guard.GuardedPopen.__mro__[1]([sys.executable, str(paid_guard.TRIPWIRE), "-p", "hello"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        _, stderr = child.communicate()
+        self.assertNotEqual(child.returncode, 0)
+        self.assertIn(BILLED, stderr)
 
     def test_a_stand_in_inside_the_test_folder_still_runs_and_so_does_an_ordinary_program(self):
         folder = Path(tempfile.mkdtemp(prefix="e2sf-guard-", dir=TMP))
@@ -66,6 +67,32 @@ class Guard(unittest.TestCase):
         fake.chmod(0o755)
         self.assertEqual(subprocess.run([str(fake)], capture_output=True, text=True).stdout.strip(), "stand-in")
         self.assertEqual(subprocess.run(["/bin/sh", "-c", "echo ok"], capture_output=True, text=True).stdout.strip(), "ok")
+        self.assertEqual(paid_guard.ATTEMPTS, self.seen)
+
+    def test_a_bare_claude_on_the_path_reaches_the_tripwire_not_a_real_binary(self):
+        self.assertEqual(Path(os.path.realpath(shutil.which("claude"))), paid_guard.TRIPWIRE.resolve())
+
+    def test_a_claude_program_anywhere_in_argv_or_inside_a_shell_string_is_refused(self):
+        self.refused(["env", "claude", "-p", "hello"])
+        self.refused(["env", "FOO=1", run.CLAUDE, "--version"])
+        self.refused(["nohup", "timeout", "5", run.CLAUDE, "-p", "hello"])
+        self.refused(["sh", "-c", "cd /tmp && claude -p hello"])
+        self.refused(["bash", "-lc", "echo ready; claude -p hello | cat"])
+        self.refused(["env", "sh", "-c", f"cd /tmp && {run.CLAUDE} --version"])
+        self.refused("cd /tmp && claude -p hello", shell=True)
+        self.refused(f"echo ready; {run.CLAUDE} -p hello", shell=True)
+        self.refused(["sh", "-c", f"cd /tmp && {paid_guard.TRIPWIRE} -p hello"])
+
+    def test_the_word_claude_in_prose_or_in_a_stand_in_path_is_not_refused(self):
+        folder = Path(tempfile.mkdtemp(prefix="e2sf-guard-", dir=TMP))
+        self.addCleanup(shutil.rmtree, folder)
+        fake = folder / "claude"
+        fake.write_text("#!/bin/sh\necho stand-in\n")
+        fake.chmod(0o755)
+        self.assertEqual(subprocess.run(["env", str(fake)], capture_output=True, text=True).stdout.strip(), "stand-in")
+        self.assertEqual(subprocess.run(["sh", "-c", f"cd {folder} && {fake}"], capture_output=True, text=True).stdout.strip(), "stand-in")
+        self.assertEqual(subprocess.run(["echo", "the manager said claude is busy"], capture_output=True, text=True).stdout.strip(), "the manager said claude is busy")
+        self.assertEqual(subprocess.run(["sh", "-c", "echo ask claude later"], capture_output=True, text=True).stdout.strip(), "ask claude later")
         self.assertEqual(paid_guard.ATTEMPTS, self.seen)
 
     def test_a_refused_attempt_is_remembered_so_that_a_swallowed_one_still_fails_the_module(self):
