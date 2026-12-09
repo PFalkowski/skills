@@ -1,0 +1,122 @@
+{
+ "claim_scenarios": {
+  "s2_effect_expected__rest_effect_0": [
+   {
+    "s2_clusters": 20,
+    "rest_clusters": 0,
+    "rest_per_stratum": {},
+    "i": {
+     "IMPROVEMENT": 0.958,
+     "INCONCLUSIVE": 0.043
+    },
+    "ii_given_i_improvement": {},
+    "joint_i_improvement_and_ii_nmc": 0.0,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.98,
+     "ok": 0.02
+    },
+    "sessions_expected": 40,
+    "sessions_max": 50,
+    "usd_expected": 5.65,
+    "usd_max": 7.1
+   },
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 0,
+    "rest_per_stratum": {},
+    "i": {
+     "IMPROVEMENT": 0.995,
+     "INCONCLUSIVE": 0.005
+    },
+    "ii_given_i_improvement": {},
+    "joint_i_improvement_and_ii_nmc": 0.0,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.948,
+     "ok": 0.052
+    },
+    "sessions_expected": 51,
+    "sessions_max": 75,
+    "usd_expected": 7.31,
+    "usd_max": 10.65
+   },
+   {
+    "s2_clusters": 20,
+    "rest_clusters": 61,
+    "rest_per_stratum": {
+     "registered": 34,
+     "prefixed": 8,
+     "no-sweep": 19
+    },
+    "i": {
+     "IMPROVEMENT": 0.965,
+     "INCONCLUSIVE": 0.035
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.301,
+     "NO_MEANINGFUL_CHANGE": 0.699
+    },
+    "joint_i_improvement_and_ii_nmc": 0.675,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.177,
+     "ok": 0.823
+    },
+    "sessions_expected": 171,
+    "sessions_max": 203,
+    "usd_expected": 24.29,
+    "usd_max": 28.81
+   },
+   {
+    "s2_clusters": 20,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 0.943,
+     "INCONCLUSIVE": 0.058
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.05,
+     "NO_MEANINGFUL_CHANGE": 0.95
+    },
+    "joint_i_improvement_and_ii_nmc": 0.895,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.138,
+     "ok": 0.863
+    },
+    "sessions_expected": 209,
+    "sessions_max": 276,
+    "usd_expected": 29.62,
+    "usd_max": 39.15
+   },
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 0.995,
+     "INCONCLUSIVE": 0.005
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.085,
+     "NO_MEANINGFUL_CHANGE": 0.915
+    },
+    "joint_i_improvement_and_ii_nmc": 0.91,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.147,
+     "ok": 0.853
+    },
+    "sessions_expected": 230,
+    "sessions_max": 301,
+    "usd_expected": 32.6,
+    "usd_max": 42.7
+   }
+  ]
+ }
+}

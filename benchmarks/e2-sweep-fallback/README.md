@@ -193,6 +193,12 @@ simulated (`sizing-provisional-sonnet-perfect-result.json`) it reaches IMPROVEME
 placed to show NO_MEANINGFUL_CHANGE when the arms are equal (86 percent at 200 clusters) and so to catch a fallback that does harm elsewhere. Which is the question to settle before the freeze: either the claim is "B is no worse over the mix and better in S2",
 judged stratum by stratum, or the weights are revisited with evidence of how often sessions lack the workflow. The weights were not changed here, because they were declared before the pilot and the point of declaring them was not to tune them to a reachable result.
 
+## Staged sizing of the stratified claim (provisional, simulation only)
+
+`size_staged.py` sizes "option 1": (i) IMPROVEMENT of B over A in the missing stratum alone; (ii) only if (i) holds, no harm over the registered, prefixed and no-sweep strata at their declared weights renormalised (0.5625 / 0.125 / 0.3125); (iii) the observed A-minus-control gap on the whole mix. It loads `efficient.py` from a read-only copy of origin/main at 0140577 (#539). That file has no per-stratum claim, so each claim is a separate `simulate` on a sub-design of one simulated world (same Beta case draws, icc 0.3). The sensitivity gate of `call()` sees only the strata of the design it runs on, so for (i) and (ii) it is bypassed and (iii) reports it on the whole mix, with control runs on half the cases of every stratum. The floor test (A rate at or below the margin) is bypassed in the main tables and left on in the `-as-written` files. B is assumed to cost the same per session as A. Inputs: `sizing-staged-*.json`; results: the `-result.json` files beside them.
+
+The earlier `sizing-provisional-*` files used the copy of `efficient.py` in this branch's base, which gates on a lower confidence bound of the gap. Main's gate compares the observed gap itself with the margin, which is the rule used here.
+
 ## Files
 
 `run.py` (runs sessions), `build.py` (spec to case, key, examples), `worlds.py` (what a case shows of the saved workflows), `edits.py` (arm B from its one file), `grade.py`, `validate.py`,

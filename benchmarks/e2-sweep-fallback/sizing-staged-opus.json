@@ -1,0 +1,61 @@
+{
+ "note": "PROVISIONAL staged sizing (option 1), Opus. Rates as sizing-provisional-opus.json (1 trial, 8 to 11 dev cases, thin); efficient.py as for Sonnet. B is assumed to cost the same per session as A.",
+ "edits": [
+  "e2"
+ ],
+ "strata": {
+  "registered": {
+   "cases": 45,
+   "a": 0.97,
+   "control": 0.9,
+   "icc": 0.3
+  },
+  "missing": {
+   "cases": 20,
+   "a": 0.03,
+   "control": 0.03,
+   "icc": 0.3
+  },
+  "prefixed": {
+   "cases": 10,
+   "a": 0.97,
+   "control": 0.9,
+   "icc": 0.3
+  },
+  "no-sweep": {
+   "cases": 25,
+   "a": 0.97,
+   "control": 0.5,
+   "icc": 0.3
+  }
+ },
+ "usd": {
+  "a": 0.1565,
+  "control": 0.0843
+ },
+ "sims": 400,
+ "seed": 22,
+ "effect_scenarios": {
+  "expected": 0.6,
+  "perfect": 0.94
+ },
+ "rest_scenarios": {
+  "0": 0.0,
+  "-0.10": -0.1
+ },
+ "control_fraction": 0.5,
+ "grid": [
+  [
+   15,
+   0
+  ],
+  [
+   20,
+   15
+  ],
+  [
+   30,
+   30
+  ]
+ ]
+}
