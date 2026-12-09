@@ -21,7 +21,7 @@ When the head moved after the newest review, it denies and names the delta to re
 - a merge that does not name its PR literally;
 - `--auto`, which would also merge commits pushed after the review. It refuses the flag with any value too, `--auto=false` included;
 - a merge command with a line that ends in a backslash or a backtick: it does not read a command split over lines, so write the merge on one line;
-- a PR that `gh` cannot read.
+- a PR that `gh` cannot read: it fails, prints something that is not a PR, or takes longer than 20 seconds (it is then killed). Any other error inside the hook denies too. Claude Code lets a tool call through when a hook hangs, times out or exits with a code other than 0 or 2, so the hook answers with a denial itself instead of failing.
 
 Other commands pass untouched, and unreadable hook input fails open.
 

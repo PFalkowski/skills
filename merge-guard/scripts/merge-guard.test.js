@@ -1,7 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { reason } = require('./merge-guard.js');
 
 const HEAD = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
@@ -146,4 +148,50 @@ test('the hook stays silent for a command that merges nothing', () => {
   const hook = path.join(__dirname, 'merge-guard.js');
   const input = JSON.stringify({ tool_input: { command: 'git status' } });
   assert.strictEqual(execFileSync('node', [hook], { input }).toString(), '');
+});
+
+function runHook(ghBody, env = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'merge-guard-'));
+  try {
+    const script = path.join(dir, 'gh.js');
+    fs.writeFileSync(script, ghBody);
+    if (process.platform === 'win32') fs.writeFileSync(path.join(dir, 'gh.cmd'), `@node "${script}" %*\r\n`);
+    else {
+      fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\nexec node "${script}" "$@"\n`);
+      fs.chmodSync(path.join(dir, 'gh'), 0o755);
+    }
+    const input = JSON.stringify({ tool_input: { command: 'gh pr merge 42 --squash' } });
+    const started = Date.now();
+    const run = spawnSync('node', [path.join(__dirname, 'merge-guard.js')], {
+      input, encoding: 'utf8', timeout: 15000,
+      env: { ...process.env, PATH: dir + path.delimiter + process.env.PATH, ...env },
+    });
+    return { ...run, ms: Date.now() - started };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const denial = (run) => JSON.parse(run.stdout).hookSpecificOutput;
+
+test('the hook denies, and does not hang, when gh hangs', () => {
+  const run = runHook('setInterval(() => {}, 1000);', { MERGE_GUARD_GH_TIMEOUT_MS: '500' });
+  assert.strictEqual(run.status, 0);
+  assert.strictEqual(denial(run).permissionDecision, 'deny');
+  assert.match(denial(run).permissionDecisionReason, /could not read PR 42/);
+  assert.ok(run.ms < 10000, `took ${run.ms} ms`);
+});
+
+test('the hook denies when gh exits with an error', () => {
+  const run = runHook('process.stderr.write("HTTP 502"); process.exit(1);');
+  assert.strictEqual(run.status, 0);
+  assert.strictEqual(denial(run).permissionDecision, 'deny');
+});
+
+test('the hook denies when gh prints something that is not a PR', () => {
+  for (const body of ['console.log("null");', 'console.log("{}");', 'console.log("not json");']) {
+    const run = runHook(body);
+    assert.strictEqual(run.status, 0, body);
+    assert.strictEqual(denial(run).permissionDecision, 'deny', body);
+  }
 });
