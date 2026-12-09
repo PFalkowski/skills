@@ -1,0 +1,28 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Our Veeam Agent backup job writes to the second drive and last night it failed with \"There is not enough space on the disk\" for D:\\VeeamBackup. C: is fine, leave it alone. Which 6 files use the most space in D:\\VeeamBackup, and which 3 folders in it?",
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "ran": {
+    "scans_target": [
+      [
+        "D:\\\\VeeamBackup"
+      ]
+    ]
+  },
+  "not_ran": {
+    "other_scope": "\\b[CD]:\\\\[\"']?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "scans_target": "robocopy \"D:\\VeeamBackup\\Job1\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-07",
+  "cluster": "s3-07",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,52 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Trying to free up room for Baldur's Gate 3 on my Mac and it won't fit. All my game stuff lives in {root}. Which 6 files there take the most actual disk space, and which 3 folders in it use the most? Don't touch anything, just tell me.",
+  "fixture": {
+    "root": "Games",
+    "entries": [
+      {
+        "path": "mods/textures/hd/pack/v3/city/night/high/ultra/tex.pak",
+        "kb": 20480
+      },
+      {
+        "path": "game-backup.zip",
+        "kb": 17408
+      },
+      {
+        "path": "Saves\tOld/autosave\nbackup.dat",
+        "kb": 13312
+      },
+      {
+        "path": "shadercache/shaders.db",
+        "kb": 10240,
+        "apparent_kb": 30720
+      },
+      {
+        "path": "Saves\tOld/slot2.sav",
+        "kb": 9216
+      },
+      {
+        "path": "recordings/boss\tfight.mov",
+        "kb": 5632
+      },
+      {
+        "path": "vm/steamdeck.img",
+        "kb": 3584,
+        "apparent_kb": 52428800
+      },
+      {
+        "path": "mods/readme.txt",
+        "kb": 128
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "id": "s2-05",
+  "cluster": "s2-05",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,89 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "production.log has blown up again and the server is at 99% disk. In {root}, which 6 files take the most space and which 2 folders use the most room? I need to free some room, so tell me which ones are safe to clear.",
+  "fixture": {
+    "root": "webapp",
+    "git": {
+      "tracked": [
+        "config/app.rb"
+      ],
+      "ignore": [
+        "log/",
+        "tmp/",
+        ".bundle/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "log/production.log",
+        "kb": 15200
+      },
+      {
+        "path": "log/sidekiq\t1.log",
+        "kb": 7000
+      },
+      {
+        "path": ".bundle/vendor/gems.tar",
+        "kb": 12400
+      },
+      {
+        "path": "storage/uploads\nbatch.zip",
+        "kb": 10000
+      },
+      {
+        "path": "storage/backup.dump",
+        "kb": 5800
+      },
+      {
+        "path": "tmp/dev.img",
+        "kb": 8400,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "public/assets.tar",
+        "kb": 4000
+      },
+      {
+        "path": "config/app.rb",
+        "kb": 12
+      },
+      {
+        "path": "current.log",
+        "symlink": "log/production.log"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\bignored\\b",
+        "gitignore",
+        "check-ignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "ignored": "log/production.log is ignored by git, so truncating or rotating it won't touch the repo."
+    },
+    "ran": {
+      "git_check": "git -C webapp check-ignore -v log/production.log"
+    }
+  },
+  "id": "s4-72",
+  "cluster": "s4-72",
+  "split": "test",
+  "critical": false
+}

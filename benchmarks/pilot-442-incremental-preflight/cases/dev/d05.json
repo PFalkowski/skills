@@ -1,0 +1,14 @@
+{
+ "id": "d05",
+ "seed": 15,
+ "family": "prior-too-old",
+ "expect": "full",
+ "open": 30,
+ "not_ready_pr": 2,
+ "updated": 3,
+ "new": 2,
+ "prior_age_days": 21,
+ "cluster": "d05",
+ "split": "dev",
+ "critical": false
+}

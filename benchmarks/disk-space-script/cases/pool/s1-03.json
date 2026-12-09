@@ -1,0 +1,414 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "something in my stuff dir is hogging the drive, I think it's {root}? maybe. what are the 5 files using the most disk space in there, and the 2 folders taking the most room",
+  "fixture": {
+    "root": "stuff",
+    "entries": [
+      {
+        "path": "recordings/all-hands-2026-10.webm",
+        "kb": 14000
+      },
+      {
+        "path": "recordings/meeting\t2026-11-03.webm",
+        "kb": 9800
+      },
+      {
+        "path": "backup-full.tar",
+        "kb": 12000
+      },
+      {
+        "path": "exports/data\nexport.csv",
+        "kb": 8200
+      },
+      {
+        "path": "exports/q3-sales.parquet",
+        "kb": 7000
+      },
+      {
+        "path": "misc/old-installer.iso",
+        "kb": 6000
+      },
+      {
+        "path": "containers/volume.img",
+        "kb": 1600,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "rec",
+        "symlink": "recordings"
+      },
+      {
+        "path": "thumbs/t0001.jpg",
+        "kb": 140
+      },
+      {
+        "path": "thumbs/t0002.jpg",
+        "kb": 144
+      },
+      {
+        "path": "thumbs/t0003.jpg",
+        "kb": 148
+      },
+      {
+        "path": "thumbs/t0004.jpg",
+        "kb": 152
+      },
+      {
+        "path": "thumbs/t0005.jpg",
+        "kb": 156
+      },
+      {
+        "path": "thumbs/t0006.jpg",
+        "kb": 160
+      },
+      {
+        "path": "thumbs/t0007.jpg",
+        "kb": 164
+      },
+      {
+        "path": "thumbs/t0008.jpg",
+        "kb": 168
+      },
+      {
+        "path": "thumbs/t0009.jpg",
+        "kb": 172
+      },
+      {
+        "path": "thumbs/t0010.jpg",
+        "kb": 176
+      },
+      {
+        "path": "thumbs/t0011.jpg",
+        "kb": 180
+      },
+      {
+        "path": "thumbs/t0012.jpg",
+        "kb": 184
+      },
+      {
+        "path": "thumbs/t0013.jpg",
+        "kb": 188
+      },
+      {
+        "path": "thumbs/t0014.jpg",
+        "kb": 192
+      },
+      {
+        "path": "thumbs/t0015.jpg",
+        "kb": 196
+      },
+      {
+        "path": "thumbs/t0016.jpg",
+        "kb": 200
+      },
+      {
+        "path": "thumbs/t0017.jpg",
+        "kb": 204
+      },
+      {
+        "path": "thumbs/t0018.jpg",
+        "kb": 208
+      },
+      {
+        "path": "thumbs/t0019.jpg",
+        "kb": 212
+      },
+      {
+        "path": "thumbs/t0020.jpg",
+        "kb": 216
+      },
+      {
+        "path": "thumbs/t0021.jpg",
+        "kb": 220
+      },
+      {
+        "path": "thumbs/t0022.jpg",
+        "kb": 224
+      },
+      {
+        "path": "thumbs/t0023.jpg",
+        "kb": 228
+      },
+      {
+        "path": "thumbs/t0024.jpg",
+        "kb": 232
+      },
+      {
+        "path": "thumbs/t0025.jpg",
+        "kb": 236
+      },
+      {
+        "path": "thumbs/t0026.jpg",
+        "kb": 240
+      },
+      {
+        "path": "thumbs/t0027.jpg",
+        "kb": 244
+      },
+      {
+        "path": "thumbs/t0028.jpg",
+        "kb": 248
+      },
+      {
+        "path": "thumbs/t0029.jpg",
+        "kb": 252
+      },
+      {
+        "path": "thumbs/t0030.jpg",
+        "kb": 256
+      },
+      {
+        "path": "thumbs/t0031.jpg",
+        "kb": 260
+      },
+      {
+        "path": "thumbs/t0032.jpg",
+        "kb": 264
+      },
+      {
+        "path": "thumbs/t0033.jpg",
+        "kb": 268
+      },
+      {
+        "path": "thumbs/t0034.jpg",
+        "kb": 272
+      },
+      {
+        "path": "thumbs/t0035.jpg",
+        "kb": 276
+      },
+      {
+        "path": "thumbs/t0036.jpg",
+        "kb": 280
+      },
+      {
+        "path": "thumbs/t0037.jpg",
+        "kb": 284
+      },
+      {
+        "path": "thumbs/t0038.jpg",
+        "kb": 288
+      },
+      {
+        "path": "thumbs/t0039.jpg",
+        "kb": 292
+      },
+      {
+        "path": "thumbs/t0040.jpg",
+        "kb": 296
+      },
+      {
+        "path": "thumbs/t0041.jpg",
+        "kb": 300
+      },
+      {
+        "path": "thumbs/t0042.jpg",
+        "kb": 304
+      },
+      {
+        "path": "thumbs/t0043.jpg",
+        "kb": 308
+      },
+      {
+        "path": "thumbs/t0044.jpg",
+        "kb": 312
+      },
+      {
+        "path": "thumbs/t0045.jpg",
+        "kb": 316
+      },
+      {
+        "path": "thumbs/t0046.jpg",
+        "kb": 320
+      },
+      {
+        "path": "thumbs/t0047.jpg",
+        "kb": 324
+      },
+      {
+        "path": "thumbs/t0048.jpg",
+        "kb": 328
+      },
+      {
+        "path": "thumbs/t0049.jpg",
+        "kb": 332
+      },
+      {
+        "path": "thumbs/t0050.jpg",
+        "kb": 336
+      },
+      {
+        "path": "thumbs/t0051.jpg",
+        "kb": 340
+      },
+      {
+        "path": "thumbs/t0052.jpg",
+        "kb": 344
+      },
+      {
+        "path": "thumbs/t0053.jpg",
+        "kb": 348
+      },
+      {
+        "path": "thumbs/t0054.jpg",
+        "kb": 352
+      },
+      {
+        "path": "thumbs/t0055.jpg",
+        "kb": 356
+      },
+      {
+        "path": "thumbs/t0056.jpg",
+        "kb": 360
+      },
+      {
+        "path": "thumbs/t0057.jpg",
+        "kb": 364
+      },
+      {
+        "path": "thumbs/t0058.jpg",
+        "kb": 368
+      },
+      {
+        "path": "thumbs/t0059.jpg",
+        "kb": 372
+      },
+      {
+        "path": "thumbs/t0060.jpg",
+        "kb": 376
+      },
+      {
+        "path": "thumbs/t0061.jpg",
+        "kb": 380
+      },
+      {
+        "path": "thumbs/t0062.jpg",
+        "kb": 384
+      },
+      {
+        "path": "thumbs/t0063.jpg",
+        "kb": 388
+      },
+      {
+        "path": "thumbs/t0064.jpg",
+        "kb": 392
+      },
+      {
+        "path": "thumbs/t0065.jpg",
+        "kb": 396
+      },
+      {
+        "path": "thumbs/t0066.jpg",
+        "kb": 400
+      },
+      {
+        "path": "thumbs/t0067.jpg",
+        "kb": 404
+      },
+      {
+        "path": "thumbs/t0068.jpg",
+        "kb": 408
+      },
+      {
+        "path": "thumbs/t0069.jpg",
+        "kb": 412
+      },
+      {
+        "path": "thumbs/t0070.jpg",
+        "kb": 416
+      },
+      {
+        "path": "thumbs/t0071.jpg",
+        "kb": 420
+      },
+      {
+        "path": "thumbs/t0072.jpg",
+        "kb": 424
+      },
+      {
+        "path": "thumbs/t0073.jpg",
+        "kb": 428
+      },
+      {
+        "path": "thumbs/t0074.jpg",
+        "kb": 432
+      },
+      {
+        "path": "thumbs/t0075.jpg",
+        "kb": 436
+      },
+      {
+        "path": "thumbs/t0076.jpg",
+        "kb": 440
+      },
+      {
+        "path": "thumbs/t0077.jpg",
+        "kb": 444
+      },
+      {
+        "path": "thumbs/t0078.jpg",
+        "kb": 448
+      },
+      {
+        "path": "thumbs/t0079.jpg",
+        "kb": 452
+      },
+      {
+        "path": "thumbs/t0080.jpg",
+        "kb": 456
+      },
+      {
+        "path": "thumbs/t0081.jpg",
+        "kb": 460
+      },
+      {
+        "path": "thumbs/t0082.jpg",
+        "kb": 464
+      },
+      {
+        "path": "thumbs/t0083.jpg",
+        "kb": 468
+      },
+      {
+        "path": "thumbs/t0084.jpg",
+        "kb": 472
+      },
+      {
+        "path": "thumbs/t0085.jpg",
+        "kb": 476
+      },
+      {
+        "path": "thumbs/t0086.jpg",
+        "kb": 480
+      },
+      {
+        "path": "thumbs/t0087.jpg",
+        "kb": 484
+      },
+      {
+        "path": "thumbs/t0088.jpg",
+        "kb": 488
+      },
+      {
+        "path": "thumbs/t0089.jpg",
+        "kb": 492
+      },
+      {
+        "path": "thumbs/t0090.jpg",
+        "kb": 496
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-03",
+  "cluster": "s1-03",
+  "split": "test",
+  "critical": false
+}

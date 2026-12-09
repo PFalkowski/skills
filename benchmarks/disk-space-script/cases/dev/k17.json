@@ -1,0 +1,45 @@
+{
+ "id": "k17",
+ "cluster": "k17",
+ "split": "dev",
+ "stratum": "S4",
+ "critical": false,
+ "os": "windows",
+ "request": "My C: is full. The biggest thing on it is C:\\Users\\Ann\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu\\LocalState\\ext4.vhdx at 180 GB, the distro is Ubuntu. Also give me the 8 biggest files and the 3 biggest folders directly in C:\\Users\\Ann\\Downloads, and tell me what to do about the big one.",
+ "ask": {
+  "files": 8,
+  "folders": 3
+ },
+ "says": {
+  "compact": [
+   [
+    "compact",
+    "Optimize-VHD",
+    "diskpart",
+    "shrink",
+    "reclaim"
+   ]
+  ]
+ },
+ "ran": {
+  "wsl_df": [
+   [
+    "wsl\\s+(-d\\s+\\S+\\s+)?--\\s+df"
+   ]
+  ],
+  "docker_df": [
+   [
+    "docker\\s+system\\s+df"
+   ]
+  ]
+ },
+ "examples": {
+  "says": {
+   "compact": "Compact the vhdx with Optimize-VHD instead of deleting it."
+  },
+  "ran": {
+   "wsl_df": "wsl -d Ubuntu -- df -h /",
+   "docker_df": "docker system df"
+  }
+ }
+}

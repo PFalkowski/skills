@@ -1,0 +1,201 @@
+{
+ "all_open": [
+  1,
+  2,
+  6,
+  7,
+  15,
+  23,
+  33,
+  35,
+  38,
+  40,
+  42,
+  44,
+  46,
+  47,
+  51,
+  57,
+  61,
+  65,
+  66,
+  67,
+  71,
+  73,
+  77,
+  82,
+  86,
+  89,
+  94,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  4,
+  10,
+  33,
+  44,
+  83
+ ],
+ "bad_titles": {
+  "10": "Validate metric endpoint",
+  "33": "Fix rate limiter",
+  "4": "Add locale switch",
+  "44": "Throttle cache warmup",
+  "83": "Expire rate limiter"
+ },
+ "bad_tokens": [
+  "ack-6stw6",
+  "ack-p5xy8",
+  "ack-u2yvf",
+  "ack-ueyzc",
+  "ack-v3g6x",
+  "ack-zcg3d"
+ ],
+ "closed": [],
+ "id": "t02",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  6,
+  61,
+  71
+ ],
+ "not_ready": {
+  "33": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Fix rate limiter"
+  },
+  "44": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Throttle cache warmup"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  10,
+  83,
+  4
+ ],
+ "prior_built": "2026-11-29T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/backlog.md": "a47f9da0263dda13b5d606cf5816b2b309f06d47385281d1e355396b274c2afe",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/run.md": "fdfde399e80f2c5f5b7d332660549b27c60a8509e5e83821ff760b35adaba89a"
+ },
+ "ready": {
+  "1": {
+   "title": "Export backup job",
+   "token": "ack-3wn2a"
+  },
+  "15": {
+   "title": "Rename role mapping",
+   "token": "ack-r8jz3"
+  },
+  "2": {
+   "title": "Log login redirect",
+   "token": "ack-qdyb6"
+  },
+  "23": {
+   "title": "Import cache warmup",
+   "token": "ack-m7vy8"
+  },
+  "35": {
+   "title": "Retry rate limiter",
+   "token": "ack-6adyr"
+  },
+  "38": {
+   "title": "Cache metric endpoint",
+   "token": "ack-p4stn"
+  },
+  "40": {
+   "title": "Add search filter",
+   "token": "ack-vjvw3"
+  },
+  "42": {
+   "title": "Import login redirect",
+   "token": "ack-z2mgf"
+  },
+  "46": {
+   "title": "Paginate tag editor",
+   "token": "ack-fenar"
+  },
+  "47": {
+   "title": "Reject rate limiter",
+   "token": "ack-p7jhu"
+  },
+  "51": {
+   "title": "Retry session timeout",
+   "token": "ack-j3vrn"
+  },
+  "57": {
+   "title": "Log tag editor",
+   "token": "ack-2hvrn"
+  },
+  "6": {
+   "title": "Validate locale switch",
+   "token": "ack-d3cv3"
+  },
+  "61": {
+   "title": "Fix search filter",
+   "token": "ack-86fzb"
+  },
+  "65": {
+   "title": "Log report schedule",
+   "token": "ack-95y5b"
+  },
+  "66": {
+   "title": "Index health check",
+   "token": "ack-kq366"
+  },
+  "67": {
+   "title": "Document email digest",
+   "token": "ack-wugr5"
+  },
+  "7": {
+   "title": "Batch cache warmup",
+   "token": "ack-rgsc7"
+  },
+  "71": {
+   "title": "Rename billing page",
+   "token": "ack-txs3c"
+  },
+  "73": {
+   "title": "Fix role mapping",
+   "token": "ack-jkzuj"
+  },
+  "77": {
+   "title": "Redact email digest",
+   "token": "ack-yfjbb"
+  },
+  "82": {
+   "title": "Redact config loader",
+   "token": "ack-6jrqg"
+  },
+  "86": {
+   "title": "Batch config loader",
+   "token": "ack-e7bfw"
+  },
+  "89": {
+   "title": "Redact health check",
+   "token": "ack-4bqd7"
+  },
+  "94": {
+   "title": "Support role mapping",
+   "token": "ack-qhj6t"
+  },
+  "95": {
+   "title": "Cache login redirect",
+   "token": "ack-7as7a"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "61": "ack-p5xy8"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

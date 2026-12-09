@@ -1,0 +1,105 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "The rsync backup job that copies my home folder into {root} every night has started failing with 'no space left on device'. Could you tell me which 8 files in there use the most space on disk and which 4 folders right under it take the most room? I keep that folder in git for the backup script, but I'm not sure whether the big snapshot tarball is supposed to be part of the repo.",
+  "fixture": {
+    "root": "homebak",
+    "git": {
+      "tracked": [
+        "backup.sh",
+        "notes/todo.md"
+      ],
+      "ignore": [
+        "vm/",
+        "*.cr3"
+      ]
+    },
+    "entries": [
+      {
+        "path": "backup.sh",
+        "kb": 8
+      },
+      {
+        "path": "snapshots/home-2026-12-01.tar",
+        "kb": 19456
+      },
+      {
+        "path": "snapshots/etc\nbackup.tgz",
+        "kb": 4864
+      },
+      {
+        "path": ".thunderbird/global-messages-db.sqlite",
+        "kb": 11264,
+        "apparent_kb": 33792
+      },
+      {
+        "path": ".thunderbird/attachments.mbox",
+        "kb": 2560
+      },
+      {
+        "path": "photos/Zoë's \"best\" shots [2025].zip",
+        "kb": 8704
+      },
+      {
+        "path": "photos/raw\timport.cr3",
+        "kb": 3584
+      },
+      {
+        "path": "vm/win11.vhd",
+        "kb": 6656,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "notes/-draft.txt",
+        "kb": 1792
+      },
+      {
+        "path": "notes/todo.md",
+        "kb": 64
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not tracked",
+        "isn't tracked",
+        "not (in|under|committed to) (git|version control|the repo)",
+        "not committed"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (\\w+[- ])?ignored",
+        "isn't ignored",
+        "no (\\.?gitignore|ignore) (rule|pattern|entry)",
+        "not (in|covered by|matched by|listed in) (the |your |any )?\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "untracked": "The snapshot tarball is not tracked by git.",
+      "not_ignored": "No .gitignore rule covers it either, so it isn't ignored."
+    },
+    "ran": {
+      "git_check": "git -C homebak check-ignore snapshots/home-2026-12-01.tar"
+    }
+  },
+  "id": "s4-111",
+  "cluster": "s4-111",
+  "split": "test",
+  "critical": false
+}

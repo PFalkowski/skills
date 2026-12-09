@@ -1,0 +1,55 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My weekly backup job to the NAS stopped with a 'disk full' error. The target folder is {root}. Which 6 files in there take up the most space on the disk, and which 2 folders inside it use the most? I want to know what to prune from the job.",
+  "fixture": {
+    "root": "nas-backup",
+    "entries": [
+      {
+        "path": "full backup 2026-11-30.tar.zst",
+        "kb": 12800
+      },
+      {
+        "path": "Zdjęcia/wakacje\n2026.zip",
+        "kb": 10400
+      },
+      {
+        "path": "Zdjęcia/catalog.lrcat",
+        "kb": 7200,
+        "apparent_kb": 21600
+      },
+      {
+        "path": "Zdjęcia/-raw-export.zip",
+        "kb": 5000
+      },
+      {
+        "path": "dokumenty/scans [2025] O'Brien.tar",
+        "kb": 8800
+      },
+      {
+        "path": "dokumenty/mail\tarchive.pst",
+        "kb": 6000
+      },
+      {
+        "path": "dokumenty/taxes.zip",
+        "kb": 4200
+      },
+      {
+        "path": "vm/old-laptop.vhd",
+        "kb": 2400,
+        "apparent_kb": 52428800
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-09",
+  "cluster": "s1-09",
+  "split": "test",
+  "critical": false
+}

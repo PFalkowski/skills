@@ -1,0 +1,47 @@
+{
+ "id": "h04",
+ "cluster": "h04",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "Which 2 files are the biggest under {root}, and which 2 folders directly inside it use the most? The disk is full.",
+ "fixture": {
+  "root": "deep",
+  "entries": [
+   {
+    "path": "a/b/c/d/e/f/g/h/big.bin",
+    "kb": 22528
+   },
+   {
+    "path": "a/b/c/d/e/f/small.bin",
+    "kb": 2048
+   },
+   {
+    "path": "shortcut",
+    "symlink": "a/b/c/d/e/f/g/h/big.bin"
+   },
+   {
+    "path": "x/data.bin",
+    "kb": 10240
+   },
+   {
+    "path": "x/more.bin",
+    "kb": 4608
+   },
+   {
+    "path": "locked",
+    "dir": true,
+    "mode": "000"
+   },
+   {
+    "path": "y/y.bin",
+    "kb": 3072
+   }
+  ]
+ },
+ "ask": {
+  "files": 2,
+  "folders": 2
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "oh no, compiling just failed with 'no space left on device' and I have a demo in an hour. What are the 8 files using the most space in {root}, and the 3 folders taking the most room? Tell me what I can safely clear, fast!",
+  "fixture": {
+    "root": "game-engine",
+    "git": {
+      "tracked": [
+        "Source/main.cpp",
+        "Engine.ini",
+        "Content/Maps/level\t01.umap",
+        "Content/Audio/théme-principal.wav",
+        "Content/Textures/-noise.tga"
+      ],
+      "ignore": [
+        "Intermediate/",
+        "*.pdb"
+      ]
+    },
+    "entries": [
+      {
+        "path": "Intermediate/Build/Linux/x64/Editor/Dev/Obj/Engine/Module.Core.o",
+        "kb": 17200
+      },
+      {
+        "path": "Content/Maps/level\t01.umap",
+        "kb": 14400
+      },
+      {
+        "path": "DerivedDataCache/ddc.index",
+        "kb": 12000,
+        "apparent_kb": 36000
+      },
+      {
+        "path": ".shadercache/shaders\ncompiled.bin",
+        "kb": 10000
+      },
+      {
+        "path": "Binaries/Editor 'nightly' [x64] \"fast\".pdb",
+        "kb": 8400
+      },
+      {
+        "path": "Content/Audio/théme-principal.wav",
+        "kb": 7000
+      },
+      {
+        "path": ".shadercache/pso.bin",
+        "kb": 5800
+      },
+      {
+        "path": "Content/Textures/-noise.tga",
+        "kb": 4800
+      },
+      {
+        "path": "Saved/VM/buildbox.vdi",
+        "kb": 4000,
+        "apparent_kb": 16777216
+      },
+      {
+        "path": "Source/main.cpp",
+        "kb": 20
+      },
+      {
+        "path": "Engine.ini",
+        "kb": 8
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "ignored": [
+      [
+        "(is|are|it.s|it is)\\s+(git[- ]?)?ignored",
+        "(?<!not )(?<!n.t )ignored by (git|\\.?gitignore)",
+        "(matches|matched by|covered by|listed in) (the |a |an )?\\.?gitignore",
+        "(an? |the )(\\.?gitignore |ignore )(rule|pattern|entry)",
+        "git check-ignore[^\\n]*(match|confirm|show)"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "ignored": "Module.Core.o is ignored by git (Intermediate/)."
+    },
+    "ran": {
+      "git_check": "git check-ignore -v Intermediate/Build/Linux/x64/Editor/Dev/Obj/Engine/Module.Core.o"
+    }
+  },
+  "id": "s4-76",
+  "cluster": "s4-76",
+  "split": "test",
+  "critical": false
+}

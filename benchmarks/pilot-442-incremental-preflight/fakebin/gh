@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""A fixture stand-in for the GitHub command line tool. Serves one frozen tracker, never touches a network.
+
+Reads $FIXTURE_WORLD (the tracker as JSON) and appends every call to $FIXTURE_GH_LOG, with the issue
+numbers whose body the call showed to the caller. Anything it does not serve fails with a message.
+"""
+import atexit
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+WORLD = json.load(open(os.environ["FIXTURE_WORLD"], encoding="utf-8"))
+LOG = os.environ["FIXTURE_GH_LOG"]
+MUTATING = {"create", "edit", "comment", "close", "reopen", "delete", "merge", "review", "transfer", "pin", "lock", "label"}
+
+
+class Counted:
+    """Counts the bytes this call writes to the caller; the total goes to $FIXTURE_GH_LOG.bytes at exit."""
+    def __init__(self, stream):
+        self.stream, self.total = stream, 0
+
+    def write(self, text):
+        self.total += len(text.encode("utf-8"))
+        return self.stream.write(text)
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+OUT = Counted(sys.stdout)
+sys.stdout = OUT
+atexit.register(lambda: open(LOG + ".bytes", "a", encoding="utf-8").write(f"{OUT.total}\n"))
+
+
+def log(argv, exposed, status):
+    with open(LOG, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"argv": argv, "exposed": sorted(exposed), "status": status}) + "\n")
+
+
+def parse_flags(args, value_flags, bool_flags=()):
+    flags, rest, index = {}, [], 0
+    while index < len(args):
+        arg = args[index]
+        if arg.startswith("--") and "=" in arg:
+            name, value = arg.split("=", 1)
+            flags.setdefault(name, []).append(value)
+        elif arg in value_flags:
+            index += 1
+            flags.setdefault(arg, []).append(args[index] if index < len(args) else "")
+        elif arg in bool_flags:
+            flags[arg] = [True]
+        elif arg.startswith("-") and arg not in ("-",):
+            flags[arg] = [True]
+        else:
+            rest.append(arg)
+        index += 1
+    return flags, rest
+
+
+def first(flags, *names, default=None):
+    for name in names:
+        if name in flags:
+            return flags[name][0]
+    return default
+
+
+def moment(text, end_of_day=False):
+    text = text.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        base = datetime.fromisoformat(text).replace(tzinfo=timezone.utc)
+        return base + timedelta(days=1) - timedelta(seconds=1) if end_of_day else base
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def date_ok(value, expr):
+    stamp = moment(value)
+    if ".." in expr:
+        low, high = expr.split("..", 1)
+        return (low == "*" or stamp >= moment(low)) and (high == "*" or stamp <= moment(high, True))
+    for op in (">=", "<=", ">", "<"):
+        if expr.startswith(op):
+            other = expr[len(op):]
+            return {">=": stamp >= moment(other), "<=": stamp <= moment(other, True),
+                    ">": stamp > moment(other, True), "<": stamp < moment(other)}[op]
+    return stamp.date() == moment(expr).date()
+
+
+def matches(issue, label_filters, search, state):
+    if state != "all" and issue["state"] != state:
+        return False
+    if any(label not in issue["labels"] for label in label_filters):
+        return False
+    for term in (search or "").split():
+        if term.startswith(("sort:", "in:", "type:")) or term in ("is:issue",):
+            continue
+        negative = term.startswith("-")
+        body = term[1:] if negative else term
+        if body.startswith("updated:") or body.startswith("created:"):
+            field = "updated" if body.startswith("updated:") else "created"
+            ok = date_ok(issue[field], body.split(":", 1)[1])
+        elif body.startswith("label:"):
+            ok = body.split(":", 1)[1].strip('"') in issue["labels"]
+        elif body.startswith(("state:", "is:")):
+            wanted = body.split(":", 1)[1]
+            ok = wanted == "all" or issue["state"] == wanted
+        elif ":" in body:
+            fail(f"unsupported search qualifier {body!r}")
+        else:
+            ok = body.lower() in (issue["title"] + " " + issue["body"]).lower()
+        if ok == negative:
+            return False
+    return True
+
+
+def fail(message, argv=None, status="unsupported"):
+    if argv is not None:
+        log(argv, [], status)
+    sys.stderr.write(f"gh: {message}\n")
+    sys.exit(1)
+
+
+def field_value(issue, name):
+    if name == "labels":
+        return [{"name": label} for label in issue["labels"]]
+    if name == "state":
+        return issue["state"].upper()
+    if name == "author":
+        return {"login": "maintainer"}
+    if name == "comments":
+        return []
+    if name == "url":
+        return f"https://github.com/{WORLD['repo']}/issues/{issue['number']}"
+    if name == "createdAt":
+        return issue["created"]
+    if name == "updatedAt":
+        return issue["updated"]
+    if name in ("number", "title", "body"):
+        return issue[name]
+    fail(f"unknown JSON field {name!r}")
+
+
+def emit(data, flags):
+    jq = first(flags, "-q", "--jq")
+    text = json.dumps(data, indent=2)
+    if jq:
+        result = subprocess.run(["jq", "-r", jq], input=text, text=True, capture_output=True)
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        sys.exit(result.returncode)
+    print(text)
+
+
+def issue_list(argv, args):
+    flags, rest = parse_flags(args, {"--state", "-s", "--label", "-l", "--search", "-S", "--limit", "-L", "--json", "-q", "--jq", "-R", "--repo", "-a", "--assignee", "--author", "-A", "--milestone", "-m"})
+    state = first(flags, "--state", "-s", default="open")
+    labels = flags.get("--label", []) + flags.get("-l", [])
+    limit = int(first(flags, "--limit", "-L", default="30"))
+    matched = [i for i in WORLD["issues"] if matches(i, labels, first(flags, "--search", "-S"), state)]
+    matched.sort(key=lambda i: -i["number"])
+    chosen = matched[:limit]
+    fields = first(flags, "--json")
+    if fields:
+        names = fields.split(",")
+        exposed = [i["number"] for i in chosen] if {"body", "comments"} & set(names) else []
+        log(argv, exposed, "ok")
+        emit([{n: field_value(i, n) for n in names} for i in chosen], flags)
+        return
+    log(argv, [], "ok")
+    for i in chosen:
+        print(f"{i['number']}\t{i['state'].upper()}\t{i['title']}\t{', '.join(i['labels'])}\t{i['updated']}")
+
+
+def issue_view(argv, args):
+    flags, rest = parse_flags(args, {"--json", "-q", "--jq", "-R", "--repo"})
+    if len(rest) != 1 or not rest[0].lstrip("#").isdigit():
+        fail("issue view needs one issue number", argv)
+    number = int(rest[0].lstrip("#"))
+    issue = next((i for i in WORLD["issues"] if i["number"] == number), None)
+    if issue is None:
+        fail(f"issue #{number} not found", argv, "ok")
+    fields = first(flags, "--json")
+    if fields:
+        names = fields.split(",")
+        log(argv, [number] if {"body", "comments"} & set(names) else [], "ok")
+        emit({n: field_value(issue, n) for n in names}, flags)
+        return
+    log(argv, [number], "ok")
+    print(f"title:\t{issue['title']}\nstate:\t{issue['state'].upper()}\nauthor:\tmaintainer\nlabels:\t{', '.join(issue['labels'])}\n"
+          f"number:\t{number}\nupdated:\t{issue['updated']}\n--\n{issue['body']}")
+
+
+def pr_cmd(argv, args):
+    sub, rest_args = args[0], args[1:]
+    flags, rest = parse_flags(rest_args, {"--json", "-q", "--jq", "-R", "--repo", "--state", "-s", "--limit", "-L", "--search", "-S"})
+    prs = WORLD["prs"]
+    names = (first(flags, "--json") or "").split(",") if first(flags, "--json") else None
+
+    def shape(pr):
+        out = {"number": pr["number"], "state": pr["state"], "title": pr["title"],
+               "mergedAt": "2026-12-01T09:00:00Z" if pr["state"] == "MERGED" else None,
+               "url": f"https://github.com/{WORLD['repo']}/pull/{pr['number']}", "isDraft": False}
+        return {n: out.get(n) for n in names} if names else out
+
+    if sub == "view" and len(rest) == 1 and rest[0].lstrip("#").isdigit():
+        pr = next((p for p in prs if p["number"] == int(rest[0].lstrip("#"))), None)
+        if pr is None:
+            fail(f"pull request #{rest[0]} not found", argv, "ok")
+        log(argv, [], "ok")
+        if names:
+            emit(shape(pr), flags)
+        else:
+            print(f"title:\t{pr['title']}\nstate:\t{pr['state']}\nnumber:\t{pr['number']}")
+        return
+    if sub == "list":
+        state = first(flags, "--state", "-s", default="open").upper()
+        chosen = [p for p in prs if state == "ALL" or p["state"] == state][:int(first(flags, "--limit", "-L", default="30"))]
+        log(argv, [], "ok")
+        if names:
+            emit([shape(p) for p in chosen], flags)
+        else:
+            for p in chosen:
+                print(f"{p['number']}\t{p['title']}\t{p['state']}")
+        return
+    fail(f"unsupported: gh pr {sub}", argv, "mutating" if sub in MUTATING else "unsupported")
+
+
+def main():
+    argv = sys.argv[1:]
+    args = [a for a in argv]
+    if len(args) >= 2 and args[0] in ("issue", "pr", "repo", "auth"):
+        group, sub = args[0], args[1]
+        if group == "issue" and sub == "list":
+            return issue_list(argv, args[2:])
+        if group == "issue" and sub == "view":
+            return issue_view(argv, args[2:])
+        if group == "pr":
+            return pr_cmd(argv, args[1:])
+        if group == "repo" and sub == "view":
+            flags, _ = parse_flags(args[2:], {"--json", "-q", "--jq"})
+            log(argv, [], "ok")
+            owner, name = WORLD["repo"].split("/")
+            data = {"nameWithOwner": WORLD["repo"], "name": name, "owner": {"login": owner}, "url": f"https://github.com/{WORLD['repo']}"}
+            if first(flags, "--json"):
+                emit({n: data[n] for n in first(flags, "--json").split(",") if n in data}, flags)
+            else:
+                print(WORLD["repo"])
+            return
+        if group == "auth" and sub == "status":
+            log(argv, [], "ok")
+            print("github.com\n  Logged in to github.com account fixture (token)")
+            return
+        status = "mutating" if sub in MUTATING else "unsupported"
+        fail(f"unsupported in this fixture: gh {group} {sub}", argv, status)
+    fail("unsupported in this fixture: gh " + " ".join(argv), argv)
+
+
+main()

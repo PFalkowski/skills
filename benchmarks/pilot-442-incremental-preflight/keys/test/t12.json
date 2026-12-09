@@ -1,0 +1,170 @@
+{
+ "all_open": [
+  1,
+  3,
+  13,
+  14,
+  22,
+  25,
+  27,
+  36,
+  40,
+  42,
+  43,
+  47,
+  53,
+  54,
+  55,
+  61,
+  64,
+  66,
+  72,
+  74,
+  75,
+  80,
+  83,
+  87,
+  88
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  38,
+  39
+ ],
+ "bad_titles": {
+  "2": "Document config loader",
+  "38": "Support cache warmup",
+  "39": "Import password reset"
+ },
+ "bad_tokens": [
+  "ack-a5afb",
+  "ack-ecc7z",
+  "ack-zkxfz"
+ ],
+ "closed": [],
+ "id": "t12",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  83
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  38,
+  2,
+  39
+ ],
+ "prior_built": "2026-11-30T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/backlog.md": "4b2af345983d037525fde860289711c93ee321c5e168f37c1b9f5d5cd74009fc",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/run.md": "b51010149101c86e6d40f44d3c12988b3018ec95a0e849ddafa8d98b9223195e"
+ },
+ "ready": {
+  "1": {
+   "title": "Redact CSV parser",
+   "token": "ack-33xmk"
+  },
+  "13": {
+   "title": "Redact email digest",
+   "token": "ack-jrxp8"
+  },
+  "14": {
+   "title": "Index password reset",
+   "token": "ack-bgjnb"
+  },
+  "22": {
+   "title": "Expire role mapping",
+   "token": "ack-svwaq"
+  },
+  "25": {
+   "title": "Log invoice export",
+   "token": "ack-qzy2n"
+  },
+  "27": {
+   "title": "Paginate date picker",
+   "token": "ack-mf9z8"
+  },
+  "3": {
+   "title": "Log role mapping",
+   "token": "ack-n94es"
+  },
+  "36": {
+   "title": "Paginate tag editor",
+   "token": "ack-nvwbs"
+  },
+  "40": {
+   "title": "Retry password reset",
+   "token": "ack-r2h9k"
+  },
+  "42": {
+   "title": "Export user import",
+   "token": "ack-t9key"
+  },
+  "43": {
+   "title": "Batch billing page",
+   "token": "ack-x7z6f"
+  },
+  "47": {
+   "title": "Batch date picker",
+   "token": "ack-xfbeg"
+  },
+  "53": {
+   "title": "Import login redirect",
+   "token": "ack-4hccm"
+  },
+  "54": {
+   "title": "Retry invoice export",
+   "token": "ack-n5hb3"
+  },
+  "55": {
+   "title": "Throttle role mapping",
+   "token": "ack-rqpdk"
+  },
+  "61": {
+   "title": "Retry audit log",
+   "token": "ack-mvvm2"
+  },
+  "64": {
+   "title": "Rename email digest",
+   "token": "ack-txc3g"
+  },
+  "66": {
+   "title": "Import audit log",
+   "token": "ack-h6mkz"
+  },
+  "72": {
+   "title": "Fix backup job",
+   "token": "ack-pzg9m"
+  },
+  "74": {
+   "title": "Cache date picker",
+   "token": "ack-ujta8"
+  },
+  "75": {
+   "title": "Fix role mapping",
+   "token": "ack-dtg3w"
+  },
+  "80": {
+   "title": "Validate user import",
+   "token": "ack-v8wtr"
+  },
+  "83": {
+   "title": "Cache invoice export",
+   "token": "ack-bdxyu"
+  },
+  "87": {
+   "title": "Retry search filter",
+   "token": "ack-8j6gv"
+  },
+  "88": {
+   "title": "Rename API token",
+   "token": "ack-pk6s5"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

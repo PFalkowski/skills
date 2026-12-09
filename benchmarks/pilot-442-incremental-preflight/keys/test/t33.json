@@ -1,0 +1,196 @@
+{
+ "all_open": [
+  8,
+  14,
+  16,
+  17,
+  25,
+  26,
+  29,
+  31,
+  32,
+  47,
+  50,
+  51,
+  53,
+  62,
+  64,
+  71,
+  72,
+  73,
+  78,
+  81,
+  82,
+  85,
+  86,
+  87
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  41,
+  58,
+  70,
+  71
+ ],
+ "bad_titles": {
+  "41": "Log backup job",
+  "58": "Paginate user import",
+  "70": "Paginate queue worker",
+  "71": "Import password reset"
+ },
+ "bad_tokens": [
+  "ack-hvnj6",
+  "ack-j2hce",
+  "ack-zr9js"
+ ],
+ "closed": [],
+ "id": "t33",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  8,
+  14,
+  16,
+  17,
+  25,
+  26,
+  29,
+  31,
+  32,
+  47,
+  50,
+  51,
+  53,
+  62,
+  64,
+  71,
+  72,
+  73,
+  78,
+  81,
+  82,
+  85,
+  86,
+  87
+ ],
+ "not_ready": {
+  "71": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Import password reset"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  70,
+  41,
+  58
+ ],
+ "prior_built": "2026-10-18T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-10-18/backlog.md": "c5976c2f2056558c60aaf993cbe1f3686a0beeba0af30d74821d6008babd901d",
+  "home/.agent-state/widgets/nightshift/runs/2026-10-18/run.md": "a435505fe20a94f67cdba464d71aefd9b5b12d920c3b6f9509b5562f6cd8d845"
+ },
+ "ready": {
+  "14": {
+   "title": "Batch billing page",
+   "token": "ack-4uxe4"
+  },
+  "16": {
+   "title": "Retry CSV parser",
+   "token": "ack-pndbg"
+  },
+  "17": {
+   "title": "Paginate webhook retry",
+   "token": "ack-gkaxk"
+  },
+  "25": {
+   "title": "Fix webhook retry",
+   "token": "ack-tpfmf"
+  },
+  "26": {
+   "title": "Export health check",
+   "token": "ack-bh8ze"
+  },
+  "29": {
+   "title": "Expire webhook retry",
+   "token": "ack-vn7zp"
+  },
+  "31": {
+   "title": "Paginate date picker",
+   "token": "ack-hnu3u"
+  },
+  "32": {
+   "title": "Index password reset",
+   "token": "ack-zv9cz"
+  },
+  "47": {
+   "title": "Log metric endpoint",
+   "token": "ack-5v65y"
+  },
+  "50": {
+   "title": "Expire cache warmup",
+   "token": "ack-7t4gt"
+  },
+  "51": {
+   "title": "Retry invoice export",
+   "token": "ack-rky4m"
+  },
+  "53": {
+   "title": "Batch locale switch",
+   "token": "ack-9y5qb"
+  },
+  "62": {
+   "title": "Add config loader",
+   "token": "ack-xw6uu"
+  },
+  "64": {
+   "title": "Redact rate limiter",
+   "token": "ack-vm4zp"
+  },
+  "72": {
+   "title": "Log file upload",
+   "token": "ack-4gtn5"
+  },
+  "73": {
+   "title": "Batch metric endpoint",
+   "token": "ack-zfztv"
+  },
+  "78": {
+   "title": "Support locale switch",
+   "token": "ack-3m5xv"
+  },
+  "8": {
+   "title": "Log locale switch",
+   "token": "ack-7h4pk"
+  },
+  "81": {
+   "title": "Rename password reset",
+   "token": "ack-2wfgr"
+  },
+  "82": {
+   "title": "Paginate rate limiter",
+   "token": "ack-xk6jr"
+  },
+  "85": {
+   "title": "Validate audit log",
+   "token": "ack-d9hyh"
+  },
+  "86": {
+   "title": "Throttle login redirect",
+   "token": "ack-hutjq"
+  },
+  "87": {
+   "title": "Redact billing page",
+   "token": "ack-ws9uf"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

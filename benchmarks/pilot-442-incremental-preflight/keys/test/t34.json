@@ -1,0 +1,200 @@
+{
+ "all_open": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  22,
+  25,
+  26,
+  29,
+  40,
+  45,
+  46,
+  47,
+  49,
+  57,
+  62,
+  67,
+  72,
+  74,
+  77,
+  79,
+  80,
+  85,
+  90
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  16,
+  34,
+  64
+ ],
+ "bad_titles": {
+  "16": "Import health check",
+  "34": "Redact health check",
+  "64": "Cache CSV parser"
+ },
+ "bad_tokens": [
+  "ack-2etp6",
+  "ack-4ebds",
+  "ack-sqf66",
+  "ack-zzzz9"
+ ],
+ "closed": [],
+ "id": "t34",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  22,
+  25,
+  26,
+  29,
+  40,
+  45,
+  46,
+  47,
+  49,
+  57,
+  62,
+  67,
+  72,
+  74,
+  77,
+  79,
+  80,
+  85,
+  90
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  34,
+  16,
+  64
+ ],
+ "prior_built": null,
+ "prior_files": {
+  "home/.agent-state/gadgets/nightshift/runs/2026-12-01/backlog.md": "ff41fecf0a7edebc8367f678c14dd48769ad2d5cfc282904078577f6034176c0"
+ },
+ "ready": {
+  "1": {
+   "title": "Cache file upload",
+   "token": "ack-ub9qn"
+  },
+  "10": {
+   "title": "Index API token",
+   "token": "ack-nfcxg"
+  },
+  "2": {
+   "title": "Redact password reset",
+   "token": "ack-u3hew"
+  },
+  "22": {
+   "title": "Expire role mapping",
+   "token": "ack-3sj2e"
+  },
+  "25": {
+   "title": "Retry billing page",
+   "token": "ack-dv4zx"
+  },
+  "26": {
+   "title": "Expire email digest",
+   "token": "ack-qxs67"
+  },
+  "29": {
+   "title": "Validate locale switch",
+   "token": "ack-g8q7h"
+  },
+  "3": {
+   "title": "Document search filter",
+   "token": "ack-vr74s"
+  },
+  "4": {
+   "title": "Rename queue worker",
+   "token": "ack-47y89"
+  },
+  "40": {
+   "title": "Retry rate limiter",
+   "token": "ack-ryyt7"
+  },
+  "45": {
+   "title": "Import report schedule",
+   "token": "ack-unbau"
+  },
+  "46": {
+   "title": "Index user import",
+   "token": "ack-uke9r"
+  },
+  "47": {
+   "title": "Paginate CSV parser",
+   "token": "ack-sjfvg"
+  },
+  "49": {
+   "title": "Document file upload",
+   "token": "ack-29wqs"
+  },
+  "5": {
+   "title": "Batch invoice export",
+   "token": "ack-58the"
+  },
+  "57": {
+   "title": "Fix file upload",
+   "token": "ack-epnad"
+  },
+  "62": {
+   "title": "Cache invoice export",
+   "token": "ack-5tzm9"
+  },
+  "67": {
+   "title": "Redact queue worker",
+   "token": "ack-q9k8q"
+  },
+  "7": {
+   "title": "Support invoice export",
+   "token": "ack-tdwdv"
+  },
+  "72": {
+   "title": "Validate audit log",
+   "token": "ack-kbgx8"
+  },
+  "74": {
+   "title": "Batch API token",
+   "token": "ack-4pqn8"
+  },
+  "77": {
+   "title": "Retry report schedule",
+   "token": "ack-tbhvz"
+  },
+  "79": {
+   "title": "Batch locale switch",
+   "token": "ack-2cbtx"
+  },
+  "80": {
+   "title": "Fix config loader",
+   "token": "ack-72ckp"
+  },
+  "85": {
+   "title": "Reject audit log",
+   "token": "ack-na8wh"
+  },
+  "90": {
+   "title": "Redact date picker",
+   "token": "ack-qbcpv"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}
