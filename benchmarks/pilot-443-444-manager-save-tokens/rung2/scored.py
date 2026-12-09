@@ -8,8 +8,13 @@ After every Sonnet look it writes <suffix>-sonnet-rows.jsonl and <suffix>-sonnet
 `efficient_pinned.py analyze` says so ("all claims decided" or "critical case"). Opus runs after Sonnet unless Sonnet was
 INVALID or hit the cap. A rerun after INVALID or a cap stop uses a new suffix; the ledger and its cap are shared.
 
+A refusal by the account's usage limit is not INVALID: the refused session gets no row and runs again from scratch (see run.py),
+after the reset the refusal reported plus 5 minutes. When the reset is more than 6 hours away or unknown, the run stops with exit 5;
+the same command plus --continue goes on in the same state folders, keeping every row and the ledger.
+
 Exit codes: 0 finished (read the two analysis files for the verdicts), 3 INVALID (a session failed, was empty, or ran on another
-build or model than the pin), 4 the spend cap or a second run holding the lock.
+build or model than the pin; the run stops at the first one), 4 the spend cap or a second run holding the lock, 5 stopped by
+the usage limit, not void (rerun the same command with --continue).
 """
 import argparse
 import json
@@ -33,14 +38,14 @@ def analyze(spec, rows):
     return done.returncode, json.loads(done.stdout)
 
 
-def one_model(parent, suffix, name, cap):
+def one_model(parent, suffix, name, cap, extra):
     model, spec, jobs = MODELS[name]
     looks = json.loads(subprocess.run([sys.executable, str(HERE / "efficient_pinned.py"), "schedule", str(spec)], capture_output=True, text=True,
                                       check=True).stdout)["looks"]
     folders = []
     for look in range(1, len(looks) + 1):
         state = parent / f"{suffix}-{name}-look{look}"
-        code = run.main(["--state", str(state), "--model", model, "--schedule", str(spec), "--look", str(look), "--jobs", str(jobs), "--cap-usd", str(cap)])
+        code = run.main(["--state", str(state), "--model", model, "--schedule", str(spec), "--look", str(look), "--jobs", str(jobs), "--cap-usd", str(cap), *extra])
         if code:
             return code
         folders.append(state)
@@ -59,6 +64,8 @@ def main(argv=None):
     p.add_argument("--state-parent", required=True, type=Path)
     p.add_argument("--suffix", default="final")
     p.add_argument("--cap-usd", type=float, default=spend.CAP_USD)
+    p.add_argument("--continue", dest="continue_run", action="store_true", help="go on after exit 5, in the same state folders")
+    p.add_argument("--limit-grace-seconds", type=float, default=300)
     options = p.parse_args(argv)
     parent = options.state_parent.expanduser().resolve()
     problems = freeze.check()
@@ -71,13 +78,16 @@ def main(argv=None):
         with spend.hold(ledger):
             left = options.cap_usd - spend.spent(ledger)
             need = sum(PLANNED_MAX_USD.values())
-            if left < need:
+            if left < need and not options.continue_run:
                 print(f"STOP: {left:.2f} USD of the {options.cap_usd} USD cap is left, less than the {need:.2f} USD the run may need", flush=True)
                 return 4
+            extra = ["--limit-grace-seconds", str(options.limit_grace_seconds)] + (["--continue"] if options.continue_run else [])
             for name in ("sonnet", "opus"):
-                code = one_model(parent, options.suffix, name, options.cap_usd)
+                code = one_model(parent, options.suffix, name, options.cap_usd, extra)
                 if code:
-                    print(f"{name}: exit {code} ({'INVALID, repeat the whole run with a new suffix' if code == 3 else 'spend cap or lock'})", flush=True)
+                    what = {3: "INVALID, repeat the whole run with a new suffix", 5: "stopped by the usage limit; once it has reset, go on with: "
+                            f"python3 scored.py --state-parent {parent} --suffix {options.suffix} --continue"}.get(code, "spend cap or lock")
+                    print(f"{name}: exit {code} ({what})", flush=True)
                     return code
             print(f"done: {spend.spent(ledger):.2f} USD of {options.cap_usd} charged", flush=True)
             return 0

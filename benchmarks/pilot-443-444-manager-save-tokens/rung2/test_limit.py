@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Tests of the pause and resume on the account's usage limit, of the stop at the first invalid row and of the kept
+transcripts, with a stand-in `claude` that costs nothing: python3 test_limit.py"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import make_spec
+import run
+import spend
+
+FAKE = """#!/usr/bin/python3
+import fcntl, json, os, sys, time
+version = os.environ.get("BENCH_FAKE_VERSION", "2.1.340")
+if "--version" in sys.argv:
+    print(version + " (Claude Code)")
+    sys.exit(0)
+folder = os.environ["BENCH_FAKE_DIR"]
+with open(folder + "/counter", "a+") as handle:
+    fcntl.flock(handle, fcntl.LOCK_EX)
+    handle.seek(0)
+    number = int(handle.read() or 0) + 1
+    handle.seek(0)
+    handle.truncate()
+    handle.write(str(number))
+first = int(os.environ.get("BENCH_FAKE_LIMIT_FROM", "0"))
+refused = first and first <= number < first + int(os.environ.get("BENCH_FAKE_LIMIT_COUNT", "0"))
+model = os.environ.get("BENCH_FAKE_INIT_MODEL") or sys.argv[sys.argv.index("--model") + 1]
+time.sleep(float(os.environ.get("BENCH_FAKE_SLEEP", "0")))
+print(json.dumps({"type": "system", "subtype": "init", "claude_code_version": version, "model": model}))
+print(json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning", "resetsAt": 1, "rateLimitType": "five_hour"}}))
+if refused:
+    cost = float(os.environ.get("BENCH_FAKE_LIMIT_COST", "0.2"))
+    reset = int(time.time()) + int(os.environ.get("BENCH_FAKE_RESET_SECS", "2"))
+    window = {"utilization": 1.04, "resetsAt": reset, "status": "rejected"}
+    if not os.environ.get("BENCH_FAKE_NO_EVENT"):
+        print(json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "rejected", "resetsAt": reset, "rateLimitType": "five_hour",
+                          "unifiedWindows": {"five_hour": window, "seven_day": {"utilization": 0.7, "resetsAt": reset + 86400, "status": "allowed"}}}}))
+    print(json.dumps({"type": "assistant", "message": {"model": "<synthetic>", "role": "assistant", "content": [{"type": "text", "text": "You've hit your 5-hour limit"}]}}))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error": "usage_limit_reached", "result": "You've hit your 5-hour limit",
+                      "total_cost_usd": cost, "num_turns": 1, "duration_ms": 1}))
+else:
+    cost = float(os.environ.get("BENCH_FAKE_COST", "0.5"))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "ok", "total_cost_usd": cost, "num_turns": 1, "duration_ms": 1}))
+with open(folder + "/costs.jsonl", "a") as log:
+    log.write(json.dumps({"number": number, "cost": cost, "refused": bool(refused)}) + "\\n")
+"""
+
+
+class Driver(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="p443r2-limit-", dir="/tmp/claude-1000"))
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.fake = self.dir / "claude"
+        self.fake.write_text(FAKE)
+        self.fake.chmod(0o755)
+        self.ids = sorted(p.stem for p in (HERE / "cases" / "dev").glob("*.json"))[:8]
+        self.n = 0
+
+    def go(self, *extra, state="a", **env):
+        """Run run.py on 8 dev cells; fake sessions are counted and logged in a folder per state parent."""
+        folder = self.dir / f"fake-{state}"
+        folder.mkdir(exist_ok=True)
+        parent = self.dir / f"parent-{state}"
+        parent.mkdir(exist_ok=True)
+        self.state = parent / f"t-{self.dir.name}-{state}"
+        self.addCleanup(shutil.rmtree, run.FIXTURES / self.state.name, True)
+        environment = {**os.environ, "BENCH_CLAUDE": str(self.fake), "BENCH_FAKE_DIR": str(folder), **env}
+        done = subprocess.run([sys.executable, str(HERE / "run.py"), "--state", str(self.state), "--model", "claude-sonnet-5-5",
+                               "--arms", "control", "--trials", "1", "--cases", *self.ids, "--limit-grace-seconds", "0", *extra],
+                              capture_output=True, text=True, env=environment)
+        self.log = done.stdout
+        rows = [json.loads(line) for line in (self.state / "results.jsonl").read_text().splitlines()] if (self.state / "results.jsonl").exists() else []
+        costs = [json.loads(line) for line in (folder / "costs.jsonl").read_text().splitlines()] if (folder / "costs.jsonl").exists() else []
+        return done.returncode, rows, costs, parent / "ledger.jsonl"
+
+    def cells(self, rows):
+        return sorted((r["case"], r["arm"], r["trial"]) for r in rows)
+
+    def test_a_pause_at_the_limit_reruns_exactly_the_refused_sessions_and_ends_like_a_run_without_it(self):
+        clean_code, clean_rows, _, _ = self.go("--jobs", "2", state="clean")
+        clean_state = self.state
+        code, rows, costs, ledger = self.go("--jobs", "2", state="limited", BENCH_FAKE_LIMIT_FROM="3", BENCH_FAKE_LIMIT_COUNT="4", BENCH_FAKE_SLEEP="0.3")
+        self.assertEqual((clean_code, code), (0, 0), self.log)
+        self.assertIn("PAUSE 1", self.log)
+        self.assertEqual(len([c for c in costs if c["refused"]]), 4)
+        self.assertEqual(len(costs), 12)
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all(r["valid"] for r in rows))
+        self.assertEqual(self.cells(rows), sorted({(i, "control", 0) for i in self.ids}))
+        self.assertAlmostEqual(spend.spent(ledger), sum(c["cost"] for c in costs))
+        self.assertEqual([r["case"] for r in rows], [r["case"] for r in clean_rows])
+        out = [self.dir / "rows-clean.jsonl", self.dir / "rows-limited.jsonl"]
+        make_spec.main(["rows", "--results", str(clean_state / "results.jsonl"), "--out", str(out[0])])
+        make_spec.main(["rows", "--results", str(self.state / "results.jsonl"), "--out", str(out[1])])
+        self.assertEqual(out[0].read_text(), out[1].read_text())
+        self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.jsonl"))), 8)
+        self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.refused-*.jsonl"))), 4)
+
+    def test_a_reset_seven_hours_away_stops_with_exit_5_and_continue_finishes_the_same_state(self):
+        code, rows, costs, ledger = self.go("--jobs", "1", BENCH_FAKE_LIMIT_FROM="4", BENCH_FAKE_LIMIT_COUNT="1", BENCH_FAKE_RESET_SECS=str(7 * 3600))
+        self.assertEqual(code, 5, self.log)
+        self.assertEqual(len(rows), 3)
+        before = (self.state / "results.jsonl").read_text()
+        charged = spend.spent(ledger)
+        code, rows, costs, ledger = self.go("--jobs", "1", "--continue")
+        self.assertEqual(code, 0, self.log)
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(self.cells(rows), sorted({(i, "control", 0) for i in self.ids}))
+        self.assertTrue(all(line in (self.state / "results.jsonl").read_text().splitlines() for line in before.splitlines()))
+        self.assertGreater(spend.spent(ledger), charged)
+        self.assertAlmostEqual(spend.spent(ledger), sum(c["cost"] for c in costs))
+        self.assertEqual(len(costs), 9)
+
+    def test_a_refusal_with_no_reset_time_stops_with_exit_5(self):
+        code, rows, _, _ = self.go("--jobs", "1", BENCH_FAKE_LIMIT_FROM="2", BENCH_FAKE_LIMIT_COUNT="1", BENCH_FAKE_NO_EVENT="1")
+        self.assertEqual(code, 5, self.log)
+        self.assertIn("no reset time", self.log)
+        self.assertEqual(len(rows), 1)
+
+    def test_a_refusal_is_not_a_row_whatever_its_cost(self):
+        code, rows, costs, ledger = self.go("--jobs", "1", BENCH_FAKE_LIMIT_FROM="1", BENCH_FAKE_LIMIT_COUNT="2", BENCH_FAKE_LIMIT_COST="0")
+        self.assertEqual(code, 0, self.log)
+        self.assertEqual(len(rows), 8)
+        self.assertAlmostEqual(spend.spent(ledger), 8 * 0.5)
+
+    def test_a_wrong_model_id_stops_at_the_first_invalid_row_with_exit_3(self):
+        code, rows, costs, ledger = self.go("--jobs", "1", BENCH_FAKE_INIT_MODEL="claude-opus-5-5")
+        self.assertEqual(code, 3, self.log)
+        self.assertEqual((len(rows), len(costs)), (1, 1))
+        self.assertFalse(rows[0]["valid"])
+        self.assertAlmostEqual(spend.spent(ledger), 0.5)
+
+    def test_a_rerun_without_continue_refuses_the_folder_and_continue_refuses_a_void_run(self):
+        self.go("--jobs", "1", BENCH_FAKE_INIT_MODEL="claude-opus-5-5")
+        state = self.state
+        done = subprocess.run([sys.executable, str(HERE / "run.py"), "--state", str(state), "--model", "claude-sonnet-5-5", "--arms", "control",
+                               "--trials", "1", "--cases", *self.ids, "--continue"], capture_output=True, text=True,
+                              env={**os.environ, "BENCH_CLAUDE": str(self.fake), "BENCH_FAKE_DIR": str(self.dir / "fake-a")})
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("void", done.stderr)
+
+
+class Detection(unittest.TestCase):
+    def test_the_message_of_a_real_refusal_is_one_and_a_warning_alone_is_not(self):
+        warning = json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning", "resetsAt": 5}})
+        done = json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "fine, you may hit your 5-hour limit soon"})
+        self.assertEqual(run.usage_limit(warning + "\n" + done), (False, None))
+        error = json.dumps({"type": "result", "subtype": "success", "is_error": True, "result": "You've hit your 5-hour limit"})
+        self.assertEqual(run.usage_limit(error), (True, None))
+
+    def test_a_rejected_event_with_no_work_is_a_refusal_with_its_reset_and_with_work_it_is_not(self):
+        rejected = json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "rejected", "resetsAt": 10, "unifiedWindows": {
+            "five_hour": {"status": "rejected", "resetsAt": 10}, "seven_day": {"status": "allowed", "resetsAt": 99}}}})
+        self.assertEqual(run.usage_limit(rejected), (True, 10))
+        done = json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "ok"})
+        self.assertEqual(run.usage_limit(rejected + "\n" + done), (False, 10))
+
+
+if __name__ == "__main__":
+    unittest.main()

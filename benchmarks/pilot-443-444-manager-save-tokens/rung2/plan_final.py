@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Size the candidates for the 67 USD run of 2026-12-09 by simulation (no session), with plan_designs.py's functions.
 
-  python3 plan_final.py sizing-designs.json > sizing-final-result.json
+  python3 plan_final.py sizing-designs.json 62 one > sizing-final-result.json
 
 Same frozen inputs as plan_designs.py (regraded dev rates, intraclass correlations, declared effects, 300 simulations,
 seed 7, dev data only) with the cap changed. A design fits when its planned maximum at 110 percent of the measured
 session costs (arm B and the 2.1.340 build may cost more than arm A on 2.1.336), plus the isolation checks already
-charged and the sessions that can be in flight when the ledger nears the cap, stays at or under the cap.
+charged and the sessions that can be in flight when the ledger nears the cap, stays at or under the cap. The allowance is the unused reservation
+of four Opus sessions in flight, 4 x (1.00 - 0.15) = 3.40 USD (0.15 is the 0.137 USD an
+Opus session costs, at 110 percent); Opus runs last, and Sonnet's six in flight hold less.
 
 The last block, `point_estimate_gate`, is for information only: the chance of the chosen design if the sensitivity gate
 read the observed A-minus-control effect, as the fixed design did, instead of its one-sided lower bound.
@@ -23,7 +25,7 @@ import plan_designs as pd
 CAP_USD = 67.0
 DRIFT = 1.10
 ISOLATION_USD = 0.19
-IN_FLIGHT_USD = 3.2
+IN_FLIGHT_USD = 3.4
 OPUS = {"26": {"sweep-handwritten": 8, "handoff-long": 8, "no-loss": 3, "keep": 7},
         "39": {"sweep-handwritten": 12, "handoff-long": 12, "no-loss": 5, "keep": 10},
         "52": {"sweep-handwritten": 16, "handoff-long": 16, "no-loss": 6, "keep": 14},

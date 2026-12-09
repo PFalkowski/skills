@@ -52,36 +52,85 @@ session of the comparison. Before each session `run.py` reserves it at its own `
 the session also gets as its limit; the dev maxima were 0.17 and 0.35), and refuses to start it when the charged total plus the
 reservation would pass 67 USD (exit 4, nothing else starts). After the session the reservation is settled at the cost it reports; a
 session that dies keeps its full reservation. An exclusive `flock` on `ledger.lock` is held for the whole run, so no second run or
-check spends at the same time. `scored.py` also refuses to start when less than the 57.3 USD planned maximum is left. A
-rerun after INVALID or a cap stop uses a new suffix and the same ledger. `test_spend.py` tests all of this with a stand-in
+check spends at the same time. `scored.py` also refuses to start (exit 4) when the cap minus what the ledger already holds is less than
+the 57.3 USD planned maximum (45.5 Sonnet and 11.8 Opus), so a rerun with a new suffix after INVALID or a cap stop needs that much room:
+after a run that charged more than 9.7 USD there is none, and the cap would have to be raised by the owner first. `--continue` (below) skips that
+check, because it goes on with a run already counted. `test_spend.py` tests all of this with a stand-in
 `claude`, and a full dry run of `scored.py` (714 sessions, stand-in `claude`, scratch folder) finished all three Sonnet looks and the Opus
 look and charged exactly the stand-in costs.
 
+**Usage limit: pause and resume.** A session the account's usage limit turns away is not a run, and the run does not end at it.
+This replaces, for this run only, the older rule that any limit message makes the run INVALID (the "Missing results" rule of the
+amendment of 2026-12-08 and the first design's README): on 2026-12-04 this account hit its five-hour limit after about 32 USD of
+Opus sessions in 61 minutes, this run is about 51 USD in about an hour as one process, and under the old rule one limit message
+would have voided a paid run that `scored.py` then refuses to repeat under the 67 USD cap.
+
+- *What counts as a refusal* (`run.usage_limit`): a result that carries `api_error: usage_limit_reached`; an error result whose text says
+  "hit your ... limit"; the CLI's own synthetic message saying so; or a `rate_limit_event` whose status is neither `allowed` nor
+  `allowed_warning`, in a session that never ended with a text answer. A warning alone is not a refusal: of the 4,595
+  `rate_limit_event` statuses in this account's earlier benchmark runs, 896 were warnings and 206 were rejections. Other failures (`overloaded`, sign-in,
+  an empty answer, a timeout, another build or model) are still INVALID.
+- *What the runner does.* The refused session gets no row. Its reported cost is charged to the ledger (its reservation in full when
+  it reported none). The runner starts no new session, lets the sessions in flight finish (any of them that was also refused is
+  treated the same way), waits until the reset time the event gives (`resetsAt`, epoch seconds) plus 5 minutes
+  (`--limit-grace-seconds`), and goes on with the refused sessions first, in their original order, then the rest of the schedule. Each
+  refused session runs again from scratch in a fresh fixture. After six pauses in one look it stops instead of waiting again.
+- *When it stops instead of waiting.* When the reset is more than 6 hours away (`--max-wait-hours`; the weekly window), or no refusal
+  gave a reset time, the run stops with **exit 5**, logs `PAUSE: ...` and the resume command. Nothing is voided: every completed row and
+  the ledger stay, and the same command plus `--continue` goes on in the same state folders, running only the cells that have no row:
+
+  ```bash
+  python3 scored.py --state-parent $S --suffix final --continue          # after the limit has reset; add the same --cap-usd if one was given
+  ```
+
+  Exit 5 can be followed by exit 5 again. `--continue` refuses a state folder that holds an invalid row (that run is void).
+- *Why this does not depend on outcomes.* A session is run again because the account refused it, before it could pass or fail
+  anything: the reason is the same whatever the result would have been, and a refused session produces no row, so no result is dropped
+  or replaced. Every case-arm cell ends with exactly one complete row; `results.jsonl` is written in the schedule's order when a
+  look ends, whether or not it paused, so the rows `analyze` reads are the same as in a run that never hit the limit. A session that
+  reached an answer is never run again, and an invalid one is never run again at all.
+- *Cost.* Refused sessions are charged and run again, so a pause costs more than the 51.3 USD expected (up to the reservation of
+  each refused session, 0.60 or 1.00 USD, when it was cut off late; one refused Opus session of 2026-12-02 reported 0.63 USD). The
+  spend cap still applies to every reservation; a run that reaches it ends with exit 4 as before.
+- *Tested* in [test_limit.py](test_limit.py) with a stand-in `claude` that answers, refuses for a stretch of sessions with a
+  `rate_limit_event` and a reset a few seconds ahead, and answers again: the run pauses, resumes, reruns exactly the refused sessions
+  and ends with one row per cell, the ledger equal to every reported cost and the rows file equal to a run without refusals; with a reset
+  seven hours ahead it stops with exit 5 and `--continue` finishes it.
+
+**First invalid row stops the run.** Any invalid row that is not a usage-limit refusal sets the stop flag at once: no further session
+starts, sessions in flight finish, the run exits 3, and the whole run is repeated with a new suffix as before. Earlier a wrong
+build or model id let the rest of the look run and be charged (18.48 USD at stand-in prices) before exit 3.
+
+**Raw outputs.** Each session's transcript is written to `<state folder>/transcripts/<case>__<arm>__<trial>/transcript.jsonl` as soon
+as the session ends (a refused one as `transcript.refused-<n>.jsonl`), beside the fixture folder's copy under `/tmp/claude-1000`, which is
+tmpfs and is lost at a reboot. The init events to read from them are therefore kept with the run.
+
 **Design chosen: two arms, no per-edit isolation, all 200 clusters on Sonnet, 26 on Opus.** [plan_final.py](plan_final.py)
-(same inputs as [plan_designs.py](plan_designs.py): [sizing-designs.json](sizing-designs.json), the regraded dev rates, the declared
+(`python3 plan_final.py sizing-designs.json 62 one > sizing-final-result.json`; same inputs as [plan_designs.py](plan_designs.py): [sizing-designs.json](sizing-designs.json), the regraded dev rates, the declared
 effects, 300 simulations, seed 7, dev data only; no arm B output exists) sized the candidates, [sizing-final-result.json](sizing-final-result.json).
 A design counts as fitting when its planned maximum at the last look, Opus subsample included, at 110 percent of the measured session
-costs, plus the isolation checks (0.19 USD) and 3.2 USD of sessions that can be in flight when the ledger nears the cap, stays at or
-under 67 USD. The chance is that of the full claim (B against A) reaching IMPROVEMENT; "not visible" is the share of simulations
+costs, plus the isolation checks (0.19 USD) and 3.40 USD of sessions that can be in flight when the ledger nears the cap, stays at or
+under 67 USD. The 3.40 is the unused reservation four Opus sessions can hold at once, 4 x (1.00 - 0.15): Opus runs last, 0.15 USD is an
+Opus session's 0.137 USD mean at 110 percent, and six Sonnet sessions in flight hold less (6 x (0.60 - 0.10) = 3.0). The chance is that of the full claim (B against A) reaching IMPROVEMENT; "not visible" is the share of simulations
 that end "skill not visible" (the sensitivity gate). Sessions and USD include the Opus subsample (and 0.19 USD of isolation). The
 sampling error of a chance from 300 simulations is about 0.05.
 
 | candidate | Sonnet clusters (sweep-handwritten / handoff-long / no-loss / keep) | chance | not visible | sessions, expected / max | USD, expected / max (with drift) |
 |---|---|---|---|---|---|
-| **two arms, all 200 clusters, Opus 26 (chosen)** | 200 (62 / 62 / 16 / 60) | **0.72** | 0.19 | 628 / 714 | 51.3 / 57.4 (66.3) |
-| four edits, half fraction, 3 arms a case, largest that fits, Opus 26 | 145 (45 / 45 / 13 / 42) | 0.55 | 0.24 | 674 / 694 | 56.5 / 57.9 (66.9) |
-| four edits, half fraction, 3 arms a case, all 200, Opus 26 (does not fit) | 200 | 0.78 | 0.15 | 898 / 914 | 73.5 / 74.6 (85.3) |
-| two arms, 200, Opus 39 (does not fit) | 200 | 0.72 | 0.19 | 667 / 753 | 56.3 / 62.5 (71.9) |
-| two arms, 200, Opus 52 (does not fit) | 200 | 0.72 | 0.19 | 706 / 792 | 61.4 / 67.5 (77.5) |
+| **two arms, all 200 clusters, Opus 26 (chosen)** | 200 (62 / 62 / 16 / 60) | **0.72** | 0.19 | 628 / 714 | 51.3 / 57.4 (66.5) |
+| four edits, half fraction, 3 arms a case, largest that fits, Opus 26 | 142 (44 / 44 / 13 / 41) | 0.49 | 0.32 | 663 / 682 | 55.6 / 57.0 (66.1) |
+| four edits, half fraction, 3 arms a case, all 200, Opus 26 (does not fit) | 200 | 0.78 | 0.15 | 898 / 914 | 73.5 / 74.6 (85.5) |
+| two arms, 200, Opus 39 (does not fit) | 200 | 0.72 | 0.19 | 667 / 753 | 56.3 / 62.5 (72.1) |
+| two arms, 200, Opus 52 (does not fit) | 200 | 0.72 | 0.19 | 706 / 792 | 61.4 / 67.5 (77.7) |
 
 Why this one. It uses every frozen cluster, the most the frozen cases allow, and it has the highest chance of IMPROVEMENT of the
-candidates that fit: dropping the per-edit factorial frees a third of the Sonnet sessions, which buys 55 more clusters (0.55 to 0.72). The
-factorial with isolation would reach 0.78 at 200 clusters but needs 74.6 USD at the mean and 85.3 USD with drift. A larger Opus
-subsample does not fit beside 200 Sonnet clusters, and the Sonnet headline gains nothing from it. The Opus subsample keeps
-the amendment's 26 clusters (8, 8, 3, 7 per stratum; `make_spec.py` draws them with seed 20261208): arms 0 and 1 and the control
-on each, the six gate cases once, one look. Its own chance of IMPROVEMENT is 0.03 and its gate fails in 0.60 of simulations.
+candidates that fit: dropping the per-edit factorial frees a third of the Sonnet sessions, which buys 58 more clusters (0.49 to 0.72). The
+factorial with isolation would reach 0.78 at 200 clusters but needs 74.6 USD at the mean and 85.5 USD with drift. A larger Opus
+subsample does not fit beside 200 Sonnet clusters, and the Sonnet headline gains nothing from it. The Opus subsample is a new
+seeded draw of 26 clusters from the 200 (8, 8, 3, 7 per stratum; `make_spec.py`, seed 20261208). It shares 10 of its 26
+clusters with the subsample of `83ae233`. No test case has a result, so the redraw cannot be biased. Arms 0 and 1 and the control on each, the six gate cases once, one look. Its own chance of IMPROVEMENT is 0.03 and its gate fails in 0.60 of simulations.
 Looks at 40, 70 and 100 percent of the 200 clusters (80, 140, 200 cases): the run stops early only when `analyze` says all claims are
-decided; with one combined edit only the full claim is left to decide, so early stops are possible (expected 538 Sonnet sessions
+decided, or when a critical case that arm A passes fails in arm B (`analyze` reports a REGRESSION and stops "critical case"); with one combined edit only the full claim is left to decide, so early stops are possible (expected 538 Sonnet sessions
 against a maximum of 624). Per-edit effects are not estimated: the one factor is the whole text change.
 
 Information only, not adopted. If the sensitivity gate (METHOD.md step 7) read the observed A-minus-control effect, as the fixed
@@ -102,11 +151,11 @@ another Claude Code build, real repositories, or whether the skill loads for the
 rules paragraph and the changed `sdlc-workhorse.js` were not piloted; they reach every arm alike.
 
 **Cost, from the design above.** Maximum at the last look: 714 sessions (624 Sonnet, 90 Opus), 57.4 USD at the measured session costs
-including the isolation checks, 66.3 USD with 10 percent drift and the sessions in flight; expected 628 sessions and 51.3 USD. The ledger cap is
+including the isolation checks, 66.5 USD with 10 percent drift and the sessions in flight; expected 628 sessions and 51.3 USD. The ledger cap is
 67 USD. Arm B is assumed to cost what arm A does; if its sessions cost much more, the cap stops the Opus subsample first (it runs last)
 and the run reports that.
 
-**Superseded by this amendment** (from the amendment of 2026-12-08): the four-edit half fraction and its per-edit claims, "arms_per_case 3",
+**Superseded by this amendment** (from the amendment of 2026-12-08): the rule "a limit message makes the run INVALID" (see "Usage limit: pause and resume"), the four-edit half fraction and its per-edit claims, "arms_per_case 3",
 the 77 planned clusters, the control on 77 cases, `claude` 2.1.336, the 600 sessions and 40 USD cap, the sizing tables of 2026-12-08 as a
 choice (they stay as the record), and the instruction to run `run.py` look by look by hand. Unchanged: the claim, the four behaviours, the
 arm texts, the case files and keys, the graders, the harness, the key fix, the Opus subsample's size and structure, the six
@@ -439,6 +488,7 @@ NO_MEANINGFUL_CHANGE says it was not needed; every other verdict blocks.
 - **Missing results.** A session that fails, times out, returns nothing, or stops for any reason but a normal
   finish makes the run INVALID; the whole frozen run is then repeated to a new state directory. Nothing is
   retried one cell at a time. A case, key, prompt or harness change after the freeze voids every score.
+  (For the 2026-12-09 run a refusal by the account's usage limit is not a missing result: see "Usage limit: pause and resume".)
 - **Isolation (superseded: re-run on 2026-12-08).** [verify_isolation.py](verify_isolation.py) was run on this experiment's arms (2026-12-06): the init
   event lists no skill or MCP server, each arm's system prompt holds byte for byte its pinned text and none of the
   other's, and the subject answers NO to three phrases that exist only in this repository's `CLAUDE.md`.
@@ -517,7 +567,7 @@ and arm A only: **arm B never ran on any case of this folder**. Opus 5.5, medium
 The keys are fixed and `frozen.json` is written (`python3 freeze.py check` passes). Before the run, from this folder:
 
 ```bash
-python3 validate.py && python3 test_harness.py && python3 test_spec.py && python3 test_score.py && python3 test_spend.py
+python3 validate.py && python3 test_harness.py && python3 test_spec.py && python3 test_score.py && python3 test_spend.py && python3 test_limit.py
 python3 freeze.py check
 S=~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2          # state folders and the ledger live here
 ls $S/bin/claude-2.1.340 && $S/bin/claude-2.1.340 --version          # else: mkdir -p $S/bin && cp -p /usr/lib/claude-code/claude $S/bin/claude-2.1.340
@@ -526,19 +576,28 @@ ls $S/bin/claude-2.1.340 && $S/bin/claude-2.1.340 --version          # else: mkd
 The scored run, unattended (it survives a closed shell; the whole run is one process under the ledger lock):
 
 ```bash
-cd ~/Work/PFalkowski/skills/.claude/worktrees/pilot-443-444-manager-save-tokens/benchmarks/pilot-443-444-manager-save-tokens/rung2
+cd benchmarks/pilot-443-444-manager-save-tokens/rung2          # from the root of the repository checkout that holds this folder
 S=~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2
 setsid nohup python3 scored.py --state-parent $S --suffix final > $S/final.log 2>&1 < /dev/null &
 ```
 
 `scored.py` checks the frozen files, the pinned build and the money left, runs the six gate cases and the first 80 clusters
-(look 1), writes `final-sonnet-look1-analysis.json`, goes on to looks 2 and 3 unless `analyze` says all claims are decided, then runs the
-Opus subsample (`final-opus-look1`). Verdicts: `final-sonnet-look<N>-analysis.json` and `final-opus-look1-analysis.json` in `$S`
-(the `claims.full` entry). Raw rows, transcripts and the ledger stay there. Exit code 0 finished; 3 INVALID (a session failed, was
-empty, or ran on another build or model than the pin: repeat the whole run with `--suffix final2`, same ledger); 4 the 67 USD cap or
-a second run holding the lock. Expected time: about 50 to 60 minutes (Sonnet 21 seconds a session with 6 in parallel for 624 sessions, Opus
-30 seconds with 4 in parallel for 90, plus the analysis between looks), up to 90 minutes if the account is slow. Start with the account's
-five-hour usage limit fully available; any limit message makes the run INVALID. Progress: `tail -f $S/final.log` (one line a session, the ledger
+(look 1), writes `final-sonnet-look1-analysis.json`, goes on to looks 2 and 3 unless `analyze` says all claims are decided or a critical case
+regressed, then runs the Opus subsample (`final-opus-look1`). Verdicts: `final-sonnet-look<N>-analysis.json` and
+`final-opus-look1-analysis.json` in `$S` (the `claims.full` entry). Raw rows (`results.jsonl`), every session's transcript
+(`transcripts/`) and the ledger stay in `$S`. Exit codes:
+
+| code | meaning | what to do |
+|---|---|---|
+| 0 | finished | read the two analysis files |
+| 3 | INVALID: the first session that failed, was empty, timed out or ran on another build or model than the pin stopped the run (no usage-limit refusal counts) | repeat the whole run with `--suffix final2`, same ledger (needs 57.3 USD of cap left, see Spend guard) |
+| 4 | the 67 USD cap, a second run holding the lock, or too little cap left to start | read the log; do not raise the cap without the owner |
+| 5 | the usage limit stopped the run: reset more than 6 hours away or unknown, or six pauses in a look | after the reset: `python3 scored.py --state-parent $S --suffix final --continue` (nothing is void) |
+
+A short usage limit does not stop the run: it pauses until the reset plus 5 minutes and goes on (see "Usage limit: pause and resume"),
+and the log shows `PAUSE n`. Expected time: about 50 to 60 minutes (Sonnet 21 seconds a session with 6 in parallel for 624 sessions, Opus
+30 seconds with 4 in parallel for 90, plus the analysis between looks), up to 90 minutes if the account is slow, plus any pause. The run is about
+51 USD notional (57 at most); on 2026-12-04 about 32 USD of Opus sessions used up this account's five-hour window, so start it with that window as empty as possible. Progress: `tail -f $S/final.log` (one line a session, the ledger
 total after each look); money charged: `python3 -c "import spend; print(spend.spent('$S/ledger.jsonl'))"` from this folder.
 
 By hand, look by look (the same steps `scored.py` runs; use fresh state folders under `$S`):

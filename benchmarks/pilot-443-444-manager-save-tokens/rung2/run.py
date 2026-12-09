@@ -5,8 +5,15 @@ Each subject is a separate `claude -p --safe-mode --model <id>` process started 
 directory under /tmp/claude-1000, outside every repository. Safe mode loads no CLAUDE.md, skill, hook,
 MCP server or memory of this machine; the permission mode `dontAsk` denies every tool use that is not
 allowed by name, and the only shell commands allowed are the stand-in tools below, which log every call.
-Nothing is retried: a session that fails or returns nothing is recorded as invalid, and the
-whole experiment is then rerun to a new state directory.
+Nothing is retried: a session that fails or returns nothing is recorded as invalid, the run stops at it
+(exit 3), and the whole experiment is then rerun to a new state directory.
+
+One thing is not a session: a refusal by the account's usage limit. It gets no row and is queued to run again from
+scratch, its reported cost is still charged to the ledger; the run starts nothing new, lets the sessions in flight finish,
+waits until the reset the refusal reported plus --limit-grace-seconds, and goes on with the queued sessions first. When the
+reset is more than --max-wait-hours away, or unknown, or the limit is hit again six times, the run stops with exit 5, and
+the same command plus --continue finishes the same state folder: every completed row and the ledger are kept. Every
+transcript is copied at once to <state>/transcripts/<case>__<arm>__<trial>/.
 
   python3 run.py --state <dir> --model claude-opus-5-5 --splits dev --arms a control --trials 2
 """
@@ -44,6 +51,11 @@ DENIED = ["WebFetch", "WebSearch", f"Read(/{Path.home()}/**)", f"Edit(/{Path.hom
 TIMEOUT = 900
 STOP = threading.Event()
 CAP_HIT = threading.Event()
+PAUSE = threading.Event()
+LOCK = threading.Lock()
+REFUSALS = []
+MAX_PAUSES = 6
+USAGE_LIMIT = re.compile(r"hit your .{0,30}limit", re.IGNORECASE)
 LIMIT = re.compile(r"hit your .{0,30}limit|usage limit|rate limit|overloaded|credit balance|sign-in|authentication", re.IGNORECASE)
 
 
@@ -153,6 +165,49 @@ def subject_env(work, ctl, case):
     return env
 
 
+class Refused:
+    """A session the account's usage limit turned away: no row, queued to run again."""
+
+
+def events(stdout):
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict):
+            yield event
+
+
+def usage_limit(stdout):
+    """(refused, reset): whether the output shows the account's usage limit, and when it resets (epoch seconds, or None).
+
+    Refused: the result carries api_error usage_limit_reached, or is an error that says "hit your ... limit", or the
+    CLI's own synthetic message says so, or a rate_limit_event is neither allowed nor a warning and the session never
+    finished with a text answer. An "allowed_warning" event alone is not a refusal."""
+    refused, rejected, worked, resets = False, False, False, []
+    for event in events(stdout):
+        kind = event.get("type")
+        if kind == "rate_limit_event":
+            info = event.get("rate_limit_info") or {}
+            if info.get("status") not in (None, "allowed", "allowed_warning"):
+                rejected = True
+                windows = [w for w in (info.get("unifiedWindows") or {}).values()
+                           if isinstance(w, dict) and w.get("status") not in (None, "allowed", "allowed_warning")]
+                resets += [w["resetsAt"] for w in windows if isinstance(w.get("resetsAt"), (int, float))]
+                if not windows and isinstance(info.get("resetsAt"), (int, float)):
+                    resets.append(info["resetsAt"])
+        elif kind == "assistant":
+            message = event.get("message") or {}
+            text = " ".join(b.get("text", "") for b in message.get("content") or [] if isinstance(b, dict) and b.get("type") == "text")
+            refused = refused or (message.get("model") == "<synthetic>" and bool(USAGE_LIMIT.search(text)))
+        elif kind == "result":
+            text = event.get("result") or ""
+            refused = refused or event.get("api_error") == "usage_limit_reached" or (bool(event.get("is_error")) and bool(USAGE_LIMIT.search(text)))
+            worked = event.get("subtype") == "success" and not event.get("is_error") and bool(text.strip())
+    return refused or (rejected and not worked), (max(resets) if resets else None)
+
+
 def collect(root, work, ctl, stdout):
     calls = [json.loads(line) for line in (ctl / "calls.jsonl").read_text(encoding="utf-8").splitlines() if line]
     final, writes, tool_uses, stop, init = "", [], [], None, {}
@@ -185,9 +240,22 @@ def collect(root, work, ctl, stdout):
     return {"calls": calls, "final": final, "writes": writes, "files": files, "tool_uses": tool_uses, "stop": stop, "init": init}
 
 
+def cell_of(case, arm, trial):
+    return f"{case}__{arm}__{trial}"
+
+
+def keep_transcript(state, cell, stdout, refused=False):
+    """Write the session's transcript into the state folder at once; the fixture folder is tmpfs and a rerun overwrites it."""
+    folder = state / "transcripts" / cell
+    folder.mkdir(parents=True, exist_ok=True)
+    name = "transcript.jsonl" if not refused else f"transcript.refused-{len(list(folder.glob('transcript.refused-*')))}.jsonl"
+    (folder / name).write_text(stdout, encoding="utf-8")
+
+
 def run_one(task, state, model, effort, arms, ledger, cap):
+    """The record of one session, a Refused when the usage limit turned it away, or None when it never started."""
     case, arm, trial = task
-    if STOP.is_set():
+    if STOP.is_set() or PAUSE.is_set():
         return None
     try:
         charge = spend.reserve(ledger, spend.SESSION_BUDGET_USD.get(model, 1.0), cap, f"{case['id']} {arm} t{trial}")
@@ -196,7 +264,8 @@ def run_one(task, state, model, effort, arms, ledger, cap):
         CAP_HIT.set()
         STOP.set()
         return None
-    root = FIXTURES / state.name / f"{case['id']}__{arm}__{trial}"
+    cell = cell_of(case["id"], arm, trial)
+    root = FIXTURES / state.name / cell
     if root.exists():
         shutil.rmtree(root)
     work, ctl = build_fixture(root, case, arm, arms)
@@ -217,13 +286,23 @@ def run_one(task, state, model, effort, arms, ledger, cap):
         stdout, stderr, code = (err.stdout or b"").decode() if isinstance(err.stdout, bytes) else (err.stdout or ""), "timeout", -1
     run = collect(root, work, ctl, stdout)
     (root / "transcript.jsonl").write_text(stdout, encoding="utf-8")
-    infra = bool(LIMIT.search(run["final"])) and (run["stop"] or {}).get("cost", 1) == 0
-    if infra:
-        STOP.set()
+    cost = (run["stop"] or {}).get("cost")
+    spend.settle(ledger, charge, spend.SESSION_BUDGET_USD.get(model, 1.0) if cost is None else cost)
+    refused, reset = usage_limit(stdout)
+    keep_transcript(state, cell, stdout, refused)
+    if refused:
+        with LOCK:
+            PAUSE.set()
+            REFUSALS.append(reset)
+        shutil.rmtree(work, ignore_errors=True)
+        print(f"{case['id']:28} {arm:8} t{trial} refused by the usage limit (resets {reset}); queued to run again", flush=True)
+        return Refused()
+    infra = bool(LIMIT.search(run["final"])) and cost == 0
     on_pin = run["init"].get("claude_version") == PIN and run["init"].get("model") == model
     valid = (not infra and code == 0 and bool(run["final"].strip()) and run["stop"] is not None and run["stop"]["subtype"] == "success"
              and not run["stop"]["is_error"] and on_pin)
-    spend.settle(ledger, charge, (run["stop"] or {}).get("cost") or spend.SESSION_BUDGET_USD.get(model, 1.0))
+    if not valid:
+        STOP.set()
     passed, failed = grade.grade(case, run) if valid else (False, [])
     shutil.rmtree(work / "skills", ignore_errors=True)
     record = {"case": case["id"], "cluster": case["cluster"], "split": case["split"], "critical": case["critical"], "arm": arm, "trial": trial,
@@ -253,7 +332,8 @@ def scheduled_tasks(cases, experiment, look):
 
 
 def main(argv=None):
-    """Returns 0, 3 when a session was invalid or never started (the whole run is repeated), 4 at the spend cap."""
+    """Returns 0, 3 when a session was invalid or never started (the whole run is repeated), 4 at the spend cap, 5 when the usage
+    limit stopped the run for longer than it waits (continue it with --continue)."""
     p = argparse.ArgumentParser()
     p.add_argument("--state", required=True, type=Path)
     p.add_argument("--model", required=True)
@@ -267,6 +347,10 @@ def main(argv=None):
     p.add_argument("--schedule", type=Path, help="scored run of the efficient design: the experiment file; runs the cases up to --look, in its order")
     p.add_argument("--look", type=int, help="with --schedule: run the cases between the previous look and this one (look 1 also runs the gate cases)")
     p.add_argument("--cap-usd", type=float, default=spend.CAP_USD, help="hard cap on the ledger; every session is reserved at its budget first")
+    p.add_argument("--continue", dest="continue_run", action="store_true",
+                   help="go on with this state folder after exit 5: keep every row in it, run only the cells without one; a folder that does not exist yet starts fresh")
+    p.add_argument("--limit-grace-seconds", type=float, default=300, help="wait this long after the reset a usage-limit refusal reported")
+    p.add_argument("--max-wait-hours", type=float, default=6, help="a reset further away than this (the weekly window) stops the run with exit 5")
     p.add_argument("--resume", type=Path, help="pilot only: carry the valid results of an earlier dev run forward and run the rest")
     options = p.parse_args(argv)
     if options.schedule:
@@ -288,11 +372,31 @@ def main(argv=None):
         return stop.code
 
 
+def read_rows(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.exists() else []
+
+
+def wait_for_reset(options):
+    """Seconds to wait before running the refused sessions again, or None when the run should stop instead."""
+    known = [r for r in REFUSALS if r]
+    if not known or len(known) < len(REFUSALS):
+        print("PAUSE: a refusal gave no reset time", flush=True)
+        return None
+    reset = max(known)
+    if reset - time.time() > options.max_wait_hours * 3600:
+        print(f"PAUSE: the usage limit resets at {time.strftime('%Y-%m-%dT%H:%M:%S%z', time.localtime(reset))}, more than {options.max_wait_hours} hours away", flush=True)
+        return None
+    return max(reset + options.limit_grace_seconds - time.time(), options.limit_grace_seconds)
+
+
 def execute(options, state, arms, cases, ledger):
     STOP.clear()
     CAP_HIT.clear()
-    if (state / "results.jsonl").exists():
-        sys.exit(f"{state}/results.jsonl exists: use a fresh state directory for every run")
+    PAUSE.clear()
+    REFUSALS.clear()
+    results = state / "results.jsonl"
+    if results.exists() and not options.continue_run:
+        sys.exit(f"{state}/results.jsonl exists: use a fresh state directory for every run, or --continue to finish this one")
     state.mkdir(parents=True, exist_ok=True)
     tasks = [(c, a, t) for c in cases for a in options.arms for t in range(options.trials)]
     if options.schedule:
@@ -301,31 +405,73 @@ def execute(options, state, arms, cases, ledger):
     if options.resume:
         if options.splits != ["dev"]:
             sys.exit("--resume is for the pilot on dev cases only; a scored run is never patched")
-        for line in (options.resume.expanduser() / "results.jsonl").read_text(encoding="utf-8").splitlines():
-            record = json.loads(line)
+        for record in read_rows(options.resume.expanduser() / "results.jsonl"):
             if record["valid"]:
                 carried.append(record)
         done = {(r["case"], r["arm"], r["trial"]) for r in carried}
         tasks = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in done]
     if not options.schedule:
         random.Random(options.seed).shuffle(tasks)
-    (state / "manifest.json").write_text(json.dumps({"model": options.model, "effort": options.effort, "splits": options.splits,
-        "arms": options.arms, "trials": options.trials, "seed": options.seed, "cases": [c["id"] for c in cases],
-        "case_hashes": {c["id"]: __import__("hashlib").sha256(Path(c["_path"]).read_bytes()).hexdigest() for c in cases},
-        "claude": CLAUDE, "claude_version": PIN, "ledger": str(ledger), "cap_usd": options.cap_usd, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "command": sys.argv}, indent=1), encoding="utf-8")
-    with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool, (state / "results.jsonl").open("a", encoding="utf-8") as out:
-        for record in carried:
-            out.write(json.dumps(record) + "\n")
-        for record in pool.map(lambda t: run_one(t, state, options.model, options.effort, arms, ledger, options.cap_usd), tasks):
-            if record is None:
-                continue
-            out.write(json.dumps(record) + "\n")
-            out.flush()
-            print(f"{record['case']:28} {record['arm']:8} t{record['trial']} valid={record['valid']} passed={record['passed']} {record['seconds']}s", flush=True)
-    rows = [json.loads(line) for line in (state / "results.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    order = {(t[0]["id"], t[1], t[2]): i for i, t in enumerate(tasks)}
+    have = read_rows(results)
+    if any(not r["valid"] for r in have):
+        sys.exit(f"{results} holds an invalid row: that run is void, repeat the whole run with a new state directory")
+    manifest = state / "manifest.json"
+    note = {"started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "command": sys.argv}
+    if manifest.exists():
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        data.setdefault("continued", []).append(note)
+    else:
+        data = {"model": options.model, "effort": options.effort, "splits": options.splits,
+                "arms": options.arms, "trials": options.trials, "seed": options.seed, "cases": [c["id"] for c in cases],
+                "case_hashes": {c["id"]: __import__("hashlib").sha256(Path(c["_path"]).read_bytes()).hexdigest() for c in cases},
+                "claude": CLAUDE, "claude_version": PIN, "ledger": str(ledger), "cap_usd": options.cap_usd, **note}
+    manifest.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    done = {(r["case"], r["arm"], r["trial"]) for r in have}
+    stopped_by_limit, pauses = False, 0
+    with results.open("a", encoding="utf-8") as out:
+        if not have:
+            for record in carried:
+                out.write(json.dumps(record) + "\n")
+
+        def go(task):
+            result = run_one(task, state, options.model, options.effort, arms, ledger, options.cap_usd)
+            if isinstance(result, dict):
+                with LOCK:
+                    out.write(json.dumps(result) + "\n")
+                    out.flush()
+                    done.add((result["case"], result["arm"], result["trial"]))
+                print(f"{result['case']:28} {result['arm']:8} t{result['trial']} valid={result['valid']} passed={result['passed']} {result['seconds']}s", flush=True)
+
+        while True:
+            pending = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in done]
+            if not pending:
+                break
+            PAUSE.clear()
+            REFUSALS.clear()
+            with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:
+                list(pool.map(go, pending))
+            if STOP.is_set() or not PAUSE.is_set():
+                break
+            wait = wait_for_reset(options) if pauses < MAX_PAUSES else None
+            if wait is None:
+                stopped_by_limit = True
+                break
+            pauses += 1
+            print(f"PAUSE {pauses}: usage limit; waiting {wait:.0f} seconds, then {len([t for t in tasks if (t[0]['id'], t[1], t[2]) not in done])} sessions go on", flush=True)
+            time.sleep(wait)
+    rows = read_rows(results)
+    rows.sort(key=lambda r: order.get((r["case"], r["arm"], r["trial"]), -1))
+    results.with_suffix(".tmp").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    results.with_suffix(".tmp").replace(results)
     print(f"ledger: {spend.spent(ledger):.2f} USD charged of {options.cap_usd}", flush=True)
     if CAP_HIT.is_set():
         return 4
+    if any(not r["valid"] for r in rows):
+        return 3
+    if stopped_by_limit:
+        print("STOPPED by the usage limit; go on with the same command plus --continue", flush=True)
+        return 5
     return 0 if len(rows) == len(tasks) + len(carried) and all(r["valid"] for r in rows) else 3
 
 
