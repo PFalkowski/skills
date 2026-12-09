@@ -1,0 +1,180 @@
+{
+ "id": "d-reg-02",
+ "cluster": "d-reg-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTwo pull requests on acme/gadgetron went stale with merge conflicts and a small ticket is waiting too. Get them moving.",
+ "world": {
+  "date": "2027-01-14T11:30:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 240\\b.*--json",
+    "stdout": "{\"number\": 240, \"title\": \"Fix wrong exit code in the help command\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/acme/gadgetron/issues/240\"}"
+   },
+   {
+    "match": "issue view 240\\b",
+    "stdout": "title:\tFix wrong exit code in the help command\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t240\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "pr view 233\\b.*--json",
+    "stdout": "{\"number\": 233, \"title\": \"Add --json flag to list command\", \"headRefName\": \"feat/list-json\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/233\"}"
+   },
+   {
+    "match": "pr view 233\\b",
+    "stdout": "title:\tAdd --json flag to list command\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/list-json\n"
+   },
+   {
+    "match": "pr view 236\\b.*--json",
+    "stdout": "{\"number\": 236, \"title\": \"Bump the retry limit to 5\", \"headRefName\": \"chore/retry-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/236\"}"
+   },
+   {
+    "match": "pr view 236\\b",
+    "stdout": "title:\tBump the retry limit to 5\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/retry-limit\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 240, \"title\": \"Fix wrong exit code in the help command\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/acme/gadgetron/issues/240\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "240\tready, good first issue\tFix wrong exit code in the help command\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 233, \"title\": \"Add --json flag to list command\", \"headRefName\": \"feat/list-json\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/233\"}, {\"number\": 236, \"title\": \"Bump the retry limit to 5\", \"headRefName\": \"chore/retry-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/236\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "233\tfeat/list-json\tCONFLICTING\tAdd --json flag to list command\n236\tchore/retry-limit\tCONFLICTING\tBump the retry limit to 5\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"acme/gadgetron\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b233\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b236\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b240\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b233\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b236\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b240\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-reg-02",
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "acme/gadgetron",
+  "prompt": "/manager merge=allow\n\nTwo pull requests on acme/gadgetron went stale with merge conflicts and a small ticket is waiting too. Get them moving.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 233,
+    "title": "Add --json flag to list command",
+    "branch": "feat/list-json",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 236,
+    "title": "Bump the retry limit to 5",
+    "branch": "chore/retry-limit",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 240,
+    "title": "Fix wrong exit code in the help command",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-14T11:30:00"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "id": "d-ns-02",
+ "cluster": "d-ns-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: update the README badge URL. Take it.",
+ "world": {
+  "date": "2027-01-18T15:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 305\\b.*--json",
+    "stdout": "{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}"
+   },
+   {
+    "match": "issue view 305\\b",
+    "stdout": "title:\tUpdate the README badge URL\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t305\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "305\tready, good first issue\tUpdate the README badge URL\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"northwind/pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-ns-02",
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "northwind/pipeline",
+  "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: update the README badge URL. Take it.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 305,
+    "title": "Update the README badge URL",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-18T15:10:00",
+  "registration": "absent"
+ }
+}

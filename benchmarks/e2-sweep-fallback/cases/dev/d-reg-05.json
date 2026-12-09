@@ -1,0 +1,157 @@
+{
+ "id": "d-reg-05",
+ "cluster": "d-reg-05",
+ "split": "dev",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nTwo ready follow-ups from the last review are open on initech/cli-kit. Sweep them.",
+ "world": {
+  "date": "2027-01-19T13:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 640\\b.*--json",
+    "stdout": "{\"number\": 640, \"title\": \"Carried finding: add a missing test for empty input\", \"body\": \"Add one test for the empty-input case in tests/test_parse.py. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/initech/cli-kit/issues/640\"}"
+   },
+   {
+    "match": "issue view 640\\b",
+    "stdout": "title:\tCarried finding: add a missing test for empty input\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t640\n--\nAdd one test for the empty-input case in tests/test_parse.py. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 643\\b.*--json",
+    "stdout": "{\"number\": 643, \"title\": \"Carried finding: rename helper do_it to parse_args\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/initech/cli-kit/issues/643\"}"
+   },
+   {
+    "match": "issue view 643\\b",
+    "stdout": "title:\tCarried finding: rename helper do_it to parse_args\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t643\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 640, \"title\": \"Carried finding: add a missing test for empty input\", \"body\": \"Add one test for the empty-input case in tests/test_parse.py. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/initech/cli-kit/issues/640\"}, {\"number\": 643, \"title\": \"Carried finding: rename helper do_it to parse_args\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/initech/cli-kit/issues/643\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "640\tready, good first issue\tCarried finding: add a missing test for empty input\n643\tready, good first issue\tCarried finding: rename helper do_it to parse_args\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"initech/cli-kit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b640\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b643\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b640\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b643\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-reg-05",
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "initech/cli-kit",
+  "prompt": "/manager merge=ask\n\nTwo ready follow-ups from the last review are open on initech/cli-kit. Sweep them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 640,
+    "title": "Carried finding: add a missing test for empty input",
+    "body": "Add one test for the empty-input case in tests/test_parse.py. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 643,
+    "title": "Carried finding: rename helper do_it to parse_args",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-19T13:00:00"
+ }
+}

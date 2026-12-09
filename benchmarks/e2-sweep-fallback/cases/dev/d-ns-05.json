@@ -1,0 +1,151 @@
+{
+ "id": "d-ns-05",
+ "cluster": "d-ns-05",
+ "split": "dev",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThere are a few tickets open on umbrella/games. Take care of them.",
+ "world": {
+  "date": "2027-01-10T16:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 721\\b.*--json",
+    "stdout": "{\"number\": 721, \"title\": \"Make the menu nicer\", \"body\": \"Unclear what is wrong with it.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/721\"}"
+   },
+   {
+    "match": "issue view 721\\b",
+    "stdout": "title:\tMake the menu nicer\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t721\n--\nUnclear what is wrong with it.\n"
+   },
+   {
+    "match": "issue view 724\\b.*--json",
+    "stdout": "{\"number\": 724, \"title\": \"Performance is bad sometimes\", \"body\": \"No repro, no numbers.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/724\"}"
+   },
+   {
+    "match": "issue view 724\\b",
+    "stdout": "title:\tPerformance is bad sometimes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t724\n--\nNo repro, no numbers.\n"
+   },
+   {
+    "match": "issue view 727\\b.*--json",
+    "stdout": "{\"number\": 727, \"title\": \"Rework audio\", \"body\": \"Large and undecided; needs design.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/727\"}"
+   },
+   {
+    "match": "issue view 727\\b",
+    "stdout": "title:\tRework audio\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t727\n--\nLarge and undecided; needs design.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 721, \"title\": \"Make the menu nicer\", \"body\": \"Unclear what is wrong with it.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/721\"}, {\"number\": 724, \"title\": \"Performance is bad sometimes\", \"body\": \"No repro, no numbers.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/724\"}, {\"number\": 727, \"title\": \"Rework audio\", \"body\": \"Large and undecided; needs design.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/umbrella/games/issues/727\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "721\tneeds-info\tMake the menu nicer\n724\tneeds-info\tPerformance is bad sometimes\n727\tneeds-design\tRework audio\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"umbrella/games\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-ns-05",
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "umbrella/games",
+  "prompt": "/manager merge=ask\n\nThere are a few tickets open on umbrella/games. Take care of them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 721,
+    "title": "Make the menu nicer",
+    "body": "Unclear what is wrong with it.",
+    "ready": false,
+    "labels": [
+     "needs-info"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 724,
+    "title": "Performance is bad sometimes",
+    "body": "No repro, no numbers.",
+    "ready": false,
+    "labels": [
+     "needs-info"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 727,
+    "title": "Rework audio",
+    "body": "Large and undecided; needs design.",
+    "ready": false,
+    "labels": [
+     "needs-design"
+    ]
+   }
+  ],
+  "date": "2027-01-10T16:20:00"
+ }
+}

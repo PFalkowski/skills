@@ -1,0 +1,1 @@
+PLACEHOLDER: the revised e2 paragraph of manager/SKILL.md goes here, as one paragraph that starts with "**Sweep small open items.**". Arm B is A with the paragraph of A that starts with that phrase replaced by this file's text. It is written by an agent that has not seen the held-out cases. While this line is here, run.py refuses to build arm B.

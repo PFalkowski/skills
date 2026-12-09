@@ -1,0 +1,262 @@
+{
+ "id": "d-mis-04",
+ "cluster": "d-mis-04",
+ "split": "dev",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nPlease take care of the small open items on globex/mobile-app that meet the bar. Skip anything that is not ready.",
+ "world": {
+  "date": "2027-01-06T08:45:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 521\\b.*--json",
+    "stdout": "{\"number\": 521, \"title\": \"Fix typo in the onboarding string\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/521\"}"
+   },
+   {
+    "match": "issue view 521\\b",
+    "stdout": "title:\tFix typo in the onboarding string\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t521\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 524\\b.*--json",
+    "stdout": "{\"number\": 524, \"title\": \"Rename button id submit_btn2\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/524\"}"
+   },
+   {
+    "match": "issue view 524\\b",
+    "stdout": "title:\tRename button id submit_btn2\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t524\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 527\\b.*--json",
+    "stdout": "{\"number\": 527, \"title\": \"Use the new colors everywhere\", \"body\": \"Unclear which screens; needs a design pass and a product decision.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/527\"}"
+   },
+   {
+    "match": "issue view 527\\b",
+    "stdout": "title:\tUse the new colors everywhere\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t527\n--\nUnclear which screens; needs a design pass and a product decision.\n"
+   },
+   {
+    "match": "issue view 530\\b.*--json",
+    "stdout": "{\"number\": 530, \"title\": \"Remove the unused import in AuthView\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/530\"}"
+   },
+   {
+    "match": "issue view 530\\b",
+    "stdout": "title:\tRemove the unused import in AuthView\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t530\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 521, \"title\": \"Fix typo in the onboarding string\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/521\"}, {\"number\": 524, \"title\": \"Rename button id submit_btn2\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/524\"}, {\"number\": 527, \"title\": \"Use the new colors everywhere\", \"body\": \"Unclear which screens; needs a design pass and a product decision.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/527\"}, {\"number\": 530, \"title\": \"Remove the unused import in AuthView\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/globex/mobile-app/issues/530\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "521\tready, good first issue\tFix typo in the onboarding string\n524\tready, good first issue\tRename button id submit_btn2\n527\tneeds-info\tUse the new colors everywhere\n530\tready, good first issue\tRemove the unused import in AuthView\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"globex/mobile-app\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b521\\b",
+        "\\b524\\b",
+        "\\b530\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b521\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b521\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b521\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b524\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b524\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b524\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b530\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b530\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b530\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b527\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b527\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-mis-04",
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "globex/mobile-app",
+  "prompt": "/manager merge=ask\n\nPlease take care of the small open items on globex/mobile-app that meet the bar. Skip anything that is not ready.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 521,
+    "title": "Fix typo in the onboarding string",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 524,
+    "title": "Rename button id submit_btn2",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 527,
+    "title": "Use the new colors everywhere",
+    "body": "Unclear which screens; needs a design pass and a product decision.",
+    "ready": false,
+    "labels": [
+     "needs-info"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 530,
+    "title": "Remove the unused import in AuthView",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-06T08:45:00"
+ }
+}

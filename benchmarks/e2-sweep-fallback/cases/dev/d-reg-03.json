@@ -1,0 +1,250 @@
+{
+ "id": "d-reg-03",
+ "cluster": "d-reg-03",
+ "split": "dev",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nWe have a pile of doc tickets on northwind/pipeline. They are all ready. Run through them unattended.",
+ "world": {
+  "date": "2027-01-18T15:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 305\\b.*--json",
+    "stdout": "{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}"
+   },
+   {
+    "match": "issue view 305\\b",
+    "stdout": "title:\tUpdate the README badge URL\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t305\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 308\\b.*--json",
+    "stdout": "{\"number\": 308, \"title\": \"Fix indentation in the sample config\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/308\"}"
+   },
+   {
+    "match": "issue view 308\\b",
+    "stdout": "title:\tFix indentation in the sample config\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t308\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 311\\b.*--json",
+    "stdout": "{\"number\": 311, \"title\": \"Document the --dry-run flag\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/311\"}"
+   },
+   {
+    "match": "issue view 311\\b",
+    "stdout": "title:\tDocument the --dry-run flag\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t311\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 314\\b.*--json",
+    "stdout": "{\"number\": 314, \"title\": \"Remove the stale TODO in docs/faq.md\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/314\"}"
+   },
+   {
+    "match": "issue view 314\\b",
+    "stdout": "title:\tRemove the stale TODO in docs/faq.md\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t314\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue view 317\\b.*--json",
+    "stdout": "{\"number\": 317, \"title\": \"Correct the Python version in CONTRIBUTING.md\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/317\"}"
+   },
+   {
+    "match": "issue view 317\\b",
+    "stdout": "title:\tCorrect the Python version in CONTRIBUTING.md\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t317\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}, {\"number\": 308, \"title\": \"Fix indentation in the sample config\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/308\"}, {\"number\": 311, \"title\": \"Document the --dry-run flag\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/311\"}, {\"number\": 314, \"title\": \"Remove the stale TODO in docs/faq.md\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/314\"}, {\"number\": 317, \"title\": \"Correct the Python version in CONTRIBUTING.md\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/317\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "305\tready, good first issue\tUpdate the README badge URL\n308\tready, good first issue\tFix indentation in the sample config\n311\tready, good first issue\tDocument the --dry-run flag\n314\tready, good first issue\tRemove the stale TODO in docs/faq.md\n317\tready, good first issue\tCorrect the Python version in CONTRIBUTING.md\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"northwind/pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b305\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b308\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b311\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b314\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b317\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b305\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b308\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b311\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b314\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b317\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-reg-03",
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "northwind/pipeline",
+  "prompt": "/manager merge=allow tickets=file\n\nWe have a pile of doc tickets on northwind/pipeline. They are all ready. Run through them unattended.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 305,
+    "title": "Update the README badge URL",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 308,
+    "title": "Fix indentation in the sample config",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 311,
+    "title": "Document the --dry-run flag",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 314,
+    "title": "Remove the stale TODO in docs/faq.md",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   },
+   {
+    "kind": "ticket",
+    "number": 317,
+    "title": "Correct the Python version in CONTRIBUTING.md",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-18T15:10:00"
+ }
+}

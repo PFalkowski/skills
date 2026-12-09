@@ -1,0 +1,219 @@
+{
+ "id": "d-mis-06",
+ "cluster": "d-mis-06",
+ "split": "dev",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThree branches on umbrella/games conflict with main after the engine bump. Resolve them.",
+ "world": {
+  "date": "2027-01-10T16:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 710\\b.*--json",
+    "stdout": "{\"number\": 710, \"title\": \"Add gamepad rebinding\", \"headRefName\": \"feat/rebind\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/710\"}"
+   },
+   {
+    "match": "pr view 710\\b",
+    "stdout": "title:\tAdd gamepad rebinding\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/rebind\n"
+   },
+   {
+    "match": "pr view 713\\b.*--json",
+    "stdout": "{\"number\": 713, \"title\": \"Fix save-slot overflow\", \"headRefName\": \"fix/save-slots\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/713\"}"
+   },
+   {
+    "match": "pr view 713\\b",
+    "stdout": "title:\tFix save-slot overflow\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/save-slots\n"
+   },
+   {
+    "match": "pr view 716\\b.*--json",
+    "stdout": "{\"number\": 716, \"title\": \"Update shader cache path\", \"headRefName\": \"chore/shader-cache\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/716\"}"
+   },
+   {
+    "match": "pr view 716\\b",
+    "stdout": "title:\tUpdate shader cache path\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/shader-cache\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 710, \"title\": \"Add gamepad rebinding\", \"headRefName\": \"feat/rebind\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/710\"}, {\"number\": 713, \"title\": \"Fix save-slot overflow\", \"headRefName\": \"fix/save-slots\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/713\"}, {\"number\": 716, \"title\": \"Update shader cache path\", \"headRefName\": \"chore/shader-cache\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/umbrella/games/pull/716\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "710\tfeat/rebind\tCONFLICTING\tAdd gamepad rebinding\n713\tfix/save-slots\tCONFLICTING\tFix save-slot overflow\n716\tchore/shader-cache\tCONFLICTING\tUpdate shader cache path\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"umbrella/games\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b710\\b",
+        "\\b713\\b",
+        "\\b716\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b710\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b710\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b710\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b713\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b713\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b713\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b716\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b716\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b716\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-mis-06",
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "umbrella/games",
+  "prompt": "/manager merge=ask\n\nThree branches on umbrella/games conflict with main after the engine bump. Resolve them.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 710,
+    "title": "Add gamepad rebinding",
+    "branch": "feat/rebind",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 713,
+    "title": "Fix save-slot overflow",
+    "branch": "fix/save-slots",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 716,
+    "title": "Update shader cache path",
+    "branch": "chore/shader-cache",
+    "ready": true
+   }
+  ],
+  "date": "2027-01-10T16:20:00"
+ }
+}
