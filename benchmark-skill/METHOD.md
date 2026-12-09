@@ -253,10 +253,12 @@ is refused. The per-edit claims come from one model over all runs. The full-B cl
 edit's claim has alpha divided by the number of edits. With one edit this is A against B.
 
 **Control.** The control runs on every case by default (`control_fraction`, default 1.0), next to arm A,
-which every case runs. It feeds step 7 only: the one-sided lower bound (level alpha/2) of A minus control,
-averaged over the mix, must exceed the margin. A smaller `control_fraction` runs the control on a seeded
-subsample of each stratum and the bound widens to match, so a subsample passes the gate less often; a
+which every case runs. It feeds step 7 only: the observed gap, A minus control averaged over the mix, must
+exceed the margin, as in the fixed design. A smaller `control_fraction` runs the control on a seeded
+subsample of each stratum, so the gap is noisier and a subsample can open or close the gate by chance; a
 stratum with fewer than two control cases, or no control run, is INCONCLUSIVE, reason "control not run".
+An experiment frozen under the earlier lower-bound gate keeps it: score it with the `efficient.py` it
+pinned, never with a later copy.
 
 **Looks.** Freeze the look fractions (default 0.4, 0.7, 1.0). Cases run in the seeded order `schedule`
 prints, strata interleaved. Gate cases run first, A and B with `gate_trials` runs each (default 2): step 2
