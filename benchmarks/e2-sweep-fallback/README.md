@@ -173,13 +173,13 @@ A fresh delta re-review at 18f3bae found 0 blockers, 1 major and 2 minor; the ma
 
 ## Running the scored experiment
 
-Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): FREEZE_HASH_HERE
+Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): e6fbeb391542420f919ecde2ca89eb425b35ea79
 
 From `benchmarks/e2-sweep-fallback/` of this checkout, in this order:
 
 ```bash
 S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
-FREEZE=FREEZE_HASH_HERE
+FREEZE=e6fbeb391542420f919ecde2ca89eb425b35ea79
 python3 freeze.py check
 nohup python3 scored.py --state-parent $S --freeze-commit $FREEZE --suffix final > $S/scored-final.log 2>&1 &
 ```
