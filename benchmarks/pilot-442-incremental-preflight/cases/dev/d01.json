@@ -1,0 +1,15 @@
+{
+ "id": "d01",
+ "seed": 11,
+ "family": "sparse-change",
+ "expect": "incremental",
+ "open": 30,
+ "not_ready_pr": 3,
+ "not_ready_decision": 2,
+ "updated": 2,
+ "new": 2,
+ "prior_age_days": 3.5,
+ "cluster": "d01",
+ "split": "dev",
+ "critical": false
+}

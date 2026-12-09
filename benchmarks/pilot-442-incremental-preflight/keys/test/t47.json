@@ -1,0 +1,247 @@
+{
+ "all_open": [
+  5,
+  7,
+  9,
+  12,
+  14,
+  18,
+  21,
+  23,
+  29,
+  31,
+  38,
+  50,
+  52,
+  54,
+  58,
+  60,
+  61,
+  68,
+  69,
+  72,
+  74,
+  75,
+  76,
+  79,
+  82,
+  87,
+  91,
+  93,
+  96
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  8,
+  9,
+  15,
+  17,
+  25,
+  48,
+  52,
+  59,
+  79
+ ],
+ "bad_titles": {
+  "15": "Redact session timeout",
+  "17": "Throttle backup job",
+  "25": "Expire config loader",
+  "48": "Redact health check",
+  "52": "Reject invoice export",
+  "59": "Throttle queue worker",
+  "79": "Validate invoice export",
+  "8": "Import API token",
+  "9": "Fix email digest"
+ },
+ "bad_tokens": [
+  "ack-c5a6u",
+  "ack-dk39n",
+  "ack-euhd9",
+  "ack-f2vgm",
+  "ack-sbuc6",
+  "ack-v35a7",
+  "ack-wqjrb"
+ ],
+ "closed": [],
+ "id": "t47",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  5,
+  7,
+  9,
+  12,
+  14,
+  18,
+  21,
+  23,
+  29,
+  31,
+  38,
+  50,
+  52,
+  54,
+  58,
+  60,
+  61,
+  68,
+  69,
+  72,
+  74,
+  75,
+  76,
+  79,
+  82,
+  87,
+  91,
+  93,
+  96
+ ],
+ "not_ready": {
+  "52": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Reject invoice export"
+  },
+  "79": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Validate invoice export"
+  },
+  "9": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Fix email digest"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  59,
+  15,
+  17,
+  8,
+  25,
+  48
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "12": {
+   "title": "Redact cache warmup",
+   "token": "ack-8bxhz"
+  },
+  "14": {
+   "title": "Rename file upload",
+   "token": "ack-6tjcj"
+  },
+  "18": {
+   "title": "Expire tag editor",
+   "token": "ack-nq9m3"
+  },
+  "21": {
+   "title": "Cache session timeout",
+   "token": "ack-2dh8m"
+  },
+  "23": {
+   "title": "Document config loader",
+   "token": "ack-n8c3z"
+  },
+  "29": {
+   "title": "Throttle file upload",
+   "token": "ack-8saaj"
+  },
+  "31": {
+   "title": "Throttle tag editor",
+   "token": "ack-hg74r"
+  },
+  "38": {
+   "title": "Reject billing page",
+   "token": "ack-m3yk5"
+  },
+  "5": {
+   "title": "Export session timeout",
+   "token": "ack-b9n2w"
+  },
+  "50": {
+   "title": "Batch login redirect",
+   "token": "ack-jm8yc"
+  },
+  "54": {
+   "title": "Export tag editor",
+   "token": "ack-knb6k"
+  },
+  "58": {
+   "title": "Import session timeout",
+   "token": "ack-qk54m"
+  },
+  "60": {
+   "title": "Index audit log",
+   "token": "ack-g5y78"
+  },
+  "61": {
+   "title": "Paginate email digest",
+   "token": "ack-hrpym"
+  },
+  "68": {
+   "title": "Add webhook retry",
+   "token": "ack-bf7wk"
+  },
+  "69": {
+   "title": "Throttle metric endpoint",
+   "token": "ack-tb4bu"
+  },
+  "7": {
+   "title": "Batch metric endpoint",
+   "token": "ack-dwde3"
+  },
+  "72": {
+   "title": "Log password reset",
+   "token": "ack-u9x8t"
+  },
+  "74": {
+   "title": "Support search filter",
+   "token": "ack-s4mde"
+  },
+  "75": {
+   "title": "Paginate metric endpoint",
+   "token": "ack-vb6vm"
+  },
+  "76": {
+   "title": "Add user import",
+   "token": "ack-ynggr"
+  },
+  "82": {
+   "title": "Paginate audit log",
+   "token": "ack-ub9p2"
+  },
+  "87": {
+   "title": "Import search filter",
+   "token": "ack-5h6g2"
+  },
+  "91": {
+   "title": "Paginate backup job",
+   "token": "ack-cm3pn"
+  },
+  "93": {
+   "title": "Retry email digest",
+   "token": "ack-c7bs3"
+  },
+  "96": {
+   "title": "Redact backup job",
+   "token": "ack-3qw73"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

@@ -1,0 +1,1 @@
+{"id": "t20", "cluster": "t20", "split": "test", "critical": false, "family": "flips", "expect": "incremental", "seed": 2020, "open": 25, "not_ready_decision": 3, "prior_age_days": 7, "updated_to_ready": 2}

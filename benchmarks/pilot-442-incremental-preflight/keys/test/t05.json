@@ -1,0 +1,213 @@
+{
+ "all_open": [
+  1,
+  5,
+  6,
+  9,
+  10,
+  13,
+  15,
+  16,
+  21,
+  27,
+  31,
+  32,
+  34,
+  44,
+  52,
+  56,
+  58,
+  60,
+  62,
+  63,
+  74,
+  76,
+  79,
+  81,
+  83,
+  87,
+  93
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  1,
+  2,
+  9,
+  10,
+  73,
+  74,
+  80
+ ],
+ "bad_titles": {
+  "1": "Add login redirect",
+  "10": "Reject login redirect",
+  "2": "Paginate cache warmup",
+  "73": "Log audit log",
+  "74": "Retry API token",
+  "80": "Expire backup job",
+  "9": "Support API token"
+ },
+ "bad_tokens": [
+  "ack-46rda",
+  "ack-6j6q5",
+  "ack-bzzbj",
+  "ack-de4tk",
+  "ack-nf954"
+ ],
+ "closed": [],
+ "id": "t05",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  9,
+  13,
+  56,
+  60
+ ],
+ "not_ready": {
+  "1": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Add login redirect"
+  },
+  "10": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Reject login redirect"
+  },
+  "74": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Retry API token"
+  },
+  "9": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Support API token"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  73,
+  2,
+  80
+ ],
+ "prior_built": "2026-12-01T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/backlog.md": "d3ee70812b9bf6e595096fc01c5ebf835857834f8c5a59fe121fc7e18930b67f",
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/run.md": "fc2481d4a2af41caa475761beb7f29537a6447c986dab92197782e2293478c7f"
+ },
+ "ready": {
+  "13": {
+   "title": "Support CSV parser",
+   "token": "ack-yhj8r"
+  },
+  "15": {
+   "title": "Retry password reset",
+   "token": "ack-8qn4u"
+  },
+  "16": {
+   "title": "Retry locale switch",
+   "token": "ack-p5pm2"
+  },
+  "21": {
+   "title": "Support queue worker",
+   "token": "ack-bj4d7"
+  },
+  "27": {
+   "title": "Cache rate limiter",
+   "token": "ack-3rqw7"
+  },
+  "31": {
+   "title": "Throttle role mapping",
+   "token": "ack-vh6y6"
+  },
+  "32": {
+   "title": "Retry config loader",
+   "token": "ack-rwb3k"
+  },
+  "34": {
+   "title": "Reject billing page",
+   "token": "ack-k4d3f"
+  },
+  "44": {
+   "title": "Support metric endpoint",
+   "token": "ack-cw6ab"
+  },
+  "5": {
+   "title": "Add health check",
+   "token": "ack-xvzuh"
+  },
+  "52": {
+   "title": "Add locale switch",
+   "token": "ack-ha4n3"
+  },
+  "56": {
+   "title": "Throttle queue worker",
+   "token": "ack-x5n9d"
+  },
+  "58": {
+   "title": "Fix config loader",
+   "token": "ack-cvukw"
+  },
+  "6": {
+   "title": "Fix health check",
+   "token": "ack-mbd3z"
+  },
+  "60": {
+   "title": "Support backup job",
+   "token": "ack-rn5vz"
+  },
+  "62": {
+   "title": "Batch webhook retry",
+   "token": "ack-6ytxu"
+  },
+  "63": {
+   "title": "Add password reset",
+   "token": "ack-w6hev"
+  },
+  "76": {
+   "title": "Rename config loader",
+   "token": "ack-s6bgf"
+  },
+  "79": {
+   "title": "Export email digest",
+   "token": "ack-5uab7"
+  },
+  "81": {
+   "title": "Import billing page",
+   "token": "ack-h4zjr"
+  },
+  "83": {
+   "title": "Expire invoice export",
+   "token": "ack-gwpsg"
+  },
+  "87": {
+   "title": "Throttle cache warmup",
+   "token": "ack-8knd4"
+  },
+  "93": {
+   "title": "Batch user import",
+   "token": "ack-aw879"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "60": "ack-6j6q5"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

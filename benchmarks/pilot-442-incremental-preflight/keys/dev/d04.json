@@ -1,0 +1,246 @@
+{
+ "all_open": [
+  2,
+  9,
+  10,
+  14,
+  16,
+  20,
+  21,
+  22,
+  29,
+  32,
+  33,
+  34,
+  35,
+  36,
+  38,
+  39,
+  46,
+  47,
+  51,
+  58,
+  60,
+  67,
+  68,
+  78,
+  81,
+  84,
+  90,
+  94
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  9,
+  16,
+  21,
+  35,
+  41,
+  58,
+  79,
+  85,
+  94
+ ],
+ "bad_titles": {
+  "16": "Import file upload",
+  "21": "Validate session timeout",
+  "35": "Log invoice export",
+  "41": "Reject cache warmup",
+  "58": "Document user import",
+  "79": "Throttle search filter",
+  "85": "Document login redirect",
+  "9": "Support date picker",
+  "94": "Batch invoice export"
+ },
+ "bad_tokens": [
+  "ack-ce42f",
+  "ack-dhhag",
+  "ack-ms5gu",
+  "ack-u7pb4",
+  "ack-usmpt",
+  "ack-z9xdj"
+ ],
+ "closed": [],
+ "id": "d04",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  2,
+  9,
+  10,
+  14,
+  16,
+  20,
+  21,
+  22,
+  29,
+  32,
+  33,
+  34,
+  35,
+  36,
+  38,
+  39,
+  46,
+  47,
+  51,
+  58,
+  60,
+  67,
+  68,
+  78,
+  81,
+  84,
+  90,
+  94
+ ],
+ "not_ready": {
+  "16": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Import file upload"
+  },
+  "21": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Validate session timeout"
+  },
+  "35": {
+   "reason_any": [
+    "904"
+   ],
+   "title": "Log invoice export"
+  },
+  "58": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Document user import"
+  },
+  "9": {
+   "reason_any": [
+    "909"
+   ],
+   "title": "Support date picker"
+  },
+  "94": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Batch invoice export"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  79,
+  41,
+  85
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "10": {
+   "title": "Index queue worker",
+   "token": "ack-uu38m"
+  },
+  "14": {
+   "title": "Document tag editor",
+   "token": "ack-6dppr"
+  },
+  "2": {
+   "title": "Batch date picker",
+   "token": "ack-2943f"
+  },
+  "20": {
+   "title": "Paginate session timeout",
+   "token": "ack-d3h5h"
+  },
+  "22": {
+   "title": "Log login redirect",
+   "token": "ack-s7kub"
+  },
+  "29": {
+   "title": "Paginate login redirect",
+   "token": "ack-cj4de"
+  },
+  "32": {
+   "title": "Expire config loader",
+   "token": "ack-sz3dx"
+  },
+  "33": {
+   "title": "Paginate queue worker",
+   "token": "ack-6tjfh"
+  },
+  "34": {
+   "title": "Throttle user import",
+   "token": "ack-p4wqj"
+  },
+  "36": {
+   "title": "Expire file upload",
+   "token": "ack-3ynms"
+  },
+  "38": {
+   "title": "Index backup job",
+   "token": "ack-ea7rr"
+  },
+  "39": {
+   "title": "Rename report schedule",
+   "token": "ack-qdabk"
+  },
+  "46": {
+   "title": "Redact backup job",
+   "token": "ack-zzfzn"
+  },
+  "47": {
+   "title": "Add locale switch",
+   "token": "ack-5x8fc"
+  },
+  "51": {
+   "title": "Rename audit log",
+   "token": "ack-kt84n"
+  },
+  "60": {
+   "title": "Validate webhook retry",
+   "token": "ack-en6xs"
+  },
+  "67": {
+   "title": "Document password reset",
+   "token": "ack-bagy4"
+  },
+  "68": {
+   "title": "Expire API token",
+   "token": "ack-34cz5"
+  },
+  "78": {
+   "title": "Export login redirect",
+   "token": "ack-9sm8c"
+  },
+  "81": {
+   "title": "Paginate cache warmup",
+   "token": "ack-ny92f"
+  },
+  "84": {
+   "title": "Cache session timeout",
+   "token": "ack-udntz"
+  },
+  "90": {
+   "title": "Export report schedule",
+   "token": "ack-vs5w4"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

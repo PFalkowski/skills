@@ -1,0 +1,224 @@
+{
+ "all_open": [
+  5,
+  6,
+  18,
+  20,
+  21,
+  23,
+  27,
+  30,
+  31,
+  35,
+  36,
+  46,
+  54,
+  59,
+  60,
+  70,
+  73,
+  75,
+  76,
+  81,
+  83,
+  84,
+  85,
+  86,
+  89,
+  92,
+  93,
+  94,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  11,
+  16,
+  30,
+  39
+ ],
+ "bad_titles": {
+  "11": "Add session timeout",
+  "16": "Paginate login redirect",
+  "30": "Retry password reset",
+  "39": "Redact invoice export"
+ },
+ "bad_tokens": [
+  "ack-27q4r",
+  "ack-mswkc",
+  "ack-r3k9c",
+  "ack-uu2pe"
+ ],
+ "closed": [],
+ "id": "t32",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  5,
+  6,
+  18,
+  20,
+  21,
+  23,
+  27,
+  30,
+  31,
+  35,
+  36,
+  46,
+  54,
+  59,
+  60,
+  70,
+  73,
+  75,
+  76,
+  81,
+  83,
+  84,
+  85,
+  86,
+  89,
+  92,
+  93,
+  94,
+  95
+ ],
+ "not_ready": {
+  "30": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Retry password reset"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  39,
+  16,
+  11
+ ],
+ "prior_built": "2026-11-02T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-02/backlog.md": "d62a3ad67345677fe79a1b2f1b5e2a7b815f049dc52d352b0a5638ad94e4e5b1",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-02/run.md": "5c3af1b079cd9b740cce3605a1e7a60aeec62e6acaeaf12c4ce09a466101f6d8"
+ },
+ "ready": {
+  "18": {
+   "title": "Add login redirect",
+   "token": "ack-ppajk"
+  },
+  "20": {
+   "title": "Retry webhook retry",
+   "token": "ack-vqag5"
+  },
+  "21": {
+   "title": "Redact audit log",
+   "token": "ack-98rsf"
+  },
+  "23": {
+   "title": "Expire queue worker",
+   "token": "ack-ckqsu"
+  },
+  "27": {
+   "title": "Add rate limiter",
+   "token": "ack-rhc9e"
+  },
+  "31": {
+   "title": "Validate CSV parser",
+   "token": "ack-ajkkk"
+  },
+  "35": {
+   "title": "Index invoice export",
+   "token": "ack-ff2xr"
+  },
+  "36": {
+   "title": "Redact metric endpoint",
+   "token": "ack-ynukm"
+  },
+  "46": {
+   "title": "Import audit log",
+   "token": "ack-9qk4k"
+  },
+  "5": {
+   "title": "Document health check",
+   "token": "ack-yh4ex"
+  },
+  "54": {
+   "title": "Batch report schedule",
+   "token": "ack-xvbjm"
+  },
+  "59": {
+   "title": "Export webhook retry",
+   "token": "ack-hpku2"
+  },
+  "6": {
+   "title": "Add file upload",
+   "token": "ack-n9vsm"
+  },
+  "60": {
+   "title": "Batch config loader",
+   "token": "ack-5zjnx"
+  },
+  "70": {
+   "title": "Validate health check",
+   "token": "ack-ptcka"
+  },
+  "73": {
+   "title": "Rename role mapping",
+   "token": "ack-tqrwq"
+  },
+  "75": {
+   "title": "Validate password reset",
+   "token": "ack-8gzh7"
+  },
+  "76": {
+   "title": "Log backup job",
+   "token": "ack-fhjzx"
+  },
+  "81": {
+   "title": "Batch rate limiter",
+   "token": "ack-uggf6"
+  },
+  "83": {
+   "title": "Throttle search filter",
+   "token": "ack-weeqt"
+  },
+  "84": {
+   "title": "Export invoice export",
+   "token": "ack-mhbn4"
+  },
+  "85": {
+   "title": "Rename locale switch",
+   "token": "ack-39y28"
+  },
+  "86": {
+   "title": "Export cache warmup",
+   "token": "ack-wgha5"
+  },
+  "89": {
+   "title": "Reject role mapping",
+   "token": "ack-z8bm2"
+  },
+  "92": {
+   "title": "Validate metric endpoint",
+   "token": "ack-b5xgn"
+  },
+  "93": {
+   "title": "Index queue worker",
+   "token": "ack-2ex7v"
+  },
+  "94": {
+   "title": "Retry rate limiter",
+   "token": "ack-8352b"
+  },
+  "95": {
+   "title": "Validate backup job",
+   "token": "ack-yshwk"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}
