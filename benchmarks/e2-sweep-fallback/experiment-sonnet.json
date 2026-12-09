@@ -16,6 +16,7 @@
  "model": "claude-sonnet-5-5",
  "control_fraction": 0.5,
  "gate": true,
+ "floor": true,
  "cases": [
   {
    "id": "t-mis-01",

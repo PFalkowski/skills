@@ -8,8 +8,9 @@ asks efficient.py about each, at the declared looks:
          weights renormalised, NO_MEANINGFUL_CHANGE or IMPROVEMENT on that group. Its sessions run only after step 1 is IMPROVEMENT.
   gate   the observed A-minus-control gap over the whole declared mix is above the margin (efficient.py's own rule), from control runs on a share of
          the cases of every stratum. It needs step 2's rows, so it is read with step 2; an experiment with `"gate": false` (Opus) waives it.
-efficient.py's own gate and floor test see only the strata of the one sub-design they run on, so both are bypassed inside the two steps (call() is
-replaced by one that passes A, B and the gap as fine) and the gate is read here on the whole mix instead.
+efficient.py's own gate sees only the strata of the one sub-design it runs on, so it is bypassed inside the two steps and read here on the whole mix instead.
+Its floor test (A's pass rate at or below the margin gives INCONCLUSIVE, "floor effect") is kept in every group, except where the experiment file says
+`"floor": false` (the owner's waiver for the Opus S2-only group). Its ceiling rule is bypassed: A near the ceiling is expected in step 2.
 
   python3 e2score.py analyze EXPERIMENT.json ROWS.jsonl      the report; exit 0 PASS, 1 FAIL, 2 WAITING
   python3 e2score.py cells EXPERIMENT.json GROUP LOOK         the (case, arm) cells to run at one look of one group
@@ -36,9 +37,9 @@ def load_efficient(path=EFFICIENT):
 
 
 @contextlib.contextmanager
-def bypass(eff):
+def bypass(eff, floor=True):
     orig = eff.call
-    eff.call = lambda lo, hi, m, a, b, s, dec, last, blocked: orig(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+    eff.call = lambda lo, hi, m, a, b, s, dec, last, blocked: orig(lo, hi, m, a if floor and a <= m else 0.5, 0.5, 1.0, dec, last, blocked)
     try:
         yield
     finally:
@@ -58,7 +59,7 @@ def group_report(eff, spec, name, rows):
     sched = eff.schedule(gs)
     ids = {c["id"] for c in gs["cases"]}
     obs, gate = eff.to_obs(gs, sched, [r for r in rows if r["case"] in ids])
-    with bypass(eff):
+    with bypass(eff, spec.get("floor", True)):
         report = eff.evaluate(gs, sched, obs, gate)
     claim = report["claims"].get("full") or {}
     summary = {"verdict": claim.get("verdict"), "reason": claim.get("reason"), "look": claim.get("look"), "effect": claim.get("effect"),

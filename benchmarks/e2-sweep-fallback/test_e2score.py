@@ -23,13 +23,13 @@ RATES = {"missing": {"0": 0.33, "1": 0.90, "control": 0.03}, "registered": SAME,
          "no-sweep": {"0": 0.80, "1": 0.80, "control": 0.20}}
 
 
-def experiment(sizes=SIZES, step2=True, gate=True, control_fraction=0.5):
+def experiment(sizes=SIZES, step2=True, gate=True, control_fraction=0.5, floor=True):
     cases = [{"id": f"{s[:3]}-{i:03d}", "stratum": s} for s, n in sizes.items() for i in range(n)]
     groups = {"step1": {"strata": ["missing"], "seed": 101}}
     if step2:
         groups["step2"] = {"strata": ["registered", "prefixed", "no-sweep"], "seed": 202}
     return {"model": "test", "mix": MIX, "margin": 0.10, "looks": [0.4, 0.7, 1.0], "control_fraction": control_fraction,
-            "gate": gate, "groups": groups, "cases": cases}
+            "gate": gate, "floor": floor, "groups": groups, "cases": cases}
 
 
 def rows_for(spec, rates, upto=None):
@@ -90,7 +90,7 @@ class TwoStep(unittest.TestCase):
 
     def test_a_decisive_early_look_stops_the_group_and_later_rows_are_ignored(self):
         spec = experiment()
-        rates = with_rates(missing={"0": 0.0, "1": 1.0})
+        rates = with_rates(missing={"0": 0.2, "1": 1.0})
         rows = rows_for(spec, rates)
         report = e2score.decide(EFF, spec, rows)
         stop = report["step1"]
@@ -119,7 +119,7 @@ class TwoStep(unittest.TestCase):
         self.assertEqual(report["step2"]["read"], True)
 
     def test_an_opus_group_decides_step_one_alone_and_waives_the_floor_and_the_gate(self):
-        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0, floor=False)
         rates = {"missing": {"0": 0.03, "1": 0.63, "control": 0.03}}
         report = e2score.decide(EFF, spec, rows_for(spec, rates))
         self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
@@ -127,8 +127,29 @@ class TwoStep(unittest.TestCase):
         self.assertEqual(report["gate"], {"waived": True})
         self.assertTrue(e2score.opus_ok(report))
 
+    def test_a_floor_effect_in_step_one_is_inconclusive_on_sonnet_but_not_where_the_experiment_waives_it(self):
+        sonnet = experiment()
+        floored = e2score.decide(EFF, sonnet, rows_for(sonnet, with_rates(missing={"0": 0.05, "1": 0.90})))
+        self.assertEqual(floored["step1"]["verdict"], "INCONCLUSIVE")
+        self.assertEqual(floored["step1"]["reason"], "floor effect")
+        self.assertEqual(floored["step2"], {"read": False})
+        self.assertFalse(e2score.passes(floored))
+        opus = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0, floor=False)
+        waived = e2score.decide(EFF, opus, rows_for(opus, {"missing": {"0": 0.05, "1": 0.90, "control": 0.0}}))
+        self.assertEqual(waived["step1"]["verdict"], "IMPROVEMENT")
+        self.assertTrue(e2score.opus_ok(waived))
+
+    def test_the_floor_test_applies_to_every_group_that_does_not_waive_it_and_a_ceiling_is_still_allowed(self):
+        spec = experiment()
+        low_rest = e2score.decide(EFF, spec, rows_for(spec, with_rates(registered={"0": 0.05, "1": 0.05}, prefixed={"0": 0.05, "1": 0.05}, **{"no-sweep": {"0": 0.05, "1": 0.05}})))
+        self.assertEqual(low_rest["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual((low_rest["step2"]["verdict"], low_rest["step2"]["reason"]), ("INCONCLUSIVE", "floor effect"))
+        self.assertFalse(e2score.passes(low_rest))
+        high = e2score.decide(EFF, spec, rows_for(spec, RATES))
+        self.assertEqual(high["step2"]["verdict"], "NO_MEANINGFUL_CHANGE")
+
     def test_an_opus_group_that_loses_is_a_regression_and_blocks(self):
-        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0, floor=False)
         report = e2score.decide(EFF, spec, rows_for(spec, {"missing": {"0": 0.9, "1": 0.3, "control": 0.0}}))
         self.assertEqual(report["step1"]["verdict"], "REGRESSION")
         self.assertFalse(e2score.opus_ok(report))
@@ -136,7 +157,7 @@ class TwoStep(unittest.TestCase):
     def test_the_frozen_rule_needs_sonnet_to_pass_and_opus_not_to_be_regression_or_inconclusive(self):
         spec = experiment()
         sonnet = e2score.decide(EFF, spec, rows_for(spec, RATES))
-        o = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        o = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0, floor=False)
         good = e2score.decide(EFF, o, rows_for(o, {"missing": {"0": 0.03, "1": 0.63, "control": 0.03}}))
         bad = e2score.decide(EFF, o, rows_for(o, {"missing": {"0": 0.9, "1": 0.3, "control": 0.0}}))
         self.assertTrue(e2score.open_pr(sonnet, good))
@@ -201,6 +222,8 @@ class PlanFiles(unittest.TestCase):
         self.assertEqual({s: (sum(v), len(v)) for s, v in controls.items()}, {"missing": (22, 45), "registered": (40, 79), "prefixed": (9, 18), "no-sweep": (22, 44)})
         self.assertFalse(any(r["control"] for r in EFF.schedule(e2score.group_spec(opus, "step1"))["cases"]))
         self.assertFalse(opus["gate"])
+        self.assertFalse(opus["floor"])
+        self.assertTrue(sonnet["floor"])
         self.assertNotIn("step2", opus["groups"])
 
 
@@ -213,6 +236,12 @@ class SizingSharesTheScorer(unittest.TestCase):
     def test_the_sizing_calls_the_scorers_decision_function(self):
         self.assertIs(size_staged.e2score, e2score)
         self.assertIs(size_staged.decide, e2score.decide)
+
+    def test_the_sizing_waives_the_floor_only_when_its_plan_says_so(self):
+        import random
+        plan = {"strata": {"missing": {"cases": 1.0}}, "sizes": {"missing": 4}}
+        self.assertTrue(size_staged.experiment(plan, {"missing": 4}, random.Random(1))["floor"])
+        self.assertFalse(size_staged.experiment({**plan, "floor": False}, {"missing": 4}, random.Random(1))["floor"])
 
     def test_a_simulated_cell_is_decided_by_the_scorer_on_rows(self):
         calls = []

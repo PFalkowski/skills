@@ -26,7 +26,7 @@ def experiment(plan, sizes, rng):
     if any(s in sizes for s in STRATA_REST):
         groups["step2"] = {"strata": [s for s in STRATA_REST if s in sizes], "seed": rng.randrange(10**9)}
     return {"mix": {s: v["cases"] for s, v in plan["strata"].items()}, "margin": 0.10, "looks": plan.get("looks", [0.4, 0.7, 1.0]),
-            "control_fraction": plan.get("control_fraction", 0.5), "gate": plan.get("gate", True), "groups": groups, "cases": cases}
+            "control_fraction": plan.get("control_fraction", 0.5), "gate": plan.get("gate", True), "floor": plan.get("floor", True), "groups": groups, "cases": cases}
 
 
 def rows_of(eff, spec, truth, rng):
