@@ -39,6 +39,7 @@ jobs:
           python3 benchmarks/unslop/real-prose/grade_real.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_atomic_decomposition_benchmark.py'
           python3 benchmarks/atomic-decomposition/grade.py --self-test > /dev/null
+          python3 -m unittest discover -s tests -p 'test_value_bench*.py'
           bash scripts/check-links.sh
           bash scripts/check-descriptions.sh
           bash scripts/check-descriptions.test.sh
