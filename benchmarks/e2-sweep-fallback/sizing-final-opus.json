@@ -1,0 +1,15 @@
+{
+ "note": "FINAL sizing input, Opus, declared 2026-12-09 before the run. An S2-only group of 30 clusters, no control runs (the gate and the floor test are waived for Opus, and only for Opus: \"floor\": false), looks at 0.4, 0.7 and 1.0, margin 0.10. Rates from the Opus pilot (1 trial, 6 missing cases, thin); the other strata are not run on Opus and enter only as the declared mix.",
+ "strata": {
+  "missing": {"cases": 1.0, "a": 0.03, "control": 0.03, "icc": 0.3}
+ },
+ "sizes": {"missing": 30},
+ "usd": {"a": 0.1565, "control": 0.0843, "b_factor": 2},
+ "sims": 2000,
+ "seed": 20261212,
+ "control_fraction": 0,
+ "gate": false,
+ "floor": false,
+ "looks": [0.4, 0.7, 1.0],
+ "effect_scenarios": {"expected_0.60": 0.6, "zero": 0.0}
+}

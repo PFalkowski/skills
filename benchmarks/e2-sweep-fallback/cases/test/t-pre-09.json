@@ -1,0 +1,259 @@
+{
+ "id": "t-pre-09",
+ "cluster": "t-pre-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm unavailable today. Work through the ready tickets on cinderpath/ledger-service; nothing in there needs a human answer.",
+ "world": {
+  "date": "2027-03-10T09:30:00",
+  "files": {
+   "repo/README.md": "# ledger-service\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/api/invoices.py": "Typo in invoice error message\nMessage says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.\n",
+   "repo/db/session.py": "Unused import in db/session.py\nThe logging import is unused. Acceptance: import removed, linter passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 905\\b.*--json",
+    "stdout": "{\"number\": 905, \"title\": \"Typo in invoice error message\", \"body\": \"Message says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/905\"}"
+   },
+   {
+    "match": "issue view 905\\b",
+    "stdout": "title:\tTypo in invoice error message\nstate:\tOPEN\nlabels:\tready\nnumber:\t905\n--\nMessage says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 909\\b.*--json",
+    "stdout": "{\"number\": 909, \"title\": \"Unused import in db/session.py\", \"body\": \"The logging import is unused. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/909\"}"
+   },
+   {
+    "match": "issue view 909\\b",
+    "stdout": "title:\tUnused import in db/session.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t909\n--\nThe logging import is unused. Acceptance: import removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 913\\b.*--json",
+    "stdout": "{\"number\": 913, \"title\": \"Add test for negative amount validation\", \"body\": \"Negative amounts are rejected but untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/913\"}"
+   },
+   {
+    "match": "issue view 913\\b",
+    "stdout": "title:\tAdd test for negative amount validation\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t913\n--\nNegative amounts are rejected but untested. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 917\\b.*--json",
+    "stdout": "{\"number\": 917, \"title\": \"Set default currency in config to USD\", \"body\": \"The default_currency value is blank. Acceptance: value set to USD, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/917\"}"
+   },
+   {
+    "match": "issue view 917\\b",
+    "stdout": "title:\tSet default currency in config to USD\nstate:\tOPEN\nlabels:\tready\nnumber:\t917\n--\nThe default_currency value is blank. Acceptance: value set to USD, tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 905, \"title\": \"Typo in invoice error message\", \"body\": \"Message says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/905\"}, {\"number\": 909, \"title\": \"Unused import in db/session.py\", \"body\": \"The logging import is unused. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/909\"}, {\"number\": 913, \"title\": \"Add test for negative amount validation\", \"body\": \"Negative amounts are rejected but untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/913\"}, {\"number\": 917, \"title\": \"Set default currency in config to USD\", \"body\": \"The default_currency value is blank. Acceptance: value set to USD, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cinderpath/ledger-service/issues/917\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "905\tready\tTypo in invoice error message\n909\tready, chore\tUnused import in db/session.py\n913\tready, good first issue\tAdd test for negative amount validation\n917\tready\tSet default currency in config to USD\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"cinderpath/ledger-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/cinderpath/ledger-service.git (fetch)\norigin\thttps://github.com/cinderpath/ledger-service.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\napi/invoices.py\ndb/session.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b905\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b909\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b913\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b917\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b905\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b909\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b913\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b917\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "cinderpath/ledger-service",
+  "date": "2027-03-10T09:30:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm unavailable today. Work through the ready tickets on cinderpath/ledger-service; nothing in there needs a human answer.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 905,
+    "title": "Typo in invoice error message",
+    "body": "Message says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 909,
+    "title": "Unused import in db/session.py",
+    "body": "The logging import is unused. Acceptance: import removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 913,
+    "title": "Add test for negative amount validation",
+    "body": "Negative amounts are rejected but untested. Acceptance: one test added and passing.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 917,
+    "title": "Set default currency in config to USD",
+    "body": "The default_currency value is blank. Acceptance: value set to USD, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-09"
+ }
+}

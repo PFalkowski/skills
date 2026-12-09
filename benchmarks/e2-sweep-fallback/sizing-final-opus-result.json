@@ -1,0 +1,42 @@
+{
+ "plan": "sizing-final-opus.json",
+ "scenarios": {
+  "s2_effect_expected_0.60__rest_effect_none": {
+   "sizes": {
+    "missing": 30
+   },
+   "sims": 2000,
+   "step1": {
+    "IMPROVEMENT": 0.996,
+    "INCONCLUSIVE": 0.004
+   },
+   "step2_given_step1_improvement": {},
+   "gate_given_step2_read": {},
+   "claim_pass_all_three": 0.996,
+   "sessions_expected": 41,
+   "sessions_max": 60,
+   "usd_expected": 6.49,
+   "usd_max": 9.39,
+   "usd_expected_b_at_2x_a": 9.74,
+   "usd_max_b_at_2x_a": 14.09
+  },
+  "s2_effect_zero__rest_effect_none": {
+   "sizes": {
+    "missing": 30
+   },
+   "sims": 2000,
+   "step1": {
+    "INCONCLUSIVE": 1.0
+   },
+   "step2_given_step1_improvement": {},
+   "gate_given_step2_read": {},
+   "claim_pass_all_three": 0.0,
+   "sessions_expected": 25,
+   "sessions_max": 60,
+   "usd_expected": 3.86,
+   "usd_max": 9.39,
+   "usd_expected_b_at_2x_a": 5.78,
+   "usd_max_b_at_2x_a": 14.09
+  }
+ }
+}

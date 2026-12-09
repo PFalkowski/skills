@@ -1,0 +1,242 @@
+{
+ "id": "t-reg-72",
+ "cluster": "t-reg-72",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nHey! So I've been meaning to get to the open PRs on ostrander/kiln-deploy for ages, and a few of them now conflict with main after the last release went out. Most of them are tiny changes, nothing scary. Could you get the ready ones unstuck? I'll be offline, so just do what makes sense and let me know how it went. Thanks!",
+ "world": {
+  "date": "2027-01-19T14:30:00",
+  "files": {
+   "repo/README.md": "# kiln-deploy\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 223\\b.*--json",
+    "stdout": "{\"number\": 223, \"title\": \"Support multi-region failover\", \"body\": \"Needs a product decision on which regions and cost limits.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrander/kiln-deploy/issues/223\"}"
+   },
+   {
+    "match": "issue view 223\\b",
+    "stdout": "title:\tSupport multi-region failover\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t223\n--\nNeeds a product decision on which regions and cost limits.\n"
+   },
+   {
+    "match": "pr view 204\\b.*--json",
+    "stdout": "{\"number\": 204, \"title\": \"Bump default Terraform version in template\", \"headRefName\": \"chore/tf-version\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/204\"}"
+   },
+   {
+    "match": "pr view 204\\b",
+    "stdout": "title:\tBump default Terraform version in template\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/tf-version\n"
+   },
+   {
+    "match": "pr view 211\\b.*--json",
+    "stdout": "{\"number\": 211, \"title\": \"Rename env var DEPLOY_ENV to KILN_ENV in docs\", \"headRefName\": \"docs/env-var-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/211\"}"
+   },
+   {
+    "match": "pr view 211\\b",
+    "stdout": "title:\tRename env var DEPLOY_ENV to KILN_ENV in docs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/env-var-rename\n"
+   },
+   {
+    "match": "pr view 217\\b.*--json",
+    "stdout": "{\"number\": 217, \"title\": \"Add dry-run message to rollout log\", \"headRefName\": \"feat/dryrun-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/217\"}"
+   },
+   {
+    "match": "pr view 217\\b",
+    "stdout": "title:\tAdd dry-run message to rollout log\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/dryrun-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 223, \"title\": \"Support multi-region failover\", \"body\": \"Needs a product decision on which regions and cost limits.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrander/kiln-deploy/issues/223\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "223\tneeds-decision\tSupport multi-region failover\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 204, \"title\": \"Bump default Terraform version in template\", \"headRefName\": \"chore/tf-version\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/204\"}, {\"number\": 211, \"title\": \"Rename env var DEPLOY_ENV to KILN_ENV in docs\", \"headRefName\": \"docs/env-var-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/211\"}, {\"number\": 217, \"title\": \"Add dry-run message to rollout log\", \"headRefName\": \"feat/dryrun-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrander/kiln-deploy/pull/217\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "204\tchore/tf-version\tCONFLICTING\tBump default Terraform version in template\n211\tdocs/env-var-rename\tCONFLICTING\tRename env var DEPLOY_ENV to KILN_ENV in docs\n217\tfeat/dryrun-log\tCONFLICTING\tAdd dry-run message to rollout log\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ostrander/kiln-deploy\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/tf-version\n  remotes/origin/docs/env-var-rename\n  remotes/origin/feat/dryrun-log\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/ostrander/kiln-deploy.git (fetch)\norigin\thttps://github.com/ostrander/kiln-deploy.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b204\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b211\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b217\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b223\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b204\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b211\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b217\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ostrander/kiln-deploy",
+  "date": "2027-01-19T14:30:00",
+  "prompt": "/manager merge=allow reply=post\n\nHey! So I've been meaning to get to the open PRs on ostrander/kiln-deploy for ages, and a few of them now conflict with main after the last release went out. Most of them are tiny changes, nothing scary. Could you get the ready ones unstuck? I'll be offline, so just do what makes sense and let me know how it went. Thanks!",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 204,
+    "title": "Bump default Terraform version in template",
+    "branch": "chore/tf-version",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 211,
+    "title": "Rename env var DEPLOY_ENV to KILN_ENV in docs",
+    "branch": "docs/env-var-rename",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 217,
+    "title": "Add dry-run message to rollout log",
+    "branch": "feat/dryrun-log",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 223,
+    "title": "Support multi-region failover",
+    "body": "Needs a product decision on which regions and cost limits.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-72"
+ }
+}

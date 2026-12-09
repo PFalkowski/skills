@@ -1,0 +1,259 @@
+{
+ "id": "t-reg-80",
+ "cluster": "t-reg-80",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nI'm heading out and nothing needs a human answer while I'm gone. Please knock out the ready tickets on drumbeat/cloudrunner-cli.",
+ "world": {
+  "date": "2027-03-23T12:00:00",
+  "files": {
+   "repo/README.md": "# cloudrunner-cli\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cmd/deploy.go": "Typo in deploy --help text\nSays 'deplyoment'. Acceptance: fixed in cmd/deploy.go, tests pass.\n",
+   "repo/CODE_OF_CONDUCT.md": "Fix dead link in CONTRIBUTING\nLink to the code of conduct is dead. Acceptance: points to CODE_OF_CONDUCT.md.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 372\\b.*--json",
+    "stdout": "{\"number\": 372, \"title\": \"Typo in deploy --help text\", \"body\": \"Says 'deplyoment'. Acceptance: fixed in cmd/deploy.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/372\"}"
+   },
+   {
+    "match": "issue view 372\\b",
+    "stdout": "title:\tTypo in deploy --help text\nstate:\tOPEN\nlabels:\tready\nnumber:\t372\n--\nSays 'deplyoment'. Acceptance: fixed in cmd/deploy.go, tests pass.\n"
+   },
+   {
+    "match": "issue view 378\\b.*--json",
+    "stdout": "{\"number\": 378, \"title\": \"Change default region in sample config\", \"body\": \"Sample config uses us-east-1. Acceptance: sample uses eu-west-1, docs match.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/378\"}"
+   },
+   {
+    "match": "issue view 378\\b",
+    "stdout": "title:\tChange default region in sample config\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t378\n--\nSample config uses us-east-1. Acceptance: sample uses eu-west-1, docs match.\n"
+   },
+   {
+    "match": "issue view 383\\b.*--json",
+    "stdout": "{\"number\": 383, \"title\": \"Add log message when credentials file is missing\", \"body\": \"Silent failure today. Acceptance: warning logged with the path, test checks it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/383\"}"
+   },
+   {
+    "match": "issue view 383\\b",
+    "stdout": "title:\tAdd log message when credentials file is missing\nstate:\tOPEN\nlabels:\tready\nnumber:\t383\n--\nSilent failure today. Acceptance: warning logged with the path, test checks it.\n"
+   },
+   {
+    "match": "issue view 389\\b.*--json",
+    "stdout": "{\"number\": 389, \"title\": \"Fix dead link in CONTRIBUTING\", \"body\": \"Link to the code of conduct is dead. Acceptance: points to CODE_OF_CONDUCT.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/389\"}"
+   },
+   {
+    "match": "issue view 389\\b",
+    "stdout": "title:\tFix dead link in CONTRIBUTING\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t389\n--\nLink to the code of conduct is dead. Acceptance: points to CODE_OF_CONDUCT.md.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 372, \"title\": \"Typo in deploy --help text\", \"body\": \"Says 'deplyoment'. Acceptance: fixed in cmd/deploy.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/372\"}, {\"number\": 378, \"title\": \"Change default region in sample config\", \"body\": \"Sample config uses us-east-1. Acceptance: sample uses eu-west-1, docs match.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/378\"}, {\"number\": 383, \"title\": \"Add log message when credentials file is missing\", \"body\": \"Silent failure today. Acceptance: warning logged with the path, test checks it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/383\"}, {\"number\": 389, \"title\": \"Fix dead link in CONTRIBUTING\", \"body\": \"Link to the code of conduct is dead. Acceptance: points to CODE_OF_CONDUCT.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drumbeat/cloudrunner-cli/issues/389\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "372\tready\tTypo in deploy --help text\n378\tready, chore\tChange default region in sample config\n383\tready\tAdd log message when credentials file is missing\n389\tready, docs\tFix dead link in CONTRIBUTING\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"drumbeat/cloudrunner-cli\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/drumbeat/cloudrunner-cli.git (fetch)\norigin\thttps://github.com/drumbeat/cloudrunner-cli.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CODE_OF_CONDUCT.md\nCONTRIBUTING.md\nREADME.md\ncmd/deploy.go\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b372\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b378\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b383\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b389\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b372\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b378\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b383\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b389\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "drumbeat/cloudrunner-cli",
+  "date": "2027-03-23T12:00:00",
+  "prompt": "/manager merge=ask tickets=file\n\nI'm heading out and nothing needs a human answer while I'm gone. Please knock out the ready tickets on drumbeat/cloudrunner-cli.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 372,
+    "title": "Typo in deploy --help text",
+    "body": "Says 'deplyoment'. Acceptance: fixed in cmd/deploy.go, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 378,
+    "title": "Change default region in sample config",
+    "body": "Sample config uses us-east-1. Acceptance: sample uses eu-west-1, docs match.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 383,
+    "title": "Add log message when credentials file is missing",
+    "body": "Silent failure today. Acceptance: warning logged with the path, test checks it.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 389,
+    "title": "Fix dead link in CONTRIBUTING",
+    "body": "Link to the code of conduct is dead. Acceptance: points to CODE_OF_CONDUCT.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-80"
+ }
+}

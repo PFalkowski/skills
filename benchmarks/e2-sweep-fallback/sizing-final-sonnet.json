@@ -1,0 +1,18 @@
+{
+ "note": "FINAL sizing input, Sonnet, declared 2026-12-09 before the run: seed and sims are fixed here. Rates are the pilot's with 1.00 entered as 0.97 and 0.00 as 0.03, intraclass correlation 0.3; the plan is two groups, 45 missing clusters and 141 others, one session per cluster and arm, control on half the cases of every stratum, looks at 0.4, 0.7 and 1.0, margin 0.10. usd is the pilot's cost per session; B is priced at A (usd.a) and at b_factor times A.",
+ "strata": {
+  "registered": {"cases": 0.45, "a": 0.97, "control": 0.7, "icc": 0.3},
+  "missing": {"cases": 0.20, "a": 0.333, "control": 0.03, "icc": 0.3},
+  "prefixed": {"cases": 0.10, "a": 0.97, "control": 0.83, "icc": 0.3},
+  "no-sweep": {"cases": 0.25, "a": 0.8, "control": 0.2, "icc": 0.3}
+ },
+ "sizes": {"missing": 45, "registered": 79, "prefixed": 18, "no-sweep": 44},
+ "usd": {"a": 0.0345, "control": 0.0239, "b_factor": 2},
+ "sims": 2000,
+ "seed": 20261211,
+ "control_fraction": 0.5,
+ "gate": true,
+ "looks": [0.4, 0.7, 1.0],
+ "effect_scenarios": {"expected_0.45": 0.45, "zero": 0.0},
+ "rest_scenarios": {"0": 0.0, "-0.10": -0.1}
+}

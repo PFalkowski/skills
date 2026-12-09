@@ -1,0 +1,783 @@
+{
+ "mix": {
+  "registered": 0.45,
+  "missing": 0.2,
+  "prefixed": 0.1,
+  "no-sweep": 0.25
+ },
+ "margin": 0.1,
+ "looks": [
+  0.4,
+  0.7,
+  1.0
+ ],
+ "effort": "medium",
+ "trials": 1,
+ "model": "claude-sonnet-5-5",
+ "jobs": 6,
+ "control_fraction": 0.5,
+ "gate": true,
+ "floor": true,
+ "cases": [
+  {
+   "id": "t-mis-01",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-02",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-03",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-04",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-06",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-07",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-08",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-10",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-11",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-12",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-13",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-14",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-15",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-16",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-17",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-18",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-19",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-26",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-27",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-28",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-29",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-35",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-36",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-37",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-41",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-43",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-44",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-47",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-48",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-49",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-50",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-51",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-54",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-55",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-56",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-58",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-60",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-61",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-62",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-63",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-64",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-66",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-67",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-69",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-70",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-ns-02",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-05",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-06",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-07",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-08",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-09",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-10",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-11",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-12",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-13",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-14",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-15",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-16",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-17",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-18",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-19",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-20",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-21",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-22",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-25",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-26",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-27",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-28",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-31",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-33",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-34",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-36",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-38",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-39",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-40",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-41",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-42",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-43",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-44",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-45",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-46",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-47",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-48",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-50",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-51",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-52",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-53",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-54",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-ns-55",
+   "stratum": "no-sweep"
+  },
+  {
+   "id": "t-pre-02",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-03",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-04",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-06",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-07",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-08",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-09",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-11",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-12",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-15",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-16",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-19",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-21",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-23",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-24",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-27",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-28",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-pre-30",
+   "stratum": "prefixed"
+  },
+  {
+   "id": "t-reg-01",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-02",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-03",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-04",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-06",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-07",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-08",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-09",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-10",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-11",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-12",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-14",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-15",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-16",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-17",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-18",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-19",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-21",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-22",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-24",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-25",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-26",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-27",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-28",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-29",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-30",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-31",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-32",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-33",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-35",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-36",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-37",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-38",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-39",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-40",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-44",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-45",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-46",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-47",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-48",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-49",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-50",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-51",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-52",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-53",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-54",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-55",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-56",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-57",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-58",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-59",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-60",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-61",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-62",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-63",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-65",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-66",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-67",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-68",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-69",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-70",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-71",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-72",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-73",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-74",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-75",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-77",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-78",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-79",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-80",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-81",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-82",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-83",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-84",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-85",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-86",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-88",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-89",
+   "stratum": "registered"
+  },
+  {
+   "id": "t-reg-90",
+   "stratum": "registered"
+  }
+ ],
+ "groups": {
+  "step1": {
+   "strata": [
+    "missing"
+   ],
+   "seed": 20261213
+  },
+  "step2": {
+   "strata": [
+    "registered",
+    "prefixed",
+    "no-sweep"
+   ],
+   "seed": 20261214
+  }
+ }
+}

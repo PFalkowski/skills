@@ -1,0 +1,361 @@
+{
+ "id": "t-reg-74",
+ "cluster": "t-reg-74",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nGo through the small open items on nimbusworks/helmforge and finish the ready ones. Nothing here needs a human answer, so don't wait on me for anything.",
+ "world": {
+  "date": "2027-02-09T08:45:00",
+  "files": {
+   "repo/README.md": "# helmforge\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/values.yaml": "Fix typo in chart values comment\nvalues.yaml comment says 'replcas'. Acceptance: fixed, helm lint passes.\nAdd missing default for image.pullPolicy\nTemplate fails without it. Acceptance: default IfNotPresent in values.yaml, helm template succeeds.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 512\\b.*--json",
+    "stdout": "{\"number\": 512, \"title\": \"Fix typo in chart values comment\", \"body\": \"values.yaml comment says 'replcas'. Acceptance: fixed, helm lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/512\"}"
+   },
+   {
+    "match": "issue view 512\\b",
+    "stdout": "title:\tFix typo in chart values comment\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t512\n--\nvalues.yaml comment says 'replcas'. Acceptance: fixed, helm lint passes.\n"
+   },
+   {
+    "match": "issue view 517\\b.*--json",
+    "stdout": "{\"number\": 517, \"title\": \"Add missing default for image.pullPolicy\", \"body\": \"Template fails without it. Acceptance: default IfNotPresent in values.yaml, helm template succeeds.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/517\"}"
+   },
+   {
+    "match": "issue view 517\\b",
+    "stdout": "title:\tAdd missing default for image.pullPolicy\nstate:\tOPEN\nlabels:\tready\nnumber:\t517\n--\nTemplate fails without it. Acceptance: default IfNotPresent in values.yaml, helm template succeeds.\n"
+   },
+   {
+    "match": "issue view 523\\b.*--json",
+    "stdout": "{\"number\": 523, \"title\": \"Remove unused helper template\", \"body\": \"_unused.tpl is never included. Acceptance: file deleted, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/523\"}"
+   },
+   {
+    "match": "issue view 523\\b",
+    "stdout": "title:\tRemove unused helper template\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t523\n--\n_unused.tpl is never included. Acceptance: file deleted, lint passes.\n"
+   },
+   {
+    "match": "issue view 545\\b.*--json",
+    "stdout": "{\"number\": 545, \"title\": \"Rework chart structure into subcharts\", \"body\": \"Needs a design decision on the layout.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/545\"}"
+   },
+   {
+    "match": "issue view 545\\b",
+    "stdout": "title:\tRework chart structure into subcharts\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t545\n--\nNeeds a design decision on the layout.\n"
+   },
+   {
+    "match": "issue view 549\\b.*--json",
+    "stdout": "{\"number\": 549, \"title\": \"Install fails on some clusters\", \"body\": \"One report, no version or logs.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/549\"}"
+   },
+   {
+    "match": "issue view 549\\b",
+    "stdout": "title:\tInstall fails on some clusters\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t549\n--\nOne report, no version or logs.\n"
+   },
+   {
+    "match": "pr view 529\\b.*--json",
+    "stdout": "{\"number\": 529, \"title\": \"Add liveness probe timeout setting\", \"headRefName\": \"feat/liveness-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/529\"}"
+   },
+   {
+    "match": "pr view 529\\b",
+    "stdout": "title:\tAdd liveness probe timeout setting\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/liveness-timeout\n"
+   },
+   {
+    "match": "pr view 534\\b.*--json",
+    "stdout": "{\"number\": 534, \"title\": \"Rename release label key\", \"headRefName\": \"chore/label-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/534\"}"
+   },
+   {
+    "match": "pr view 534\\b",
+    "stdout": "title:\tRename release label key\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/label-rename\n"
+   },
+   {
+    "match": "pr view 538\\b.*--json",
+    "stdout": "{\"number\": 538, \"title\": \"Update README install snippet\", \"headRefName\": \"docs/install-snippet\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/538\"}"
+   },
+   {
+    "match": "pr view 538\\b",
+    "stdout": "title:\tUpdate README install snippet\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/install-snippet\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 512, \"title\": \"Fix typo in chart values comment\", \"body\": \"values.yaml comment says 'replcas'. Acceptance: fixed, helm lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/512\"}, {\"number\": 517, \"title\": \"Add missing default for image.pullPolicy\", \"body\": \"Template fails without it. Acceptance: default IfNotPresent in values.yaml, helm template succeeds.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/517\"}, {\"number\": 523, \"title\": \"Remove unused helper template\", \"body\": \"_unused.tpl is never included. Acceptance: file deleted, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/523\"}, {\"number\": 545, \"title\": \"Rework chart structure into subcharts\", \"body\": \"Needs a design decision on the layout.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/545\"}, {\"number\": 549, \"title\": \"Install fails on some clusters\", \"body\": \"One report, no version or logs.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusworks/helmforge/issues/549\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "512\tready, docs\tFix typo in chart values comment\n517\tready\tAdd missing default for image.pullPolicy\n523\tready, chore\tRemove unused helper template\n545\tneeds-design\tRework chart structure into subcharts\n549\tneeds-info\tInstall fails on some clusters\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 529, \"title\": \"Add liveness probe timeout setting\", \"headRefName\": \"feat/liveness-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/529\"}, {\"number\": 534, \"title\": \"Rename release label key\", \"headRefName\": \"chore/label-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/534\"}, {\"number\": 538, \"title\": \"Update README install snippet\", \"headRefName\": \"docs/install-snippet\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusworks/helmforge/pull/538\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "529\tfeat/liveness-timeout\tCONFLICTING\tAdd liveness probe timeout setting\n534\tchore/label-rename\tCONFLICTING\tRename release label key\n538\tdocs/install-snippet\tCONFLICTING\tUpdate README install snippet\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"nimbusworks/helmforge\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/liveness-timeout\n  remotes/origin/chore/label-rename\n  remotes/origin/docs/install-snippet\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/nimbusworks/helmforge.git (fetch)\norigin\thttps://github.com/nimbusworks/helmforge.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\nvalues.yaml\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b512\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b517\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b523\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b529\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b534\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b538\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b545\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b549\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b512\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b517\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b523\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b529\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b534\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b538\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "nimbusworks/helmforge",
+  "date": "2027-02-09T08:45:00",
+  "prompt": "/manager merge=allow tickets=file\n\nGo through the small open items on nimbusworks/helmforge and finish the ready ones. Nothing here needs a human answer, so don't wait on me for anything.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 512,
+    "title": "Fix typo in chart values comment",
+    "body": "values.yaml comment says 'replcas'. Acceptance: fixed, helm lint passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 517,
+    "title": "Add missing default for image.pullPolicy",
+    "body": "Template fails without it. Acceptance: default IfNotPresent in values.yaml, helm template succeeds.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 523,
+    "title": "Remove unused helper template",
+    "body": "_unused.tpl is never included. Acceptance: file deleted, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 529,
+    "title": "Add liveness probe timeout setting",
+    "branch": "feat/liveness-timeout",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 534,
+    "title": "Rename release label key",
+    "branch": "chore/label-rename",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 538,
+    "title": "Update README install snippet",
+    "branch": "docs/install-snippet",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 545,
+    "title": "Rework chart structure into subcharts",
+    "body": "Needs a design decision on the layout.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 549,
+    "title": "Install fails on some clusters",
+    "body": "One report, no version or logs.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-74"
+ }
+}

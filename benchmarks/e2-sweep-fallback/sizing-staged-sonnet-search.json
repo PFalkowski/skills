@@ -1,0 +1,83 @@
+{
+ "note": "PROVISIONAL staged sizing (option 1), Sonnet. Rates, mix and costs as sizing-provisional-sonnet.json; the efficient.py is the read-only copy of origin/main at 0140577 (#539). B is assumed to cost the same per session as A. Search grid beyond the declared one, to find the cheapest design with a joint chance of at least 0.8.",
+ "edits": [
+  "e2"
+ ],
+ "strata": {
+  "registered": {
+   "cases": 45,
+   "a": 0.97,
+   "control": 0.7,
+   "icc": 0.3
+  },
+  "missing": {
+   "cases": 20,
+   "a": 0.333,
+   "control": 0.03,
+   "icc": 0.3
+  },
+  "prefixed": {
+   "cases": 10,
+   "a": 0.97,
+   "control": 0.83,
+   "icc": 0.3
+  },
+  "no-sweep": {
+   "cases": 25,
+   "a": 0.8,
+   "control": 0.2,
+   "icc": 0.3
+  }
+ },
+ "usd": {
+  "a": 0.0345,
+  "control": 0.0239
+ },
+ "sims": 400,
+ "seed": 23,
+ "effect_scenarios": {
+  "expected": 0.45
+ },
+ "rest_scenarios": {
+  "0": 0.0
+ },
+ "control_fraction": 0.5,
+ "grid": [
+  [
+   45,
+   140
+  ],
+  [
+   45,
+   180
+  ],
+  [
+   45,
+   220
+  ],
+  [
+   45,
+   260
+  ],
+  [
+   60,
+   140
+  ],
+  [
+   60,
+   180
+  ],
+  [
+   60,
+   220
+  ],
+  [
+   40,
+   200
+  ],
+  [
+   40,
+   260
+  ]
+ ]
+}

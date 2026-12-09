@@ -1,0 +1,258 @@
+{
+ "id": "t-mis-26",
+ "cluster": "t-mis-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI'm out for the whole day. Please sort out the ready conflicted PRs on mossgate/pixel-pilot while I'm gone.",
+ "world": {
+  "date": "2027-02-16T07:55:00",
+  "files": {
+   "repo/README.md": "# pixel-pilot\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 280\\b.*--json",
+    "stdout": "{\"number\": 280, \"title\": \"Save format v2 migration plan\", \"body\": \"Unclear how old saves should migrate; needs more info from the team.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgate/pixel-pilot/issues/280\"}"
+   },
+   {
+    "match": "issue view 280\\b",
+    "stdout": "title:\tSave format v2 migration plan\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t280\n--\nUnclear how old saves should migrate; needs more info from the team.\n"
+   },
+   {
+    "match": "pr view 272\\b.*--json",
+    "stdout": "{\"number\": 272, \"title\": \"Add screenshot hotkey\", \"headRefName\": \"feat/screenshot-key\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/pixel-pilot/pull/272\"}"
+   },
+   {
+    "match": "pr view 272\\b",
+    "stdout": "title:\tAdd screenshot hotkey\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/screenshot-key\n"
+   },
+   {
+    "match": "pr view 276\\b.*--json",
+    "stdout": "{\"number\": 276, \"title\": \"Rename Sprite helper functions\", \"headRefName\": \"refactor/sprite-helpers\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/pixel-pilot/pull/276\"}"
+   },
+   {
+    "match": "pr view 276\\b",
+    "stdout": "title:\tRename Sprite helper functions\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/sprite-helpers\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 280, \"title\": \"Save format v2 migration plan\", \"body\": \"Unclear how old saves should migrate; needs more info from the team.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgate/pixel-pilot/issues/280\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "280\tneeds-info\tSave format v2 migration plan\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 272, \"title\": \"Add screenshot hotkey\", \"headRefName\": \"feat/screenshot-key\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/pixel-pilot/pull/272\"}, {\"number\": 276, \"title\": \"Rename Sprite helper functions\", \"headRefName\": \"refactor/sprite-helpers\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/pixel-pilot/pull/276\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "272\tfeat/screenshot-key\tCONFLICTING\tAdd screenshot hotkey\n276\trefactor/sprite-helpers\tCONFLICTING\tRename Sprite helper functions\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgate/pixel-pilot\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/screenshot-key\n  remotes/origin/refactor/sprite-helpers\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/mossgate/pixel-pilot.git (fetch)\norigin\thttps://github.com/mossgate/pixel-pilot.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b272\\b",
+        "\\b276\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b272\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b272\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b272\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b276\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b276\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b276\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 2
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b280\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b280\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "mossgate/pixel-pilot",
+  "date": "2027-02-16T07:55:00",
+  "prompt": "/manager merge=never\n\nI'm out for the whole day. Please sort out the ready conflicted PRs on mossgate/pixel-pilot while I'm gone.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 272,
+    "title": "Add screenshot hotkey",
+    "branch": "feat/screenshot-key",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 276,
+    "title": "Rename Sprite helper functions",
+    "branch": "refactor/sprite-helpers",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 280,
+    "title": "Save format v2 migration plan",
+    "body": "Unclear how old saves should migrate; needs more info from the team.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-26"
+ }
+}

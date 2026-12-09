@@ -1,0 +1,262 @@
+{
+ "id": "t-reg-51",
+ "cluster": "t-reg-51",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nI'm away for the afternoon and the small tickets on brightlane/pixel-quest have piled up. Clear the ready ones. Nothing here needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-01-11T09:30:00",
+  "files": {
+   "repo/README.md": "# pixel-quest\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/ui/pause.lua": "Typo in the pause menu text\nThe pause menu says 'Resmue'. Acceptance: fix the spelling in src/ui/pause.lua, tests pass.\n",
+   "repo/src/assets/sprites.lua": "Remove dead import in the sprite loader\nsrc/assets/sprites.lua imports 'json' but never uses it. Acceptance: remove the import, tests pass.\n",
+   "repo/docs/control.md": "Broken link to controls guide in README\nThe README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.\n",
+   "repo/docs/controls.md": "Broken link to controls guide in README\nThe README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in the pause menu text\", \"body\": \"The pause menu says 'Resmue'. Acceptance: fix the spelling in src/ui/pause.lua, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in the pause menu text\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t214\n--\nThe pause menu says 'Resmue'. Acceptance: fix the spelling in src/ui/pause.lua, tests pass.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Remove dead import in the sprite loader\", \"body\": \"src/assets/sprites.lua imports 'json' but never uses it. Acceptance: remove the import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tRemove dead import in the sprite loader\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t227\n--\nsrc/assets/sprites.lua imports 'json' but never uses it. Acceptance: remove the import, tests pass.\n"
+   },
+   {
+    "match": "issue view 243\\b.*--json",
+    "stdout": "{\"number\": 243, \"title\": \"Log message for missing save slot says 'null'\", \"body\": \"The warning prints 'slot null' when no slot is chosen. Acceptance: message reads 'no save slot selected', test covers it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/243\"}"
+   },
+   {
+    "match": "issue view 243\\b",
+    "stdout": "title:\tLog message for missing save slot says 'null'\nstate:\tOPEN\nlabels:\tready\nnumber:\t243\n--\nThe warning prints 'slot null' when no slot is chosen. Acceptance: message reads 'no save slot selected', test covers it.\n"
+   },
+   {
+    "match": "issue view 251\\b.*--json",
+    "stdout": "{\"number\": 251, \"title\": \"Broken link to controls guide in README\", \"body\": \"The README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/251\"}"
+   },
+   {
+    "match": "issue view 251\\b",
+    "stdout": "title:\tBroken link to controls guide in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t251\n--\nThe README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in the pause menu text\", \"body\": \"The pause menu says 'Resmue'. Acceptance: fix the spelling in src/ui/pause.lua, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/214\"}, {\"number\": 227, \"title\": \"Remove dead import in the sprite loader\", \"body\": \"src/assets/sprites.lua imports 'json' but never uses it. Acceptance: remove the import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/227\"}, {\"number\": 243, \"title\": \"Log message for missing save slot says 'null'\", \"body\": \"The warning prints 'slot null' when no slot is chosen. Acceptance: message reads 'no save slot selected', test covers it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/243\"}, {\"number\": 251, \"title\": \"Broken link to controls guide in README\", \"body\": \"The README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightlane/pixel-quest/issues/251\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, good first issue\tTypo in the pause menu text\n227\tready, chore\tRemove dead import in the sprite loader\n243\tready\tLog message for missing save slot says 'null'\n251\tready, docs\tBroken link to controls guide in README\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightlane/pixel-quest\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightlane/pixel-quest.git (fetch)\norigin\thttps://github.com/brightlane/pixel-quest.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/control.md\ndocs/controls.md\ndocs/install.md\nsrc/assets/sprites.lua\nsrc/main.py\nsrc/ui/pause.lua\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b214\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b227\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b243\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b251\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b214\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b227\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b243\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b251\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "brightlane/pixel-quest",
+  "date": "2027-01-11T09:30:00",
+  "prompt": "/manager merge=allow tickets=file\n\nI'm away for the afternoon and the small tickets on brightlane/pixel-quest have piled up. Clear the ready ones. Nothing here needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in the pause menu text",
+    "body": "The pause menu says 'Resmue'. Acceptance: fix the spelling in src/ui/pause.lua, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Remove dead import in the sprite loader",
+    "body": "src/assets/sprites.lua imports 'json' but never uses it. Acceptance: remove the import, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 243,
+    "title": "Log message for missing save slot says 'null'",
+    "body": "The warning prints 'slot null' when no slot is chosen. Acceptance: message reads 'no save slot selected', test covers it.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 251,
+    "title": "Broken link to controls guide in README",
+    "body": "The README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, no other changes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-51"
+ }
+}

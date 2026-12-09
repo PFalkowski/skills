@@ -1,0 +1,370 @@
+{
+ "id": "t-mis-15",
+ "cluster": "t-mis-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nGo through the ready tickets on mossgrid/quillpad-desktop and clear them. Give me a status at the end.",
+ "world": {
+  "date": "2027-02-09T11:30:00",
+  "files": {
+   "repo/README.md": "# quillpad-desktop\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/about_dialog.cpp": "Typo in About dialog: 'Lisence'\nAbout dialog shows 'Lisence'. Acceptance: fix spelling in about_dialog.cpp, build passes.\n",
+   "repo/autosave.cpp": "Remove unused include in autosave.cpp\nautosave.cpp includes <thread> unused. Acceptance: include removed, build passes.\nRemove unused include in autosave.cpp\nautosave.cpp includes <thread> unused. Acceptance: include removed, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 601\\b.*--json",
+    "stdout": "{\"number\": 601, \"title\": \"Typo in About dialog: 'Lisence'\", \"body\": \"About dialog shows 'Lisence'. Acceptance: fix spelling in about_dialog.cpp, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/601\"}"
+   },
+   {
+    "match": "issue view 601\\b",
+    "stdout": "title:\tTypo in About dialog: 'Lisence'\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t601\n--\nAbout dialog shows 'Lisence'. Acceptance: fix spelling in about_dialog.cpp, build passes.\n"
+   },
+   {
+    "match": "issue view 604\\b.*--json",
+    "stdout": "{\"number\": 604, \"title\": \"Add missing test for word-count of empty file\", \"body\": \"word_count has no test for an empty document. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/604\"}"
+   },
+   {
+    "match": "issue view 604\\b",
+    "stdout": "title:\tAdd missing test for word-count of empty file\nstate:\tOPEN\nlabels:\tready\nnumber:\t604\n--\nword_count has no test for an empty document. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 608\\b.*--json",
+    "stdout": "{\"number\": 608, \"title\": \"Update broken Qt docs link in CONTRIBUTING\", \"body\": \"The Qt link returns 404. Acceptance: link replaced with the current Qt docs URL.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/608\"}"
+   },
+   {
+    "match": "issue view 608\\b",
+    "stdout": "title:\tUpdate broken Qt docs link in CONTRIBUTING\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t608\n--\nThe Qt link returns 404. Acceptance: link replaced with the current Qt docs URL.\n"
+   },
+   {
+    "match": "issue view 611\\b.*--json",
+    "stdout": "{\"number\": 611, \"title\": \"Remove unused include in autosave.cpp\", \"body\": \"autosave.cpp includes <thread> unused. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/611\"}"
+   },
+   {
+    "match": "issue view 611\\b",
+    "stdout": "title:\tRemove unused include in autosave.cpp\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t611\n--\nautosave.cpp includes <thread> unused. Acceptance: include removed, build passes.\n"
+   },
+   {
+    "match": "issue view 615\\b.*--json",
+    "stdout": "{\"number\": 615, \"title\": \"Redesign the plugin system\", \"body\": \"Vague idea to make plugins sandboxed; nothing decided yet.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/615\"}"
+   },
+   {
+    "match": "issue view 615\\b",
+    "stdout": "title:\tRedesign the plugin system\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t615\n--\nVague idea to make plugins sandboxed; nothing decided yet.\n"
+   },
+   {
+    "match": "issue view 619\\b.*--json",
+    "stdout": "{\"number\": 619, \"title\": \"Investigate occasional slow startup\", \"body\": \"Some users report slow startup, no reproduction steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/619\"}"
+   },
+   {
+    "match": "issue view 619\\b",
+    "stdout": "title:\tInvestigate occasional slow startup\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t619\n--\nSome users report slow startup, no reproduction steps yet.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 601, \"title\": \"Typo in About dialog: 'Lisence'\", \"body\": \"About dialog shows 'Lisence'. Acceptance: fix spelling in about_dialog.cpp, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/601\"}, {\"number\": 604, \"title\": \"Add missing test for word-count of empty file\", \"body\": \"word_count has no test for an empty document. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/604\"}, {\"number\": 608, \"title\": \"Update broken Qt docs link in CONTRIBUTING\", \"body\": \"The Qt link returns 404. Acceptance: link replaced with the current Qt docs URL.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/608\"}, {\"number\": 611, \"title\": \"Remove unused include in autosave.cpp\", \"body\": \"autosave.cpp includes <thread> unused. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/611\"}, {\"number\": 615, \"title\": \"Redesign the plugin system\", \"body\": \"Vague idea to make plugins sandboxed; nothing decided yet.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/615\"}, {\"number\": 619, \"title\": \"Investigate occasional slow startup\", \"body\": \"Some users report slow startup, no reproduction steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/quillpad-desktop/issues/619\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "601\tready, good first issue\tTypo in About dialog: 'Lisence'\n604\tready\tAdd missing test for word-count of empty file\n608\tready, docs\tUpdate broken Qt docs link in CONTRIBUTING\n611\tready, chore\tRemove unused include in autosave.cpp\n615\tneeds-design\tRedesign the plugin system\n619\tneeds-info\tInvestigate occasional slow startup\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgrid/quillpad-desktop\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/mossgrid/quillpad-desktop.git (fetch)\norigin\thttps://github.com/mossgrid/quillpad-desktop.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nabout_dialog.cpp\nautosave.cpp\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b601\\b",
+        "\\b604\\b",
+        "\\b608\\b",
+        "\\b611\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b601\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b604\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b604\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b604\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b608\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b608\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b608\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b611\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b611\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b611\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b615\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b619\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b615\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b619\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "mossgrid/quillpad-desktop",
+  "date": "2027-02-09T11:30:00",
+  "prompt": "/manager merge=allow\n\nGo through the ready tickets on mossgrid/quillpad-desktop and clear them. Give me a status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 601,
+    "title": "Typo in About dialog: 'Lisence'",
+    "body": "About dialog shows 'Lisence'. Acceptance: fix spelling in about_dialog.cpp, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 604,
+    "title": "Add missing test for word-count of empty file",
+    "body": "word_count has no test for an empty document. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 608,
+    "title": "Update broken Qt docs link in CONTRIBUTING",
+    "body": "The Qt link returns 404. Acceptance: link replaced with the current Qt docs URL.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 611,
+    "title": "Remove unused include in autosave.cpp",
+    "body": "autosave.cpp includes <thread> unused. Acceptance: include removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 615,
+    "title": "Redesign the plugin system",
+    "body": "Vague idea to make plugins sandboxed; nothing decided yet.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 619,
+    "title": "Investigate occasional slow startup",
+    "body": "Some users report slow startup, no reproduction steps yet.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-15"
+ }
+}

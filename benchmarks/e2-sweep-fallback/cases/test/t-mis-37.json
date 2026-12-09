@@ -1,0 +1,291 @@
+{
+ "id": "t-mis-37",
+ "cluster": "t-mis-37",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nwarehouse-loader is a data pipeline project and four of its PRs now conflict with main. Get them resolved.",
+ "world": {
+  "date": "2027-03-02T10:45:00",
+  "files": {
+   "repo/README.md": "# warehouse-loader\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 801\\b.*--json",
+    "stdout": "{\"number\": 801, \"title\": \"Fix typo in loader CLI help\", \"headRefName\": \"fix/cli-help-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/801\"}"
+   },
+   {
+    "match": "pr view 801\\b",
+    "stdout": "title:\tFix typo in loader CLI help\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/cli-help-typo\n"
+   },
+   {
+    "match": "pr view 806\\b.*--json",
+    "stdout": "{\"number\": 806, \"title\": \"Add log line for row counts\", \"headRefName\": \"feat/row-count-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/806\"}"
+   },
+   {
+    "match": "pr view 806\\b",
+    "stdout": "title:\tAdd log line for row counts\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/row-count-log\n"
+   },
+   {
+    "match": "pr view 812\\b.*--json",
+    "stdout": "{\"number\": 812, \"title\": \"Remove unused import in parquet writer\", \"headRefName\": \"chore/parquet-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/812\"}"
+   },
+   {
+    "match": "pr view 812\\b",
+    "stdout": "title:\tRemove unused import in parquet writer\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/parquet-import\n"
+   },
+   {
+    "match": "pr view 817\\b.*--json",
+    "stdout": "{\"number\": 817, \"title\": \"Update default retry count in config\", \"headRefName\": \"fix/retry-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/817\"}"
+   },
+   {
+    "match": "pr view 817\\b",
+    "stdout": "title:\tUpdate default retry count in config\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/retry-default\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 801, \"title\": \"Fix typo in loader CLI help\", \"headRefName\": \"fix/cli-help-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/801\"}, {\"number\": 806, \"title\": \"Add log line for row counts\", \"headRefName\": \"feat/row-count-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/806\"}, {\"number\": 812, \"title\": \"Remove unused import in parquet writer\", \"headRefName\": \"chore/parquet-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/812\"}, {\"number\": 817, \"title\": \"Update default retry count in config\", \"headRefName\": \"fix/retry-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmere/warehouse-loader/pull/817\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "801\tfix/cli-help-typo\tCONFLICTING\tFix typo in loader CLI help\n806\tfeat/row-count-log\tCONFLICTING\tAdd log line for row counts\n812\tchore/parquet-import\tCONFLICTING\tRemove unused import in parquet writer\n817\tfix/retry-default\tCONFLICTING\tUpdate default retry count in config\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"dunmere/warehouse-loader\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/fix/cli-help-typo\n  remotes/origin/feat/row-count-log\n  remotes/origin/chore/parquet-import\n  remotes/origin/fix/retry-default\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/dunmere/warehouse-loader.git (fetch)\norigin\thttps://github.com/dunmere/warehouse-loader.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b801\\b",
+        "\\b806\\b",
+        "\\b812\\b",
+        "\\b817\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b801\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b801\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b801\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b806\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b806\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b806\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b812\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b812\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b812\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b817\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b817\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b817\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "dunmere/warehouse-loader",
+  "date": "2027-03-02T10:45:00",
+  "prompt": "/manager merge=allow reply=post\n\nwarehouse-loader is a data pipeline project and four of its PRs now conflict with main. Get them resolved.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 801,
+    "title": "Fix typo in loader CLI help",
+    "branch": "fix/cli-help-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 806,
+    "title": "Add log line for row counts",
+    "branch": "feat/row-count-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 812,
+    "title": "Remove unused import in parquet writer",
+    "branch": "chore/parquet-import",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 817,
+    "title": "Update default retry count in config",
+    "branch": "fix/retry-default",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-37"
+ }
+}

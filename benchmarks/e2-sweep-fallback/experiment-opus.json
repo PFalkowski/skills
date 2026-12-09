@@ -1,0 +1,153 @@
+{
+ "mix": {
+  "registered": 0.45,
+  "missing": 0.2,
+  "prefixed": 0.1,
+  "no-sweep": 0.25
+ },
+ "margin": 0.1,
+ "looks": [
+  0.4,
+  0.7,
+  1.0
+ ],
+ "effort": "medium",
+ "trials": 1,
+ "model": "claude-opus-5-5",
+ "jobs": 2,
+ "control_fraction": 0,
+ "gate": false,
+ "floor": false,
+ "cases": [
+  {
+   "id": "t-mis-02",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-04",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-06",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-13",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-14",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-16",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-17",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-19",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-26",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-27",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-28",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-29",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-35",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-36",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-37",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-41",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-48",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-49",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-50",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-51",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-54",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-55",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-58",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-61",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-63",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-64",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-66",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-67",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-69",
+   "stratum": "missing"
+  },
+  {
+   "id": "t-mis-70",
+   "stratum": "missing"
+  }
+ ],
+ "subset_seed": 20261216,
+ "subset_of": "the missing cases of experiment-sonnet.json",
+ "groups": {
+  "step1": {
+   "strata": [
+    "missing"
+   ],
+   "seed": 20261215
+  }
+ }
+}

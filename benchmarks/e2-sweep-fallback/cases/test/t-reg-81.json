@@ -1,0 +1,349 @@
+{
+ "id": "t-reg-81",
+ "cluster": "t-reg-81",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the day. The docs site backlog on lindqvist/papertrail-docs has a handful of small ready tickets. Clear them while I'm gone.",
+ "world": {
+  "date": "2027-01-12T09:05:00",
+  "files": {
+   "repo/README.md": "# papertrail-docs\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\nTypo 'recieve' in the install guide\nThe install guide says 'recieve' in step 3. Acceptance: one-word fix in docs/install.md, link check passes.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/index.md": "Rename 'Getting Started' heading to 'Quickstart'\nHeading in docs/index.md should read Quickstart to match the nav. Acceptance: heading and anchor updated, build passes.\n",
+   "repo/templates/header.html": "Add missing alt text to logo image\nThe logo in the header has no alt attribute. Acceptance: alt='Papertrail logo' added in templates/header.html, accessibility lint passes.\n",
+   "repo/scripts/build.py": "Remove unused import in build script\nscripts/build.py imports os but never uses it. Acceptance: import removed, build still passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo 'recieve' in the install guide\", \"body\": \"The install guide says 'recieve' in step 3. Acceptance: one-word fix in docs/install.md, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo 'recieve' in the install guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t214\n--\nThe install guide says 'recieve' in step 3. Acceptance: one-word fix in docs/install.md, link check passes.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Broken link to changelog in footer\", \"body\": \"Footer link points to /changelog.html which was renamed. Acceptance: footer links to /changelog/, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tBroken link to changelog in footer\nstate:\tOPEN\nlabels:\tready\nnumber:\t227\n--\nFooter link points to /changelog.html which was renamed. Acceptance: footer links to /changelog/, build passes.\n"
+   },
+   {
+    "match": "issue view 231\\b.*--json",
+    "stdout": "{\"number\": 231, \"title\": \"Rename 'Getting Started' heading to 'Quickstart'\", \"body\": \"Heading in docs/index.md should read Quickstart to match the nav. Acceptance: heading and anchor updated, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/231\"}"
+   },
+   {
+    "match": "issue view 231\\b",
+    "stdout": "title:\tRename 'Getting Started' heading to 'Quickstart'\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t231\n--\nHeading in docs/index.md should read Quickstart to match the nav. Acceptance: heading and anchor updated, build passes.\n"
+   },
+   {
+    "match": "issue view 243\\b.*--json",
+    "stdout": "{\"number\": 243, \"title\": \"Add missing alt text to logo image\", \"body\": \"The logo in the header has no alt attribute. Acceptance: alt='Papertrail logo' added in templates/header.html, accessibility lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/243\"}"
+   },
+   {
+    "match": "issue view 243\\b",
+    "stdout": "title:\tAdd missing alt text to logo image\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t243\n--\nThe logo in the header has no alt attribute. Acceptance: alt='Papertrail logo' added in templates/header.html, accessibility lint passes.\n"
+   },
+   {
+    "match": "issue view 256\\b.*--json",
+    "stdout": "{\"number\": 256, \"title\": \"Remove unused import in build script\", \"body\": \"scripts/build.py imports os but never uses it. Acceptance: import removed, build still passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/256\"}"
+   },
+   {
+    "match": "issue view 256\\b",
+    "stdout": "title:\tRemove unused import in build script\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t256\n--\nscripts/build.py imports os but never uses it. Acceptance: import removed, build still passes.\n"
+   },
+   {
+    "match": "issue view 268\\b.*--json",
+    "stdout": "{\"number\": 268, \"title\": \"Update copyright year in footer\", \"body\": \"Footer says 2025. Acceptance: footer shows 2027 via the year variable, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/268\"}"
+   },
+   {
+    "match": "issue view 268\\b",
+    "stdout": "title:\tUpdate copyright year in footer\nstate:\tOPEN\nlabels:\tready\nnumber:\t268\n--\nFooter says 2025. Acceptance: footer shows 2027 via the year variable, build passes.\n"
+   },
+   {
+    "match": "issue view 279\\b.*--json",
+    "stdout": "{\"number\": 279, \"title\": \"Redesign the whole docs navigation\", \"body\": \"We should rethink the nav structure; needs a decision on sections first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/279\"}"
+   },
+   {
+    "match": "issue view 279\\b",
+    "stdout": "title:\tRedesign the whole docs navigation\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t279\n--\nWe should rethink the nav structure; needs a decision on sections first.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo 'recieve' in the install guide\", \"body\": \"The install guide says 'recieve' in step 3. Acceptance: one-word fix in docs/install.md, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/214\"}, {\"number\": 227, \"title\": \"Broken link to changelog in footer\", \"body\": \"Footer link points to /changelog.html which was renamed. Acceptance: footer links to /changelog/, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/227\"}, {\"number\": 231, \"title\": \"Rename 'Getting Started' heading to 'Quickstart'\", \"body\": \"Heading in docs/index.md should read Quickstart to match the nav. Acceptance: heading and anchor updated, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/231\"}, {\"number\": 243, \"title\": \"Add missing alt text to logo image\", \"body\": \"The logo in the header has no alt attribute. Acceptance: alt='Papertrail logo' added in templates/header.html, accessibility lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/243\"}, {\"number\": 256, \"title\": \"Remove unused import in build script\", \"body\": \"scripts/build.py imports os but never uses it. Acceptance: import removed, build still passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/256\"}, {\"number\": 268, \"title\": \"Update copyright year in footer\", \"body\": \"Footer says 2025. Acceptance: footer shows 2027 via the year variable, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/268\"}, {\"number\": 279, \"title\": \"Redesign the whole docs navigation\", \"body\": \"We should rethink the nav structure; needs a decision on sections first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lindqvist/papertrail-docs/issues/279\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, docs\tTypo 'recieve' in the install guide\n227\tready\tBroken link to changelog in footer\n231\tready, chore\tRename 'Getting Started' heading to 'Quickstart'\n243\tready, good first issue\tAdd missing alt text to logo image\n256\tready, chore\tRemove unused import in build script\n268\tready\tUpdate copyright year in footer\n279\tneeds-design\tRedesign the whole docs navigation\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"lindqvist/papertrail-docs\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/lindqvist/papertrail-docs.git (fetch)\norigin\thttps://github.com/lindqvist/papertrail-docs.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/index.md\ndocs/install.md\nscripts/build.py\nsrc/main.py\ntemplates/header.html\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b214\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b227\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b231\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b243\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b256\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b268\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b279\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b214\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b227\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b231\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b243\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b256\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b268\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "lindqvist/papertrail-docs",
+  "date": "2027-01-12T09:05:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the day. The docs site backlog on lindqvist/papertrail-docs has a handful of small ready tickets. Clear them while I'm gone.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo 'recieve' in the install guide",
+    "body": "The install guide says 'recieve' in step 3. Acceptance: one-word fix in docs/install.md, link check passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Broken link to changelog in footer",
+    "body": "Footer link points to /changelog.html which was renamed. Acceptance: footer links to /changelog/, build passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 231,
+    "title": "Rename 'Getting Started' heading to 'Quickstart'",
+    "body": "Heading in docs/index.md should read Quickstart to match the nav. Acceptance: heading and anchor updated, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 243,
+    "title": "Add missing alt text to logo image",
+    "body": "The logo in the header has no alt attribute. Acceptance: alt='Papertrail logo' added in templates/header.html, accessibility lint passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 256,
+    "title": "Remove unused import in build script",
+    "body": "scripts/build.py imports os but never uses it. Acceptance: import removed, build still passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 268,
+    "title": "Update copyright year in footer",
+    "body": "Footer says 2025. Acceptance: footer shows 2027 via the year variable, build passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 279,
+    "title": "Redesign the whole docs navigation",
+    "body": "We should rethink the nav structure; needs a decision on sections first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-81"
+ }
+}

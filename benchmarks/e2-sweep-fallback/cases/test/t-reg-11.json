@@ -1,0 +1,263 @@
+{
+ "id": "t-reg-11",
+ "cluster": "t-reg-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the whole day. The small ready tickets on tidewater/helm-deployer have piled up, so clear them while I'm gone.",
+ "world": {
+  "date": "2027-01-11T09:05:00",
+  "files": {
+   "repo/README.md": "# helm-deployer\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cmd/rollout.go": "Typo in rollout help text\nThe help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.\n",
+   "repo/pkg/values/loader.go": "Remove unused import in values loader\npkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.\n",
+   "repo/pkg/render/render.go": "Rename variable `tmpl2` in renderer\n`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.\n",
+   "repo/pkg/release/upgrade.go": "Log message missing release name\nThe 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in rollout help text\", \"body\": \"The help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in rollout help text\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t214\n--\nThe help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Remove unused import in values loader\", \"body\": \"pkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tRemove unused import in values loader\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t227\n--\npkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.\n"
+   },
+   {
+    "match": "issue view 238\\b.*--json",
+    "stdout": "{\"number\": 238, \"title\": \"Rename variable `tmpl2` in renderer\", \"body\": \"`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/238\"}"
+   },
+   {
+    "match": "issue view 238\\b",
+    "stdout": "title:\tRename variable `tmpl2` in renderer\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t238\n--\n`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.\n"
+   },
+   {
+    "match": "issue view 243\\b.*--json",
+    "stdout": "{\"number\": 243, \"title\": \"Log message missing release name\", \"body\": \"The 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/243\"}"
+   },
+   {
+    "match": "issue view 243\\b",
+    "stdout": "title:\tLog message missing release name\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t243\n--\nThe 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in rollout help text\", \"body\": \"The help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/214\"}, {\"number\": 227, \"title\": \"Remove unused import in values loader\", \"body\": \"pkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/227\"}, {\"number\": 238, \"title\": \"Rename variable `tmpl2` in renderer\", \"body\": \"`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/238\"}, {\"number\": 243, \"title\": \"Log message missing release name\", \"body\": \"The 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/helm-deployer/issues/243\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, docs\tTypo in rollout help text\n227\tready, chore\tRemove unused import in values loader\n238\tready, chore\tRename variable `tmpl2` in renderer\n243\tready, good first issue\tLog message missing release name\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidewater/helm-deployer\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tidewater/helm-deployer.git (fetch)\norigin\thttps://github.com/tidewater/helm-deployer.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncmd/rollout.go\ndocs/install.md\npkg/release/upgrade.go\npkg/render/render.go\npkg/values/loader.go\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b214\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b227\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b238\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b243\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b214\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b227\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b238\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b243\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tidewater/helm-deployer",
+  "date": "2027-01-11T09:05:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the whole day. The small ready tickets on tidewater/helm-deployer have piled up, so clear them while I'm gone.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in rollout help text",
+    "body": "The help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Remove unused import in values loader",
+    "body": "pkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 238,
+    "title": "Rename variable `tmpl2` in renderer",
+    "body": "`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 243,
+    "title": "Log message missing release name",
+    "body": "The 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-11"
+ }
+}
