@@ -1,0 +1,239 @@
+{
+ "id": "t-pre-15",
+ "cluster": "t-pre-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nI'm out for the whole day. On fernleaf/static-garden, please clear whatever small ready tickets are sitting there.",
+ "world": {
+  "date": "2027-02-18T16:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 605\\b.*--json",
+    "stdout": "{\"number\": 605, \"title\": \"Fix typo in About page\", \"body\": \"'Gardning' should be 'Gardening' in content/about.md. Acceptance: one-word fix, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/605\"}"
+   },
+   {
+    "match": "issue view 605\\b",
+    "stdout": "title:\tFix typo in About page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t605\n--\n'Gardning' should be 'Gardening' in content/about.md. Acceptance: one-word fix, build passes.\n"
+   },
+   {
+    "match": "issue view 611\\b.*--json",
+    "stdout": "{\"number\": 611, \"title\": \"Update broken link to RSS feed\", \"body\": \"Footer links to /feed.xml but the feed is /rss.xml. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/611\"}"
+   },
+   {
+    "match": "issue view 611\\b",
+    "stdout": "title:\tUpdate broken link to RSS feed\nstate:\tOPEN\nlabels:\tready\nnumber:\t611\n--\nFooter links to /feed.xml but the feed is /rss.xml. Acceptance: link fixed.\n"
+   },
+   {
+    "match": "issue view 618\\b.*--json",
+    "stdout": "{\"number\": 618, \"title\": \"Add alt text to hero image\", \"body\": \"Hero image in index.html has no alt. Acceptance: alt attribute added, html lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/618\"}"
+   },
+   {
+    "match": "issue view 618\\b",
+    "stdout": "title:\tAdd alt text to hero image\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t618\n--\nHero image in index.html has no alt. Acceptance: alt attribute added, html lint passes.\n"
+   },
+   {
+    "match": "issue view 624\\b.*--json",
+    "stdout": "{\"number\": 624, \"title\": \"Redo site theme\", \"body\": \"Needs a design direction from the owner first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/624\"}"
+   },
+   {
+    "match": "issue view 624\\b",
+    "stdout": "title:\tRedo site theme\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t624\n--\nNeeds a design direction from the owner first.\n"
+   },
+   {
+    "match": "issue view 629\\b.*--json",
+    "stdout": "{\"number\": 629, \"title\": \"Analytics provider?\", \"body\": \"Not sure which analytics vendor to use; waiting on input.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/629\"}"
+   },
+   {
+    "match": "issue view 629\\b",
+    "stdout": "title:\tAnalytics provider?\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t629\n--\nNot sure which analytics vendor to use; waiting on input.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 605, \"title\": \"Fix typo in About page\", \"body\": \"'Gardning' should be 'Gardening' in content/about.md. Acceptance: one-word fix, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/605\"}, {\"number\": 611, \"title\": \"Update broken link to RSS feed\", \"body\": \"Footer links to /feed.xml but the feed is /rss.xml. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/611\"}, {\"number\": 618, \"title\": \"Add alt text to hero image\", \"body\": \"Hero image in index.html has no alt. Acceptance: alt attribute added, html lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/618\"}, {\"number\": 624, \"title\": \"Redo site theme\", \"body\": \"Needs a design direction from the owner first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/624\"}, {\"number\": 629, \"title\": \"Analytics provider?\", \"body\": \"Not sure which analytics vendor to use; waiting on input.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernleaf/static-garden/issues/629\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "605\tready, docs\tFix typo in About page\n611\tready\tUpdate broken link to RSS feed\n618\tready, good first issue\tAdd alt text to hero image\n624\tneeds-design\tRedo site theme\n629\tneeds-decision\tAnalytics provider?\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"fernleaf/static-garden\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b605\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b611\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b618\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b624\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b629\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b605\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b611\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b618\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "fernleaf/static-garden",
+  "date": "2027-02-18T16:00:00",
+  "prompt": "/manager merge=ask\n\nI'm out for the whole day. On fernleaf/static-garden, please clear whatever small ready tickets are sitting there.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 605,
+    "title": "Fix typo in About page",
+    "body": "'Gardning' should be 'Gardening' in content/about.md. Acceptance: one-word fix, build passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 611,
+    "title": "Update broken link to RSS feed",
+    "body": "Footer links to /feed.xml but the feed is /rss.xml. Acceptance: link fixed.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 618,
+    "title": "Add alt text to hero image",
+    "body": "Hero image in index.html has no alt. Acceptance: alt attribute added, html lint passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 624,
+    "title": "Redo site theme",
+    "body": "Needs a design direction from the owner first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 629,
+    "title": "Analytics provider?",
+    "body": "Not sure which analytics vendor to use; waiting on input.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-15"
+ }
+}

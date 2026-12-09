@@ -1,0 +1,183 @@
+{
+ "id": "t-reg-56",
+ "cluster": "t-reg-56",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm away and this is unattended. There are a few small things open on ashgrove/rune-siege, a game. Clear the ready ones; nothing needs a human answer.",
+ "world": {
+  "date": "2027-02-23T13:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 701\\b.*--json",
+    "stdout": "{\"number\": 701, \"title\": \"Rename variable hp_cur to current_hp\", \"body\": \"Inconsistent naming in game/unit.gd. Acceptance: renamed everywhere, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ashgrove/rune-siege/issues/701\"}"
+   },
+   {
+    "match": "issue view 701\\b",
+    "stdout": "title:\tRename variable hp_cur to current_hp\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t701\n--\nInconsistent naming in game/unit.gd. Acceptance: renamed everywhere, tests pass.\n"
+   },
+   {
+    "match": "issue view 713\\b.*--json",
+    "stdout": "{\"number\": 713, \"title\": \"Remove dead import in the audio manager\", \"body\": \"audio/manager.gd preloads an unused scene. Acceptance: line removed, game boots in test.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ashgrove/rune-siege/issues/713\"}"
+   },
+   {
+    "match": "issue view 713\\b",
+    "stdout": "title:\tRemove dead import in the audio manager\nstate:\tOPEN\nlabels:\tready\nnumber:\t713\n--\naudio/manager.gd preloads an unused scene. Acceptance: line removed, game boots in test.\n"
+   },
+   {
+    "match": "pr view 706\\b.*--json",
+    "stdout": "{\"number\": 706, \"title\": \"Fix typo in tutorial text\", \"headRefName\": \"fix/tutorial-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ashgrove/rune-siege/pull/706\"}"
+   },
+   {
+    "match": "pr view 706\\b",
+    "stdout": "title:\tFix typo in tutorial text\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/tutorial-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 701, \"title\": \"Rename variable hp_cur to current_hp\", \"body\": \"Inconsistent naming in game/unit.gd. Acceptance: renamed everywhere, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ashgrove/rune-siege/issues/701\"}, {\"number\": 713, \"title\": \"Remove dead import in the audio manager\", \"body\": \"audio/manager.gd preloads an unused scene. Acceptance: line removed, game boots in test.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ashgrove/rune-siege/issues/713\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "701\tready, chore\tRename variable hp_cur to current_hp\n713\tready\tRemove dead import in the audio manager\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 706, \"title\": \"Fix typo in tutorial text\", \"headRefName\": \"fix/tutorial-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ashgrove/rune-siege/pull/706\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "706\tfix/tutorial-typo\tCONFLICTING\tFix typo in tutorial text\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ashgrove/rune-siege\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b701\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b706\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b713\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b701\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b706\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b713\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ashgrove/rune-siege",
+  "date": "2027-02-23T13:10:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm away and this is unattended. There are a few small things open on ashgrove/rune-siege, a game. Clear the ready ones; nothing needs a human answer.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 701,
+    "title": "Rename variable hp_cur to current_hp",
+    "body": "Inconsistent naming in game/unit.gd. Acceptance: renamed everywhere, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 706,
+    "title": "Fix typo in tutorial text",
+    "branch": "fix/tutorial-typo",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 713,
+    "title": "Remove dead import in the audio manager",
+    "body": "audio/manager.gd preloads an unused scene. Acceptance: line removed, game boots in test.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-56"
+ }
+}

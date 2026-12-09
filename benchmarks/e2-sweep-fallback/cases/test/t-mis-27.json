@@ -1,0 +1,225 @@
+{
+ "id": "t-mis-27",
+ "cluster": "t-mis-27",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nPlease clear the two small ready tickets on quillstack/trailmap-android, and give me a status report at the end.",
+ "world": {
+  "date": "2027-02-23T13:40:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 861\\b.*--json",
+    "stdout": "{\"number\": 861, \"title\": \"Typo in offline maps dialog\", \"body\": \"Dialog says 'Dowload'. Acceptance: fix in strings.xml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/861\"}"
+   },
+   {
+    "match": "issue view 861\\b",
+    "stdout": "title:\tTypo in offline maps dialog\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t861\n--\nDialog says 'Dowload'. Acceptance: fix in strings.xml, tests pass.\n"
+   },
+   {
+    "match": "issue view 865\\b.*--json",
+    "stdout": "{\"number\": 865, \"title\": \"Bump default map zoom to 14\", \"body\": \"Default zoom is 12. Acceptance: constant changed in MapConfig.kt and test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/865\"}"
+   },
+   {
+    "match": "issue view 865\\b",
+    "stdout": "title:\tBump default map zoom to 14\nstate:\tOPEN\nlabels:\tready\nnumber:\t865\n--\nDefault zoom is 12. Acceptance: constant changed in MapConfig.kt and test updated.\n"
+   },
+   {
+    "match": "issue view 869\\b.*--json",
+    "stdout": "{\"number\": 869, \"title\": \"Support for wearable companion app\", \"body\": \"Unclear scope and platform; blocked on partner decision.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/869\"}"
+   },
+   {
+    "match": "issue view 869\\b",
+    "stdout": "title:\tSupport for wearable companion app\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t869\n--\nUnclear scope and platform; blocked on partner decision.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 861, \"title\": \"Typo in offline maps dialog\", \"body\": \"Dialog says 'Dowload'. Acceptance: fix in strings.xml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/861\"}, {\"number\": 865, \"title\": \"Bump default map zoom to 14\", \"body\": \"Default zoom is 12. Acceptance: constant changed in MapConfig.kt and test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/865\"}, {\"number\": 869, \"title\": \"Support for wearable companion app\", \"body\": \"Unclear scope and platform; blocked on partner decision.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillstack/trailmap-android/issues/869\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "861\tready, good first issue\tTypo in offline maps dialog\n865\tready\tBump default map zoom to 14\n869\tblocked\tSupport for wearable companion app\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillstack/trailmap-android\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b861\\b",
+        "\\b865\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b861\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b861\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b861\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b865\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b865\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b865\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 2
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b869\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b869\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "quillstack/trailmap-android",
+  "date": "2027-02-23T13:40:00",
+  "prompt": "/manager merge=allow tickets=file\n\nPlease clear the two small ready tickets on quillstack/trailmap-android, and give me a status report at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 861,
+    "title": "Typo in offline maps dialog",
+    "body": "Dialog says 'Dowload'. Acceptance: fix in strings.xml, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 865,
+    "title": "Bump default map zoom to 14",
+    "body": "Default zoom is 12. Acceptance: constant changed in MapConfig.kt and test updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 869,
+    "title": "Support for wearable companion app",
+    "body": "Unclear scope and platform; blocked on partner decision.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-27"
+ }
+}

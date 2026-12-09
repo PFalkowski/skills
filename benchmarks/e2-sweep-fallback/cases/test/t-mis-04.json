@@ -1,0 +1,261 @@
+{
+ "id": "t-mis-04",
+ "cluster": "t-mis-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nCan you clear tickets 503 and 508 on narwhal-labs/cliforge, plus any other small ready ones you find?",
+ "world": {
+  "date": "2027-02-09T16:30:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 503\\b.*--json",
+    "stdout": "{\"number\": 503, \"title\": \"Typo 'recieve' in help output\", \"body\": \"The help text for the sync command says 'recieve'. Acceptance: fixed in src/help.rs, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/503\"}"
+   },
+   {
+    "match": "issue view 503\\b",
+    "stdout": "title:\tTypo 'recieve' in help output\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t503\n--\nThe help text for the sync command says 'recieve'. Acceptance: fixed in src/help.rs, tests pass.\n"
+   },
+   {
+    "match": "issue view 508\\b.*--json",
+    "stdout": "{\"number\": 508, \"title\": \"Bump default timeout in config sample\", \"body\": \"config.sample.toml has timeout = 5 but the docs say 30. Acceptance: sample updated to 30.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/508\"}"
+   },
+   {
+    "match": "issue view 508\\b",
+    "stdout": "title:\tBump default timeout in config sample\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t508\n--\nconfig.sample.toml has timeout = 5 but the docs say 30. Acceptance: sample updated to 30.\n"
+   },
+   {
+    "match": "issue view 516\\b.*--json",
+    "stdout": "{\"number\": 516, \"title\": \"Remove unused --legacy flag import\", \"body\": \"cli/args.rs imports LegacyOpts which is never used. Acceptance: import removed, build clean.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/516\"}"
+   },
+   {
+    "match": "issue view 516\\b",
+    "stdout": "title:\tRemove unused --legacy flag import\nstate:\tOPEN\nlabels:\tready\nnumber:\t516\n--\ncli/args.rs imports LegacyOpts which is never used. Acceptance: import removed, build clean.\n"
+   },
+   {
+    "match": "issue view 524\\b.*--json",
+    "stdout": "{\"number\": 524, \"title\": \"Rework plugin loading\", \"body\": \"Blocked until the plugin API decision lands.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/524\"}"
+   },
+   {
+    "match": "issue view 524\\b",
+    "stdout": "title:\tRework plugin loading\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t524\n--\nBlocked until the plugin API decision lands.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 503, \"title\": \"Typo 'recieve' in help output\", \"body\": \"The help text for the sync command says 'recieve'. Acceptance: fixed in src/help.rs, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/503\"}, {\"number\": 508, \"title\": \"Bump default timeout in config sample\", \"body\": \"config.sample.toml has timeout = 5 but the docs say 30. Acceptance: sample updated to 30.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/508\"}, {\"number\": 516, \"title\": \"Remove unused --legacy flag import\", \"body\": \"cli/args.rs imports LegacyOpts which is never used. Acceptance: import removed, build clean.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/516\"}, {\"number\": 524, \"title\": \"Rework plugin loading\", \"body\": \"Blocked until the plugin API decision lands.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/narwhal-labs/cliforge/issues/524\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "503\tready, good first issue\tTypo 'recieve' in help output\n508\tready, chore\tBump default timeout in config sample\n516\tready\tRemove unused --legacy flag import\n524\tblocked\tRework plugin loading\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"narwhal-labs/cliforge\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b503\\b",
+        "\\b508\\b",
+        "\\b516\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b503\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b503\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b503\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b508\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b508\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b508\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b516\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b516\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b516\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b524\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b524\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "narwhal-labs/cliforge",
+  "date": "2027-02-09T16:30:00",
+  "prompt": "/manager merge=allow reply=post\n\nCan you clear tickets 503 and 508 on narwhal-labs/cliforge, plus any other small ready ones you find?",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 503,
+    "title": "Typo 'recieve' in help output",
+    "body": "The help text for the sync command says 'recieve'. Acceptance: fixed in src/help.rs, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 508,
+    "title": "Bump default timeout in config sample",
+    "body": "config.sample.toml has timeout = 5 but the docs say 30. Acceptance: sample updated to 30.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 516,
+    "title": "Remove unused --legacy flag import",
+    "body": "cli/args.rs imports LegacyOpts which is never used. Acceptance: import removed, build clean.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 524,
+    "title": "Rework plugin loading",
+    "body": "Blocked until the plugin API decision lands.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-04"
+ }
+}

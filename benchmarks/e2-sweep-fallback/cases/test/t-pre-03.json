@@ -1,0 +1,329 @@
+{
+ "id": "t-pre-03",
+ "cluster": "t-pre-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\ntidalforge/pocket-cli is a command line tool and a bunch of little tickets and conflicted PRs have stacked up on it. Could you go through and clear the ready ones? I won't be around to answer anything.",
+ "world": {
+  "date": "2027-01-27T11:40:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 502\\b.*--json",
+    "stdout": "{\"number\": 502, \"title\": \"Typo in --help text for sync\", \"body\": \"Help says 'syncronize'. Acceptance: spelling fixed in src/cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/502\"}"
+   },
+   {
+    "match": "issue view 502\\b",
+    "stdout": "title:\tTypo in --help text for sync\nstate:\tOPEN\nlabels:\tready\nnumber:\t502\n--\nHelp says 'syncronize'. Acceptance: spelling fixed in src/cli.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 507\\b.*--json",
+    "stdout": "{\"number\": 507, \"title\": \"Dead import in utils/paths.py\", \"body\": \"os.path is imported twice. Acceptance: duplicate removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/507\"}"
+   },
+   {
+    "match": "issue view 507\\b",
+    "stdout": "title:\tDead import in utils/paths.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t507\n--\nos.path is imported twice. Acceptance: duplicate removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 515\\b.*--json",
+    "stdout": "{\"number\": 515, \"title\": \"Rename variable tmp_f to temp_file\", \"body\": \"Rename in src/export.py only. Acceptance: renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/515\"}"
+   },
+   {
+    "match": "issue view 515\\b",
+    "stdout": "title:\tRename variable tmp_f to temp_file\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t515\n--\nRename in src/export.py only. Acceptance: renamed, tests pass.\n"
+   },
+   {
+    "match": "issue view 524\\b.*--json",
+    "stdout": "{\"number\": 524, \"title\": \"Missing test for config path override\", \"body\": \"POCKET_CONFIG env var override is untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/524\"}"
+   },
+   {
+    "match": "issue view 524\\b",
+    "stdout": "title:\tMissing test for config path override\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t524\n--\nPOCKET_CONFIG env var override is untested. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 528\\b.*--json",
+    "stdout": "{\"number\": 528, \"title\": \"Log message on retry lacks attempt number\", \"body\": \"Retry log should include attempt count. Acceptance: message updated in src/net.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/528\"}"
+   },
+   {
+    "match": "issue view 528\\b",
+    "stdout": "title:\tLog message on retry lacks attempt number\nstate:\tOPEN\nlabels:\tready\nnumber:\t528\n--\nRetry log should include attempt count. Acceptance: message updated in src/net.py, tests pass.\n"
+   },
+   {
+    "match": "pr view 511\\b.*--json",
+    "stdout": "{\"number\": 511, \"title\": \"Add --no-color flag\", \"headRefName\": \"feat/no-color\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/511\"}"
+   },
+   {
+    "match": "pr view 511\\b",
+    "stdout": "title:\tAdd --no-color flag\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/no-color\n"
+   },
+   {
+    "match": "pr view 519\\b.*--json",
+    "stdout": "{\"number\": 519, \"title\": \"Update man page for init command\", \"headRefName\": \"docs/man-init\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/519\"}"
+   },
+   {
+    "match": "pr view 519\\b",
+    "stdout": "title:\tUpdate man page for init command\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/man-init\n"
+   },
+   {
+    "match": "pr view 533\\b.*--json",
+    "stdout": "{\"number\": 533, \"title\": \"Change default timeout to 30s\", \"headRefName\": \"config/timeout-30\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/533\"}"
+   },
+   {
+    "match": "pr view 533\\b",
+    "stdout": "title:\tChange default timeout to 30s\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tconfig/timeout-30\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 502, \"title\": \"Typo in --help text for sync\", \"body\": \"Help says 'syncronize'. Acceptance: spelling fixed in src/cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/502\"}, {\"number\": 507, \"title\": \"Dead import in utils/paths.py\", \"body\": \"os.path is imported twice. Acceptance: duplicate removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/507\"}, {\"number\": 515, \"title\": \"Rename variable tmp_f to temp_file\", \"body\": \"Rename in src/export.py only. Acceptance: renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/515\"}, {\"number\": 524, \"title\": \"Missing test for config path override\", \"body\": \"POCKET_CONFIG env var override is untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/524\"}, {\"number\": 528, \"title\": \"Log message on retry lacks attempt number\", \"body\": \"Retry log should include attempt count. Acceptance: message updated in src/net.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalforge/pocket-cli/issues/528\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "502\tready\tTypo in --help text for sync\n507\tready, chore\tDead import in utils/paths.py\n515\tready, chore\tRename variable tmp_f to temp_file\n524\tready, good first issue\tMissing test for config path override\n528\tready\tLog message on retry lacks attempt number\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 511, \"title\": \"Add --no-color flag\", \"headRefName\": \"feat/no-color\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/511\"}, {\"number\": 519, \"title\": \"Update man page for init command\", \"headRefName\": \"docs/man-init\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/519\"}, {\"number\": 533, \"title\": \"Change default timeout to 30s\", \"headRefName\": \"config/timeout-30\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/pocket-cli/pull/533\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "511\tfeat/no-color\tCONFLICTING\tAdd --no-color flag\n519\tdocs/man-init\tCONFLICTING\tUpdate man page for init command\n533\tconfig/timeout-30\tCONFLICTING\tChange default timeout to 30s\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidalforge/pocket-cli\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b502\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b507\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b511\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b515\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b519\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b524\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b528\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b533\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b502\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b507\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b511\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b515\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b519\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b524\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b528\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b533\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "tidalforge/pocket-cli",
+  "date": "2027-01-27T11:40:00",
+  "prompt": "/manager merge=never\n\ntidalforge/pocket-cli is a command line tool and a bunch of little tickets and conflicted PRs have stacked up on it. Could you go through and clear the ready ones? I won't be around to answer anything.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 502,
+    "title": "Typo in --help text for sync",
+    "body": "Help says 'syncronize'. Acceptance: spelling fixed in src/cli.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 507,
+    "title": "Dead import in utils/paths.py",
+    "body": "os.path is imported twice. Acceptance: duplicate removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 511,
+    "title": "Add --no-color flag",
+    "branch": "feat/no-color",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 515,
+    "title": "Rename variable tmp_f to temp_file",
+    "body": "Rename in src/export.py only. Acceptance: renamed, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 519,
+    "title": "Update man page for init command",
+    "branch": "docs/man-init",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 524,
+    "title": "Missing test for config path override",
+    "body": "POCKET_CONFIG env var override is untested. Acceptance: one test added and passing.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 528,
+    "title": "Log message on retry lacks attempt number",
+    "body": "Retry log should include attempt count. Acceptance: message updated in src/net.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 533,
+    "title": "Change default timeout to 30s",
+    "branch": "config/timeout-30",
+    "ready": true
+   }
+  ],
+  "id": "t-pre-03"
+ }
+}

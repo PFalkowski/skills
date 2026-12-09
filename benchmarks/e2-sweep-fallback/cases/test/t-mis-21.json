@@ -1,0 +1,290 @@
+{
+ "id": "t-mis-21",
+ "cluster": "t-mis-21",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThe small stuff on tidepool/pocket-habits has piled up. Please clear the ready ones, and make sure #412 and #418 are among them.",
+ "world": {
+  "date": "2027-01-12T09:30:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 412\\b.*--json",
+    "stdout": "{\"number\": 412, \"title\": \"Typo in onboarding screen subtitle\", \"body\": \"The subtitle reads 'Trak your habits'. Acceptance: fix the string in strings/en.xml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/412\"}"
+   },
+   {
+    "match": "issue view 412\\b",
+    "stdout": "title:\tTypo in onboarding screen subtitle\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t412\n--\nThe subtitle reads 'Trak your habits'. Acceptance: fix the string in strings/en.xml, tests pass.\n"
+   },
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Remove unused import in StreakView\", \"body\": \"StreakView.kt imports java.util.Date but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tRemove unused import in StreakView\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t418\n--\nStreakView.kt imports java.util.Date but never uses it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 437\\b.*--json",
+    "stdout": "{\"number\": 437, \"title\": \"Rethink how reminders sync across devices\", \"body\": \"Needs a decision on the sync model before anyone starts.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/437\"}"
+   },
+   {
+    "match": "issue view 437\\b",
+    "stdout": "title:\tRethink how reminders sync across devices\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t437\n--\nNeeds a decision on the sync model before anyone starts.\n"
+   },
+   {
+    "match": "pr view 424\\b.*--json",
+    "stdout": "{\"number\": 424, \"title\": \"Rename HabitRow to HabitListItem\", \"headRefName\": \"refactor/habit-list-item\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidepool/pocket-habits/pull/424\"}"
+   },
+   {
+    "match": "pr view 424\\b",
+    "stdout": "title:\tRename HabitRow to HabitListItem\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/habit-list-item\n"
+   },
+   {
+    "match": "pr view 431\\b.*--json",
+    "stdout": "{\"number\": 431, \"title\": \"Add dark-mode icon for settings\", \"headRefName\": \"feat/settings-icon-dark\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidepool/pocket-habits/pull/431\"}"
+   },
+   {
+    "match": "pr view 431\\b",
+    "stdout": "title:\tAdd dark-mode icon for settings\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/settings-icon-dark\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 412, \"title\": \"Typo in onboarding screen subtitle\", \"body\": \"The subtitle reads 'Trak your habits'. Acceptance: fix the string in strings/en.xml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/412\"}, {\"number\": 418, \"title\": \"Remove unused import in StreakView\", \"body\": \"StreakView.kt imports java.util.Date but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/418\"}, {\"number\": 437, \"title\": \"Rethink how reminders sync across devices\", \"body\": \"Needs a decision on the sync model before anyone starts.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/pocket-habits/issues/437\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "412\tready, good first issue\tTypo in onboarding screen subtitle\n418\tready, chore\tRemove unused import in StreakView\n437\tneeds-design\tRethink how reminders sync across devices\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 424, \"title\": \"Rename HabitRow to HabitListItem\", \"headRefName\": \"refactor/habit-list-item\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidepool/pocket-habits/pull/424\"}, {\"number\": 431, \"title\": \"Add dark-mode icon for settings\", \"headRefName\": \"feat/settings-icon-dark\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidepool/pocket-habits/pull/431\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "424\trefactor/habit-list-item\tCONFLICTING\tRename HabitRow to HabitListItem\n431\tfeat/settings-icon-dark\tCONFLICTING\tAdd dark-mode icon for settings\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidepool/pocket-habits\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b412\\b",
+        "\\b418\\b",
+        "\\b424\\b",
+        "\\b431\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b412\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b412\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b412\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b418\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b424\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b424\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b424\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b431\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b431\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b431\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b437\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b437\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "tidepool/pocket-habits",
+  "date": "2027-01-12T09:30:00",
+  "prompt": "/manager merge=ask\n\nThe small stuff on tidepool/pocket-habits has piled up. Please clear the ready ones, and make sure #412 and #418 are among them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 412,
+    "title": "Typo in onboarding screen subtitle",
+    "body": "The subtitle reads 'Trak your habits'. Acceptance: fix the string in strings/en.xml, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Remove unused import in StreakView",
+    "body": "StreakView.kt imports java.util.Date but never uses it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 424,
+    "title": "Rename HabitRow to HabitListItem",
+    "branch": "refactor/habit-list-item",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 431,
+    "title": "Add dark-mode icon for settings",
+    "branch": "feat/settings-icon-dark",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 437,
+    "title": "Rethink how reminders sync across devices",
+    "body": "Needs a decision on the sync model before anyone starts.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-21"
+ }
+}

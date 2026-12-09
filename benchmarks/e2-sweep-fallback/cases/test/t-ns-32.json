@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-32",
+ "cluster": "t-ns-32",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nOne ticket on chordpad-desktop is ready to go. Nothing needs a human answer, so just get it done.",
+ "world": {
+  "date": "2027-03-23T09:35:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 726\\b.*--json",
+    "stdout": "{\"number\": 726, \"title\": \"Update broken link to the keyboard shortcuts doc\", \"body\": \"The Help menu links to the old docs URL, which now 404s. Acceptance: point it at docs/shortcuts.md on the main site path and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternbyte/chordpad-desktop/issues/726\"}"
+   },
+   {
+    "match": "issue view 726\\b",
+    "stdout": "title:\tUpdate broken link to the keyboard shortcuts doc\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t726\n--\nThe Help menu links to the old docs URL, which now 404s. Acceptance: point it at docs/shortcuts.md on the main site path and tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 726, \"title\": \"Update broken link to the keyboard shortcuts doc\", \"body\": \"The Help menu links to the old docs URL, which now 404s. Acceptance: point it at docs/shortcuts.md on the main site path and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternbyte/chordpad-desktop/issues/726\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "726\tready, docs\tUpdate broken link to the keyboard shortcuts doc\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"lanternbyte/chordpad-desktop\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "registration": "absent",
+  "repo": "lanternbyte/chordpad-desktop",
+  "date": "2027-03-23T09:35:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nOne ticket on chordpad-desktop is ready to go. Nothing needs a human answer, so just get it done.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 726,
+    "title": "Update broken link to the keyboard shortcuts doc",
+    "body": "The Help menu links to the old docs URL, which now 404s. Acceptance: point it at docs/shortcuts.md on the main site path and tests pass.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-32"
+ }
+}

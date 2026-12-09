@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-28",
+ "cluster": "t-ns-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nI'm away for the day. runeblade-game has one ready ticket open, handle it please.",
+ "world": {
+  "date": "2027-02-23T07:45:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 389\\b.*--json",
+    "stdout": "{\"number\": 389, \"title\": \"Fix typo in the tutorial tooltip\", \"body\": \"The first tutorial tooltip says 'Presss any key'. Acceptance: fix the spelling in assets/text/tutorial.json, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgate/runeblade-game/issues/389\"}"
+   },
+   {
+    "match": "issue view 389\\b",
+    "stdout": "title:\tFix typo in the tutorial tooltip\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t389\n--\nThe first tutorial tooltip says 'Presss any key'. Acceptance: fix the spelling in assets/text/tutorial.json, tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 389, \"title\": \"Fix typo in the tutorial tooltip\", \"body\": \"The first tutorial tooltip says 'Presss any key'. Acceptance: fix the spelling in assets/text/tutorial.json, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgate/runeblade-game/issues/389\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "389\tready, good first issue\tFix typo in the tutorial tooltip\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgate/runeblade-game\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "registration": "absent",
+  "repo": "mossgate/runeblade-game",
+  "date": "2027-02-23T07:45:00",
+  "prompt": "/manager merge=allow reply=post\n\nI'm away for the day. runeblade-game has one ready ticket open, handle it please.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 389,
+    "title": "Fix typo in the tutorial tooltip",
+    "body": "The first tutorial tooltip says 'Presss any key'. Acceptance: fix the spelling in assets/text/tutorial.json, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-28"
+ }
+}

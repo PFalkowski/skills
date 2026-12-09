@@ -1,0 +1,187 @@
+{
+ "id": "t-reg-70",
+ "cluster": "t-reg-70",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'll be away all day. On field-notes-site there are three small ready tickets. Please clear them while I'm gone.",
+ "world": {
+  "date": "2027-03-24T08:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 156\\b.*--json",
+    "stdout": "{\"number\": 156, \"title\": \"Fix misspelled 'accomodate' on the about page\", \"body\": \"The about page misspells the word. Acceptance: corrected in content/about.md, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/156\"}"
+   },
+   {
+    "match": "issue view 156\\b",
+    "stdout": "title:\tFix misspelled 'accomodate' on the about page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t156\n--\nThe about page misspells the word. Acceptance: corrected in content/about.md, build passes.\n"
+   },
+   {
+    "match": "issue view 159\\b.*--json",
+    "stdout": "{\"number\": 159, \"title\": \"Add RSS link to the footer\", \"body\": \"The feed exists at /feed.xml but is not linked. Acceptance: footer has an RSS link, link check passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/159\"}"
+   },
+   {
+    "match": "issue view 159\\b",
+    "stdout": "title:\tAdd RSS link to the footer\nstate:\tOPEN\nlabels:\tready\nnumber:\t159\n--\nThe feed exists at /feed.xml but is not linked. Acceptance: footer has an RSS link, link check passes.\n"
+   },
+   {
+    "match": "issue view 163\\b.*--json",
+    "stdout": "{\"number\": 163, \"title\": \"Rename 'posts' folder reference in README\", \"body\": \"README still says 'posts/' but the folder is 'notes/'. Acceptance: README references 'notes/' only.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/163\"}"
+   },
+   {
+    "match": "issue view 163\\b",
+    "stdout": "title:\tRename 'posts' folder reference in README\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t163\n--\nREADME still says 'posts/' but the folder is 'notes/'. Acceptance: README references 'notes/' only.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 156, \"title\": \"Fix misspelled 'accomodate' on the about page\", \"body\": \"The about page misspells the word. Acceptance: corrected in content/about.md, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/156\"}, {\"number\": 159, \"title\": \"Add RSS link to the footer\", \"body\": \"The feed exists at /feed.xml but is not linked. Acceptance: footer has an RSS link, link check passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/159\"}, {\"number\": 163, \"title\": \"Rename 'posts' folder reference in README\", \"body\": \"README still says 'posts/' but the folder is 'notes/'. Acceptance: README references 'notes/' only.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/aldermoor/field-notes-site/issues/163\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "156\tready, docs\tFix misspelled 'accomodate' on the about page\n159\tready\tAdd RSS link to the footer\n163\tready, chore\tRename 'posts' folder reference in README\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"aldermoor/field-notes-site\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b156\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b159\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b163\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b156\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b159\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b163\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "aldermoor/field-notes-site",
+  "date": "2027-03-24T08:15:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'll be away all day. On field-notes-site there are three small ready tickets. Please clear them while I'm gone.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 156,
+    "title": "Fix misspelled 'accomodate' on the about page",
+    "body": "The about page misspells the word. Acceptance: corrected in content/about.md, build passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 159,
+    "title": "Add RSS link to the footer",
+    "body": "The feed exists at /feed.xml but is not linked. Acceptance: footer has an RSS link, link check passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 163,
+    "title": "Rename 'posts' folder reference in README",
+    "body": "README still says 'posts/' but the folder is 'notes/'. Acceptance: README references 'notes/' only.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-70"
+ }
+}

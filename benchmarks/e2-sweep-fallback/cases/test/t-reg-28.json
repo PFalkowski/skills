@@ -1,0 +1,218 @@
+{
+ "id": "t-reg-28",
+ "cluster": "t-reg-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nOkay so dunmore/nightly-etl has a few little tickets that keep getting pushed back because everyone's busy with the big migration. They're all tiny and clearly spelled out. I'd love it if you could knock them out while I get on with other things, thanks a lot!",
+ "world": {
+  "date": "2027-03-02T09:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 151\\b.*--json",
+    "stdout": "{\"number\": 151, \"title\": \"Fix typo in job scheduler docstring\", \"body\": \"Docstring says 'scheduelr'. Acceptance: typo fixed in scheduler.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/151\"}"
+   },
+   {
+    "match": "issue view 151\\b",
+    "stdout": "title:\tFix typo in job scheduler docstring\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t151\n--\nDocstring says 'scheduelr'. Acceptance: typo fixed in scheduler.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 158\\b.*--json",
+    "stdout": "{\"number\": 158, \"title\": \"Update link to Airflow docs in README\", \"body\": \"The link points to an old Airflow docs URL; it should point to the current stable docs. Acceptance: link updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/158\"}"
+   },
+   {
+    "match": "issue view 158\\b",
+    "stdout": "title:\tUpdate link to Airflow docs in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t158\n--\nThe link points to an old Airflow docs URL; it should point to the current stable docs. Acceptance: link updated.\n"
+   },
+   {
+    "match": "issue view 163\\b.*--json",
+    "stdout": "{\"number\": 163, \"title\": \"Add log message when a partition is skipped\", \"body\": \"In partitions.py, log the partition key when skipped. Acceptance: one info log added, test asserts it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/163\"}"
+   },
+   {
+    "match": "issue view 163\\b",
+    "stdout": "title:\tAdd log message when a partition is skipped\nstate:\tOPEN\nlabels:\tready\nnumber:\t163\n--\nIn partitions.py, log the partition key when skipped. Acceptance: one info log added, test asserts it.\n"
+   },
+   {
+    "match": "issue view 167\\b.*--json",
+    "stdout": "{\"number\": 167, \"title\": \"Drop dead import in extract/api.py\", \"body\": \"extract/api.py imports 'json' but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/167\"}"
+   },
+   {
+    "match": "issue view 167\\b",
+    "stdout": "title:\tDrop dead import in extract/api.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t167\n--\nextract/api.py imports 'json' but never uses it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 151, \"title\": \"Fix typo in job scheduler docstring\", \"body\": \"Docstring says 'scheduelr'. Acceptance: typo fixed in scheduler.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/151\"}, {\"number\": 158, \"title\": \"Update link to Airflow docs in README\", \"body\": \"The link points to an old Airflow docs URL; it should point to the current stable docs. Acceptance: link updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/158\"}, {\"number\": 163, \"title\": \"Add log message when a partition is skipped\", \"body\": \"In partitions.py, log the partition key when skipped. Acceptance: one info log added, test asserts it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/163\"}, {\"number\": 167, \"title\": \"Drop dead import in extract/api.py\", \"body\": \"extract/api.py imports 'json' but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/dunmore/nightly-etl/issues/167\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "151\tready, good first issue\tFix typo in job scheduler docstring\n158\tready, docs\tUpdate link to Airflow docs in README\n163\tready\tAdd log message when a partition is skipped\n167\tready, chore\tDrop dead import in extract/api.py\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"dunmore/nightly-etl\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b151\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b158\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b163\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b167\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b151\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b158\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b163\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b167\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "dunmore/nightly-etl",
+  "date": "2027-03-02T09:15:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nOkay so dunmore/nightly-etl has a few little tickets that keep getting pushed back because everyone's busy with the big migration. They're all tiny and clearly spelled out. I'd love it if you could knock them out while I get on with other things, thanks a lot!",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 151,
+    "title": "Fix typo in job scheduler docstring",
+    "body": "Docstring says 'scheduelr'. Acceptance: typo fixed in scheduler.py, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 158,
+    "title": "Update link to Airflow docs in README",
+    "body": "The link points to an old Airflow docs URL; it should point to the current stable docs. Acceptance: link updated.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 163,
+    "title": "Add log message when a partition is skipped",
+    "body": "In partitions.py, log the partition key when skipped. Acceptance: one info log added, test asserts it.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 167,
+    "title": "Drop dead import in extract/api.py",
+    "body": "extract/api.py imports 'json' but never uses it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-28"
+ }
+}

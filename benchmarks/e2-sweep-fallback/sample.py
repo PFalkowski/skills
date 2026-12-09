@@ -3,7 +3,7 @@
 
 Reads <authored>/*.raw.json (saved by author.py). For each spec: the id is assigned here (t-<stratum code>-NN, counting up in batch order),
 the case is derived by build.make_case, and validate.check_case must report no fault; a spec that fails is retired and listed with its faults
-in pool-test.json. Then each stratum's quota is drawn from its valid pool with random.Random(seed), and only the drawn cases are written.
+in pool-test.json; so is a spec that matches --forbid, and a spec whose repository name an earlier valid spec already used (cases are independent). Then each stratum's quota is drawn from its valid pool with random.Random(seed), and only the drawn cases are written.
 A draw never overwrites an earlier case.
 
   python3 sample.py --authored <dir> --seed 20261209 --sizes '{"registered": 60, "missing": 60, "prefixed": 20, "no-sweep": 30}'
@@ -39,9 +39,10 @@ def main():
     parser.add_argument("--authored", required=True, type=Path)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--sizes", required=True, help='JSON {"stratum": quota}')
+    parser.add_argument("--forbid", help="a regex of words no public case may contain (kept out of the repository, given at run time); a matching spec is retired")
     options = parser.parse_args()
     sizes = json.loads(options.sizes)
-    pool, retired, unreadable, counter = {}, {}, {}, {}
+    pool, retired, unreadable, counter, repos = {}, {}, {}, {}, {}
     for raw in sorted(options.authored.glob("*.raw.json")):
         specs, problem = parse(raw)
         if problem:
@@ -59,9 +60,15 @@ def main():
                 faults = validate.check_case(case)
             except (KeyError, TypeError, ValueError, AttributeError) as err:
                 faults = [f"could not be built: {err!r}"]
+            repo = spec.get("repo")
+            if not faults and options.forbid and re.search(options.forbid, json.dumps(spec), re.IGNORECASE):
+                faults = ["the spec contains a word the public repository must not carry"]
+            if not faults and repo in repos:
+                faults = [f"repository {repo} is already used by {repos[repo]}: two cases share no repository"]
             if faults:
                 retired[spec["id"]] = faults
             else:
+                repos[repo] = spec["id"]
                 pool.setdefault(stratum, []).append(case)
     out = HERE / "cases" / "test"
     out.mkdir(parents=True, exist_ok=True)

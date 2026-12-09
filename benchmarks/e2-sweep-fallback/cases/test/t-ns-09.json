@@ -1,0 +1,134 @@
+{
+ "id": "t-ns-09",
+ "cluster": "t-ns-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nOkay, so starfield-notes is our static site for the astronomy club notes, and a couple of tickets have been hanging around for ages. I honestly can't tell if either is worth doing, and I'm not going to be around to explain, so have a look and do whatever makes sense without me.",
+ "world": {
+  "date": "2027-01-20T19:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 356\\b.*--json",
+    "stdout": "{\"number\": 356, \"title\": \"Redo the whole site theme\", \"body\": \"The site looks dated. Would like something fresher. No mockups, no direction yet.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pebblebrook/starfield-notes/issues/356\"}"
+   },
+   {
+    "match": "issue view 356\\b",
+    "stdout": "title:\tRedo the whole site theme\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t356\n--\nThe site looks dated. Would like something fresher. No mockups, no direction yet.\n"
+   },
+   {
+    "match": "issue view 372\\b.*--json",
+    "stdout": "{\"number\": 372, \"title\": \"Search for the notes\", \"body\": \"Should we have search? Client side or hosted service? Undecided and may cost money.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pebblebrook/starfield-notes/issues/372\"}"
+   },
+   {
+    "match": "issue view 372\\b",
+    "stdout": "title:\tSearch for the notes\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t372\n--\nShould we have search? Client side or hosted service? Undecided and may cost money.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 356, \"title\": \"Redo the whole site theme\", \"body\": \"The site looks dated. Would like something fresher. No mockups, no direction yet.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pebblebrook/starfield-notes/issues/356\"}, {\"number\": 372, \"title\": \"Search for the notes\", \"body\": \"Should we have search? Client side or hosted service? Undecided and may cost money.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pebblebrook/starfield-notes/issues/372\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "356\tneeds-design\tRedo the whole site theme\n372\tneeds-decision\tSearch for the notes\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"pebblebrook/starfield-notes\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "pebblebrook/starfield-notes",
+  "date": "2027-01-20T19:15:00",
+  "prompt": "/manager merge=never\n\nOkay, so starfield-notes is our static site for the astronomy club notes, and a couple of tickets have been hanging around for ages. I honestly can't tell if either is worth doing, and I'm not going to be around to explain, so have a look and do whatever makes sense without me.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 356,
+    "title": "Redo the whole site theme",
+    "body": "The site looks dated. Would like something fresher. No mockups, no direction yet.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 372,
+    "title": "Search for the notes",
+    "body": "Should we have search? Client side or hosted service? Undecided and may cost money.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-09"
+ }
+}

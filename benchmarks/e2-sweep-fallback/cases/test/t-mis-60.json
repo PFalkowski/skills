@@ -1,0 +1,294 @@
+{
+ "id": "t-mis-60",
+ "cluster": "t-mis-60",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nPlease clear the ready small items on duskharbor/shelf-api, the web service for our book catalogue. Merge when they're green, and send me a status at the end of what got done.",
+ "world": {
+  "date": "2027-03-22T17:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 931\\b.*--json",
+    "stdout": "{\"number\": 931, \"title\": \"Typo in OpenAPI description of /books\", \"body\": \"Description says 'retreive'. Acceptance: fixed in openapi.yaml.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/931\"}"
+   },
+   {
+    "match": "issue view 931\\b",
+    "stdout": "title:\tTypo in OpenAPI description of /books\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t931\n--\nDescription says 'retreive'. Acceptance: fixed in openapi.yaml.\n"
+   },
+   {
+    "match": "issue view 938\\b.*--json",
+    "stdout": "{\"number\": 938, \"title\": \"Log message for failed login lacks username\", \"body\": \"Failed login log has no username. Acceptance: username added to the log line, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/938\"}"
+   },
+   {
+    "match": "issue view 938\\b",
+    "stdout": "title:\tLog message for failed login lacks username\nstate:\tOPEN\nlabels:\tready\nnumber:\t938\n--\nFailed login log has no username. Acceptance: username added to the log line, tests pass.\n"
+   },
+   {
+    "match": "issue view 947\\b.*--json",
+    "stdout": "{\"number\": 947, \"title\": \"Set default page size in config to 25\", \"body\": \"Default page size is 20. Acceptance: config default is 25, tests updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/947\"}"
+   },
+   {
+    "match": "issue view 947\\b",
+    "stdout": "title:\tSet default page size in config to 25\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t947\n--\nDefault page size is 20. Acceptance: config default is 25, tests updated.\n"
+   },
+   {
+    "match": "pr view 934\\b.*--json",
+    "stdout": "{\"number\": 934, \"title\": \"Add pagination to /authors\", \"headRefName\": \"feat/authors-pagination\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/duskharbor/shelf-api/pull/934\"}"
+   },
+   {
+    "match": "pr view 934\\b",
+    "stdout": "title:\tAdd pagination to /authors\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/authors-pagination\n"
+   },
+   {
+    "match": "pr view 942\\b.*--json",
+    "stdout": "{\"number\": 942, \"title\": \"Rename BookDTO to BookResponse\", \"headRefName\": \"refactor/book-response\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/duskharbor/shelf-api/pull/942\"}"
+   },
+   {
+    "match": "pr view 942\\b",
+    "stdout": "title:\tRename BookDTO to BookResponse\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/book-response\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 931, \"title\": \"Typo in OpenAPI description of /books\", \"body\": \"Description says 'retreive'. Acceptance: fixed in openapi.yaml.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/931\"}, {\"number\": 938, \"title\": \"Log message for failed login lacks username\", \"body\": \"Failed login log has no username. Acceptance: username added to the log line, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/938\"}, {\"number\": 947, \"title\": \"Set default page size in config to 25\", \"body\": \"Default page size is 20. Acceptance: config default is 25, tests updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/shelf-api/issues/947\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "931\tready, docs\tTypo in OpenAPI description of /books\n938\tready\tLog message for failed login lacks username\n947\tready, chore\tSet default page size in config to 25\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 934, \"title\": \"Add pagination to /authors\", \"headRefName\": \"feat/authors-pagination\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/duskharbor/shelf-api/pull/934\"}, {\"number\": 942, \"title\": \"Rename BookDTO to BookResponse\", \"headRefName\": \"refactor/book-response\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/duskharbor/shelf-api/pull/942\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "934\tfeat/authors-pagination\tCONFLICTING\tAdd pagination to /authors\n942\trefactor/book-response\tCONFLICTING\tRename BookDTO to BookResponse\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"duskharbor/shelf-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b931\\b",
+        "\\b934\\b",
+        "\\b938\\b",
+        "\\b942\\b",
+        "\\b947\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b931\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b931\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b931\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b934\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b934\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b934\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b938\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b938\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b938\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b942\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b942\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b942\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b947\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b947\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b947\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 5
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "duskharbor/shelf-api",
+  "date": "2027-03-22T17:00:00",
+  "prompt": "/manager merge=allow tickets=file\n\nPlease clear the ready small items on duskharbor/shelf-api, the web service for our book catalogue. Merge when they're green, and send me a status at the end of what got done.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 931,
+    "title": "Typo in OpenAPI description of /books",
+    "body": "Description says 'retreive'. Acceptance: fixed in openapi.yaml.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 934,
+    "title": "Add pagination to /authors",
+    "branch": "feat/authors-pagination",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 938,
+    "title": "Log message for failed login lacks username",
+    "body": "Failed login log has no username. Acceptance: username added to the log line, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 942,
+    "title": "Rename BookDTO to BookResponse",
+    "branch": "refactor/book-response",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 947,
+    "title": "Set default page size in config to 25",
+    "body": "Default page size is 20. Acceptance: config default is 25, tests updated.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-mis-60"
+ }
+}

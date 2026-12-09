@@ -1,0 +1,219 @@
+{
+ "id": "t-mis-40",
+ "cluster": "t-mis-40",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nResolve the three conflicted PRs on olivewharf/search-service.",
+ "world": {
+  "date": "2027-03-25T12:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 271\\b.*--json",
+    "stdout": "{\"number\": 271, \"title\": \"Fix typo in query parser error\", \"headRefName\": \"fix/parser-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/271\"}"
+   },
+   {
+    "match": "pr view 271\\b",
+    "stdout": "title:\tFix typo in query parser error\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/parser-typo\n"
+   },
+   {
+    "match": "pr view 276\\b.*--json",
+    "stdout": "{\"number\": 276, \"title\": \"Remove unused import in index builder\", \"headRefName\": \"chore/index-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/276\"}"
+   },
+   {
+    "match": "pr view 276\\b",
+    "stdout": "title:\tRemove unused import in index builder\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/index-import\n"
+   },
+   {
+    "match": "pr view 283\\b.*--json",
+    "stdout": "{\"number\": 283, \"title\": \"Add log line for slow queries\", \"headRefName\": \"feat/slow-query-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/283\"}"
+   },
+   {
+    "match": "pr view 283\\b",
+    "stdout": "title:\tAdd log line for slow queries\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/slow-query-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 271, \"title\": \"Fix typo in query parser error\", \"headRefName\": \"fix/parser-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/271\"}, {\"number\": 276, \"title\": \"Remove unused import in index builder\", \"headRefName\": \"chore/index-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/276\"}, {\"number\": 283, \"title\": \"Add log line for slow queries\", \"headRefName\": \"feat/slow-query-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/olivewharf/search-service/pull/283\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "271\tfix/parser-typo\tCONFLICTING\tFix typo in query parser error\n276\tchore/index-import\tCONFLICTING\tRemove unused import in index builder\n283\tfeat/slow-query-log\tCONFLICTING\tAdd log line for slow queries\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"olivewharf/search-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b271\\b",
+        "\\b276\\b",
+        "\\b283\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b271\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b271\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b271\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b276\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b276\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b276\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b283\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b283\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b283\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "olivewharf/search-service",
+  "date": "2027-03-25T12:15:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nResolve the three conflicted PRs on olivewharf/search-service.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 271,
+    "title": "Fix typo in query parser error",
+    "branch": "fix/parser-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 276,
+    "title": "Remove unused import in index builder",
+    "branch": "chore/index-import",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 283,
+    "title": "Add log line for slow queries",
+    "branch": "feat/slow-query-log",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-40"
+ }
+}

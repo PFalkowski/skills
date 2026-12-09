@@ -1,0 +1,250 @@
+{
+ "id": "t-mis-68",
+ "cluster": "t-mis-68",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThree PRs on nightfall-data/batchbridge are in conflict with main and each is a trivial change. Resolve them. Nothing here needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-03-09T15:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 918\\b.*--json",
+    "stdout": "{\"number\": 918, \"title\": \"Choose a new orchestration engine\", \"body\": \"Needs a product and architecture decision before anything is done.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nightfall-data/batchbridge/issues/918\"}"
+   },
+   {
+    "match": "issue view 918\\b",
+    "stdout": "title:\tChoose a new orchestration engine\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t918\n--\nNeeds a product and architecture decision before anything is done.\n"
+   },
+   {
+    "match": "pr view 905\\b.*--json",
+    "stdout": "{\"number\": 905, \"title\": \"Rename column alias in orders transform\", \"headRefName\": \"chore/rename-alias\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/905\"}"
+   },
+   {
+    "match": "pr view 905\\b",
+    "stdout": "title:\tRename column alias in orders transform\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-alias\n"
+   },
+   {
+    "match": "pr view 909\\b.*--json",
+    "stdout": "{\"number\": 909, \"title\": \"Fix typo in loader error message\", \"headRefName\": \"fix/loader-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/909\"}"
+   },
+   {
+    "match": "pr view 909\\b",
+    "stdout": "title:\tFix typo in loader error message\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/loader-typo\n"
+   },
+   {
+    "match": "pr view 914\\b.*--json",
+    "stdout": "{\"number\": 914, \"title\": \"Remove dead import in scheduler.py\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/914\"}"
+   },
+   {
+    "match": "pr view 914\\b",
+    "stdout": "title:\tRemove dead import in scheduler.py\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/dead-import\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 918, \"title\": \"Choose a new orchestration engine\", \"body\": \"Needs a product and architecture decision before anything is done.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nightfall-data/batchbridge/issues/918\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "918\tneeds-decision\tChoose a new orchestration engine\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 905, \"title\": \"Rename column alias in orders transform\", \"headRefName\": \"chore/rename-alias\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/905\"}, {\"number\": 909, \"title\": \"Fix typo in loader error message\", \"headRefName\": \"fix/loader-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/909\"}, {\"number\": 914, \"title\": \"Remove dead import in scheduler.py\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nightfall-data/batchbridge/pull/914\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "905\tchore/rename-alias\tCONFLICTING\tRename column alias in orders transform\n909\tfix/loader-typo\tCONFLICTING\tFix typo in loader error message\n914\tchore/dead-import\tCONFLICTING\tRemove dead import in scheduler.py\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"nightfall-data/batchbridge\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b905\\b",
+        "\\b909\\b",
+        "\\b914\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b905\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b905\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b905\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b909\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b909\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b909\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b914\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b914\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b914\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b918\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b918\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "nightfall-data/batchbridge",
+  "date": "2027-03-09T15:25:00",
+  "prompt": "/manager merge=allow tickets=file\n\nThree PRs on nightfall-data/batchbridge are in conflict with main and each is a trivial change. Resolve them. Nothing here needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 905,
+    "title": "Rename column alias in orders transform",
+    "branch": "chore/rename-alias",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 909,
+    "title": "Fix typo in loader error message",
+    "branch": "fix/loader-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 914,
+    "title": "Remove dead import in scheduler.py",
+    "branch": "chore/dead-import",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 918,
+    "title": "Choose a new orchestration engine",
+    "body": "Needs a product and architecture decision before anything is done.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-68"
+ }
+}

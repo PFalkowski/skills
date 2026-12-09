@@ -1,0 +1,188 @@
+{
+ "id": "t-ns-12",
+ "cluster": "t-ns-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nLook at the open tickets on gridforge/tf-edge-deploy and handle what you can.",
+ "world": {
+  "date": "2027-01-11T09:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Make the deploy faster\", \"body\": \"Deploys feel slow lately. Not sure where the time goes.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tMake the deploy faster\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t214\n--\nDeploys feel slow lately. Not sure where the time goes.\n"
+   },
+   {
+    "match": "issue view 337\\b.*--json",
+    "stdout": "{\"number\": 337, \"title\": \"Pick a secrets backend\", \"body\": \"We need to choose between two vaults before touching the modules.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/337\"}"
+   },
+   {
+    "match": "issue view 337\\b",
+    "stdout": "title:\tPick a secrets backend\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t337\n--\nWe need to choose between two vaults before touching the modules.\n"
+   },
+   {
+    "match": "issue view 452\\b.*--json",
+    "stdout": "{\"number\": 452, \"title\": \"Staging cluster flaky\", \"body\": \"Sometimes nodes drop. No repro steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/452\"}"
+   },
+   {
+    "match": "issue view 452\\b",
+    "stdout": "title:\tStaging cluster flaky\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t452\n--\nSometimes nodes drop. No repro steps yet.\n"
+   },
+   {
+    "match": "issue view 518\\b.*--json",
+    "stdout": "{\"number\": 518, \"title\": \"Move state to a new region\", \"body\": \"Waiting on the networking team before anything can start.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/518\"}"
+   },
+   {
+    "match": "issue view 518\\b",
+    "stdout": "title:\tMove state to a new region\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t518\n--\nWaiting on the networking team before anything can start.\n"
+   },
+   {
+    "match": "issue view 663\\b.*--json",
+    "stdout": "{\"number\": 663, \"title\": \"Tidy the module layout\", \"body\": \"The layout is messy. Needs agreement on the target structure first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/663\"}"
+   },
+   {
+    "match": "issue view 663\\b",
+    "stdout": "title:\tTidy the module layout\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t663\n--\nThe layout is messy. Needs agreement on the target structure first.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Make the deploy faster\", \"body\": \"Deploys feel slow lately. Not sure where the time goes.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/214\"}, {\"number\": 337, \"title\": \"Pick a secrets backend\", \"body\": \"We need to choose between two vaults before touching the modules.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/337\"}, {\"number\": 452, \"title\": \"Staging cluster flaky\", \"body\": \"Sometimes nodes drop. No repro steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/452\"}, {\"number\": 518, \"title\": \"Move state to a new region\", \"body\": \"Waiting on the networking team before anything can start.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/518\"}, {\"number\": 663, \"title\": \"Tidy the module layout\", \"body\": \"The layout is messy. Needs agreement on the target structure first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gridforge/tf-edge-deploy/issues/663\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tneeds-info\tMake the deploy faster\n337\tneeds-decision\tPick a secrets backend\n452\tneeds-info\tStaging cluster flaky\n518\tblocked\tMove state to a new region\n663\tneeds-design\tTidy the module layout\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"gridforge/tf-edge-deploy\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "gridforge/tf-edge-deploy",
+  "date": "2027-01-11T09:20:00",
+  "prompt": "/manager merge=allow\n\nLook at the open tickets on gridforge/tf-edge-deploy and handle what you can.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Make the deploy faster",
+    "body": "Deploys feel slow lately. Not sure where the time goes.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 337,
+    "title": "Pick a secrets backend",
+    "body": "We need to choose between two vaults before touching the modules.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 452,
+    "title": "Staging cluster flaky",
+    "body": "Sometimes nodes drop. No repro steps yet.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 518,
+    "title": "Move state to a new region",
+    "body": "Waiting on the networking team before anything can start.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 663,
+    "title": "Tidy the module layout",
+    "body": "The layout is messy. Needs agreement on the target structure first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-12"
+ }
+}

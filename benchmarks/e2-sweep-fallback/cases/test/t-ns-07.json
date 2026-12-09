@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-07",
+ "cluster": "t-ns-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nHandle the one ready ticket on vantage-co/pingboard-service, our web service.",
+ "world": {
+  "date": "2027-03-09T10:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 903\\b.*--json",
+    "stdout": "{\"number\": 903, \"title\": \"Log message for health check says 'heatlh'\", \"body\": \"The startup log line prints 'heatlh check registered'. Acceptance: fix the typo in server/health.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-co/pingboard-service/issues/903\"}"
+   },
+   {
+    "match": "issue view 903\\b",
+    "stdout": "title:\tLog message for health check says 'heatlh'\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t903\n--\nThe startup log line prints 'heatlh check registered'. Acceptance: fix the typo in server/health.go, tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 903, \"title\": \"Log message for health check says 'heatlh'\", \"body\": \"The startup log line prints 'heatlh check registered'. Acceptance: fix the typo in server/health.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-co/pingboard-service/issues/903\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "903\tready, good first issue\tLog message for health check says 'heatlh'\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vantage-co/pingboard-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "vantage-co/pingboard-service",
+  "date": "2027-03-09T10:00:00",
+  "prompt": "/manager merge=allow tickets=file\n\nHandle the one ready ticket on vantage-co/pingboard-service, our web service.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 903,
+    "title": "Log message for health check says 'heatlh'",
+    "body": "The startup log line prints 'heatlh check registered'. Acceptance: fix the typo in server/health.go, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-07"
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "id": "t-reg-25",
+ "cluster": "t-reg-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nHey, so I've been meaning to get to the pull requests on hollowpine/gateway-svc for weeks now, and every one of them has drifted out of date with main and shows conflicts. They're all small stuff, nothing scary. Could you just go through them and get them mergeable again? I'll look at the results tomorrow.",
+ "world": {
+  "date": "2027-02-09T16:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 402\\b.*--json",
+    "stdout": "{\"number\": 402, \"title\": \"Add health check path to config\", \"headRefName\": \"feat/health-path\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/402\"}"
+   },
+   {
+    "match": "pr view 402\\b",
+    "stdout": "title:\tAdd health check path to config\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/health-path\n"
+   },
+   {
+    "match": "pr view 408\\b.*--json",
+    "stdout": "{\"number\": 408, \"title\": \"Rename RateLimiter class to Limiter\", \"headRefName\": \"chore/rename-limiter\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/408\"}"
+   },
+   {
+    "match": "pr view 408\\b",
+    "stdout": "title:\tRename RateLimiter class to Limiter\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-limiter\n"
+   },
+   {
+    "match": "pr view 413\\b.*--json",
+    "stdout": "{\"number\": 413, \"title\": \"Fix typo in error response body\", \"headRefName\": \"fix/error-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/413\"}"
+   },
+   {
+    "match": "pr view 413\\b",
+    "stdout": "title:\tFix typo in error response body\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/error-typo\n"
+   },
+   {
+    "match": "pr view 419\\b.*--json",
+    "stdout": "{\"number\": 419, \"title\": \"Add log line on upstream timeout\", \"headRefName\": \"feat/upstream-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/419\"}"
+   },
+   {
+    "match": "pr view 419\\b",
+    "stdout": "title:\tAdd log line on upstream timeout\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/upstream-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 402, \"title\": \"Add health check path to config\", \"headRefName\": \"feat/health-path\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/402\"}, {\"number\": 408, \"title\": \"Rename RateLimiter class to Limiter\", \"headRefName\": \"chore/rename-limiter\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/408\"}, {\"number\": 413, \"title\": \"Fix typo in error response body\", \"headRefName\": \"fix/error-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/413\"}, {\"number\": 419, \"title\": \"Add log line on upstream timeout\", \"headRefName\": \"feat/upstream-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/gateway-svc/pull/419\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "402\tfeat/health-path\tCONFLICTING\tAdd health check path to config\n408\tchore/rename-limiter\tCONFLICTING\tRename RateLimiter class to Limiter\n413\tfix/error-typo\tCONFLICTING\tFix typo in error response body\n419\tfeat/upstream-log\tCONFLICTING\tAdd log line on upstream timeout\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowpine/gateway-svc\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b402\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b408\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b413\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b419\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b402\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b408\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b413\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b419\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollowpine/gateway-svc",
+  "date": "2027-02-09T16:10:00",
+  "prompt": "/manager merge=allow\n\nHey, so I've been meaning to get to the pull requests on hollowpine/gateway-svc for weeks now, and every one of them has drifted out of date with main and shows conflicts. They're all small stuff, nothing scary. Could you just go through them and get them mergeable again? I'll look at the results tomorrow.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 402,
+    "title": "Add health check path to config",
+    "branch": "feat/health-path",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 408,
+    "title": "Rename RateLimiter class to Limiter",
+    "branch": "chore/rename-limiter",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 413,
+    "title": "Fix typo in error response body",
+    "branch": "fix/error-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 419,
+    "title": "Add log line on upstream timeout",
+    "branch": "feat/upstream-log",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-25"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-16",
+ "cluster": "t-ns-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nMorning! I've been polishing quillnest/notepad-desktop and there is one little ticket that's been annoying me, the one about the about-dialog. I'd love it if you could take a look and get it into a PR, but please don't merge anything yourself, I'll do that when I'm back at my desk.",
+ "world": {
+  "date": "2027-02-22T08:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 196\\b.*--json",
+    "stdout": "{\"number\": 196, \"title\": \"About dialog shows the wrong copyright year\", \"body\": \"The About dialog says 2024. It should say 2027. Acceptance: string updated in src/ui/about.cpp and the dialog test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillnest/notepad-desktop/issues/196\"}"
+   },
+   {
+    "match": "issue view 196\\b",
+    "stdout": "title:\tAbout dialog shows the wrong copyright year\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t196\n--\nThe About dialog says 2024. It should say 2027. Acceptance: string updated in src/ui/about.cpp and the dialog test passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 196, \"title\": \"About dialog shows the wrong copyright year\", \"body\": \"The About dialog says 2024. It should say 2027. Acceptance: string updated in src/ui/about.cpp and the dialog test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillnest/notepad-desktop/issues/196\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "196\tready, good first issue\tAbout dialog shows the wrong copyright year\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillnest/notepad-desktop\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "quillnest/notepad-desktop",
+  "date": "2027-02-22T08:50:00",
+  "prompt": "/manager merge=never\n\nMorning! I've been polishing quillnest/notepad-desktop and there is one little ticket that's been annoying me, the one about the about-dialog. I'd love it if you could take a look and get it into a PR, but please don't merge anything yourself, I'll do that when I'm back at my desk.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 196,
+    "title": "About dialog shows the wrong copyright year",
+    "body": "The About dialog says 2024. It should say 2027. Acceptance: string updated in src/ui/about.cpp and the dialog test passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-16"
+ }
+}

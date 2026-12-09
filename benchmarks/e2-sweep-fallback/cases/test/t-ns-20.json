@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-20",
+ "cluster": "t-ns-20",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nI'm out for the whole day and nobody can answer questions. The one ready ticket on coppergate/helm-deploy needs doing, please handle it.",
+ "world": {
+  "date": "2027-03-17T07:45:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 417\\b.*--json",
+    "stdout": "{\"number\": 417, \"title\": \"Unused value left in the chart defaults\", \"body\": \"values.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/coppergate/helm-deploy/issues/417\"}"
+   },
+   {
+    "match": "issue view 417\\b",
+    "stdout": "title:\tUnused value left in the chart defaults\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t417\n--\nvalues.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 417, \"title\": \"Unused value left in the chart defaults\", \"body\": \"values.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/coppergate/helm-deploy/issues/417\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "417\tready, chore\tUnused value left in the chart defaults\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"coppergate/helm-deploy\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "coppergate/helm-deploy",
+  "date": "2027-03-17T07:45:00",
+  "prompt": "/manager merge=allow\n\nI'm out for the whole day and nobody can answer questions. The one ready ticket on coppergate/helm-deploy needs doing, please handle it.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 417,
+    "title": "Unused value left in the chart defaults",
+    "body": "values.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-20"
+ }
+}

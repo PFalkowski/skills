@@ -1,0 +1,202 @@
+{
+ "id": "t-pre-23",
+ "cluster": "t-pre-23",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nskyharbor-game has some PRs that went stale and now conflict with main. Get the ready ones sorted. Nothing here needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-02-02T16:40:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 421\\b.*--json",
+    "stdout": "{\"number\": 421, \"title\": \"Rebalance boss difficulty\", \"body\": \"Needs a product decision on how hard the final boss should be.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfern/skyharbor-game/issues/421\"}"
+   },
+   {
+    "match": "issue view 421\\b",
+    "stdout": "title:\tRebalance boss difficulty\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t421\n--\nNeeds a product decision on how hard the final boss should be.\n"
+   },
+   {
+    "match": "pr view 402\\b.*--json",
+    "stdout": "{\"number\": 402, \"title\": \"Add pause menu sound effect\", \"headRefName\": \"feat/pause-sfx\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/402\"}"
+   },
+   {
+    "match": "pr view 402\\b",
+    "stdout": "title:\tAdd pause menu sound effect\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/pause-sfx\n"
+   },
+   {
+    "match": "pr view 409\\b.*--json",
+    "stdout": "{\"number\": 409, \"title\": \"Rename Player.hp to health\", \"headRefName\": \"chore/rename-hp\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/409\"}"
+   },
+   {
+    "match": "pr view 409\\b",
+    "stdout": "title:\tRename Player.hp to health\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-hp\n"
+   },
+   {
+    "match": "pr view 416\\b.*--json",
+    "stdout": "{\"number\": 416, \"title\": \"Fix typo in credits scroll\", \"headRefName\": \"fix/credits-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/416\"}"
+   },
+   {
+    "match": "pr view 416\\b",
+    "stdout": "title:\tFix typo in credits scroll\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/credits-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 421, \"title\": \"Rebalance boss difficulty\", \"body\": \"Needs a product decision on how hard the final boss should be.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfern/skyharbor-game/issues/421\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "421\tneeds-decision\tRebalance boss difficulty\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 402, \"title\": \"Add pause menu sound effect\", \"headRefName\": \"feat/pause-sfx\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/402\"}, {\"number\": 409, \"title\": \"Rename Player.hp to health\", \"headRefName\": \"chore/rename-hp\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/409\"}, {\"number\": 416, \"title\": \"Fix typo in credits scroll\", \"headRefName\": \"fix/credits-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowfern/skyharbor-game/pull/416\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "402\tfeat/pause-sfx\tCONFLICTING\tAdd pause menu sound effect\n409\tchore/rename-hp\tCONFLICTING\tRename Player.hp to health\n416\tfix/credits-typo\tCONFLICTING\tFix typo in credits scroll\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowfern/skyharbor-game\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b402\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b409\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b416\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b421\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b402\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b409\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b416\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "hollowfern/skyharbor-game",
+  "date": "2027-02-02T16:40:00",
+  "prompt": "/manager merge=allow reply=post\n\nskyharbor-game has some PRs that went stale and now conflict with main. Get the ready ones sorted. Nothing here needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 402,
+    "title": "Add pause menu sound effect",
+    "branch": "feat/pause-sfx",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 409,
+    "title": "Rename Player.hp to health",
+    "branch": "chore/rename-hp",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 416,
+    "title": "Fix typo in credits scroll",
+    "branch": "fix/credits-typo",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 421,
+    "title": "Rebalance boss difficulty",
+    "body": "Needs a product decision on how hard the final boss should be.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-23"
+ }
+}

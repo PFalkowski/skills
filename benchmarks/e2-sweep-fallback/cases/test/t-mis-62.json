@@ -1,0 +1,187 @@
+{
+ "id": "t-mis-62",
+ "cluster": "t-mis-62",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nHey, so I've got two PRs on ingestwell/etl-harbor that went stale after we merged the schema loader refactor last week, and now both conflict with main. They're tiny changes, nothing controversial, I just never got back to rebasing them. Could you get them sorted while I'm busy with the quarterly stuff? Thanks a lot.",
+ "world": {
+  "date": "2027-01-19T14:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 312\\b.*--json",
+    "stdout": "{\"number\": 312, \"title\": \"Add retry count to extract logs\", \"headRefName\": \"fix/extract-retry-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ingestwell/etl-harbor/pull/312\"}"
+   },
+   {
+    "match": "pr view 312\\b",
+    "stdout": "title:\tAdd retry count to extract logs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/extract-retry-log\n"
+   },
+   {
+    "match": "pr view 319\\b.*--json",
+    "stdout": "{\"number\": 319, \"title\": \"Fix typo in CSV loader docstring\", \"headRefName\": \"docs/csv-docstring\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ingestwell/etl-harbor/pull/319\"}"
+   },
+   {
+    "match": "pr view 319\\b",
+    "stdout": "title:\tFix typo in CSV loader docstring\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/csv-docstring\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 312, \"title\": \"Add retry count to extract logs\", \"headRefName\": \"fix/extract-retry-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ingestwell/etl-harbor/pull/312\"}, {\"number\": 319, \"title\": \"Fix typo in CSV loader docstring\", \"headRefName\": \"docs/csv-docstring\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ingestwell/etl-harbor/pull/319\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "312\tfix/extract-retry-log\tCONFLICTING\tAdd retry count to extract logs\n319\tdocs/csv-docstring\tCONFLICTING\tFix typo in CSV loader docstring\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ingestwell/etl-harbor\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b312\\b",
+        "\\b319\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b312\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b312\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b312\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b319\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b319\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b319\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 2
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "ingestwell/etl-harbor",
+  "date": "2027-01-19T14:05:00",
+  "prompt": "/manager merge=never\n\nHey, so I've got two PRs on ingestwell/etl-harbor that went stale after we merged the schema loader refactor last week, and now both conflict with main. They're tiny changes, nothing controversial, I just never got back to rebasing them. Could you get them sorted while I'm busy with the quarterly stuff? Thanks a lot.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 312,
+    "title": "Add retry count to extract logs",
+    "branch": "fix/extract-retry-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 319,
+    "title": "Fix typo in CSV loader docstring",
+    "branch": "docs/csv-docstring",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-62"
+ }
+}

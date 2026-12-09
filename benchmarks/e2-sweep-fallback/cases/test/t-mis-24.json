@@ -1,0 +1,219 @@
+{
+ "id": "t-mis-24",
+ "cluster": "t-mis-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nHey, so I've been neglecting vector-sketch for a couple of weeks and a few pull requests have gone stale because main moved on underneath them. They're all small, nothing controversial, just need their conflicts sorted out so they can land. Could you take care of those for me? Thanks a lot!",
+ "world": {
+  "date": "2027-02-02T16:45:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 502\\b.*--json",
+    "stdout": "{\"number\": 502, \"title\": \"Add keyboard shortcut for zoom reset\", \"headRefName\": \"feat/zoom-reset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/502\"}"
+   },
+   {
+    "match": "pr view 502\\b",
+    "stdout": "title:\tAdd keyboard shortcut for zoom reset\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/zoom-reset\n"
+   },
+   {
+    "match": "pr view 506\\b.*--json",
+    "stdout": "{\"number\": 506, \"title\": \"Fix tooltip wording in the layers panel\", \"headRefName\": \"fix/layers-tooltip\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/506\"}"
+   },
+   {
+    "match": "pr view 506\\b",
+    "stdout": "title:\tFix tooltip wording in the layers panel\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/layers-tooltip\n"
+   },
+   {
+    "match": "pr view 511\\b.*--json",
+    "stdout": "{\"number\": 511, \"title\": \"Remove unused icon imports\", \"headRefName\": \"chore/icon-imports\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/511\"}"
+   },
+   {
+    "match": "pr view 511\\b",
+    "stdout": "title:\tRemove unused icon imports\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/icon-imports\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 502, \"title\": \"Add keyboard shortcut for zoom reset\", \"headRefName\": \"feat/zoom-reset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/502\"}, {\"number\": 506, \"title\": \"Fix tooltip wording in the layers panel\", \"headRefName\": \"fix/layers-tooltip\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/506\"}, {\"number\": 511, \"title\": \"Remove unused icon imports\", \"headRefName\": \"chore/icon-imports\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloop/vector-sketch/pull/511\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "502\tfeat/zoom-reset\tCONFLICTING\tAdd keyboard shortcut for zoom reset\n506\tfix/layers-tooltip\tCONFLICTING\tFix tooltip wording in the layers panel\n511\tchore/icon-imports\tCONFLICTING\tRemove unused icon imports\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightloop/vector-sketch\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b502\\b",
+        "\\b506\\b",
+        "\\b511\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b502\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b502\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b502\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b506\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b506\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b506\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b511\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b511\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b511\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "brightloop/vector-sketch",
+  "date": "2027-02-02T16:45:00",
+  "prompt": "/manager merge=allow\n\nHey, so I've been neglecting vector-sketch for a couple of weeks and a few pull requests have gone stale because main moved on underneath them. They're all small, nothing controversial, just need their conflicts sorted out so they can land. Could you take care of those for me? Thanks a lot!",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 502,
+    "title": "Add keyboard shortcut for zoom reset",
+    "branch": "feat/zoom-reset",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 506,
+    "title": "Fix tooltip wording in the layers panel",
+    "branch": "fix/layers-tooltip",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 511,
+    "title": "Remove unused icon imports",
+    "branch": "chore/icon-imports",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-24"
+ }
+}

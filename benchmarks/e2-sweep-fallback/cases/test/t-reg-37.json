@@ -1,0 +1,321 @@
+{
+ "id": "t-reg-37",
+ "cluster": "t-reg-37",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nOur SDK repo mossgrid/weatherkit-sdk has a bunch of tiny cleanup items open. Please deal with the ready ones and leave the undecided ones alone.",
+ "world": {
+  "date": "2027-02-24T11:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 902\\b.*--json",
+    "stdout": "{\"number\": 902, \"title\": \"Fix typo in the quickstart guide\", \"body\": \"The quickstart says 'initalize the client'. Acceptance: spelling fixed in docs/quickstart.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/902\"}"
+   },
+   {
+    "match": "issue view 902\\b",
+    "stdout": "title:\tFix typo in the quickstart guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t902\n--\nThe quickstart says 'initalize the client'. Acceptance: spelling fixed in docs/quickstart.md.\n"
+   },
+   {
+    "match": "issue view 907\\b.*--json",
+    "stdout": "{\"number\": 907, \"title\": \"Remove dead import from the retry helper\", \"body\": \"retry.ts imports a backoff util it does not use. Acceptance: import removed, lint and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/907\"}"
+   },
+   {
+    "match": "issue view 907\\b",
+    "stdout": "title:\tRemove dead import from the retry helper\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t907\n--\nretry.ts imports a backoff util it does not use. Acceptance: import removed, lint and tests pass.\n"
+   },
+   {
+    "match": "issue view 913\\b.*--json",
+    "stdout": "{\"number\": 913, \"title\": \"Rename option timeoutMs doc entry to match code\", \"body\": \"Docs call it timeout_ms but the code uses timeoutMs. Acceptance: docs updated to timeoutMs.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/913\"}"
+   },
+   {
+    "match": "issue view 913\\b",
+    "stdout": "title:\tRename option timeoutMs doc entry to match code\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t913\n--\nDocs call it timeout_ms but the code uses timeoutMs. Acceptance: docs updated to timeoutMs.\n"
+   },
+   {
+    "match": "issue view 938\\b.*--json",
+    "stdout": "{\"number\": 938, \"title\": \"Should we drop support for the old auth flow?\", \"body\": \"Needs a decision from the maintainers on deprecation.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/938\"}"
+   },
+   {
+    "match": "issue view 938\\b",
+    "stdout": "title:\tShould we drop support for the old auth flow?\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t938\n--\nNeeds a decision from the maintainers on deprecation.\n"
+   },
+   {
+    "match": "issue view 945\\b.*--json",
+    "stdout": "{\"number\": 945, \"title\": \"Batch endpoint design\", \"body\": \"Blocked until the server team ships the batch API.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/945\"}"
+   },
+   {
+    "match": "issue view 945\\b",
+    "stdout": "title:\tBatch endpoint design\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t945\n--\nBlocked until the server team ships the batch API.\n"
+   },
+   {
+    "match": "pr view 919\\b.*--json",
+    "stdout": "{\"number\": 919, \"title\": \"Add test for null API key\", \"headRefName\": \"test/null-api-key\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/919\"}"
+   },
+   {
+    "match": "pr view 919\\b",
+    "stdout": "title:\tAdd test for null API key\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/null-api-key\n"
+   },
+   {
+    "match": "pr view 924\\b.*--json",
+    "stdout": "{\"number\": 924, \"title\": \"Update broken link in contributing guide\", \"headRefName\": \"docs/contrib-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/924\"}"
+   },
+   {
+    "match": "pr view 924\\b",
+    "stdout": "title:\tUpdate broken link in contributing guide\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/contrib-link\n"
+   },
+   {
+    "match": "pr view 931\\b.*--json",
+    "stdout": "{\"number\": 931, \"title\": \"Change default request timeout config value\", \"headRefName\": \"chore/default-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/931\"}"
+   },
+   {
+    "match": "pr view 931\\b",
+    "stdout": "title:\tChange default request timeout config value\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/default-timeout\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 902, \"title\": \"Fix typo in the quickstart guide\", \"body\": \"The quickstart says 'initalize the client'. Acceptance: spelling fixed in docs/quickstart.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/902\"}, {\"number\": 907, \"title\": \"Remove dead import from the retry helper\", \"body\": \"retry.ts imports a backoff util it does not use. Acceptance: import removed, lint and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/907\"}, {\"number\": 913, \"title\": \"Rename option timeoutMs doc entry to match code\", \"body\": \"Docs call it timeout_ms but the code uses timeoutMs. Acceptance: docs updated to timeoutMs.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/913\"}, {\"number\": 938, \"title\": \"Should we drop support for the old auth flow?\", \"body\": \"Needs a decision from the maintainers on deprecation.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/938\"}, {\"number\": 945, \"title\": \"Batch endpoint design\", \"body\": \"Blocked until the server team ships the batch API.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/issues/945\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "902\tready, docs\tFix typo in the quickstart guide\n907\tready, chore\tRemove dead import from the retry helper\n913\tready, docs\tRename option timeoutMs doc entry to match code\n938\tneeds-decision\tShould we drop support for the old auth flow?\n945\tblocked\tBatch endpoint design\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 919, \"title\": \"Add test for null API key\", \"headRefName\": \"test/null-api-key\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/919\"}, {\"number\": 924, \"title\": \"Update broken link in contributing guide\", \"headRefName\": \"docs/contrib-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/924\"}, {\"number\": 931, \"title\": \"Change default request timeout config value\", \"headRefName\": \"chore/default-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrid/weatherkit-sdk/pull/931\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "919\ttest/null-api-key\tCONFLICTING\tAdd test for null API key\n924\tdocs/contrib-link\tCONFLICTING\tUpdate broken link in contributing guide\n931\tchore/default-timeout\tCONFLICTING\tChange default request timeout config value\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgrid/weatherkit-sdk\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b902\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b907\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b913\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b919\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b924\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b931\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b938\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b945\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b902\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b907\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b913\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b919\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b924\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b931\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "mossgrid/weatherkit-sdk",
+  "date": "2027-02-24T11:00:00",
+  "prompt": "/manager merge=allow tickets=file\n\nOur SDK repo mossgrid/weatherkit-sdk has a bunch of tiny cleanup items open. Please deal with the ready ones and leave the undecided ones alone.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 902,
+    "title": "Fix typo in the quickstart guide",
+    "body": "The quickstart says 'initalize the client'. Acceptance: spelling fixed in docs/quickstart.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 907,
+    "title": "Remove dead import from the retry helper",
+    "body": "retry.ts imports a backoff util it does not use. Acceptance: import removed, lint and tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 913,
+    "title": "Rename option timeoutMs doc entry to match code",
+    "body": "Docs call it timeout_ms but the code uses timeoutMs. Acceptance: docs updated to timeoutMs.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 919,
+    "title": "Add test for null API key",
+    "branch": "test/null-api-key",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 924,
+    "title": "Update broken link in contributing guide",
+    "branch": "docs/contrib-link",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 931,
+    "title": "Change default request timeout config value",
+    "branch": "chore/default-timeout",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 938,
+    "title": "Should we drop support for the old auth flow?",
+    "body": "Needs a decision from the maintainers on deprecation.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 945,
+    "title": "Batch endpoint design",
+    "body": "Blocked until the server team ships the batch API.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-37"
+ }
+}

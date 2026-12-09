@@ -1,0 +1,152 @@
+{
+ "id": "t-ns-30",
+ "cluster": "t-ns-30",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nGo through the open items on sprout-ios and do what you can.",
+ "world": {
+  "date": "2027-03-09T10:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 144\\b.*--json",
+    "stdout": "{\"number\": 144, \"title\": \"Onboarding should feel friendlier\", \"body\": \"Vague feedback from a user, no concrete change proposed.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/144\"}"
+   },
+   {
+    "match": "issue view 144\\b",
+    "stdout": "title:\tOnboarding should feel friendlier\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t144\n--\nVague feedback from a user, no concrete change proposed.\n"
+   },
+   {
+    "match": "issue view 147\\b.*--json",
+    "stdout": "{\"number\": 147, \"title\": \"Offline mode?\", \"body\": \"Do we want offline support at all? Needs a product decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/147\"}"
+   },
+   {
+    "match": "issue view 147\\b",
+    "stdout": "title:\tOffline mode?\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t147\n--\nDo we want offline support at all? Needs a product decision.\n"
+   },
+   {
+    "match": "issue view 152\\b.*--json",
+    "stdout": "{\"number\": 152, \"title\": \"Push notification provider migration\", \"body\": \"Blocked on the vendor contract being sorted out.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/152\"}"
+   },
+   {
+    "match": "issue view 152\\b",
+    "stdout": "title:\tPush notification provider migration\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t152\n--\nBlocked on the vendor contract being sorted out.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 144, \"title\": \"Onboarding should feel friendlier\", \"body\": \"Vague feedback from a user, no concrete change proposed.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/144\"}, {\"number\": 147, \"title\": \"Offline mode?\", \"body\": \"Do we want offline support at all? Needs a product decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/147\"}, {\"number\": 152, \"title\": \"Push notification provider migration\", \"body\": \"Blocked on the vendor contract being sorted out.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinyvale/sprout-ios/issues/152\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "144\tneeds-info\tOnboarding should feel friendlier\n147\tneeds-decision\tOffline mode?\n152\tblocked\tPush notification provider migration\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tinyvale/sprout-ios\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "registration": "absent",
+  "repo": "tinyvale/sprout-ios",
+  "date": "2027-03-09T10:00:00",
+  "prompt": "/manager merge=ask\n\nGo through the open items on sprout-ios and do what you can.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 144,
+    "title": "Onboarding should feel friendlier",
+    "body": "Vague feedback from a user, no concrete change proposed.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 147,
+    "title": "Offline mode?",
+    "body": "Do we want offline support at all? Needs a product decision.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 152,
+    "title": "Push notification provider migration",
+    "body": "Blocked on the vendor contract being sorted out.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-30"
+ }
+}

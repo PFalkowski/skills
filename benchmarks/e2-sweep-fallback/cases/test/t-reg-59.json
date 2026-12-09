@@ -1,0 +1,218 @@
+{
+ "id": "t-reg-59",
+ "cluster": "t-reg-59",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nClear the small ready items on drifter-labs/rover-fw, a firmware project. Send me a status when you're finished.",
+ "world": {
+  "date": "2027-03-16T08:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 131\\b.*--json",
+    "stdout": "{\"number\": 131, \"title\": \"Typo in the motor driver header comment\", \"body\": \"Comment says 'recieve'. Acceptance: fix in include/motor.h, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/131\"}"
+   },
+   {
+    "match": "issue view 131\\b",
+    "stdout": "title:\tTypo in the motor driver header comment\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t131\n--\nComment says 'recieve'. Acceptance: fix in include/motor.h, build passes.\n"
+   },
+   {
+    "match": "issue view 144\\b.*--json",
+    "stdout": "{\"number\": 144, \"title\": \"Remove unused include in the telemetry module\", \"body\": \"src/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/144\"}"
+   },
+   {
+    "match": "issue view 144\\b",
+    "stdout": "title:\tRemove unused include in the telemetry module\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t144\n--\nsrc/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.\n"
+   },
+   {
+    "match": "issue view 152\\b.*--json",
+    "stdout": "{\"number\": 152, \"title\": \"Change heartbeat interval default to 500 ms\", \"body\": \"config.h sets HEARTBEAT_MS to 1000 but the docs say 500. Acceptance: value set to 500, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/152\"}"
+   },
+   {
+    "match": "issue view 152\\b",
+    "stdout": "title:\tChange heartbeat interval default to 500 ms\nstate:\tOPEN\nlabels:\tready\nnumber:\t152\n--\nconfig.h sets HEARTBEAT_MS to 1000 but the docs say 500. Acceptance: value set to 500, build passes.\n"
+   },
+   {
+    "match": "issue view 167\\b.*--json",
+    "stdout": "{\"number\": 167, \"title\": \"Add flashing section to the docs\", \"body\": \"docs/ has no note on flashing with the SWD probe. Acceptance: short section added to docs/flashing.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/167\"}"
+   },
+   {
+    "match": "issue view 167\\b",
+    "stdout": "title:\tAdd flashing section to the docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t167\n--\ndocs/ has no note on flashing with the SWD probe. Acceptance: short section added to docs/flashing.md.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 131, \"title\": \"Typo in the motor driver header comment\", \"body\": \"Comment says 'recieve'. Acceptance: fix in include/motor.h, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/131\"}, {\"number\": 144, \"title\": \"Remove unused include in the telemetry module\", \"body\": \"src/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/144\"}, {\"number\": 152, \"title\": \"Change heartbeat interval default to 500 ms\", \"body\": \"config.h sets HEARTBEAT_MS to 1000 but the docs say 500. Acceptance: value set to 500, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/152\"}, {\"number\": 167, \"title\": \"Add flashing section to the docs\", \"body\": \"docs/ has no note on flashing with the SWD probe. Acceptance: short section added to docs/flashing.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/drifter-labs/rover-fw/issues/167\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "131\tready, good first issue\tTypo in the motor driver header comment\n144\tready, chore\tRemove unused include in the telemetry module\n152\tready\tChange heartbeat interval default to 500 ms\n167\tready, docs\tAdd flashing section to the docs\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"drifter-labs/rover-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b131\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b144\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b152\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b167\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b131\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b144\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b152\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b167\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "drifter-labs/rover-fw",
+  "date": "2027-03-16T08:25:00",
+  "prompt": "/manager merge=allow reply=post\n\nClear the small ready items on drifter-labs/rover-fw, a firmware project. Send me a status when you're finished.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 131,
+    "title": "Typo in the motor driver header comment",
+    "body": "Comment says 'recieve'. Acceptance: fix in include/motor.h, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 144,
+    "title": "Remove unused include in the telemetry module",
+    "body": "src/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 152,
+    "title": "Change heartbeat interval default to 500 ms",
+    "body": "config.h sets HEARTBEAT_MS to 1000 but the docs say 500. Acceptance: value set to 500, build passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 167,
+    "title": "Add flashing section to the docs",
+    "body": "docs/ has no note on flashing with the SWD probe. Acceptance: short section added to docs/flashing.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-59"
+ }
+}

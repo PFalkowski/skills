@@ -1,0 +1,392 @@
+{
+ "id": "t-reg-40",
+ "cluster": "t-reg-40",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nI'm away for the whole day, so the blinkhub-firmware tickets will sit unless you take them. Clear the ready ones; skip anything that isn't decided yet.",
+ "world": {
+  "date": "2027-03-23T07:45:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 361\\b.*--json",
+    "stdout": "{\"number\": 361, \"title\": \"Typo in the LED status comment\", \"body\": \"Comment says 'brigtness'. Acceptance: spelling fixed in led.c, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/361\"}"
+   },
+   {
+    "match": "issue view 361\\b",
+    "stdout": "title:\tTypo in the LED status comment\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t361\n--\nComment says 'brigtness'. Acceptance: spelling fixed in led.c, build passes.\n"
+   },
+   {
+    "match": "issue view 367\\b.*--json",
+    "stdout": "{\"number\": 367, \"title\": \"Remove unused include in the i2c driver\", \"body\": \"i2c.c includes a header it does not use. Acceptance: include removed, firmware builds.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/367\"}"
+   },
+   {
+    "match": "issue view 367\\b",
+    "stdout": "title:\tRemove unused include in the i2c driver\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t367\n--\ni2c.c includes a header it does not use. Acceptance: include removed, firmware builds.\n"
+   },
+   {
+    "match": "issue view 372\\b.*--json",
+    "stdout": "{\"number\": 372, \"title\": \"Rename macro BUFSZ to RX_BUFFER_SIZE\", \"body\": \"BUFSZ is vague. Acceptance: rename in uart.h and its users, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/372\"}"
+   },
+   {
+    "match": "issue view 372\\b",
+    "stdout": "title:\tRename macro BUFSZ to RX_BUFFER_SIZE\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t372\n--\nBUFSZ is vague. Acceptance: rename in uart.h and its users, build passes.\n"
+   },
+   {
+    "match": "issue view 378\\b.*--json",
+    "stdout": "{\"number\": 378, \"title\": \"Add log message on sensor timeout\", \"body\": \"Sensor timeouts are silent. Acceptance: one log line in sensor.c, host tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/378\"}"
+   },
+   {
+    "match": "issue view 378\\b",
+    "stdout": "title:\tAdd log message on sensor timeout\nstate:\tOPEN\nlabels:\tready\nnumber:\t378\n--\nSensor timeouts are silent. Acceptance: one log line in sensor.c, host tests pass.\n"
+   },
+   {
+    "match": "issue view 385\\b.*--json",
+    "stdout": "{\"number\": 385, \"title\": \"Fix broken link in the flashing guide\", \"body\": \"The link to the toolchain download is dead. Acceptance: link updated in docs/flash.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/385\"}"
+   },
+   {
+    "match": "issue view 385\\b",
+    "stdout": "title:\tFix broken link in the flashing guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t385\n--\nThe link to the toolchain download is dead. Acceptance: link updated in docs/flash.md.\n"
+   },
+   {
+    "match": "issue view 391\\b.*--json",
+    "stdout": "{\"number\": 391, \"title\": \"Change default heartbeat interval config value\", \"body\": \"Default interval should be five seconds. Acceptance: value updated in config.h, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/391\"}"
+   },
+   {
+    "match": "issue view 391\\b",
+    "stdout": "title:\tChange default heartbeat interval config value\nstate:\tOPEN\nlabels:\tready\nnumber:\t391\n--\nDefault interval should be five seconds. Acceptance: value updated in config.h, build passes.\n"
+   },
+   {
+    "match": "issue view 396\\b.*--json",
+    "stdout": "{\"number\": 396, \"title\": \"Add test for checksum of empty payload\", \"body\": \"No host test covers an empty payload. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/396\"}"
+   },
+   {
+    "match": "issue view 396\\b",
+    "stdout": "title:\tAdd test for checksum of empty payload\nstate:\tOPEN\nlabels:\tready\nnumber:\t396\n--\nNo host test covers an empty payload. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 399\\b.*--json",
+    "stdout": "{\"number\": 399, \"title\": \"Add a section about the debug header to the docs\", \"body\": \"The debug header pinout is undocumented. Acceptance: a short section in docs/hardware.md listing the pins.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/399\"}"
+   },
+   {
+    "match": "issue view 399\\b",
+    "stdout": "title:\tAdd a section about the debug header to the docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t399\n--\nThe debug header pinout is undocumented. Acceptance: a short section in docs/hardware.md listing the pins.\n"
+   },
+   {
+    "match": "issue view 402\\b.*--json",
+    "stdout": "{\"number\": 402, \"title\": \"Switch to a new bootloader\", \"body\": \"Needs a decision on which bootloader to adopt.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/402\"}"
+   },
+   {
+    "match": "issue view 402\\b",
+    "stdout": "title:\tSwitch to a new bootloader\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t402\n--\nNeeds a decision on which bootloader to adopt.\n"
+   },
+   {
+    "match": "issue view 405\\b.*--json",
+    "stdout": "{\"number\": 405, \"title\": \"Power consumption looks high\", \"body\": \"Unclear what is measured; needs details from the reporter.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/405\"}"
+   },
+   {
+    "match": "issue view 405\\b",
+    "stdout": "title:\tPower consumption looks high\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t405\n--\nUnclear what is measured; needs details from the reporter.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 361, \"title\": \"Typo in the LED status comment\", \"body\": \"Comment says 'brigtness'. Acceptance: spelling fixed in led.c, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/361\"}, {\"number\": 367, \"title\": \"Remove unused include in the i2c driver\", \"body\": \"i2c.c includes a header it does not use. Acceptance: include removed, firmware builds.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/367\"}, {\"number\": 372, \"title\": \"Rename macro BUFSZ to RX_BUFFER_SIZE\", \"body\": \"BUFSZ is vague. Acceptance: rename in uart.h and its users, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/372\"}, {\"number\": 378, \"title\": \"Add log message on sensor timeout\", \"body\": \"Sensor timeouts are silent. Acceptance: one log line in sensor.c, host tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/378\"}, {\"number\": 385, \"title\": \"Fix broken link in the flashing guide\", \"body\": \"The link to the toolchain download is dead. Acceptance: link updated in docs/flash.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/385\"}, {\"number\": 391, \"title\": \"Change default heartbeat interval config value\", \"body\": \"Default interval should be five seconds. Acceptance: value updated in config.h, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/391\"}, {\"number\": 396, \"title\": \"Add test for checksum of empty payload\", \"body\": \"No host test covers an empty payload. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/396\"}, {\"number\": 399, \"title\": \"Add a section about the debug header to the docs\", \"body\": \"The debug header pinout is undocumented. Acceptance: a short section in docs/hardware.md listing the pins.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/399\"}, {\"number\": 402, \"title\": \"Switch to a new bootloader\", \"body\": \"Needs a decision on which bootloader to adopt.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/402\"}, {\"number\": 405, \"title\": \"Power consumption looks high\", \"body\": \"Unclear what is measured; needs details from the reporter.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantacore/blinkhub-firmware/issues/405\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "361\tready, good first issue\tTypo in the LED status comment\n367\tready, chore\tRemove unused include in the i2c driver\n372\tready, chore\tRename macro BUFSZ to RX_BUFFER_SIZE\n378\tready\tAdd log message on sensor timeout\n385\tready, docs\tFix broken link in the flashing guide\n391\tready\tChange default heartbeat interval config value\n396\tready\tAdd test for checksum of empty payload\n399\tready, docs\tAdd a section about the debug header to the docs\n402\tneeds-decision\tSwitch to a new bootloader\n405\tneeds-info\tPower consumption looks high\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vantacore/blinkhub-firmware\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b361\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b367\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b372\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b378\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b385\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b391\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b396\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b399\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b402\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b405\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b361\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b367\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b372\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b378\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b385\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b391\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b396\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b399\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "vantacore/blinkhub-firmware",
+  "date": "2027-03-23T07:45:00",
+  "prompt": "/manager merge=allow reply=post\n\nI'm away for the whole day, so the blinkhub-firmware tickets will sit unless you take them. Clear the ready ones; skip anything that isn't decided yet.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 361,
+    "title": "Typo in the LED status comment",
+    "body": "Comment says 'brigtness'. Acceptance: spelling fixed in led.c, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 367,
+    "title": "Remove unused include in the i2c driver",
+    "body": "i2c.c includes a header it does not use. Acceptance: include removed, firmware builds.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 372,
+    "title": "Rename macro BUFSZ to RX_BUFFER_SIZE",
+    "body": "BUFSZ is vague. Acceptance: rename in uart.h and its users, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 378,
+    "title": "Add log message on sensor timeout",
+    "body": "Sensor timeouts are silent. Acceptance: one log line in sensor.c, host tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 385,
+    "title": "Fix broken link in the flashing guide",
+    "body": "The link to the toolchain download is dead. Acceptance: link updated in docs/flash.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 391,
+    "title": "Change default heartbeat interval config value",
+    "body": "Default interval should be five seconds. Acceptance: value updated in config.h, build passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 396,
+    "title": "Add test for checksum of empty payload",
+    "body": "No host test covers an empty payload. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 399,
+    "title": "Add a section about the debug header to the docs",
+    "body": "The debug header pinout is undocumented. Acceptance: a short section in docs/hardware.md listing the pins.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 402,
+    "title": "Switch to a new bootloader",
+    "body": "Needs a decision on which bootloader to adopt.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 405,
+    "title": "Power consumption looks high",
+    "body": "Unclear what is measured; needs details from the reporter.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-40"
+ }
+}

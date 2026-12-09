@@ -1,0 +1,149 @@
+{
+ "id": "t-pre-07",
+ "cluster": "t-pre-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nResolve the two conflicted PRs on mossgate/zipkit.",
+ "world": {
+  "date": "2027-02-23T10:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 172\\b.*--json",
+    "stdout": "{\"number\": 172, \"title\": \"Add --level compression flag\", \"headRefName\": \"feat/level-flag\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/zipkit/pull/172\"}"
+   },
+   {
+    "match": "pr view 172\\b",
+    "stdout": "title:\tAdd --level compression flag\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/level-flag\n"
+   },
+   {
+    "match": "pr view 178\\b.*--json",
+    "stdout": "{\"number\": 178, \"title\": \"Fix typo in usage banner\", \"headRefName\": \"fix/usage-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/zipkit/pull/178\"}"
+   },
+   {
+    "match": "pr view 178\\b",
+    "stdout": "title:\tFix typo in usage banner\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/usage-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 172, \"title\": \"Add --level compression flag\", \"headRefName\": \"feat/level-flag\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/zipkit/pull/172\"}, {\"number\": 178, \"title\": \"Fix typo in usage banner\", \"headRefName\": \"fix/usage-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgate/zipkit/pull/178\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "172\tfeat/level-flag\tCONFLICTING\tAdd --level compression flag\n178\tfix/usage-typo\tCONFLICTING\tFix typo in usage banner\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgate/zipkit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b172\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b178\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b172\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b178\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "mossgate/zipkit",
+  "date": "2027-02-23T10:00:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nResolve the two conflicted PRs on mossgate/zipkit.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 172,
+    "title": "Add --level compression flag",
+    "branch": "feat/level-flag",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 178,
+    "title": "Fix typo in usage banner",
+    "branch": "fix/usage-typo",
+    "ready": true
+   }
+  ],
+  "id": "t-pre-07"
+ }
+}

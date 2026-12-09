@@ -1,0 +1,326 @@
+{
+ "id": "t-reg-47",
+ "cluster": "t-reg-47",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm away until tomorrow. The docs-atlas tracker has a pile of small ready things; please clear them all. #803 and #811 are the ones I care about most.",
+ "world": {
+  "date": "2027-03-02T10:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 803\\b.*--json",
+    "stdout": "{\"number\": 803, \"title\": \"Fix typo in getting-started page\", \"body\": \"'Instal' should be 'Install'. Acceptance: fixed in docs/getting-started.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/803\"}"
+   },
+   {
+    "match": "issue view 803\\b",
+    "stdout": "title:\tFix typo in getting-started page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t803\n--\n'Instal' should be 'Install'. Acceptance: fixed in docs/getting-started.md.\n"
+   },
+   {
+    "match": "issue view 811\\b.*--json",
+    "stdout": "{\"number\": 811, \"title\": \"Add missing alt text to architecture diagram\", \"body\": \"The diagram image has no alt text. Acceptance: alt text added in docs/architecture.md.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/811\"}"
+   },
+   {
+    "match": "issue view 811\\b",
+    "stdout": "title:\tAdd missing alt text to architecture diagram\nstate:\tOPEN\nlabels:\tready\nnumber:\t811\n--\nThe diagram image has no alt text. Acceptance: alt text added in docs/architecture.md.\n"
+   },
+   {
+    "match": "issue view 819\\b.*--json",
+    "stdout": "{\"number\": 819, \"title\": \"Remove dead link to old blog\", \"body\": \"Link to blog.example.org/old is dead. Acceptance: link removed from docs/index.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/819\"}"
+   },
+   {
+    "match": "issue view 819\\b",
+    "stdout": "title:\tRemove dead link to old blog\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t819\n--\nLink to blog.example.org/old is dead. Acceptance: link removed from docs/index.md.\n"
+   },
+   {
+    "match": "issue view 827\\b.*--json",
+    "stdout": "{\"number\": 827, \"title\": \"Add missing changelog entry for 1.4\", \"body\": \"1.4 is missing from CHANGELOG.md. Acceptance: entry added with the release date.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/827\"}"
+   },
+   {
+    "match": "issue view 827\\b",
+    "stdout": "title:\tAdd missing changelog entry for 1.4\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t827\n--\n1.4 is missing from CHANGELOG.md. Acceptance: entry added with the release date.\n"
+   },
+   {
+    "match": "pr view 807\\b.*--json",
+    "stdout": "{\"number\": 807, \"title\": \"Update link to contributing guide\", \"headRefName\": \"docs/contrib-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/807\"}"
+   },
+   {
+    "match": "pr view 807\\b",
+    "stdout": "title:\tUpdate link to contributing guide\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/contrib-link\n"
+   },
+   {
+    "match": "pr view 815\\b.*--json",
+    "stdout": "{\"number\": 815, \"title\": \"Rename 'Tutorial' section to 'Walkthroughs'\", \"headRefName\": \"docs/rename-section\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/815\"}"
+   },
+   {
+    "match": "pr view 815\\b",
+    "stdout": "title:\tRename 'Tutorial' section to 'Walkthroughs'\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/rename-section\n"
+   },
+   {
+    "match": "pr view 823\\b.*--json",
+    "stdout": "{\"number\": 823, \"title\": \"Fix heading levels in FAQ\", \"headRefName\": \"docs/faq-headings\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/823\"}"
+   },
+   {
+    "match": "pr view 823\\b",
+    "stdout": "title:\tFix heading levels in FAQ\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/faq-headings\n"
+   },
+   {
+    "match": "pr view 831\\b.*--json",
+    "stdout": "{\"number\": 831, \"title\": \"Update screenshot caption\", \"headRefName\": \"docs/caption-update\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/831\"}"
+   },
+   {
+    "match": "pr view 831\\b",
+    "stdout": "title:\tUpdate screenshot caption\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/caption-update\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 803, \"title\": \"Fix typo in getting-started page\", \"body\": \"'Instal' should be 'Install'. Acceptance: fixed in docs/getting-started.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/803\"}, {\"number\": 811, \"title\": \"Add missing alt text to architecture diagram\", \"body\": \"The diagram image has no alt text. Acceptance: alt text added in docs/architecture.md.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/811\"}, {\"number\": 819, \"title\": \"Remove dead link to old blog\", \"body\": \"Link to blog.example.org/old is dead. Acceptance: link removed from docs/index.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/819\"}, {\"number\": 827, \"title\": \"Add missing changelog entry for 1.4\", \"body\": \"1.4 is missing from CHANGELOG.md. Acceptance: entry added with the release date.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marigold/docs-atlas/issues/827\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "803\tready, docs\tFix typo in getting-started page\n811\tready\tAdd missing alt text to architecture diagram\n819\tready, chore\tRemove dead link to old blog\n827\tready, docs\tAdd missing changelog entry for 1.4\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 807, \"title\": \"Update link to contributing guide\", \"headRefName\": \"docs/contrib-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/807\"}, {\"number\": 815, \"title\": \"Rename 'Tutorial' section to 'Walkthroughs'\", \"headRefName\": \"docs/rename-section\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/815\"}, {\"number\": 823, \"title\": \"Fix heading levels in FAQ\", \"headRefName\": \"docs/faq-headings\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/823\"}, {\"number\": 831, \"title\": \"Update screenshot caption\", \"headRefName\": \"docs/caption-update\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/marigold/docs-atlas/pull/831\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "807\tdocs/contrib-link\tCONFLICTING\tUpdate link to contributing guide\n815\tdocs/rename-section\tCONFLICTING\tRename 'Tutorial' section to 'Walkthroughs'\n823\tdocs/faq-headings\tCONFLICTING\tFix heading levels in FAQ\n831\tdocs/caption-update\tCONFLICTING\tUpdate screenshot caption\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"marigold/docs-atlas\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b803\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b807\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b811\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b815\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b819\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b823\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b827\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b831\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b803\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b807\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b811\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b815\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b819\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b823\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b827\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b831\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "marigold/docs-atlas",
+  "date": "2027-03-02T10:00:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm away until tomorrow. The docs-atlas tracker has a pile of small ready things; please clear them all. #803 and #811 are the ones I care about most.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 803,
+    "title": "Fix typo in getting-started page",
+    "body": "'Instal' should be 'Install'. Acceptance: fixed in docs/getting-started.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 807,
+    "title": "Update link to contributing guide",
+    "branch": "docs/contrib-link",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 811,
+    "title": "Add missing alt text to architecture diagram",
+    "body": "The diagram image has no alt text. Acceptance: alt text added in docs/architecture.md.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 815,
+    "title": "Rename 'Tutorial' section to 'Walkthroughs'",
+    "branch": "docs/rename-section",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 819,
+    "title": "Remove dead link to old blog",
+    "body": "Link to blog.example.org/old is dead. Acceptance: link removed from docs/index.md.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 823,
+    "title": "Fix heading levels in FAQ",
+    "branch": "docs/faq-headings",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 827,
+    "title": "Add missing changelog entry for 1.4",
+    "body": "1.4 is missing from CHANGELOG.md. Acceptance: entry added with the release date.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 831,
+    "title": "Update screenshot caption",
+    "branch": "docs/caption-update",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-47"
+ }
+}

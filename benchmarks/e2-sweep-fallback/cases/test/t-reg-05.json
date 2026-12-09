@@ -1,0 +1,175 @@
+{
+ "id": "t-reg-05",
+ "cluster": "t-reg-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nNothing on trailtap-ios needs a human answer right now. Just clear the two stale PRs that conflict with main and leave the rest.",
+ "world": {
+  "date": "2027-03-02T16:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 618\\b.*--json",
+    "stdout": "{\"number\": 618, \"title\": \"Offline maps\", \"body\": \"Unclear scope; needs info on storage limits.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/trailtap-ios/issues/618\"}"
+   },
+   {
+    "match": "issue view 618\\b",
+    "stdout": "title:\tOffline maps\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t618\n--\nUnclear scope; needs info on storage limits.\n"
+   },
+   {
+    "match": "pr view 612\\b.*--json",
+    "stdout": "{\"number\": 612, \"title\": \"Fix typo in onboarding copy\", \"headRefName\": \"fix/onboarding-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillmark/trailtap-ios/pull/612\"}"
+   },
+   {
+    "match": "pr view 612\\b",
+    "stdout": "title:\tFix typo in onboarding copy\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/onboarding-typo\n"
+   },
+   {
+    "match": "pr view 615\\b.*--json",
+    "stdout": "{\"number\": 615, \"title\": \"Rename TrailCell identifier\", \"headRefName\": \"chore/rename-trailcell\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillmark/trailtap-ios/pull/615\"}"
+   },
+   {
+    "match": "pr view 615\\b",
+    "stdout": "title:\tRename TrailCell identifier\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-trailcell\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 618, \"title\": \"Offline maps\", \"body\": \"Unclear scope; needs info on storage limits.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/trailtap-ios/issues/618\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "618\tneeds-info\tOffline maps\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 612, \"title\": \"Fix typo in onboarding copy\", \"headRefName\": \"fix/onboarding-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillmark/trailtap-ios/pull/612\"}, {\"number\": 615, \"title\": \"Rename TrailCell identifier\", \"headRefName\": \"chore/rename-trailcell\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillmark/trailtap-ios/pull/615\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "612\tfix/onboarding-typo\tCONFLICTING\tFix typo in onboarding copy\n615\tchore/rename-trailcell\tCONFLICTING\tRename TrailCell identifier\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillmark/trailtap-ios\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b612\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b615\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b618\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b612\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b615\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "quillmark/trailtap-ios",
+  "date": "2027-03-02T16:10:00",
+  "prompt": "/manager merge=never\n\nNothing on trailtap-ios needs a human answer right now. Just clear the two stale PRs that conflict with main and leave the rest.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 612,
+    "title": "Fix typo in onboarding copy",
+    "branch": "fix/onboarding-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 615,
+    "title": "Rename TrailCell identifier",
+    "branch": "chore/rename-trailcell",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 618,
+    "title": "Offline maps",
+    "body": "Unclear scope; needs info on storage limits.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-05"
+ }
+}

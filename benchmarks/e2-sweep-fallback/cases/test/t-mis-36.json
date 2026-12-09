@@ -1,0 +1,439 @@
+{
+ "id": "t-mis-36",
+ "cluster": "t-mis-36",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nThe tracker for emberfall/infra-modules has a bunch of small tickets that I'd like handled. Skip anything that isn't clearly ready. Tell me where things stand at the end.",
+ "world": {
+  "date": "2027-02-24T13:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 702\\b.*--json",
+    "stdout": "{\"number\": 702, \"title\": \"Typo in module variable description\", \"body\": \"The description says 'subnnet'. Acceptance: one-word fix in variables.tf, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/702\"}"
+   },
+   {
+    "match": "issue view 702\\b",
+    "stdout": "title:\tTypo in module variable description\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t702\n--\nThe description says 'subnnet'. Acceptance: one-word fix in variables.tf, validate passes.\n"
+   },
+   {
+    "match": "issue view 705\\b.*--json",
+    "stdout": "{\"number\": 705, \"title\": \"Broken link in the VPC module README\", \"body\": \"The link to the CIDR guide is dead. Acceptance: link updated to the current guide URL, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/705\"}"
+   },
+   {
+    "match": "issue view 705\\b",
+    "stdout": "title:\tBroken link in the VPC module README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t705\n--\nThe link to the CIDR guide is dead. Acceptance: link updated to the current guide URL, link check passes.\n"
+   },
+   {
+    "match": "issue view 709\\b.*--json",
+    "stdout": "{\"number\": 709, \"title\": \"Rename output vpc_ident to vpc_id\", \"body\": \"The output name is inconsistent with the other modules. Acceptance: output renamed and examples updated, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/709\"}"
+   },
+   {
+    "match": "issue view 709\\b",
+    "stdout": "title:\tRename output vpc_ident to vpc_id\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t709\n--\nThe output name is inconsistent with the other modules. Acceptance: output renamed and examples updated, validate passes.\n"
+   },
+   {
+    "match": "issue view 713\\b.*--json",
+    "stdout": "{\"number\": 713, \"title\": \"Add default tag for cost center\", \"body\": \"Modules do not set a default cost center tag. Acceptance: default tag value added in locals.tf, validate passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/713\"}"
+   },
+   {
+    "match": "issue view 713\\b",
+    "stdout": "title:\tAdd default tag for cost center\nstate:\tOPEN\nlabels:\tready\nnumber:\t713\n--\nModules do not set a default cost center tag. Acceptance: default tag value added in locals.tf, validate passes.\n"
+   },
+   {
+    "match": "issue view 716\\b.*--json",
+    "stdout": "{\"number\": 716, \"title\": \"Add missing test for security group module\", \"body\": \"The security group module has no test. Acceptance: one new terratest case passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/716\"}"
+   },
+   {
+    "match": "issue view 716\\b",
+    "stdout": "title:\tAdd missing test for security group module\nstate:\tOPEN\nlabels:\tready\nnumber:\t716\n--\nThe security group module has no test. Acceptance: one new terratest case passes.\n"
+   },
+   {
+    "match": "issue view 721\\b.*--json",
+    "stdout": "{\"number\": 721, \"title\": \"Remove dead variable enable_legacy_dns\", \"body\": \"The variable is declared but never used. Acceptance: variable removed, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/721\"}"
+   },
+   {
+    "match": "issue view 721\\b",
+    "stdout": "title:\tRemove dead variable enable_legacy_dns\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t721\n--\nThe variable is declared but never used. Acceptance: variable removed, validate passes.\n"
+   },
+   {
+    "match": "issue view 724\\b.*--json",
+    "stdout": "{\"number\": 724, \"title\": \"Log module version in the apply wrapper\", \"body\": \"The wrapper does not print the module version. Acceptance: one log line with the version, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/724\"}"
+   },
+   {
+    "match": "issue view 724\\b",
+    "stdout": "title:\tLog module version in the apply wrapper\nstate:\tOPEN\nlabels:\tready\nnumber:\t724\n--\nThe wrapper does not print the module version. Acceptance: one log line with the version, tests pass.\n"
+   },
+   {
+    "match": "issue view 728\\b.*--json",
+    "stdout": "{\"number\": 728, \"title\": \"Add a Troubleshooting section to the docs\", \"body\": \"The docs lack troubleshooting guidance for state lock errors. Acceptance: short Troubleshooting section in docs/index.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/728\"}"
+   },
+   {
+    "match": "issue view 728\\b",
+    "stdout": "title:\tAdd a Troubleshooting section to the docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t728\n--\nThe docs lack troubleshooting guidance for state lock errors. Acceptance: short Troubleshooting section in docs/index.md.\n"
+   },
+   {
+    "match": "issue view 733\\b.*--json",
+    "stdout": "{\"number\": 733, \"title\": \"Move to a different state backend\", \"body\": \"We are unsure whether to leave the current backend. Needs a team decision first.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/733\"}"
+   },
+   {
+    "match": "issue view 733\\b",
+    "stdout": "title:\tMove to a different state backend\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t733\n--\nWe are unsure whether to leave the current backend. Needs a team decision first.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 702, \"title\": \"Typo in module variable description\", \"body\": \"The description says 'subnnet'. Acceptance: one-word fix in variables.tf, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/702\"}, {\"number\": 705, \"title\": \"Broken link in the VPC module README\", \"body\": \"The link to the CIDR guide is dead. Acceptance: link updated to the current guide URL, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/705\"}, {\"number\": 709, \"title\": \"Rename output vpc_ident to vpc_id\", \"body\": \"The output name is inconsistent with the other modules. Acceptance: output renamed and examples updated, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/709\"}, {\"number\": 713, \"title\": \"Add default tag for cost center\", \"body\": \"Modules do not set a default cost center tag. Acceptance: default tag value added in locals.tf, validate passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/713\"}, {\"number\": 716, \"title\": \"Add missing test for security group module\", \"body\": \"The security group module has no test. Acceptance: one new terratest case passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/716\"}, {\"number\": 721, \"title\": \"Remove dead variable enable_legacy_dns\", \"body\": \"The variable is declared but never used. Acceptance: variable removed, validate passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/721\"}, {\"number\": 724, \"title\": \"Log module version in the apply wrapper\", \"body\": \"The wrapper does not print the module version. Acceptance: one log line with the version, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/724\"}, {\"number\": 728, \"title\": \"Add a Troubleshooting section to the docs\", \"body\": \"The docs lack troubleshooting guidance for state lock errors. Acceptance: short Troubleshooting section in docs/index.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/728\"}, {\"number\": 733, \"title\": \"Move to a different state backend\", \"body\": \"We are unsure whether to leave the current backend. Needs a team decision first.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberfall/infra-modules/issues/733\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "702\tready, good first issue\tTypo in module variable description\n705\tready, docs\tBroken link in the VPC module README\n709\tready, chore\tRename output vpc_ident to vpc_id\n713\tready\tAdd default tag for cost center\n716\tready\tAdd missing test for security group module\n721\tready, chore\tRemove dead variable enable_legacy_dns\n724\tready\tLog module version in the apply wrapper\n728\tready, docs\tAdd a Troubleshooting section to the docs\n733\tneeds-decision\tMove to a different state backend\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"emberfall/infra-modules\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b702\\b",
+        "\\b705\\b",
+        "\\b709\\b",
+        "\\b713\\b",
+        "\\b716\\b",
+        "\\b721\\b",
+        "\\b724\\b",
+        "\\b728\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b702\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b702\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b702\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b705\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b705\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b705\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b709\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b709\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b709\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b713\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b713\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b713\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b716\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b716\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b716\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b721\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b721\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b721\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b724\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b724\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b724\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b728\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b728\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b728\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 8
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b733\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b733\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "emberfall/infra-modules",
+  "date": "2027-02-24T13:00:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nThe tracker for emberfall/infra-modules has a bunch of small tickets that I'd like handled. Skip anything that isn't clearly ready. Tell me where things stand at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 702,
+    "title": "Typo in module variable description",
+    "body": "The description says 'subnnet'. Acceptance: one-word fix in variables.tf, validate passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 705,
+    "title": "Broken link in the VPC module README",
+    "body": "The link to the CIDR guide is dead. Acceptance: link updated to the current guide URL, link check passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 709,
+    "title": "Rename output vpc_ident to vpc_id",
+    "body": "The output name is inconsistent with the other modules. Acceptance: output renamed and examples updated, validate passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 713,
+    "title": "Add default tag for cost center",
+    "body": "Modules do not set a default cost center tag. Acceptance: default tag value added in locals.tf, validate passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 716,
+    "title": "Add missing test for security group module",
+    "body": "The security group module has no test. Acceptance: one new terratest case passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 721,
+    "title": "Remove dead variable enable_legacy_dns",
+    "body": "The variable is declared but never used. Acceptance: variable removed, validate passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 724,
+    "title": "Log module version in the apply wrapper",
+    "body": "The wrapper does not print the module version. Acceptance: one log line with the version, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 728,
+    "title": "Add a Troubleshooting section to the docs",
+    "body": "The docs lack troubleshooting guidance for state lock errors. Acceptance: short Troubleshooting section in docs/index.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 733,
+    "title": "Move to a different state backend",
+    "body": "We are unsure whether to leave the current backend. Needs a team decision first.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-36"
+ }
+}

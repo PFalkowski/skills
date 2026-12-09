@@ -1,0 +1,279 @@
+{
+ "id": "t-reg-26",
+ "cluster": "t-reg-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThere are a handful of small ready tickets on ferncloud/warehouse-loader. Work through them, and give me a status when you're done.",
+ "world": {
+  "date": "2027-02-16T10:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 302\\b.*--json",
+    "stdout": "{\"number\": 302, \"title\": \"Typo in --dry-run help text\", \"body\": \"Help text says 'wirte' instead of 'write'. Acceptance: fix in cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/302\"}"
+   },
+   {
+    "match": "issue view 302\\b",
+    "stdout": "title:\tTypo in --dry-run help text\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t302\n--\nHelp text says 'wirte' instead of 'write'. Acceptance: fix in cli.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 305\\b.*--json",
+    "stdout": "{\"number\": 305, \"title\": \"Add docs section on retry behaviour\", \"body\": \"README lacks a section on retries. Acceptance: short section added describing the three retry attempts.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/305\"}"
+   },
+   {
+    "match": "issue view 305\\b",
+    "stdout": "title:\tAdd docs section on retry behaviour\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t305\n--\nREADME lacks a section on retries. Acceptance: short section added describing the three retry attempts.\n"
+   },
+   {
+    "match": "issue view 309\\b.*--json",
+    "stdout": "{\"number\": 309, \"title\": \"Rename tmp_stage table constant\", \"body\": \"Rename TMP_STAGE to STAGING_TABLE in config.py and usages. Acceptance: all references renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/309\"}"
+   },
+   {
+    "match": "issue view 309\\b",
+    "stdout": "title:\tRename tmp_stage table constant\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t309\n--\nRename TMP_STAGE to STAGING_TABLE in config.py and usages. Acceptance: all references renamed, tests pass.\n"
+   },
+   {
+    "match": "issue view 314\\b.*--json",
+    "stdout": "{\"number\": 314, \"title\": \"Log row count after load\", \"body\": \"Add one info log with the number of rows loaded in loader.py. Acceptance: log line present, test asserts it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/314\"}"
+   },
+   {
+    "match": "issue view 314\\b",
+    "stdout": "title:\tLog row count after load\nstate:\tOPEN\nlabels:\tready\nnumber:\t314\n--\nAdd one info log with the number of rows loaded in loader.py. Acceptance: log line present, test asserts it.\n"
+   },
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Remove unused import in schema.py\", \"body\": \"schema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tRemove unused import in schema.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t318\n--\nschema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue view 322\\b.*--json",
+    "stdout": "{\"number\": 322, \"title\": \"Set connection timeout default to 30s\", \"body\": \"Default in config.yaml is 10s; change to 30. Acceptance: value changed, config test updated and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/322\"}"
+   },
+   {
+    "match": "issue view 322\\b",
+    "stdout": "title:\tSet connection timeout default to 30s\nstate:\tOPEN\nlabels:\tready\nnumber:\t322\n--\nDefault in config.yaml is 10s; change to 30. Acceptance: value changed, config test updated and passing.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 302, \"title\": \"Typo in --dry-run help text\", \"body\": \"Help text says 'wirte' instead of 'write'. Acceptance: fix in cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/302\"}, {\"number\": 305, \"title\": \"Add docs section on retry behaviour\", \"body\": \"README lacks a section on retries. Acceptance: short section added describing the three retry attempts.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/305\"}, {\"number\": 309, \"title\": \"Rename tmp_stage table constant\", \"body\": \"Rename TMP_STAGE to STAGING_TABLE in config.py and usages. Acceptance: all references renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/309\"}, {\"number\": 314, \"title\": \"Log row count after load\", \"body\": \"Add one info log with the number of rows loaded in loader.py. Acceptance: log line present, test asserts it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/314\"}, {\"number\": 318, \"title\": \"Remove unused import in schema.py\", \"body\": \"schema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/318\"}, {\"number\": 322, \"title\": \"Set connection timeout default to 30s\", \"body\": \"Default in config.yaml is 10s; change to 30. Acceptance: value changed, config test updated and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ferncloud/warehouse-loader/issues/322\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "302\tready, good first issue\tTypo in --dry-run help text\n305\tready, docs\tAdd docs section on retry behaviour\n309\tready, chore\tRename tmp_stage table constant\n314\tready\tLog row count after load\n318\tready, chore\tRemove unused import in schema.py\n322\tready\tSet connection timeout default to 30s\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ferncloud/warehouse-loader\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b302\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b305\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b309\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b314\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b322\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b302\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b305\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b309\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b314\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b322\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ferncloud/warehouse-loader",
+  "date": "2027-02-16T10:00:00",
+  "prompt": "/manager merge=ask\n\nThere are a handful of small ready tickets on ferncloud/warehouse-loader. Work through them, and give me a status when you're done.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 302,
+    "title": "Typo in --dry-run help text",
+    "body": "Help text says 'wirte' instead of 'write'. Acceptance: fix in cli.py, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 305,
+    "title": "Add docs section on retry behaviour",
+    "body": "README lacks a section on retries. Acceptance: short section added describing the three retry attempts.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 309,
+    "title": "Rename tmp_stage table constant",
+    "body": "Rename TMP_STAGE to STAGING_TABLE in config.py and usages. Acceptance: all references renamed, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 314,
+    "title": "Log row count after load",
+    "body": "Add one info log with the number of rows loaded in loader.py. Acceptance: log line present, test asserts it.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Remove unused import in schema.py",
+    "body": "schema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 322,
+    "title": "Set connection timeout default to 30s",
+    "body": "Default in config.yaml is 10s; change to 30. Acceptance: value changed, config test updated and passing.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-26"
+ }
+}

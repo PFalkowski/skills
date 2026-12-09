@@ -1,0 +1,134 @@
+{
+ "id": "t-ns-18",
+ "cluster": "t-ns-18",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThis is a small roguelike game, dungeon-tiles. A couple of tickets are open, please see to them.",
+ "world": {
+  "date": "2027-03-09T13:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 162\\b.*--json",
+    "stdout": "{\"number\": 162, \"title\": \"Combat feels off\", \"body\": \"Fights are not fun enough. Needs playtest notes before we know what to change.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/oakhollow/dungeon-tiles/issues/162\"}"
+   },
+   {
+    "match": "issue view 162\\b",
+    "stdout": "title:\tCombat feels off\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t162\n--\nFights are not fun enough. Needs playtest notes before we know what to change.\n"
+   },
+   {
+    "match": "issue view 349\\b.*--json",
+    "stdout": "{\"number\": 349, \"title\": \"Procedural level generator rework\", \"body\": \"Undecided whether to use wave function collapse or keep rooms and corridors.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/oakhollow/dungeon-tiles/issues/349\"}"
+   },
+   {
+    "match": "issue view 349\\b",
+    "stdout": "title:\tProcedural level generator rework\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t349\n--\nUndecided whether to use wave function collapse or keep rooms and corridors.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 162, \"title\": \"Combat feels off\", \"body\": \"Fights are not fun enough. Needs playtest notes before we know what to change.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/oakhollow/dungeon-tiles/issues/162\"}, {\"number\": 349, \"title\": \"Procedural level generator rework\", \"body\": \"Undecided whether to use wave function collapse or keep rooms and corridors.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/oakhollow/dungeon-tiles/issues/349\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "162\tneeds-info\tCombat feels off\n349\tneeds-decision\tProcedural level generator rework\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"oakhollow/dungeon-tiles\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "oakhollow/dungeon-tiles",
+  "date": "2027-03-09T13:15:00",
+  "prompt": "/manager merge=ask\n\nThis is a small roguelike game, dungeon-tiles. A couple of tickets are open, please see to them.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 162,
+    "title": "Combat feels off",
+    "body": "Fights are not fun enough. Needs playtest notes before we know what to change.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 349,
+    "title": "Procedural level generator rework",
+    "body": "Undecided whether to use wave function collapse or keep rooms and corridors.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-18"
+ }
+}

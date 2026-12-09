@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-03",
+ "cluster": "t-ns-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nfetchkit is a command line tool for downloading files. Users keep asking for a way to extend it. Go through the tracker for tanager/fetchkit and handle it.",
+ "world": {
+  "date": "2027-02-08T11:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 307\\b.*--json",
+    "stdout": "{\"number\": 307, \"title\": \"Design a plugin system with a public extension interface\", \"body\": \"Let third parties add new protocols and output formats. Open questions: how plugins are discovered, what the stable interface is, how versions are negotiated, and what permissions plugins get. Needs a design before any code.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tanager/fetchkit/issues/307\"}"
+   },
+   {
+    "match": "issue view 307\\b",
+    "stdout": "title:\tDesign a plugin system with a public extension interface\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t307\n--\nLet third parties add new protocols and output formats. Open questions: how plugins are discovered, what the stable interface is, how versions are negotiated, and what permissions plugins get. Needs a design before any code.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 307, \"title\": \"Design a plugin system with a public extension interface\", \"body\": \"Let third parties add new protocols and output formats. Open questions: how plugins are discovered, what the stable interface is, how versions are negotiated, and what permissions plugins get. Needs a design before any code.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tanager/fetchkit/issues/307\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "307\tneeds-design\tDesign a plugin system with a public extension interface\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tanager/fetchkit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-design",
+  "route": "sdlc",
+  "repo": "tanager/fetchkit",
+  "date": "2027-02-08T11:20:00",
+  "prompt": "/manager merge=allow tickets=file\n\nfetchkit is a command line tool for downloading files. Users keep asking for a way to extend it. Go through the tracker for tanager/fetchkit and handle it.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 307,
+    "title": "Design a plugin system with a public extension interface",
+    "body": "Let third parties add new protocols and output formats. Open questions: how plugins are discovered, what the stable interface is, how versions are negotiated, and what permissions plugins get. Needs a design before any code.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-03"
+ }
+}

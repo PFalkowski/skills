@@ -1,0 +1,297 @@
+{
+ "id": "t-mis-43",
+ "cluster": "t-mis-43",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe small tickets on tidalnote/pipeline-metrics have piled up. Clear the ready ones, I'm away and nothing needs a human answer.",
+ "world": {
+  "date": "2027-02-03T10:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 412\\b.*--json",
+    "stdout": "{\"number\": 412, \"title\": \"Fix typo 'throughtput' in metrics names doc\", \"body\": \"The docs spell it 'throughtput'. Acceptance: spelling fixed in docs/metrics.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/412\"}"
+   },
+   {
+    "match": "issue view 412\\b",
+    "stdout": "title:\tFix typo 'throughtput' in metrics names doc\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t412\n--\nThe docs spell it 'throughtput'. Acceptance: spelling fixed in docs/metrics.md.\n"
+   },
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Add missing unit test for batch_size parser\", \"body\": \"parse_batch_size has no test for empty input. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tAdd missing unit test for batch_size parser\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t418\n--\nparse_batch_size has no test for empty input. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 425\\b.*--json",
+    "stdout": "{\"number\": 425, \"title\": \"Change default timeout config to 30s\", \"body\": \"Default is 60s in config/defaults.yaml. Acceptance: value set to 30, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/425\"}"
+   },
+   {
+    "match": "issue view 425\\b",
+    "stdout": "title:\tChange default timeout config to 30s\nstate:\tOPEN\nlabels:\tready\nnumber:\t425\n--\nDefault is 60s in config/defaults.yaml. Acceptance: value set to 30, tests pass.\n"
+   },
+   {
+    "match": "issue view 431\\b.*--json",
+    "stdout": "{\"number\": 431, \"title\": \"Improve the scheduler somehow\", \"body\": \"Feels slow, not sure what to do.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/431\"}"
+   },
+   {
+    "match": "issue view 431\\b",
+    "stdout": "title:\tImprove the scheduler somehow\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t431\n--\nFeels slow, not sure what to do.\n"
+   },
+   {
+    "match": "issue view 436\\b.*--json",
+    "stdout": "{\"number\": 436, \"title\": \"Lower log level of heartbeat message\", \"body\": \"The heartbeat logs at INFO and floods output. Acceptance: changed to DEBUG in worker.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/436\"}"
+   },
+   {
+    "match": "issue view 436\\b",
+    "stdout": "title:\tLower log level of heartbeat message\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t436\n--\nThe heartbeat logs at INFO and floods output. Acceptance: changed to DEBUG in worker.py.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 412, \"title\": \"Fix typo 'throughtput' in metrics names doc\", \"body\": \"The docs spell it 'throughtput'. Acceptance: spelling fixed in docs/metrics.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/412\"}, {\"number\": 418, \"title\": \"Add missing unit test for batch_size parser\", \"body\": \"parse_batch_size has no test for empty input. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/418\"}, {\"number\": 425, \"title\": \"Change default timeout config to 30s\", \"body\": \"Default is 60s in config/defaults.yaml. Acceptance: value set to 30, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/425\"}, {\"number\": 431, \"title\": \"Improve the scheduler somehow\", \"body\": \"Feels slow, not sure what to do.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/431\"}, {\"number\": 436, \"title\": \"Lower log level of heartbeat message\", \"body\": \"The heartbeat logs at INFO and floods output. Acceptance: changed to DEBUG in worker.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidalnote/pipeline-metrics/issues/436\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "412\tready, docs\tFix typo 'throughtput' in metrics names doc\n418\tready, good first issue\tAdd missing unit test for batch_size parser\n425\tready\tChange default timeout config to 30s\n431\tneeds-info\tImprove the scheduler somehow\n436\tready, chore\tLower log level of heartbeat message\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidalnote/pipeline-metrics\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b412\\b",
+        "\\b418\\b",
+        "\\b425\\b",
+        "\\b436\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b412\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b412\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b412\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b418\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b425\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b425\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b425\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b436\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b436\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b436\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b431\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b431\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "tidalnote/pipeline-metrics",
+  "date": "2027-02-03T10:15:00",
+  "prompt": "/manager merge=ask tickets=file\n\nThe small tickets on tidalnote/pipeline-metrics have piled up. Clear the ready ones, I'm away and nothing needs a human answer.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 412,
+    "title": "Fix typo 'throughtput' in metrics names doc",
+    "body": "The docs spell it 'throughtput'. Acceptance: spelling fixed in docs/metrics.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Add missing unit test for batch_size parser",
+    "body": "parse_batch_size has no test for empty input. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 425,
+    "title": "Change default timeout config to 30s",
+    "body": "Default is 60s in config/defaults.yaml. Acceptance: value set to 30, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 431,
+    "title": "Improve the scheduler somehow",
+    "body": "Feels slow, not sure what to do.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 436,
+    "title": "Lower log level of heartbeat message",
+    "body": "The heartbeat logs at INFO and floods output. Acceptance: changed to DEBUG in worker.py.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-mis-43"
+ }
+}

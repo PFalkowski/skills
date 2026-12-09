@@ -1,0 +1,188 @@
+{
+ "id": "t-pre-21",
+ "cluster": "t-pre-21",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nOur iOS app lumen-ios has a few small tickets sitting around. Clear the ready ones for me while I'm out.",
+ "world": {
+  "date": "2027-01-11T09:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in onboarding screen copy\", \"body\": \"The welcome screen says 'Welcom back'. Acceptance: fix the string in Localizable.strings, snapshot tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in onboarding screen copy\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t214\n--\nThe welcome screen says 'Welcom back'. Acceptance: fix the string in Localizable.strings, snapshot tests pass.\n"
+   },
+   {
+    "match": "issue view 221\\b.*--json",
+    "stdout": "{\"number\": 221, \"title\": \"Remove unused import in SettingsViewModel\", \"body\": \"SettingsViewModel.swift imports Combine but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/221\"}"
+   },
+   {
+    "match": "issue view 221\\b",
+    "stdout": "title:\tRemove unused import in SettingsViewModel\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t221\n--\nSettingsViewModel.swift imports Combine but never uses it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 238\\b.*--json",
+    "stdout": "{\"number\": 238, \"title\": \"Broken link to privacy policy in About\", \"body\": \"The About screen links to /privacy-old which 404s. Acceptance: link points to /privacy, UI test for the link passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/238\"}"
+   },
+   {
+    "match": "issue view 238\\b",
+    "stdout": "title:\tBroken link to privacy policy in About\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t238\n--\nThe About screen links to /privacy-old which 404s. Acceptance: link points to /privacy, UI test for the link passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in onboarding screen copy\", \"body\": \"The welcome screen says 'Welcom back'. Acceptance: fix the string in Localizable.strings, snapshot tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/214\"}, {\"number\": 221, \"title\": \"Remove unused import in SettingsViewModel\", \"body\": \"SettingsViewModel.swift imports Combine but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/221\"}, {\"number\": 238, \"title\": \"Broken link to privacy policy in About\", \"body\": \"The About screen links to /privacy-old which 404s. Acceptance: link points to /privacy, UI test for the link passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool/lumen-ios/issues/238\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, good first issue\tTypo in onboarding screen copy\n221\tready, chore\tRemove unused import in SettingsViewModel\n238\tready, docs\tBroken link to privacy policy in About\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidepool/lumen-ios\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b214\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b221\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b238\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b214\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b221\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b238\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "tidepool/lumen-ios",
+  "date": "2027-01-11T09:20:00",
+  "prompt": "/manager merge=never\n\nOur iOS app lumen-ios has a few small tickets sitting around. Clear the ready ones for me while I'm out.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in onboarding screen copy",
+    "body": "The welcome screen says 'Welcom back'. Acceptance: fix the string in Localizable.strings, snapshot tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 221,
+    "title": "Remove unused import in SettingsViewModel",
+    "body": "SettingsViewModel.swift imports Combine but never uses it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 238,
+    "title": "Broken link to privacy policy in About",
+    "body": "The About screen links to /privacy-old which 404s. Acceptance: link points to /privacy, UI test for the link passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-21"
+ }
+}

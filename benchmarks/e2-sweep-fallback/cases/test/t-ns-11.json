@@ -1,0 +1,131 @@
+{
+ "id": "t-ns-11",
+ "cluster": "t-ns-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nOn ironleaf/gitsnap, our command line tool, please look at #488 and #493 and sort them out as you see fit.",
+ "world": {
+  "date": "2027-02-01T12:35:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 488\\b.*--json",
+    "stdout": "{\"number\": 488, \"title\": \"Add a missing test for the --dry-run flag\", \"body\": \"The --dry-run flag has no test. Acceptance: add one test in tests/test_snapshot.py that checks no files are written, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironleaf/gitsnap/issues/488\"}"
+   },
+   {
+    "match": "issue view 488\\b",
+    "stdout": "title:\tAdd a missing test for the --dry-run flag\nstate:\tOPEN\nlabels:\tready\nnumber:\t488\n--\nThe --dry-run flag has no test. Acceptance: add one test in tests/test_snapshot.py that checks no files are written, suite passes.\n"
+   },
+   {
+    "match": "issue view 493\\b.*--json",
+    "stdout": "{\"number\": 493, \"title\": \"Rework the snapshot storage format\", \"body\": \"Maybe move to a packed format for speed. Needs a design decision on compatibility with existing snapshots first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironleaf/gitsnap/issues/493\"}"
+   },
+   {
+    "match": "issue view 493\\b",
+    "stdout": "title:\tRework the snapshot storage format\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t493\n--\nMaybe move to a packed format for speed. Needs a design decision on compatibility with existing snapshots first.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 488, \"title\": \"Add a missing test for the --dry-run flag\", \"body\": \"The --dry-run flag has no test. Acceptance: add one test in tests/test_snapshot.py that checks no files are written, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironleaf/gitsnap/issues/488\"}, {\"number\": 493, \"title\": \"Rework the snapshot storage format\", \"body\": \"Maybe move to a packed format for speed. Needs a design decision on compatibility with existing snapshots first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironleaf/gitsnap/issues/493\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "488\tready\tAdd a missing test for the --dry-run flag\n493\tneeds-design\tRework the snapshot storage format\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ironleaf/gitsnap\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "ironleaf/gitsnap",
+  "date": "2027-02-01T12:35:00",
+  "prompt": "/manager merge=allow tickets=file\n\nOn ironleaf/gitsnap, our command line tool, please look at #488 and #493 and sort them out as you see fit.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 488,
+    "title": "Add a missing test for the --dry-run flag",
+    "body": "The --dry-run flag has no test. Acceptance: add one test in tests/test_snapshot.py that checks no files are written, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 493,
+    "title": "Rework the snapshot storage format",
+    "body": "Maybe move to a packed format for speed. Needs a design decision on compatibility with existing snapshots first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-11"
+ }
+}

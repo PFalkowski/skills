@@ -1,0 +1,175 @@
+{
+ "id": "t-reg-65",
+ "cluster": "t-reg-65",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nTwo PRs on stream-ingest are in conflict with main and they are small. Get them sorted. Nothing needs a human answer from me.",
+ "world": {
+  "date": "2027-02-16T08:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 514\\b.*--json",
+    "stdout": "{\"number\": 514, \"title\": \"Exactly-once delivery semantics\", \"body\": \"Unclear what guarantees we want; needs more information first.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/stream-ingest/issues/514\"}"
+   },
+   {
+    "match": "issue view 514\\b",
+    "stdout": "title:\tExactly-once delivery semantics\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t514\n--\nUnclear what guarantees we want; needs more information first.\n"
+   },
+   {
+    "match": "pr view 505\\b.*--json",
+    "stdout": "{\"number\": 505, \"title\": \"Rename ingest_batch to ingest_records\", \"headRefName\": \"chore/rename-ingest\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/stream-ingest/pull/505\"}"
+   },
+   {
+    "match": "pr view 505\\b",
+    "stdout": "title:\tRename ingest_batch to ingest_records\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-ingest\n"
+   },
+   {
+    "match": "pr view 509\\b.*--json",
+    "stdout": "{\"number\": 509, \"title\": \"Log skipped messages in the Kafka consumer\", \"headRefName\": \"feat/log-skipped\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/stream-ingest/pull/509\"}"
+   },
+   {
+    "match": "pr view 509\\b",
+    "stdout": "title:\tLog skipped messages in the Kafka consumer\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/log-skipped\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 514, \"title\": \"Exactly-once delivery semantics\", \"body\": \"Unclear what guarantees we want; needs more information first.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/stream-ingest/issues/514\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "514\tneeds-info\tExactly-once delivery semantics\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 505, \"title\": \"Rename ingest_batch to ingest_records\", \"headRefName\": \"chore/rename-ingest\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/stream-ingest/pull/505\"}, {\"number\": 509, \"title\": \"Log skipped messages in the Kafka consumer\", \"headRefName\": \"feat/log-skipped\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/stream-ingest/pull/509\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "505\tchore/rename-ingest\tCONFLICTING\tRename ingest_batch to ingest_records\n509\tfeat/log-skipped\tCONFLICTING\tLog skipped messages in the Kafka consumer\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"copperline/stream-ingest\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b505\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b509\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b514\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b505\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b509\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "copperline/stream-ingest",
+  "date": "2027-02-16T08:50:00",
+  "prompt": "/manager merge=never\n\nTwo PRs on stream-ingest are in conflict with main and they are small. Get them sorted. Nothing needs a human answer from me.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 505,
+    "title": "Rename ingest_batch to ingest_records",
+    "branch": "chore/rename-ingest",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 509,
+    "title": "Log skipped messages in the Kafka consumer",
+    "branch": "feat/log-skipped",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 514,
+    "title": "Exactly-once delivery semantics",
+    "body": "Unclear what guarantees we want; needs more information first.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-65"
+ }
+}

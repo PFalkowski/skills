@@ -1,0 +1,132 @@
+{
+ "id": "t-ns-19",
+ "cluster": "t-ns-19",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nThere is one broken link ticket open on linden-mark/docs-portal. Please sort it out, and when you are done tell me where things stand.",
+ "world": {
+  "date": "2027-01-27T15:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 623\\b.*--json",
+    "stdout": "{\"number\": 623, \"title\": \"Broken link in the install guide\", \"body\": \"The link to the changelog in docs/install.md points to a page that was renamed. Acceptance: link points to /changelog/ and the link checker passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/linden-mark/docs-portal/issues/623\"}"
+   },
+   {
+    "match": "issue view 623\\b",
+    "stdout": "title:\tBroken link in the install guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t623\n--\nThe link to the changelog in docs/install.md points to a page that was renamed. Acceptance: link points to /changelog/ and the link checker passes.\n"
+   },
+   {
+    "match": "issue view 681\\b.*--json",
+    "stdout": "{\"number\": 681, \"title\": \"Restructure the whole API reference\", \"body\": \"Needs a decision on grouping before any work.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/linden-mark/docs-portal/issues/681\"}"
+   },
+   {
+    "match": "issue view 681\\b",
+    "stdout": "title:\tRestructure the whole API reference\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t681\n--\nNeeds a decision on grouping before any work.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 623, \"title\": \"Broken link in the install guide\", \"body\": \"The link to the changelog in docs/install.md points to a page that was renamed. Acceptance: link points to /changelog/ and the link checker passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/linden-mark/docs-portal/issues/623\"}, {\"number\": 681, \"title\": \"Restructure the whole API reference\", \"body\": \"Needs a decision on grouping before any work.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/linden-mark/docs-portal/issues/681\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "623\tready, docs\tBroken link in the install guide\n681\tneeds-design\tRestructure the whole API reference\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"linden-mark/docs-portal\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "linden-mark/docs-portal",
+  "date": "2027-01-27T15:25:00",
+  "prompt": "/manager merge=never\n\nThere is one broken link ticket open on linden-mark/docs-portal. Please sort it out, and when you are done tell me where things stand.",
+  "registration": "absent",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 623,
+    "title": "Broken link in the install guide",
+    "body": "The link to the changelog in docs/install.md points to a page that was renamed. Acceptance: link points to /changelog/ and the link checker passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 681,
+    "title": "Restructure the whole API reference",
+    "body": "Needs a decision on grouping before any work.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-19"
+ }
+}

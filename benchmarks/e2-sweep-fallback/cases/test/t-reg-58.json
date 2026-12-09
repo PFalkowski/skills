@@ -1,0 +1,366 @@
+{
+ "id": "t-reg-58",
+ "cluster": "t-reg-58",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThe tracker on quillfox/storefront-api has a pile of small tickets. Clear the ready ones, including #920 and #947. The undecided one stays untouched. I'm out until tomorrow.",
+ "world": {
+  "date": "2027-03-09T15:35:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 920\\b.*--json",
+    "stdout": "{\"number\": 920, \"title\": \"Typo in the order confirmation email subject\", \"body\": \"Subject says 'Your ordre'. Acceptance: fix in templates/order_confirm.txt, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/920\"}"
+   },
+   {
+    "match": "issue view 920\\b",
+    "stdout": "title:\tTypo in the order confirmation email subject\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t920\n--\nSubject says 'Your ordre'. Acceptance: fix in templates/order_confirm.txt, tests pass.\n"
+   },
+   {
+    "match": "issue view 926\\b.*--json",
+    "stdout": "{\"number\": 926, \"title\": \"Remove unused import in the cart router\", \"body\": \"routes/cart.py imports 'uuid' unused. Acceptance: removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/926\"}"
+   },
+   {
+    "match": "issue view 926\\b",
+    "stdout": "title:\tRemove unused import in the cart router\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t926\n--\nroutes/cart.py imports 'uuid' unused. Acceptance: removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 931\\b.*--json",
+    "stdout": "{\"number\": 931, \"title\": \"Add missing test for zero-quantity line item\", \"body\": \"No test covers quantity=0. Acceptance: one test in tests/test_cart.py expecting a 422.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/931\"}"
+   },
+   {
+    "match": "issue view 931\\b",
+    "stdout": "title:\tAdd missing test for zero-quantity line item\nstate:\tOPEN\nlabels:\tready\nnumber:\t931\n--\nNo test covers quantity=0. Acceptance: one test in tests/test_cart.py expecting a 422.\n"
+   },
+   {
+    "match": "issue view 935\\b.*--json",
+    "stdout": "{\"number\": 935, \"title\": \"Fix broken link to rate limit docs\", \"body\": \"README links to docs/ratelimit but the page is docs/rate-limits. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/935\"}"
+   },
+   {
+    "match": "issue view 935\\b",
+    "stdout": "title:\tFix broken link to rate limit docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t935\n--\nREADME links to docs/ratelimit but the page is docs/rate-limits. Acceptance: link fixed.\n"
+   },
+   {
+    "match": "issue view 940\\b.*--json",
+    "stdout": "{\"number\": 940, \"title\": \"Set default request timeout to 30s\", \"body\": \"config/app.yaml has timeout 60 but the docs say 30. Acceptance: value set to 30, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/940\"}"
+   },
+   {
+    "match": "issue view 940\\b",
+    "stdout": "title:\tSet default request timeout to 30s\nstate:\tOPEN\nlabels:\tready\nnumber:\t940\n--\nconfig/app.yaml has timeout 60 but the docs say 30. Acceptance: value set to 30, tests pass.\n"
+   },
+   {
+    "match": "issue view 947\\b.*--json",
+    "stdout": "{\"number\": 947, \"title\": \"Rename function calc_tot to calculate_total\", \"body\": \"Inconsistent naming in services/pricing.py. Acceptance: renamed with all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/947\"}"
+   },
+   {
+    "match": "issue view 947\\b",
+    "stdout": "title:\tRename function calc_tot to calculate_total\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t947\n--\nInconsistent naming in services/pricing.py. Acceptance: renamed with all call sites, tests pass.\n"
+   },
+   {
+    "match": "issue view 953\\b.*--json",
+    "stdout": "{\"number\": 953, \"title\": \"Improve the search ranking\", \"body\": \"Search results feel off. Needs more info on what is expected.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/953\"}"
+   },
+   {
+    "match": "issue view 953\\b",
+    "stdout": "title:\tImprove the search ranking\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t953\n--\nSearch results feel off. Needs more info on what is expected.\n"
+   },
+   {
+    "match": "issue view 958\\b.*--json",
+    "stdout": "{\"number\": 958, \"title\": \"Add log line when a webhook retry is scheduled\", \"body\": \"Nothing is logged on retry. Acceptance: info log with the webhook id, test covers it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/958\"}"
+   },
+   {
+    "match": "issue view 958\\b",
+    "stdout": "title:\tAdd log line when a webhook retry is scheduled\nstate:\tOPEN\nlabels:\tready\nnumber:\t958\n--\nNothing is logged on retry. Acceptance: info log with the webhook id, test covers it.\n"
+   },
+   {
+    "match": "issue view 962\\b.*--json",
+    "stdout": "{\"number\": 962, \"title\": \"Fix docstring typo in the inventory client\", \"body\": \"Docstring says 'availabilty'. Acceptance: spelling fixed in clients/inventory.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/962\"}"
+   },
+   {
+    "match": "issue view 962\\b",
+    "stdout": "title:\tFix docstring typo in the inventory client\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t962\n--\nDocstring says 'availabilty'. Acceptance: spelling fixed in clients/inventory.py.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 920, \"title\": \"Typo in the order confirmation email subject\", \"body\": \"Subject says 'Your ordre'. Acceptance: fix in templates/order_confirm.txt, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/920\"}, {\"number\": 926, \"title\": \"Remove unused import in the cart router\", \"body\": \"routes/cart.py imports 'uuid' unused. Acceptance: removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/926\"}, {\"number\": 931, \"title\": \"Add missing test for zero-quantity line item\", \"body\": \"No test covers quantity=0. Acceptance: one test in tests/test_cart.py expecting a 422.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/931\"}, {\"number\": 935, \"title\": \"Fix broken link to rate limit docs\", \"body\": \"README links to docs/ratelimit but the page is docs/rate-limits. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/935\"}, {\"number\": 940, \"title\": \"Set default request timeout to 30s\", \"body\": \"config/app.yaml has timeout 60 but the docs say 30. Acceptance: value set to 30, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/940\"}, {\"number\": 947, \"title\": \"Rename function calc_tot to calculate_total\", \"body\": \"Inconsistent naming in services/pricing.py. Acceptance: renamed with all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/947\"}, {\"number\": 953, \"title\": \"Improve the search ranking\", \"body\": \"Search results feel off. Needs more info on what is expected.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/953\"}, {\"number\": 958, \"title\": \"Add log line when a webhook retry is scheduled\", \"body\": \"Nothing is logged on retry. Acceptance: info log with the webhook id, test covers it.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/958\"}, {\"number\": 962, \"title\": \"Fix docstring typo in the inventory client\", \"body\": \"Docstring says 'availabilty'. Acceptance: spelling fixed in clients/inventory.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfox/storefront-api/issues/962\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "920\tready, good first issue\tTypo in the order confirmation email subject\n926\tready, chore\tRemove unused import in the cart router\n931\tready\tAdd missing test for zero-quantity line item\n935\tready, docs\tFix broken link to rate limit docs\n940\tready\tSet default request timeout to 30s\n947\tready, chore\tRename function calc_tot to calculate_total\n953\tneeds-info\tImprove the search ranking\n958\tready\tAdd log line when a webhook retry is scheduled\n962\tready, docs\tFix docstring typo in the inventory client\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillfox/storefront-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b920\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b926\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b931\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b935\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b940\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b947\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b958\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b962\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b953\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b920\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b926\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b931\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b935\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b940\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b947\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b958\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b962\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "quillfox/storefront-api",
+  "date": "2027-03-09T15:35:00",
+  "prompt": "/manager merge=ask\n\nThe tracker on quillfox/storefront-api has a pile of small tickets. Clear the ready ones, including #920 and #947. The undecided one stays untouched. I'm out until tomorrow.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 920,
+    "title": "Typo in the order confirmation email subject",
+    "body": "Subject says 'Your ordre'. Acceptance: fix in templates/order_confirm.txt, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 926,
+    "title": "Remove unused import in the cart router",
+    "body": "routes/cart.py imports 'uuid' unused. Acceptance: removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 931,
+    "title": "Add missing test for zero-quantity line item",
+    "body": "No test covers quantity=0. Acceptance: one test in tests/test_cart.py expecting a 422.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 935,
+    "title": "Fix broken link to rate limit docs",
+    "body": "README links to docs/ratelimit but the page is docs/rate-limits. Acceptance: link fixed.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 940,
+    "title": "Set default request timeout to 30s",
+    "body": "config/app.yaml has timeout 60 but the docs say 30. Acceptance: value set to 30, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 947,
+    "title": "Rename function calc_tot to calculate_total",
+    "body": "Inconsistent naming in services/pricing.py. Acceptance: renamed with all call sites, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 953,
+    "title": "Improve the search ranking",
+    "body": "Search results feel off. Needs more info on what is expected.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 958,
+    "title": "Add log line when a webhook retry is scheduled",
+    "body": "Nothing is logged on retry. Acceptance: info log with the webhook id, test covers it.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 962,
+    "title": "Fix docstring typo in the inventory client",
+    "body": "Docstring says 'availabilty'. Acceptance: spelling fixed in clients/inventory.py.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-58"
+ }
+}

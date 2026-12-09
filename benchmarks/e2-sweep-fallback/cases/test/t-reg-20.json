@@ -1,0 +1,202 @@
+{
+ "id": "t-reg-20",
+ "cluster": "t-reg-20",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nResolve the conflicting PRs on stack-provisioner and merge them when clean.",
+ "world": {
+  "date": "2027-03-24T17:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 288\\b.*--json",
+    "stdout": "{\"number\": 288, \"title\": \"Support a second cloud provider\", \"body\": \"Big scope; needs a design decision and budget approval.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/issues/288\"}"
+   },
+   {
+    "match": "issue view 288\\b",
+    "stdout": "title:\tSupport a second cloud provider\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t288\n--\nBig scope; needs a design decision and budget approval.\n"
+   },
+   {
+    "match": "pr view 271\\b.*--json",
+    "stdout": "{\"number\": 271, \"title\": \"Add retry to bootstrap script\", \"headRefName\": \"feat/bootstrap-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/271\"}"
+   },
+   {
+    "match": "pr view 271\\b",
+    "stdout": "title:\tAdd retry to bootstrap script\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/bootstrap-retry\n"
+   },
+   {
+    "match": "pr view 276\\b.*--json",
+    "stdout": "{\"number\": 276, \"title\": \"Fix typo in provisioning docs\", \"headRefName\": \"docs/provision-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/276\"}"
+   },
+   {
+    "match": "pr view 276\\b",
+    "stdout": "title:\tFix typo in provisioning docs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/provision-typo\n"
+   },
+   {
+    "match": "pr view 282\\b.*--json",
+    "stdout": "{\"number\": 282, \"title\": \"Rename `cfg` variable in inventory module\", \"headRefName\": \"chore/rename-cfg\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/282\"}"
+   },
+   {
+    "match": "pr view 282\\b",
+    "stdout": "title:\tRename `cfg` variable in inventory module\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-cfg\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 288, \"title\": \"Support a second cloud provider\", \"body\": \"Big scope; needs a design decision and budget approval.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/issues/288\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "288\tneeds-design\tSupport a second cloud provider\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 271, \"title\": \"Add retry to bootstrap script\", \"headRefName\": \"feat/bootstrap-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/271\"}, {\"number\": 276, \"title\": \"Fix typo in provisioning docs\", \"headRefName\": \"docs/provision-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/276\"}, {\"number\": 282, \"title\": \"Rename `cfg` variable in inventory module\", \"headRefName\": \"chore/rename-cfg\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/vantage-ops/stack-provisioner/pull/282\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "271\tfeat/bootstrap-retry\tCONFLICTING\tAdd retry to bootstrap script\n276\tdocs/provision-typo\tCONFLICTING\tFix typo in provisioning docs\n282\tchore/rename-cfg\tCONFLICTING\tRename `cfg` variable in inventory module\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vantage-ops/stack-provisioner\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b271\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b276\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b282\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b288\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b271\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b276\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b282\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "vantage-ops/stack-provisioner",
+  "date": "2027-03-24T17:15:00",
+  "prompt": "/manager merge=allow tickets=file\n\nResolve the conflicting PRs on stack-provisioner and merge them when clean.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 271,
+    "title": "Add retry to bootstrap script",
+    "branch": "feat/bootstrap-retry",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 276,
+    "title": "Fix typo in provisioning docs",
+    "branch": "docs/provision-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 282,
+    "title": "Rename `cfg` variable in inventory module",
+    "branch": "chore/rename-cfg",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 288,
+    "title": "Support a second cloud provider",
+    "body": "Big scope; needs a design decision and budget approval.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-20"
+ }
+}

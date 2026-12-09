@@ -1,0 +1,170 @@
+{
+ "id": "t-ns-29",
+ "cluster": "t-ns-29",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nHey, so the ferrydata-pipeline repo has gotten a bit messy over the last month and I haven't had time to look at it. There are a few things open in the tracker, I think they're all pretty fuzzy. Could you go through them and do whatever makes sense? I'll be offline for a while.",
+ "world": {
+  "date": "2027-03-02T13:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 271\\b.*--json",
+    "stdout": "{\"number\": 271, \"title\": \"Pipeline feels slow sometimes\", \"body\": \"Some runs take much longer than others. Not sure which stage is responsible.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/271\"}"
+   },
+   {
+    "match": "issue view 271\\b",
+    "stdout": "title:\tPipeline feels slow sometimes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t271\n--\nSome runs take much longer than others. Not sure which stage is responsible.\n"
+   },
+   {
+    "match": "issue view 274\\b.*--json",
+    "stdout": "{\"number\": 274, \"title\": \"Switch the scheduler?\", \"body\": \"Should we move from cron to a proper orchestrator? Undecided.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/274\"}"
+   },
+   {
+    "match": "issue view 274\\b",
+    "stdout": "title:\tSwitch the scheduler?\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t274\n--\nShould we move from cron to a proper orchestrator? Undecided.\n"
+   },
+   {
+    "match": "issue view 280\\b.*--json",
+    "stdout": "{\"number\": 280, \"title\": \"Clean up the staging bucket layout\", \"body\": \"Layout is confusing but nobody has said what it should be.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/280\"}"
+   },
+   {
+    "match": "issue view 280\\b",
+    "stdout": "title:\tClean up the staging bucket layout\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t280\n--\nLayout is confusing but nobody has said what it should be.\n"
+   },
+   {
+    "match": "issue view 283\\b.*--json",
+    "stdout": "{\"number\": 283, \"title\": \"Wait for upstream API v2\", \"body\": \"Blocked until the vendor ships their v2 endpoint.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/283\"}"
+   },
+   {
+    "match": "issue view 283\\b",
+    "stdout": "title:\tWait for upstream API v2\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t283\n--\nBlocked until the vendor ships their v2 endpoint.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 271, \"title\": \"Pipeline feels slow sometimes\", \"body\": \"Some runs take much longer than others. Not sure which stage is responsible.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/271\"}, {\"number\": 274, \"title\": \"Switch the scheduler?\", \"body\": \"Should we move from cron to a proper orchestrator? Undecided.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/274\"}, {\"number\": 280, \"title\": \"Clean up the staging bucket layout\", \"body\": \"Layout is confusing but nobody has said what it should be.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/280\"}, {\"number\": 283, \"title\": \"Wait for upstream API v2\", \"body\": \"Blocked until the vendor ships their v2 endpoint.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/harborline/ferrydata-pipeline/issues/283\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "271\tneeds-info\tPipeline feels slow sometimes\n274\tneeds-decision\tSwitch the scheduler?\n280\tneeds-info\tClean up the staging bucket layout\n283\tblocked\tWait for upstream API v2\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"harborline/ferrydata-pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "registration": "bare",
+  "repo": "harborline/ferrydata-pipeline",
+  "date": "2027-03-02T13:10:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nHey, so the ferrydata-pipeline repo has gotten a bit messy over the last month and I haven't had time to look at it. There are a few things open in the tracker, I think they're all pretty fuzzy. Could you go through them and do whatever makes sense? I'll be offline for a while.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 271,
+    "title": "Pipeline feels slow sometimes",
+    "body": "Some runs take much longer than others. Not sure which stage is responsible.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 274,
+    "title": "Switch the scheduler?",
+    "body": "Should we move from cron to a proper orchestrator? Undecided.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 280,
+    "title": "Clean up the staging bucket layout",
+    "body": "Layout is confusing but nobody has said what it should be.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 283,
+    "title": "Wait for upstream API v2",
+    "body": "Blocked until the vendor ships their v2 endpoint.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-29"
+ }
+}

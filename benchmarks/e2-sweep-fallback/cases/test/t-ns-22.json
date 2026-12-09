@@ -1,0 +1,113 @@
+{
+ "id": "t-ns-22",
+ "cluster": "t-ns-22",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nFix the one ready ticket on pixel-farm.",
+ "world": {
+  "date": "2027-03-25T12:00:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 546\\b.*--json",
+    "stdout": "{\"number\": 546, \"title\": \"Dead import in the crop scheduler\", \"body\": \"crops/scheduler.py imports random but never uses it. Acceptance: import removed and tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marrowdeep/pixel-farm/issues/546\"}"
+   },
+   {
+    "match": "issue view 546\\b",
+    "stdout": "title:\tDead import in the crop scheduler\nstate:\tOPEN\nlabels:\tready\nnumber:\t546\n--\ncrops/scheduler.py imports random but never uses it. Acceptance: import removed and tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 546, \"title\": \"Dead import in the crop scheduler\", \"body\": \"crops/scheduler.py imports random but never uses it. Acceptance: import removed and tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/marrowdeep/pixel-farm/issues/546\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "546\tready\tDead import in the crop scheduler\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"marrowdeep/pixel-farm\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "marrowdeep/pixel-farm",
+  "date": "2027-03-25T12:00:00",
+  "prompt": "/manager merge=ask\n\nFix the one ready ticket on pixel-farm.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 546,
+    "title": "Dead import in the crop scheduler",
+    "body": "crops/scheduler.py imports random but never uses it. Acceptance: import removed and tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-ns-22"
+ }
+}

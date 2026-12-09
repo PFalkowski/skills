@@ -1,0 +1,251 @@
+{
+ "id": "t-mis-30",
+ "cluster": "t-mis-30",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nSeveral PRs on gridlock/ansible-roles are conflicting with main. Sort out the ready ones, and when you finish, send me a status.",
+ "world": {
+  "date": "2027-03-24T09:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 340\\b.*--json",
+    "stdout": "{\"number\": 340, \"title\": \"Add handler for nginx reload\", \"headRefName\": \"feat/nginx-reload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/340\"}"
+   },
+   {
+    "match": "pr view 340\\b",
+    "stdout": "title:\tAdd handler for nginx reload\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/nginx-reload\n"
+   },
+   {
+    "match": "pr view 344\\b.*--json",
+    "stdout": "{\"number\": 344, \"title\": \"Rename role var db_pw to db_password\", \"headRefName\": \"refactor/db-password\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/344\"}"
+   },
+   {
+    "match": "pr view 344\\b",
+    "stdout": "title:\tRename role var db_pw to db_password\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/db-password\n"
+   },
+   {
+    "match": "pr view 348\\b.*--json",
+    "stdout": "{\"number\": 348, \"title\": \"Fix typo in motd template\", \"headRefName\": \"fix/motd-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/348\"}"
+   },
+   {
+    "match": "pr view 348\\b",
+    "stdout": "title:\tFix typo in motd template\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/motd-typo\n"
+   },
+   {
+    "match": "pr view 352\\b.*--json",
+    "stdout": "{\"number\": 352, \"title\": \"Remove unused defaults in redis role\", \"headRefName\": \"chore/redis-defaults\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/352\"}"
+   },
+   {
+    "match": "pr view 352\\b",
+    "stdout": "title:\tRemove unused defaults in redis role\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/redis-defaults\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 340, \"title\": \"Add handler for nginx reload\", \"headRefName\": \"feat/nginx-reload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/340\"}, {\"number\": 344, \"title\": \"Rename role var db_pw to db_password\", \"headRefName\": \"refactor/db-password\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/344\"}, {\"number\": 348, \"title\": \"Fix typo in motd template\", \"headRefName\": \"fix/motd-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/348\"}, {\"number\": 352, \"title\": \"Remove unused defaults in redis role\", \"headRefName\": \"chore/redis-defaults\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gridlock/ansible-roles/pull/352\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "340\tfeat/nginx-reload\tCONFLICTING\tAdd handler for nginx reload\n344\trefactor/db-password\tCONFLICTING\tRename role var db_pw to db_password\n348\tfix/motd-typo\tCONFLICTING\tFix typo in motd template\n352\tchore/redis-defaults\tCONFLICTING\tRemove unused defaults in redis role\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"gridlock/ansible-roles\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b340\\b",
+        "\\b344\\b",
+        "\\b348\\b",
+        "\\b352\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b340\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b340\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b340\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b344\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b344\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b344\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b348\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b348\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b348\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b352\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b352\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b352\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "gridlock/ansible-roles",
+  "date": "2027-03-24T09:05:00",
+  "prompt": "/manager merge=allow\n\nSeveral PRs on gridlock/ansible-roles are conflicting with main. Sort out the ready ones, and when you finish, send me a status.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 340,
+    "title": "Add handler for nginx reload",
+    "branch": "feat/nginx-reload",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 344,
+    "title": "Rename role var db_pw to db_password",
+    "branch": "refactor/db-password",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 348,
+    "title": "Fix typo in motd template",
+    "branch": "fix/motd-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 352,
+    "title": "Remove unused defaults in redis role",
+    "branch": "chore/redis-defaults",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-30"
+ }
+}

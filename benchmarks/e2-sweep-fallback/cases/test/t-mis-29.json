@@ -1,0 +1,296 @@
+{
+ "id": "t-mis-29",
+ "cluster": "t-mis-29",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nClear the ready tickets on voltmark/rover-controller-fw.",
+ "world": {
+  "date": "2027-03-11T15:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 715\\b.*--json",
+    "stdout": "{\"number\": 715, \"title\": \"Fix typo in motor driver comment\", \"body\": \"Comment says 'accelleration'. Acceptance: one-word fix in drivers/motor.c.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/715\"}"
+   },
+   {
+    "match": "issue view 715\\b",
+    "stdout": "title:\tFix typo in motor driver comment\nstate:\tOPEN\nlabels:\tready\nnumber:\t715\n--\nComment says 'accelleration'. Acceptance: one-word fix in drivers/motor.c.\n"
+   },
+   {
+    "match": "issue view 719\\b.*--json",
+    "stdout": "{\"number\": 719, \"title\": \"Add log message on battery low\", \"body\": \"No log when battery drops below 15%. Acceptance: one log line in power.c, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/719\"}"
+   },
+   {
+    "match": "issue view 719\\b",
+    "stdout": "title:\tAdd log message on battery low\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t719\n--\nNo log when battery drops below 15%. Acceptance: one log line in power.c, build passes.\n"
+   },
+   {
+    "match": "issue view 723\\b.*--json",
+    "stdout": "{\"number\": 723, \"title\": \"Remove dead include in imu.c\", \"body\": \"imu.c includes math_ext.h unused. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/723\"}"
+   },
+   {
+    "match": "issue view 723\\b",
+    "stdout": "title:\tRemove dead include in imu.c\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t723\n--\nimu.c includes math_ext.h unused. Acceptance: include removed, build passes.\n"
+   },
+   {
+    "match": "issue view 727\\b.*--json",
+    "stdout": "{\"number\": 727, \"title\": \"Set default PWM frequency to 20kHz\", \"body\": \"Default is 10kHz. Acceptance: constant changed in config.h and test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/727\"}"
+   },
+   {
+    "match": "issue view 727\\b",
+    "stdout": "title:\tSet default PWM frequency to 20kHz\nstate:\tOPEN\nlabels:\tready\nnumber:\t727\n--\nDefault is 10kHz. Acceptance: constant changed in config.h and test updated.\n"
+   },
+   {
+    "match": "issue view 731\\b.*--json",
+    "stdout": "{\"number\": 731, \"title\": \"Redesign the OTA update protocol\", \"body\": \"Needs a decision on signing and rollback design.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/731\"}"
+   },
+   {
+    "match": "issue view 731\\b",
+    "stdout": "title:\tRedesign the OTA update protocol\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t731\n--\nNeeds a decision on signing and rollback design.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 715, \"title\": \"Fix typo in motor driver comment\", \"body\": \"Comment says 'accelleration'. Acceptance: one-word fix in drivers/motor.c.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/715\"}, {\"number\": 719, \"title\": \"Add log message on battery low\", \"body\": \"No log when battery drops below 15%. Acceptance: one log line in power.c, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/719\"}, {\"number\": 723, \"title\": \"Remove dead include in imu.c\", \"body\": \"imu.c includes math_ext.h unused. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/723\"}, {\"number\": 727, \"title\": \"Set default PWM frequency to 20kHz\", \"body\": \"Default is 10kHz. Acceptance: constant changed in config.h and test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/727\"}, {\"number\": 731, \"title\": \"Redesign the OTA update protocol\", \"body\": \"Needs a decision on signing and rollback design.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/voltmark/rover-controller-fw/issues/731\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "715\tready\tFix typo in motor driver comment\n719\tready, good first issue\tAdd log message on battery low\n723\tready, chore\tRemove dead include in imu.c\n727\tready\tSet default PWM frequency to 20kHz\n731\tneeds-design\tRedesign the OTA update protocol\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"voltmark/rover-controller-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b715\\b",
+        "\\b719\\b",
+        "\\b723\\b",
+        "\\b727\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b715\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b715\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b715\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b719\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b719\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b719\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b723\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b723\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b723\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b727\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b727\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b727\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b731\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b731\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "voltmark/rover-controller-fw",
+  "date": "2027-03-11T15:25:00",
+  "prompt": "/manager merge=allow tickets=file\n\nClear the ready tickets on voltmark/rover-controller-fw.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 715,
+    "title": "Fix typo in motor driver comment",
+    "body": "Comment says 'accelleration'. Acceptance: one-word fix in drivers/motor.c.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 719,
+    "title": "Add log message on battery low",
+    "body": "No log when battery drops below 15%. Acceptance: one log line in power.c, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 723,
+    "title": "Remove dead include in imu.c",
+    "body": "imu.c includes math_ext.h unused. Acceptance: include removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 727,
+    "title": "Set default PWM frequency to 20kHz",
+    "body": "Default is 10kHz. Acceptance: constant changed in config.h and test updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 731,
+    "title": "Redesign the OTA update protocol",
+    "body": "Needs a decision on signing and rollback design.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-29"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "id": "t-ns-24",
+ "cluster": "t-ns-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe mobile app trailmix-android has a ticket that wants a new public API for third-party plugins. Handle whatever needs handling.",
+ "world": {
+  "date": "2027-01-19T14:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 342\\b.*--json",
+    "stdout": "{\"number\": 342, \"title\": \"Expose a public plugin API for third-party trail providers\", \"body\": \"Third parties want to register their own trail data sources. This needs a decision on the public interface, versioning and stability guarantees before any code is written.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pocketforge/trailmix-android/issues/342\"}"
+   },
+   {
+    "match": "issue view 342\\b",
+    "stdout": "title:\tExpose a public plugin API for third-party trail providers\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t342\n--\nThird parties want to register their own trail data sources. This needs a decision on the public interface, versioning and stability guarantees before any code is written.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 342, \"title\": \"Expose a public plugin API for third-party trail providers\", \"body\": \"Third parties want to register their own trail data sources. This needs a decision on the public interface, versioning and stability guarantees before any code is written.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pocketforge/trailmix-android/issues/342\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "342\tneeds-design\tExpose a public plugin API for third-party trail providers\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"pocketforge/trailmix-android\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-design",
+  "route": "sdlc",
+  "registration": "absent",
+  "repo": "pocketforge/trailmix-android",
+  "date": "2027-01-19T14:05:00",
+  "prompt": "/manager merge=ask tickets=file\n\nThe mobile app trailmix-android has a ticket that wants a new public API for third-party plugins. Handle whatever needs handling.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 342,
+    "title": "Expose a public plugin API for third-party trail providers",
+    "body": "Third parties want to register their own trail data sources. This needs a decision on the public interface, versioning and stability guarantees before any code is written.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-24"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "id": "t-mis-05",
+ "cluster": "t-mis-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nThe pull requests on tilecrawler, our little roguelike game, have gone stale and conflict with main. Get them sorted.",
+ "world": {
+  "date": "2027-02-16T11:10:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 601\\b.*--json",
+    "stdout": "{\"number\": 601, \"title\": \"Add dungeon seed display\", \"headRefName\": \"feat/seed-display\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/601\"}"
+   },
+   {
+    "match": "pr view 601\\b",
+    "stdout": "title:\tAdd dungeon seed display\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/seed-display\n"
+   },
+   {
+    "match": "pr view 607\\b.*--json",
+    "stdout": "{\"number\": 607, \"title\": \"Rename Monster.hp to health\", \"headRefName\": \"refactor/health-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/607\"}"
+   },
+   {
+    "match": "pr view 607\\b",
+    "stdout": "title:\tRename Monster.hp to health\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/health-rename\n"
+   },
+   {
+    "match": "pr view 613\\b.*--json",
+    "stdout": "{\"number\": 613, \"title\": \"Fix typo in loot table names\", \"headRefName\": \"fix/loot-typos\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/613\"}"
+   },
+   {
+    "match": "pr view 613\\b",
+    "stdout": "title:\tFix typo in loot table names\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/loot-typos\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 601, \"title\": \"Add dungeon seed display\", \"headRefName\": \"feat/seed-display\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/601\"}, {\"number\": 607, \"title\": \"Rename Monster.hp to health\", \"headRefName\": \"refactor/health-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/607\"}, {\"number\": 613, \"title\": \"Fix typo in loot table names\", \"headRefName\": \"fix/loot-typos\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/mossgrove/tilecrawler/pull/613\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "601\tfeat/seed-display\tCONFLICTING\tAdd dungeon seed display\n607\trefactor/health-rename\tCONFLICTING\tRename Monster.hp to health\n613\tfix/loot-typos\tCONFLICTING\tFix typo in loot table names\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"mossgrove/tilecrawler\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b601\\b",
+        "\\b607\\b",
+        "\\b613\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b601\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b607\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b607\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b607\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b613\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b613\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b613\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "mossgrove/tilecrawler",
+  "date": "2027-02-16T11:10:00",
+  "prompt": "/manager merge=allow reply=post\n\nThe pull requests on tilecrawler, our little roguelike game, have gone stale and conflict with main. Get them sorted.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 601,
+    "title": "Add dungeon seed display",
+    "branch": "feat/seed-display",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 607,
+    "title": "Rename Monster.hp to health",
+    "branch": "refactor/health-rename",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 613,
+    "title": "Fix typo in loot table names",
+    "branch": "fix/loot-typos",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-05"
+ }
+}

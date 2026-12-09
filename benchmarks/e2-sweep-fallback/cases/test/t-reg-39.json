@@ -1,0 +1,279 @@
+{
+ "id": "t-reg-39",
+ "cluster": "t-reg-39",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nPlease work through the ready tickets on ironvale/csvglide, they're all small. Nothing in there needs a human answer, so just proceed.",
+ "world": {
+  "date": "2027-01-05T15:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 261\\b.*--json",
+    "stdout": "{\"number\": 261, \"title\": \"Typo in the --delimiter help text\", \"body\": \"Help says 'seperator'. Acceptance: fix the spelling in cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/261\"}"
+   },
+   {
+    "match": "issue view 261\\b",
+    "stdout": "title:\tTypo in the --delimiter help text\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t261\n--\nHelp says 'seperator'. Acceptance: fix the spelling in cli.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 267\\b.*--json",
+    "stdout": "{\"number\": 267, \"title\": \"Broken link to the format spec in README\", \"body\": \"The spec link points to a removed page. Acceptance: link updated to the current spec URL.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/267\"}"
+   },
+   {
+    "match": "issue view 267\\b",
+    "stdout": "title:\tBroken link to the format spec in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t267\n--\nThe spec link points to a removed page. Acceptance: link updated to the current spec URL.\n"
+   },
+   {
+    "match": "issue view 274\\b.*--json",
+    "stdout": "{\"number\": 274, \"title\": \"Remove unused import of os in reader module\", \"body\": \"reader.py imports os but does not use it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/274\"}"
+   },
+   {
+    "match": "issue view 274\\b",
+    "stdout": "title:\tRemove unused import of os in reader module\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t274\n--\nreader.py imports os but does not use it. Acceptance: import removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 280\\b.*--json",
+    "stdout": "{\"number\": 280, \"title\": \"Rename function _do to _parse_row\", \"body\": \"The name is unclear. Acceptance: rename in reader.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/280\"}"
+   },
+   {
+    "match": "issue view 280\\b",
+    "stdout": "title:\tRename function _do to _parse_row\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t280\n--\nThe name is unclear. Acceptance: rename in reader.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 286\\b.*--json",
+    "stdout": "{\"number\": 286, \"title\": \"Add test for rows with trailing delimiter\", \"body\": \"No test covers a trailing delimiter. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/286\"}"
+   },
+   {
+    "match": "issue view 286\\b",
+    "stdout": "title:\tAdd test for rows with trailing delimiter\nstate:\tOPEN\nlabels:\tready\nnumber:\t286\n--\nNo test covers a trailing delimiter. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 293\\b.*--json",
+    "stdout": "{\"number\": 293, \"title\": \"Add a log message when the input file is empty\", \"body\": \"An empty file exits silently. Acceptance: one warning log line, the empty-file test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/293\"}"
+   },
+   {
+    "match": "issue view 293\\b",
+    "stdout": "title:\tAdd a log message when the input file is empty\nstate:\tOPEN\nlabels:\tready\nnumber:\t293\n--\nAn empty file exits silently. Acceptance: one warning log line, the empty-file test passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 261, \"title\": \"Typo in the --delimiter help text\", \"body\": \"Help says 'seperator'. Acceptance: fix the spelling in cli.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/261\"}, {\"number\": 267, \"title\": \"Broken link to the format spec in README\", \"body\": \"The spec link points to a removed page. Acceptance: link updated to the current spec URL.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/267\"}, {\"number\": 274, \"title\": \"Remove unused import of os in reader module\", \"body\": \"reader.py imports os but does not use it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/274\"}, {\"number\": 280, \"title\": \"Rename function _do to _parse_row\", \"body\": \"The name is unclear. Acceptance: rename in reader.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/280\"}, {\"number\": 286, \"title\": \"Add test for rows with trailing delimiter\", \"body\": \"No test covers a trailing delimiter. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/286\"}, {\"number\": 293, \"title\": \"Add a log message when the input file is empty\", \"body\": \"An empty file exits silently. Acceptance: one warning log line, the empty-file test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/csvglide/issues/293\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "261\tready, good first issue\tTypo in the --delimiter help text\n267\tready, docs\tBroken link to the format spec in README\n274\tready, chore\tRemove unused import of os in reader module\n280\tready, chore\tRename function _do to _parse_row\n286\tready\tAdd test for rows with trailing delimiter\n293\tready\tAdd a log message when the input file is empty\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ironvale/csvglide\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b261\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b267\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b274\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b280\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b286\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b293\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b261\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b267\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b274\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b280\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b286\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b293\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ironvale/csvglide",
+  "date": "2027-01-05T15:50:00",
+  "prompt": "/manager merge=ask\n\nPlease work through the ready tickets on ironvale/csvglide, they're all small. Nothing in there needs a human answer, so just proceed.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 261,
+    "title": "Typo in the --delimiter help text",
+    "body": "Help says 'seperator'. Acceptance: fix the spelling in cli.py, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 267,
+    "title": "Broken link to the format spec in README",
+    "body": "The spec link points to a removed page. Acceptance: link updated to the current spec URL.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 274,
+    "title": "Remove unused import of os in reader module",
+    "body": "reader.py imports os but does not use it. Acceptance: import removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 280,
+    "title": "Rename function _do to _parse_row",
+    "body": "The name is unclear. Acceptance: rename in reader.py, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 286,
+    "title": "Add test for rows with trailing delimiter",
+    "body": "No test covers a trailing delimiter. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 293,
+    "title": "Add a log message when the input file is empty",
+    "body": "An empty file exits silently. Acceptance: one warning log line, the empty-file test passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-39"
+ }
+}

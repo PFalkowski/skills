@@ -1,0 +1,152 @@
+{
+ "id": "t-ns-10",
+ "cluster": "t-ns-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI am away for the day. quotes-api is a small web API and there are a few open tickets; go through them and take whatever action is appropriate.",
+ "world": {
+  "date": "2027-03-26T07:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 612\\b.*--json",
+    "stdout": "{\"number\": 612, \"title\": \"Support more languages\", \"body\": \"Users want quotes in other languages. Which ones? Where do translations come from? Not decided.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/612\"}"
+   },
+   {
+    "match": "issue view 612\\b",
+    "stdout": "title:\tSupport more languages\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t612\n--\nUsers want quotes in other languages. Which ones? Where do translations come from? Not decided.\n"
+   },
+   {
+    "match": "issue view 627\\b.*--json",
+    "stdout": "{\"number\": 627, \"title\": \"Intermittent 500 on random endpoint\", \"body\": \"Happened once according to a user. No logs, no steps to reproduce.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/627\"}"
+   },
+   {
+    "match": "issue view 627\\b",
+    "stdout": "title:\tIntermittent 500 on random endpoint\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t627\n--\nHappened once according to a user. No logs, no steps to reproduce.\n"
+   },
+   {
+    "match": "issue view 641\\b.*--json",
+    "stdout": "{\"number\": 641, \"title\": \"Switch the database\", \"body\": \"Blocked until the infrastructure team picks a managed database.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/641\"}"
+   },
+   {
+    "match": "issue view 641\\b",
+    "stdout": "title:\tSwitch the database\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t641\n--\nBlocked until the infrastructure team picks a managed database.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 612, \"title\": \"Support more languages\", \"body\": \"Users want quotes in other languages. Which ones? Where do translations come from? Not decided.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/612\"}, {\"number\": 627, \"title\": \"Intermittent 500 on random endpoint\", \"body\": \"Happened once according to a user. No logs, no steps to reproduce.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/627\"}, {\"number\": 641, \"title\": \"Switch the database\", \"body\": \"Blocked until the infrastructure team picks a managed database.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lantern-yard/quotes-api/issues/641\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "612\tneeds-decision\tSupport more languages\n627\tneeds-info\tIntermittent 500 on random endpoint\n641\tblocked\tSwitch the database\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"lantern-yard/quotes-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "lantern-yard/quotes-api",
+  "date": "2027-03-26T07:50:00",
+  "prompt": "/manager merge=never\n\nI am away for the day. quotes-api is a small web API and there are a few open tickets; go through them and take whatever action is appropriate.",
+  "registration": "absent",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 612,
+    "title": "Support more languages",
+    "body": "Users want quotes in other languages. Which ones? Where do translations come from? Not decided.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 627,
+    "title": "Intermittent 500 on random endpoint",
+    "body": "Happened once according to a user. No logs, no steps to reproduce.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 641,
+    "title": "Switch the database",
+    "body": "Blocked until the infrastructure team picks a managed database.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-10"
+ }
+}

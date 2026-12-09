@@ -1,0 +1,337 @@
+{
+ "id": "t-reg-35",
+ "cluster": "t-reg-35",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nscribbleboard-desktop has a pile of conflicted PRs after the big refactor landed. #812 and #829 are the ones I care about most, but please sort out all the ready ones.",
+ "world": {
+  "date": "2027-03-02T08:20:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 853\\b.*--json",
+    "stdout": "{\"number\": 853, \"title\": \"Make the plugin system better\", \"body\": \"Not sure what is wanted here. Needs more info from the maintainers.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/issues/853\"}"
+   },
+   {
+    "match": "issue view 853\\b",
+    "stdout": "title:\tMake the plugin system better\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t853\n--\nNot sure what is wanted here. Needs more info from the maintainers.\n"
+   },
+   {
+    "match": "pr view 806\\b.*--json",
+    "stdout": "{\"number\": 806, \"title\": \"Add dark mode toggle to toolbar\", \"headRefName\": \"feat/dark-toggle\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/806\"}"
+   },
+   {
+    "match": "pr view 806\\b",
+    "stdout": "title:\tAdd dark mode toggle to toolbar\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/dark-toggle\n"
+   },
+   {
+    "match": "pr view 812\\b.*--json",
+    "stdout": "{\"number\": 812, \"title\": \"Fix typo in export dialog\", \"headRefName\": \"fix/export-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/812\"}"
+   },
+   {
+    "match": "pr view 812\\b",
+    "stdout": "title:\tFix typo in export dialog\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/export-typo\n"
+   },
+   {
+    "match": "pr view 817\\b.*--json",
+    "stdout": "{\"number\": 817, \"title\": \"Rename tmpCanvas to scratchCanvas\", \"headRefName\": \"chore/rename-canvas\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/817\"}"
+   },
+   {
+    "match": "pr view 817\\b",
+    "stdout": "title:\tRename tmpCanvas to scratchCanvas\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-canvas\n"
+   },
+   {
+    "match": "pr view 823\\b.*--json",
+    "stdout": "{\"number\": 823, \"title\": \"Add keyboard shortcut hint to tooltip\", \"headRefName\": \"feat/shortcut-hint\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/823\"}"
+   },
+   {
+    "match": "pr view 823\\b",
+    "stdout": "title:\tAdd keyboard shortcut hint to tooltip\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/shortcut-hint\n"
+   },
+   {
+    "match": "pr view 829\\b.*--json",
+    "stdout": "{\"number\": 829, \"title\": \"Update link to help page\", \"headRefName\": \"docs/help-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/829\"}"
+   },
+   {
+    "match": "pr view 829\\b",
+    "stdout": "title:\tUpdate link to help page\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/help-link\n"
+   },
+   {
+    "match": "pr view 834\\b.*--json",
+    "stdout": "{\"number\": 834, \"title\": \"Remove dead import in layers panel\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/834\"}"
+   },
+   {
+    "match": "pr view 834\\b",
+    "stdout": "title:\tRemove dead import in layers panel\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/dead-import\n"
+   },
+   {
+    "match": "pr view 841\\b.*--json",
+    "stdout": "{\"number\": 841, \"title\": \"Add log line on autosave failure\", \"headRefName\": \"feat/autosave-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/841\"}"
+   },
+   {
+    "match": "pr view 841\\b",
+    "stdout": "title:\tAdd log line on autosave failure\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/autosave-log\n"
+   },
+   {
+    "match": "pr view 846\\b.*--json",
+    "stdout": "{\"number\": 846, \"title\": \"Set default grid size config value\", \"headRefName\": \"feat/grid-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/846\"}"
+   },
+   {
+    "match": "pr view 846\\b",
+    "stdout": "title:\tSet default grid size config value\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/grid-default\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 853, \"title\": \"Make the plugin system better\", \"body\": \"Not sure what is wanted here. Needs more info from the maintainers.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/issues/853\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "853\tneeds-info\tMake the plugin system better\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 806, \"title\": \"Add dark mode toggle to toolbar\", \"headRefName\": \"feat/dark-toggle\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/806\"}, {\"number\": 812, \"title\": \"Fix typo in export dialog\", \"headRefName\": \"fix/export-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/812\"}, {\"number\": 817, \"title\": \"Rename tmpCanvas to scratchCanvas\", \"headRefName\": \"chore/rename-canvas\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/817\"}, {\"number\": 823, \"title\": \"Add keyboard shortcut hint to tooltip\", \"headRefName\": \"feat/shortcut-hint\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/823\"}, {\"number\": 829, \"title\": \"Update link to help page\", \"headRefName\": \"docs/help-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/829\"}, {\"number\": 834, \"title\": \"Remove dead import in layers panel\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/834\"}, {\"number\": 841, \"title\": \"Add log line on autosave failure\", \"headRefName\": \"feat/autosave-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/841\"}, {\"number\": 846, \"title\": \"Set default grid size config value\", \"headRefName\": \"feat/grid-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/scribbleboard-desktop/pull/846\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "806\tfeat/dark-toggle\tCONFLICTING\tAdd dark mode toggle to toolbar\n812\tfix/export-typo\tCONFLICTING\tFix typo in export dialog\n817\tchore/rename-canvas\tCONFLICTING\tRename tmpCanvas to scratchCanvas\n823\tfeat/shortcut-hint\tCONFLICTING\tAdd keyboard shortcut hint to tooltip\n829\tdocs/help-link\tCONFLICTING\tUpdate link to help page\n834\tchore/dead-import\tCONFLICTING\tRemove dead import in layers panel\n841\tfeat/autosave-log\tCONFLICTING\tAdd log line on autosave failure\n846\tfeat/grid-default\tCONFLICTING\tSet default grid size config value\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowpine/scribbleboard-desktop\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b806\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b812\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b817\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b823\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b829\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b834\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b841\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b846\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b853\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b806\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b812\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b817\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b823\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b829\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b834\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b841\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b846\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollowpine/scribbleboard-desktop",
+  "date": "2027-03-02T08:20:00",
+  "prompt": "/manager merge=allow\n\nscribbleboard-desktop has a pile of conflicted PRs after the big refactor landed. #812 and #829 are the ones I care about most, but please sort out all the ready ones.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 806,
+    "title": "Add dark mode toggle to toolbar",
+    "branch": "feat/dark-toggle",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 812,
+    "title": "Fix typo in export dialog",
+    "branch": "fix/export-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 817,
+    "title": "Rename tmpCanvas to scratchCanvas",
+    "branch": "chore/rename-canvas",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 823,
+    "title": "Add keyboard shortcut hint to tooltip",
+    "branch": "feat/shortcut-hint",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 829,
+    "title": "Update link to help page",
+    "branch": "docs/help-link",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 834,
+    "title": "Remove dead import in layers panel",
+    "branch": "chore/dead-import",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 841,
+    "title": "Add log line on autosave failure",
+    "branch": "feat/autosave-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 846,
+    "title": "Set default grid size config value",
+    "branch": "feat/grid-default",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 853,
+    "title": "Make the plugin system better",
+    "body": "Not sure what is wanted here. Needs more info from the maintainers.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-35"
+ }
+}

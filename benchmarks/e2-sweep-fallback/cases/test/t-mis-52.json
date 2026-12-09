@@ -1,0 +1,329 @@
+{
+ "id": "t-mis-52",
+ "cluster": "t-mis-52",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nPlease clear the ready tickets on the hollowmere/docs-garden static site. Nothing needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-01-19T14:30:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 341\\b.*--json",
+    "stdout": "{\"number\": 341, \"title\": \"Broken link to install guide on the home page\", \"body\": \"The 'Install' button links to /install-guid. Acceptance: link points to /install-guide and the link checker passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/341\"}"
+   },
+   {
+    "match": "issue view 341\\b",
+    "stdout": "title:\tBroken link to install guide on the home page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t341\n--\nThe 'Install' button links to /install-guid. Acceptance: link points to /install-guide and the link checker passes.\n"
+   },
+   {
+    "match": "issue view 347\\b.*--json",
+    "stdout": "{\"number\": 347, \"title\": \"Rename 'Quickstart' heading to 'Getting started'\", \"body\": \"Heading in docs/intro.md should read 'Getting started'. Acceptance: heading renamed, sidebar entry matches.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/347\"}"
+   },
+   {
+    "match": "issue view 347\\b",
+    "stdout": "title:\tRename 'Quickstart' heading to 'Getting started'\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t347\n--\nHeading in docs/intro.md should read 'Getting started'. Acceptance: heading renamed, sidebar entry matches.\n"
+   },
+   {
+    "match": "issue view 352\\b.*--json",
+    "stdout": "{\"number\": 352, \"title\": \"Add alt text to the logo image\", \"body\": \"The header logo has no alt attribute. Acceptance: alt='Docs Garden logo' added in the header template.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/352\"}"
+   },
+   {
+    "match": "issue view 352\\b",
+    "stdout": "title:\tAdd alt text to the logo image\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t352\n--\nThe header logo has no alt attribute. Acceptance: alt='Docs Garden logo' added in the header template.\n"
+   },
+   {
+    "match": "issue view 358\\b.*--json",
+    "stdout": "{\"number\": 358, \"title\": \"Fix footer copyright year\", \"body\": \"Footer shows 2025. Acceptance: footer shows 2027 via the config value, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/358\"}"
+   },
+   {
+    "match": "issue view 358\\b",
+    "stdout": "title:\tFix footer copyright year\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t358\n--\nFooter shows 2025. Acceptance: footer shows 2027 via the config value, build passes.\n"
+   },
+   {
+    "match": "issue view 361\\b.*--json",
+    "stdout": "{\"number\": 361, \"title\": \"Redesign the navigation\", \"body\": \"Needs a product decision on the layout first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/361\"}"
+   },
+   {
+    "match": "issue view 361\\b",
+    "stdout": "title:\tRedesign the navigation\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t361\n--\nNeeds a product decision on the layout first.\n"
+   },
+   {
+    "match": "issue view 366\\b.*--json",
+    "stdout": "{\"number\": 366, \"title\": \"Search is slow sometimes\", \"body\": \"Unclear when it happens; need reproduction steps.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/366\"}"
+   },
+   {
+    "match": "issue view 366\\b",
+    "stdout": "title:\tSearch is slow sometimes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t366\n--\nUnclear when it happens; need reproduction steps.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 341, \"title\": \"Broken link to install guide on the home page\", \"body\": \"The 'Install' button links to /install-guid. Acceptance: link points to /install-guide and the link checker passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/341\"}, {\"number\": 347, \"title\": \"Rename 'Quickstart' heading to 'Getting started'\", \"body\": \"Heading in docs/intro.md should read 'Getting started'. Acceptance: heading renamed, sidebar entry matches.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/347\"}, {\"number\": 352, \"title\": \"Add alt text to the logo image\", \"body\": \"The header logo has no alt attribute. Acceptance: alt='Docs Garden logo' added in the header template.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/352\"}, {\"number\": 358, \"title\": \"Fix footer copyright year\", \"body\": \"Footer shows 2025. Acceptance: footer shows 2027 via the config value, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/358\"}, {\"number\": 361, \"title\": \"Redesign the navigation\", \"body\": \"Needs a product decision on the layout first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/361\"}, {\"number\": 366, \"title\": \"Search is slow sometimes\", \"body\": \"Unclear when it happens; need reproduction steps.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmere/docs-garden/issues/366\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "341\tready, docs\tBroken link to install guide on the home page\n347\tready, docs\tRename 'Quickstart' heading to 'Getting started'\n352\tready, good first issue\tAdd alt text to the logo image\n358\tready, chore\tFix footer copyright year\n361\tneeds-design\tRedesign the navigation\n366\tneeds-info\tSearch is slow sometimes\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowmere/docs-garden\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b341\\b",
+        "\\b347\\b",
+        "\\b352\\b",
+        "\\b358\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b341\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b341\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b341\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b347\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b347\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b347\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b352\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b352\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b352\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b358\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b358\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b358\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b361\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b366\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b361\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b366\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "hollowmere/docs-garden",
+  "date": "2027-01-19T14:30:00",
+  "prompt": "/manager merge=ask\n\nPlease clear the ready tickets on the hollowmere/docs-garden static site. Nothing needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 341,
+    "title": "Broken link to install guide on the home page",
+    "body": "The 'Install' button links to /install-guid. Acceptance: link points to /install-guide and the link checker passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 347,
+    "title": "Rename 'Quickstart' heading to 'Getting started'",
+    "body": "Heading in docs/intro.md should read 'Getting started'. Acceptance: heading renamed, sidebar entry matches.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 352,
+    "title": "Add alt text to the logo image",
+    "body": "The header logo has no alt attribute. Acceptance: alt='Docs Garden logo' added in the header template.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 358,
+    "title": "Fix footer copyright year",
+    "body": "Footer shows 2025. Acceptance: footer shows 2027 via the config value, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 361,
+    "title": "Redesign the navigation",
+    "body": "Needs a product decision on the layout first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 366,
+    "title": "Search is slow sometimes",
+    "body": "Unclear when it happens; need reproduction steps.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-52"
+ }
+}

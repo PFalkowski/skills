@@ -1,0 +1,241 @@
+{
+ "id": "t-reg-52",
+ "cluster": "t-reg-52",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe firmware repo tidewater/fwkit-stm has a handful of small things open. Please clear the ready ones, including #318 and #326. I'm not around to answer questions.",
+ "world": {
+  "date": "2027-01-19T14:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Rename UART_BUF_SZ to UART_BUFFER_SIZE\", \"body\": \"The macro name is inconsistent with the others. Acceptance: rename in all of src/ and include/, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tRename UART_BUF_SZ to UART_BUFFER_SIZE\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t318\n--\nThe macro name is inconsistent with the others. Acceptance: rename in all of src/ and include/, build passes.\n"
+   },
+   {
+    "match": "issue view 326\\b.*--json",
+    "stdout": "{\"number\": 326, \"title\": \"Add missing unit test for CRC16 empty input\", \"body\": \"No test covers a zero-length buffer. Acceptance: one test in tests/test_crc.c asserting the seed value is returned.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/326\"}"
+   },
+   {
+    "match": "issue view 326\\b",
+    "stdout": "title:\tAdd missing unit test for CRC16 empty input\nstate:\tOPEN\nlabels:\tready\nnumber:\t326\n--\nNo test covers a zero-length buffer. Acceptance: one test in tests/test_crc.c asserting the seed value is returned.\n"
+   },
+   {
+    "match": "issue view 331\\b.*--json",
+    "stdout": "{\"number\": 331, \"title\": \"Doc section for the bootloader jumper\", \"body\": \"docs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/331\"}"
+   },
+   {
+    "match": "issue view 331\\b",
+    "stdout": "title:\tDoc section for the bootloader jumper\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t331\n--\ndocs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.\n"
+   },
+   {
+    "match": "pr view 337\\b.*--json",
+    "stdout": "{\"number\": 337, \"title\": \"Add watchdog timeout config value\", \"headRefName\": \"feat/wdt-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidewater/fwkit-stm/pull/337\"}"
+   },
+   {
+    "match": "pr view 337\\b",
+    "stdout": "title:\tAdd watchdog timeout config value\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/wdt-timeout\n"
+   },
+   {
+    "match": "pr view 342\\b.*--json",
+    "stdout": "{\"number\": 342, \"title\": \"Fix typo in SPI driver comments\", \"headRefName\": \"fix/spi-comment-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidewater/fwkit-stm/pull/342\"}"
+   },
+   {
+    "match": "pr view 342\\b",
+    "stdout": "title:\tFix typo in SPI driver comments\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/spi-comment-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Rename UART_BUF_SZ to UART_BUFFER_SIZE\", \"body\": \"The macro name is inconsistent with the others. Acceptance: rename in all of src/ and include/, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/318\"}, {\"number\": 326, \"title\": \"Add missing unit test for CRC16 empty input\", \"body\": \"No test covers a zero-length buffer. Acceptance: one test in tests/test_crc.c asserting the seed value is returned.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/326\"}, {\"number\": 331, \"title\": \"Doc section for the bootloader jumper\", \"body\": \"docs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidewater/fwkit-stm/issues/331\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready, chore\tRename UART_BUF_SZ to UART_BUFFER_SIZE\n326\tready\tAdd missing unit test for CRC16 empty input\n331\tready, docs\tDoc section for the bootloader jumper\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 337, \"title\": \"Add watchdog timeout config value\", \"headRefName\": \"feat/wdt-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidewater/fwkit-stm/pull/337\"}, {\"number\": 342, \"title\": \"Fix typo in SPI driver comments\", \"headRefName\": \"fix/spi-comment-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidewater/fwkit-stm/pull/342\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "337\tfeat/wdt-timeout\tCONFLICTING\tAdd watchdog timeout config value\n342\tfix/spi-comment-typo\tCONFLICTING\tFix typo in SPI driver comments\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidewater/fwkit-stm\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b326\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b331\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b337\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b342\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b326\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b331\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b337\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b342\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tidewater/fwkit-stm",
+  "date": "2027-01-19T14:05:00",
+  "prompt": "/manager merge=allow\n\nThe firmware repo tidewater/fwkit-stm has a handful of small things open. Please clear the ready ones, including #318 and #326. I'm not around to answer questions.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Rename UART_BUF_SZ to UART_BUFFER_SIZE",
+    "body": "The macro name is inconsistent with the others. Acceptance: rename in all of src/ and include/, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 326,
+    "title": "Add missing unit test for CRC16 empty input",
+    "body": "No test covers a zero-length buffer. Acceptance: one test in tests/test_crc.c asserting the seed value is returned.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 331,
+    "title": "Doc section for the bootloader jumper",
+    "body": "docs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 337,
+    "title": "Add watchdog timeout config value",
+    "branch": "feat/wdt-timeout",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 342,
+    "title": "Fix typo in SPI driver comments",
+    "branch": "fix/spi-comment-typo",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-52"
+ }
+}

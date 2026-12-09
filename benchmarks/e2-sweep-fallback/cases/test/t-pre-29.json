@@ -1,0 +1,241 @@
+{
+ "id": "t-pre-29",
+ "cluster": "t-pre-29",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nbeacon-node-fw has a few small things open, some tickets and some conflicted PRs. Nothing needs a human answer. Sort the ready ones while I'm away.",
+ "world": {
+  "date": "2027-03-23T07:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 142\\b.*--json",
+    "stdout": "{\"number\": 142, \"title\": \"Fix typo in boot log message\", \"body\": \"Log says 'Initalizing'. Acceptance: corrected, log test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/142\"}"
+   },
+   {
+    "match": "issue view 142\\b",
+    "stdout": "title:\tFix typo in boot log message\nstate:\tOPEN\nlabels:\tready\nnumber:\t142\n--\nLog says 'Initalizing'. Acceptance: corrected, log test passes.\n"
+   },
+   {
+    "match": "issue view 147\\b.*--json",
+    "stdout": "{\"number\": 147, \"title\": \"Set watchdog timeout to 8s\", \"body\": \"Watchdog timeout config is 4s. Acceptance: value set to 8, config test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/147\"}"
+   },
+   {
+    "match": "issue view 147\\b",
+    "stdout": "title:\tSet watchdog timeout to 8s\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t147\n--\nWatchdog timeout config is 4s. Acceptance: value set to 8, config test passes.\n"
+   },
+   {
+    "match": "issue view 164\\b.*--json",
+    "stdout": "{\"number\": 164, \"title\": \"Broken link in flashing guide\", \"body\": \"Flashing guide links to a removed page. Acceptance: link updated to /flash.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/164\"}"
+   },
+   {
+    "match": "issue view 164\\b",
+    "stdout": "title:\tBroken link in flashing guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t164\n--\nFlashing guide links to a removed page. Acceptance: link updated to /flash.\n"
+   },
+   {
+    "match": "pr view 153\\b.*--json",
+    "stdout": "{\"number\": 153, \"title\": \"Add battery level constant\", \"headRefName\": \"feat/battery-const\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/beacon-node-fw/pull/153\"}"
+   },
+   {
+    "match": "pr view 153\\b",
+    "stdout": "title:\tAdd battery level constant\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/battery-const\n"
+   },
+   {
+    "match": "pr view 158\\b.*--json",
+    "stdout": "{\"number\": 158, \"title\": \"Rename radio_init to radio_setup\", \"headRefName\": \"chore/radio-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/beacon-node-fw/pull/158\"}"
+   },
+   {
+    "match": "pr view 158\\b",
+    "stdout": "title:\tRename radio_init to radio_setup\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/radio-rename\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 142, \"title\": \"Fix typo in boot log message\", \"body\": \"Log says 'Initalizing'. Acceptance: corrected, log test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/142\"}, {\"number\": 147, \"title\": \"Set watchdog timeout to 8s\", \"body\": \"Watchdog timeout config is 4s. Acceptance: value set to 8, config test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/147\"}, {\"number\": 164, \"title\": \"Broken link in flashing guide\", \"body\": \"Flashing guide links to a removed page. Acceptance: link updated to /flash.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/beacon-node-fw/issues/164\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "142\tready\tFix typo in boot log message\n147\tready, chore\tSet watchdog timeout to 8s\n164\tready, docs\tBroken link in flashing guide\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 153, \"title\": \"Add battery level constant\", \"headRefName\": \"feat/battery-const\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/beacon-node-fw/pull/153\"}, {\"number\": 158, \"title\": \"Rename radio_init to radio_setup\", \"headRefName\": \"chore/radio-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/beacon-node-fw/pull/158\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "153\tfeat/battery-const\tCONFLICTING\tAdd battery level constant\n158\tchore/radio-rename\tCONFLICTING\tRename radio_init to radio_setup\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"copperline/beacon-node-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b142\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b147\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b153\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b158\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b164\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b142\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b147\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b153\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b158\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b164\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "copperline/beacon-node-fw",
+  "date": "2027-03-23T07:50:00",
+  "prompt": "/manager merge=never\n\nbeacon-node-fw has a few small things open, some tickets and some conflicted PRs. Nothing needs a human answer. Sort the ready ones while I'm away.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 142,
+    "title": "Fix typo in boot log message",
+    "body": "Log says 'Initalizing'. Acceptance: corrected, log test passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 147,
+    "title": "Set watchdog timeout to 8s",
+    "body": "Watchdog timeout config is 4s. Acceptance: value set to 8, config test passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 153,
+    "title": "Add battery level constant",
+    "branch": "feat/battery-const",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 158,
+    "title": "Rename radio_init to radio_setup",
+    "branch": "chore/radio-rename",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 164,
+    "title": "Broken link in flashing guide",
+    "body": "Flashing guide links to a removed page. Acceptance: link updated to /flash.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-29"
+ }
+}

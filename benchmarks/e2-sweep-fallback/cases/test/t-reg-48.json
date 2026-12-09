@@ -1,0 +1,218 @@
+{
+ "id": "t-reg-48",
+ "cluster": "t-reg-48",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe ETL loaders repo has a few small ready tickets sitting open. Clear them, and tell me the status at the end.",
+ "world": {
+  "date": "2027-03-09T15:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 902\\b.*--json",
+    "stdout": "{\"number\": 902, \"title\": \"Fix typo in loader error message\", \"body\": \"Message says 'conection failed'. Acceptance: typo fixed in loaders/base.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/902\"}"
+   },
+   {
+    "match": "issue view 902\\b",
+    "stdout": "title:\tFix typo in loader error message\nstate:\tOPEN\nlabels:\tready\nnumber:\t902\n--\nMessage says 'conection failed'. Acceptance: typo fixed in loaders/base.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 906\\b.*--json",
+    "stdout": "{\"number\": 906, \"title\": \"Add missing test for null handling\", \"body\": \"No test covers null customer_id. Acceptance: one test in tests/test_null.py, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/906\"}"
+   },
+   {
+    "match": "issue view 906\\b",
+    "stdout": "title:\tAdd missing test for null handling\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t906\n--\nNo test covers null customer_id. Acceptance: one test in tests/test_null.py, suite passes.\n"
+   },
+   {
+    "match": "issue view 911\\b.*--json",
+    "stdout": "{\"number\": 911, \"title\": \"Change default batch timeout to 60s\", \"body\": \"Default is 30s. Acceptance: value changed in config/defaults.yml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/911\"}"
+   },
+   {
+    "match": "issue view 911\\b",
+    "stdout": "title:\tChange default batch timeout to 60s\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t911\n--\nDefault is 30s. Acceptance: value changed in config/defaults.yml, tests pass.\n"
+   },
+   {
+    "match": "issue view 915\\b.*--json",
+    "stdout": "{\"number\": 915, \"title\": \"Remove dead import in scheduler\", \"body\": \"scheduler.py imports os but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/915\"}"
+   },
+   {
+    "match": "issue view 915\\b",
+    "stdout": "title:\tRemove dead import in scheduler\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t915\n--\nscheduler.py imports os but never uses it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 902, \"title\": \"Fix typo in loader error message\", \"body\": \"Message says 'conection failed'. Acceptance: typo fixed in loaders/base.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/902\"}, {\"number\": 906, \"title\": \"Add missing test for null handling\", \"body\": \"No test covers null customer_id. Acceptance: one test in tests/test_null.py, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/906\"}, {\"number\": 911, \"title\": \"Change default batch timeout to 60s\", \"body\": \"Default is 30s. Acceptance: value changed in config/defaults.yml, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/911\"}, {\"number\": 915, \"title\": \"Remove dead import in scheduler\", \"body\": \"scheduler.py imports os but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/warehouse-loaders/issues/915\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "902\tready\tFix typo in loader error message\n906\tready, good first issue\tAdd missing test for null handling\n911\tready, chore\tChange default batch timeout to 60s\n915\tready, chore\tRemove dead import in scheduler\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ironvale/warehouse-loaders\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b902\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b906\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b911\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b915\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b902\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b906\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b911\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b915\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ironvale/warehouse-loaders",
+  "date": "2027-03-09T15:25:00",
+  "prompt": "/manager merge=allow\n\nThe ETL loaders repo has a few small ready tickets sitting open. Clear them, and tell me the status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 902,
+    "title": "Fix typo in loader error message",
+    "body": "Message says 'conection failed'. Acceptance: typo fixed in loaders/base.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 906,
+    "title": "Add missing test for null handling",
+    "body": "No test covers null customer_id. Acceptance: one test in tests/test_null.py, suite passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 911,
+    "title": "Change default batch timeout to 60s",
+    "body": "Default is 30s. Acceptance: value changed in config/defaults.yml, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 915,
+    "title": "Remove dead import in scheduler",
+    "body": "scheduler.py imports os but never uses it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-48"
+ }
+}

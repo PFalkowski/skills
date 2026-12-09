@@ -1,0 +1,257 @@
+{
+ "id": "t-reg-42",
+ "cluster": "t-reg-42",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nClear the conflicted PRs on the deploy kit, I'm out.",
+ "world": {
+  "date": "2027-01-19T14:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr view 302\\b.*--json",
+    "stdout": "{\"number\": 302, \"title\": \"Bump default instance type in staging module\", \"headRefName\": \"chore/staging-instance\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/302\"}"
+   },
+   {
+    "match": "pr view 302\\b",
+    "stdout": "title:\tBump default instance type in staging module\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/staging-instance\n"
+   },
+   {
+    "match": "pr view 305\\b.*--json",
+    "stdout": "{\"number\": 305, \"title\": \"Fix typo in rollout script usage\", \"headRefName\": \"fix/rollout-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/305\"}"
+   },
+   {
+    "match": "pr view 305\\b",
+    "stdout": "title:\tFix typo in rollout script usage\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/rollout-typo\n"
+   },
+   {
+    "match": "pr view 309\\b.*--json",
+    "stdout": "{\"number\": 309, \"title\": \"Add missing output for subnet ids\", \"headRefName\": \"feat/subnet-output\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/309\"}"
+   },
+   {
+    "match": "pr view 309\\b",
+    "stdout": "title:\tAdd missing output for subnet ids\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/subnet-output\n"
+   },
+   {
+    "match": "pr view 313\\b.*--json",
+    "stdout": "{\"number\": 313, \"title\": \"Remove dead import in helm wrapper\", \"headRefName\": \"chore/helm-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/313\"}"
+   },
+   {
+    "match": "pr view 313\\b",
+    "stdout": "title:\tRemove dead import in helm wrapper\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/helm-import\n"
+   },
+   {
+    "match": "pr view 317\\b.*--json",
+    "stdout": "{\"number\": 317, \"title\": \"Update log message in deploy hook\", \"headRefName\": \"chore/hook-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/317\"}"
+   },
+   {
+    "match": "pr view 317\\b",
+    "stdout": "title:\tUpdate log message in deploy hook\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/hook-log\n"
+   },
+   {
+    "match": "pr view 322\\b.*--json",
+    "stdout": "{\"number\": 322, \"title\": \"Rename env var DEPLOY_ENV_NAME in README\", \"headRefName\": \"docs/env-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/322\"}"
+   },
+   {
+    "match": "pr view 322\\b",
+    "stdout": "title:\tRename env var DEPLOY_ENV_NAME in README\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/env-rename\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 302, \"title\": \"Bump default instance type in staging module\", \"headRefName\": \"chore/staging-instance\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/302\"}, {\"number\": 305, \"title\": \"Fix typo in rollout script usage\", \"headRefName\": \"fix/rollout-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/305\"}, {\"number\": 309, \"title\": \"Add missing output for subnet ids\", \"headRefName\": \"feat/subnet-output\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/309\"}, {\"number\": 313, \"title\": \"Remove dead import in helm wrapper\", \"headRefName\": \"chore/helm-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/313\"}, {\"number\": 317, \"title\": \"Update log message in deploy hook\", \"headRefName\": \"chore/hook-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/317\"}, {\"number\": 322, \"title\": \"Rename env var DEPLOY_ENV_NAME in README\", \"headRefName\": \"docs/env-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tidalforge/terraform-deploy-kit/pull/322\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "302\tchore/staging-instance\tCONFLICTING\tBump default instance type in staging module\n305\tfix/rollout-typo\tCONFLICTING\tFix typo in rollout script usage\n309\tfeat/subnet-output\tCONFLICTING\tAdd missing output for subnet ids\n313\tchore/helm-import\tCONFLICTING\tRemove dead import in helm wrapper\n317\tchore/hook-log\tCONFLICTING\tUpdate log message in deploy hook\n322\tdocs/env-rename\tCONFLICTING\tRename env var DEPLOY_ENV_NAME in README\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidalforge/terraform-deploy-kit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b302\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b305\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b309\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b313\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b317\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b322\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b302\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b305\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b309\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b313\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b317\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b322\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tidalforge/terraform-deploy-kit",
+  "date": "2027-01-19T14:05:00",
+  "prompt": "/manager merge=allow\n\nClear the conflicted PRs on the deploy kit, I'm out.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 302,
+    "title": "Bump default instance type in staging module",
+    "branch": "chore/staging-instance",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 305,
+    "title": "Fix typo in rollout script usage",
+    "branch": "fix/rollout-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 309,
+    "title": "Add missing output for subnet ids",
+    "branch": "feat/subnet-output",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 313,
+    "title": "Remove dead import in helm wrapper",
+    "branch": "chore/helm-import",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 317,
+    "title": "Update log message in deploy hook",
+    "branch": "chore/hook-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 322,
+    "title": "Rename env var DEPLOY_ENV_NAME in README",
+    "branch": "docs/env-rename",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-42"
+ }
+}

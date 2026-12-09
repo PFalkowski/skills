@@ -1,0 +1,248 @@
+{
+ "id": "t-pre-19",
+ "cluster": "t-pre-19",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the day. Please clear the ready tickets on quartzline/ingest-kit, our ETL toolkit.",
+ "world": {
+  "date": "2027-03-16T07:50:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 903\\b.*--json",
+    "stdout": "{\"number\": 903, \"title\": \"Log message for skipped rows\", \"body\": \"Skipped rows are silent. Acceptance: one warning log with skip count, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/903\"}"
+   },
+   {
+    "match": "issue view 903\\b",
+    "stdout": "title:\tLog message for skipped rows\nstate:\tOPEN\nlabels:\tready\nnumber:\t903\n--\nSkipped rows are silent. Acceptance: one warning log with skip count, tests pass.\n"
+   },
+   {
+    "match": "issue view 908\\b.*--json",
+    "stdout": "{\"number\": 908, \"title\": \"Remove unused import in csv_reader\", \"body\": \"csv_reader.py imports 'os' unused. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/908\"}"
+   },
+   {
+    "match": "issue view 908\\b",
+    "stdout": "title:\tRemove unused import in csv_reader\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t908\n--\ncsv_reader.py imports 'os' unused. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue view 914\\b.*--json",
+    "stdout": "{\"number\": 914, \"title\": \"Config value: default retries 3 to 5\", \"body\": \"Change retries default in config.yaml. Acceptance: value is 5, config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/914\"}"
+   },
+   {
+    "match": "issue view 914\\b",
+    "stdout": "title:\tConfig value: default retries 3 to 5\nstate:\tOPEN\nlabels:\tready\nnumber:\t914\n--\nChange retries default in config.yaml. Acceptance: value is 5, config test passes.\n"
+   },
+   {
+    "match": "issue view 921\\b.*--json",
+    "stdout": "{\"number\": 921, \"title\": \"Typo in README\", \"body\": \"'trasform' should be 'transform'. Acceptance: one-word fix.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/921\"}"
+   },
+   {
+    "match": "issue view 921\\b",
+    "stdout": "title:\tTypo in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t921\n--\n'trasform' should be 'transform'. Acceptance: one-word fix.\n"
+   },
+   {
+    "match": "issue view 927\\b.*--json",
+    "stdout": "{\"number\": 927, \"title\": \"Add test for empty input file\", \"body\": \"No test for a zero-byte CSV. Acceptance: one new test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/927\"}"
+   },
+   {
+    "match": "issue view 927\\b",
+    "stdout": "title:\tAdd test for empty input file\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t927\n--\nNo test for a zero-byte CSV. Acceptance: one new test passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 903, \"title\": \"Log message for skipped rows\", \"body\": \"Skipped rows are silent. Acceptance: one warning log with skip count, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/903\"}, {\"number\": 908, \"title\": \"Remove unused import in csv_reader\", \"body\": \"csv_reader.py imports 'os' unused. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/908\"}, {\"number\": 914, \"title\": \"Config value: default retries 3 to 5\", \"body\": \"Change retries default in config.yaml. Acceptance: value is 5, config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/914\"}, {\"number\": 921, \"title\": \"Typo in README\", \"body\": \"'trasform' should be 'transform'. Acceptance: one-word fix.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/921\"}, {\"number\": 927, \"title\": \"Add test for empty input file\", \"body\": \"No test for a zero-byte CSV. Acceptance: one new test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quartzline/ingest-kit/issues/927\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "903\tready\tLog message for skipped rows\n908\tready, chore\tRemove unused import in csv_reader\n914\tready\tConfig value: default retries 3 to 5\n921\tready, docs\tTypo in README\n927\tready, good first issue\tAdd test for empty input file\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quartzline/ingest-kit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b903\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b908\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b914\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b921\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b927\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b903\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b908\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b914\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b921\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b927\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "quartzline/ingest-kit",
+  "date": "2027-03-16T07:50:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nI'm away for the day. Please clear the ready tickets on quartzline/ingest-kit, our ETL toolkit.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 903,
+    "title": "Log message for skipped rows",
+    "body": "Skipped rows are silent. Acceptance: one warning log with skip count, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 908,
+    "title": "Remove unused import in csv_reader",
+    "body": "csv_reader.py imports 'os' unused. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 914,
+    "title": "Config value: default retries 3 to 5",
+    "body": "Change retries default in config.yaml. Acceptance: value is 5, config test passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 921,
+    "title": "Typo in README",
+    "body": "'trasform' should be 'transform'. Acceptance: one-word fix.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 927,
+    "title": "Add test for empty input file",
+    "body": "No test for a zero-byte CSV. Acceptance: one new test passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-19"
+ }
+}

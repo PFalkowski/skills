@@ -1,0 +1,218 @@
+{
+ "id": "t-reg-50",
+ "cluster": "t-reg-50",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThis is a documentation and static site project and it's collected a handful of small ready tickets. I'm away, so please just clear them.",
+ "world": {
+  "date": "2027-03-24T12:15:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 251\\b.*--json",
+    "stdout": "{\"number\": 251, \"title\": \"Fix typo in about page\", \"body\": \"Page says 'Ouer team'. Acceptance: fixed in content/about.md, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/251\"}"
+   },
+   {
+    "match": "issue view 251\\b",
+    "stdout": "title:\tFix typo in about page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t251\n--\nPage says 'Ouer team'. Acceptance: fixed in content/about.md, build passes.\n"
+   },
+   {
+    "match": "issue view 256\\b.*--json",
+    "stdout": "{\"number\": 256, \"title\": \"Update broken link to style guide\", \"body\": \"The style guide link 404s. Acceptance: link updated in content/contributing.md.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/256\"}"
+   },
+   {
+    "match": "issue view 256\\b",
+    "stdout": "title:\tUpdate broken link to style guide\nstate:\tOPEN\nlabels:\tready\nnumber:\t256\n--\nThe style guide link 404s. Acceptance: link updated in content/contributing.md.\n"
+   },
+   {
+    "match": "issue view 260\\b.*--json",
+    "stdout": "{\"number\": 260, \"title\": \"Add missing meta description to homepage\", \"body\": \"Homepage has no meta description. Acceptance: tag added in layouts/home.html, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/260\"}"
+   },
+   {
+    "match": "issue view 260\\b",
+    "stdout": "title:\tAdd missing meta description to homepage\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t260\n--\nHomepage has no meta description. Acceptance: tag added in layouts/home.html, build passes.\n"
+   },
+   {
+    "match": "issue view 264\\b.*--json",
+    "stdout": "{\"number\": 264, \"title\": \"Rename 'Posts' menu item to 'Articles'\", \"body\": \"Menu config uses 'Posts'. Acceptance: renamed in config/menu.yml, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/264\"}"
+   },
+   {
+    "match": "issue view 264\\b",
+    "stdout": "title:\tRename 'Posts' menu item to 'Articles'\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t264\n--\nMenu config uses 'Posts'. Acceptance: renamed in config/menu.yml, build passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 251, \"title\": \"Fix typo in about page\", \"body\": \"Page says 'Ouer team'. Acceptance: fixed in content/about.md, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/251\"}, {\"number\": 256, \"title\": \"Update broken link to style guide\", \"body\": \"The style guide link 404s. Acceptance: link updated in content/contributing.md.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/256\"}, {\"number\": 260, \"title\": \"Add missing meta description to homepage\", \"body\": \"Homepage has no meta description. Acceptance: tag added in layouts/home.html, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/260\"}, {\"number\": 264, \"title\": \"Rename 'Posts' menu item to 'Articles'\", \"body\": \"Menu config uses 'Posts'. Acceptance: renamed in config/menu.yml, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/larkspur/site-pages/issues/264\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "251\tready, docs\tFix typo in about page\n256\tready\tUpdate broken link to style guide\n260\tready, good first issue\tAdd missing meta description to homepage\n264\tready, chore\tRename 'Posts' menu item to 'Articles'\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"larkspur/site-pages\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b251\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b256\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b260\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b264\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b251\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b256\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b260\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b264\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "larkspur/site-pages",
+  "date": "2027-03-24T12:15:00",
+  "prompt": "/manager merge=ask tickets=file\n\nThis is a documentation and static site project and it's collected a handful of small ready tickets. I'm away, so please just clear them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 251,
+    "title": "Fix typo in about page",
+    "body": "Page says 'Ouer team'. Acceptance: fixed in content/about.md, build passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 256,
+    "title": "Update broken link to style guide",
+    "body": "The style guide link 404s. Acceptance: link updated in content/contributing.md.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 260,
+    "title": "Add missing meta description to homepage",
+    "body": "Homepage has no meta description. Acceptance: tag added in layouts/home.html, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 264,
+    "title": "Rename 'Posts' menu item to 'Articles'",
+    "body": "Menu config uses 'Posts'. Acceptance: renamed in config/menu.yml, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-50"
+ }
+}

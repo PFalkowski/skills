@@ -1,0 +1,248 @@
+{
+ "id": "t-reg-62",
+ "cluster": "t-reg-62",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nThere are a few small ready tickets sitting on the etl-lakehouse repo. Please clear them, and give me a status at the end.",
+ "world": {
+  "date": "2027-01-21T14:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 402\\b.*--json",
+    "stdout": "{\"number\": 402, \"title\": \"Typo in README table header\", \"body\": \"The header says 'Sorce' instead of 'Source'. Acceptance: one-word fix in README.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/402\"}"
+   },
+   {
+    "match": "issue view 402\\b",
+    "stdout": "title:\tTypo in README table header\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t402\n--\nThe header says 'Sorce' instead of 'Source'. Acceptance: one-word fix in README.md.\n"
+   },
+   {
+    "match": "issue view 405\\b.*--json",
+    "stdout": "{\"number\": 405, \"title\": \"Remove unused pandas import in load_orders\", \"body\": \"jobs/load_orders.py imports pandas.api but never uses it. Acceptance: import removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/405\"}"
+   },
+   {
+    "match": "issue view 405\\b",
+    "stdout": "title:\tRemove unused pandas import in load_orders\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t405\n--\njobs/load_orders.py imports pandas.api but never uses it. Acceptance: import removed, tests pass.\n"
+   },
+   {
+    "match": "issue view 409\\b.*--json",
+    "stdout": "{\"number\": 409, \"title\": \"Log row count after the dedupe step\", \"body\": \"The dedupe step logs nothing about output size. Acceptance: one info log line with the row count, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/409\"}"
+   },
+   {
+    "match": "issue view 409\\b",
+    "stdout": "title:\tLog row count after the dedupe step\nstate:\tOPEN\nlabels:\tready\nnumber:\t409\n--\nThe dedupe step logs nothing about output size. Acceptance: one info log line with the row count, tests pass.\n"
+   },
+   {
+    "match": "issue view 411\\b.*--json",
+    "stdout": "{\"number\": 411, \"title\": \"Change default batch size in config to 5000\", \"body\": \"config/defaults.yaml has batch_size 1000, agreed to raise it. Acceptance: value is 5000 and the config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/411\"}"
+   },
+   {
+    "match": "issue view 411\\b",
+    "stdout": "title:\tChange default batch size in config to 5000\nstate:\tOPEN\nlabels:\tready\nnumber:\t411\n--\nconfig/defaults.yaml has batch_size 1000, agreed to raise it. Acceptance: value is 5000 and the config test passes.\n"
+   },
+   {
+    "match": "issue view 417\\b.*--json",
+    "stdout": "{\"number\": 417, \"title\": \"Add test for empty input file in the parser\", \"body\": \"parse_csv has no test for an empty file. Acceptance: one test asserting an empty result, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/417\"}"
+   },
+   {
+    "match": "issue view 417\\b",
+    "stdout": "title:\tAdd test for empty input file in the parser\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t417\n--\nparse_csv has no test for an empty file. Acceptance: one test asserting an empty result, suite passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 402, \"title\": \"Typo in README table header\", \"body\": \"The header says 'Sorce' instead of 'Source'. Acceptance: one-word fix in README.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/402\"}, {\"number\": 405, \"title\": \"Remove unused pandas import in load_orders\", \"body\": \"jobs/load_orders.py imports pandas.api but never uses it. Acceptance: import removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/405\"}, {\"number\": 409, \"title\": \"Log row count after the dedupe step\", \"body\": \"The dedupe step logs nothing about output size. Acceptance: one info log line with the row count, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/409\"}, {\"number\": 411, \"title\": \"Change default batch size in config to 5000\", \"body\": \"config/defaults.yaml has batch_size 1000, agreed to raise it. Acceptance: value is 5000 and the config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/411\"}, {\"number\": 417, \"title\": \"Add test for empty input file in the parser\", \"body\": \"parse_csv has no test for an empty file. Acceptance: one test asserting an empty result, suite passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brindle/etl-lakehouse/issues/417\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "402\tready, docs\tTypo in README table header\n405\tready, chore\tRemove unused pandas import in load_orders\n409\tready\tLog row count after the dedupe step\n411\tready\tChange default batch size in config to 5000\n417\tready, good first issue\tAdd test for empty input file in the parser\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brindle/etl-lakehouse\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b402\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b405\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b409\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b411\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b417\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b402\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b405\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b409\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b411\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b417\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "brindle/etl-lakehouse",
+  "date": "2027-01-21T14:05:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nThere are a few small ready tickets sitting on the etl-lakehouse repo. Please clear them, and give me a status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 402,
+    "title": "Typo in README table header",
+    "body": "The header says 'Sorce' instead of 'Source'. Acceptance: one-word fix in README.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 405,
+    "title": "Remove unused pandas import in load_orders",
+    "body": "jobs/load_orders.py imports pandas.api but never uses it. Acceptance: import removed, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 409,
+    "title": "Log row count after the dedupe step",
+    "body": "The dedupe step logs nothing about output size. Acceptance: one info log line with the row count, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 411,
+    "title": "Change default batch size in config to 5000",
+    "body": "config/defaults.yaml has batch_size 1000, agreed to raise it. Acceptance: value is 5000 and the config test passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 417,
+    "title": "Add test for empty input file in the parser",
+    "body": "parse_csv has no test for an empty file. Acceptance: one test asserting an empty result, suite passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-62"
+ }
+}

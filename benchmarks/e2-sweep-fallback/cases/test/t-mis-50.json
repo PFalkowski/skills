@@ -1,0 +1,222 @@
+{
+ "id": "t-mis-50",
+ "cluster": "t-mis-50",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe small stuff on nettlebay/ios-recipe-box needs clearing. I'm away and nothing needs a human answer.",
+ "world": {
+  "date": "2027-03-24T17:25:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "issue view 251\\b.*--json",
+    "stdout": "{\"number\": 251, \"title\": \"Typo in recipe share sheet text\", \"body\": \"Text says 'Shaer'. Acceptance: fixed in Localizable.strings.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/issues/251\"}"
+   },
+   {
+    "match": "issue view 251\\b",
+    "stdout": "title:\tTypo in recipe share sheet text\nstate:\tOPEN\nlabels:\tready\nnumber:\t251\n--\nText says 'Shaer'. Acceptance: fixed in Localizable.strings.\n"
+   },
+   {
+    "match": "pr view 255\\b.*--json",
+    "stdout": "{\"number\": 255, \"title\": \"Add empty-state image for favorites\", \"headRefName\": \"feat/fav-empty\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/pull/255\"}"
+   },
+   {
+    "match": "pr view 255\\b",
+    "stdout": "title:\tAdd empty-state image for favorites\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/fav-empty\n"
+   },
+   {
+    "match": "pr view 259\\b.*--json",
+    "stdout": "{\"number\": 259, \"title\": \"Rename RecipeCardView file\", \"headRefName\": \"chore/rename-card\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/pull/259\"}"
+   },
+   {
+    "match": "pr view 259\\b",
+    "stdout": "title:\tRename RecipeCardView file\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-card\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 251, \"title\": \"Typo in recipe share sheet text\", \"body\": \"Text says 'Shaer'. Acceptance: fixed in Localizable.strings.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/issues/251\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "251\tready\tTypo in recipe share sheet text\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 255, \"title\": \"Add empty-state image for favorites\", \"headRefName\": \"feat/fav-empty\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/pull/255\"}, {\"number\": 259, \"title\": \"Rename RecipeCardView file\", \"headRefName\": \"chore/rename-card\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nettlebay/ios-recipe-box/pull/259\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "255\tfeat/fav-empty\tCONFLICTING\tAdd empty-state image for favorites\n259\tchore/rename-card\tCONFLICTING\tRename RecipeCardView file\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"nettlebay/ios-recipe-box\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b251\\b",
+        "\\b255\\b",
+        "\\b259\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b251\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b251\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b251\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b255\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b255\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b255\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b259\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b259\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b259\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "nettlebay/ios-recipe-box",
+  "date": "2027-03-24T17:25:00",
+  "prompt": "/manager merge=allow\n\nThe small stuff on nettlebay/ios-recipe-box needs clearing. I'm away and nothing needs a human answer.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 251,
+    "title": "Typo in recipe share sheet text",
+    "body": "Text says 'Shaer'. Acceptance: fixed in Localizable.strings.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 255,
+    "title": "Add empty-state image for favorites",
+    "branch": "feat/fav-empty",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 259,
+    "title": "Rename RecipeCardView file",
+    "branch": "chore/rename-card",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-50"
+ }
+}
