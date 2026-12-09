@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
 C = json.loads((HERE / "real_results.json").read_text(encoding="utf-8"))
+G = json.loads((HERE / "gate_results.json").read_text(encoding="utf-8"))
 MIX_CASES = {"slice": 72, "filing": 78, "tier": 44}
 MIX = {"slice": "slice review (2 strata, 72 cases)", "filing": "filing bar (3 strata, 78 cases)", "tier": "light tier (2 strata, 44 cases)"}
 pct = lambda x, n: f"{100 * x / n:.2f}%"
@@ -60,6 +61,74 @@ def real_table():
     return rows(out, ("| Scored run | Original verdict | Seeds | New verdicts | Match | Original sessions | Median new sessions (range) | Saved |", "|---|---|---|---|---|---|---|---|"))
 
 
+GATE_MIX = {**MIX, "rung2": "rung 2 design (4 strata, 200 cases, Sonnet)", "disk": "disk-space design (4 strata, 108 cases, control on 30%, Sonnet)"}
+cell = lambda v: f"{v[0]}/{v[1]} ({100 * v[2]:.1f} to {100 * v[3]:.1f}%)"
+
+
+def gate_rows(group):
+    return [r for r in G["rows"] if r["group"] == group]
+
+
+def gate_false_table():
+    out = []
+    for r in gate_rows("null") + gate_rows("boundary"):
+        out.append(f"| {GATE_MIX[r['mix']]} | {r['id']} | {cell(r['new']['IMPROVEMENT'])} | {r['old']['IMPROVEMENT'][0]} | {cell(r['new']['REGRESSION'])} | {r['old']['REGRESSION'][0]} |")
+    return rows(out, ("| Case mix | Scenario | New: false IMPROVEMENT | Old | New: false REGRESSION | Old |", "|---|---|---|---|---|---|"))
+
+
+def gate_power_table():
+    out = []
+    for r in gate_rows("power"):
+        out.append(f"| {GATE_MIX[r['mix']]} | {r['id'].replace('power', '').replace('-gap', ', gap ')} | {cell(r['old']['IMPROVEMENT'])} | {cell(r['new']['IMPROVEMENT'])} | {r['old']['mean_sessions']:g} | {r['new']['mean_sessions']:g} |")
+    return rows(out, ("| Case mix | Effect, gap | Old: IMPROVEMENT | New: IMPROVEMENT | Old sessions | New sessions |", "|---|---|---|---|---|---|"))
+
+
+def gate_equal_table():
+    out = []
+    for r in gate_rows("null"):
+        out.append(f"| {GATE_MIX[r['mix']]} | {r['gap']:g} | {cell(r['old']['NO_MEANINGFUL_CHANGE'])} | {cell(r['new']['NO_MEANINGFUL_CHANGE'])} | {r['old']['gate_open']}/{r['n']} | {r['new']['gate_open']}/{r['n']} | {r['old']['mean_sessions']:g} | {r['new']['mean_sessions']:g} |")
+    return rows(out, ("| Case mix | True gap | Old: NO_MEANINGFUL_CHANGE | New: NO_MEANINGFUL_CHANGE | Old: gate open | New: gate open | Old sessions | New sessions |", "|---|---|---|---|---|---|---|---|"))
+
+
+MARGIN_OF = {"disk": 0.05}
+null_rows = gate_rows("null")
+at_gap = lambda off: [r for r in null_rows if abs(r["gap"] - (MARGIN_OF.get(r["mix"], 0.10) + off)) < 1e-9]
+span = lambda rs, rule, field: (min(r[rule][field] / r["n"] for r in rs), max(r[rule][field] / r["n"] for r in rs))
+pctspan = lambda t: f"{100 * t[0]:.0f}% to {100 * t[1]:.0f}%"
+gate_at, gate_below = at_gap(0.0), at_gap(-0.05)
+crit = G["criteria"]
+verdict = lambda c: "passed" if c["passed"] else "FAILED"
+paired_regress = sum(r["paired"]["regression_only_new"] + r["paired"]["regression_only_old"] for r in G["rows"])
+disk_nmc = max(r["new"]["NO_MEANINGFUL_CHANGE"][0] for r in null_rows if r["mix"] == "disk")
+gate_section = f"""## (d) The observed-gap gate
+
+Claim, frozen in `gate-plan.json` before the run: the observed-gap gate keeps false IMPROVEMENT and false REGRESSION each at or below alpha/2 per direction, and it raises the chance of a decisive verdict.
+The owner decided on 2026-12-09 that step 7 compares the observed gap (A minus control, averaged over the mix) with the margin, as the fixed design does. Before that, step 7 used the one-sided lower bound of the gap.
+`gate_proof.py` runs both rules on the same simulated experiments, looks and futility stops included: each experiment's schedule, case probabilities and run outcomes are drawn once and analysed twice.
+Five case mixes (the three above, the rung 2 design of the manager and save-tokens benchmark, the disk-space design), alpha 0.05, 2000 experiments per false-verdict row and 1000 per power row, {G['seed_prefix']} seeds, {G['seconds']} seconds. Every rate is k of n with its Wilson 95% interval. "Old" is the lower-bound rule, "new" the observed gap.
+The old rule is reproduced by `gate_proof.py` from the pre-change script's lower bound; the two give identical reports on 900 experiments (`--check-old`).
+The A-to-control gap and the B-minus-A effect are exact in expectation over the case draw (an effect of "exactly the margin" varies a little from draw to draw), and the effect is spread over strata in proportion to the room each has.
+
+**Pass criteria, declared before the run.**
+- C1 {verdict(crit['C1'])}: in all {crit['C1']['rows']} cells (40 null and boundary rows, two directions each) the new rule's false-verdict rate has a Wilson upper bound at or below 0.025; the worst is {100 * crit['C1']['worst_upper_bound']:.2f}%.
+- C2 {verdict(crit['C2'])}: the new rule's IMPROVEMENT count is at least the old rule's on all 30 power rows, and its NO_MEANINGFUL_CHANGE count on all 20 equal-arm rows.
+- C3 {verdict(crit['C3'])}: IMPROVEMENT is higher in the sum and in at least one row on the light-tier mix ({crit['C3']['mixes']['tier']['old_sum']} to {crit['C3']['mixes']['tier']['new_sum']} of 6000, {crit['C3']['mixes']['tier']['rows_higher']} of 6 rows higher) and on the rung 2 mix ({crit['C3']['mixes']['rung2']['old_sum']} to {crit['C3']['mixes']['rung2']['new_sum']} of 6000, {crit['C3']['mixes']['rung2']['rows_higher']} of 6 rows higher).
+
+**C1 is a per-cell bound.** With 80 cells at 2000 experiments each, at the false-verdict rates measured here and treating the cells as independent, all cells pass together only about half to two thirds of the time (about 52% to 67%, depending on which runs' rates are used), although every true rate is below 2.5%. An independent rerun on fresh seeds missed one cell: disk-space, `boundary-margin-gaplarge` (true effect -margin, A-to-control gap 0.30), false REGRESSION 41 of 2000 (28 of 2000 in this run). The change cannot move that cell (REGRESSION was identical under both rules in 20000 paired runs), and a 20000-experiment follow-up put it at 307 of 20000 (Wilson 1.37 to 1.71%), under 2.5%. The plan and the results above are unchanged.
+
+**False verdicts.** Null rows are B equal to A at the true gap named; boundary rows are a true effect of +margin or -margin at gap 0.30 or margin plus 0.05. A verdict is false when it names a direction the truth is not beyond. The gate cannot block REGRESSION (step 4 comes first): the two rules give the same count in every row ({paired_regress} experiments differ on REGRESSION in {sum(r['n'] for r in G['rows'])}).
+
+{gate_false_table()}
+**Power.** True effect and A-to-control gap per row; "gap margin+0.05" is a skill the control only just trails. Mean sessions are per experiment, paired.
+
+{gate_power_table()}
+**Equal arms, and what the change costs.** At a true gap at or below the margin the run cannot show the skill, and the old rule almost always stopped it. The new rule lets it through in a share of runs: at a true gap equal to the margin the gate is open at the stopping look in {pctspan(span(gate_at, 'new', 'gate_open'))} of runs (old {pctspan(span(gate_at, 'old', 'gate_open'))}), at margin minus 0.05 in {pctspan(span(gate_below, 'new', 'gate_open'))} (old {pctspan(span(gate_below, 'old', 'gate_open'))}), and an open gate on equal arms usually ends as NO_MEANINGFUL_CHANGE. That is the point-estimate rule of the fixed design, accepted by the owner on 2026-12-09; it is the price of the gain on the power rows above. The disk-space rows cannot end NO_MEANINGFUL_CHANGE ({disk_nmc} of 2000 in all): the quality floor of 0.6 exceeds the arms' pass rate of about 0.4.
+
+{gate_equal_table()}
+**Not measured here.** No model session was run. The cases are simulated: the three pool mixes from the real pass rates above, the other two from Beta draws with the declared intraclass correlation. The control is a uniformly weaker version of A (its pass probability is A's times a constant), not a skill that fixes particular cases. Gate cases always pass. The disk-space and rung 2 mixes are Sonnet only. Margins are 0.10 (0.05 on the disk-space mix). Interactions among edits and other control fractions (the disk-space mix uses 0.3, the rest 1.0) were not varied. Sections (a) to (c) above were rerun under the new rule (their code is the same); the verdicts of the three scored runs do not change.
+"""
+
+
 nulls = [v for v in R["false_verdicts"].values()]
 edge = list(R["boundary"].values())
 idle = [c for claims in R["factorial"].values() for name, c in claims.items()]
@@ -72,9 +141,9 @@ ratio_text = f"{min(ratios):.1f}" if f"{min(ratios):.1f}" == f"{max(ratios):.1f}
 cur = R["current_method_null"]["tier"].get("NO_MEANINGFUL_CHANGE", 0)
 text = f"""# Proof report: efficient design
 
-Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Rebuild with
+Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`. The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -121,7 +190,7 @@ Margin 0.10 (the margin of the three scored runs). At an effect equal to the mar
 Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 
 {power_table(0.05)}
-On the 44-case light-tier mix the new design has less power than the current method at an effect of 0.30 ({[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["new_same_cases"]:.3f} against {[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["current"]:.3f}), and it reaches NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments, against about 68% for the current method. The cause is the verdict's step 7, which compares the lower bound of the skill's advantage over the control with the margin: on this mix the lower bound often falls below it, and the run ends INCONCLUSIVE ("skill not visible"). The current method (`score.py`) and its simulation use the point estimate there. This is a loss of the design on small mixes, not a measured gain; a mix of about 44 cases cannot settle a margin of 0.10 either way with this design.
+On the 44-case light-tier mix, at an effect of 0.30, the new design has power {[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["new_same_cases"]:.3f} against {[x for x in R["power"] if x["mix"]=="tier" and x["margin"]==0.10 and x["effect"]==0.30][0]["power"]["current"]:.3f} for the current method, and it reaches NO_MEANINGFUL_CHANGE in about {100 * R['false_verdicts']['tier corr 1.0']['nmc'] / 2000:.0f}% of equal-arm experiments, against about {100 * cur / 2000:.0f}% for the current method. Under the earlier lower-bound gate this mix was a loss (power 0.104 at effect 0.30, NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments): step 7 compared the lower bound of the skill's advantage over the control with the margin, and on 44 cases that bound often fell below it, so the run ended INCONCLUSIVE ("skill not visible"). Step 7 now uses the observed gap, as `score.py` does (section (d)). A mix this small still reaches NO_MEANINGFUL_CHANGE less often than the current method does.
 
 ## (c) The scored runs on main
 
@@ -137,6 +206,7 @@ every case it holds in about 246 of 250 seeds (futility in the rest), with no cr
 quarter-sized subsample passed the sensitivity gate in about 40% of draws on this run and made several runs fall to INCONCLUSIVE. No seed turned the light-tier REGRESSION into IMPROVEMENT, or any other verdict
 into IMPROVEMENT.
 
+{gate_section}
 ## Not validated
 
 - No new model session was run. The re-analysis reuses the original outputs, so it shows the verdicts survive one trial per case and arm, not that new sessions behave alike.
@@ -146,7 +216,7 @@ into IMPROVEMENT.
 - The gate rule is an observed failure and is untested as a population claim; the other-model subsample and the plan command's cost output are unit-tested only.
 - Futility is non-binding and its power cost is part of the rows above; no other futility threshold was tried.
 - NO_MEANINGFUL_CHANGE on 44 cases is reached in about {100 * R['false_verdicts']['tier corr 1.0']['nmc'] / 2000:.0f}% of equal-arm experiments, against about {100 * cur / 2000:.0f}% for the current method on the same cases (see `current_method_null` in `results.json`). The
-  larger mixes reach it about as often as the current method does.
+  larger mixes reach it at least as often as the current method does.
 - The sessions saved are counted, not priced; the cost per session depends on the arm text and model.
 """
 (HERE / "REPORT.md").write_text(text, encoding="utf-8")
