@@ -93,13 +93,14 @@ a result reachable; the owner may change them before the freeze, and the pilot r
 Authored blind by `author.py` (Sonnet sessions, no tools, charged to the ledger), one batch per session: 10 cases for each registered, missing and prefixed batch and 11 for each
 no-sweep batch, slots drawn by a seeded rule so the item counts (2 to 8 ready), kinds (tickets, conflicts, a mix), not-ready distractors, mandate keys and owner phrasing are
 balanced. A reply that is not JSON, and a spec that fails the rules of `build.spec_faults` or whose derived key fails its example runs, is retired by rule and listed in
-`pool-test.json`; `sample.py` then draws each stratum's quota from the valid pool with a fixed seed. Authors see AUTHORING.md and PREAMBLE.md only: no skill text,
+`pool-test.json`; `sample.py` then draws each stratum's quota from the valid pool with a fixed seed. Four more batches were authored later by the same rule (registered-8 and -9, nosweep-4 and -5, 0.22 USD), so the valid pool is now 87 registered, 69 missing, 30 prefixed and 54 no-sweep (the 5 retirements of the first pool stay; none of the new specs was retired). `pool-test.json` still records the first draw and is not rewritten until the final draw. Authors see AUTHORING.md and PREAMBLE.md only: no skill text,
 no key, no arm B (none exists), no dev case (a test checks that none of their repository names or titles are in the author's prompt).
 
 ## Spend
 
 One ledger (`ledger.jsonl` beside the state folders, `spend.py`) charges every session of the experiment, authoring included, with a 60 USD cap; each session is reserved at its own
 budget before it starts and settled at the cost it reports. The share for authoring, isolation and pilot is at most 12 USD; the runs here were started with `--cap-usd 12`.
+On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger is now 11.17 USD of the 60 USD cap.
 Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tested in `test_limit.py` and `test_spend.py`.
 
 ## Pilot on the dev cases
