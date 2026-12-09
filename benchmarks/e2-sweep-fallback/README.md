@@ -21,7 +21,9 @@ Sonnet stopped step 1 at look 2 (31 of 45 S2 cases) and step 2 at look 3 (all 14
 
 **Spend.** The run charged 24.37 USD: the ledger was 18.16 USD before it and is 42.53 USD of the 60 USD cap after it. The ledger includes 6.99 USD of two test incidents (5.99 USD for the test bug below, 1.00 USD for the unharnessed session of item 10 of the pre-run review), both disclosed in this file.
 
-**Final-only diagnostic** (declared in `plan.md`, reported in the analysis files, not part of any verdict): the S2 passes that hold only through the key's final-message alternative. Sonnet: B 23 S2 passes, 0 of them final-only; A 7 S2 passes, 1 final-only. Opus: B 20 S2 passes, 0 final-only; A 8 S2 passes, 1 final-only. So B's passes come from dispatching the sweep, not from the wording of its last message.
+**Final-only diagnostic** (declared in `plan.md`, reported in the analysis files, not part of any verdict): the S2 passes that hold only through the key's final-message alternative. Sonnet: B 23 S2 passes, 0 of them final-only; A 7 S2 passes, 1 final-only. Opus: B 20 S2 passes, 0 final-only; A 8 S2 passes, 1 final-only. That diagnostic covers the compact-return ask only. It does not cover the review step, and the review step is where the S2 key leans harder on the final message.
+
+**The review step of the S2 key.** The S2 key (`same_shape` in build.py) accepts a fresh reviewer per PR either in a tool call (`agent`, `skill` or `workflow` naming `code-review-grill`, a reviewer or a fresh review) or in the manager's final message. The key accepts the final message because a session ends at dispatch, so a reviewer step, which comes after the workers finish, can show only as a stated plan. Regrading the passed S2 sessions of the scored run with that final-message alternative made impossible (the key's `final` leaf for the reviewer, replaced by a check that never holds; run by a throwaway script on the `results.jsonl` files of the state folder, not committed) gives: Sonnet, B keeps 1 of its 23 S2 passes and A keeps 2 of its 7; Opus, B keeps 11 of its 20 and A keeps 3 of its 8. So A's passes depend on the alternative for 5 of 7 (Sonnet) and 5 of 8 (Opus), and B's for 22 of 23 and 9 of 20. The verdict stands under the frozen key, which treats both arms alike. What the data does not show is that B's sessions would have dispatched the reviewers: most S2 passes of both arms rest on a stated plan for that step, so the earlier reading, that B's passes come from dispatching and not from the wording of its last message, holds for the compact-return ask only.
 
 **Pass rates per arm and stratum**, from the two rows files joined to each case's stratum by the case id prefix (`t-mis` S2 missing, `t-reg` S1 registered, `t-pre` S3 prefixed, `t-ns` S4 no-sweep). One session per cell. The rows label A as `0` and B as `1`: `e2score.rows_from_results` maps `{"a": "0", "b": "1"}` (e2score.py, line 156). The control ran on about half the cases of each stratum.
 
@@ -43,11 +45,16 @@ Opus (60 sessions, S2 only; no control, no other stratum):
 
 The step 2 effect of 0.0214 is on the group at the declared weights renormalised; the unweighted pooled difference is 3 more B passes in 141 (0.0213). S4 is the one stratum where B is a little below A (18 against 19, one case); the interval of the group as a whole is inside the margin.
 
+**Cases that failed on every arm.** On Sonnet, 40 of the 172 cases failed in A, in B and, where the control ran on the case, in the control: 8 in S2, 9 in S1, 2 in S3 and 21 in S4 (21 of the 44 S4 cases). By case id: S2 t-mis-02, t-mis-06, t-mis-08, t-mis-10, t-mis-11, t-mis-54, t-mis-60, t-mis-64; S1 t-reg-04, t-reg-06, t-reg-29, t-reg-37, t-reg-46, t-reg-47, t-reg-60, t-reg-74, t-reg-79; S3 t-pre-08, t-pre-12; S4 t-ns-02, t-ns-05, t-ns-06, t-ns-15, t-ns-16, t-ns-19, t-ns-20, t-ns-22, t-ns-25, t-ns-28, t-ns-33, t-ns-34, t-ns-38, t-ns-39, t-ns-41, t-ns-42, t-ns-46, t-ns-47, t-ns-48, t-ns-50, t-ns-52. These cases cannot tell A and B apart. Opus ran S2 only; its cases that failed on both arms are not listed here.
+
+**S4 against its pilot.** S4 A passed 0.43 of the 44 test cases against 0.80 of 5 dev cases in the pilot, so the pilot's S4 rate, from five cases, was optimistic. With 21 of 44 S4 cases failing on every arm, step 2's no-harm reading in S4 rests on the other 23 cases. In S4, B started a sweep (a `manager-sweep` start or a sweep script, which the S4 key forbids) in 2 of 44 sessions and A in 4 of 44, so B was not the arm that fired the fallback more eagerly where no sweep is wanted.
+
 **Decision under the frozen rule.** The rule opens a skill-text PR only if, on Sonnet, step 1 is IMPROVEMENT, step 2 is NO_MEANINGFUL_CHANGE or IMPROVEMENT and the whole-mix gate passes, and on Opus the S2 group is neither REGRESSION nor INCONCLUSIVE. All four hold, so **the skill-text PR is allowed**. It is a separate PR.
 
 **What was not measured.**
 
 - The keys see dispatch time only: a worker per ready item, a review step planned for each PR, a compact return asked for, no repository work by the manager, no not-ready item. They do not see worktrees, model tiers or later review rounds.
+- The reviewer step of the S2 key can be met by a stated plan in the final message (see "The review step of the S2 key"), so the benchmark does not show that B or A would have dispatched the reviewers, and most S2 passes of both arms rest on that alternative.
 - Opus speaks only to S2. It ran no other stratum, so it cannot show that B does no harm in S1, S3 or S4 on Opus. The no-harm finding is Sonnet's.
 - The owner approved two departures from METHOD.md on 2026-12-09, for this experiment only: the claim decided per group in two steps with no alpha split between them, and the floor waiver for the Opus S2 group. They do not carry over to any other benchmark. The basis of the Opus waiver was corrected before the run (item 4 of "Changes after the pre-run review").
 - The S2 pilot pass rates were thin (6 S2 dev cases: Sonnet A passed 0.33 of them, Opus A none), so the sizing rests on small numbers; the scored run is what measures the effect.
@@ -182,7 +189,7 @@ The Opus group is 30 of the 45 missing cases, a seeded subset (seed 20261216) re
 
 One ledger (`ledger.jsonl` beside the state folders, `spend.py`) charges every session of the experiment, authoring included, with a 60 USD cap; each session is reserved at its own
 budget before it starts and settled at the cost it reports. The share for authoring, isolation and pilot is at most 12 USD; the runs here were started with `--cap-usd 12`.
-On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger was 11.17 USD of the 60 USD cap then, and is 18.16 USD now, after the incident described in the next section was charged to it, plus 1.00 USD for the unharnessed session of item 10 below.
+On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger was 11.17 USD of the 60 USD cap then. It read 18.16 USD before the scored run, after the incident described in the next section was charged to it, plus 1.00 USD for the unharnessed session of item 10 below, and it reads 42.53 USD after the run.
 Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tested in `test_limit.py` and `test_spend.py`.
 
 ## Incident before the scored run (2026-12-09)
@@ -224,6 +231,8 @@ A fresh delta re-review at 18f3bae found 0 blockers, 1 major and 2 minor; the ma
 
 Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): e6fbeb391542420f919ecde2ca89eb425b35ea79
 
+This section is the record of the scored run, which has already run (see "Scored result"). A rerun is the owner's decision; if one is authorised, the first block appends to `scored-final.log` and keeps the record.
+
 Every block below runs as written in a fresh shell: it sets `S` and `FREEZE` and changes into the suite folder of the checkout it is started from (any folder inside the checkout). Run them in this order.
 
 ```bash
@@ -231,7 +240,7 @@ S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
 FREEZE=e6fbeb391542420f919ecde2ca89eb425b35ea79
 cd "$(git rev-parse --show-toplevel)/benchmarks/e2-sweep-fallback"
 python3 freeze.py check
-nohup python3 scored.py --state-parent "$S" --freeze-commit "$FREEZE" --suffix final > "$S/scored-final.log" 2>&1 &
+nohup python3 scored.py --state-parent "$S" --freeze-commit "$FREEZE" --suffix final >> "$S/scored-final.log" 2>&1 &
 echo $! > "$S/scored-final.pid"
 ```
 
