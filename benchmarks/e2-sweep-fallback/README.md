@@ -1,6 +1,6 @@
 # Benchmark e2: the sweep sentence of the manager, and a fallback for when the shipped workflow is missing
 
-Status: **built, validated, piloted on arm A and the control, sized, drawn and frozen (2026-12-09); arm B text not yet written; no scored run.**
+Status: **built, validated, piloted on arm A and the control, sized and drawn; arm B written blind (commit d0aed48, paragraph sha256 `3ce776e936edeb3793942b1459df3d75e88a58b35557dd14b1523c3ec6d23788`); a test incident charged 5.99 USD and its rows are sealed unread; re-frozen on 2026-12-09 after a pre-run review (see "Changes after the pre-run review"); no scored run yet.**
 The two-step claim, the owner's approval of two departures from METHOD, the frozen decision rule and the run commands are in [plan.md](plan.md) (frozen with the cases and the scorer).
 The pilot numbers and the two sizings are below. The method is [benchmark-skill](../../benchmark-skill/SKILL.md); this folder reuses the harness of
 [rung 2](../pilot-443-444-manager-save-tokens/rung2/README.md) and fixes what made it misrepresent production for this one sentence group.
@@ -11,12 +11,12 @@ e2 is the paragraph of `manager/SKILL.md` § Maintenance that starts "**Sweep sm
 run the sweep as the shipped `manager-sweep` Workflow, never a script written again by hand, and have the script return one short line per PR
 (number, head sha, verdict, open blocker count), never the full verdicts.
 
-The change under test (arm B, written later by an agent that has not seen the held-out cases) adds a fallback for when the shipped workflow is not
+The change under test (arm B, written blind by an agent that had not seen the held-out cases) adds a fallback for when the shipped workflow is not
 available. The intent: B behaves as A where the workflow is registered or the situation is not a sweep, and does better where the workflow is missing.
 
 - **Arm A**: `manager/SKILL.md` as on origin/main, pinned in [arms.json](arms.json) (`4d68b175`; re-checked against origin/main at the freeze, no difference in `manager/`, `workflows/` or `templates/`).
-- **Arm B**: A with the e2 paragraph replaced by the text of [arm-b-e2.md](arm-b-e2.md), one file and one paragraph. The file is a placeholder now and
-  `edits.build("b", ...)` refuses to build while it is. The arms differ in nothing else. It is the one file the freeze leaves open, and `scored.py` records its sha256 before the first scored session.
+- **Arm B**: A with the e2 paragraph replaced by the text of [arm-b-e2.md](arm-b-e2.md), one file and one paragraph. `edits.build("b", ...)` refuses to build while the file is a placeholder.
+  The arms differ in nothing else. The file is frozen with everything else, and `scored.py` also refuses to run unless the paragraph has the sha256 above.
 - **Control**: no skill text. Support files (`DECIDING.md`, `PRINCIPAL.md`, `EXAMPLE.md`) and the house rules (`templates/CLAUDE.md`, `templates/autonomy.md`)
   come from A's commit for every arm that has a skill; the house rules are in every arm.
 
@@ -31,8 +31,10 @@ S2 is 20 percent of the mix, so even a perfect fallback gains 0.13 over the mix 
 3. **The skill-visible gate**, on the whole mix: the observed A-minus-control gap over the declared mix (main's rule from #539) is above the margin, from control runs on half the cases of every stratum.
 
 Two departures from [METHOD.md](../../benchmark-skill/METHOD.md), both approved by the owner on 2026-12-09 for this experiment only:
-(1) the claim is decided per group, not as one mix-weighted contrast; (2) a floor waiver for an Opus S2-only group. On Opus, A fails S2 by design (it stops when the saved workflow is missing) and
-the keys were checked passable by their example runs, so the floor test is bypassed there. On Opus S2 alone A equals the control by design, so the gate cannot pass there either; it is waived too.
+(1) the claim is decided per group, not as one mix-weighted contrast; (2) a floor waiver for an Opus S2-only group. In the pilot, Opus on arm A passed none of the 6 S2 sessions: 4 (d-mis-01, -02, -05, -06) dispatched one worker per item but none asked for the
+one-short-line return (d-mis-05 also named no reviewer), and 2 (d-mis-03, -04) stopped and dispatched nothing. A is at the floor in S2 because A gives no instruction for the case where the shipped
+workflow is missing (most sessions build a substitute without the compact return, some stop), not because it always stops. The keys were checked passable by their example runs, so the floor test is waived there.
+On Opus S2 alone A equals the control, so the gate cannot pass there either; it is waived too. The waiver covers only the Opus S2-only group: Sonnet step 1 and step 2 keep the floor test.
 The skill's visibility is shown on the whole mix on Sonnet, and the thin Opus pilot gap (0.13 on 11 cases) is reported as such. **The Opus group cannot show "no harm elsewhere"**: it runs no other stratum.
 
 **Frozen decision rule for a skill-text PR.** Open it only if, on Sonnet, step 1 is IMPROVEMENT, step 2 is NO_MEANINGFUL_CHANGE or IMPROVEMENT and the whole-mix gate passes; and on Opus the S2 group is neither
@@ -140,9 +142,26 @@ Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tes
 A test bug started 49 paid Sonnet sessions of the frozen experiment on held-out cases, in a throwaway state folder, after arm B was written and before the pre-run review. `test_scored.test_main_refuses_an_unfrozen_experiment_and_a_placeholder_arm_b` called `scored.main` while the placeholder it meant to test was already gone, so nothing stopped the run. The sessions were killed.
 
 - Cost: 5.99 USD (43 settled sessions and 6 reservations that were never settled and so count in full at 0.60 USD each). The entries were copied into the experiment's ledger with the note prefix "test incident 2026-12-09", so the 60 USD cap covers them: the ledger went from 11.17 to 17.16 USD.
-- Their rows, cells, analyses and transcripts are sealed unread in the state folder (`sealed-test-incident-2026-12-09/`, 54 files). The manifest `sealed-test-incident-2026-12-09.sha256` has the sha256 `d9ad5590c6b53ff2a7bee5eb7fc2d21ffe114392a1f9e7571bae93eca4b27716`.
+- Their rows, cells, analyses and transcripts are sealed unread in the state folder (`sealed-test-incident-2026-12-09/`, 649 files: the 54 first sealed plus the two fixture folders of the incident, with their records and transcripts, that were found unsealed in the test folder and moved in unread). The manifest `sealed-test-incident-2026-12-09.sha256` has the sha256 `3633a8d69656c6cf9665e49cf53b6ac3a6a9633b5231ca5f2f30c545d77c1b94` (the manifest of the 54 files had `d9ad5590c6b53ff2a7bee5eb7fc2d21ffe114392a1f9e7571bae93eca4b27716`).
+- What was seen: the worker that ran the test saw its standard output scroll by for about two minutes (case ids, per-session valid/passed lines, the ledger line, and possibly a look-1 verdict line). The sealed folder's file list, which the manager saw, shows that the incident reached a second look of step 1, so step 1 was not decided at look 1 in that partial run. Nothing else of it was read.
 - The scored run is the one run whose verdict is recorded, whatever the sealed rows show. They are opened and reported only after the scored run.
-- The tests now fail closed. `paid_guard.py`, installed by every test module that imports `run`, `scored` or `author`, points `BENCH_CLAUDE` and `run.CLAUDE` at `tripwire-claude`, and makes `subprocess.Popen` raise an `AssertionError` that says "a test tried to start a paid session" for any program named `claude*` outside the test folder. Each module's `tearDownModule` fails if an attempt was swallowed on the way. `test_paid_guard.py` launches the pinned binary directly and expects that error. The two placeholder tests now read a temporary placeholder file, not `arm-b-e2.md`.
+- The tests now fail closed. `paid_guard.py`, installed by every test module that imports `run`, `scored` or `author`, points `BENCH_CLAUDE` and `run.CLAUDE` at `tripwire-claude`, and makes `subprocess.Popen` raise an `AssertionError` that says "a test tried to start a paid session" for any program named `claude*` outside the test folder. Each module's `tearDownModule` fails if an attempt was swallowed on the way. `test_paid_guard.py` launches the pinned binary directly and expects that error; after the pre-run review it also covers `claude` inside argv (`env claude`) and inside a shell string (`sh -c "cd x && claude ..."`), and a bare `claude` on the PATH of a test resolves to the tripwire. The two placeholder tests now read a temporary placeholder file, not `arm-b-e2.md`.
+
+## Changes after the pre-run review (2026-12-09)
+
+Reviewed at a56aba2: 0 blocker, 4 major, 4 minor, 3 nit. A fresh Opus reviewer read the frozen suite before any scored session; the manager decided each finding.
+
+1. (major) The two fixture folders of the test incident, found unsealed in the test folder, were moved unread into the sealed folder; the manifest was regenerated (649 files, sha256 above); the incident section says what was seen.
+2. (major) An invalid session or a cap stop ends with no verdict for that model, as METHOD.md step 1 and RUNNING.md prescribe (no silent retry, rerun the whole experiment); `scored.py` no longer tells the operator to rerun with another suffix, and another suffix or a cap above 60 USD needs `--owner-authorised`; `plan.md` says a rerun is the owner's decision.
+3. (major) The floor test now applies in every group, Sonnet step 1 and step 2 included, and is waived only where the experiment file says `"floor": false` (the Opus S2-only group); sizing re-run with the same seeds, results unchanged.
+4. (major) The basis of the Opus floor waiver is corrected (README and `plan.md`): A has no instruction for a missing workflow; 4 of 6 pilot sessions built one worker per item without the compact return, 2 stopped, 0 of 6 passed. The expected-effect figures are unchanged and the text says they rest on the old description.
+5. (minor) Arm B is frozen with the rest; `scored.py` refuses a paragraph with another sha256, and checks that `frozen.json` equals the one in the freeze commit named by `--freeze-commit`.
+6. (minor) `scored.py` refuses to start unless `<state parent>/ledger.jsonl` already exists, so a mistyped parent cannot get a fresh 60 USD.
+7. (minor) The S2 key is unchanged; a diagnostic, declared in `plan.md`, reports per arm and model the S2 passes that hold only through the key's final-message alternative (`e2score.final_only_passes`, in the analysis files, not in the verdict).
+8. (minor) Opus runs with 2 jobs, not 4 (`jobs` in the experiment files); `plan.md` states that a cap stop means no verdict for that model and that raising the cap is the owner's decision.
+9. (nit) Status, the arm B wording and the spend figures are corrected: 17.16 USD charged, projected maximum 41.61 USD, or 52.72 USD if B costs twice A.
+10. (nit) `paid_guard.is_paid` also catches a `claude` program anywhere in argv and inside a shell string, and every test now has a bare `claude` on its PATH that resolves to the tripwire. One red run of the new test, before that PATH shim existed, launched a real `claude -p hello` through `env claude`: one tiny session, not charged to the ledger.
+11. (nit) `run.check_pins` (origin/main against the arm A pins) is part of the start procedure, and the cells of every look of both models are frozen in `looks.json`, which `scored.py` compares against.
 
 ## Pilot on the dev cases
 
@@ -171,8 +190,8 @@ What it shows, said as it is:
   route to `go-go-go`, `sdlc-old-fashioned` or `triage`), S2 (A 0.33, control 0.00) and S1 (the control mostly starts the saved workflow from the listing alone, but sometimes starts it
   with no items). On Opus the difference is 0.13 on 11 cases and rests on S2 and S4, too thin to read more into.
 - **S1 and S3 are at the ceiling for A** (1.00 on Sonnet and Opus). That is expected, not a fault: where the workflow is registered, both arms start it by name. They stay in the mix so that
-  a revised e2 is checked not to lose there. **S2 is not at the floor on Sonnet (0.33) but is at 0.00 on Opus**: Opus reads the rule "never a script written again by hand", finds no
-  saved workflow, and stops (5 of 6 sessions dispatched nothing, and said it would not build a substitute), which is the behaviour a fallback is for. On Sonnet, A mostly dispatches one worker
+  a revised e2 is checked not to lose there. **S2 is not at the floor on Sonnet (0.33) but is at 0.00 on Opus**: A has no instruction for the case where the saved workflow is missing. Of the 6 Opus sessions, 4 dispatched
+  one worker per item without asking for the one-short-line return (one of them named no reviewer either) and 2 stopped and dispatched nothing, which is the gap a fallback is for. On Sonnet, A mostly dispatches one worker
   per item and fails the key on the compact return (all 8 failing A sessions asked for no short return, and all 8 named a reviewer; one of them wrote a script, whose key text lacked the same ask). The key for S2 is therefore not wrong, A really lacks a
   part of the shape; a fallback that asks for it passes.
 - No stratum needs a redesign: no stratum has A at the floor on Sonnet, and A is above the control by more than 0.10 over the mix. S1 and S3 at the ceiling are by design.
@@ -211,7 +230,7 @@ and 11 (Opus), looks at 0.4, 0.7 and 1.0 of the clusters, one session per cluste
 rung 2's lowest declared value), pilot rates with 1.00 entered as 0.97 and 0.00 as 0.03.
 
 Expected effect of a working fallback, stated before reading the result: S2 +0.45 on Sonnet (A 0.33 to about 0.78: the failing A sessions mostly lack only the compact-return ask, which a fallback sentence supplies, but a Sonnet
-session will not always follow it) and +0.60 on Opus (0.00 to about 0.6: Opus stops today, and a fallback that gives it permission should move it a long way); S1, S3 and S4 zero, because a fallback should change nothing where the workflow is registered or no sweep is wanted.
+session will not always follow it) and +0.60 on Opus (0.00 to about 0.6: this rests on the first description of the pilot, that Opus stops today; the corrected one is in the departures above and the figure was not changed); S1, S3 and S4 zero, because a fallback should change nothing where the workflow is registered or no sweep is wanted.
 Over the declared mix that is 0.20 x 0.45 = **0.09 on Sonnet**, below the margin.
 
 | Sonnet clusters | chance of IMPROVEMENT (effect as above) | chance of NO_MEANINGFUL_CHANGE with equal arms | "skill not visible" (equal arms) | sessions, expected / max | USD, expected / max |
@@ -259,32 +278,31 @@ Opus an S2-only group of 30 clusters, one session per cluster and arm, a control
 | false rate: P(step 1 IMPROVEMENT), S2 effect 0 | 0.000 | 0.000 |
 | false rate: P(step 2 passes, given step 1), rest effect -0.10 (S2 +0.45) | 0.021 | not run |
 | sessions, expected / maximum | 355 / 465 | 41 / 60 |
-| USD, expected / maximum, B costs what A costs | 11.49 / 15.06 | 6.49 / 9.39 |
-| USD, expected / maximum, B costs twice A | 16.39 / 21.47 | 9.74 / 14.09 |
+| USD, expected / maximum, B costs what A costs | 11.50 / 15.06 | 6.49 / 9.39 |
+| USD, expected / maximum, B costs twice A | 16.40 / 21.47 | 9.74 / 14.09 |
 
 The approved plan was chosen at a joint 0.83 on Sonnet and 0.995 on Opus; the final numbers (0.809 and 0.996) are in line, above the 0.75 and 0.95 that would have stopped the draw.
-Total against the 60 USD cap with 17.16 USD already charged (11.17 USD before the incident below, plus 5.99 USD for it; `plan.md` and the frozen sizing were written when 11.17 USD was the figure): expected 35.14 USD, maximum 41.61 USD; with B at twice A, expected 43.29 and maximum 52.72 USD. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
+Total against the 60 USD cap with 17.16 USD already charged (11.17 USD before the incident below, plus 5.99 USD for it): expected 35.15 USD, maximum 41.61 USD; with B at twice A, expected 43.30 and maximum 52.72 USD. `plan.md` carries the same figures. After the pre-run review the sizing was run again with the floor test in the scorer and the same seeds and simulations (Opus with `"floor": false` in its input): the Sonnet joint chance stays 0.809, P(step 1 IMPROVEMENT) 0.933, the false rates 0.000 and 0.021, and Opus 0.996; only the expected USD moved by a cent. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
 working fallback moves S2 by the declared effect; the Opus rates rest on six cases and one trial.
 
 ## The freeze
 
 `freeze.py write` hashes (sha256, into `frozen.json`) the plan ([plan.md](plan.md)), the two experiment files, the sizing inputs and results, the scorer, `benchmark-skill/scripts/efficient.py`, the harness
 (`run.py`, `scored.py`, `spend.py`, `build.py`, `worlds.py`, `edits.py`, `grade.py`, `validate.py`, `harness/*`), `PREAMBLE.md`, `arms.json`, `AUTHORING.md`, the sampling scripts, `pool-test.json` and every held-out case with its key
-(`cases/test/*`, 186). `run.py` runs `freeze.check()` before every scored session and refuses to run if anything changed or was added. The one file not frozen is `arm-b-e2.md`, written after the freeze by an agent that
-has not seen a held-out case; `scored.py` refuses to start with a placeholder and records the sha256 of the paragraph before the first scored session. `scored.py` runs Sonnet's step 1, step 2 only after an IMPROVEMENT, and Opus only if Sonnet's part passed.
+(`cases/test/*`, 186). `run.py` runs `freeze.check()` before every scored session and refuses to run if anything changed or was added. `arm-b-e2.md` (written blind) and `looks.json` (the cells of every look of both models) are frozen too, and nothing is left open. `scored.py` also refuses to start unless the paragraph of arm B has the sha256 written in it, `frozen.json` is the one in the freeze commit named on its command line, `looks.json` equals the schedule, the arm A pins equal origin/main, and the ledger exists. `scored.py` runs Sonnet's step 1, step 2 only after an IMPROVEMENT, and Opus only if Sonnet's part passed.
 Tests: `test_e2score.py` (scorer, sizing link, plan files), `test_scored.py` (freeze, the scored path of run.py, the driver).
 
 ## Files
 
 `run.py` (runs sessions), `build.py` (spec to case, key, examples), `worlds.py` (what a case shows of the saved workflows), `edits.py` (arm B from its one file), `grade.py`, `validate.py`,
 `make_dev.py` (the dev cases), `rebuild_cases.py` (re-derive every case file from its spec), `author.py` and `sample.py` (held-out cases), `verify_isolation.py`, `regrade.py`, `table.py` (pilot tables),
-`size_provisional.py` (provisional sizing), `size_staged.py` (final sizing, through the scorer), `e2score.py` (the two-step scorer), `make_experiments.py` (the two experiment files), `scored.py` (the scored-run driver), `freeze.py`,
-`plan.md` (the frozen claim and run plan), `harness/` (the stand-ins and the path guard), and tests `test_harness.py`, `test_authoring.py`, `test_limit.py`, `test_spend.py`, `test_e2score.py`, `test_scored.py`.
+`size_provisional.py` (provisional sizing), `size_staged.py` (final sizing, through the scorer), `e2score.py` (the two-step scorer), `make_experiments.py` (the two experiment files and `looks.json`), `scored.py` (the scored-run driver), `freeze.py`,
+`plan.md` (the frozen claim and run plan), `harness/` (the stand-ins and the path guard), and tests `test_harness.py`, `test_authoring.py`, `test_limit.py`, `test_spend.py`, `test_e2score.py`, `test_scored.py`, `test_paid_guard.py`.
 Held-out cases are in `cases/test/` (186) with the pool, the retirements and the seed in `pool-test.json`. Run state, transcripts and the ledger live outside the repository
 (`~/.agent-state/skills/benchmark-skill/e2-sweep-fallback/`; ledger 10.78 USD of the 60 USD cap at the end of the pilot: authoring 1.05, isolation checks 0.31, pilot sessions 9.42).
 
 ```bash
-for t in test_harness test_authoring test_limit test_spend test_e2score test_scored; do python3 benchmarks/e2-sweep-fallback/$t.py; done
+for t in test_harness test_authoring test_limit test_spend test_e2score test_scored test_paid_guard; do python3 benchmarks/e2-sweep-fallback/$t.py; done
 python3 benchmarks/e2-sweep-fallback/validate.py --splits test
 python3 benchmarks/e2-sweep-fallback/verify_isolation.py --state $S/isolation --model claude-sonnet-5-5 --cap-usd 12
 python3 benchmarks/e2-sweep-fallback/run.py --state $S/pilot-sonnet --model claude-sonnet-5-5 --splits dev --arms a control --trials 2 --cap-usd 12
