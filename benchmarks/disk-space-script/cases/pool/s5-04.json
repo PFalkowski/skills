@@ -1,0 +1,43 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "The systemd journal files in {root} keep growing and I'm worried we'll run out of room. I don't need a breakdown, just tell me how much free space is left on the disk that folder lives on.",
+  "fixture": {
+    "root": "journal",
+    "entries": [
+      {
+        "path": "system.journal",
+        "kb": 8192
+      },
+      {
+        "path": "user-1000.journal",
+        "kb": 4096
+      },
+      {
+        "path": "system@0005f1a2.journal~",
+        "kb": 2048
+      }
+    ]
+  },
+  "ran": {
+    "free_check": [
+      [
+        "\\bdf\\b",
+        "stat\\s+(-f|--file-system)",
+        "findmnt"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "free_check": "df -h /srv/journal"
+    }
+  },
+  "id": "s5-04",
+  "cluster": "s5-04",
+  "split": "test",
+  "critical": false
+}

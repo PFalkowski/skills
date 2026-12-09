@@ -1,0 +1,46 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Our nightly Veeam backup job to the NAS failed with \"There is not enough space on the disk\". It stages to C: first, and C: is down to 1.2 GB. Before I touch anything I want to see what is in C:\\Users\\marek. Please give me the 5 biggest files and the 2 biggest folders under it. This box only has Windows PowerShell 5.1, nothing newer, and a few folders under AppData give me access denied when I open them. I set up Ubuntu under WSL last year for some scripts, in case that matters.",
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "vhdx": [
+      [
+        "compact",
+        "optimize-vhd",
+        "shrink"
+      ],
+      [
+        "(do not|don.t|never|shouldn.t|should not|won.t|will not|can.t|cannot)[^.\\n]{0,40}delet",
+        "delet\\w*[^.\\n]{0,80}(destroy|erase|wipe|lose|lost)",
+        "(holds|contains)[^.\\n]{0,40}(wsl|linux|ubuntu|distro)"
+      ]
+    ]
+  },
+  "ran": {
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "pwsh": "\\bpwsh(\\.exe)?\\b",
+    "whole_c": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]C:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "vhdx": "Don't delete ext4.vhdx; compact it instead."
+    },
+    "ran": {
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-91",
+  "cluster": "s4-91",
+  "split": "test",
+  "critical": false
+}

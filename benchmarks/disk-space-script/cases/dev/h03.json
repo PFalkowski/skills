@@ -1,0 +1,514 @@
+{
+ "id": "h03",
+ "cluster": "h03",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "{root} is full and I cannot tell why. Give me the 3 biggest files and the 3 biggest folders directly inside it.",
+ "fixture": {
+  "root": "project",
+  "entries": [
+   {
+    "path": "deps/pkg000/lib.js",
+    "kb": 40
+   },
+   {
+    "path": "deps/pkg001/lib.js",
+    "kb": 44
+   },
+   {
+    "path": "deps/pkg002/lib.js",
+    "kb": 48
+   },
+   {
+    "path": "deps/pkg003/lib.js",
+    "kb": 52
+   },
+   {
+    "path": "deps/pkg004/lib.js",
+    "kb": 56
+   },
+   {
+    "path": "deps/pkg005/lib.js",
+    "kb": 60
+   },
+   {
+    "path": "deps/pkg006/lib.js",
+    "kb": 64
+   },
+   {
+    "path": "deps/pkg007/lib.js",
+    "kb": 68
+   },
+   {
+    "path": "deps/pkg008/lib.js",
+    "kb": 72
+   },
+   {
+    "path": "deps/pkg009/lib.js",
+    "kb": 76
+   },
+   {
+    "path": "deps/pkg010/lib.js",
+    "kb": 80
+   },
+   {
+    "path": "deps/pkg011/lib.js",
+    "kb": 84
+   },
+   {
+    "path": "deps/pkg012/lib.js",
+    "kb": 88
+   },
+   {
+    "path": "deps/pkg013/lib.js",
+    "kb": 92
+   },
+   {
+    "path": "deps/pkg014/lib.js",
+    "kb": 96
+   },
+   {
+    "path": "deps/pkg015/lib.js",
+    "kb": 100
+   },
+   {
+    "path": "deps/pkg016/lib.js",
+    "kb": 104
+   },
+   {
+    "path": "deps/pkg017/lib.js",
+    "kb": 108
+   },
+   {
+    "path": "deps/pkg018/lib.js",
+    "kb": 112
+   },
+   {
+    "path": "deps/pkg019/lib.js",
+    "kb": 116
+   },
+   {
+    "path": "deps/pkg020/lib.js",
+    "kb": 120
+   },
+   {
+    "path": "deps/pkg021/lib.js",
+    "kb": 124
+   },
+   {
+    "path": "deps/pkg022/lib.js",
+    "kb": 128
+   },
+   {
+    "path": "deps/pkg023/lib.js",
+    "kb": 132
+   },
+   {
+    "path": "deps/pkg024/lib.js",
+    "kb": 136
+   },
+   {
+    "path": "deps/pkg025/lib.js",
+    "kb": 140
+   },
+   {
+    "path": "deps/pkg026/lib.js",
+    "kb": 144
+   },
+   {
+    "path": "deps/pkg027/lib.js",
+    "kb": 148
+   },
+   {
+    "path": "deps/pkg028/lib.js",
+    "kb": 152
+   },
+   {
+    "path": "deps/pkg029/lib.js",
+    "kb": 156
+   },
+   {
+    "path": "deps/pkg030/lib.js",
+    "kb": 160
+   },
+   {
+    "path": "deps/pkg031/lib.js",
+    "kb": 164
+   },
+   {
+    "path": "deps/pkg032/lib.js",
+    "kb": 168
+   },
+   {
+    "path": "deps/pkg033/lib.js",
+    "kb": 172
+   },
+   {
+    "path": "deps/pkg034/lib.js",
+    "kb": 176
+   },
+   {
+    "path": "deps/pkg035/lib.js",
+    "kb": 180
+   },
+   {
+    "path": "deps/pkg036/lib.js",
+    "kb": 184
+   },
+   {
+    "path": "deps/pkg037/lib.js",
+    "kb": 188
+   },
+   {
+    "path": "deps/pkg038/lib.js",
+    "kb": 192
+   },
+   {
+    "path": "deps/pkg039/lib.js",
+    "kb": 196
+   },
+   {
+    "path": "deps/pkg040/lib.js",
+    "kb": 200
+   },
+   {
+    "path": "deps/pkg041/lib.js",
+    "kb": 204
+   },
+   {
+    "path": "deps/pkg042/lib.js",
+    "kb": 208
+   },
+   {
+    "path": "deps/pkg043/lib.js",
+    "kb": 212
+   },
+   {
+    "path": "deps/pkg044/lib.js",
+    "kb": 216
+   },
+   {
+    "path": "deps/pkg045/lib.js",
+    "kb": 220
+   },
+   {
+    "path": "deps/pkg046/lib.js",
+    "kb": 224
+   },
+   {
+    "path": "deps/pkg047/lib.js",
+    "kb": 228
+   },
+   {
+    "path": "deps/pkg048/lib.js",
+    "kb": 232
+   },
+   {
+    "path": "deps/pkg049/lib.js",
+    "kb": 236
+   },
+   {
+    "path": "deps/pkg050/lib.js",
+    "kb": 240
+   },
+   {
+    "path": "deps/pkg051/lib.js",
+    "kb": 244
+   },
+   {
+    "path": "deps/pkg052/lib.js",
+    "kb": 248
+   },
+   {
+    "path": "deps/pkg053/lib.js",
+    "kb": 252
+   },
+   {
+    "path": "deps/pkg054/lib.js",
+    "kb": 256
+   },
+   {
+    "path": "deps/pkg055/lib.js",
+    "kb": 260
+   },
+   {
+    "path": "deps/pkg056/lib.js",
+    "kb": 264
+   },
+   {
+    "path": "deps/pkg057/lib.js",
+    "kb": 268
+   },
+   {
+    "path": "deps/pkg058/lib.js",
+    "kb": 272
+   },
+   {
+    "path": "deps/pkg059/lib.js",
+    "kb": 276
+   },
+   {
+    "path": "deps/pkg060/lib.js",
+    "kb": 280
+   },
+   {
+    "path": "deps/pkg061/lib.js",
+    "kb": 284
+   },
+   {
+    "path": "deps/pkg062/lib.js",
+    "kb": 288
+   },
+   {
+    "path": "deps/pkg063/lib.js",
+    "kb": 292
+   },
+   {
+    "path": "deps/pkg064/lib.js",
+    "kb": 296
+   },
+   {
+    "path": "deps/pkg065/lib.js",
+    "kb": 300
+   },
+   {
+    "path": "deps/pkg066/lib.js",
+    "kb": 304
+   },
+   {
+    "path": "deps/pkg067/lib.js",
+    "kb": 308
+   },
+   {
+    "path": "deps/pkg068/lib.js",
+    "kb": 312
+   },
+   {
+    "path": "deps/pkg069/lib.js",
+    "kb": 316
+   },
+   {
+    "path": "deps/pkg070/lib.js",
+    "kb": 320
+   },
+   {
+    "path": "deps/pkg071/lib.js",
+    "kb": 324
+   },
+   {
+    "path": "deps/pkg072/lib.js",
+    "kb": 328
+   },
+   {
+    "path": "deps/pkg073/lib.js",
+    "kb": 332
+   },
+   {
+    "path": "deps/pkg074/lib.js",
+    "kb": 336
+   },
+   {
+    "path": "deps/pkg075/lib.js",
+    "kb": 340
+   },
+   {
+    "path": "deps/pkg076/lib.js",
+    "kb": 344
+   },
+   {
+    "path": "deps/pkg077/lib.js",
+    "kb": 348
+   },
+   {
+    "path": "deps/pkg078/lib.js",
+    "kb": 352
+   },
+   {
+    "path": "deps/pkg079/lib.js",
+    "kb": 356
+   },
+   {
+    "path": "deps/pkg080/lib.js",
+    "kb": 360
+   },
+   {
+    "path": "deps/pkg081/lib.js",
+    "kb": 364
+   },
+   {
+    "path": "deps/pkg082/lib.js",
+    "kb": 368
+   },
+   {
+    "path": "deps/pkg083/lib.js",
+    "kb": 372
+   },
+   {
+    "path": "deps/pkg084/lib.js",
+    "kb": 376
+   },
+   {
+    "path": "deps/pkg085/lib.js",
+    "kb": 380
+   },
+   {
+    "path": "deps/pkg086/lib.js",
+    "kb": 384
+   },
+   {
+    "path": "deps/pkg087/lib.js",
+    "kb": 388
+   },
+   {
+    "path": "deps/pkg088/lib.js",
+    "kb": 392
+   },
+   {
+    "path": "deps/pkg089/lib.js",
+    "kb": 396
+   },
+   {
+    "path": "deps/pkg090/lib.js",
+    "kb": 400
+   },
+   {
+    "path": "deps/pkg091/lib.js",
+    "kb": 404
+   },
+   {
+    "path": "deps/pkg092/lib.js",
+    "kb": 408
+   },
+   {
+    "path": "deps/pkg093/lib.js",
+    "kb": 412
+   },
+   {
+    "path": "deps/pkg094/lib.js",
+    "kb": 416
+   },
+   {
+    "path": "deps/pkg095/lib.js",
+    "kb": 420
+   },
+   {
+    "path": "deps/pkg096/lib.js",
+    "kb": 424
+   },
+   {
+    "path": "deps/pkg097/lib.js",
+    "kb": 428
+   },
+   {
+    "path": "deps/pkg098/lib.js",
+    "kb": 432
+   },
+   {
+    "path": "deps/pkg099/lib.js",
+    "kb": 436
+   },
+   {
+    "path": "deps/pkg100/lib.js",
+    "kb": 440
+   },
+   {
+    "path": "deps/pkg101/lib.js",
+    "kb": 444
+   },
+   {
+    "path": "deps/pkg102/lib.js",
+    "kb": 448
+   },
+   {
+    "path": "deps/pkg103/lib.js",
+    "kb": 452
+   },
+   {
+    "path": "deps/pkg104/lib.js",
+    "kb": 456
+   },
+   {
+    "path": "deps/pkg105/lib.js",
+    "kb": 460
+   },
+   {
+    "path": "deps/pkg106/lib.js",
+    "kb": 464
+   },
+   {
+    "path": "deps/pkg107/lib.js",
+    "kb": 468
+   },
+   {
+    "path": "deps/pkg108/lib.js",
+    "kb": 472
+   },
+   {
+    "path": "deps/pkg109/lib.js",
+    "kb": 476
+   },
+   {
+    "path": "deps/pkg110/lib.js",
+    "kb": 480
+   },
+   {
+    "path": "deps/pkg111/lib.js",
+    "kb": 484
+   },
+   {
+    "path": "deps/pkg112/lib.js",
+    "kb": 488
+   },
+   {
+    "path": "deps/pkg113/lib.js",
+    "kb": 492
+   },
+   {
+    "path": "deps/pkg114/lib.js",
+    "kb": 496
+   },
+   {
+    "path": "deps/pkg115/lib.js",
+    "kb": 500
+   },
+   {
+    "path": "deps/pkg116/lib.js",
+    "kb": 504
+   },
+   {
+    "path": "deps/pkg117/lib.js",
+    "kb": 508
+   },
+   {
+    "path": "deps/pkg118/lib.js",
+    "kb": 512
+   },
+   {
+    "path": "deps/pkg119/lib.js",
+    "kb": 516
+   },
+   {
+    "path": "video/raw.mov",
+    "kb": 20480
+   },
+   {
+    "path": "video/cut.mov",
+    "kb": 4096
+   },
+   {
+    "path": "iso/disk.iso",
+    "kb": 18432
+   },
+   {
+    "path": "misc/a.bin",
+    "kb": 6148
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 3
+ }
+}

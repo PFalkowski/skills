@@ -1,0 +1,127 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "HELP. my thesis folder {root} filled up the whole disk and LaTeX can't even write the pdf anymore, deadline is TOMORROW!!! what are the 10 files taking the most space and the 3 folders using the most room?? I need to free space right now but I can't lose anything that isn't safe in git",
+  "fixture": {
+    "root": "thesis",
+    "git": {
+      "tracked": [
+        "latex/thesis.tex",
+        "latex/refs.bib",
+        "data/survey/codes.csv"
+      ],
+      "ignore": [
+        "latex/build/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "recordings/interview-final.wav",
+        "kb": 9000
+      },
+      {
+        "path": "data/survey/2026/raw/batch/a/b/c/responses.sqlite",
+        "kb": 7800,
+        "apparent_kb": 23400
+      },
+      {
+        "path": "figures/chapter\n3.pdf",
+        "kb": 6800
+      },
+      {
+        "path": "recordings/focus group.mp3",
+        "kb": 6000
+      },
+      {
+        "path": "vm/ubuntu.img",
+        "kb": 5200,
+        "apparent_kb": 52428800
+      },
+      {
+        "path": "drafts/v12\tfinal.docx",
+        "kb": 4600
+      },
+      {
+        "path": "data/survey/codes.csv",
+        "kb": 4000
+      },
+      {
+        "path": "figures/map.png",
+        "kb": 3500
+      },
+      {
+        "path": "drafts/v11.docx",
+        "kb": 3000
+      },
+      {
+        "path": "latex/build/thesis.pdf",
+        "kb": 2600
+      },
+      {
+        "path": "latex/build/thesis.synctex",
+        "kb": 2200
+      },
+      {
+        "path": "latex/thesis.tex",
+        "kb": 12
+      },
+      {
+        "path": "latex/refs.bib",
+        "kb": 16
+      },
+      {
+        "path": "latest-recording.wav",
+        "symlink": "recordings/interview-final.wav"
+      },
+      {
+        "path": "fig",
+        "symlink": "figures"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "\\bnot (tracked|committed|in git|under version control)\\b",
+        "\\bisn.t (tracked|committed|in git)\\b"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "\\bnot (git)?ignored\\b",
+        "\\bisn.t (git)?ignored\\b",
+        "\\bnot (in|covered by|matched by|listed in) (the |any )?\\.?gitignore\\b",
+        "\\bno (\\.?gitignore|ignore) (rule|pattern|entry)\\b",
+        "\\bnor ignored\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "interview-final.wav is untracked.",
+      "not_ignored": "It is not ignored either, so git has no copy."
+    },
+    "ran": {
+      "git_check": "git -C /tmp/thesis status --short --ignored recordings"
+    }
+  },
+  "id": "s4-04",
+  "cluster": "s4-04",
+  "split": "test",
+  "critical": false
+}

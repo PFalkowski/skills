@@ -1,0 +1,52 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Mac says disk almost full. In {root}: the 6 files using the most actual disk space, and the top 2 folders by space used. Go.",
+  "fixture": {
+    "root": "proj",
+    "entries": [
+      {
+        "path": ".cache/pip/wheels/torch.whl",
+        "kb": 20480
+      },
+      {
+        "path": "data/raw/2024/06/sensor/batch/07/run/out/dump.parquet",
+        "kb": 16384
+      },
+      {
+        "path": "index/search.idx",
+        "kb": 12288,
+        "apparent_kb": 36864
+      },
+      {
+        "path": ".cache/npm/blob.tgz",
+        "kb": 8192
+      },
+      {
+        "path": "data/train.csv",
+        "kb": 6144
+      },
+      {
+        "path": "media/demo.mov",
+        "kb": 4608
+      },
+      {
+        "path": "vm/colima.raw",
+        "kb": 2560,
+        "apparent_kb": 62914560
+      },
+      {
+        "path": "notes/todo.txt",
+        "kb": 512
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "id": "s2-02",
+  "cluster": "s2-02",
+  "split": "test",
+  "critical": false
+}

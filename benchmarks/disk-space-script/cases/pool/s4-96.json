@@ -1,0 +1,56 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Windows just said \"You're running out of space on Local Disk (C:)\" and now Teams won't even open. I'm freaking out. Need the 10 biggest files and the 4 biggest folders in C:\\Users\\tomas NOW. Half my stuff is in OneDrive folders in there. Some folders give access denied. I have Docker Desktop and WSL installed for work, no idea if that's it. What can I get rid of???",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "docker_wsl": [
+      [
+        "docker\\s+system\\s+df",
+        "build ?cache",
+        "images",
+        "volumes",
+        "docker[^.\\n]{0,80}(vhdx|virtual disk)"
+      ],
+      [
+        "ext4\\.vhdx",
+        "wsl[^.\\n]{0,80}(vhdx|virtual disk|distro)",
+        "optimize-vhd",
+        "compact"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ],
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_c": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]C:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "docker_wsl": "Docker images and build cache live in docker_data.vhdx, and the WSL distro's ext4.vhdx needs compacting."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-96",
+  "cluster": "s4-96",
+  "split": "test",
+  "critical": false
+}

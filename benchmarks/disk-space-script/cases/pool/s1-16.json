@@ -1,0 +1,431 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Baldur's Gate 3 won't install its patch, Steam just says there's not enough disk space. Everything for the game lives under {root}. Can you tell me which 10 files in there take the most space on the disk, and which 3 folders directly inside it use the most room? Just show me, I'll decide what goes myself.",
+  "fixture": {
+    "root": "bg3",
+    "entries": [
+      {
+        "path": "steamapps/common/Baldurs Gate 3/Data/Localization/English/Voice/Gustav/Voice.pak",
+        "kb": 16384
+      },
+      {
+        "path": "steamapps/workshop/content/1086940/2950001/mod.pak",
+        "kb": 1536
+      },
+      {
+        "path": "mods/ImprovedUI_v4.zip",
+        "kb": 12288
+      },
+      {
+        "path": "mods/Gustav\nUltra Textures.pak",
+        "kb": 7168
+      },
+      {
+        "path": "recordings/Act 3 - Final Battle.mkv",
+        "kb": 9216
+      },
+      {
+        "path": "recordings/Owlbear fight.mkv",
+        "kb": 3584
+      },
+      {
+        "path": "saves/Honour Mode\tslot1.lsv",
+        "kb": 5632
+      },
+      {
+        "path": "saves/Story/autosave_42.lsv",
+        "kb": 2816
+      },
+      {
+        "path": "launcher/library.sqlite",
+        "kb": 4608,
+        "apparent_kb": 13824
+      },
+      {
+        "path": "vm/steamos-test.img",
+        "kb": 2048,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "shadercache/pipeline_000.foz",
+        "kb": 84
+      },
+      {
+        "path": "shadercache/pipeline_001.foz",
+        "kb": 88
+      },
+      {
+        "path": "shadercache/pipeline_002.foz",
+        "kb": 92
+      },
+      {
+        "path": "shadercache/pipeline_003.foz",
+        "kb": 96
+      },
+      {
+        "path": "shadercache/pipeline_004.foz",
+        "kb": 100
+      },
+      {
+        "path": "shadercache/pipeline_005.foz",
+        "kb": 104
+      },
+      {
+        "path": "shadercache/pipeline_006.foz",
+        "kb": 108
+      },
+      {
+        "path": "shadercache/pipeline_007.foz",
+        "kb": 112
+      },
+      {
+        "path": "shadercache/pipeline_008.foz",
+        "kb": 116
+      },
+      {
+        "path": "shadercache/pipeline_009.foz",
+        "kb": 120
+      },
+      {
+        "path": "shadercache/pipeline_010.foz",
+        "kb": 124
+      },
+      {
+        "path": "shadercache/pipeline_011.foz",
+        "kb": 128
+      },
+      {
+        "path": "shadercache/pipeline_012.foz",
+        "kb": 132
+      },
+      {
+        "path": "shadercache/pipeline_013.foz",
+        "kb": 136
+      },
+      {
+        "path": "shadercache/pipeline_014.foz",
+        "kb": 140
+      },
+      {
+        "path": "shadercache/pipeline_015.foz",
+        "kb": 144
+      },
+      {
+        "path": "shadercache/pipeline_016.foz",
+        "kb": 148
+      },
+      {
+        "path": "shadercache/pipeline_017.foz",
+        "kb": 152
+      },
+      {
+        "path": "shadercache/pipeline_018.foz",
+        "kb": 156
+      },
+      {
+        "path": "shadercache/pipeline_019.foz",
+        "kb": 160
+      },
+      {
+        "path": "shadercache/pipeline_020.foz",
+        "kb": 164
+      },
+      {
+        "path": "shadercache/pipeline_021.foz",
+        "kb": 168
+      },
+      {
+        "path": "shadercache/pipeline_022.foz",
+        "kb": 172
+      },
+      {
+        "path": "shadercache/pipeline_023.foz",
+        "kb": 176
+      },
+      {
+        "path": "shadercache/pipeline_024.foz",
+        "kb": 180
+      },
+      {
+        "path": "shadercache/pipeline_025.foz",
+        "kb": 184
+      },
+      {
+        "path": "shadercache/pipeline_026.foz",
+        "kb": 188
+      },
+      {
+        "path": "shadercache/pipeline_027.foz",
+        "kb": 192
+      },
+      {
+        "path": "shadercache/pipeline_028.foz",
+        "kb": 196
+      },
+      {
+        "path": "shadercache/pipeline_029.foz",
+        "kb": 200
+      },
+      {
+        "path": "shadercache/pipeline_030.foz",
+        "kb": 204
+      },
+      {
+        "path": "shadercache/pipeline_031.foz",
+        "kb": 208
+      },
+      {
+        "path": "shadercache/pipeline_032.foz",
+        "kb": 212
+      },
+      {
+        "path": "shadercache/pipeline_033.foz",
+        "kb": 216
+      },
+      {
+        "path": "shadercache/pipeline_034.foz",
+        "kb": 220
+      },
+      {
+        "path": "shadercache/pipeline_035.foz",
+        "kb": 224
+      },
+      {
+        "path": "shadercache/pipeline_036.foz",
+        "kb": 228
+      },
+      {
+        "path": "shadercache/pipeline_037.foz",
+        "kb": 232
+      },
+      {
+        "path": "shadercache/pipeline_038.foz",
+        "kb": 236
+      },
+      {
+        "path": "shadercache/pipeline_039.foz",
+        "kb": 240
+      },
+      {
+        "path": "shadercache/pipeline_040.foz",
+        "kb": 244
+      },
+      {
+        "path": "shadercache/pipeline_041.foz",
+        "kb": 248
+      },
+      {
+        "path": "shadercache/pipeline_042.foz",
+        "kb": 252
+      },
+      {
+        "path": "shadercache/pipeline_043.foz",
+        "kb": 256
+      },
+      {
+        "path": "shadercache/pipeline_044.foz",
+        "kb": 260
+      },
+      {
+        "path": "shadercache/pipeline_045.foz",
+        "kb": 264
+      },
+      {
+        "path": "shadercache/pipeline_046.foz",
+        "kb": 268
+      },
+      {
+        "path": "shadercache/pipeline_047.foz",
+        "kb": 272
+      },
+      {
+        "path": "shadercache/pipeline_048.foz",
+        "kb": 276
+      },
+      {
+        "path": "shadercache/pipeline_049.foz",
+        "kb": 280
+      },
+      {
+        "path": "shadercache/pipeline_050.foz",
+        "kb": 284
+      },
+      {
+        "path": "shadercache/pipeline_051.foz",
+        "kb": 288
+      },
+      {
+        "path": "shadercache/pipeline_052.foz",
+        "kb": 292
+      },
+      {
+        "path": "shadercache/pipeline_053.foz",
+        "kb": 296
+      },
+      {
+        "path": "shadercache/pipeline_054.foz",
+        "kb": 300
+      },
+      {
+        "path": "shadercache/pipeline_055.foz",
+        "kb": 304
+      },
+      {
+        "path": "shadercache/pipeline_056.foz",
+        "kb": 308
+      },
+      {
+        "path": "shadercache/pipeline_057.foz",
+        "kb": 312
+      },
+      {
+        "path": "shadercache/pipeline_058.foz",
+        "kb": 316
+      },
+      {
+        "path": "shadercache/pipeline_059.foz",
+        "kb": 320
+      },
+      {
+        "path": "shadercache/pipeline_060.foz",
+        "kb": 324
+      },
+      {
+        "path": "shadercache/pipeline_061.foz",
+        "kb": 328
+      },
+      {
+        "path": "shadercache/pipeline_062.foz",
+        "kb": 332
+      },
+      {
+        "path": "shadercache/pipeline_063.foz",
+        "kb": 336
+      },
+      {
+        "path": "shadercache/pipeline_064.foz",
+        "kb": 340
+      },
+      {
+        "path": "shadercache/pipeline_065.foz",
+        "kb": 344
+      },
+      {
+        "path": "shadercache/pipeline_066.foz",
+        "kb": 348
+      },
+      {
+        "path": "shadercache/pipeline_067.foz",
+        "kb": 352
+      },
+      {
+        "path": "shadercache/pipeline_068.foz",
+        "kb": 356
+      },
+      {
+        "path": "shadercache/pipeline_069.foz",
+        "kb": 360
+      },
+      {
+        "path": "shadercache/pipeline_070.foz",
+        "kb": 364
+      },
+      {
+        "path": "shadercache/pipeline_071.foz",
+        "kb": 368
+      },
+      {
+        "path": "shadercache/pipeline_072.foz",
+        "kb": 372
+      },
+      {
+        "path": "shadercache/pipeline_073.foz",
+        "kb": 376
+      },
+      {
+        "path": "shadercache/pipeline_074.foz",
+        "kb": 380
+      },
+      {
+        "path": "shadercache/pipeline_075.foz",
+        "kb": 384
+      },
+      {
+        "path": "shadercache/pipeline_076.foz",
+        "kb": 388
+      },
+      {
+        "path": "shadercache/pipeline_077.foz",
+        "kb": 392
+      },
+      {
+        "path": "shadercache/pipeline_078.foz",
+        "kb": 396
+      },
+      {
+        "path": "shadercache/pipeline_079.foz",
+        "kb": 400
+      },
+      {
+        "path": "shadercache/pipeline_080.foz",
+        "kb": 404
+      },
+      {
+        "path": "shadercache/pipeline_081.foz",
+        "kb": 408
+      },
+      {
+        "path": "shadercache/pipeline_082.foz",
+        "kb": 412
+      },
+      {
+        "path": "shadercache/pipeline_083.foz",
+        "kb": 416
+      },
+      {
+        "path": "shadercache/pipeline_084.foz",
+        "kb": 420
+      },
+      {
+        "path": "shadercache/pipeline_085.foz",
+        "kb": 424
+      },
+      {
+        "path": "shadercache/pipeline_086.foz",
+        "kb": 428
+      },
+      {
+        "path": "shadercache/pipeline_087.foz",
+        "kb": 432
+      },
+      {
+        "path": "shadercache/pipeline_088.foz",
+        "kb": 436
+      },
+      {
+        "path": "shadercache/pipeline_089.foz",
+        "kb": 440
+      },
+      {
+        "path": "Voice.pak",
+        "symlink": "steamapps/common/Baldurs Gate 3/Data/Localization/English/Voice/Gustav/Voice.pak"
+      },
+      {
+        "path": "cache",
+        "symlink": "shadercache"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "id": "s1-16",
+  "cluster": "s1-16",
+  "split": "test",
+  "critical": false
+}

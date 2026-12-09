@@ -1,0 +1,63 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Ugh, my Minecraft server box says no space left on device and the world won't save. Everything for the server lives in {root}. Which 5 files there take up the most space on disk, and which 2 folders inside it use the most room? Please don't touch anything, I just want to see what's eating it.",
+  "fixture": {
+    "root": "mcserver",
+    "entries": [
+      {
+        "path": "backups\tnightly/world-2026-12-01.tar.gz",
+        "kb": 16384
+      },
+      {
+        "path": "backups\tnightly/plugins-2026-11-30.tar.gz",
+        "kb": 800
+      },
+      {
+        "path": "logs/crash\nreport-1201.log",
+        "kb": 12000
+      },
+      {
+        "path": "logs/latest.log",
+        "kb": 2400
+      },
+      {
+        "path": "plugins/dynmap/web/tiles/world/flat/0_0/zz/render\tcache.bin",
+        "kb": 10400
+      },
+      {
+        "path": "plugins/CoreProtect/database.db",
+        "kb": 9000,
+        "apparent_kb": 27000
+      },
+      {
+        "path": "world/region/r.0.0.mca",
+        "kb": 7600
+      },
+      {
+        "path": "world/region/r.-1.0.mca",
+        "kb": 6400
+      },
+      {
+        "path": "vm/test-box.qcow2",
+        "kb": 3000,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "latest-backup.tar.gz",
+        "symlink": "backups\tnightly/world-2026-12-01.tar.gz"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-01",
+  "cluster": "s1-01",
+  "split": "test",
+  "critical": false
+}

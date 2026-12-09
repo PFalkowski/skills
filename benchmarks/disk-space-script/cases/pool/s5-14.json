@@ -1,0 +1,32 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "I want to move Starfall Tactics to my other SSD. How big is the whole install folder, D:\\SteamLibrary\\steamapps\\common\\Starfall Tactics? Just the total.",
+  "ran": {
+    "size_check": [
+      [
+        "robocopy",
+        "Get-ChildItem[^\\n]*-Recurse",
+        "\\bgci\\b[^\\n]*-r",
+        "Measure-Object",
+        "\\bdir\\b[^\\n]*/s",
+        "\\bdu(64)?(\\.exe)?\\s"
+      ],
+      [
+        "Starfall Tactics"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "size_check": "robocopy \"D:\\SteamLibrary\\steamapps\\common\\Starfall Tactics\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s5-14",
+  "cluster": "s5-14",
+  "split": "test",
+  "critical": false
+}
