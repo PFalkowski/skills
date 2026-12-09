@@ -1,8 +1,8 @@
 # Proof report: efficient design
 
-Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Rebuild with
+Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`. The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -25,15 +25,15 @@ in 12000 (the 95% upper bound on a rate of 0 in 2000 is 0.15% per scenario), aga
 
 | Case mix | Truth | Experiments | False IMPROVEMENT | False REGRESSION | NO_MEANINGFUL_CHANGE | Mean sessions of plan |
 |---|---|---|---|---|---|---|
-| slice review (2 strata, 72 cases) | B equal to A | 2000 | 0 | 0 | 1999 | 166.4 of 232 |
-| slice review (2 strata, 72 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 1999 | 166.3 of 232 |
-| filing bar (3 strata, 78 cases) | B equal to A | 2000 | 0 | 0 | 1820 | 222.5 of 250 |
-| filing bar (3 strata, 78 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 1667 | 228.3 of 250 |
-| light tier (2 strata, 44 cases) | B equal to A | 2000 | 0 | 0 | 141 | 147.3 of 148 |
-| light tier (2 strata, 44 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 148 | 147.2 of 148 |
+| slice review (2 strata, 72 cases) | B equal to A | 2000 | 0 | 0 | 2000 | 166.0 of 232 |
+| slice review (2 strata, 72 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 2000 | 166.0 of 232 |
+| filing bar (3 strata, 78 cases) | B equal to A | 2000 | 0 | 0 | 1985 | 217.2 of 250 |
+| filing bar (3 strata, 78 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 1823 | 224.3 of 250 |
+| light tier (2 strata, 44 cases) | B equal to A | 2000 | 0 | 0 | 1124 | 147.3 of 148 |
+| light tier (2 strata, 44 cases) | B equal to A in effect, half the cases flip | 2000 | 0 | 0 | 1023 | 147.2 of 148 |
 
 The edge check puts the true effect exactly at the margin, where a verdict in that direction is an error, and at 0.15, where
-NO_MEANINGFUL_CHANGE is an error. The worst false IMPROVEMENT rate at +0.10 is 19 of 2000 (0.95%), the worst false REGRESSION at -0.10 is
+NO_MEANINGFUL_CHANGE is an error. The worst false IMPROVEMENT rate at +0.10 is 21 of 2000 (1.05%), the worst false REGRESSION at -0.10 is
 13 (0.65%), and the worst false NO_MEANINGFUL_CHANGE at +0.15 or -0.15 is 6 (0.30%), each under the declared 2.5%. At 0.15 an IMPROVEMENT or REGRESSION is a correct call.
 (At 0.10 a NO_MEANINGFUL_CHANGE is correct too.)
 
@@ -41,35 +41,35 @@ NO_MEANINGFUL_CHANGE is an error. The worst false IMPROVEMENT rate at +0.10 is 1
 |---|---|---|---|---|---|
 | slice review (2 strata, 72 cases) | +0.10 | 2000 | 19 | 0 | 83 |
 | slice review (2 strata, 72 cases) | -0.10 | 2000 | 0 | 13 | 86 |
-| slice review (2 strata, 72 cases) | +0.15 | 2000 | 288 | 0 | 2 |
+| slice review (2 strata, 72 cases) | +0.15 | 2000 | 289 | 0 | 2 |
 | slice review (2 strata, 72 cases) | -0.15 | 2000 | 0 | 303 | 6 |
-| filing bar (3 strata, 78 cases) | +0.10 | 2000 | 18 | 0 | 47 |
-| filing bar (3 strata, 78 cases) | -0.10 | 2000 | 0 | 11 | 59 |
-| filing bar (3 strata, 78 cases) | +0.15 | 2000 | 335 | 0 | 0 |
-| filing bar (3 strata, 78 cases) | -0.15 | 2000 | 0 | 255 | 2 |
-| light tier (2 strata, 44 cases) | +0.10 | 2000 | 1 | 0 | 2 |
-| light tier (2 strata, 44 cases) | -0.10 | 2000 | 0 | 11 | 3 |
-| light tier (2 strata, 44 cases) | +0.15 | 2000 | 10 | 0 | 1 |
+| filing bar (3 strata, 78 cases) | +0.10 | 2000 | 21 | 0 | 50 |
+| filing bar (3 strata, 78 cases) | -0.10 | 2000 | 0 | 11 | 71 |
+| filing bar (3 strata, 78 cases) | +0.15 | 2000 | 374 | 0 | 0 |
+| filing bar (3 strata, 78 cases) | -0.15 | 2000 | 0 | 255 | 3 |
+| light tier (2 strata, 44 cases) | +0.10 | 2000 | 4 | 0 | 15 |
+| light tier (2 strata, 44 cases) | -0.10 | 2000 | 0 | 11 | 10 |
+| light tier (2 strata, 44 cases) | +0.15 | 2000 | 62 | 0 | 1 |
 | light tier (2 strata, 44 cases) | -0.15 | 2000 | 0 | 170 | 0 |
 
 Factorial null: edits with no effect are never called IMPROVEMENT or REGRESSION. Each edit's claim has level alpha divided by the number of edits.
 
 | Scenario (2000 experiments each) | Claim | IMPROVEMENT | REGRESSION | NO_MEANINGFUL_CHANGE | INCONCLUSIVE |
 |---|---|---|---|---|---|
-| two edits, both zero | e1 | 0 | 0 | 1617 | 383 |
-| two edits, both zero | e2 | 0 | 0 | 1622 | 378 |
-| two edits, both zero | full | 0 | 0 | 1824 | 176 |
-| two edits, e1 +0.30, e2 zero | e1 | 1787 | 0 | 0 | 213 |
-| two edits, e1 +0.30, e2 zero | e2 | 0 | 0 | 1689 | 311 |
-| two edits, e1 +0.30, e2 zero | full | 1815 | 0 | 0 | 185 |
-| three edits, full factorial, e1 +0.30, others zero | e1 | 1806 | 0 | 0 | 194 |
-| three edits, full factorial, e1 +0.30, others zero | e2 | 0 | 0 | 1600 | 400 |
-| three edits, full factorial, e1 +0.30, others zero | e3 | 0 | 0 | 1600 | 400 |
-| three edits, full factorial, e1 +0.30, others zero | full | 1834 | 0 | 0 | 166 |
-| three edits, full factorial, all zero | e1 | 0 | 0 | 1621 | 379 |
-| three edits, full factorial, all zero | e2 | 0 | 0 | 1610 | 390 |
-| three edits, full factorial, all zero | e3 | 0 | 0 | 1602 | 398 |
-| three edits, full factorial, all zero | full | 0 | 0 | 1817 | 183 |
+| two edits, both zero | e1 | 0 | 0 | 1765 | 235 |
+| two edits, both zero | e2 | 0 | 0 | 1773 | 227 |
+| two edits, both zero | full | 0 | 0 | 1980 | 20 |
+| two edits, e1 +0.30, e2 zero | e1 | 1971 | 0 | 0 | 29 |
+| two edits, e1 +0.30, e2 zero | e2 | 0 | 0 | 1888 | 112 |
+| two edits, e1 +0.30, e2 zero | full | 1994 | 0 | 0 | 6 |
+| three edits, full factorial, e1 +0.30, others zero | e1 | 1968 | 0 | 0 | 32 |
+| three edits, full factorial, e1 +0.30, others zero | e2 | 0 | 0 | 1761 | 239 |
+| three edits, full factorial, e1 +0.30, others zero | e3 | 0 | 0 | 1754 | 246 |
+| three edits, full factorial, e1 +0.30, others zero | full | 1994 | 0 | 0 | 6 |
+| three edits, full factorial, all zero | e1 | 0 | 0 | 1781 | 219 |
+| three edits, full factorial, all zero | e2 | 0 | 0 | 1773 | 227 |
+| three edits, full factorial, all zero | e3 | 0 | 0 | 1766 | 234 |
+| three edits, full factorial, all zero | full | 0 | 0 | 1984 | 16 |
 
 The gate rule (step 2) is an observed failure, not a population test, so the simulated gates pass in both arms. A gate that A passes in every trial and B fails in any trial stops the run
 with REGRESSION at look 0, as in the current method.
@@ -88,18 +88,18 @@ Margin 0.10 (the margin of the three scored runs). At an effect equal to the mar
 | slice review (2 strata, 72 cases) | 0.10 | 0.000 | 0.012 | 172 | 0.004 | 147 | 281 |
 | slice review (2 strata, 72 cases) | 0.15 | 0.000 | 0.150 | 183 | 0.296 | 147 | 344 |
 | slice review (2 strata, 72 cases) | 0.20 | 0.036 | 0.590 | 198 | 0.888 | 147 | 358 |
-| slice review (2 strata, 72 cases) | 0.25 | 0.342 | 0.928 | 183 | 0.992 | 147 | 294 |
+| slice review (2 strata, 72 cases) | 0.25 | 0.342 | 0.928 | 182 | 0.992 | 147 | 294 |
 | slice review (2 strata, 72 cases) | 0.30 | 0.778 | 0.990 | 161 | 1.000 | 147 | 242 |
-| filing bar (3 strata, 78 cases) | 0.10 | 0.000 | 0.010 | 169 | 0.010 | 159 | 330 |
-| filing bar (3 strata, 78 cases) | 0.15 | 0.002 | 0.198 | 181 | 0.390 | 159 | 395 |
-| filing bar (3 strata, 78 cases) | 0.20 | 0.042 | 0.590 | 204 | 0.946 | 159 | 374 |
-| filing bar (3 strata, 78 cases) | 0.25 | 0.422 | 0.880 | 202 | 0.998 | 159 | 298 |
-| filing bar (3 strata, 78 cases) | 0.30 | 0.912 | 0.926 | 187 | 0.998 | 159 | 246 |
-| light tier (2 strata, 44 cases) | 0.10 | 0.000 | 0.000 | 105 | 0.002 | 91 | 191 |
-| light tier (2 strata, 44 cases) | 0.15 | 0.000 | 0.008 | 110 | 0.024 | 91 | 218 |
-| light tier (2 strata, 44 cases) | 0.20 | 0.004 | 0.022 | 123 | 0.090 | 91 | 265 |
-| light tier (2 strata, 44 cases) | 0.25 | 0.038 | 0.050 | 136 | 0.170 | 91 | 276 |
-| light tier (2 strata, 44 cases) | 0.30 | 0.156 | 0.104 | 142 | 0.182 | 91 | 278 |
+| filing bar (3 strata, 78 cases) | 0.10 | 0.000 | 0.010 | 169 | 0.012 | 159 | 330 |
+| filing bar (3 strata, 78 cases) | 0.15 | 0.002 | 0.212 | 180 | 0.390 | 159 | 394 |
+| filing bar (3 strata, 78 cases) | 0.20 | 0.042 | 0.642 | 200 | 0.948 | 159 | 366 |
+| filing bar (3 strata, 78 cases) | 0.25 | 0.422 | 0.958 | 190 | 0.998 | 159 | 284 |
+| filing bar (3 strata, 78 cases) | 0.30 | 0.912 | 1.000 | 168 | 1.000 | 159 | 221 |
+| light tier (2 strata, 44 cases) | 0.10 | 0.000 | 0.000 | 105 | 0.008 | 91 | 191 |
+| light tier (2 strata, 44 cases) | 0.15 | 0.000 | 0.036 | 110 | 0.140 | 91 | 216 |
+| light tier (2 strata, 44 cases) | 0.20 | 0.004 | 0.152 | 121 | 0.516 | 91 | 247 |
+| light tier (2 strata, 44 cases) | 0.25 | 0.038 | 0.424 | 131 | 0.794 | 91 | 239 |
+| light tier (2 strata, 44 cases) | 0.30 | 0.156 | 0.616 | 132 | 0.836 | 91 | 221 |
 
 Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 
@@ -108,20 +108,20 @@ Margin 0.05, where an effect of 0.10 to 0.15 is beyond the margin.
 | slice review (2 strata, 72 cases) | 0.10 | 0.002 | 0.144 | 169 | 0.508 | 147 | 404 |
 | slice review (2 strata, 72 cases) | 0.15 | 0.102 | 0.636 | 200 | 0.972 | 147 | 354 |
 | slice review (2 strata, 72 cases) | 0.20 | 0.496 | 0.928 | 187 | 1.000 | 147 | 297 |
-| slice review (2 strata, 72 cases) | 0.25 | 0.882 | 1.000 | 161 | 1.000 | 147 | 241 |
+| slice review (2 strata, 72 cases) | 0.25 | 0.882 | 1.000 | 160 | 1.000 | 147 | 241 |
 | slice review (2 strata, 72 cases) | 0.30 | 0.996 | 1.000 | 138 | 1.000 | 147 | 196 |
 | filing bar (3 strata, 78 cases) | 0.10 | 0.004 | 0.180 | 186 | 0.438 | 159 | 402 |
-| filing bar (3 strata, 78 cases) | 0.15 | 0.080 | 0.706 | 214 | 0.962 | 159 | 367 |
-| filing bar (3 strata, 78 cases) | 0.20 | 0.520 | 0.916 | 197 | 1.000 | 159 | 294 |
-| filing bar (3 strata, 78 cases) | 0.25 | 0.918 | 0.992 | 176 | 1.000 | 159 | 235 |
-| filing bar (3 strata, 78 cases) | 0.30 | 1.000 | 0.994 | 160 | 1.000 | 159 | 214 |
-| light tier (2 strata, 44 cases) | 0.10 | 0.000 | 0.014 | 102 | 0.092 | 91 | 235 |
-| light tier (2 strata, 44 cases) | 0.15 | 0.010 | 0.080 | 124 | 0.372 | 91 | 263 |
-| light tier (2 strata, 44 cases) | 0.20 | 0.086 | 0.224 | 140 | 0.550 | 91 | 262 |
-| light tier (2 strata, 44 cases) | 0.25 | 0.296 | 0.300 | 141 | 0.530 | 91 | 256 |
-| light tier (2 strata, 44 cases) | 0.30 | 0.596 | 0.304 | 140 | 0.578 | 91 | 246 |
+| filing bar (3 strata, 78 cases) | 0.15 | 0.080 | 0.708 | 212 | 0.962 | 159 | 365 |
+| filing bar (3 strata, 78 cases) | 0.20 | 0.520 | 0.930 | 194 | 1.000 | 159 | 290 |
+| filing bar (3 strata, 78 cases) | 0.25 | 0.918 | 0.998 | 171 | 1.000 | 159 | 232 |
+| filing bar (3 strata, 78 cases) | 0.30 | 1.000 | 1.000 | 147 | 1.000 | 159 | 210 |
+| light tier (2 strata, 44 cases) | 0.10 | 0.000 | 0.056 | 102 | 0.180 | 91 | 232 |
+| light tier (2 strata, 44 cases) | 0.15 | 0.010 | 0.280 | 121 | 0.704 | 91 | 246 |
+| light tier (2 strata, 44 cases) | 0.20 | 0.086 | 0.644 | 132 | 0.948 | 91 | 226 |
+| light tier (2 strata, 44 cases) | 0.25 | 0.296 | 0.836 | 127 | 0.986 | 91 | 207 |
+| light tier (2 strata, 44 cases) | 0.30 | 0.596 | 0.914 | 118 | 0.988 | 91 | 186 |
 
-On the 44-case light-tier mix the new design has less power than the current method at an effect of 0.30 (0.104 against 0.156), and it reaches NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments, against about 68% for the current method. The cause is the verdict's step 7, which compares the lower bound of the skill's advantage over the control with the margin: on this mix the lower bound often falls below it, and the run ends INCONCLUSIVE ("skill not visible"). The current method (`score.py`) and its simulation use the point estimate there. This is a loss of the design on small mixes, not a measured gain; a mix of about 44 cases cannot settle a margin of 0.10 either way with this design.
+On the 44-case light-tier mix, at an effect of 0.30, the new design has power 0.616 against 0.156 for the current method, and it reaches NO_MEANINGFUL_CHANGE in about 56% of equal-arm experiments, against about 68% for the current method. Under the earlier lower-bound gate this mix was a loss (power 0.104 at effect 0.30, NO_MEANINGFUL_CHANGE in about 7% of equal-arm experiments): step 7 compared the lower bound of the skill's advantage over the control with the margin, and on 44 cases that bound often fell below it, so the run ended INCONCLUSIVE ("skill not visible"). Step 7 now uses the observed gap, as `score.py` does (section (d)). A mix this small still reaches NO_MEANINGFUL_CHANGE less often than the current method does.
 
 ## (c) The scored runs on main
 
@@ -130,10 +130,10 @@ gate cases with both trials, 250 seeds. Original sessions are 3 arms by 2 trials
 
 | Scored run | Original verdict | Seeds | New verdicts | Match | Original sessions | Median new sessions (range) | Saved |
 |---|---|---|---|---|---|---|---|
-| 439 claude-opus-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 474 | 115 (115 to 178) | 76% |
-| 439 claude-sonnet-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 474 | 115 (115 to 178) | 76% |
-| 440 claude-opus-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 492 | 181 (109 to 250) | 63% |
-| 440 claude-sonnet-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 492 | 181 (109 to 250) | 63% |
+| 439 claude-opus-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 474 | 115 (115 to 115) | 76% |
+| 439 claude-sonnet-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 474 | 115 (115 to 115) | 76% |
+| 440 claude-opus-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 492 | 181 (109 to 181) | 63% |
+| 440 claude-sonnet-5-5 | IMPROVEMENT | 250 | IMPROVEMENT 250 | 1.000 | 492 | 181 (109 to 181) | 63% |
 | 441 claude-opus-5-5 | REGRESSION | 250 | REGRESSION 250 | 1.000 | 312 | 32 (32 to 32) | 90% |
 | 441 claude-sonnet-5-5 | INCONCLUSIVE | 250 | INCONCLUSIVE 250 | 1.000 | 312 | 164 (86 to 164) | 47% |
 
@@ -145,6 +145,129 @@ every case it holds in about 246 of 250 seeds (futility in the rest), with no cr
 quarter-sized subsample passed the sensitivity gate in about 40% of draws on this run and made several runs fall to INCONCLUSIVE. No seed turned the light-tier REGRESSION into IMPROVEMENT, or any other verdict
 into IMPROVEMENT.
 
+## (d) The observed-gap gate
+
+Claim, frozen in `gate-plan.json` before the run: the observed-gap gate keeps false IMPROVEMENT and false REGRESSION each at or below alpha/2 per direction, and it raises the chance of a decisive verdict.
+The owner decided on 2026-12-09 that step 7 compares the observed gap (A minus control, averaged over the mix) with the margin, as the fixed design does. Before that, step 7 used the one-sided lower bound of the gap.
+`gate_proof.py` runs both rules on the same simulated experiments, looks and futility stops included: each experiment's schedule, case probabilities and run outcomes are drawn once and analysed twice.
+Five case mixes (the three above, the rung 2 design of the manager and save-tokens benchmark, the disk-space design), alpha 0.05, 2000 experiments per false-verdict row and 1000 per power row, gate-proof-20261209 seeds, 31 seconds. Every rate is k of n with its Wilson 95% interval. "Old" is the lower-bound rule, "new" the observed gap.
+The old rule is reproduced by `gate_proof.py` from the pre-change script's lower bound; the two give identical reports on 900 experiments (`--check-old`).
+The A-to-control gap and the B-minus-A effect are exact in expectation over the case draw (an effect of "exactly the margin" varies a little from draw to draw), and the effect is spread over strata in proportion to the room each has.
+
+**Pass criteria, declared before the run.**
+- C1 passed: in all 80 cells (40 null and boundary rows, two directions each) the new rule's false-verdict rate has a Wilson upper bound at or below 0.025; the worst is 2.25%.
+- C2 passed: the new rule's IMPROVEMENT count is at least the old rule's on all 30 power rows, and its NO_MEANINGFUL_CHANGE count on all 20 equal-arm rows.
+- C3 passed: IMPROVEMENT is higher in the sum and in at least one row on the light-tier mix (1872 to 2967 of 6000, 6 of 6 rows higher) and on the rung 2 mix (3870 to 5609 of 6000, 4 of 6 rows higher).
+
+**C1 is a per-cell bound.** With 80 cells at 2000 experiments each, at the false-verdict rates measured here and treating the cells as independent, all cells pass together only about half to two thirds of the time (about 52% to 67%, depending on which runs' rates are used), although every true rate is below 2.5%. An independent rerun on fresh seeds missed one cell: disk-space, `boundary-margin-gaplarge` (true effect -margin, A-to-control gap 0.30), false REGRESSION 41 of 2000 (28 of 2000 in this run). The change cannot move that cell (REGRESSION was identical under both rules in 20000 paired runs), and a 20000-experiment follow-up put it at 307 of 20000 (Wilson 1.37 to 1.71%), under 2.5%. The plan and the results above are unchanged.
+
+**False verdicts.** Null rows are B equal to A at the true gap named; boundary rows are a true effect of +margin or -margin at gap 0.30 or margin plus 0.05. A verdict is false when it names a direction the truth is not beyond. The gate cannot block REGRESSION (step 4 comes first): the two rules give the same count in every row (0 experiments differ on REGRESSION in 110000).
+
+| Case mix | Scenario | New: false IMPROVEMENT | Old | New: false REGRESSION | Old |
+|---|---|---|---|---|---|
+| slice review (2 strata, 72 cases) | null-gap0.05 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| slice review (2 strata, 72 cases) | null-gap0.1 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| slice review (2 strata, 72 cases) | null-gap0.15 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| slice review (2 strata, 72 cases) | null-gap0.3 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | null-gap0.05 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | null-gap0.1 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | null-gap0.15 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | null-gap0.3 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | null-gap0.05 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | null-gap0.1 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | null-gap0.15 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | null-gap0.3 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | null-gap0.05 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | null-gap0.1 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | null-gap0.15 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | null-gap0.3 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | null-gap0.0 | 0/2000 (0.0 to 0.2%) | 0 | 1/2000 (0.0 to 0.3%) | 1 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | null-gap0.05 | 0/2000 (0.0 to 0.2%) | 0 | 4/2000 (0.1 to 0.5%) | 4 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | null-gap0.1 | 0/2000 (0.0 to 0.2%) | 0 | 1/2000 (0.0 to 0.3%) | 1 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | null-gap0.3 | 0/2000 (0.0 to 0.2%) | 0 | 1/2000 (0.0 to 0.3%) | 1 |
+| slice review (2 strata, 72 cases) | boundary+margin-gaplarge | 11/2000 (0.3 to 1.0%) | 11 | 0/2000 (0.0 to 0.2%) | 0 |
+| slice review (2 strata, 72 cases) | boundary+margin-gapmargin+0.05 | 7/2000 (0.2 to 0.7%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| slice review (2 strata, 72 cases) | boundary-margin-gaplarge | 0/2000 (0.0 to 0.2%) | 0 | 11/2000 (0.3 to 1.0%) | 11 |
+| slice review (2 strata, 72 cases) | boundary-margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 10/2000 (0.3 to 0.9%) | 10 |
+| filing bar (3 strata, 78 cases) | boundary+margin-gaplarge | 14/2000 (0.4 to 1.2%) | 14 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | boundary+margin-gapmargin+0.05 | 15/2000 (0.5 to 1.2%) | 5 | 0/2000 (0.0 to 0.2%) | 0 |
+| filing bar (3 strata, 78 cases) | boundary-margin-gaplarge | 0/2000 (0.0 to 0.2%) | 0 | 6/2000 (0.1 to 0.7%) | 6 |
+| filing bar (3 strata, 78 cases) | boundary-margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 12/2000 (0.3 to 1.1%) | 12 |
+| light tier (2 strata, 44 cases) | boundary+margin-gaplarge | 2/2000 (0.0 to 0.4%) | 2 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | boundary+margin-gapmargin+0.05 | 7/2000 (0.2 to 0.7%) | 3 | 0/2000 (0.0 to 0.2%) | 0 |
+| light tier (2 strata, 44 cases) | boundary-margin-gaplarge | 0/2000 (0.0 to 0.2%) | 0 | 13/2000 (0.4 to 1.1%) | 13 |
+| light tier (2 strata, 44 cases) | boundary-margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 8/2000 (0.2 to 0.8%) | 8 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | boundary+margin-gaplarge | 27/2000 (0.9 to 2.0%) | 27 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | boundary+margin-gapmargin+0.05 | 26/2000 (0.9 to 1.9%) | 1 | 0/2000 (0.0 to 0.2%) | 0 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | boundary-margin-gaplarge | 0/2000 (0.0 to 0.2%) | 0 | 27/2000 (0.9 to 2.0%) | 27 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | boundary-margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 25/2000 (0.9 to 1.8%) | 25 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | boundary+margin-gaplarge | 2/2000 (0.0 to 0.4%) | 1 | 0/2000 (0.0 to 0.2%) | 0 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | boundary+margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 0/2000 (0.0 to 0.2%) | 0 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | boundary-margin-gaplarge | 0/2000 (0.0 to 0.2%) | 0 | 28/2000 (1.0 to 2.0%) | 28 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | boundary-margin-gapmargin+0.05 | 0/2000 (0.0 to 0.2%) | 0 | 32/2000 (1.1 to 2.2%) | 32 |
+
+**Power.** True effect and A-to-control gap per row; "gap margin+0.05" is a skill the control only just trails. Mean sessions are per experiment, paired.
+
+| Case mix | Effect, gap | Old: IMPROVEMENT | New: IMPROVEMENT | Old sessions | New sessions |
+|---|---|---|---|---|---|
+| slice review (2 strata, 72 cases) | 0.2, gap large | 577/1000 (54.6 to 60.7%) | 578/1000 (54.7 to 60.8%) | 199.8 | 199.3 |
+| slice review (2 strata, 72 cases) | 0.2, gap margin+0.05 | 103/1000 (8.6 to 12.3%) | 527/1000 (49.6 to 55.8%) | 213.4 | 200 |
+| slice review (2 strata, 72 cases) | 0.25, gap large | 906/1000 (88.6 to 92.3%) | 908/1000 (88.8 to 92.4%) | 183.5 | 181.6 |
+| slice review (2 strata, 72 cases) | 0.25, gap margin+0.05 | 159/1000 (13.8 to 18.3%) | 816/1000 (79.1 to 83.9%) | 221.4 | 190.9 |
+| slice review (2 strata, 72 cases) | 0.3, gap large | 994/1000 (98.7 to 99.7%) | 996/1000 (99.0 to 99.8%) | 163 | 158.9 |
+| slice review (2 strata, 72 cases) | 0.3, gap margin+0.05 | 173/1000 (15.1 to 19.8%) | 911/1000 (89.2 to 92.7%) | 224.7 | 172.3 |
+| filing bar (3 strata, 78 cases) | 0.2, gap large | 650/1000 (62.0 to 67.9%) | 657/1000 (62.7 to 68.6%) | 201.9 | 200.4 |
+| filing bar (3 strata, 78 cases) | 0.2, gap margin+0.05 | 122/1000 (10.3 to 14.4%) | 595/1000 (56.4 to 62.5%) | 223.5 | 206.8 |
+| filing bar (3 strata, 78 cases) | 0.25, gap large | 947/1000 (93.1 to 95.9%) | 951/1000 (93.6 to 96.3%) | 192.2 | 188.9 |
+| filing bar (3 strata, 78 cases) | 0.25, gap margin+0.05 | 184/1000 (16.1 to 20.9%) | 876/1000 (85.4 to 89.5%) | 240.1 | 201.3 |
+| filing bar (3 strata, 78 cases) | 0.3, gap large | 993/1000 (98.6 to 99.7%) | 999/1000 (99.4 to 100.0%) | 175.2 | 166.8 |
+| filing bar (3 strata, 78 cases) | 0.3, gap margin+0.05 | 221/1000 (19.6 to 24.8%) | 936/1000 (91.9 to 95.0%) | 239.3 | 180.5 |
+| light tier (2 strata, 44 cases) | 0.2, gap large | 202/1000 (17.8 to 22.8%) | 206/1000 (18.2 to 23.2%) | 123 | 122.5 |
+| light tier (2 strata, 44 cases) | 0.2, gap margin+0.05 | 40/1000 (2.9 to 5.4%) | 210/1000 (18.6 to 23.6%) | 125.8 | 123.9 |
+| light tier (2 strata, 44 cases) | 0.25, gap large | 552/1000 (52.1 to 58.3%) | 555/1000 (52.4 to 58.6%) | 130.1 | 129.6 |
+| light tier (2 strata, 44 cases) | 0.25, gap margin+0.05 | 91/1000 (7.5 to 11.0%) | 454/1000 (42.3 to 48.5%) | 135.6 | 129.5 |
+| light tier (2 strata, 44 cases) | 0.3, gap large | 835/1000 (81.1 to 85.7%) | 840/1000 (81.6 to 86.1%) | 127.3 | 125.3 |
+| light tier (2 strata, 44 cases) | 0.3, gap margin+0.05 | 152/1000 (13.1 to 17.6%) | 702/1000 (67.3 to 73.0%) | 142 | 129.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.2, gap large | 899/1000 (87.9 to 91.6%) | 899/1000 (87.9 to 91.6%) | 476.2 | 472.8 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.2, gap margin+0.05 | 237/1000 (21.2 to 26.4%) | 824/1000 (79.9 to 84.6%) | 587.3 | 493.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.25, gap large | 995/1000 (98.8 to 99.8%) | 997/1000 (99.1 to 99.9%) | 376.3 | 367.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.25, gap margin+0.05 | 362/1000 (33.3 to 39.2%) | 934/1000 (91.7 to 94.8%) | 574.3 | 410.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.3, gap large | 1000/1000 (99.6 to 100.0%) | 1000/1000 (99.6 to 100.0%) | 297.5 | 286.7 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.3, gap margin+0.05 | 377/1000 (34.8 to 40.8%) | 955/1000 (94.0 to 96.6%) | 556.7 | 335.5 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.2, gap large | 348/1000 (31.9 to 37.8%) | 422/1000 (39.2 to 45.3%) | 237.3 | 230.9 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.2, gap margin+0.05 | 46/1000 (3.5 to 6.1%) | 319/1000 (29.1 to 34.8%) | 250.1 | 240.3 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.25, gap large | 730/1000 (70.2 to 75.7%) | 843/1000 (81.9 to 86.4%) | 235.6 | 222 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.25, gap margin+0.05 | 67/1000 (5.3 to 8.4%) | 652/1000 (62.2 to 68.1%) | 261 | 237.1 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.3, gap large | 837/1000 (81.3 to 85.9%) | 971/1000 (95.9 to 98.0%) | 231.8 | 212.4 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.3, gap margin+0.05 | 96/1000 (7.9 to 11.6%) | 730/1000 (70.2 to 75.7%) | 263.1 | 229.7 |
+
+**Equal arms, and what the change costs.** At a true gap at or below the margin the run cannot show the skill, and the old rule almost always stopped it. The new rule lets it through in a share of runs: at a true gap equal to the margin the gate is open at the stopping look in 20% to 56% of runs (old 1% to 3%), at margin minus 0.05 in 4% to 13% (old 0% to 1%), and an open gate on equal arms usually ends as NO_MEANINGFUL_CHANGE. That is the point-estimate rule of the fixed design, accepted by the owner on 2026-12-09; it is the price of the gain on the power rows above. The disk-space rows cannot end NO_MEANINGFUL_CHANGE (0 of 2000 in all): the quality floor of 0.6 exceeds the arms' pass rate of about 0.4.
+
+| Case mix | True gap | Old: NO_MEANINGFUL_CHANGE | New: NO_MEANINGFUL_CHANGE | Old: gate open | New: gate open | Old sessions | New sessions |
+|---|---|---|---|---|---|---|---|
+| slice review (2 strata, 72 cases) | 0.05 | 0/2000 (0.0 to 0.2%) | 83/2000 (3.4 to 5.1%) | 0/2000 | 83/2000 | 232 | 229.6 |
+| slice review (2 strata, 72 cases) | 0.1 | 23/2000 (0.8 to 1.7%) | 1042/2000 (49.9 to 54.3%) | 23/2000 | 1042/2000 | 231.5 | 205.6 |
+| slice review (2 strata, 72 cases) | 0.15 | 343/2000 (15.6 to 18.9%) | 1810/2000 (89.1 to 91.7%) | 343/2000 | 1810/2000 | 225.5 | 179.1 |
+| slice review (2 strata, 72 cases) | 0.3 | 1989/2000 (99.0 to 99.7%) | 2000/2000 (99.8 to 100.0%) | 1989/2000 | 2000/2000 | 168.3 | 166 |
+| filing bar (3 strata, 78 cases) | 0.05 | 0/2000 (0.0 to 0.2%) | 144/2000 (6.2 to 8.4%) | 0/2000 | 149/2000 | 249.2 | 246.8 |
+| filing bar (3 strata, 78 cases) | 0.1 | 24/2000 (0.8 to 1.8%) | 1113/2000 (53.5 to 57.8%) | 25/2000 | 1121/2000 | 249.4 | 233 |
+| filing bar (3 strata, 78 cases) | 0.15 | 401/2000 (18.4 to 21.9%) | 1839/2000 (90.7 to 93.1%) | 404/2000 | 1855/2000 | 245.3 | 219.6 |
+| filing bar (3 strata, 78 cases) | 0.3 | 1955/2000 (97.0 to 98.3%) | 1976/2000 (98.2 to 99.2%) | 1975/2000 | 1999/2000 | 216.8 | 214.9 |
+| light tier (2 strata, 44 cases) | 0.05 | 1/2000 (0.0 to 0.3%) | 106/2000 (4.4 to 6.4%) | 1/2000 | 146/2000 | 147.4 | 147.4 |
+| light tier (2 strata, 44 cases) | 0.1 | 26/2000 (0.9 to 1.9%) | 737/2000 (34.8 to 39.0%) | 34/2000 | 943/2000 | 147.2 | 147.2 |
+| light tier (2 strata, 44 cases) | 0.15 | 283/2000 (12.7 to 15.8%) | 1317/2000 (63.7 to 67.9%) | 359/2000 | 1698/2000 | 147.3 | 147.3 |
+| light tier (2 strata, 44 cases) | 0.3 | 1537/2000 (75.0 to 78.6%) | 1558/2000 (76.0 to 79.7%) | 1967/2000 | 2000/2000 | 147.3 | 147.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.05 | 0/2000 (0.0 to 0.2%) | 190/2000 (8.3 to 10.9%) | 0/2000 | 197/2000 | 618.1 | 601.3 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.1 | 61/2000 (2.4 to 3.9%) | 1082/2000 (51.9 to 56.3%) | 63/2000 | 1110/2000 | 616.3 | 538.8 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.15 | 654/2000 (30.7 to 34.8%) | 1830/2000 (90.2 to 92.6%) | 667/2000 | 1862/2000 | 582.1 | 476.8 |
+| rung 2 design (4 strata, 200 cases, Sonnet) | 0.3 | 1954/2000 (97.0 to 98.3%) | 1954/2000 (97.0 to 98.3%) | 1994/2000 | 2000/2000 | 464.3 | 464 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0 | 0/2000 (0.0 to 0.2%) | 0/2000 (0.0 to 0.2%) | 19/2000 | 253/2000 | 139.7 | 139.7 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.05 | 0/2000 (0.0 to 0.2%) | 0/2000 (0.0 to 0.2%) | 18/2000 | 410/2000 | 139.6 | 139.6 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.1 | 0/2000 (0.0 to 0.2%) | 0/2000 (0.0 to 0.2%) | 42/2000 | 456/2000 | 137.6 | 137.6 |
+| disk-space design (4 strata, 108 cases, control on 30%, Sonnet) | 0.3 | 0/2000 (0.0 to 0.2%) | 0/2000 (0.0 to 0.2%) | 411/2000 | 755/2000 | 138.9 | 138.9 |
+
+**Not measured here.** No model session was run. The cases are simulated: the three pool mixes from the real pass rates above, the other two from Beta draws with the declared intraclass correlation. The control is a uniformly weaker version of A (its pass probability is A's times a constant), not a skill that fixes particular cases. Gate cases always pass. The disk-space and rung 2 mixes are Sonnet only. Margins are 0.10 (0.05 on the disk-space mix). Interactions among edits and other control fractions (the disk-space mix uses 0.3, the rest 1.0) were not varied. Sections (a) to (c) above were rerun under the new rule (their code is the same); the verdicts of the three scored runs do not change.
+
 ## Not validated
 
 - No new model session was run. The re-analysis reuses the original outputs, so it shows the verdicts survive one trial per case and arm, not that new sessions behave alike.
@@ -153,6 +276,6 @@ into IMPROVEMENT.
 - The estimand is one run's pass rate. A claim that every repeat passes needs the fixed design. The simulated comparison uses effects that fix cases outright.
 - The gate rule is an observed failure and is untested as a population claim; the other-model subsample and the plan command's cost output are unit-tested only.
 - Futility is non-binding and its power cost is part of the rows above; no other futility threshold was tried.
-- NO_MEANINGFUL_CHANGE on 44 cases is reached in about 7% of equal-arm experiments, against about 68% for the current method on the same cases (see `current_method_null` in `results.json`). The
-  larger mixes reach it about as often as the current method does.
+- NO_MEANINGFUL_CHANGE on 44 cases is reached in about 56% of equal-arm experiments, against about 68% for the current method on the same cases (see `current_method_null` in `results.json`). The
+  larger mixes reach it at least as often as the current method does.
 - The sessions saved are counted, not priced; the cost per session depends on the arm text and model.

@@ -149,7 +149,7 @@ def effective_cases(parts):
     return 1 / sum(w2 / g for w2, _, g in parts)
 
 
-def estimate(obs, order, strata, mix, k, contrasts, levels, alpha_ctl=0.025):
+def estimate(obs, order, strata, mix, k, contrasts, levels):
     """Mix-weighted risk differences. obs[case] = {"runs": [(bits, y)], "control": [y]}.
 
     The full-B claim is decided from the all-off and all-on runs alone, so no interaction among the edits
@@ -189,15 +189,12 @@ def estimate(obs, order, strata, mix, k, contrasts, levels, alpha_ctl=0.025):
         base = [y for bits, y in obs[c]["runs"] if not any(bits)]
         if obs[c]["control"] and base:
             ctl[strata[c]].append(sum(base) / len(base) - sum(obs[c]["control"]) / len(obs[c]["control"]))
-    out["sensitivity"] = out["sensitivity_low"] = None
+    out["sensitivity"] = None
     seen = {s: d for s, d in ctl.items() if d}
     if seen and all(len(d) > 1 for d in seen.values()):
         norm = sum(mix[s] for s in seen)
         w = {s: mix[s] / norm for s in seen}
-        mean = sum(w[s] * sum(d) / len(d) for s, d in seen.items())
-        var = sum(w[s] ** 2 * sum((x - sum(d) / len(d)) ** 2 for x in d) / (len(d) - 1) / len(d) for s, d in seen.items())
-        df = max(1, sum(len(d) for d in seen.values()) - len(seen))
-        out["sensitivity"], out["sensitivity_low"] = mean, mean - tq(1 - alpha_ctl, df) * math.sqrt(var)
+        out["sensitivity"] = sum(w[s] * sum(d) / len(d) for s, d in seen.items())
     return out
 
 
@@ -281,7 +278,7 @@ def evaluate(spec, sched, obs, gate_obs):
         if any(c not in obs for c in order):
             report["stop"] = "waiting for look %d" % (i + 1)
             break
-        est = estimate(obs, order, strata, mix, k, contrasts, {c: level[c][i] for c in contrasts}, dec["alpha"] / 2)
+        est = estimate(obs, order, strata, mix, k, contrasts, {c: level[c][i] for c in contrasts})
         last = i == len(sched["looks"]) - 1
         entry = {"look": i + 1, "cases": n_now}
         report["looks"].append(entry)
@@ -292,13 +289,13 @@ def evaluate(spec, sched, obs, gate_obs):
                 for c in contrasts:
                     report["claims"].setdefault(c, {"verdict": "INCONCLUSIVE", "reason": "design not estimable", "look": i + 1})
             continue
-        entry.update(a_rate=round(est["a_rate"], 3), b_rate=round(est["b_rate"], 3), sensitivity=est["sensitivity"], sensitivity_low=est["sensitivity_low"])
+        entry.update(a_rate=round(est["a_rate"], 3), b_rate=round(est["b_rate"], 3), sensitivity=est["sensitivity"])
         for c, (e, se, df, parts) in est["claims"].items():
             if c in report["claims"]:
                 continue
             t = tq(1 - level[c][i], df)
             lo, hi = e - t * se, e + t * se
-            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity_low"], dec, last, blocked)
+            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
             entry[c] = {"effect": round(e, 4), "lo": round(lo, 4), "hi": round(hi, 4), "verdict": verdict}

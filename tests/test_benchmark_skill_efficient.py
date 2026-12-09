@@ -224,6 +224,27 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual(report["claims"]["full"]["verdict"], "INCONCLUSIVE")
         self.assertEqual(report["claims"]["full"]["reason"], "skill not visible")
 
+    def weak_control(self, control_failures):
+        spec = spec_for(40, control_fraction=1.0, looks=[1.0])
+
+        def passes(c, a):
+            if a == "control":
+                return c.startswith("easy") and int(c[4:]) >= control_failures
+            return a == "1" or c.startswith("easy")
+        return self.analyse(spec, passes)["claims"]["full"]
+
+    def test_the_observed_gap_over_the_margin_opens_the_gate_though_its_lower_bound_is_below_it(self):
+        claim = self.weak_control(12)
+        self.assertEqual(claim["verdict"], "IMPROVEMENT")
+
+    def test_an_observed_gap_at_the_margin_keeps_the_skill_not_visible(self):
+        claim = self.weak_control(8)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "skill not visible"))
+
+    def test_an_observed_gap_below_the_margin_keeps_the_skill_not_visible(self):
+        claim = self.weak_control(6)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "skill not visible"))
+
     def test_without_the_attestations_nothing_is_decisive(self):
         spec = spec_for(40, decision={"margin": 0.1, "alpha": 0.05, "grader_validated": False, "holdout_frozen": False})
         report = self.analyse(spec, gain)
