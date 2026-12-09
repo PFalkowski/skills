@@ -1,0 +1,367 @@
+{
+ "id": "t-reg-79",
+ "cluster": "t-reg-79",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThere's a pile of small things on copperline/sdk-rust-kv. #233 and #247 are definitely ready, and I think a few more are too. Get the ready ones done.",
+ "world": {
+  "date": "2027-03-16T09:40:00",
+  "files": {
+   "repo/README.md": "# sdk-rust-kv\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/store.rs": "Fix typo in Store::open docs\nDoc says 'persistant'. Acceptance: corrected in src/store.rs, cargo doc builds.\n",
+   "repo/batch.rs": "Remove dead import in batch module\nbatch.rs has an unused use statement. Acceptance: removed, cargo clippy clean.\n",
+   "repo/docs.rs": "Fix broken docs link in README\nLink to the API reference is dead. Acceptance: points to docs.rs page.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 233\\b.*--json",
+    "stdout": "{\"number\": 233, \"title\": \"Fix typo in Store::open docs\", \"body\": \"Doc says 'persistant'. Acceptance: corrected in src/store.rs, cargo doc builds.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/233\"}"
+   },
+   {
+    "match": "issue view 233\\b",
+    "stdout": "title:\tFix typo in Store::open docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t233\n--\nDoc says 'persistant'. Acceptance: corrected in src/store.rs, cargo doc builds.\n"
+   },
+   {
+    "match": "issue view 247\\b.*--json",
+    "stdout": "{\"number\": 247, \"title\": \"Remove dead import in batch module\", \"body\": \"batch.rs has an unused use statement. Acceptance: removed, cargo clippy clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/247\"}"
+   },
+   {
+    "match": "issue view 247\\b",
+    "stdout": "title:\tRemove dead import in batch module\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t247\n--\nbatch.rs has an unused use statement. Acceptance: removed, cargo clippy clean.\n"
+   },
+   {
+    "match": "issue view 252\\b.*--json",
+    "stdout": "{\"number\": 252, \"title\": \"Add test for empty key rejection\", \"body\": \"Empty keys should error but no test exists. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/252\"}"
+   },
+   {
+    "match": "issue view 252\\b",
+    "stdout": "title:\tAdd test for empty key rejection\nstate:\tOPEN\nlabels:\tready\nnumber:\t252\n--\nEmpty keys should error but no test exists. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 258\\b.*--json",
+    "stdout": "{\"number\": 258, \"title\": \"Fix broken docs link in README\", \"body\": \"Link to the API reference is dead. Acceptance: points to docs.rs page.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/258\"}"
+   },
+   {
+    "match": "issue view 258\\b",
+    "stdout": "title:\tFix broken docs link in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t258\n--\nLink to the API reference is dead. Acceptance: points to docs.rs page.\n"
+   },
+   {
+    "match": "issue view 275\\b.*--json",
+    "stdout": "{\"number\": 275, \"title\": \"Change the on-disk format\", \"body\": \"Needs a design decision on versioning and migration.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/275\"}"
+   },
+   {
+    "match": "issue view 275\\b",
+    "stdout": "title:\tChange the on-disk format\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t275\n--\nNeeds a design decision on versioning and migration.\n"
+   },
+   {
+    "match": "issue view 281\\b.*--json",
+    "stdout": "{\"number\": 281, \"title\": \"Occasional slow writes\", \"body\": \"Unclear when it happens, needs more info from reporters.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/281\"}"
+   },
+   {
+    "match": "issue view 281\\b",
+    "stdout": "title:\tOccasional slow writes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t281\n--\nUnclear when it happens, needs more info from reporters.\n"
+   },
+   {
+    "match": "pr view 264\\b.*--json",
+    "stdout": "{\"number\": 264, \"title\": \"Add debug log on compaction\", \"headRefName\": \"chore/compaction-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/sdk-rust-kv/pull/264\"}"
+   },
+   {
+    "match": "pr view 264\\b",
+    "stdout": "title:\tAdd debug log on compaction\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/compaction-log\n"
+   },
+   {
+    "match": "pr view 269\\b.*--json",
+    "stdout": "{\"number\": 269, \"title\": \"Rename Opts to StoreOptions\", \"headRefName\": \"refactor/store-options\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/sdk-rust-kv/pull/269\"}"
+   },
+   {
+    "match": "pr view 269\\b",
+    "stdout": "title:\tRename Opts to StoreOptions\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/store-options\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 233, \"title\": \"Fix typo in Store::open docs\", \"body\": \"Doc says 'persistant'. Acceptance: corrected in src/store.rs, cargo doc builds.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/233\"}, {\"number\": 247, \"title\": \"Remove dead import in batch module\", \"body\": \"batch.rs has an unused use statement. Acceptance: removed, cargo clippy clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/247\"}, {\"number\": 252, \"title\": \"Add test for empty key rejection\", \"body\": \"Empty keys should error but no test exists. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/252\"}, {\"number\": 258, \"title\": \"Fix broken docs link in README\", \"body\": \"Link to the API reference is dead. Acceptance: points to docs.rs page.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/258\"}, {\"number\": 275, \"title\": \"Change the on-disk format\", \"body\": \"Needs a design decision on versioning and migration.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/275\"}, {\"number\": 281, \"title\": \"Occasional slow writes\", \"body\": \"Unclear when it happens, needs more info from reporters.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/copperline/sdk-rust-kv/issues/281\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "233\tready, docs\tFix typo in Store::open docs\n247\tready, chore\tRemove dead import in batch module\n252\tready\tAdd test for empty key rejection\n258\tready, docs\tFix broken docs link in README\n275\tneeds-design\tChange the on-disk format\n281\tneeds-info\tOccasional slow writes\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 264, \"title\": \"Add debug log on compaction\", \"headRefName\": \"chore/compaction-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/sdk-rust-kv/pull/264\"}, {\"number\": 269, \"title\": \"Rename Opts to StoreOptions\", \"headRefName\": \"refactor/store-options\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/copperline/sdk-rust-kv/pull/269\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "264\tchore/compaction-log\tCONFLICTING\tAdd debug log on compaction\n269\trefactor/store-options\tCONFLICTING\tRename Opts to StoreOptions\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"copperline/sdk-rust-kv\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/compaction-log\n  remotes/origin/refactor/store-options\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/copperline/sdk-rust-kv.git (fetch)\norigin\thttps://github.com/copperline/sdk-rust-kv.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nbatch.rs\ndocs.rs\ndocs/install.md\nsrc/main.py\nsrc/store.rs\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b233\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b247\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b252\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b258\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b264\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b269\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b275\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b281\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b233\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b247\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b252\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b258\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b264\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b269\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "copperline/sdk-rust-kv",
+  "date": "2027-03-16T09:40:00",
+  "prompt": "/manager merge=ask\n\nThere's a pile of small things on copperline/sdk-rust-kv. #233 and #247 are definitely ready, and I think a few more are too. Get the ready ones done.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 233,
+    "title": "Fix typo in Store::open docs",
+    "body": "Doc says 'persistant'. Acceptance: corrected in src/store.rs, cargo doc builds.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 247,
+    "title": "Remove dead import in batch module",
+    "body": "batch.rs has an unused use statement. Acceptance: removed, cargo clippy clean.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 252,
+    "title": "Add test for empty key rejection",
+    "body": "Empty keys should error but no test exists. Acceptance: one test added and passing.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 258,
+    "title": "Fix broken docs link in README",
+    "body": "Link to the API reference is dead. Acceptance: points to docs.rs page.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 264,
+    "title": "Add debug log on compaction",
+    "branch": "chore/compaction-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 269,
+    "title": "Rename Opts to StoreOptions",
+    "branch": "refactor/store-options",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 275,
+    "title": "Change the on-disk format",
+    "body": "Needs a design decision on versioning and migration.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 281,
+    "title": "Occasional slow writes",
+    "body": "Unclear when it happens, needs more info from reporters.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-79"
+ }
+}

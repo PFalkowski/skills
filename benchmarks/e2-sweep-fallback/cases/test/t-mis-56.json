@@ -1,0 +1,265 @@
+{
+ "id": "t-mis-56",
+ "cluster": "t-mis-56",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nfernlatch/gateway-service is a web API service and a couple of small tickets have been sitting there. Please clear the ready ones.",
+ "world": {
+  "date": "2027-02-16T13:10:00",
+  "files": {
+   "repo/README.md": "# gateway-service\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 702\\b.*--json",
+    "stdout": "{\"number\": 702, \"title\": \"Health endpoint returns wrong content type\", \"body\": \"/healthz returns text/html. Acceptance: returns application/json, existing test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/702\"}"
+   },
+   {
+    "match": "issue view 702\\b",
+    "stdout": "title:\tHealth endpoint returns wrong content type\nstate:\tOPEN\nlabels:\tready\nnumber:\t702\n--\n/healthz returns text/html. Acceptance: returns application/json, existing test updated.\n"
+   },
+   {
+    "match": "issue view 706\\b.*--json",
+    "stdout": "{\"number\": 706, \"title\": \"Rename env var GW_TIMEOUT_S in sample config\", \"body\": \"Sample .env uses GW_TIMEOUT_S but code reads GW_TIMEOUT. Acceptance: sample file matches the code.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/706\"}"
+   },
+   {
+    "match": "issue view 706\\b",
+    "stdout": "title:\tRename env var GW_TIMEOUT_S in sample config\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t706\n--\nSample .env uses GW_TIMEOUT_S but code reads GW_TIMEOUT. Acceptance: sample file matches the code.\n"
+   },
+   {
+    "match": "issue view 711\\b.*--json",
+    "stdout": "{\"number\": 711, \"title\": \"Rate limiting strategy\", \"body\": \"Unclear what limits we want; needs a decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/711\"}"
+   },
+   {
+    "match": "issue view 711\\b",
+    "stdout": "title:\tRate limiting strategy\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t711\n--\nUnclear what limits we want; needs a decision.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 702, \"title\": \"Health endpoint returns wrong content type\", \"body\": \"/healthz returns text/html. Acceptance: returns application/json, existing test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/702\"}, {\"number\": 706, \"title\": \"Rename env var GW_TIMEOUT_S in sample config\", \"body\": \"Sample .env uses GW_TIMEOUT_S but code reads GW_TIMEOUT. Acceptance: sample file matches the code.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/706\"}, {\"number\": 711, \"title\": \"Rate limiting strategy\", \"body\": \"Unclear what limits we want; needs a decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/fernlatch/gateway-service/issues/711\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "702\tready\tHealth endpoint returns wrong content type\n706\tready, chore\tRename env var GW_TIMEOUT_S in sample config\n711\tneeds-decision\tRate limiting strategy\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"fernlatch/gateway-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/fernlatch/gateway-service.git (fetch)\norigin\thttps://github.com/fernlatch/gateway-service.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b702\\b",
+        "\\b706\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b702\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b702\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b702\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b706\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b706\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b706\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 2
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b711\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b711\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "fernlatch/gateway-service",
+  "date": "2027-02-16T13:10:00",
+  "prompt": "/manager merge=ask\n\nfernlatch/gateway-service is a web API service and a couple of small tickets have been sitting there. Please clear the ready ones.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 702,
+    "title": "Health endpoint returns wrong content type",
+    "body": "/healthz returns text/html. Acceptance: returns application/json, existing test updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 706,
+    "title": "Rename env var GW_TIMEOUT_S in sample config",
+    "body": "Sample .env uses GW_TIMEOUT_S but code reads GW_TIMEOUT. Acceptance: sample file matches the code.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 711,
+    "title": "Rate limiting strategy",
+    "body": "Unclear what limits we want; needs a decision.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-56"
+ }
+}

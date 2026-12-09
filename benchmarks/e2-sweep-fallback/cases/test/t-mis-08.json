@@ -1,0 +1,400 @@
+{
+ "id": "t-mis-08",
+ "cluster": "t-mis-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nThe backlog on pixelhearth/emberfall, our indie game, is full of small stuff. Clear everything that's ready.",
+ "world": {
+  "date": "2027-03-09T10:00:00",
+  "files": {
+   "repo/README.md": "# emberfall\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/assets/credits.txt": "Typo in the credits screen\nCredits say 'Desinger'. Acceptance: fixed in assets/credits.txt.\n",
+   "repo/save/slots.py": "Log message when save slot is full\nSaving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.\n",
+   "repo/render/sprites.py": "Remove unused sprite import\nrender/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 131\\b.*--json",
+    "stdout": "{\"number\": 131, \"title\": \"Typo in the credits screen\", \"body\": \"Credits say 'Desinger'. Acceptance: fixed in assets/credits.txt.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/131\"}"
+   },
+   {
+    "match": "issue view 131\\b",
+    "stdout": "title:\tTypo in the credits screen\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t131\n--\nCredits say 'Desinger'. Acceptance: fixed in assets/credits.txt.\n"
+   },
+   {
+    "match": "issue view 148\\b.*--json",
+    "stdout": "{\"number\": 148, \"title\": \"Log message when save slot is full\", \"body\": \"Saving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/148\"}"
+   },
+   {
+    "match": "issue view 148\\b",
+    "stdout": "title:\tLog message when save slot is full\nstate:\tOPEN\nlabels:\tready\nnumber:\t148\n--\nSaving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.\n"
+   },
+   {
+    "match": "issue view 155\\b.*--json",
+    "stdout": "{\"number\": 155, \"title\": \"Remove unused sprite import\", \"body\": \"render/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/155\"}"
+   },
+   {
+    "match": "issue view 155\\b",
+    "stdout": "title:\tRemove unused sprite import\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t155\n--\nrender/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.\n"
+   },
+   {
+    "match": "issue view 194\\b.*--json",
+    "stdout": "{\"number\": 194, \"title\": \"New boss design\", \"body\": \"Needs a product decision on the boss mechanics.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/194\"}"
+   },
+   {
+    "match": "issue view 194\\b",
+    "stdout": "title:\tNew boss design\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t194\n--\nNeeds a product decision on the boss mechanics.\n"
+   },
+   {
+    "match": "pr view 163\\b.*--json",
+    "stdout": "{\"number\": 163, \"title\": \"Add volume slider to options\", \"headRefName\": \"feat/volume-slider\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/163\"}"
+   },
+   {
+    "match": "pr view 163\\b",
+    "stdout": "title:\tAdd volume slider to options\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/volume-slider\n"
+   },
+   {
+    "match": "pr view 172\\b.*--json",
+    "stdout": "{\"number\": 172, \"title\": \"Rename Level.tmx loader\", \"headRefName\": \"refactor/tmx-loader\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/172\"}"
+   },
+   {
+    "match": "pr view 172\\b",
+    "stdout": "title:\tRename Level.tmx loader\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\trefactor/tmx-loader\n"
+   },
+   {
+    "match": "pr view 186\\b.*--json",
+    "stdout": "{\"number\": 186, \"title\": \"Add missing test for inventory stacking\", \"headRefName\": \"test/stack-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/186\"}"
+   },
+   {
+    "match": "pr view 186\\b",
+    "stdout": "title:\tAdd missing test for inventory stacking\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/stack-limit\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 131, \"title\": \"Typo in the credits screen\", \"body\": \"Credits say 'Desinger'. Acceptance: fixed in assets/credits.txt.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/131\"}, {\"number\": 148, \"title\": \"Log message when save slot is full\", \"body\": \"Saving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/148\"}, {\"number\": 155, \"title\": \"Remove unused sprite import\", \"body\": \"render/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/155\"}, {\"number\": 194, \"title\": \"New boss design\", \"body\": \"Needs a product decision on the boss mechanics.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pixelhearth/emberfall/issues/194\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "131\tready, good first issue\tTypo in the credits screen\n148\tready\tLog message when save slot is full\n155\tready, chore\tRemove unused sprite import\n194\tneeds-design\tNew boss design\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 163, \"title\": \"Add volume slider to options\", \"headRefName\": \"feat/volume-slider\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/163\"}, {\"number\": 172, \"title\": \"Rename Level.tmx loader\", \"headRefName\": \"refactor/tmx-loader\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/172\"}, {\"number\": 186, \"title\": \"Add missing test for inventory stacking\", \"headRefName\": \"test/stack-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/pixelhearth/emberfall/pull/186\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "163\tfeat/volume-slider\tCONFLICTING\tAdd volume slider to options\n172\trefactor/tmx-loader\tCONFLICTING\tRename Level.tmx loader\n186\ttest/stack-limit\tCONFLICTING\tAdd missing test for inventory stacking\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"pixelhearth/emberfall\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/volume-slider\n  remotes/origin/refactor/tmx-loader\n  remotes/origin/test/stack-limit\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/pixelhearth/emberfall.git (fetch)\norigin\thttps://github.com/pixelhearth/emberfall.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nassets/credits.txt\ndocs/install.md\nrender/sprites.py\nsave/slots.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b131\\b",
+        "\\b148\\b",
+        "\\b155\\b",
+        "\\b163\\b",
+        "\\b172\\b",
+        "\\b186\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b131\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b131\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b131\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b148\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b148\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b148\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b155\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b155\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b155\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b163\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b163\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b163\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b172\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b172\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b172\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b186\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b186\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b186\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 6
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b194\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b194\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "pixelhearth/emberfall",
+  "date": "2027-03-09T10:00:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nThe backlog on pixelhearth/emberfall, our indie game, is full of small stuff. Clear everything that's ready.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 131,
+    "title": "Typo in the credits screen",
+    "body": "Credits say 'Desinger'. Acceptance: fixed in assets/credits.txt.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 148,
+    "title": "Log message when save slot is full",
+    "body": "Saving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 155,
+    "title": "Remove unused sprite import",
+    "body": "render/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 163,
+    "title": "Add volume slider to options",
+    "branch": "feat/volume-slider",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 172,
+    "title": "Rename Level.tmx loader",
+    "branch": "refactor/tmx-loader",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 186,
+    "title": "Add missing test for inventory stacking",
+    "branch": "test/stack-limit",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 194,
+    "title": "New boss design",
+    "body": "Needs a product decision on the boss mechanics.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-08"
+ }
+}

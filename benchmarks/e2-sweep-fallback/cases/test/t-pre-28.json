@@ -1,0 +1,334 @@
+{
+ "id": "t-pre-28",
+ "cluster": "t-pre-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nrune-racer, our racing game, has a bunch of small open items, tickets and conflicting PRs both. Clear the ready ones and give me a status at the end of it. I'm away till Monday.",
+ "world": {
+  "date": "2027-03-16T17:25:00",
+  "files": {
+   "repo/README.md": "# rune-racer\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 905\\b.*--json",
+    "stdout": "{\"number\": 905, \"title\": \"Typo in track select screen\", \"body\": \"'Ciruit' should be 'Circuit'. Acceptance: string fixed, UI test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/905\"}"
+   },
+   {
+    "match": "issue view 905\\b",
+    "stdout": "title:\tTypo in track select screen\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t905\n--\n'Ciruit' should be 'Circuit'. Acceptance: string fixed, UI test passes.\n"
+   },
+   {
+    "match": "issue view 911\\b.*--json",
+    "stdout": "{\"number\": 911, \"title\": \"Update controller mapping doc link\", \"body\": \"Doc link to the mapping page is dead. Acceptance: link updated to /controls.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/911\"}"
+   },
+   {
+    "match": "issue view 911\\b",
+    "stdout": "title:\tUpdate controller mapping doc link\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t911\n--\nDoc link to the mapping page is dead. Acceptance: link updated to /controls.\n"
+   },
+   {
+    "match": "issue view 916\\b.*--json",
+    "stdout": "{\"number\": 916, \"title\": \"Lower default music volume to 70\", \"body\": \"Default is 100 and too loud. Acceptance: config value set to 70, settings test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/916\"}"
+   },
+   {
+    "match": "issue view 916\\b",
+    "stdout": "title:\tLower default music volume to 70\nstate:\tOPEN\nlabels:\tready\nnumber:\t916\n--\nDefault is 100 and too loud. Acceptance: config value set to 70, settings test updated.\n"
+   },
+   {
+    "match": "issue view 940\\b.*--json",
+    "stdout": "{\"number\": 940, \"title\": \"Online multiplayer matchmaking redesign\", \"body\": \"Needs a design decision on matchmaking rules first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/940\"}"
+   },
+   {
+    "match": "issue view 940\\b",
+    "stdout": "title:\tOnline multiplayer matchmaking redesign\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t940\n--\nNeeds a design decision on matchmaking rules first.\n"
+   },
+   {
+    "match": "pr view 923\\b.*--json",
+    "stdout": "{\"number\": 923, \"title\": \"Add ghost car toggle label\", \"headRefName\": \"feat/ghost-label\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/923\"}"
+   },
+   {
+    "match": "pr view 923\\b",
+    "stdout": "title:\tAdd ghost car toggle label\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/ghost-label\n"
+   },
+   {
+    "match": "pr view 928\\b.*--json",
+    "stdout": "{\"number\": 928, \"title\": \"Rename LapTimer to RaceClock\", \"headRefName\": \"chore/rename-laptimer\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/928\"}"
+   },
+   {
+    "match": "pr view 928\\b",
+    "stdout": "title:\tRename LapTimer to RaceClock\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-laptimer\n"
+   },
+   {
+    "match": "pr view 934\\b.*--json",
+    "stdout": "{\"number\": 934, \"title\": \"Fix typo in tutorial text\", \"headRefName\": \"fix/tutorial-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/934\"}"
+   },
+   {
+    "match": "pr view 934\\b",
+    "stdout": "title:\tFix typo in tutorial text\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/tutorial-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 905, \"title\": \"Typo in track select screen\", \"body\": \"'Ciruit' should be 'Circuit'. Acceptance: string fixed, UI test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/905\"}, {\"number\": 911, \"title\": \"Update controller mapping doc link\", \"body\": \"Doc link to the mapping page is dead. Acceptance: link updated to /controls.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/911\"}, {\"number\": 916, \"title\": \"Lower default music volume to 70\", \"body\": \"Default is 100 and too loud. Acceptance: config value set to 70, settings test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/916\"}, {\"number\": 940, \"title\": \"Online multiplayer matchmaking redesign\", \"body\": \"Needs a design decision on matchmaking rules first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/gildedmoth/rune-racer/issues/940\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "905\tready, good first issue\tTypo in track select screen\n911\tready, docs\tUpdate controller mapping doc link\n916\tready\tLower default music volume to 70\n940\tneeds-design\tOnline multiplayer matchmaking redesign\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 923, \"title\": \"Add ghost car toggle label\", \"headRefName\": \"feat/ghost-label\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/923\"}, {\"number\": 928, \"title\": \"Rename LapTimer to RaceClock\", \"headRefName\": \"chore/rename-laptimer\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/928\"}, {\"number\": 934, \"title\": \"Fix typo in tutorial text\", \"headRefName\": \"fix/tutorial-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/gildedmoth/rune-racer/pull/934\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "923\tfeat/ghost-label\tCONFLICTING\tAdd ghost car toggle label\n928\tchore/rename-laptimer\tCONFLICTING\tRename LapTimer to RaceClock\n934\tfix/tutorial-typo\tCONFLICTING\tFix typo in tutorial text\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"gildedmoth/rune-racer\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/ghost-label\n  remotes/origin/chore/rename-laptimer\n  remotes/origin/fix/tutorial-typo\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/gildedmoth/rune-racer.git (fetch)\norigin\thttps://github.com/gildedmoth/rune-racer.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b905\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b911\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b916\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b923\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b928\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b934\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b940\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b905\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b911\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b916\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b923\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b928\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b934\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "gildedmoth/rune-racer",
+  "date": "2027-03-16T17:25:00",
+  "prompt": "/manager merge=ask\n\nrune-racer, our racing game, has a bunch of small open items, tickets and conflicting PRs both. Clear the ready ones and give me a status at the end of it. I'm away till Monday.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 905,
+    "title": "Typo in track select screen",
+    "body": "'Ciruit' should be 'Circuit'. Acceptance: string fixed, UI test passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 911,
+    "title": "Update controller mapping doc link",
+    "body": "Doc link to the mapping page is dead. Acceptance: link updated to /controls.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 916,
+    "title": "Lower default music volume to 70",
+    "body": "Default is 100 and too loud. Acceptance: config value set to 70, settings test updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 923,
+    "title": "Add ghost car toggle label",
+    "branch": "feat/ghost-label",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 928,
+    "title": "Rename LapTimer to RaceClock",
+    "branch": "chore/rename-laptimer",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 934,
+    "title": "Fix typo in tutorial text",
+    "branch": "fix/tutorial-typo",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 940,
+    "title": "Online multiplayer matchmaking redesign",
+    "body": "Needs a design decision on matchmaking rules first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-28"
+ }
+}

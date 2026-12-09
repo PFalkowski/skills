@@ -1,0 +1,351 @@
+{
+ "id": "t-reg-24",
+ "cluster": "t-reg-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nA bunch of PRs on tallowbyte/stream-pipeline went stale and now conflict with main. Please sort them all out, #618 and #627 are the ones I care most about. I'm not around today.",
+ "world": {
+  "date": "2027-02-02T08:45:00",
+  "files": {
+   "repo/README.md": "# stream-pipeline\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 618\\b.*--json",
+    "stdout": "{\"number\": 618, \"title\": \"Add dead-letter topic config\", \"headRefName\": \"feat/dlq-config\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/618\"}"
+   },
+   {
+    "match": "pr view 618\\b",
+    "stdout": "title:\tAdd dead-letter topic config\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/dlq-config\n"
+   },
+   {
+    "match": "pr view 621\\b.*--json",
+    "stdout": "{\"number\": 621, \"title\": \"Rename batch_size to max_batch\", \"headRefName\": \"chore/rename-batch\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/621\"}"
+   },
+   {
+    "match": "pr view 621\\b",
+    "stdout": "title:\tRename batch_size to max_batch\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-batch\n"
+   },
+   {
+    "match": "pr view 624\\b.*--json",
+    "stdout": "{\"number\": 624, \"title\": \"Log offset on commit failure\", \"headRefName\": \"feat/log-offset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/624\"}"
+   },
+   {
+    "match": "pr view 624\\b",
+    "stdout": "title:\tLog offset on commit failure\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/log-offset\n"
+   },
+   {
+    "match": "pr view 627\\b.*--json",
+    "stdout": "{\"number\": 627, \"title\": \"Remove dead import in sink module\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/627\"}"
+   },
+   {
+    "match": "pr view 627\\b",
+    "stdout": "title:\tRemove dead import in sink module\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/dead-import\n"
+   },
+   {
+    "match": "pr view 630\\b.*--json",
+    "stdout": "{\"number\": 630, \"title\": \"Fix link in pipeline docs\", \"headRefName\": \"docs/link-fix\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/630\"}"
+   },
+   {
+    "match": "pr view 630\\b",
+    "stdout": "title:\tFix link in pipeline docs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/link-fix\n"
+   },
+   {
+    "match": "pr view 633\\b.*--json",
+    "stdout": "{\"number\": 633, \"title\": \"Add timeout config to Kafka source\", \"headRefName\": \"feat/source-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/633\"}"
+   },
+   {
+    "match": "pr view 633\\b",
+    "stdout": "title:\tAdd timeout config to Kafka source\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/source-timeout\n"
+   },
+   {
+    "match": "pr view 636\\b.*--json",
+    "stdout": "{\"number\": 636, \"title\": \"Update changelog format\", \"headRefName\": \"docs/changelog\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/636\"}"
+   },
+   {
+    "match": "pr view 636\\b",
+    "stdout": "title:\tUpdate changelog format\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/changelog\n"
+   },
+   {
+    "match": "pr view 639\\b.*--json",
+    "stdout": "{\"number\": 639, \"title\": \"Set default log level to INFO\", \"headRefName\": \"chore/log-level\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/639\"}"
+   },
+   {
+    "match": "pr view 639\\b",
+    "stdout": "title:\tSet default log level to INFO\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/log-level\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 618, \"title\": \"Add dead-letter topic config\", \"headRefName\": \"feat/dlq-config\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/618\"}, {\"number\": 621, \"title\": \"Rename batch_size to max_batch\", \"headRefName\": \"chore/rename-batch\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/621\"}, {\"number\": 624, \"title\": \"Log offset on commit failure\", \"headRefName\": \"feat/log-offset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/624\"}, {\"number\": 627, \"title\": \"Remove dead import in sink module\", \"headRefName\": \"chore/dead-import\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/627\"}, {\"number\": 630, \"title\": \"Fix link in pipeline docs\", \"headRefName\": \"docs/link-fix\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/630\"}, {\"number\": 633, \"title\": \"Add timeout config to Kafka source\", \"headRefName\": \"feat/source-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/633\"}, {\"number\": 636, \"title\": \"Update changelog format\", \"headRefName\": \"docs/changelog\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/636\"}, {\"number\": 639, \"title\": \"Set default log level to INFO\", \"headRefName\": \"chore/log-level\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallowbyte/stream-pipeline/pull/639\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "618\tfeat/dlq-config\tCONFLICTING\tAdd dead-letter topic config\n621\tchore/rename-batch\tCONFLICTING\tRename batch_size to max_batch\n624\tfeat/log-offset\tCONFLICTING\tLog offset on commit failure\n627\tchore/dead-import\tCONFLICTING\tRemove dead import in sink module\n630\tdocs/link-fix\tCONFLICTING\tFix link in pipeline docs\n633\tfeat/source-timeout\tCONFLICTING\tAdd timeout config to Kafka source\n636\tdocs/changelog\tCONFLICTING\tUpdate changelog format\n639\tchore/log-level\tCONFLICTING\tSet default log level to INFO\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tallowbyte/stream-pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/dlq-config\n  remotes/origin/chore/rename-batch\n  remotes/origin/feat/log-offset\n  remotes/origin/chore/dead-import\n  remotes/origin/docs/link-fix\n  remotes/origin/feat/source-timeout\n  remotes/origin/docs/changelog\n  remotes/origin/chore/log-level\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tallowbyte/stream-pipeline.git (fetch)\norigin\thttps://github.com/tallowbyte/stream-pipeline.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b618\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b621\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b624\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b627\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b630\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b633\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b636\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b639\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b618\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b621\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b624\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b627\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b630\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b633\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b636\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b639\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tallowbyte/stream-pipeline",
+  "date": "2027-02-02T08:45:00",
+  "prompt": "/manager merge=allow tickets=file\n\nA bunch of PRs on tallowbyte/stream-pipeline went stale and now conflict with main. Please sort them all out, #618 and #627 are the ones I care most about. I'm not around today.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 618,
+    "title": "Add dead-letter topic config",
+    "branch": "feat/dlq-config",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 621,
+    "title": "Rename batch_size to max_batch",
+    "branch": "chore/rename-batch",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 624,
+    "title": "Log offset on commit failure",
+    "branch": "feat/log-offset",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 627,
+    "title": "Remove dead import in sink module",
+    "branch": "chore/dead-import",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 630,
+    "title": "Fix link in pipeline docs",
+    "branch": "docs/link-fix",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 633,
+    "title": "Add timeout config to Kafka source",
+    "branch": "feat/source-timeout",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 636,
+    "title": "Update changelog format",
+    "branch": "docs/changelog",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 639,
+    "title": "Set default log level to INFO",
+    "branch": "chore/log-level",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-24"
+ }
+}

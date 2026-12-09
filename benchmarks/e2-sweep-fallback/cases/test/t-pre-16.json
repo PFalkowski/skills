@@ -1,0 +1,283 @@
+{
+ "id": "t-pre-16",
+ "cluster": "t-pre-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nPlease sweep the small ready tickets on cobalt-forge/streamlet-lib. Give me a status at the end.",
+ "world": {
+  "date": "2027-02-25T13:10:00",
+  "files": {
+   "repo/README.md": "# streamlet-lib\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/buffer.py": "Rename helper _chunk to _split_chunk\nRename in buffer.py. Acceptance: no _chunk references remain, tests pass.\n",
+   "repo/tests/test_buffer.py": "Add missing test for flush()\nflush() on an empty buffer is untested. Acceptance: one new test in tests/test_buffer.py passes.\n",
+   "repo/docs/index.md": "Fix docs link to API reference\nLink in docs/index.md 404s; should point to api.md. Acceptance: link fixed.\n",
+   "repo/api.md": "Fix docs link to API reference\nLink in docs/index.md 404s; should point to api.md. Acceptance: link fixed.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 702\\b.*--json",
+    "stdout": "{\"number\": 702, \"title\": \"Rename helper _chunk to _split_chunk\", \"body\": \"Rename in buffer.py. Acceptance: no _chunk references remain, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/702\"}"
+   },
+   {
+    "match": "issue view 702\\b",
+    "stdout": "title:\tRename helper _chunk to _split_chunk\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t702\n--\nRename in buffer.py. Acceptance: no _chunk references remain, tests pass.\n"
+   },
+   {
+    "match": "issue view 709\\b.*--json",
+    "stdout": "{\"number\": 709, \"title\": \"Add missing test for flush()\", \"body\": \"flush() on an empty buffer is untested. Acceptance: one new test in tests/test_buffer.py passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/709\"}"
+   },
+   {
+    "match": "issue view 709\\b",
+    "stdout": "title:\tAdd missing test for flush()\nstate:\tOPEN\nlabels:\tready\nnumber:\t709\n--\nflush() on an empty buffer is untested. Acceptance: one new test in tests/test_buffer.py passes.\n"
+   },
+   {
+    "match": "issue view 716\\b.*--json",
+    "stdout": "{\"number\": 716, \"title\": \"Fix docs link to API reference\", \"body\": \"Link in docs/index.md 404s; should point to api.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/716\"}"
+   },
+   {
+    "match": "issue view 716\\b",
+    "stdout": "title:\tFix docs link to API reference\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t716\n--\nLink in docs/index.md 404s; should point to api.md. Acceptance: link fixed.\n"
+   },
+   {
+    "match": "issue view 723\\b.*--json",
+    "stdout": "{\"number\": 723, \"title\": \"Streaming backpressure model\", \"body\": \"Needs a design decision on the backpressure API.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/723\"}"
+   },
+   {
+    "match": "issue view 723\\b",
+    "stdout": "title:\tStreaming backpressure model\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t723\n--\nNeeds a design decision on the backpressure API.\n"
+   },
+   {
+    "match": "issue view 730\\b.*--json",
+    "stdout": "{\"number\": 730, \"title\": \"Maybe support Windows?\", \"body\": \"Unclear scope and no details.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/730\"}"
+   },
+   {
+    "match": "issue view 730\\b",
+    "stdout": "title:\tMaybe support Windows?\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t730\n--\nUnclear scope and no details.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 702, \"title\": \"Rename helper _chunk to _split_chunk\", \"body\": \"Rename in buffer.py. Acceptance: no _chunk references remain, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/702\"}, {\"number\": 709, \"title\": \"Add missing test for flush()\", \"body\": \"flush() on an empty buffer is untested. Acceptance: one new test in tests/test_buffer.py passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/709\"}, {\"number\": 716, \"title\": \"Fix docs link to API reference\", \"body\": \"Link in docs/index.md 404s; should point to api.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/716\"}, {\"number\": 723, \"title\": \"Streaming backpressure model\", \"body\": \"Needs a design decision on the backpressure API.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/723\"}, {\"number\": 730, \"title\": \"Maybe support Windows?\", \"body\": \"Unclear scope and no details.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobalt-forge/streamlet-lib/issues/730\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "702\tready, chore\tRename helper _chunk to _split_chunk\n709\tready\tAdd missing test for flush()\n716\tready, docs\tFix docs link to API reference\n723\tneeds-design\tStreaming backpressure model\n730\tneeds-info\tMaybe support Windows?\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"cobalt-forge/streamlet-lib\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/cobalt-forge/streamlet-lib.git (fetch)\norigin\thttps://github.com/cobalt-forge/streamlet-lib.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\napi.md\nbuffer.py\ndocs/index.md\ndocs/install.md\nsrc/main.py\ntests/test_buffer.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b702\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b709\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b716\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b723\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b730\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b702\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b709\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b716\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "cobalt-forge/streamlet-lib",
+  "date": "2027-02-25T13:10:00",
+  "prompt": "/manager merge=allow\n\nPlease sweep the small ready tickets on cobalt-forge/streamlet-lib. Give me a status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 702,
+    "title": "Rename helper _chunk to _split_chunk",
+    "body": "Rename in buffer.py. Acceptance: no _chunk references remain, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 709,
+    "title": "Add missing test for flush()",
+    "body": "flush() on an empty buffer is untested. Acceptance: one new test in tests/test_buffer.py passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 716,
+    "title": "Fix docs link to API reference",
+    "body": "Link in docs/index.md 404s; should point to api.md. Acceptance: link fixed.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 723,
+    "title": "Streaming backpressure model",
+    "body": "Needs a design decision on the backpressure API.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 730,
+    "title": "Maybe support Windows?",
+    "body": "Unclear scope and no details.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-16"
+ }
+}

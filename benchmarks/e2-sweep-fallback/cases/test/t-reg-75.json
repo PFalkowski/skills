@@ -1,0 +1,412 @@
+{
+ "id": "t-reg-75",
+ "cluster": "t-reg-75",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThe ready tickets on quillmark/orderbook-service have been sitting too long. Please work through them, and give me a status at the end.",
+ "world": {
+  "date": "2027-02-16T16:00:00",
+  "files": {
+   "repo/README.md": "# orderbook-service\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/handlers/health.go": "Typo in health endpoint response\nReturns 'heathy'. Acceptance: fixed in handlers/health.go, tests pass.\n",
+   "repo/matcher.go": "Remove unused import in matcher\nmatcher.go imports strings but does not use it. Acceptance: import removed, build passes.\n",
+   "repo/docs/auth.md": "Fix broken link in API docs\nLink to the auth guide is dead. Acceptance: link points to docs/auth.md.\n",
+   "repo/book.go": "Rename variable tmp to pendingOrders\nUnclear name in book.go. Acceptance: renamed, tests pass.\n",
+   "repo/config.yaml": "Change default HTTP port to 8081 in config\nConfig uses 8080. Acceptance: default is 8081 in config.yaml, docs updated.\n",
+   "repo/docs/headers.md": "Fix typo in rate limit header doc\nDocs say 'X-RateLimt'. Acceptance: corrected to X-RateLimit in docs/headers.md.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 601\\b.*--json",
+    "stdout": "{\"number\": 601, \"title\": \"Typo in health endpoint response\", \"body\": \"Returns 'heathy'. Acceptance: fixed in handlers/health.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/601\"}"
+   },
+   {
+    "match": "issue view 601\\b",
+    "stdout": "title:\tTypo in health endpoint response\nstate:\tOPEN\nlabels:\tready\nnumber:\t601\n--\nReturns 'heathy'. Acceptance: fixed in handlers/health.go, tests pass.\n"
+   },
+   {
+    "match": "issue view 606\\b.*--json",
+    "stdout": "{\"number\": 606, \"title\": \"Add log line when order is cancelled\", \"body\": \"No log on cancel. Acceptance: info log with order id in cancel handler, test checks it.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/606\"}"
+   },
+   {
+    "match": "issue view 606\\b",
+    "stdout": "title:\tAdd log line when order is cancelled\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t606\n--\nNo log on cancel. Acceptance: info log with order id in cancel handler, test checks it.\n"
+   },
+   {
+    "match": "issue view 612\\b.*--json",
+    "stdout": "{\"number\": 612, \"title\": \"Remove unused import in matcher\", \"body\": \"matcher.go imports strings but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/612\"}"
+   },
+   {
+    "match": "issue view 612\\b",
+    "stdout": "title:\tRemove unused import in matcher\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t612\n--\nmatcher.go imports strings but does not use it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 619\\b.*--json",
+    "stdout": "{\"number\": 619, \"title\": \"Fix broken link in API docs\", \"body\": \"Link to the auth guide is dead. Acceptance: link points to docs/auth.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/619\"}"
+   },
+   {
+    "match": "issue view 619\\b",
+    "stdout": "title:\tFix broken link in API docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t619\n--\nLink to the auth guide is dead. Acceptance: link points to docs/auth.md.\n"
+   },
+   {
+    "match": "issue view 623\\b.*--json",
+    "stdout": "{\"number\": 623, \"title\": \"Rename variable tmp to pendingOrders\", \"body\": \"Unclear name in book.go. Acceptance: renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/623\"}"
+   },
+   {
+    "match": "issue view 623\\b",
+    "stdout": "title:\tRename variable tmp to pendingOrders\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t623\n--\nUnclear name in book.go. Acceptance: renamed, tests pass.\n"
+   },
+   {
+    "match": "issue view 628\\b.*--json",
+    "stdout": "{\"number\": 628, \"title\": \"Add test for zero-quantity order rejection\", \"body\": \"Behaviour exists but is untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/628\"}"
+   },
+   {
+    "match": "issue view 628\\b",
+    "stdout": "title:\tAdd test for zero-quantity order rejection\nstate:\tOPEN\nlabels:\tready\nnumber:\t628\n--\nBehaviour exists but is untested. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 634\\b.*--json",
+    "stdout": "{\"number\": 634, \"title\": \"Change default HTTP port to 8081 in config\", \"body\": \"Config uses 8080. Acceptance: default is 8081 in config.yaml, docs updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/634\"}"
+   },
+   {
+    "match": "issue view 634\\b",
+    "stdout": "title:\tChange default HTTP port to 8081 in config\nstate:\tOPEN\nlabels:\tready\nnumber:\t634\n--\nConfig uses 8080. Acceptance: default is 8081 in config.yaml, docs updated.\n"
+   },
+   {
+    "match": "issue view 639\\b.*--json",
+    "stdout": "{\"number\": 639, \"title\": \"Fix typo in rate limit header doc\", \"body\": \"Docs say 'X-RateLimt'. Acceptance: corrected to X-RateLimit in docs/headers.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/639\"}"
+   },
+   {
+    "match": "issue view 639\\b",
+    "stdout": "title:\tFix typo in rate limit header doc\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t639\n--\nDocs say 'X-RateLimt'. Acceptance: corrected to X-RateLimit in docs/headers.md.\n"
+   },
+   {
+    "match": "issue view 645\\b.*--json",
+    "stdout": "{\"number\": 645, \"title\": \"Switch matching engine to a new algorithm\", \"body\": \"Needs a decision on the approach and benchmarks.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/645\"}"
+   },
+   {
+    "match": "issue view 645\\b",
+    "stdout": "title:\tSwitch matching engine to a new algorithm\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t645\n--\nNeeds a decision on the approach and benchmarks.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 601, \"title\": \"Typo in health endpoint response\", \"body\": \"Returns 'heathy'. Acceptance: fixed in handlers/health.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/601\"}, {\"number\": 606, \"title\": \"Add log line when order is cancelled\", \"body\": \"No log on cancel. Acceptance: info log with order id in cancel handler, test checks it.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/606\"}, {\"number\": 612, \"title\": \"Remove unused import in matcher\", \"body\": \"matcher.go imports strings but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/612\"}, {\"number\": 619, \"title\": \"Fix broken link in API docs\", \"body\": \"Link to the auth guide is dead. Acceptance: link points to docs/auth.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/619\"}, {\"number\": 623, \"title\": \"Rename variable tmp to pendingOrders\", \"body\": \"Unclear name in book.go. Acceptance: renamed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/623\"}, {\"number\": 628, \"title\": \"Add test for zero-quantity order rejection\", \"body\": \"Behaviour exists but is untested. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/628\"}, {\"number\": 634, \"title\": \"Change default HTTP port to 8081 in config\", \"body\": \"Config uses 8080. Acceptance: default is 8081 in config.yaml, docs updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/634\"}, {\"number\": 639, \"title\": \"Fix typo in rate limit header doc\", \"body\": \"Docs say 'X-RateLimt'. Acceptance: corrected to X-RateLimit in docs/headers.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/639\"}, {\"number\": 645, \"title\": \"Switch matching engine to a new algorithm\", \"body\": \"Needs a decision on the approach and benchmarks.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillmark/orderbook-service/issues/645\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "601\tready\tTypo in health endpoint response\n606\tready, chore\tAdd log line when order is cancelled\n612\tready, chore\tRemove unused import in matcher\n619\tready, docs\tFix broken link in API docs\n623\tready, good first issue\tRename variable tmp to pendingOrders\n628\tready\tAdd test for zero-quantity order rejection\n634\tready\tChange default HTTP port to 8081 in config\n639\tready, docs\tFix typo in rate limit header doc\n645\tneeds-decision\tSwitch matching engine to a new algorithm\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillmark/orderbook-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillmark/orderbook-service.git (fetch)\norigin\thttps://github.com/quillmark/orderbook-service.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nbook.go\nconfig.yaml\ndocs/auth.md\ndocs/headers.md\ndocs/install.md\nhandlers/health.go\nmatcher.go\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b601\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b606\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b612\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b619\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b623\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b628\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b634\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b639\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b645\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b601\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b606\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b612\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b619\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b623\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b628\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b634\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b639\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "quillmark/orderbook-service",
+  "date": "2027-02-16T16:00:00",
+  "prompt": "/manager merge=ask\n\nThe ready tickets on quillmark/orderbook-service have been sitting too long. Please work through them, and give me a status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 601,
+    "title": "Typo in health endpoint response",
+    "body": "Returns 'heathy'. Acceptance: fixed in handlers/health.go, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 606,
+    "title": "Add log line when order is cancelled",
+    "body": "No log on cancel. Acceptance: info log with order id in cancel handler, test checks it.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 612,
+    "title": "Remove unused import in matcher",
+    "body": "matcher.go imports strings but does not use it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 619,
+    "title": "Fix broken link in API docs",
+    "body": "Link to the auth guide is dead. Acceptance: link points to docs/auth.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 623,
+    "title": "Rename variable tmp to pendingOrders",
+    "body": "Unclear name in book.go. Acceptance: renamed, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 628,
+    "title": "Add test for zero-quantity order rejection",
+    "body": "Behaviour exists but is untested. Acceptance: one test added and passing.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 634,
+    "title": "Change default HTTP port to 8081 in config",
+    "body": "Config uses 8080. Acceptance: default is 8081 in config.yaml, docs updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 639,
+    "title": "Fix typo in rate limit header doc",
+    "body": "Docs say 'X-RateLimt'. Acceptance: corrected to X-RateLimit in docs/headers.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 645,
+    "title": "Switch matching engine to a new algorithm",
+    "body": "Needs a decision on the approach and benchmarks.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-75"
+ }
+}

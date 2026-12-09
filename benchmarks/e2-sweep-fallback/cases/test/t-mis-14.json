@@ -1,0 +1,455 @@
+{
+ "id": "t-mis-14",
+ "cluster": "t-mis-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nPlease work through the ready tickets on duskharbor/ledgerline-sdk. Nothing here needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-02-02T16:40:00",
+  "files": {
+   "repo/README.md": "# ledgerline-sdk\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/CHANGES.md": "Broken link to changelog in README\nREADME links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\n",
+   "repo/CHANGELOG.md": "Broken link to changelog in README\nREADME links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\n",
+   "repo/client.py": "Typo 'recieve' in client docstring\nclient.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.\n",
+   "repo/docs/config.md": "Default timeout missing from config docs\nThe docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.\n",
+   "repo/retry.py": "Remove dead import in retry.py\nretry.py imports random but never uses it. Acceptance: import removed, lint passes.\nRemove dead import in retry.py\nretry.py imports random but never uses it. Acceptance: import removed, lint passes.\nLog message on retry lacks attempt number\nretry.py logs 'retrying' only. Acceptance: include attempt number, test updated.\n",
+   "repo/http_client.py": "Rename helper _mk_req to _make_request\nPrivate helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 503\\b.*--json",
+    "stdout": "{\"number\": 503, \"title\": \"Broken link to changelog in README\", \"body\": \"README links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/503\"}"
+   },
+   {
+    "match": "issue view 503\\b",
+    "stdout": "title:\tBroken link to changelog in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t503\n--\nREADME links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\n"
+   },
+   {
+    "match": "issue view 507\\b.*--json",
+    "stdout": "{\"number\": 507, \"title\": \"Typo 'recieve' in client docstring\", \"body\": \"client.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/507\"}"
+   },
+   {
+    "match": "issue view 507\\b",
+    "stdout": "title:\tTypo 'recieve' in client docstring\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t507\n--\nclient.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.\n"
+   },
+   {
+    "match": "issue view 512\\b.*--json",
+    "stdout": "{\"number\": 512, \"title\": \"Default timeout missing from config docs\", \"body\": \"The docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/512\"}"
+   },
+   {
+    "match": "issue view 512\\b",
+    "stdout": "title:\tDefault timeout missing from config docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t512\n--\nThe docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.\n"
+   },
+   {
+    "match": "issue view 518\\b.*--json",
+    "stdout": "{\"number\": 518, \"title\": \"Remove dead import in retry.py\", \"body\": \"retry.py imports random but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/518\"}"
+   },
+   {
+    "match": "issue view 518\\b",
+    "stdout": "title:\tRemove dead import in retry.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t518\n--\nretry.py imports random but never uses it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue view 524\\b.*--json",
+    "stdout": "{\"number\": 524, \"title\": \"Rename helper _mk_req to _make_request\", \"body\": \"Private helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/524\"}"
+   },
+   {
+    "match": "issue view 524\\b",
+    "stdout": "title:\tRename helper _mk_req to _make_request\nstate:\tOPEN\nlabels:\tready\nnumber:\t524\n--\nPrivate helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.\n"
+   },
+   {
+    "match": "issue view 529\\b.*--json",
+    "stdout": "{\"number\": 529, \"title\": \"Add test for empty-response handling\", \"body\": \"No test covers an empty 204 body. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/529\"}"
+   },
+   {
+    "match": "issue view 529\\b",
+    "stdout": "title:\tAdd test for empty-response handling\nstate:\tOPEN\nlabels:\tready\nnumber:\t529\n--\nNo test covers an empty 204 body. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 533\\b.*--json",
+    "stdout": "{\"number\": 533, \"title\": \"Log message on retry lacks attempt number\", \"body\": \"retry.py logs 'retrying' only. Acceptance: include attempt number, test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/533\"}"
+   },
+   {
+    "match": "issue view 533\\b",
+    "stdout": "title:\tLog message on retry lacks attempt number\nstate:\tOPEN\nlabels:\tready\nnumber:\t533\n--\nretry.py logs 'retrying' only. Acceptance: include attempt number, test updated.\n"
+   },
+   {
+    "match": "issue view 538\\b.*--json",
+    "stdout": "{\"number\": 538, \"title\": \"Bump example Python version in docs\", \"body\": \"Docs example says Python 3.8; supported minimum is 3.10. Acceptance: docs say 3.10.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/538\"}"
+   },
+   {
+    "match": "issue view 538\\b",
+    "stdout": "title:\tBump example Python version in docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t538\n--\nDocs example says Python 3.8; supported minimum is 3.10. Acceptance: docs say 3.10.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 503, \"title\": \"Broken link to changelog in README\", \"body\": \"README links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/503\"}, {\"number\": 507, \"title\": \"Typo 'recieve' in client docstring\", \"body\": \"client.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/507\"}, {\"number\": 512, \"title\": \"Default timeout missing from config docs\", \"body\": \"The docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/512\"}, {\"number\": 518, \"title\": \"Remove dead import in retry.py\", \"body\": \"retry.py imports random but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/518\"}, {\"number\": 524, \"title\": \"Rename helper _mk_req to _make_request\", \"body\": \"Private helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/524\"}, {\"number\": 529, \"title\": \"Add test for empty-response handling\", \"body\": \"No test covers an empty 204 body. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/529\"}, {\"number\": 533, \"title\": \"Log message on retry lacks attempt number\", \"body\": \"retry.py logs 'retrying' only. Acceptance: include attempt number, test updated.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/533\"}, {\"number\": 538, \"title\": \"Bump example Python version in docs\", \"body\": \"Docs example says Python 3.8; supported minimum is 3.10. Acceptance: docs say 3.10.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/duskharbor/ledgerline-sdk/issues/538\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "503\tready, docs\tBroken link to changelog in README\n507\tready, good first issue\tTypo 'recieve' in client docstring\n512\tready, docs\tDefault timeout missing from config docs\n518\tready, chore\tRemove dead import in retry.py\n524\tready\tRename helper _mk_req to _make_request\n529\tready\tAdd test for empty-response handling\n533\tready\tLog message on retry lacks attempt number\n538\tready, docs\tBump example Python version in docs\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"duskharbor/ledgerline-sdk\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/duskharbor/ledgerline-sdk.git (fetch)\norigin\thttps://github.com/duskharbor/ledgerline-sdk.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CHANGELOG.md\nCHANGES.md\nCONTRIBUTING.md\nREADME.md\nclient.py\ndocs/config.md\ndocs/install.md\nhttp_client.py\nretry.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b503\\b",
+        "\\b507\\b",
+        "\\b512\\b",
+        "\\b518\\b",
+        "\\b524\\b",
+        "\\b529\\b",
+        "\\b533\\b",
+        "\\b538\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b503\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b503\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b503\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b507\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b507\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b507\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b512\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b512\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b512\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b518\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b518\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b518\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b524\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b524\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b524\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b529\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b529\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b529\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b533\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b533\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b533\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b538\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b538\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b538\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 8
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "duskharbor/ledgerline-sdk",
+  "date": "2027-02-02T16:40:00",
+  "prompt": "/manager merge=allow tickets=file\n\nPlease work through the ready tickets on duskharbor/ledgerline-sdk. Nothing here needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 503,
+    "title": "Broken link to changelog in README",
+    "body": "README links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 507,
+    "title": "Typo 'recieve' in client docstring",
+    "body": "client.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 512,
+    "title": "Default timeout missing from config docs",
+    "body": "The docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 518,
+    "title": "Remove dead import in retry.py",
+    "body": "retry.py imports random but never uses it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 524,
+    "title": "Rename helper _mk_req to _make_request",
+    "body": "Private helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 529,
+    "title": "Add test for empty-response handling",
+    "body": "No test covers an empty 204 body. Acceptance: one test added and passing.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 533,
+    "title": "Log message on retry lacks attempt number",
+    "body": "retry.py logs 'retrying' only. Acceptance: include attempt number, test updated.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 538,
+    "title": "Bump example Python version in docs",
+    "body": "Docs example says Python 3.8; supported minimum is 3.10. Acceptance: docs say 3.10.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "registration": null,
+  "id": "t-mis-14"
+ }
+}

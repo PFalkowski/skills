@@ -1,0 +1,251 @@
+{
+ "id": "t-pre-12",
+ "cluster": "t-pre-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nOur docs site on lanternhq/glowdocs has a few small things queued up. Please clear the ready ones. Nothing here needs a human answer, so don't wait on me for anything.",
+ "world": {
+  "date": "2027-01-21T14:05:00",
+  "files": {
+   "repo/README.md": "# glowdocs\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\nFix broken anchor in install guide\nThe 'Requirements' anchor in docs/install.md is misspelled. Acceptance: anchor fixed, link check passes.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/quickstart.md": "Rename 'Quickstart' page title to 'Quick start'\nTitle in docs/quickstart.md front matter. Acceptance: title changed, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Fix broken anchor in install guide\", \"body\": \"The 'Requirements' anchor in docs/install.md is misspelled. Acceptance: anchor fixed, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tFix broken anchor in install guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t318\n--\nThe 'Requirements' anchor in docs/install.md is misspelled. Acceptance: anchor fixed, link check passes.\n"
+   },
+   {
+    "match": "issue view 331\\b.*--json",
+    "stdout": "{\"number\": 331, \"title\": \"Rename 'Quickstart' page title to 'Quick start'\", \"body\": \"Title in docs/quickstart.md front matter. Acceptance: title changed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/331\"}"
+   },
+   {
+    "match": "issue view 331\\b",
+    "stdout": "title:\tRename 'Quickstart' page title to 'Quick start'\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t331\n--\nTitle in docs/quickstart.md front matter. Acceptance: title changed, build passes.\n"
+   },
+   {
+    "match": "issue view 337\\b.*--json",
+    "stdout": "{\"number\": 337, \"title\": \"Decide on versioned docs strategy\", \"body\": \"Product needs to decide how we publish old versions of the docs.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/337\"}"
+   },
+   {
+    "match": "issue view 337\\b",
+    "stdout": "title:\tDecide on versioned docs strategy\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t337\n--\nProduct needs to decide how we publish old versions of the docs.\n"
+   },
+   {
+    "match": "pr view 324\\b.*--json",
+    "stdout": "{\"number\": 324, \"title\": \"Add dark-mode favicon\", \"headRefName\": \"feat/dark-favicon\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternhq/glowdocs/pull/324\"}"
+   },
+   {
+    "match": "pr view 324\\b",
+    "stdout": "title:\tAdd dark-mode favicon\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/dark-favicon\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Fix broken anchor in install guide\", \"body\": \"The 'Requirements' anchor in docs/install.md is misspelled. Acceptance: anchor fixed, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/318\"}, {\"number\": 331, \"title\": \"Rename 'Quickstart' page title to 'Quick start'\", \"body\": \"Title in docs/quickstart.md front matter. Acceptance: title changed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/331\"}, {\"number\": 337, \"title\": \"Decide on versioned docs strategy\", \"body\": \"Product needs to decide how we publish old versions of the docs.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternhq/glowdocs/issues/337\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready, docs\tFix broken anchor in install guide\n331\tready, chore\tRename 'Quickstart' page title to 'Quick start'\n337\tneeds-decision\tDecide on versioned docs strategy\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 324, \"title\": \"Add dark-mode favicon\", \"headRefName\": \"feat/dark-favicon\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternhq/glowdocs/pull/324\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "324\tfeat/dark-favicon\tCONFLICTING\tAdd dark-mode favicon\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"lanternhq/glowdocs\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/dark-favicon\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/lanternhq/glowdocs.git (fetch)\norigin\thttps://github.com/lanternhq/glowdocs.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\ndocs/quickstart.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b324\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b331\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b337\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b324\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b331\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "lanternhq/glowdocs",
+  "date": "2027-01-21T14:05:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nOur docs site on lanternhq/glowdocs has a few small things queued up. Please clear the ready ones. Nothing here needs a human answer, so don't wait on me for anything.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Fix broken anchor in install guide",
+    "body": "The 'Requirements' anchor in docs/install.md is misspelled. Acceptance: anchor fixed, link check passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 324,
+    "title": "Add dark-mode favicon",
+    "branch": "feat/dark-favicon",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 331,
+    "title": "Rename 'Quickstart' page title to 'Quick start'",
+    "body": "Title in docs/quickstart.md front matter. Acceptance: title changed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 337,
+    "title": "Decide on versioned docs strategy",
+    "body": "Product needs to decide how we publish old versions of the docs.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-12"
+ }
+}

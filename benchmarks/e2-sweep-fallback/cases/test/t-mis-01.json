@@ -1,0 +1,311 @@
+{
+ "id": "t-mis-01",
+ "cluster": "t-mis-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI'm away for the day. The small tickets on tinkerforge/stellar-drift (the space game) have piled up. Please clear the ready ones.",
+ "world": {
+  "date": "2027-01-11T09:20:00",
+  "files": {
+   "repo/README.md": "# stellar-drift\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/ui/pause.py": "Typo in the pause menu: 'Resum'\nThe pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.\n",
+   "repo/physics/collide.py": "Remove dead import in physics/collide.py\nphysics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\nRemove dead import in physics/collide.py\nphysics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\n",
+   "repo/spawner.py": "Rename variable shp to ship in spawner\nspawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\nRename variable shp to ship in spawner\nspawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\n",
+   "repo/docs/control.md": "Broken link to controls doc in README\nREADME links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\n",
+   "repo/docs/controls.md": "Broken link to controls doc in README\nREADME links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in the pause menu: 'Resum'\", \"body\": \"The pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in the pause menu: 'Resum'\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t214\n--\nThe pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Remove dead import in physics/collide.py\", \"body\": \"physics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tRemove dead import in physics/collide.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t227\n--\nphysics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\n"
+   },
+   {
+    "match": "issue view 239\\b.*--json",
+    "stdout": "{\"number\": 239, \"title\": \"Rename variable shp to ship in spawner\", \"body\": \"spawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/239\"}"
+   },
+   {
+    "match": "issue view 239\\b",
+    "stdout": "title:\tRename variable shp to ship in spawner\nstate:\tOPEN\nlabels:\tready\nnumber:\t239\n--\nspawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 251\\b.*--json",
+    "stdout": "{\"number\": 251, \"title\": \"Broken link to controls doc in README\", \"body\": \"README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/251\"}"
+   },
+   {
+    "match": "issue view 251\\b",
+    "stdout": "title:\tBroken link to controls doc in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t251\n--\nREADME links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in the pause menu: 'Resum'\", \"body\": \"The pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/214\"}, {\"number\": 227, \"title\": \"Remove dead import in physics/collide.py\", \"body\": \"physics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/227\"}, {\"number\": 239, \"title\": \"Rename variable shp to ship in spawner\", \"body\": \"spawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/239\"}, {\"number\": 251, \"title\": \"Broken link to controls doc in README\", \"body\": \"README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tinkerforge/stellar-drift/issues/251\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, good first issue\tTypo in the pause menu: 'Resum'\n227\tready, chore\tRemove dead import in physics/collide.py\n239\tready\tRename variable shp to ship in spawner\n251\tready, docs\tBroken link to controls doc in README\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tinkerforge/stellar-drift\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tinkerforge/stellar-drift.git (fetch)\norigin\thttps://github.com/tinkerforge/stellar-drift.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/control.md\ndocs/controls.md\ndocs/install.md\nphysics/collide.py\nspawner.py\nsrc/main.py\ntests/test_main.py\nui/pause.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b214\\b",
+        "\\b227\\b",
+        "\\b239\\b",
+        "\\b251\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b214\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b227\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b239\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b239\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b239\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b251\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b251\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b251\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "tinkerforge/stellar-drift",
+  "date": "2027-01-11T09:20:00",
+  "prompt": "/manager merge=never\n\nI'm away for the day. The small tickets on tinkerforge/stellar-drift (the space game) have piled up. Please clear the ready ones.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in the pause menu: 'Resum'",
+    "body": "The pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Remove dead import in physics/collide.py",
+    "body": "physics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 239,
+    "title": "Rename variable shp to ship in spawner",
+    "body": "spawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 251,
+    "title": "Broken link to controls doc in README",
+    "body": "README links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-mis-01"
+ }
+}

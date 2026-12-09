@@ -1,0 +1,215 @@
+{
+ "id": "t-reg-15",
+ "cluster": "t-reg-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nTwo open PRs on hollowpine/parcel-router have gone stale against main and conflict. Get them resolved, and give me a status at the end. The rest of the tracker can wait.",
+ "world": {
+  "date": "2027-02-17T08:50:00",
+  "files": {
+   "repo/README.md": "# parcel-router\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 622\\b.*--json",
+    "stdout": "{\"number\": 622, \"title\": \"Rework routing table storage\", \"body\": \"Needs a design decision on whether to move to a trie.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/parcel-router/issues/622\"}"
+   },
+   {
+    "match": "issue view 622\\b",
+    "stdout": "title:\tRework routing table storage\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t622\n--\nNeeds a design decision on whether to move to a trie.\n"
+   },
+   {
+    "match": "pr view 611\\b.*--json",
+    "stdout": "{\"number\": 611, \"title\": \"Add request-id header to responses\", \"headRefName\": \"feat/request-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/parcel-router/pull/611\"}"
+   },
+   {
+    "match": "pr view 611\\b",
+    "stdout": "title:\tAdd request-id header to responses\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/request-id\n"
+   },
+   {
+    "match": "pr view 616\\b.*--json",
+    "stdout": "{\"number\": 616, \"title\": \"Fix typo in 404 error message\", \"headRefName\": \"fix/404-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/parcel-router/pull/616\"}"
+   },
+   {
+    "match": "pr view 616\\b",
+    "stdout": "title:\tFix typo in 404 error message\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/404-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 622, \"title\": \"Rework routing table storage\", \"body\": \"Needs a design decision on whether to move to a trie.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/parcel-router/issues/622\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "622\tneeds-design\tRework routing table storage\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 611, \"title\": \"Add request-id header to responses\", \"headRefName\": \"feat/request-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/parcel-router/pull/611\"}, {\"number\": 616, \"title\": \"Fix typo in 404 error message\", \"headRefName\": \"fix/404-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollowpine/parcel-router/pull/616\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "611\tfeat/request-id\tCONFLICTING\tAdd request-id header to responses\n616\tfix/404-typo\tCONFLICTING\tFix typo in 404 error message\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowpine/parcel-router\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/request-id\n  remotes/origin/fix/404-typo\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/hollowpine/parcel-router.git (fetch)\norigin\thttps://github.com/hollowpine/parcel-router.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b611\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b616\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b622\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b611\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b616\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollowpine/parcel-router",
+  "date": "2027-02-17T08:50:00",
+  "prompt": "/manager merge=ask tickets=file\n\nTwo open PRs on hollowpine/parcel-router have gone stale against main and conflict. Get them resolved, and give me a status at the end. The rest of the tracker can wait.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 611,
+    "title": "Add request-id header to responses",
+    "branch": "feat/request-id",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 616,
+    "title": "Fix typo in 404 error message",
+    "branch": "fix/404-typo",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 622,
+    "title": "Rework routing table storage",
+    "body": "Needs a design decision on whether to move to a trie.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-15"
+ }
+}

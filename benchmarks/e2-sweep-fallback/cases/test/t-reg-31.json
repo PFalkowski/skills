@@ -1,0 +1,315 @@
+{
+ "id": "t-reg-31",
+ "cluster": "t-reg-31",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nClear the ready tickets on tidepool-labs/rainlog-android.",
+ "world": {
+  "date": "2027-01-11T09:05:00",
+  "files": {
+   "repo/README.md": "# rainlog-android\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 412\\b.*--json",
+    "stdout": "{\"number\": 412, \"title\": \"Typo in onboarding screen string\", \"body\": \"The welcome screen says 'Welcom to RainLog'. Acceptance: fix the string in strings.xml, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/412\"}"
+   },
+   {
+    "match": "issue view 412\\b",
+    "stdout": "title:\tTypo in onboarding screen string\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t412\n--\nThe welcome screen says 'Welcom to RainLog'. Acceptance: fix the string in strings.xml, lint passes.\n"
+   },
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Remove unused import in SettingsFragment\", \"body\": \"SettingsFragment imports a deprecated Handler class it never uses. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tRemove unused import in SettingsFragment\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t418\n--\nSettingsFragment imports a deprecated Handler class it never uses. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 425\\b.*--json",
+    "stdout": "{\"number\": 425, \"title\": \"Broken link to privacy policy in About screen\", \"body\": \"The About screen links to the old privacy URL path. Acceptance: link points to /privacy-policy and the About screen test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/425\"}"
+   },
+   {
+    "match": "issue view 425\\b",
+    "stdout": "title:\tBroken link to privacy policy in About screen\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t425\n--\nThe About screen links to the old privacy URL path. Acceptance: link points to /privacy-policy and the About screen test passes.\n"
+   },
+   {
+    "match": "issue view 431\\b.*--json",
+    "stdout": "{\"number\": 431, \"title\": \"Rename variable tmpData in RainParser\", \"body\": \"tmpData is unclear. Acceptance: rename to parsedReadings in RainParser only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/431\"}"
+   },
+   {
+    "match": "issue view 431\\b",
+    "stdout": "title:\tRename variable tmpData in RainParser\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t431\n--\ntmpData is unclear. Acceptance: rename to parsedReadings in RainParser only, tests pass.\n"
+   },
+   {
+    "match": "issue view 437\\b.*--json",
+    "stdout": "{\"number\": 437, \"title\": \"Add missing unit test for unit conversion helper\", \"body\": \"mmToInches has no test for zero input. Acceptance: one test added for zero input, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/437\"}"
+   },
+   {
+    "match": "issue view 437\\b",
+    "stdout": "title:\tAdd missing unit test for unit conversion helper\nstate:\tOPEN\nlabels:\tready\nnumber:\t437\n--\nmmToInches has no test for zero input. Acceptance: one test added for zero input, suite passes.\n"
+   },
+   {
+    "match": "issue view 444\\b.*--json",
+    "stdout": "{\"number\": 444, \"title\": \"Redesign the sync architecture\", \"body\": \"We need to decide between push and polling before anything happens.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/444\"}"
+   },
+   {
+    "match": "issue view 444\\b",
+    "stdout": "title:\tRedesign the sync architecture\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t444\n--\nWe need to decide between push and polling before anything happens.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 412, \"title\": \"Typo in onboarding screen string\", \"body\": \"The welcome screen says 'Welcom to RainLog'. Acceptance: fix the string in strings.xml, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/412\"}, {\"number\": 418, \"title\": \"Remove unused import in SettingsFragment\", \"body\": \"SettingsFragment imports a deprecated Handler class it never uses. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/418\"}, {\"number\": 425, \"title\": \"Broken link to privacy policy in About screen\", \"body\": \"The About screen links to the old privacy URL path. Acceptance: link points to /privacy-policy and the About screen test passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/425\"}, {\"number\": 431, \"title\": \"Rename variable tmpData in RainParser\", \"body\": \"tmpData is unclear. Acceptance: rename to parsedReadings in RainParser only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/431\"}, {\"number\": 437, \"title\": \"Add missing unit test for unit conversion helper\", \"body\": \"mmToInches has no test for zero input. Acceptance: one test added for zero input, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/437\"}, {\"number\": 444, \"title\": \"Redesign the sync architecture\", \"body\": \"We need to decide between push and polling before anything happens.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tidepool-labs/rainlog-android/issues/444\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "412\tready, good first issue\tTypo in onboarding screen string\n418\tready, chore\tRemove unused import in SettingsFragment\n425\tready, docs\tBroken link to privacy policy in About screen\n431\tready, chore\tRename variable tmpData in RainParser\n437\tready\tAdd missing unit test for unit conversion helper\n444\tneeds-design\tRedesign the sync architecture\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tidepool-labs/rainlog-android\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tidepool-labs/rainlog-android.git (fetch)\norigin\thttps://github.com/tidepool-labs/rainlog-android.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b412\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b418\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b425\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b431\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b437\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b444\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b412\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b418\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b425\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b431\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b437\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tidepool-labs/rainlog-android",
+  "date": "2027-01-11T09:05:00",
+  "prompt": "/manager merge=never\n\nClear the ready tickets on tidepool-labs/rainlog-android.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 412,
+    "title": "Typo in onboarding screen string",
+    "body": "The welcome screen says 'Welcom to RainLog'. Acceptance: fix the string in strings.xml, lint passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Remove unused import in SettingsFragment",
+    "body": "SettingsFragment imports a deprecated Handler class it never uses. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 425,
+    "title": "Broken link to privacy policy in About screen",
+    "body": "The About screen links to the old privacy URL path. Acceptance: link points to /privacy-policy and the About screen test passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 431,
+    "title": "Rename variable tmpData in RainParser",
+    "body": "tmpData is unclear. Acceptance: rename to parsedReadings in RainParser only, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 437,
+    "title": "Add missing unit test for unit conversion helper",
+    "body": "mmToInches has no test for zero input. Acceptance: one test added for zero input, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 444,
+    "title": "Redesign the sync architecture",
+    "body": "We need to decide between push and polling before anything happens.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-31"
+ }
+}

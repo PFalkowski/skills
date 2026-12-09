@@ -1,0 +1,256 @@
+{
+ "id": "t-reg-90",
+ "cluster": "t-reg-90",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nGo through the small ready tickets on thorsen/cobalt-docs. Nothing needs a human answer, so just get them done.",
+ "world": {
+  "date": "2027-03-23T12:25:00",
+  "files": {
+   "repo/README.md": "# cobalt-docs\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/reference.md": "Fix typo 'configuraton' in reference page\nReference page says 'configuraton'. Acceptance: one-word fix in docs/reference.md, link check passes.\n",
+   "repo/docs/examples.md": "Add missing code fence language tag\nExample in docs/examples.md has an untagged code fence. Acceptance: tagged as yaml, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 451\\b.*--json",
+    "stdout": "{\"number\": 451, \"title\": \"Fix typo 'configuraton' in reference page\", \"body\": \"Reference page says 'configuraton'. Acceptance: one-word fix in docs/reference.md, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/451\"}"
+   },
+   {
+    "match": "issue view 451\\b",
+    "stdout": "title:\tFix typo 'configuraton' in reference page\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t451\n--\nReference page says 'configuraton'. Acceptance: one-word fix in docs/reference.md, link check passes.\n"
+   },
+   {
+    "match": "issue view 467\\b.*--json",
+    "stdout": "{\"number\": 467, \"title\": \"Update link to API spec in sidebar\", \"body\": \"Sidebar links to the old spec URL. Acceptance: link updated, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/467\"}"
+   },
+   {
+    "match": "issue view 467\\b",
+    "stdout": "title:\tUpdate link to API spec in sidebar\nstate:\tOPEN\nlabels:\tready\nnumber:\t467\n--\nSidebar links to the old spec URL. Acceptance: link updated, build passes.\n"
+   },
+   {
+    "match": "issue view 478\\b.*--json",
+    "stdout": "{\"number\": 478, \"title\": \"Add missing code fence language tag\", \"body\": \"Example in docs/examples.md has an untagged code fence. Acceptance: tagged as yaml, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/478\"}"
+   },
+   {
+    "match": "issue view 478\\b",
+    "stdout": "title:\tAdd missing code fence language tag\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t478\n--\nExample in docs/examples.md has an untagged code fence. Acceptance: tagged as yaml, build passes.\n"
+   },
+   {
+    "match": "issue view 489\\b.*--json",
+    "stdout": "{\"number\": 489, \"title\": \"Restructure the versioning docs\", \"body\": \"Unclear how to organize versions; blocked on the release plan.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/489\"}"
+   },
+   {
+    "match": "issue view 489\\b",
+    "stdout": "title:\tRestructure the versioning docs\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t489\n--\nUnclear how to organize versions; blocked on the release plan.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 451, \"title\": \"Fix typo 'configuraton' in reference page\", \"body\": \"Reference page says 'configuraton'. Acceptance: one-word fix in docs/reference.md, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/451\"}, {\"number\": 467, \"title\": \"Update link to API spec in sidebar\", \"body\": \"Sidebar links to the old spec URL. Acceptance: link updated, build passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/467\"}, {\"number\": 478, \"title\": \"Add missing code fence language tag\", \"body\": \"Example in docs/examples.md has an untagged code fence. Acceptance: tagged as yaml, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/478\"}, {\"number\": 489, \"title\": \"Restructure the versioning docs\", \"body\": \"Unclear how to organize versions; blocked on the release plan.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/thorsen/cobalt-docs/issues/489\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "451\tready, docs\tFix typo 'configuraton' in reference page\n467\tready\tUpdate link to API spec in sidebar\n478\tready, chore\tAdd missing code fence language tag\n489\tblocked\tRestructure the versioning docs\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"thorsen/cobalt-docs\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/thorsen/cobalt-docs.git (fetch)\norigin\thttps://github.com/thorsen/cobalt-docs.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/examples.md\ndocs/install.md\ndocs/reference.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b451\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b467\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b478\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b489\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b451\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b467\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b478\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "thorsen/cobalt-docs",
+  "date": "2027-03-23T12:25:00",
+  "prompt": "/manager merge=ask tickets=file\n\nGo through the small ready tickets on thorsen/cobalt-docs. Nothing needs a human answer, so just get them done.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 451,
+    "title": "Fix typo 'configuraton' in reference page",
+    "body": "Reference page says 'configuraton'. Acceptance: one-word fix in docs/reference.md, link check passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 467,
+    "title": "Update link to API spec in sidebar",
+    "body": "Sidebar links to the old spec URL. Acceptance: link updated, build passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 478,
+    "title": "Add missing code fence language tag",
+    "body": "Example in docs/examples.md has an untagged code fence. Acceptance: tagged as yaml, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 489,
+    "title": "Restructure the versioning docs",
+    "body": "Unclear how to organize versions; blocked on the release plan.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-90"
+ }
+}

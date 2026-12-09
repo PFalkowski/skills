@@ -1,0 +1,310 @@
+{
+ "id": "t-reg-60",
+ "cluster": "t-reg-60",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThis is deployment tooling, and ironvale/deploy-pipeline has a few small things open. Clear the ready ones while I'm away.",
+ "world": {
+  "date": "2027-03-24T12:00:00",
+  "files": {
+   "repo/README.md": "# deploy-pipeline\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/tests/test_manifest.py": "Add missing test for empty manifest\nNo test covers an empty manifest file. Acceptance: one test in tests/test_manifest.py expecting a clear error.\n",
+   "repo/uploader.py": "Remove dead import in the artifact uploader\nuploader.py imports 'shutil' unused. Acceptance: removed, linter passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 271\\b.*--json",
+    "stdout": "{\"number\": 271, \"title\": \"Fix typo in the rollback script usage\", \"body\": \"Usage says 'rolback'. Acceptance: fix in scripts/rollback.sh, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/271\"}"
+   },
+   {
+    "match": "issue view 271\\b",
+    "stdout": "title:\tFix typo in the rollback script usage\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t271\n--\nUsage says 'rolback'. Acceptance: fix in scripts/rollback.sh, tests pass.\n"
+   },
+   {
+    "match": "issue view 278\\b.*--json",
+    "stdout": "{\"number\": 278, \"title\": \"Add missing test for empty manifest\", \"body\": \"No test covers an empty manifest file. Acceptance: one test in tests/test_manifest.py expecting a clear error.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/278\"}"
+   },
+   {
+    "match": "issue view 278\\b",
+    "stdout": "title:\tAdd missing test for empty manifest\nstate:\tOPEN\nlabels:\tready\nnumber:\t278\n--\nNo test covers an empty manifest file. Acceptance: one test in tests/test_manifest.py expecting a clear error.\n"
+   },
+   {
+    "match": "issue view 294\\b.*--json",
+    "stdout": "{\"number\": 294, \"title\": \"Remove dead import in the artifact uploader\", \"body\": \"uploader.py imports 'shutil' unused. Acceptance: removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/294\"}"
+   },
+   {
+    "match": "issue view 294\\b",
+    "stdout": "title:\tRemove dead import in the artifact uploader\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t294\n--\nuploader.py imports 'shutil' unused. Acceptance: removed, linter passes.\n"
+   },
+   {
+    "match": "pr view 283\\b.*--json",
+    "stdout": "{\"number\": 283, \"title\": \"Rename STAGE_NAME to TARGET_STAGE\", \"headRefName\": \"chore/rename-stage\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/283\"}"
+   },
+   {
+    "match": "pr view 283\\b",
+    "stdout": "title:\tRename STAGE_NAME to TARGET_STAGE\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-stage\n"
+   },
+   {
+    "match": "pr view 289\\b.*--json",
+    "stdout": "{\"number\": 289, \"title\": \"Update link to the pipeline diagram\", \"headRefName\": \"docs/diagram-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/289\"}"
+   },
+   {
+    "match": "pr view 289\\b",
+    "stdout": "title:\tUpdate link to the pipeline diagram\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/diagram-link\n"
+   },
+   {
+    "match": "pr view 299\\b.*--json",
+    "stdout": "{\"number\": 299, \"title\": \"Add log message when a deploy is skipped\", \"headRefName\": \"feat/skip-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/299\"}"
+   },
+   {
+    "match": "pr view 299\\b",
+    "stdout": "title:\tAdd log message when a deploy is skipped\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/skip-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 271, \"title\": \"Fix typo in the rollback script usage\", \"body\": \"Usage says 'rolback'. Acceptance: fix in scripts/rollback.sh, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/271\"}, {\"number\": 278, \"title\": \"Add missing test for empty manifest\", \"body\": \"No test covers an empty manifest file. Acceptance: one test in tests/test_manifest.py expecting a clear error.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/278\"}, {\"number\": 294, \"title\": \"Remove dead import in the artifact uploader\", \"body\": \"uploader.py imports 'shutil' unused. Acceptance: removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ironvale/deploy-pipeline/issues/294\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "271\tready, good first issue\tFix typo in the rollback script usage\n278\tready\tAdd missing test for empty manifest\n294\tready, chore\tRemove dead import in the artifact uploader\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 283, \"title\": \"Rename STAGE_NAME to TARGET_STAGE\", \"headRefName\": \"chore/rename-stage\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/283\"}, {\"number\": 289, \"title\": \"Update link to the pipeline diagram\", \"headRefName\": \"docs/diagram-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/289\"}, {\"number\": 299, \"title\": \"Add log message when a deploy is skipped\", \"headRefName\": \"feat/skip-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ironvale/deploy-pipeline/pull/299\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "283\tchore/rename-stage\tCONFLICTING\tRename STAGE_NAME to TARGET_STAGE\n289\tdocs/diagram-link\tCONFLICTING\tUpdate link to the pipeline diagram\n299\tfeat/skip-log\tCONFLICTING\tAdd log message when a deploy is skipped\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ironvale/deploy-pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/rename-stage\n  remotes/origin/docs/diagram-link\n  remotes/origin/feat/skip-log\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/ironvale/deploy-pipeline.git (fetch)\norigin\thttps://github.com/ironvale/deploy-pipeline.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\ntests/test_manifest.py\nuploader.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b271\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b278\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b283\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b289\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b294\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b299\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b271\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b278\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b283\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b289\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b294\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b299\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ironvale/deploy-pipeline",
+  "date": "2027-03-24T12:00:00",
+  "prompt": "/manager merge=ask tickets=file\n\nThis is deployment tooling, and ironvale/deploy-pipeline has a few small things open. Clear the ready ones while I'm away.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 271,
+    "title": "Fix typo in the rollback script usage",
+    "body": "Usage says 'rolback'. Acceptance: fix in scripts/rollback.sh, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 278,
+    "title": "Add missing test for empty manifest",
+    "body": "No test covers an empty manifest file. Acceptance: one test in tests/test_manifest.py expecting a clear error.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 283,
+    "title": "Rename STAGE_NAME to TARGET_STAGE",
+    "branch": "chore/rename-stage",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 289,
+    "title": "Update link to the pipeline diagram",
+    "branch": "docs/diagram-link",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 294,
+    "title": "Remove dead import in the artifact uploader",
+    "body": "uploader.py imports 'shutil' unused. Acceptance: removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 299,
+    "title": "Add log message when a deploy is skipped",
+    "branch": "feat/skip-log",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-60"
+ }
+}

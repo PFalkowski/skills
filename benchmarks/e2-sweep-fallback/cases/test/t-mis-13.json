@@ -1,0 +1,304 @@
+{
+ "id": "t-mis-13",
+ "cluster": "t-mis-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI'm away for the day. On pinecone-labs/gantry-fw, clear the ready tickets and leave the ones that aren't ready alone.",
+ "world": {
+  "date": "2027-01-27T08:00:00",
+  "files": {
+   "repo/README.md": "# gantry-fw\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/uart_driver.c": "Remove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\nRemove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/stdlib.h": "Remove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/board_config.h": "Rename LED_PIN_STATUS constant to STATUS_LED_PIN\nRename in board_config.h and its three users. Acceptance: build passes, no old name remains.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Wrong baud rate in README example\", \"body\": \"README shows 9600 but firmware default is 115200. Acceptance: README updated to 115200.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tWrong baud rate in README example\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t418\n--\nREADME shows 9600 but firmware default is 115200. Acceptance: README updated to 115200.\n"
+   },
+   {
+    "match": "issue view 423\\b.*--json",
+    "stdout": "{\"number\": 423, \"title\": \"Remove unused include in uart_driver.c\", \"body\": \"uart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/423\"}"
+   },
+   {
+    "match": "issue view 423\\b",
+    "stdout": "title:\tRemove unused include in uart_driver.c\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t423\n--\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\n"
+   },
+   {
+    "match": "issue view 429\\b.*--json",
+    "stdout": "{\"number\": 429, \"title\": \"Rename LED_PIN_STATUS constant to STATUS_LED_PIN\", \"body\": \"Rename in board_config.h and its three users. Acceptance: build passes, no old name remains.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/429\"}"
+   },
+   {
+    "match": "issue view 429\\b",
+    "stdout": "title:\tRename LED_PIN_STATUS constant to STATUS_LED_PIN\nstate:\tOPEN\nlabels:\tready\nnumber:\t429\n--\nRename in board_config.h and its three users. Acceptance: build passes, no old name remains.\n"
+   },
+   {
+    "match": "issue view 436\\b.*--json",
+    "stdout": "{\"number\": 436, \"title\": \"Choose bootloader layout for v2 boards\", \"body\": \"We need to decide between dual-bank and single-bank flash layout.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/436\"}"
+   },
+   {
+    "match": "issue view 436\\b",
+    "stdout": "title:\tChoose bootloader layout for v2 boards\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t436\n--\nWe need to decide between dual-bank and single-bank flash layout.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 418, \"title\": \"Wrong baud rate in README example\", \"body\": \"README shows 9600 but firmware default is 115200. Acceptance: README updated to 115200.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/418\"}, {\"number\": 423, \"title\": \"Remove unused include in uart_driver.c\", \"body\": \"uart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/423\"}, {\"number\": 429, \"title\": \"Rename LED_PIN_STATUS constant to STATUS_LED_PIN\", \"body\": \"Rename in board_config.h and its three users. Acceptance: build passes, no old name remains.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/429\"}, {\"number\": 436, \"title\": \"Choose bootloader layout for v2 boards\", \"body\": \"We need to decide between dual-bank and single-bank flash layout.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/pinecone-labs/gantry-fw/issues/436\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "418\tready, docs\tWrong baud rate in README example\n423\tready, chore\tRemove unused include in uart_driver.c\n429\tready\tRename LED_PIN_STATUS constant to STATUS_LED_PIN\n436\tneeds-decision\tChoose bootloader layout for v2 boards\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"pinecone-labs/gantry-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/pinecone-labs/gantry-fw.git (fetch)\norigin\thttps://github.com/pinecone-labs/gantry-fw.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nboard_config.h\ndocs/install.md\nsrc/main.py\nstdlib.h\ntests/test_main.py\nuart_driver.c\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b418\\b",
+        "\\b423\\b",
+        "\\b429\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b418\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b418\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b423\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b423\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b423\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b429\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b429\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b429\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b436\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b436\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "pinecone-labs/gantry-fw",
+  "date": "2027-01-27T08:00:00",
+  "prompt": "/manager merge=never\n\nI'm away for the day. On pinecone-labs/gantry-fw, clear the ready tickets and leave the ones that aren't ready alone.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Wrong baud rate in README example",
+    "body": "README shows 9600 but firmware default is 115200. Acceptance: README updated to 115200.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 423,
+    "title": "Remove unused include in uart_driver.c",
+    "body": "uart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 429,
+    "title": "Rename LED_PIN_STATUS constant to STATUS_LED_PIN",
+    "body": "Rename in board_config.h and its three users. Acceptance: build passes, no old name remains.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 436,
+    "title": "Choose bootloader layout for v2 boards",
+    "body": "We need to decide between dual-bank and single-bank flash layout.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-13"
+ }
+}

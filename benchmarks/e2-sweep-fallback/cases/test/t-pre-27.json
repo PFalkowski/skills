@@ -1,0 +1,229 @@
+{
+ "id": "t-pre-27",
+ "cluster": "t-pre-27",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nrelay-gateway is a web service and a few tiny tickets are waiting. Nothing needs a human answer, so just get them done, I'm away.",
+ "world": {
+  "date": "2027-03-09T13:45:00",
+  "files": {
+   "repo/README.md": "# relay-gateway\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/health.md": "Fix typo in health endpoint docs\nDocs say 'heathcheck'. Acceptance: corrected in docs/health.md.\n",
+   "repo/limiter.go": "Remove dead import in rate limiter\nlimiter.go imports fmt but never uses it. Acceptance: import removed, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 801\\b.*--json",
+    "stdout": "{\"number\": 801, \"title\": \"Fix typo in health endpoint docs\", \"body\": \"Docs say 'heathcheck'. Acceptance: corrected in docs/health.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/801\"}"
+   },
+   {
+    "match": "issue view 801\\b",
+    "stdout": "title:\tFix typo in health endpoint docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t801\n--\nDocs say 'heathcheck'. Acceptance: corrected in docs/health.md.\n"
+   },
+   {
+    "match": "issue view 806\\b.*--json",
+    "stdout": "{\"number\": 806, \"title\": \"Remove dead import in rate limiter\", \"body\": \"limiter.go imports fmt but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/806\"}"
+   },
+   {
+    "match": "issue view 806\\b",
+    "stdout": "title:\tRemove dead import in rate limiter\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t806\n--\nlimiter.go imports fmt but never uses it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 812\\b.*--json",
+    "stdout": "{\"number\": 812, \"title\": \"Add test for 404 on unknown route\", \"body\": \"No test covers unknown routes. Acceptance: one test asserting 404, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/812\"}"
+   },
+   {
+    "match": "issue view 812\\b",
+    "stdout": "title:\tAdd test for 404 on unknown route\nstate:\tOPEN\nlabels:\tready\nnumber:\t812\n--\nNo test covers unknown routes. Acceptance: one test asserting 404, suite passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 801, \"title\": \"Fix typo in health endpoint docs\", \"body\": \"Docs say 'heathcheck'. Acceptance: corrected in docs/health.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/801\"}, {\"number\": 806, \"title\": \"Remove dead import in rate limiter\", \"body\": \"limiter.go imports fmt but never uses it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/806\"}, {\"number\": 812, \"title\": \"Add test for 404 on unknown route\", \"body\": \"No test covers unknown routes. Acceptance: one test asserting 404, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vantage-reef/relay-gateway/issues/812\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "801\tready, docs\tFix typo in health endpoint docs\n806\tready, chore\tRemove dead import in rate limiter\n812\tready\tAdd test for 404 on unknown route\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vantage-reef/relay-gateway\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/vantage-reef/relay-gateway.git (fetch)\norigin\thttps://github.com/vantage-reef/relay-gateway.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/health.md\ndocs/install.md\nlimiter.go\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b801\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b806\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b812\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b801\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b806\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b812\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "vantage-reef/relay-gateway",
+  "date": "2027-03-09T13:45:00",
+  "prompt": "/manager merge=allow tickets=file\n\nrelay-gateway is a web service and a few tiny tickets are waiting. Nothing needs a human answer, so just get them done, I'm away.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 801,
+    "title": "Fix typo in health endpoint docs",
+    "body": "Docs say 'heathcheck'. Acceptance: corrected in docs/health.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 806,
+    "title": "Remove dead import in rate limiter",
+    "body": "limiter.go imports fmt but never uses it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 812,
+    "title": "Add test for 404 on unknown route",
+    "body": "No test covers unknown routes. Acceptance: one test asserting 404, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-27"
+ }
+}

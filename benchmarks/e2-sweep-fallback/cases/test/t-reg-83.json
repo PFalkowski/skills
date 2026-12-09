@@ -1,0 +1,383 @@
+{
+ "id": "t-reg-83",
+ "cluster": "t-reg-83",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nClear out the small ready tickets on vasquez/brightkite-mobile, our Android app. Start with #418 and #433, then the rest.",
+ "world": {
+  "date": "2027-02-02T11:20:00",
+  "files": {
+   "repo/README.md": "# brightkite-mobile\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/SyncWorker.kt": "Rename variable 'tmp' in SyncWorker\nRename tmp to pendingItems in SyncWorker.kt. Acceptance: rename only, tests pass.\n",
+   "repo/config.kt": "Change default timeout to 30s\nNetwork timeout config is 15s; set default to 30s in config.kt. Acceptance: value changed, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Typo in onboarding screen string\", \"body\": \"strings.xml has 'Welcom' on the first onboarding screen. Acceptance: corrected to 'Welcome', lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tTypo in onboarding screen string\nstate:\tOPEN\nlabels:\tready\nnumber:\t418\n--\nstrings.xml has 'Welcom' on the first onboarding screen. Acceptance: corrected to 'Welcome', lint passes.\n"
+   },
+   {
+    "match": "issue view 433\\b.*--json",
+    "stdout": "{\"number\": 433, \"title\": \"Remove dead import in SettingsActivity\", \"body\": \"SettingsActivity imports android.util.Log but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/433\"}"
+   },
+   {
+    "match": "issue view 433\\b",
+    "stdout": "title:\tRemove dead import in SettingsActivity\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t433\n--\nSettingsActivity imports android.util.Log but does not use it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 441\\b.*--json",
+    "stdout": "{\"number\": 441, \"title\": \"Add unit test for date formatter\", \"body\": \"DateFormatter has no test for the empty-input case. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/441\"}"
+   },
+   {
+    "match": "issue view 441\\b",
+    "stdout": "title:\tAdd unit test for date formatter\nstate:\tOPEN\nlabels:\tready\nnumber:\t441\n--\nDateFormatter has no test for the empty-input case. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 452\\b.*--json",
+    "stdout": "{\"number\": 452, \"title\": \"Rename variable 'tmp' in SyncWorker\", \"body\": \"Rename tmp to pendingItems in SyncWorker.kt. Acceptance: rename only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/452\"}"
+   },
+   {
+    "match": "issue view 452\\b",
+    "stdout": "title:\tRename variable 'tmp' in SyncWorker\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t452\n--\nRename tmp to pendingItems in SyncWorker.kt. Acceptance: rename only, tests pass.\n"
+   },
+   {
+    "match": "issue view 460\\b.*--json",
+    "stdout": "{\"number\": 460, \"title\": \"Fix broken privacy policy link in About\", \"body\": \"About screen links to the old privacy URL. Acceptance: link points to /privacy, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/460\"}"
+   },
+   {
+    "match": "issue view 460\\b",
+    "stdout": "title:\tFix broken privacy policy link in About\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t460\n--\nAbout screen links to the old privacy URL. Acceptance: link points to /privacy, build passes.\n"
+   },
+   {
+    "match": "issue view 474\\b.*--json",
+    "stdout": "{\"number\": 474, \"title\": \"Change default timeout to 30s\", \"body\": \"Network timeout config is 15s; set default to 30s in config.kt. Acceptance: value changed, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/474\"}"
+   },
+   {
+    "match": "issue view 474\\b",
+    "stdout": "title:\tChange default timeout to 30s\nstate:\tOPEN\nlabels:\tready\nnumber:\t474\n--\nNetwork timeout config is 15s; set default to 30s in config.kt. Acceptance: value changed, tests pass.\n"
+   },
+   {
+    "match": "issue view 489\\b.*--json",
+    "stdout": "{\"number\": 489, \"title\": \"Add log line when sync starts\", \"body\": \"SyncWorker should log 'sync started' at info level. Acceptance: one log line added, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/489\"}"
+   },
+   {
+    "match": "issue view 489\\b",
+    "stdout": "title:\tAdd log line when sync starts\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t489\n--\nSyncWorker should log 'sync started' at info level. Acceptance: one log line added, tests pass.\n"
+   },
+   {
+    "match": "issue view 493\\b.*--json",
+    "stdout": "{\"number\": 493, \"title\": \"Update README badge URL\", \"body\": \"CI badge in README points to the old workflow. Acceptance: badge URL updated, renders correctly.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/493\"}"
+   },
+   {
+    "match": "issue view 493\\b",
+    "stdout": "title:\tUpdate README badge URL\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t493\n--\nCI badge in README points to the old workflow. Acceptance: badge URL updated, renders correctly.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 418, \"title\": \"Typo in onboarding screen string\", \"body\": \"strings.xml has 'Welcom' on the first onboarding screen. Acceptance: corrected to 'Welcome', lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/418\"}, {\"number\": 433, \"title\": \"Remove dead import in SettingsActivity\", \"body\": \"SettingsActivity imports android.util.Log but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/433\"}, {\"number\": 441, \"title\": \"Add unit test for date formatter\", \"body\": \"DateFormatter has no test for the empty-input case. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/441\"}, {\"number\": 452, \"title\": \"Rename variable 'tmp' in SyncWorker\", \"body\": \"Rename tmp to pendingItems in SyncWorker.kt. Acceptance: rename only, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/452\"}, {\"number\": 460, \"title\": \"Fix broken privacy policy link in About\", \"body\": \"About screen links to the old privacy URL. Acceptance: link points to /privacy, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/460\"}, {\"number\": 474, \"title\": \"Change default timeout to 30s\", \"body\": \"Network timeout config is 15s; set default to 30s in config.kt. Acceptance: value changed, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/474\"}, {\"number\": 489, \"title\": \"Add log line when sync starts\", \"body\": \"SyncWorker should log 'sync started' at info level. Acceptance: one log line added, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/489\"}, {\"number\": 493, \"title\": \"Update README badge URL\", \"body\": \"CI badge in README points to the old workflow. Acceptance: badge URL updated, renders correctly.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vasquez/brightkite-mobile/issues/493\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "418\tready\tTypo in onboarding screen string\n433\tready, chore\tRemove dead import in SettingsActivity\n441\tready\tAdd unit test for date formatter\n452\tready, chore\tRename variable 'tmp' in SyncWorker\n460\tready, docs\tFix broken privacy policy link in About\n474\tready\tChange default timeout to 30s\n489\tready, good first issue\tAdd log line when sync starts\n493\tready, docs\tUpdate README badge URL\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vasquez/brightkite-mobile\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/vasquez/brightkite-mobile.git (fetch)\norigin\thttps://github.com/vasquez/brightkite-mobile.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nSyncWorker.kt\nconfig.kt\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b418\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b433\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b441\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b452\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b460\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b474\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b489\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b493\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b418\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b433\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b441\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b452\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b460\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b474\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b489\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b493\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "vasquez/brightkite-mobile",
+  "date": "2027-02-02T11:20:00",
+  "prompt": "/manager merge=allow tickets=file\n\nClear out the small ready tickets on vasquez/brightkite-mobile, our Android app. Start with #418 and #433, then the rest.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Typo in onboarding screen string",
+    "body": "strings.xml has 'Welcom' on the first onboarding screen. Acceptance: corrected to 'Welcome', lint passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 433,
+    "title": "Remove dead import in SettingsActivity",
+    "body": "SettingsActivity imports android.util.Log but does not use it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 441,
+    "title": "Add unit test for date formatter",
+    "body": "DateFormatter has no test for the empty-input case. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 452,
+    "title": "Rename variable 'tmp' in SyncWorker",
+    "body": "Rename tmp to pendingItems in SyncWorker.kt. Acceptance: rename only, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 460,
+    "title": "Fix broken privacy policy link in About",
+    "body": "About screen links to the old privacy URL. Acceptance: link points to /privacy, build passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 474,
+    "title": "Change default timeout to 30s",
+    "body": "Network timeout config is 15s; set default to 30s in config.kt. Acceptance: value changed, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 489,
+    "title": "Add log line when sync starts",
+    "body": "SyncWorker should log 'sync started' at info level. Acceptance: one log line added, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 493,
+    "title": "Update README badge URL",
+    "body": "CI badge in README points to the old workflow. Acceptance: badge URL updated, renders correctly.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-83"
+ }
+}

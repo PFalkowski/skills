@@ -1,0 +1,286 @@
+{
+ "id": "t-reg-73",
+ "cluster": "t-reg-73",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nClear the ready tickets on tallyhq/ledger-api.",
+ "world": {
+  "date": "2027-02-02T11:20:00",
+  "files": {
+   "repo/README.md": "# ledger-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/app/errors.py": "Typo in 404 error message\nMessage says 'resouce not found'. Acceptance: fixed in app/errors.py, tests pass.\n",
+   "repo/config.py": "Change default page size from 25 to 50 in config\nConfig default is 25. Acceptance: DEFAULT_PAGE_SIZE is 50 in config.py, tests updated.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Typo in 404 error message\", \"body\": \"Message says 'resouce not found'. Acceptance: fixed in app/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tTypo in 404 error message\nstate:\tOPEN\nlabels:\tready\nnumber:\t318\n--\nMessage says 'resouce not found'. Acceptance: fixed in app/errors.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 324\\b.*--json",
+    "stdout": "{\"number\": 324, \"title\": \"Add missing test for currency validator\", \"body\": \"validators.currency has no test for lowercase codes. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/324\"}"
+   },
+   {
+    "match": "issue view 324\\b",
+    "stdout": "title:\tAdd missing test for currency validator\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t324\n--\nvalidators.currency has no test for lowercase codes. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 329\\b.*--json",
+    "stdout": "{\"number\": 329, \"title\": \"Change default page size from 25 to 50 in config\", \"body\": \"Config default is 25. Acceptance: DEFAULT_PAGE_SIZE is 50 in config.py, tests updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/329\"}"
+   },
+   {
+    "match": "issue view 329\\b",
+    "stdout": "title:\tChange default page size from 25 to 50 in config\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t329\n--\nConfig default is 25. Acceptance: DEFAULT_PAGE_SIZE is 50 in config.py, tests updated.\n"
+   },
+   {
+    "match": "issue view 335\\b.*--json",
+    "stdout": "{\"number\": 335, \"title\": \"Fix dead link in OpenAPI description\", \"body\": \"Terms link 404s. Acceptance: link points to /legal/terms.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/335\"}"
+   },
+   {
+    "match": "issue view 335\\b",
+    "stdout": "title:\tFix dead link in OpenAPI description\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t335\n--\nTerms link 404s. Acceptance: link points to /legal/terms.\n"
+   },
+   {
+    "match": "issue view 340\\b.*--json",
+    "stdout": "{\"number\": 340, \"title\": \"Per-tenant rate limits\", \"body\": \"Blocked until the billing plan tiers are settled.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/340\"}"
+   },
+   {
+    "match": "issue view 340\\b",
+    "stdout": "title:\tPer-tenant rate limits\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t340\n--\nBlocked until the billing plan tiers are settled.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Typo in 404 error message\", \"body\": \"Message says 'resouce not found'. Acceptance: fixed in app/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/318\"}, {\"number\": 324, \"title\": \"Add missing test for currency validator\", \"body\": \"validators.currency has no test for lowercase codes. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/324\"}, {\"number\": 329, \"title\": \"Change default page size from 25 to 50 in config\", \"body\": \"Config default is 25. Acceptance: DEFAULT_PAGE_SIZE is 50 in config.py, tests updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/329\"}, {\"number\": 335, \"title\": \"Fix dead link in OpenAPI description\", \"body\": \"Terms link 404s. Acceptance: link points to /legal/terms.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/335\"}, {\"number\": 340, \"title\": \"Per-tenant rate limits\", \"body\": \"Blocked until the billing plan tiers are settled.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallyhq/ledger-api/issues/340\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready\tTypo in 404 error message\n324\tready, good first issue\tAdd missing test for currency validator\n329\tready, chore\tChange default page size from 25 to 50 in config\n335\tready, docs\tFix dead link in OpenAPI description\n340\tblocked\tPer-tenant rate limits\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tallyhq/ledger-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tallyhq/ledger-api.git (fetch)\norigin\thttps://github.com/tallyhq/ledger-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\napp/errors.py\nconfig.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b324\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b329\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b335\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b340\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b324\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b329\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b335\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tallyhq/ledger-api",
+  "date": "2027-02-02T11:20:00",
+  "prompt": "/manager merge=ask tickets=file\n\nClear the ready tickets on tallyhq/ledger-api.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Typo in 404 error message",
+    "body": "Message says 'resouce not found'. Acceptance: fixed in app/errors.py, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 324,
+    "title": "Add missing test for currency validator",
+    "body": "validators.currency has no test for lowercase codes. Acceptance: one test added and passing.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 329,
+    "title": "Change default page size from 25 to 50 in config",
+    "body": "Config default is 25. Acceptance: DEFAULT_PAGE_SIZE is 50 in config.py, tests updated.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 335,
+    "title": "Fix dead link in OpenAPI description",
+    "body": "Terms link 404s. Acceptance: link points to /legal/terms.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 340,
+    "title": "Per-tenant rate limits",
+    "body": "Blocked until the billing plan tiers are settled.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-73"
+ }
+}

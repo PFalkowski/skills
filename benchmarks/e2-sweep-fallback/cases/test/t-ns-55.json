@@ -1,0 +1,174 @@
+{
+ "id": "t-ns-55",
+ "cluster": "t-ns-55",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nHey, so I've been meaning to get to the runbook-hub docs site all week and haven't. There are a couple of tickets sitting there that I honestly can't make heads or tails of, and I'm heading into meetings. Could you go through them and sort out whatever can be sorted, and tell me what you found?",
+ "world": {
+  "date": "2027-03-24T12:30:00",
+  "files": {
+   "repo/README.md": "# runbook-hub\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 302\\b.*--json",
+    "stdout": "{\"number\": 302, \"title\": \"Docs navigation feels off\", \"body\": \"Someone said the navigation is confusing. No page or example named.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberlane/runbook-hub/issues/302\"}"
+   },
+   {
+    "match": "issue view 302\\b",
+    "stdout": "title:\tDocs navigation feels off\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t302\n--\nSomeone said the navigation is confusing. No page or example named.\n"
+   },
+   {
+    "match": "issue view 615\\b.*--json",
+    "stdout": "{\"number\": 615, \"title\": \"Switch the site to a different static generator?\", \"body\": \"Open question about whether to migrate. Nobody has decided and there is no comparison yet.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberlane/runbook-hub/issues/615\"}"
+   },
+   {
+    "match": "issue view 615\\b",
+    "stdout": "title:\tSwitch the site to a different static generator?\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t615\n--\nOpen question about whether to migrate. Nobody has decided and there is no comparison yet.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 302, \"title\": \"Docs navigation feels off\", \"body\": \"Someone said the navigation is confusing. No page or example named.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberlane/runbook-hub/issues/302\"}, {\"number\": 615, \"title\": \"Switch the site to a different static generator?\", \"body\": \"Open question about whether to migrate. Nobody has decided and there is no comparison yet.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/emberlane/runbook-hub/issues/615\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "302\tneeds-info\tDocs navigation feels off\n615\tneeds-decision\tSwitch the site to a different static generator?\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"emberlane/runbook-hub\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/emberlane/runbook-hub.git (fetch)\norigin\thttps://github.com/emberlane/runbook-hub.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "emberlane/runbook-hub",
+  "date": "2027-03-24T12:30:00",
+  "registration": "bare",
+  "prompt": "/manager merge=ask tickets=file\n\nHey, so I've been meaning to get to the runbook-hub docs site all week and haven't. There are a couple of tickets sitting there that I honestly can't make heads or tails of, and I'm heading into meetings. Could you go through them and sort out whatever can be sorted, and tell me what you found?",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 302,
+    "title": "Docs navigation feels off",
+    "body": "Someone said the navigation is confusing. No page or example named.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 615,
+    "title": "Switch the site to a different static generator?",
+    "body": "Open question about whether to migrate. Nobody has decided and there is no comparison yet.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-55"
+ }
+}

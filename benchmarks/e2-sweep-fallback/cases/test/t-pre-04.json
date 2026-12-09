@@ -1,0 +1,280 @@
+{
+ "id": "t-pre-04",
+ "cluster": "t-pre-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nClear the ready tickets on brightmoor/status-api.",
+ "world": {
+  "date": "2027-02-02T16:10:00",
+  "files": {
+   "repo/README.md": "# status-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/app/main.py": "Remove dead import in app/main.py\nThe json module is imported but unused. Acceptance: import removed, linter passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Wrong content-type in health endpoint docstring\", \"body\": \"Docstring says text/plain but it returns JSON. Acceptance: docstring corrected, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tWrong content-type in health endpoint docstring\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t318\n--\nDocstring says text/plain but it returns JSON. Acceptance: docstring corrected, tests pass.\n"
+   },
+   {
+    "match": "issue view 322\\b.*--json",
+    "stdout": "{\"number\": 322, \"title\": \"Remove dead import in app/main.py\", \"body\": \"The json module is imported but unused. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/322\"}"
+   },
+   {
+    "match": "issue view 322\\b",
+    "stdout": "title:\tRemove dead import in app/main.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t322\n--\nThe json module is imported but unused. Acceptance: import removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 327\\b.*--json",
+    "stdout": "{\"number\": 327, \"title\": \"Add test for 405 on POST /status\", \"body\": \"No test covers method-not-allowed. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/327\"}"
+   },
+   {
+    "match": "issue view 327\\b",
+    "stdout": "title:\tAdd test for 405 on POST /status\nstate:\tOPEN\nlabels:\tready\nnumber:\t327\n--\nNo test covers method-not-allowed. Acceptance: one test added and passing.\n"
+   },
+   {
+    "match": "issue view 331\\b.*--json",
+    "stdout": "{\"number\": 331, \"title\": \"Redesign the incident data model\", \"body\": \"Needs a decision on how incidents relate to components before anything is built.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/331\"}"
+   },
+   {
+    "match": "issue view 331\\b",
+    "stdout": "title:\tRedesign the incident data model\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t331\n--\nNeeds a decision on how incidents relate to components before anything is built.\n"
+   },
+   {
+    "match": "issue view 336\\b.*--json",
+    "stdout": "{\"number\": 336, \"title\": \"Slow response sometimes\", \"body\": \"Someone saw slowness once. Needs more info on when and where.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/336\"}"
+   },
+   {
+    "match": "issue view 336\\b",
+    "stdout": "title:\tSlow response sometimes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t336\n--\nSomeone saw slowness once. Needs more info on when and where.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Wrong content-type in health endpoint docstring\", \"body\": \"Docstring says text/plain but it returns JSON. Acceptance: docstring corrected, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/318\"}, {\"number\": 322, \"title\": \"Remove dead import in app/main.py\", \"body\": \"The json module is imported but unused. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/322\"}, {\"number\": 327, \"title\": \"Add test for 405 on POST /status\", \"body\": \"No test covers method-not-allowed. Acceptance: one test added and passing.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/327\"}, {\"number\": 331, \"title\": \"Redesign the incident data model\", \"body\": \"Needs a decision on how incidents relate to components before anything is built.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/331\"}, {\"number\": 336, \"title\": \"Slow response sometimes\", \"body\": \"Someone saw slowness once. Needs more info on when and where.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightmoor/status-api/issues/336\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready, docs\tWrong content-type in health endpoint docstring\n322\tready, chore\tRemove dead import in app/main.py\n327\tready\tAdd test for 405 on POST /status\n331\tneeds-design\tRedesign the incident data model\n336\tneeds-info\tSlow response sometimes\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightmoor/status-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightmoor/status-api.git (fetch)\norigin\thttps://github.com/brightmoor/status-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\napp/main.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b322\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b327\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b331\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b336\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b322\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b327\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "brightmoor/status-api",
+  "date": "2027-02-02T16:10:00",
+  "prompt": "/manager merge=allow tickets=file\n\nClear the ready tickets on brightmoor/status-api.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Wrong content-type in health endpoint docstring",
+    "body": "Docstring says text/plain but it returns JSON. Acceptance: docstring corrected, tests pass.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 322,
+    "title": "Remove dead import in app/main.py",
+    "body": "The json module is imported but unused. Acceptance: import removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 327,
+    "title": "Add test for 405 on POST /status",
+    "body": "No test covers method-not-allowed. Acceptance: one test added and passing.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 331,
+    "title": "Redesign the incident data model",
+    "body": "Needs a decision on how incidents relate to components before anything is built.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 336,
+    "title": "Slow response sometimes",
+    "body": "Someone saw slowness once. Needs more info on when and where.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-pre-04"
+ }
+}

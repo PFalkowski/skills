@@ -1,0 +1,386 @@
+{
+ "id": "t-reg-08",
+ "cluster": "t-reg-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nThis is the pulsebeat embedded firmware repo. There are a bunch of small tickets marked ready. Please work through all of them.",
+ "world": {
+  "date": "2027-02-22T09:10:00",
+  "files": {
+   "repo/README.md": "# pulsebeat-firmware\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/boot.c": "Typo in boot banner\nBoot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.\n",
+   "repo/uart.c": "Remove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\nRemove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\n",
+   "repo/stdio.h": "Remove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\n",
+   "repo/wdt.c": "Add log message on watchdog reset\nWatchdog resets are silent. Acceptance: emit one log line in wdt.c.\n",
+   "repo/docs/hardware.md": "Fix broken datasheet link in docs\nLink in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.\n",
+   "repo/config.h": "Set default sample rate to 250 Hz\nConfig default is 200. Acceptance: change to 250 in config.h.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 902\\b.*--json",
+    "stdout": "{\"number\": 902, \"title\": \"Typo in boot banner\", \"body\": \"Boot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/902\"}"
+   },
+   {
+    "match": "issue view 902\\b",
+    "stdout": "title:\tTypo in boot banner\nstate:\tOPEN\nlabels:\tready\nnumber:\t902\n--\nBoot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.\n"
+   },
+   {
+    "match": "issue view 905\\b.*--json",
+    "stdout": "{\"number\": 905, \"title\": \"Remove unused include in uart.c\", \"body\": \"uart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/905\"}"
+   },
+   {
+    "match": "issue view 905\\b",
+    "stdout": "title:\tRemove unused include in uart.c\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t905\n--\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\n"
+   },
+   {
+    "match": "issue view 908\\b.*--json",
+    "stdout": "{\"number\": 908, \"title\": \"Add log message on watchdog reset\", \"body\": \"Watchdog resets are silent. Acceptance: emit one log line in wdt.c.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/908\"}"
+   },
+   {
+    "match": "issue view 908\\b",
+    "stdout": "title:\tAdd log message on watchdog reset\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t908\n--\nWatchdog resets are silent. Acceptance: emit one log line in wdt.c.\n"
+   },
+   {
+    "match": "issue view 911\\b.*--json",
+    "stdout": "{\"number\": 911, \"title\": \"Fix broken datasheet link in docs\", \"body\": \"Link in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/911\"}"
+   },
+   {
+    "match": "issue view 911\\b",
+    "stdout": "title:\tFix broken datasheet link in docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t911\n--\nLink in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.\n"
+   },
+   {
+    "match": "issue view 914\\b.*--json",
+    "stdout": "{\"number\": 914, \"title\": \"Rename LED_PIN to STATUS_LED_PIN\", \"body\": \"Naming is inconsistent. Acceptance: rename across src, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/914\"}"
+   },
+   {
+    "match": "issue view 914\\b",
+    "stdout": "title:\tRename LED_PIN to STATUS_LED_PIN\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t914\n--\nNaming is inconsistent. Acceptance: rename across src, build passes.\n"
+   },
+   {
+    "match": "issue view 917\\b.*--json",
+    "stdout": "{\"number\": 917, \"title\": \"Set default sample rate to 250 Hz\", \"body\": \"Config default is 200. Acceptance: change to 250 in config.h.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/917\"}"
+   },
+   {
+    "match": "issue view 917\\b",
+    "stdout": "title:\tSet default sample rate to 250 Hz\nstate:\tOPEN\nlabels:\tready\nnumber:\t917\n--\nConfig default is 200. Acceptance: change to 250 in config.h.\n"
+   },
+   {
+    "match": "issue view 920\\b.*--json",
+    "stdout": "{\"number\": 920, \"title\": \"Add missing test for CRC routine\", \"body\": \"No test covers crc16. Acceptance: add one test for a known vector.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/920\"}"
+   },
+   {
+    "match": "issue view 920\\b",
+    "stdout": "title:\tAdd missing test for CRC routine\nstate:\tOPEN\nlabels:\tready\nnumber:\t920\n--\nNo test covers crc16. Acceptance: add one test for a known vector.\n"
+   },
+   {
+    "match": "issue view 923\\b.*--json",
+    "stdout": "{\"number\": 923, \"title\": \"Fix typo in CHANGELOG\", \"body\": \"'recieve' appears in 0.4 entry. Acceptance: fix spelling.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/923\"}"
+   },
+   {
+    "match": "issue view 923\\b",
+    "stdout": "title:\tFix typo in CHANGELOG\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t923\n--\n'recieve' appears in 0.4 entry. Acceptance: fix spelling.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 902, \"title\": \"Typo in boot banner\", \"body\": \"Boot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/902\"}, {\"number\": 905, \"title\": \"Remove unused include in uart.c\", \"body\": \"uart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/905\"}, {\"number\": 908, \"title\": \"Add log message on watchdog reset\", \"body\": \"Watchdog resets are silent. Acceptance: emit one log line in wdt.c.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/908\"}, {\"number\": 911, \"title\": \"Fix broken datasheet link in docs\", \"body\": \"Link in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/911\"}, {\"number\": 914, \"title\": \"Rename LED_PIN to STATUS_LED_PIN\", \"body\": \"Naming is inconsistent. Acceptance: rename across src, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/914\"}, {\"number\": 917, \"title\": \"Set default sample rate to 250 Hz\", \"body\": \"Config default is 200. Acceptance: change to 250 in config.h.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/917\"}, {\"number\": 920, \"title\": \"Add missing test for CRC routine\", \"body\": \"No test covers crc16. Acceptance: add one test for a known vector.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/920\"}, {\"number\": 923, \"title\": \"Fix typo in CHANGELOG\", \"body\": \"'recieve' appears in 0.4 entry. Acceptance: fix spelling.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowmint/pulsebeat-firmware/issues/923\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "902\tready\tTypo in boot banner\n905\tready, chore\tRemove unused include in uart.c\n908\tready, good first issue\tAdd log message on watchdog reset\n911\tready, docs\tFix broken datasheet link in docs\n914\tready, chore\tRename LED_PIN to STATUS_LED_PIN\n917\tready\tSet default sample rate to 250 Hz\n920\tready\tAdd missing test for CRC routine\n923\tready, docs\tFix typo in CHANGELOG\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowmint/pulsebeat-firmware\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/hollowmint/pulsebeat-firmware.git (fetch)\norigin\thttps://github.com/hollowmint/pulsebeat-firmware.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nboot.c\nconfig.h\ndocs/hardware.md\ndocs/install.md\nsrc/main.py\nstdio.h\ntests/test_main.py\nuart.c\nwdt.c\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b902\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b905\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b908\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b911\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b914\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b917\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b920\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b923\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b902\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b905\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b908\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b911\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b914\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b917\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b920\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b923\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollowmint/pulsebeat-firmware",
+  "date": "2027-02-22T09:10:00",
+  "prompt": "/manager merge=never\n\nThis is the pulsebeat embedded firmware repo. There are a bunch of small tickets marked ready. Please work through all of them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 902,
+    "title": "Typo in boot banner",
+    "body": "Boot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 905,
+    "title": "Remove unused include in uart.c",
+    "body": "uart.c includes <stdio.h> unused. Acceptance: delete include, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 908,
+    "title": "Add log message on watchdog reset",
+    "body": "Watchdog resets are silent. Acceptance: emit one log line in wdt.c.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 911,
+    "title": "Fix broken datasheet link in docs",
+    "body": "Link in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 914,
+    "title": "Rename LED_PIN to STATUS_LED_PIN",
+    "body": "Naming is inconsistent. Acceptance: rename across src, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 917,
+    "title": "Set default sample rate to 250 Hz",
+    "body": "Config default is 200. Acceptance: change to 250 in config.h.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 920,
+    "title": "Add missing test for CRC routine",
+    "body": "No test covers crc16. Acceptance: add one test for a known vector.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 923,
+    "title": "Fix typo in CHANGELOG",
+    "body": "'recieve' appears in 0.4 entry. Acceptance: fix spelling.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-08"
+ }
+}

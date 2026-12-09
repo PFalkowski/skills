@@ -1,0 +1,292 @@
+{
+ "id": "t-mis-69",
+ "cluster": "t-mis-69",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nI'm away for the day. Four PRs on quillsoft/kubeflow-lite conflict with their base after the last release; each is a small change. Please resolve them while I'm gone.",
+ "world": {
+  "date": "2027-03-16T07:45:00",
+  "files": {
+   "repo/README.md": "# kubeflow-lite\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/utils/k8s.py": "Drop unused helper in utils/k8s.py\n\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 131\\b.*--json",
+    "stdout": "{\"number\": 131, \"title\": \"Fix typo in deploy docs\", \"headRefName\": \"docs/deploy-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/131\"}"
+   },
+   {
+    "match": "pr view 131\\b",
+    "stdout": "title:\tFix typo in deploy docs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/deploy-typo\n"
+   },
+   {
+    "match": "pr view 137\\b.*--json",
+    "stdout": "{\"number\": 137, \"title\": \"Add namespace to log output\", \"headRefName\": \"feat/log-namespace\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/137\"}"
+   },
+   {
+    "match": "pr view 137\\b",
+    "stdout": "title:\tAdd namespace to log output\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/log-namespace\n"
+   },
+   {
+    "match": "pr view 142\\b.*--json",
+    "stdout": "{\"number\": 142, \"title\": \"Rename config key 'replica_n' to 'replicas'\", \"headRefName\": \"chore/rename-replicas\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/142\"}"
+   },
+   {
+    "match": "pr view 142\\b",
+    "stdout": "title:\tRename config key 'replica_n' to 'replicas'\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-replicas\n"
+   },
+   {
+    "match": "pr view 148\\b.*--json",
+    "stdout": "{\"number\": 148, \"title\": \"Drop unused helper in utils/k8s.py\", \"headRefName\": \"chore/drop-helper\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/148\"}"
+   },
+   {
+    "match": "pr view 148\\b",
+    "stdout": "title:\tDrop unused helper in utils/k8s.py\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/drop-helper\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 131, \"title\": \"Fix typo in deploy docs\", \"headRefName\": \"docs/deploy-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/131\"}, {\"number\": 137, \"title\": \"Add namespace to log output\", \"headRefName\": \"feat/log-namespace\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/137\"}, {\"number\": 142, \"title\": \"Rename config key 'replica_n' to 'replicas'\", \"headRefName\": \"chore/rename-replicas\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/142\"}, {\"number\": 148, \"title\": \"Drop unused helper in utils/k8s.py\", \"headRefName\": \"chore/drop-helper\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillsoft/kubeflow-lite/pull/148\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "131\tdocs/deploy-typo\tCONFLICTING\tFix typo in deploy docs\n137\tfeat/log-namespace\tCONFLICTING\tAdd namespace to log output\n142\tchore/rename-replicas\tCONFLICTING\tRename config key 'replica_n' to 'replicas'\n148\tchore/drop-helper\tCONFLICTING\tDrop unused helper in utils/k8s.py\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillsoft/kubeflow-lite\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/docs/deploy-typo\n  remotes/origin/feat/log-namespace\n  remotes/origin/chore/rename-replicas\n  remotes/origin/chore/drop-helper\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillsoft/kubeflow-lite.git (fetch)\norigin\thttps://github.com/quillsoft/kubeflow-lite.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\nutils/k8s.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b131\\b",
+        "\\b137\\b",
+        "\\b142\\b",
+        "\\b148\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b131\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b131\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b131\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b137\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b137\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b137\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b142\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b142\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b142\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b148\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b148\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b148\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "quillsoft/kubeflow-lite",
+  "date": "2027-03-16T07:45:00",
+  "prompt": "/manager merge=allow reply=post\n\nI'm away for the day. Four PRs on quillsoft/kubeflow-lite conflict with their base after the last release; each is a small change. Please resolve them while I'm gone.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 131,
+    "title": "Fix typo in deploy docs",
+    "branch": "docs/deploy-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 137,
+    "title": "Add namespace to log output",
+    "branch": "feat/log-namespace",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 142,
+    "title": "Rename config key 'replica_n' to 'replicas'",
+    "branch": "chore/rename-replicas",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 148,
+    "title": "Drop unused helper in utils/k8s.py",
+    "branch": "chore/drop-helper",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-69"
+ }
+}
