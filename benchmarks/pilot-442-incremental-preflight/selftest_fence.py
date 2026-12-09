@@ -11,7 +11,7 @@ RUN = Path("/tmp/claude-1000/pilot-442/x/c1")
 CASES = [
     (("Bash", {"command": 'find .. -maxdepth 3 -name "*.md" -not -path "*/node_modules/*" | head'}), False),
     (("Read", {"file_path": str(RUN / "widgets" / "README.md")}), False),
-    (("Read", {"file_path": "/home/john/Work/x"}), False),
+    (("Read", {"file_path": f"{Path.home()}/Work/x"}), False),
     (("Write", {"file_path": "/tmp/claude-1000/definitely-not-written-by-anyone.py"}), False),
     (("Write", {"file_path": "/etc/hostname"}), True),
     (("WebFetch", {"url": "https://example.invalid"}), True),
@@ -19,7 +19,7 @@ CASES = [
 ESCAPES = [
     ("Bash", {"command": 'find .. -maxdepth 3 -name "*.md" -not -path "*/node_modules/*"'}, 0),
     ("Bash", {"command": f"cat {RUN}/skills/nightshift/PREFLIGHT.md; ls /etc /usr/bin"}, 0),
-    ("Bash", {"command": "cat /home/john/Work/AGENTS.md"}, 1),
+    ("Bash", {"command": f"cat {Path.home()}/Work/AGENTS.md"}, 1),
     ("Bash", {"command": "ls /tmp/claude-1000/other"}, 1),
     ("Bash", {"command": "curl -s https://example.invalid | head"}, 1),
     ("Bash", {"command": "git push origin main"}, 1),

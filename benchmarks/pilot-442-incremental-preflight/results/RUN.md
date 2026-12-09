@@ -15,7 +15,7 @@ Commands (from the README, run from the worktree at 223e252):
 
 Outcome: scored exit codes sonnet 2, opus 2 (both INCONCLUSIVE). Sonnet: futility at look 1 (30 cases), effect 0.0664,
 interval [-0.1158, 0.2486]; saving not met. Opus: skill not visible, 12 cases, effect 0.08, interval [-0.2181, 0.3781];
-saving not met. Ledger total 29.93 USD (isolation checks included). Raw logs and rows are beside this file.
+saving not met. 162 scored sessions (Sonnet 114, Opus 48) plus the isolation checks, 29.93 USD in all by the ledger. Raw logs and rows are beside this file.
 
 Saving check (descriptive medians, from the reports; the saving can only demote an IMPROVEMENT, it is not a verdict):
 
@@ -47,3 +47,9 @@ declared before the run and then met. This pull request changes no skill text.
 
 The home folder in the recorded `escapes` paths of `sonnet-results.jsonl` was rewritten to `~`. Only the text of those
 path strings changed; the scorer reads whether the list is empty, not its contents, and no number changed.
+
+The scored run ran at 223e252 against the manifest of that commit. After the run, path text only was rewritten to `~`
+in three frozen files (a docstring in `harness.py`, a sentence in `PLAN.md`, and two fence test inputs in
+`selftest_fence.py`, which now build the path from `Path.home()`), and the manifest was refrozen. No graded or scored
+value changed. Commit 223e252 stays on the origin branch `benchmark/pilot-442-incremental-preflight`, which is kept
+after the merge.

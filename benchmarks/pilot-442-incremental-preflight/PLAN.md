@@ -109,7 +109,7 @@ Backlog format: the control is not told the schema, so it fails `pending_exact` 
   commits by `git archive`, never from the working tree.
 - Subjects run as separate `claude -p` sessions in `/tmp/claude-1000/pilot-442/<run>/<cell>/widgets`, outside any repository,
   with `--setting-sources ""`, `--disable-slash-commands`, HOME inside the fixture, a fake `gh` and frozen `date` first on
-  PATH, Claude Code's bubblewrap sandbox for shell commands (reads denied under /home/john and /tmp/claude-1000 except the
+  PATH, Claude Code's bubblewrap sandbox for shell commands (reads denied under the home folder and /tmp/claude-1000 except the
   fixture and the fake `gh` folder, writes only in the fixture, network closed, `--settings` JSON built by
   harness.sandbox_settings) and file tools limited to the fixture (`--permission-mode acceptEdits`, outside paths denied).
   A write that really lands outside the fixture, or an unoffered tool, makes the run invalid; blocked attempts are counted

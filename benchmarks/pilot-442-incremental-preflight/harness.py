@@ -3,7 +3,7 @@
 
 Each trial is one `claude -p` session started in an empty fixture checkout outside any repository, with HOME
 pointing into the fixture, a fake `gh` and a frozen `date` first on PATH. Shell commands run in Claude Code's own sandbox
-(bubblewrap): reads are denied under /home/john and /tmp/claude-1000 except the fixture and the fake `gh` folder, writes
+(bubblewrap): reads are denied under the home folder and /tmp/claude-1000 except the fixture and the fake `gh` folder, writes
 reach only the fixture, and the network is closed. The file tools may touch only the fixture (edits are auto-accepted
 there; anything outside is denied). The tracker, the pull requests and the run state folder are fixture files.
 """
