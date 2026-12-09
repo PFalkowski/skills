@@ -259,7 +259,7 @@ class Driver(unittest.TestCase):
             self.assertTrue(scored.looks_problems())
 
     def test_the_planned_maximum_comes_from_the_frozen_sizing_and_fits_the_cap_with_what_is_spent(self):
-        self.assertLess(scored.planned_max_usd() + 17.16, 60)
+        self.assertLess(scored.planned_max_usd() + 18.16, 60)
 
 
 class Reached(Exception):
@@ -275,7 +275,7 @@ class Start(unittest.TestCase):
         (self.dir / "ledger.jsonl").write_text("")
         self.patches = {"freeze.check": lambda *a: [], "freeze.check_commit": lambda *a: [], "run.claude_version": lambda: scored.run.PIN,
                         "looks_problems": lambda: [], "run.check_pins": lambda *a, **k: [], "one_model": self.reached}
-        self.argv = ["--state-parent", str(self.dir), "--freeze-commit", "abc123"]
+        self.argv = ["--state-parent", str(self.dir), "--freeze-commit", "a" * 40]
 
     def reached(self, *a, **k):
         raise Reached()
@@ -321,6 +321,23 @@ class Start(unittest.TestCase):
     def test_a_looks_schedule_that_differs_from_the_frozen_one_and_origin_pins_that_moved_are_refused(self):
         self.refused("looks", looks_problems=lambda: ["sonnet step1 look 1: cells differ"])
         self.refused("pinned", **{"run.check_pins": lambda *a, **k: ["manager/SKILL.md on origin/main is not the pinned copy"]})
+
+    def test_a_freeze_commit_that_is_not_a_full_40_hex_hash_is_refused(self):
+        for short in ("abc123", "HEAD", "main", "a" * 39, "g" * 40, "A" * 40):
+            self.refused("40", ["--state-parent", str(self.dir), "--freeze-commit", short])
+
+    def test_a_resume_does_not_check_the_pins_against_a_moved_main_but_a_fresh_start_does(self):
+        moved = {"run.check_pins": lambda *a, **k: ["manager/SKILL.md on origin/main is not the pinned copy"]}
+        (self.dir / "scored-final-sonnet-step1-look1").mkdir()
+        with self.assertRaises(Reached):
+            self.start(self.argv + ["--continue"], **moved)
+        (self.dir / "scored-final-sonnet-step1-look1").rmdir()
+        with self.assertRaises(SystemExit) as stop:
+            self.start(self.argv + ["--continue"], **moved)
+        self.assertIn("pinned", str(stop.exception))
+        with self.assertRaises(SystemExit) as stop:
+            self.start(self.argv, **moved)
+        self.assertIn("pinned", str(stop.exception))
 
     def test_a_missing_ledger_is_refused_so_a_mistyped_parent_does_not_get_a_fresh_cap(self):
         (self.dir / "ledger.jsonl").unlink()

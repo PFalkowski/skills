@@ -134,7 +134,7 @@ The Opus group is 30 of the 45 missing cases, a seeded subset (seed 20261216) re
 
 One ledger (`ledger.jsonl` beside the state folders, `spend.py`) charges every session of the experiment, authoring included, with a 60 USD cap; each session is reserved at its own
 budget before it starts and settled at the cost it reports. The share for authoring, isolation and pilot is at most 12 USD; the runs here were started with `--cap-usd 12`.
-On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger was 11.17 USD of the 60 USD cap then, and is 17.16 USD now, after the incident described in the next section was charged to it.
+On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger was 11.17 USD of the 60 USD cap then, and is 18.16 USD now, after the incident described in the next section was charged to it, plus 1.00 USD for the unharnessed session of item 10 below.
 Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tested in `test_limit.py` and `test_spend.py`.
 
 ## Incident before the scored run (2026-12-09)
@@ -159,9 +159,40 @@ Reviewed at a56aba2: 0 blocker, 4 major, 4 minor, 3 nit. A fresh Opus reviewer r
 6. (minor) `scored.py` refuses to start unless `<state parent>/ledger.jsonl` already exists, so a mistyped parent cannot get a fresh 60 USD.
 7. (minor) The S2 key is unchanged; a diagnostic, declared in `plan.md`, reports per arm and model the S2 passes that hold only through the key's final-message alternative (`e2score.final_only_passes`, in the analysis files, not in the verdict).
 8. (minor) Opus runs with 2 jobs, not 4 (`jobs` in the experiment files); `plan.md` states that a cap stop means no verdict for that model and that raising the cap is the owner's decision.
-9. (nit) Status, the arm B wording and the spend figures are corrected: 17.16 USD charged, projected maximum 41.61 USD, or 52.72 USD if B costs twice A.
-10. (nit) `paid_guard.is_paid` also catches a `claude` program anywhere in argv and inside a shell string, and every test now has a bare `claude` on its PATH that resolves to the tripwire. One red run of the new test, before that PATH shim existed, launched a real `claude -p hello` through `env claude`: one tiny session, not charged to the ledger.
+9. (nit) Status, the arm B wording and the spend figures are corrected: 18.16 USD charged after the manager's 1.00 USD charge for item 10, projected maximum 42.61 USD, or 53.72 USD if B costs twice A.
+10. (nit) `paid_guard.is_paid` also catches a `claude` program anywhere in argv and inside a shell string, and every test now has a bare `claude` on its PATH that resolves to the tripwire. One red run of the new test, before that PATH shim existed, launched a real `claude -p hello` through `env claude`: one tiny session, charged to the ledger afterwards by the manager, at 1.00 USD.
 11. (nit) `run.check_pins` (origin/main against the arm A pins) is part of the start procedure, and the cells of every look of both models are frozen in `looks.json`, which `scored.py` compares against.
+
+## Changes after the delta review (2026-12-09)
+
+A fresh delta re-review at 18f3bae found 0 blockers, 1 major and 2 minor; the manager approved all three fixes.
+
+1. (major) `scored.py` runs `run.check_pins` only on a fresh start. A `--continue` resume of a paused or killed run skips it, because a resumed run keeps arm A from the immutable pinned commit and a moved main (or an offline fetch) must not stop it.
+2. (minor) `--freeze-commit` must be a full 40-hex hash. The hash of the final freeze commit and the exact run command are in the next section.
+3. (minor) Spend figures: the ledger reads 18.16 USD (the manager charged 1.00 USD for the unharnessed session). Expected 36.15 USD and maximum 42.61 USD if B costs what A costs; 44.30 and 53.72 USD if B costs twice A.
+
+## Running the scored experiment
+
+Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): FREEZE_HASH_HERE
+
+From `benchmarks/e2-sweep-fallback/` of this checkout, in this order:
+
+```bash
+S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
+FREEZE=FREEZE_HASH_HERE
+python3 freeze.py check
+nohup python3 scored.py --state-parent $S --freeze-commit $FREEZE --suffix final > $S/scored-final.log 2>&1 &
+```
+
+Wait with short polls, each under the tool timeout, never in one call for hours: `tail -n 5 $S/scored-final.log`, until a line starts with `done:`, `STOP`, `sonnet: exit`, `opus: exit` or `INVALID`.
+Each look prints one verdict line and writes `$S/scored-final-<model>-<group>-look<N>-analysis.json`; the end state is in `$S/scored-final-final.json`.
+After exit 5 (usage limit) or a killed process, once the limit has reset, resume the same state folders (no fresh pin check):
+
+```bash
+nohup python3 scored.py --state-parent $S --freeze-commit $FREEZE --suffix final --continue >> $S/scored-final.log 2>&1 &
+```
+
+An exit 3 (invalid session) or 4 (cap or lock) means no verdict for that model; a rerun is the owner's decision (`--owner-authorised`, see `plan.md`).
 
 ## Pilot on the dev cases
 
@@ -282,7 +313,7 @@ Opus an S2-only group of 30 clusters, one session per cluster and arm, a control
 | USD, expected / maximum, B costs twice A | 16.40 / 21.47 | 9.74 / 14.09 |
 
 The approved plan was chosen at a joint 0.83 on Sonnet and 0.995 on Opus; the final numbers (0.809 and 0.996) are in line, above the 0.75 and 0.95 that would have stopped the draw.
-Total against the 60 USD cap with 17.16 USD already charged (11.17 USD before the incident below, plus 5.99 USD for it): expected 35.15 USD, maximum 41.61 USD; with B at twice A, expected 43.30 and maximum 52.72 USD. `plan.md` carries the same figures. After the pre-run review the sizing was run again with the floor test in the scorer and the same seeds and simulations (Opus with `"floor": false` in its input): the Sonnet joint chance stays 0.809, P(step 1 IMPROVEMENT) 0.933, the false rates 0.000 and 0.021, and Opus 0.996; only the expected USD moved by a cent. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
+Total against the 60 USD cap with 18.16 USD already charged (11.17 USD before the incident below, plus 5.99 USD for it, plus 1.00 USD for the unharnessed session of the review section): expected 36.15 USD, maximum 42.61 USD; with B at twice A, expected 44.30 and maximum 53.72 USD. `plan.md` carries the same figures. After the pre-run review the sizing was run again with the floor test in the scorer and the same seeds and simulations (Opus with `"floor": false` in its input): the Sonnet joint chance stays 0.809, P(step 1 IMPROVEMENT) 0.933, the false rates 0.000 and 0.021, and Opus 0.996; only the expected USD moved by a cent. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
 working fallback moves S2 by the declared effect; the Opus rates rest on six cases and one trial.
 
 ## The freeze

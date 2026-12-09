@@ -8,7 +8,7 @@ before. Each group runs look by look (0.4, 0.7, 1.0 of its cases, e2score.py cel
 and the group stops when its claim is decided. Step 2 (the other three strata, and so the whole-mix gate) runs only if step 1 is IMPROVEMENT. Opus runs
 only if Sonnet's part of the frozen rule passed (otherwise no PR can follow and its sessions would be spent for nothing).
 Before the first session it checks the frozen files, that frozen.json is the one in the freeze commit named by --freeze-commit, the build pin, that arm B's paragraph
-is the frozen one (ARM_B_SHA256), that the cells of every look are those of looks.json, that the arm A pins still equal origin/main, and that <parent>/ledger.jsonl
+is the frozen one (ARM_B_SHA256), that the cells of every look are those of looks.json, that the arm A pins still equal origin/main (a fresh start only: a resumed run keeps arm A from the pinned commit), and that <parent>/ledger.jsonl
 already exists (a mistyped parent would otherwise start a fresh cap); run.py checks the frozen files again before every session.
 
 Exit codes: 0 finished (read <parent>/scored-<suffix>-final.json), 3 INVALID (a session failed, was empty, or ran on another build or model than the pin, as METHOD.md
@@ -19,6 +19,7 @@ folders, keeping every row and the ledger.
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -114,6 +115,8 @@ def main(argv=None):
     p.add_argument("--backoff-seconds", type=float, default=60)
     options = p.parse_args(argv)
     parent = options.state_parent.expanduser().resolve()
+    if not re.fullmatch(r"[0-9a-f]{40}", options.freeze_commit):
+        sys.exit("--freeze-commit must be the full 40-hex hash of the freeze commit")
     if (options.suffix != "final" or options.cap_usd > spend.CAP_USD) and not options.owner_authorised:
         sys.exit("another suffix or a cap above the plan's is a rerun that only the owner may authorise: it needs --owner-authorised")
     problems = freeze.check()
@@ -133,16 +136,17 @@ def main(argv=None):
     problems = looks_problems()
     if problems:
         sys.exit("the looks differ from looks.json: " + "; ".join(problems))
-    problems = run.check_pins(run.ARMS)
-    if problems:
-        sys.exit("the arm A pins differ from origin/main: " + "; ".join(problems))
+    resuming = options.continue_run and any(parent.glob(f"scored-{options.suffix}-sonnet-step1-look1"))
+    if not resuming:
+        problems = run.check_pins(run.ARMS)
+        if problems:
+            sys.exit("the arm A pins differ from origin/main: " + "; ".join(problems))
     ledger = parent / "ledger.jsonl"
     if not ledger.exists():
         sys.exit(f"{ledger} does not exist: a mistyped state parent would start a fresh cap; name the folder that holds the ledger of the experiment")
     try:
         with spend.hold(ledger):
             left, need = options.cap_usd - spend.spent(ledger), planned_max_usd()
-            resuming = options.continue_run and any(parent.glob(f"scored-{options.suffix}-sonnet-step1-look1"))
             if left < need and not resuming:
                 print(f"STOP: {left:.2f} USD of the {options.cap_usd} USD cap is left, less than the {need:.2f} USD the run may need. "
                       "No verdict; raising the cap is the owner's decision.", flush=True)

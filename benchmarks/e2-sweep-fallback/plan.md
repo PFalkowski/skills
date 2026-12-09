@@ -62,8 +62,8 @@ Parallel sessions (`jobs` in the experiment files): Sonnet 6, Opus 2.
 - Build: Claude Code 2.1.340, the private copy named in `arms.json`; checked before every session and on its init event.
 - Order: Sonnet step 1 look by look; step 2 only if step 1 is IMPROVEMENT; Opus only if Sonnet's part of the rule passed (a failed Sonnet part blocks the PR, so
   Opus sessions would be spent for nothing). Within a group the looks run in order and stop when the claim is decided.
-- Cap: 60 USD for the whole experiment, the ledger (`ledger.jsonl`) included: 17.16 USD is charged before the scored run (11.17 USD for the pilots, isolation checks and authoring, plus 5.99 USD for
-  a test incident described in the README). Every session is reserved at its budget
+- Cap: 60 USD for the whole experiment, the ledger (`ledger.jsonl`) included: 18.16 USD is charged before the scored run (11.17 USD for the pilots, isolation checks and authoring, 5.99 USD for
+  a test incident and 1.00 USD for one unharnessed `claude -p hello` of a red test run, both described in the README). Every session is reserved at its budget
   before it starts and settled at the cost it reports; the run stops, exit 4, before a session that could pass the cap, and `scored.py` does not start unless the
   cap leaves the maximum the frozen sizing allows (with B at twice A's cost per session).
 
@@ -81,7 +81,7 @@ Parallel sessions (`jobs` in the experiment files): Sonnet 6, Opus 2.
 | USD, expected / maximum, B costs what A costs | 11.50 / 15.06 | 6.49 / 9.39 |
 | USD, expected / maximum, B costs twice A | 16.40 / 21.47 | 9.74 / 14.09 |
 
-With 17.16 USD already charged the projected maximum is 17.16 + 15.06 + 9.39 = 41.61 USD (52.72 USD with B at twice A), under the 60 USD cap.
+With 18.16 USD already charged the projected maximum is 18.16 + 15.06 + 9.39 = 42.61 USD (53.72 USD with B at twice A), under the 60 USD cap; expected 36.15 USD (44.30 USD with B at twice A).
 Rates are the pilot's (1.00 entered as 0.97, 0.00 as 0.03), intraclass correlation 0.3; Opus rates rest on 6 missing cases and one trial. The expected Opus effect
 (+0.60) and the Opus rate for A (0.03) rest on the earlier description of the pilot (A stops in S2); the corrected description (departure 2) was not used to size again.
 Re-run after the pre-run review with the floor test in the scorer and the same seeds and simulations: the Sonnet joint chance is 0.809 as before, and the Opus one 0.996.
@@ -109,9 +109,9 @@ python3 validate.py --splits test            # 186 cases checked, 0 with faults
 for t in test_e2score test_scored test_harness test_authoring test_limit test_spend test_paid_guard; do python3 $t.py; done
 ```
 
-Arm B (`arm-b-e2.md`) and `looks.json` are frozen with the rest. `FREEZE` is the commit whose message starts `benchmark e2-sweep-fallback: re-freeze after the pre-run review`.
+Arm B (`arm-b-e2.md`) and `looks.json` are frozen with the rest. `FREEZE` is the full 40-hex hash of the last freeze commit (its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`). A frozen file cannot name its own commit, so the hash is recorded in the README and in the manager's record, and `scored.py` refuses anything but a full 40-hex hash.
 Before any session `scored.py` checks that the frozen files are unchanged, that `frozen.json` is byte for byte the one in `FREEZE` (which must be an ancestor of HEAD), that arm B's
-paragraph has the sha256 written in `scored.py`, that the cells of every look are those of `looks.json`, that the arm A pins still equal origin/main (`run.check_pins`), and that
+paragraph has the sha256 written in `scored.py`, that the cells of every look are those of `looks.json`, that, on a fresh start, the arm A pins still equal origin/main (`run.check_pins`; a `--continue` resume skips it, because a resumed run keeps arm A from the immutable pinned commit), and that
 `$S/ledger.jsonl` exists; it refuses to start if any of that fails.
 
 ```bash
