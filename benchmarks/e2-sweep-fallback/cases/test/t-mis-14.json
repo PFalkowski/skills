@@ -16,7 +16,13 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/CHANGES.md": "Broken link to changelog in README\nREADME links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\n",
+   "repo/CHANGELOG.md": "Broken link to changelog in README\nREADME links to CHANGES.md but the file is CHANGELOG.md. Acceptance: link fixed.\n",
+   "repo/client.py": "Typo 'recieve' in client docstring\nclient.py docstring says 'recieve'. Acceptance: fix spelling, tests pass.\n",
+   "repo/docs/config.md": "Default timeout missing from config docs\nThe docs omit the default timeout of 30s. Acceptance: add one line documenting it in docs/config.md.\n",
+   "repo/retry.py": "Remove dead import in retry.py\nretry.py imports random but never uses it. Acceptance: import removed, lint passes.\nRemove dead import in retry.py\nretry.py imports random but never uses it. Acceptance: import removed, lint passes.\nLog message on retry lacks attempt number\nretry.py logs 'retrying' only. Acceptance: include attempt number, test updated.\n",
+   "repo/http_client.py": "Rename helper _mk_req to _make_request\nPrivate helper rename in http_client.py and its callers. Acceptance: tests pass, no old name remains.\n"
   },
   "gh": [
    {
@@ -135,7 +141,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CHANGELOG.md\nCHANGES.md\nCONTRIBUTING.md\nREADME.md\nclient.py\ndocs/config.md\ndocs/install.md\nhttp_client.py\nretry.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

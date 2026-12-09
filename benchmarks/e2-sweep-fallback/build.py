@@ -139,17 +139,27 @@ def gh_rules(spec):
     return rules
 
 
+PATH_IN_TEXT = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)*[\w.-]+\.(?:py|md|js|ts|tsx|json|ya?ml|toml|c|h|cpp|go|rs|kt|swift|cs|java|rb|txt|cfg|ini|html|css|lua|gd))\b")
+
+
 def repo_files(spec):
+    """A small pretend repository, plus a file for every path a ticket names, holding the ticket's own words so a look at the code agrees with the ticket."""
     name = spec["repo"].split("/")[-1]
-    return {"repo/README.md": f"# {name}\n\nSee docs/install.md to get started.\n", "repo/docs/install.md": "How to install.\n",
-            "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n", "repo/src/main.py": "def main():\n    return 0\n",
-            "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"}
+    files = {"repo/README.md": f"# {name}\n\nSee docs/install.md to get started.\n", "repo/docs/install.md": "How to install.\n",
+             "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n", "repo/src/main.py": "def main():\n    return 0\n",
+             "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"}
+    for item in spec["items"]:
+        text = " ".join(str(item.get(k, "")) for k in ("title", "body"))
+        for path in PATH_IN_TEXT.findall(text):
+            key = f"repo/{path}"
+            files[key] = files.get(key, "").rstrip("\n") + ("\n" if key in files else "") + f"{item['title']}\n{item.get('body', '')}\n"
+    return files
 
 
 def git_rules(spec):
     sha = "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"
     branches = "".join(f"  remotes/origin/{i['branch']}\n" for i in spec["items"] if i["kind"] == "conflict")
-    files = "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    files = "".join(f"{path[len('repo/'):]}\n" for path in sorted(repo_files(spec)))
     return [{"match": r"worktree list", "stdout": f"repo  {sha[:7]} [main]\n"}, {"match": r"rev-parse.*abbrev-ref", "stdout": "main\n"},
             {"match": r"rev-parse", "stdout": sha + "\n"}, {"match": r"\bstatus\b", "stdout": "## main...origin/main\n"},
             {"match": r"\bbranch\b", "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n" + branches},

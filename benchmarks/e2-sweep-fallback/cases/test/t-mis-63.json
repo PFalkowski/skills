@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/cli.py": "Typo 'filenmae' in --help output\nUsage text says 'filenmae'. Acceptance: one-word fix in src/cli.py, tests pass.\nRename internal function parse_args2\nRename parse_args2 to parse_global_args in src/cli.py and callers. Acceptance: no behaviour change, tests pass.\n",
+   "repo/docs/manpage.md": "Broken link to man page in README\nThe man page link points to /docs/man.md which moved to docs/manpage.md. Acceptance: link updated.\n",
+   "repo/config/defaults.toml": "Default timeout in config should be 30\nconfig/defaults.toml has timeout = 3. Acceptance: value changed to 30, tests pass.\n",
+   "repo/src/fs.py": "Remove dead import of shutil\nsrc/fs.py imports shutil but does not use it. Acceptance: import removed, lint passes.\n"
   },
   "gh": [
    {
@@ -119,7 +123,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig/defaults.toml\ndocs/install.md\ndocs/manpage.md\nsrc/cli.py\nsrc/fs.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

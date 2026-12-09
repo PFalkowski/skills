@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/modules/network/README.md": "Typo in module README: 'subnnet'\nThe README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.\n",
+   "repo/deploy/render.py": "Remove unused import in deploy/render.py\ndeploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\nRemove unused import in deploy/render.py\ndeploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\n",
+   "repo/deploy/rollback.py": "Add log line when rollback starts\ndeploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.\n"
   },
   "gh": [
    {
@@ -103,7 +106,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndeploy/render.py\ndeploy/rollback.py\ndocs/install.md\nmodules/network/README.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

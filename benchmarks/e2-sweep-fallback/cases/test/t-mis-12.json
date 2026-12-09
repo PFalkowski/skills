@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/ui/pause_menu.lua": "Typo in pause menu: 'Resume Gmae'\nThe pause menu label reads 'Resume Gmae'. Acceptance: fix the string in ui/pause_menu.lua, tests pass.\n",
+   "repo/save.lua": "Log message missing level name on save failure\nsave.lua logs 'save failed' without the slot name. Acceptance: include the slot name in the message, one test added.\n"
   },
   "gh": [
    {
@@ -111,7 +113,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsave.lua\nsrc/main.py\ntests/test_main.py\nui/pause_menu.lua\n"
    }
   ],
   "sweep_registration": "absent"

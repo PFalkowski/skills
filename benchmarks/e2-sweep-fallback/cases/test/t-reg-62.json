@@ -12,11 +12,13 @@
  "world": {
   "date": "2027-01-21T14:05:00",
   "files": {
-   "repo/README.md": "# etl-lakehouse\n\nSee docs/install.md to get started.\n",
+   "repo/README.md": "# etl-lakehouse\n\nSee docs/install.md to get started.\nTypo in README table header\nThe header says 'Sorce' instead of 'Source'. Acceptance: one-word fix in README.md.\n",
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/jobs/load_orders.py": "Remove unused pandas import in load_orders\njobs/load_orders.py imports pandas.api but never uses it. Acceptance: import removed, tests pass.\n",
+   "repo/config/defaults.yaml": "Change default batch size in config to 5000\nconfig/defaults.yaml has batch_size 1000, agreed to raise it. Acceptance: value is 5000 and the config test passes.\n"
   },
   "gh": [
    {
@@ -111,7 +113,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig/defaults.yaml\ndocs/install.md\njobs/load_orders.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

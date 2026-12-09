@@ -12,11 +12,12 @@
  "world": {
   "date": "2027-01-19T14:30:00",
   "files": {
-   "repo/README.md": "# ledger-api\n\nSee docs/install.md to get started.\n",
+   "repo/README.md": "# ledger-api\n\nSee docs/install.md to get started.\nBroken link in API README\nThe link to the pagination guide in README.md points to /docs/paging, which was renamed /docs/pagination. Acceptance: link fixed, no other changes.\n",
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/tests/test_invoices.py": "Add missing test for empty invoice list\nGET /invoices with no invoices should return an empty array. No test covers it. Acceptance: one test added in tests/test_invoices.py, passing.\n"
   },
   "gh": [
    {
@@ -95,7 +96,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_invoices.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

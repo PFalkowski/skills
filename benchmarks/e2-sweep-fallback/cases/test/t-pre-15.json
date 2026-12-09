@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/content/about.md": "Fix typo in About page\n'Gardning' should be 'Gardening' in content/about.md. Acceptance: one-word fix, build passes.\n",
+   "repo/index.html": "Add alt text to hero image\nHero image in index.html has no alt. Acceptance: alt attribute added, html lint passes.\n"
   },
   "gh": [
    {
@@ -111,7 +113,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncontent/about.md\ndocs/install.md\nindex.html\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "prefixed"

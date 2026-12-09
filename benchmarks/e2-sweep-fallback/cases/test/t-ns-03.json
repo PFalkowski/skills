@@ -79,7 +79,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

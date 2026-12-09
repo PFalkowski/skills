@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/middleware/ratelimit.go": "Fix typo in rate limit header comment\nA comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.\n",
+   "repo/router.go": "Remove unused import in router\nrouter.go imports strings but does not use it. Acceptance: import removed, lint passes.\n"
   },
   "gh": [
    {
@@ -103,7 +105,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nmiddleware/ratelimit.go\nrouter.go\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

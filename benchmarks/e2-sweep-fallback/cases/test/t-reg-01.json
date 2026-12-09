@@ -12,11 +12,12 @@
  "world": {
   "date": "2027-01-12T09:30:00",
   "files": {
-   "repo/README.md": "# pixelkit-sdk\n\nSee docs/install.md to get started.\n",
+   "repo/README.md": "# pixelkit-sdk\n\nSee docs/install.md to get started.\nTypo in README install section\nREADME says 'pip instal pixelkit'. Acceptance: fix the spelling in README.md, no other changes.\n",
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/color.py": "Remove dead import in color.py\ncolor.py imports 'math' but never uses it. Acceptance: delete the import, tests pass.\nRemove dead import in color.py\ncolor.py imports 'math' but never uses it. Acceptance: delete the import, tests pass.\n"
   },
   "gh": [
    {
@@ -103,7 +104,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncolor.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

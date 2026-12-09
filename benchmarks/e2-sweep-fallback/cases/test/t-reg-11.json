@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cmd/rollout.go": "Typo in rollout help text\nThe help text for `rollout --dry-run` says 'simulaet'. Acceptance: one-word fix in cmd/rollout.go, tests pass.\n",
+   "repo/pkg/values/loader.go": "Remove unused import in values loader\npkg/values/loader.go imports `os/exec` but never uses it. Acceptance: import removed, build and lint pass.\n",
+   "repo/pkg/render/render.go": "Rename variable `tmpl2` in renderer\n`tmpl2` in pkg/render/render.go is unclear. Rename to `chartTemplate`. Acceptance: rename only, tests pass.\n",
+   "repo/pkg/release/upgrade.go": "Log message missing release name\nThe 'upgrade started' log line in pkg/release/upgrade.go omits the release name. Acceptance: line includes the release name, one existing test updated and passing.\n"
   },
   "gh": [
    {
@@ -103,7 +107,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncmd/rollout.go\ndocs/install.md\npkg/release/upgrade.go\npkg/render/render.go\npkg/values/loader.go\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

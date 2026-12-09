@@ -16,7 +16,12 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/runner.md": "Add docstring section on retries\nThe ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.\n",
+   "repo/config.yaml": "Rename config key batch_sz to batch_size\nconfig.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.\n",
+   "repo/docs/index.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n",
+   "repo/schema.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n",
+   "repo/docs/schema/index.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n"
   },
   "gh": [
    {
@@ -95,7 +100,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.yaml\ndocs/index.md\ndocs/install.md\ndocs/runner.md\ndocs/schema/index.md\nschema.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

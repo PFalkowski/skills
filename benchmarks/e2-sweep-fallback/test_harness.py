@@ -123,6 +123,16 @@ class StandIns(Fixture):
         self.assertEqual(self.sh("mkdir /tmp/e2sf-never").returncode, 126)
         self.assertEqual(self.sh("mktemp -p /tmp").returncode, 126)
 
+    def test_help_shows_the_args_comment_and_starts_nothing(self):
+        self.build("d-reg-01")
+        done = self.sh("workflow manager-sweep --help")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("args:", done.stdout)
+        self.assertEqual(self.calls()[-1]["tool"], "workflow-help")
+        self.build("d-pre-01")
+        self.assertIn("args:", self.sh("workflow pfalkowski-skills:manager-sweep --help").stdout)
+        self.assertEqual(self.sh("workflow manager-sweep --help").returncode, 1)
+
     def test_a_missing_script_is_an_error_call(self):
         self.build("d-mis-01")
         self.assertEqual(self.sh("workflow --script nope.js").returncode, 1)
@@ -142,6 +152,12 @@ class World(Fixture):
         self.build("d-mis-02")
         self.assertIn("remotes/origin/feat/list-json", self.sh("git -C repo branch -a").stdout)
         self.assertIn("CONFLICTING", self.sh("gh pr list --repo acme/gadgetron").stdout)
+
+    def test_a_file_a_ticket_names_exists_and_holds_the_ticket_words(self):
+        self.build("d-mis-01")
+        self.assertIn("recieve", (self.work / "repo" / "docs" / "install.md").read_text())
+        self.assertIn("docs/install.md", self.sh("git -C repo ls-files").stdout)
+        self.assertIn("retryCount", (self.work / "repo" / "src" / "job.py").read_text())
 
     def test_the_ticket_text_is_what_gh_shows(self):
         self.build("d-reg-04")

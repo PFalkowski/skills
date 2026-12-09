@@ -16,7 +16,13 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/templates/order_confirm.txt": "Typo in the order confirmation email subject\nSubject says 'Your ordre'. Acceptance: fix in templates/order_confirm.txt, tests pass.\n",
+   "repo/routes/cart.py": "Remove unused import in the cart router\nroutes/cart.py imports 'uuid' unused. Acceptance: removed, linter passes.\n",
+   "repo/tests/test_cart.py": "Add missing test for zero-quantity line item\nNo test covers quantity=0. Acceptance: one test in tests/test_cart.py expecting a 422.\n",
+   "repo/config/app.yaml": "Set default request timeout to 30s\nconfig/app.yaml has timeout 60 but the docs say 30. Acceptance: value set to 30, tests pass.\n",
+   "repo/services/pricing.py": "Rename function calc_tot to calculate_total\nInconsistent naming in services/pricing.py. Acceptance: renamed with all call sites, tests pass.\n",
+   "repo/clients/inventory.py": "Fix docstring typo in the inventory client\nDocstring says 'availabilty'. Acceptance: spelling fixed in clients/inventory.py.\n"
   },
   "gh": [
    {
@@ -143,7 +149,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nclients/inventory.py\nconfig/app.yaml\ndocs/install.md\nroutes/cart.py\nservices/pricing.py\nsrc/main.py\ntemplates/order_confirm.txt\ntests/test_cart.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

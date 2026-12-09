@@ -14,9 +14,14 @@
   "files": {
    "repo/README.md": "# pyrelay-sdk\n\nSee docs/install.md to get started.\n",
    "repo/docs/install.md": "How to install.\n",
-   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\nTypo in CONTRIBUTING\n'enviroment' should be 'environment' in CONTRIBUTING.md. Acceptance: one-word fix.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/pyrelay/client.py": "Typo in client docstring\nThe docstring for Client.send says 'recieve'. Acceptance: one-word fix in src/pyrelay/client.py, tests pass.\n",
+   "repo/retry.py": "Remove dead import in retry.py\nretry.py imports 'time' but never uses it. Acceptance: import removed, lint passes.\nRemove dead import in retry.py\nretry.py imports 'time' but never uses it. Acceptance: import removed, lint passes.\n",
+   "repo/tests/test_client.py": "Add test for empty payload\nNo test covers send() with an empty dict. Acceptance: one new test in tests/test_client.py passes.\n",
+   "repo/transport.py": "Rename internal var _tmo to _timeout\nRename the private variable in transport.py. Acceptance: no remaining _tmo references, tests pass.\n",
+   "repo/examples/config.toml": "Default timeout in example config is 0\nexamples/config.toml sets timeout = 0. Change to 30. Acceptance: value is 30, example test passes.\n"
   },
   "gh": [
    {
@@ -143,7 +148,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nexamples/config.toml\nretry.py\nsrc/main.py\nsrc/pyrelay/client.py\ntests/test_client.py\ntests/test_main.py\ntransport.py\n"
    }
   ],
   "sweep_registration": "prefixed"

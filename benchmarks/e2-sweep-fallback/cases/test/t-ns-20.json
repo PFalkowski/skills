@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/values.yaml": "Unused value left in the chart defaults\nvalues.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.\n",
+   "repo/charts/api/values.yaml": "Unused value left in the chart defaults\nvalues.yaml still has the deprecated replicaCountLegacy key that nothing reads. Acceptance: key removed from charts/api/values.yaml and helm lint passes.\n"
   },
   "gh": [
    {
@@ -79,7 +81,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncharts/api/values.yaml\ndocs/install.md\nsrc/main.py\ntests/test_main.py\nvalues.yaml\n"
    }
   ],
   "sweep_registration": "bare"

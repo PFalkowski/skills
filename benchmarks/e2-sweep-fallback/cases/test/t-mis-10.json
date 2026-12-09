@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/boot.c": "Typo in boot log banner\nBanner prints 'Initalizing'. Acceptance: fixed in src/boot.c, build passes.\n",
+   "repo/pwm.c": "Remove dead include in pwm.c\npwm.c includes stdio.h but never uses it. Acceptance: include removed, firmware builds.\nRemove dead include in pwm.c\npwm.c includes stdio.h but never uses it. Acceptance: include removed, firmware builds.\n",
+   "repo/stdio.h": "Remove dead include in pwm.c\npwm.c includes stdio.h but never uses it. Acceptance: include removed, firmware builds.\n",
+   "repo/tests/test_gamma.c": "Add test for gamma table bounds\ngamma table has no bounds test. Acceptance: one test added in tests/test_gamma.c passing.\n"
   },
   "gh": [
    {
@@ -111,7 +115,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\npwm.c\nsrc/boot.c\nsrc/main.py\nstdio.h\ntests/test_gamma.c\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

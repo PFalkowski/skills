@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/boot.c": "Typo in UART boot banner\nThe banner prints 'Thermostt ready'. Acceptance: fix the string in boot.c, the host-side build passes.\n",
+   "repo/pid.h": "Add missing comment block for the PID config struct\npid_config_t has no field documentation. Acceptance: each field documented in pid.h, no code change, build passes.\n"
   },
   "gh": [
    {
@@ -87,7 +89,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nboot.c\ndocs/install.md\npid.h\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

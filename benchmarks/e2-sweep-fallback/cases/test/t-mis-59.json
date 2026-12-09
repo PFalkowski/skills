@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/orbit/pagination.py": "Typo in the pagination docstring\nDocstring says 'nex page'. Acceptance: fixed in orbit/pagination.py.\n",
+   "repo/CHANGELOG.md": "Update changelog link in README\nThe changelog link points to an old path. Acceptance: link points to CHANGELOG.md.\n",
+   "repo/orbit/retry.py": "Add a log message when retries start\nNothing is logged when a retry begins. Acceptance: debug log line added in orbit/retry.py.\n"
   },
   "gh": [
    {
@@ -127,7 +130,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CHANGELOG.md\nCONTRIBUTING.md\nREADME.md\ndocs/install.md\norbit/pagination.py\norbit/retry.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/uart_driver.c": "Remove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\nRemove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/stdlib.h": "Remove unused include in uart_driver.c\nuart_driver.c includes <stdlib.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/board_config.h": "Rename LED_PIN_STATUS constant to STATUS_LED_PIN\nRename in board_config.h and its three users. Acceptance: build passes, no old name remains.\n"
   },
   "gh": [
    {
@@ -103,7 +106,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nboard_config.h\ndocs/install.md\nsrc/main.py\nstdlib.h\ntests/test_main.py\nuart_driver.c\n"
    }
   ],
   "sweep_registration": "absent"

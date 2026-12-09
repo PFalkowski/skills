@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/content/about.md": "Fix typo in about page\nPage says 'Ouer team'. Acceptance: fixed in content/about.md, build passes.\n",
+   "repo/content/contributing.md": "Update broken link to style guide\nThe style guide link 404s. Acceptance: link updated in content/contributing.md.\n",
+   "repo/layouts/home.html": "Add missing meta description to homepage\nHomepage has no meta description. Acceptance: tag added in layouts/home.html, build passes.\n",
+   "repo/config/menu.yml": "Rename 'Posts' menu item to 'Articles'\nMenu config uses 'Posts'. Acceptance: renamed in config/menu.yml, build passes.\n"
   },
   "gh": [
    {
@@ -103,7 +107,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig/menu.yml\ncontent/about.md\ncontent/contributing.md\ndocs/install.md\nlayouts/home.html\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

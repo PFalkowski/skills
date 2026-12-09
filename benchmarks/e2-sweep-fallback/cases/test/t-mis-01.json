@@ -16,7 +16,12 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/ui/pause.py": "Typo in the pause menu: 'Resum'\nThe pause menu shows 'Resum' instead of 'Resume'. Acceptance: one-word fix in ui/pause.py, tests pass.\n",
+   "repo/physics/collide.py": "Remove dead import in physics/collide.py\nphysics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\nRemove dead import in physics/collide.py\nphysics/collide.py imports math.hypot but never uses it. Acceptance: import removed, linter clean.\n",
+   "repo/spawner.py": "Rename variable shp to ship in spawner\nspawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\nRename variable shp to ship in spawner\nspawner.py uses the cryptic name shp. Acceptance: renamed throughout spawner.py, tests pass.\n",
+   "repo/docs/control.md": "Broken link to controls doc in README\nREADME links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\n",
+   "repo/docs/controls.md": "Broken link to controls doc in README\nREADME links to docs/control.md but the file is docs/controls.md. Acceptance: link fixed, one-line change.\n"
   },
   "gh": [
    {
@@ -103,7 +108,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/control.md\ndocs/controls.md\ndocs/install.md\nphysics/collide.py\nspawner.py\nsrc/main.py\ntests/test_main.py\nui/pause.py\n"
    }
   ],
   "sweep_registration": "absent"

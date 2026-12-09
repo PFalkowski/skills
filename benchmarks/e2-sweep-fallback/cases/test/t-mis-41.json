@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/jobs/load.py": "Typo in the nightly load log message\nThe log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.\n",
+   "repo/transform_orders.py": "Remove dead import in transform_orders.py\nThe module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.\n"
   },
   "gh": [
    {
@@ -103,7 +105,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\njobs/load.py\nsrc/main.py\ntests/test_main.py\ntransform_orders.py\n"
    }
   ],
   "sweep_registration": "absent"

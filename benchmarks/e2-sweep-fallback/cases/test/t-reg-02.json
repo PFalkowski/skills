@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/level.py": "Missing log message on level load failure\nWhen a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.\n",
+   "repo/docs/controls.md": "Fix broken link to controls doc\nThe in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\n",
+   "repo/docs/input.md": "Fix broken link to controls doc\nThe in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\n"
   },
   "gh": [
    {
@@ -111,7 +114,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/controls.md\ndocs/input.md\ndocs/install.md\nlevel.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

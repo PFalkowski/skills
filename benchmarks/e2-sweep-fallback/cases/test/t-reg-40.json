@@ -16,7 +16,14 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/led.c": "Typo in the LED status comment\nComment says 'brigtness'. Acceptance: spelling fixed in led.c, build passes.\n",
+   "repo/i2c.c": "Remove unused include in the i2c driver\ni2c.c includes a header it does not use. Acceptance: include removed, firmware builds.\n",
+   "repo/uart.h": "Rename macro BUFSZ to RX_BUFFER_SIZE\nBUFSZ is vague. Acceptance: rename in uart.h and its users, build passes.\n",
+   "repo/sensor.c": "Add log message on sensor timeout\nSensor timeouts are silent. Acceptance: one log line in sensor.c, host tests pass.\n",
+   "repo/docs/flash.md": "Fix broken link in the flashing guide\nThe link to the toolchain download is dead. Acceptance: link updated in docs/flash.md.\n",
+   "repo/config.h": "Change default heartbeat interval config value\nDefault interval should be five seconds. Acceptance: value updated in config.h, build passes.\n",
+   "repo/docs/hardware.md": "Add a section about the debug header to the docs\nThe debug header pinout is undocumented. Acceptance: a short section in docs/hardware.md listing the pins.\n"
   },
   "gh": [
    {
@@ -151,7 +158,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.h\ndocs/flash.md\ndocs/hardware.md\ndocs/install.md\ni2c.c\nled.c\nsensor.c\nsrc/main.py\ntests/test_main.py\nuart.h\n"
    }
   ],
   "sweep_registration": "bare"

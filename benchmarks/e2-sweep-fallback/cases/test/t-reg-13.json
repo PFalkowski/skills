@@ -12,11 +12,15 @@
  "world": {
   "date": "2027-02-02T11:20:00",
   "files": {
-   "repo/README.md": "# nimbus-cli\n\nSee docs/install.md to get started.\n",
+   "repo/README.md": "# nimbus-cli\n\nSee docs/install.md to get started.\nAdd CHANGELOG link to README\nREADME.md lacks a link to CHANGELOG.md. Acceptance: one line added under 'Links'.\n",
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/flags.rs": "Typo in --region flag description\nThe description says 'reigon'. Acceptance: one-word fix in src/flags.rs, tests pass.\n",
+   "repo/src/config.rs": "Default timeout value should be 30\nThe default `--timeout` in src/config.rs is 20 but the docs say 30. Acceptance: default changed to 30, docs unchanged, tests pass.\n",
+   "repo/src/output.rs": "Dead import in output module\nsrc/output.rs imports `std::fmt::Write` unused. Acceptance: import removed, clippy clean.\n",
+   "repo/CHANGELOG.md": "Add CHANGELOG link to README\nREADME.md lacks a link to CHANGELOG.md. Acceptance: one line added under 'Links'.\n"
   },
   "gh": [
    {
@@ -103,7 +107,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CHANGELOG.md\nCONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/config.rs\nsrc/flags.rs\nsrc/main.py\nsrc/output.rs\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

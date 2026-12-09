@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/api/invoices.py": "Typo in invoice error message\nMessage says 'Invoce not found'. Acceptance: typo fixed in api/invoices.py, tests pass.\n",
+   "repo/db/session.py": "Unused import in db/session.py\nThe logging import is unused. Acceptance: import removed, linter passes.\n"
   },
   "gh": [
    {
@@ -103,7 +105,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\napi/invoices.py\ndb/session.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "prefixed"

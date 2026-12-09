@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/errors.py": "Typo in 404 error message\nThe 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.\n",
+   "repo/routes/orders.py": "Remove unused import in routes/orders.py\nThe module imports datetime but never uses it. Acceptance: import removed, linter passes.\n",
+   "repo/services/checkout.py": "Log message says 'ordr' instead of 'order'\nThe log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.\n"
   },
   "gh": [
    {
@@ -119,7 +122,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nroutes/orders.py\nservices/checkout.py\nsrc/errors.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "prefixed"

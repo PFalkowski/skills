@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/pyquill/retry.py": "Typo in the retry error message\nThe error says 'retyr limit exceeded'. Acceptance: one-word fix in src/pyquill/retry.py, tests pass.\n",
+   "repo/transport.py": "Remove unused import in transport module\ntransport.py imports 'ssl' but never uses it. Acceptance: import removed, linter passes.\n"
   },
   "gh": [
    {
@@ -95,7 +97,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\nsrc/pyquill/retry.py\ntests/test_main.py\ntransport.py\n"
    }
   ],
   "sweep_registration": "absent"

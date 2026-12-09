@@ -16,7 +16,13 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/boot.c": "Typo in boot banner\nBoot banner prints 'Intializing'. Acceptance: fix spelling in boot.c.\n",
+   "repo/uart.c": "Remove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\nRemove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\n",
+   "repo/stdio.h": "Remove unused include in uart.c\nuart.c includes <stdio.h> unused. Acceptance: delete include, build passes.\n",
+   "repo/wdt.c": "Add log message on watchdog reset\nWatchdog resets are silent. Acceptance: emit one log line in wdt.c.\n",
+   "repo/docs/hardware.md": "Fix broken datasheet link in docs\nLink in docs/hardware.md 404s. Acceptance: update to new URL docs/ds/v2.pdf.\n",
+   "repo/config.h": "Set default sample rate to 250 Hz\nConfig default is 200. Acceptance: change to 250 in config.h.\n"
   },
   "gh": [
    {
@@ -135,7 +141,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nboot.c\nconfig.h\ndocs/hardware.md\ndocs/install.md\nsrc/main.py\nstdio.h\ntests/test_main.py\nuart.c\nwdt.c\n"
    }
   ],
   "sweep_registration": "bare"

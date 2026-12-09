@@ -16,7 +16,12 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cli.py": "Typo in --dry-run help text\nHelp text says 'wirte' instead of 'write'. Acceptance: fix in cli.py, tests pass.\n",
+   "repo/config.py": "Rename tmp_stage table constant\nRename TMP_STAGE to STAGING_TABLE in config.py and usages. Acceptance: all references renamed, tests pass.\n",
+   "repo/loader.py": "Log row count after load\nAdd one info log with the number of rows loaded in loader.py. Acceptance: log line present, test asserts it.\n",
+   "repo/schema.py": "Remove unused import in schema.py\nschema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.\nRemove unused import in schema.py\nschema.py imports 'typing.Any' unused. Acceptance: import removed, lint passes.\n",
+   "repo/config.yaml": "Set connection timeout default to 30s\nDefault in config.yaml is 10s; change to 30. Acceptance: value changed, config test updated and passing.\n"
   },
   "gh": [
    {
@@ -119,7 +124,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncli.py\nconfig.py\nconfig.yaml\ndocs/install.md\nloader.py\nschema.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

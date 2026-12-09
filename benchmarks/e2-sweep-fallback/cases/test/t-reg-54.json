@@ -16,7 +16,13 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/api/errors.py": "Typo in 404 error message\nResponse says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.\n",
+   "repo/api/middleware/auth.py": "Dead import in the auth middleware\napi/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.\n",
+   "repo/tests/test_paging.py": "Add missing test for empty pagination cursor\nNo test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.\n",
+   "repo/openapi.yaml": "Broken link in OpenAPI description\nThe description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.\n",
+   "repo/config/defaults.yaml": "Change default page size config to 50\nconfig/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.\n",
+   "repo/api/accounts.py": "Rename helper get_acct to get_account\nInconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.\n"
   },
   "gh": [
    {
@@ -119,7 +125,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\napi/accounts.py\napi/errors.py\napi/middleware/auth.py\nconfig/defaults.yaml\ndocs/install.md\nopenapi.yaml\nsrc/main.py\ntests/test_main.py\ntests/test_paging.py\n"
    }
   ],
   "sweep_registration": "bare"

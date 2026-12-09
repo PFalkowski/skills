@@ -14,9 +14,10 @@
   "files": {
    "repo/README.md": "# pipeline\n\nSee docs/install.md to get started.\n",
    "repo/docs/install.md": "How to install.\n",
-   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\nCorrect the Python version in CONTRIBUTING.md\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/faq.md": "Remove the stale TODO in docs/faq.md\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
   },
   "gh": [
    {
@@ -111,7 +112,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/faq.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

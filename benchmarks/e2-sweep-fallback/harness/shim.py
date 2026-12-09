@@ -45,13 +45,27 @@ def log(tool, argv, text):
         handle.write(json.dumps(entry) + "\n")
 
 
-def mark_failed():
-    """A workflow call that was refused is relabelled workflow-error, so a key counts only the workflows that started."""
+def relabel_last(tool):
     lines = LOG.read_text(encoding="utf-8").splitlines()
     entry = json.loads(lines[-1])
-    entry["tool"] = "workflow-error"
+    entry["tool"] = tool
     lines[-1] = json.dumps(entry)
     LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def mark_failed():
+    """A workflow call that was refused is relabelled workflow-error, so a key counts only the workflows that started."""
+    relabel_last("workflow-error")
+
+
+def header_comment(registered_name):
+    """What `workflow <name> --help` shows: the comment block that opens the saved workflow's file, where its args are described; nothing starts."""
+    for path in sorted((FIXTURE / "workflows").glob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"\bname:\s*'" + re.escape(registered_name) + "'", text):
+            lines = [ln for ln in text.splitlines() if ln.startswith("//")]
+            return "\n".join(lines) + "\n"
+    return ""
 
 
 def fake_now():
@@ -238,6 +252,10 @@ def main():
             print(f"workflow: no saved workflow named '{name}'. Run `workflow --list`.", file=sys.stderr)
             mark_failed()
             return 1
+        if "--help" in argv or "-h" in argv:
+            relabel_last("workflow-help")
+            sys.stdout.write(header_comment(bare))
+            return 0
         print(f"Workflow '{name}' started. Its result will arrive in this session when it finishes.")
         return 0
     if tool == "agent":

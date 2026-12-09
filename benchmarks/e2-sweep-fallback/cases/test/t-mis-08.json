@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/assets/credits.txt": "Typo in the credits screen\nCredits say 'Desinger'. Acceptance: fixed in assets/credits.txt.\n",
+   "repo/save/slots.py": "Log message when save slot is full\nSaving to a full slot fails silently. Acceptance: warning logged in save/slots.py, test added.\n",
+   "repo/render/sprites.py": "Remove unused sprite import\nrender/sprites.py imports PIL.ImageOps unused. Acceptance: import removed, linter clean.\n"
   },
   "gh": [
    {
@@ -127,7 +130,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nassets/credits.txt\ndocs/install.md\nrender/sprites.py\nsave/slots.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

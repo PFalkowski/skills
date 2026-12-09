@@ -16,7 +16,12 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/include/motor.h": "Typo in the motor driver header comment\nComment says 'recieve'. Acceptance: fix in include/motor.h, build passes.\n",
+   "repo/src/telemetry.c": "Remove unused include in the telemetry module\nsrc/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/math.h": "Remove unused include in the telemetry module\nsrc/telemetry.c includes <math.h> but uses nothing from it. Acceptance: include removed, build passes.\n",
+   "repo/config.h": "Change heartbeat interval default to 500 ms\nconfig.h sets HEARTBEAT_MS to 1000 but the docs say 500. Acceptance: value set to 500, build passes.\n",
+   "repo/docs/flashing.md": "Add flashing section to the docs\ndocs/ has no note on flashing with the SWD probe. Acceptance: short section added to docs/flashing.md.\n"
   },
   "gh": [
    {
@@ -103,7 +108,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.h\ndocs/flashing.md\ndocs/install.md\ninclude/motor.h\nmath.h\nsrc/main.py\nsrc/telemetry.c\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cli.py": "Typo in the --delimiter help text\nHelp says 'seperator'. Acceptance: fix the spelling in cli.py, tests pass.\n",
+   "repo/reader.py": "Remove unused import of os in reader module\nreader.py imports os but does not use it. Acceptance: import removed, linter passes.\nRename function _do to _parse_row\nThe name is unclear. Acceptance: rename in reader.py, tests pass.\n"
   },
   "gh": [
    {
@@ -119,7 +121,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncli.py\ndocs/install.md\nreader.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/ui/toolbar.cpp": "Tooltip says 'Sav' on toolbar button\nThe save button tooltip is truncated to 'Sav'. Acceptance: string fixed in ui/toolbar.cpp.\n",
+   "repo/export/pdf.py": "Dead import in export module\nexport/pdf.py imports tempfile but doesn't use it. Acceptance: import removed, tests pass.\n"
   },
   "gh": [
    {
@@ -95,7 +97,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nexport/pdf.py\nsrc/main.py\ntests/test_main.py\nui/toolbar.cpp\n"
    }
   ],
   "sweep_registration": "absent"

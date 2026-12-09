@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/getting-started.md": "Fix typo in getting-started page\n'Instal' should be 'Install'. Acceptance: fixed in docs/getting-started.md.\n",
+   "repo/docs/architecture.md": "Add missing alt text to architecture diagram\nThe diagram image has no alt text. Acceptance: alt text added in docs/architecture.md.\n",
+   "repo/docs/index.md": "Remove dead link to old blog\nLink to blog.example.org/old is dead. Acceptance: link removed from docs/index.md.\n",
+   "repo/CHANGELOG.md": "Add missing changelog entry for 1.4\n1.4 is missing from CHANGELOG.md. Acceptance: entry added with the release date.\n"
   },
   "gh": [
    {
@@ -135,7 +139,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CHANGELOG.md\nCONTRIBUTING.md\nREADME.md\ndocs/architecture.md\ndocs/getting-started.md\ndocs/index.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

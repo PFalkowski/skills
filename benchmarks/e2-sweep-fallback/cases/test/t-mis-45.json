@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/errors.go": "Typo in 404 error message\nMessage says 'Resouce not found'. Acceptance: spelling fixed in errors.go, tests pass.\n",
+   "repo/router.go": "Remove unused import in router.go\nThe 'strings' import is unused. Acceptance: import removed, build passes.\n"
   },
   "gh": [
    {
@@ -95,7 +97,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nerrors.go\nrouter.go\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

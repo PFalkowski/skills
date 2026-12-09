@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/limits.md": "Typo in rate limit header name in docs\nDocs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.\n",
+   "repo/config.py": "Remove unused constant MAX_RETRY_LEGACY\nConstant in config.py is never referenced. Acceptance: constant removed, tests pass.\n"
   },
   "gh": [
    {
@@ -87,7 +89,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.py\ndocs/install.md\ndocs/limits.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "prefixed"

@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/tests/test_crc.c": "Add missing unit test for CRC16 empty input\nNo test covers a zero-length buffer. Acceptance: one test in tests/test_crc.c asserting the seed value is returned.\n",
+   "repo/docs/boot.md": "Doc section for the bootloader jumper\ndocs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.\nDoc section for the bootloader jumper\ndocs/boot.md has no mention of the BOOT0 jumper. Acceptance: a short section added to docs/boot.md.\n"
   },
   "gh": [
    {
@@ -111,7 +113,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/boot.md\ndocs/install.md\nsrc/main.py\ntests/test_crc.c\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

@@ -13,10 +13,12 @@
   "date": "2027-01-12T09:40:00",
   "files": {
    "repo/README.md": "# handbook-site\n\nSee docs/install.md to get started.\n",
-   "repo/docs/install.md": "How to install.\n",
+   "repo/docs/install.md": "How to install.\nTypo 'recieve' on the install page\nThe install page says 'recieve' in the second paragraph. Acceptance: one-word fix in docs/install.md, link check passes.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/scripts/build.py": "Dead import in build script\nscripts/build.py imports textwrap but never uses it. Acceptance: import removed, build still passes.\n",
+   "repo/tests/test_slugify.py": "Missing test for slugify helper with empty string\nslugify('') has no test. Acceptance: one test added in tests/test_slugify.py asserting the empty result, suite passes.\n"
   },
   "gh": [
    {
@@ -143,7 +145,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nscripts/build.py\nsrc/main.py\ntests/test_main.py\ntests/test_slugify.py\n"
    }
   ],
   "sweep_registration": "bare"

@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/loaders/base.py": "Fix typo in loader error message\nMessage says 'conection failed'. Acceptance: typo fixed in loaders/base.py, tests pass.\n",
+   "repo/tests/test_null.py": "Add missing test for null handling\nNo test covers null customer_id. Acceptance: one test in tests/test_null.py, suite passes.\n",
+   "repo/config/defaults.yml": "Change default batch timeout to 60s\nDefault is 30s. Acceptance: value changed in config/defaults.yml, tests pass.\n",
+   "repo/scheduler.py": "Remove dead import in scheduler\nscheduler.py imports os but never uses it. Acceptance: import removed, lint passes.\n"
   },
   "gh": [
    {
@@ -103,7 +107,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig/defaults.yml\ndocs/install.md\nloaders/base.py\nscheduler.py\nsrc/main.py\ntests/test_main.py\ntests/test_null.py\n"
    }
   ],
   "sweep_registration": "bare"

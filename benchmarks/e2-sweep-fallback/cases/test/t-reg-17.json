@@ -16,7 +16,10 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/handlers/auth.go": "Typo in 401 response body\nThe body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.\n",
+   "repo/handlers/auth_test.go": "Add missing test for expired session\nNo test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.\n",
+   "repo/middleware/cors.go": "Remove dead import in middleware\nmiddleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.\n"
   },
   "gh": [
    {
@@ -103,7 +106,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nhandlers/auth.go\nhandlers/auth_test.go\nmiddleware/cors.go\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

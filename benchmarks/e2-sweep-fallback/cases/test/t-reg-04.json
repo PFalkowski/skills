@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/toolbar.py": "Add missing tooltip text for Export button\nExport button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.\n",
+   "repo/sync.py": "Remove unused import in sync.py\nsync.py imports 'time' unused. Acceptance: delete the import, tests pass.\nRemove unused import in sync.py\nsync.py imports 'time' unused. Acceptance: delete the import, tests pass.\n"
   },
   "gh": [
    {
@@ -127,7 +129,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\nsync.py\ntests/test_main.py\ntoolbar.py\n"
    }
   ],
   "sweep_registration": "bare"

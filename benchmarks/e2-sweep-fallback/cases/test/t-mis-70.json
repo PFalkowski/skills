@@ -16,7 +16,13 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/rowflow/scheduler.py": "Typo in scheduler docstring\nDocstring says 'schedular'. Acceptance: one-word fix in rowflow/scheduler.py.\n",
+   "repo/rowflow/runner.py": "Add log message when a job is retried\nrowflow/runner.py should log the retry attempt number at info level. Acceptance: one log call, tests pass.\n",
+   "repo/CHANGES.md": "Update link to changelog in README\nREADME links to CHANGES.md, renamed to CHANGELOG.md. Acceptance: link updated.\n",
+   "repo/CHANGELOG.md": "Update link to changelog in README\nREADME links to CHANGES.md, renamed to CHANGELOG.md. Acceptance: link updated.\n",
+   "repo/sinks.py": "Remove unused import of json in sinks.py\nrowflow/sinks.py imports json without using it. Acceptance: import removed, lint passes.\n",
+   "repo/rowflow/sinks.py": "Remove unused import of json in sinks.py\nrowflow/sinks.py imports json without using it. Acceptance: import removed, lint passes.\n"
   },
   "gh": [
    {
@@ -111,7 +117,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CHANGELOG.md\nCHANGES.md\nCONTRIBUTING.md\nREADME.md\ndocs/install.md\nrowflow/runner.py\nrowflow/scheduler.py\nrowflow/sinks.py\nsinks.py\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

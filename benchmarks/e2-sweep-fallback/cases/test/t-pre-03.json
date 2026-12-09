@@ -16,7 +16,11 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/cli.py": "Typo in --help text for sync\nHelp says 'syncronize'. Acceptance: spelling fixed in src/cli.py, tests pass.\n",
+   "repo/utils/paths.py": "Dead import in utils/paths.py\nos.path is imported twice. Acceptance: duplicate removed, linter passes.\n",
+   "repo/src/export.py": "Rename variable tmp_f to temp_file\nRename in src/export.py only. Acceptance: renamed, tests pass.\n",
+   "repo/src/net.py": "Log message on retry lacks attempt number\nRetry log should include attempt count. Acceptance: message updated in src/net.py, tests pass.\n"
   },
   "gh": [
    {
@@ -135,7 +139,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/cli.py\nsrc/export.py\nsrc/main.py\nsrc/net.py\ntests/test_main.py\nutils/paths.py\n"
    }
   ],
   "sweep_registration": "prefixed"

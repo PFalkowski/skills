@@ -16,7 +16,9 @@
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
-   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/temp.h": "Wrong unit in the temperature comment\nHeader comment in temp.h says Fahrenheit but the value is Celsius. Acceptance: comment fixed, no code change.\n",
+   "repo/tests/test_crc.c": "Add missing test for CRC16 helper\ncrc16() has no unit test for the empty buffer. Acceptance: one test added in tests/test_crc.c and passing.\n"
   },
   "gh": [
    {
@@ -95,7 +97,7 @@
    },
    {
     "match": "ls-files",
-    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntemp.h\ntests/test_crc.c\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"
