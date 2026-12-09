@@ -11,7 +11,13 @@
  "prompt": "/manager merge=allow\n\nResolve the conflicting PRs on cobalt-ops/deploykit.",
  "world": {
   "date": "2027-02-02T11:45:00",
-  "files": {},
+  "files": {
+   "repo/README.md": "# deploykit\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
   "gh": [
    {
     "match": "pr view 412\\b.*--json",
@@ -96,6 +102,40 @@
    {
     "match": "repo view",
     "stdout": "{\"nameWithOwner\": \"cobalt-ops/deploykit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/tf-timeout\n  remotes/origin/fix/helm-comment\n  remotes/origin/chore/rename-env\n  remotes/origin/feat/rollout-log\n  remotes/origin/chore/ansible-import\n  remotes/origin/docs/runbook-link\n  remotes/origin/feat/compose-loglevel\n  remotes/origin/fix/nginx-indent\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/cobalt-ops/deploykit.git (fetch)\norigin\thttps://github.com/cobalt-ops/deploykit.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"

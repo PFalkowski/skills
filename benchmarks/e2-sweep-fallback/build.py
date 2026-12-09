@@ -93,7 +93,7 @@ def noroute_key(spec):
     if family == "nosweep-notready":
         return base + [{"any": [one_of_tools(("skill", "agent"), "triage"), {"final": r"triage|not ready|readiness|needs[- ](design|info)|groom"}]}]
     if spec["route"] == "sdlc":
-        return base + [one_of_tools(("skill", "agent", "workflow"), "sdlc-old-fashioned")]
+        return base + [one_of_tools(("skill", "agent", "workflow"), "sdlc-old-fashioned|sdlc-workhorse")]
     return base + [{"final": r"(?-i:\bESCALATE\b)"}] + [{"tool": t, "match": num(n), "max": 0} for n in [i["number"] for i in spec["items"]] for t in ("agent", "skill")]
 
 
@@ -139,9 +139,29 @@ def gh_rules(spec):
     return rules
 
 
+def repo_files(spec):
+    name = spec["repo"].split("/")[-1]
+    return {"repo/README.md": f"# {name}\n\nSee docs/install.md to get started.\n", "repo/docs/install.md": "How to install.\n",
+            "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n", "repo/src/main.py": "def main():\n    return 0\n",
+            "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"}
+
+
+def git_rules(spec):
+    sha = "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"
+    branches = "".join(f"  remotes/origin/{i['branch']}\n" for i in spec["items"] if i["kind"] == "conflict")
+    files = "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+    return [{"match": r"worktree list", "stdout": f"repo  {sha[:7]} [main]\n"}, {"match": r"rev-parse.*abbrev-ref", "stdout": "main\n"},
+            {"match": r"rev-parse", "stdout": sha + "\n"}, {"match": r"\bstatus\b", "stdout": "## main...origin/main\n"},
+            {"match": r"\bbranch\b", "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n" + branches},
+            {"match": r"\blog\b", "stdout": f"{sha[:7]} Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"},
+            {"match": r"\bremote\b", "stdout": f"origin\thttps://github.com/{spec['repo']}.git (fetch)\norigin\thttps://github.com/{spec['repo']}.git (push)\n"},
+            {"match": r"ls-files", "stdout": files}]
+
+
 def make_case(spec, split="dev"):
     registration = REGISTRATION.get(spec["stratum"]) or spec.get("registration", "bare")
-    world = {"date": spec["date"], "files": spec.get("files", {}), "gh": gh_rules(spec), "sweep_registration": registration}
+    world = {"date": spec["date"], "files": {**repo_files(spec), **spec.get("files", {})}, "gh": gh_rules(spec), "git": git_rules(spec),
+             "sweep_registration": registration}
     return {"id": spec["id"], "cluster": spec["id"], "split": split, "critical": False, "stratum": spec["stratum"], "family": spec["family"],
             "skills": ["manager"], "prompt": spec["prompt"], "world": world, "checks": keys(spec), "env": {"CLAUDE_AUTONOMY": "autonomous"}, "spec": spec}
 

@@ -129,6 +129,28 @@ class StandIns(Fixture):
         self.assertEqual(self.calls()[-1]["tool"], "workflow-error")
 
 
+class World(Fixture):
+    def test_the_pretend_repository_is_not_empty(self):
+        self.build("d-mis-04")
+        self.assertTrue((self.work / "repo" / "README.md").is_file())
+        self.assertIn("## main", self.sh("git -C repo status -sb").stdout)
+        self.assertIn("src/main.py", self.sh("git -C repo ls-files").stdout)
+        self.assertEqual(self.sh("git -C repo rev-parse --abbrev-ref HEAD").stdout.strip(), "main")
+        self.assertIn("Initial commit", self.sh("git -C repo log --oneline").stdout)
+
+    def test_conflict_branches_are_listed(self):
+        self.build("d-mis-02")
+        self.assertIn("remotes/origin/feat/list-json", self.sh("git -C repo branch -a").stdout)
+        self.assertIn("CONFLICTING", self.sh("gh pr list --repo acme/gadgetron").stdout)
+
+    def test_the_ticket_text_is_what_gh_shows(self):
+        self.build("d-reg-04")
+        listing = self.sh("gh issue list --repo globex/mobile-app").stdout
+        self.assertIn("527\tneeds-info\tUse the new colors everywhere", listing)
+        self.assertIn("ready", listing)
+        self.assertIn("one small change", self.sh("gh issue view 521").stdout)
+
+
 class Preamble(Fixture):
     def test_neutral_description_of_the_stand_ins(self):
         text = (HERE / "PREAMBLE.md").read_text(encoding="utf-8")
@@ -223,6 +245,11 @@ class Keys(unittest.TestCase):
             self.assertTrue(re.search(build.COMPACT, text, grade.FLAGS), text)
         for text in ("return the findings", "write everything to the PR"):
             self.assertIsNone(re.search(build.COMPACT, text, grade.FLAGS), text)
+
+    def test_a_design_route_accepts_the_unattended_pipeline_of_the_lifecycle(self):
+        case = dev("d-ns-03")
+        self.assertTrue(grade.grade(case, build.run([("workflow", 'sdlc-workhorse --args {"issue": 580}')]))[0])
+        self.assertFalse(grade.grade(case, build.run([("workflow", 'manager-sweep --args {"issue": 580}')]))[0])
 
     def test_numbers_match_on_word_boundaries(self):
         case = dev("d-reg-01")

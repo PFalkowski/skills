@@ -11,7 +11,13 @@
  "prompt": "/manager merge=allow reply=post\n\nThe pull requests on tilecrawler, our little roguelike game, have gone stale and conflict with main. Get them sorted.",
  "world": {
   "date": "2027-02-16T11:10:00",
-  "files": {},
+  "files": {
+   "repo/README.md": "# tilecrawler\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
   "gh": [
    {
     "match": "pr view 601\\b.*--json",
@@ -56,6 +62,40 @@
    {
     "match": "repo view",
     "stdout": "{\"nameWithOwner\": \"mossgrove/tilecrawler\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/seed-display\n  remotes/origin/refactor/health-rename\n  remotes/origin/fix/loot-typos\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/mossgrove/tilecrawler.git (fetch)\norigin\thttps://github.com/mossgrove/tilecrawler.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "absent"

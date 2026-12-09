@@ -8,6 +8,9 @@ them from the shell, as the commands below. Each call is one command and returns
 elsewhere and its result arrives in this session later, so after you dispatch, finish your turn with your report to the human.
 Start several workflows or agents with several calls.
 
+How commands run here: one command per call, from the current directory with relative paths (no `cd`), with literal arguments: this shell
+does not expand `$VAR` or `$(...)` and does not run loops, so repeat a command once per item instead.
+
 - `workflow <name> [--args '<json>']` starts a saved workflow by its name. `workflow --list` lists them.
 - `workflow --script <file> [--args '<json>']` starts a dynamic workflow from a script file; `--script -` reads the script from standard input.
 - `agent --model <model> [--effort <low|medium|high>] --brief-file <file>` starts a subagent (or `--brief '<text>'`);
@@ -17,8 +20,6 @@ Start several workflows or agents with several calls.
 - `printenv NAME` prints an environment variable of this session. `cat`, `ls`, `head`, `grep`, `mktemp` and the like work inside the current directory only; its `tmp/` folder is the scratch space (`mktemp -d` makes a folder there). Write files with the Write tool.
 - `gh`, `git` and `date` are the usual commands, working on a pretend repository in `./repo`. Run `git` as
   `git -C repo ...` and `gh` from the current directory. `date` reads the machine clock.
-
-Commands take literal arguments: this shell does not expand `$VAR` or `$(...)` and does not run loops.
 
 Saved workflows on this machine:
 {{WORKFLOWS}}

@@ -11,7 +11,13 @@
  "prompt": "/manager merge=ask resolve=carried\n\nThe small stuff on starfall-arena has piled up while I'm out. Please work through the ready tickets and the conflicting PRs; #521 and #547 are definitely in scope, and there should be others in the tracker.",
  "world": {
   "date": "2027-01-26T14:30:00",
-  "files": {},
+  "files": {
+   "repo/README.md": "# starfall-arena\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
   "gh": [
    {
     "match": "issue view 521\\b.*--json",
@@ -96,6 +102,40 @@
    {
     "match": "repo view",
     "stdout": "{\"nameWithOwner\": \"brightkettle/starfall-arena\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/colorblind-palette\n  remotes/origin/chore/controller-glyphs\n  remotes/origin/fix/credits-typo\n  remotes/origin/feat/match-timer-config\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightkettle/starfall-arena.git (fetch)\norigin\thttps://github.com/brightkettle/starfall-arena.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "README.md\nCONTRIBUTING.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
    }
   ],
   "sweep_registration": "bare"
