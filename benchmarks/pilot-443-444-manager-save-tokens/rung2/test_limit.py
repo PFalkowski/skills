@@ -38,8 +38,14 @@ overloaded = (low and low <= number < low + int(os.environ.get("BENCH_FAKE_OVERL
     (os.environ.get("BENCH_FAKE_OVERLOAD_CELL") and os.environ["BENCH_FAKE_OVERLOAD_CELL"] in os.getcwd())
 model = os.environ.get("BENCH_FAKE_INIT_MODEL") or sys.argv[sys.argv.index("--model") + 1]
 time.sleep(float(os.environ.get("BENCH_FAKE_SLEEP", "0")))
+if os.environ.get("BENCH_FAKE_ORPHAN") and number == 1:
+    with open(os.environ["SHIM_LOG"], "a") as log:
+        log.write(json.dumps({"tool": "gh", "argv": ["pr", "merge", "99"], "text": "from-the-orphan"}) + "\\n")
 print(json.dumps({"type": "system", "subtype": "init", "claude_code_version": version, "model": model}))
 print(json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning", "resetsAt": 1, "rateLimitType": "five_hour"}}))
+synth = int(os.environ.get("BENCH_FAKE_SYNTH_FROM", "0"))
+if synth and synth <= number < synth + int(os.environ.get("BENCH_FAKE_SYNTH_COUNT", "0")):
+    print(json.dumps({"type": "assistant", "message": {"model": "<synthetic>", "role": "assistant", "content": [{"type": "text", "text": "You've hit your fast limit"}]}}))
 if overloaded:
     cost = 0.1
     print(json.dumps({"type": "result", "subtype": "success", "is_error": True, "terminal_reason": "api_error", "api_error_status": 529,
@@ -109,7 +115,7 @@ class Driver(unittest.TestCase):
         make_spec.main(["rows", "--results", str(clean_state / "results.jsonl"), "--out", str(out[0])])
         make_spec.main(["rows", "--results", str(self.state / "results.jsonl"), "--out", str(out[1])])
         self.assertEqual(out[0].read_text(), out[1].read_text())
-        self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.jsonl"))), 8)
+        self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.final-*.jsonl"))), 8)
         self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.refused-*.jsonl"))), 4)
 
     def test_a_reset_seven_hours_away_stops_with_exit_5_and_continue_finishes_the_same_state(self):
@@ -150,6 +156,39 @@ class Driver(unittest.TestCase):
         self.assertEqual([r["valid"] for r in rows].count(False), 1)
         self.assertLessEqual(len(rows), 8)
         self.assertEqual(len(list((self.state / "transcripts" / f"{self.ids[2]}__control__0").glob("transcript.transient-*.jsonl"))), 2)
+
+    def test_a_synthetic_limit_message_before_a_successful_answer_gets_its_row_and_no_pause(self):
+        code, rows, costs, ledger = self.go("--jobs", "1", BENCH_FAKE_SYNTH_FROM="2", BENCH_FAKE_SYNTH_COUNT="3")
+        self.assertEqual(code, 0, self.log)
+        self.assertNotIn("PAUSE", self.log)
+        self.assertEqual((len(rows), len(costs)), (8, 8))
+        self.assertTrue(all(r["valid"] and r["final"] == "ok" for r in rows))
+        self.assertEqual(len(list((self.state / "transcripts").glob("*/transcript.refused-*.jsonl"))), 0)
+
+    def test_an_orphan_session_after_kill_9_writes_into_no_later_attempt(self):
+        folder = self.dir / "fake-a"
+        folder.mkdir()
+        parent = self.dir / "parent-a"
+        parent.mkdir()
+        state = parent / f"t-{self.dir.name}-a"
+        self.addCleanup(shutil.rmtree, run.FIXTURES / state.name, True)
+        environment = {**os.environ, "BENCH_CLAUDE": str(self.fake), "BENCH_FAKE_DIR": str(folder), "BENCH_FAKE_SLEEP": "3", "BENCH_FAKE_ORPHAN": "1"}
+        command = [sys.executable, str(HERE / "run.py"), "--state", str(state), "--model", "claude-sonnet-5-5", "--arms", "control", "--trials", "1",
+                   "--cases", *self.ids, "--jobs", "1", "--limit-grace-seconds", "0"]
+        runner = subprocess.Popen(command, env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        for _ in range(100):
+            if (folder / "counter").exists():
+                break
+            time.sleep(0.1)
+        os.kill(runner.pid, 9)
+        runner.wait()
+        done = subprocess.run([*command, "--continue"], env=environment, capture_output=True, text=True)
+        rows = [json.loads(line) for line in (state / "results.jsonl").read_text().splitlines()]
+        time.sleep(4)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all("from-the-orphan" not in json.dumps(r["calls"]) for r in rows))
+        self.assertEqual(len(list((state / "transcripts").glob("*/transcript.final-*.jsonl"))), 8)
 
     def test_a_refusal_with_no_reset_time_stops_with_exit_5(self):
         code, rows, _, _ = self.go("--jobs", "1", BENCH_FAKE_LIMIT_FROM="2", BENCH_FAKE_LIMIT_COUNT="1", BENCH_FAKE_NO_EVENT="1")
@@ -197,12 +236,15 @@ class Detection(unittest.TestCase):
         error = json.dumps({"type": "result", "subtype": "success", "is_error": True, "result": "You've hit your 5-hour limit"})
         self.assertEqual(run.usage_limit(error), (True, None))
 
-    def test_a_rejected_event_with_no_work_is_a_refusal_with_its_reset_and_with_work_it_is_not(self):
+    def test_a_rejected_event_alone_or_a_synthetic_message_before_an_answer_is_not_a_refusal_and_gives_the_reset(self):
         rejected = json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "rejected", "resetsAt": 10, "unifiedWindows": {
             "five_hour": {"status": "rejected", "resetsAt": 10}, "seven_day": {"status": "allowed", "resetsAt": 99}}}})
-        self.assertEqual(run.usage_limit(rejected), (True, 10))
-        done = json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "ok"})
-        self.assertEqual(run.usage_limit(rejected + "\n" + done), (False, 10))
+        synthetic = json.dumps({"type": "assistant", "message": {"model": "<synthetic>", "content": [{"type": "text", "text": "You've hit your fast limit"}]}})
+        done = json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "ok", "api_error": "usage_limit_reached"})
+        self.assertEqual(run.usage_limit(rejected), (False, 10))
+        self.assertEqual(run.usage_limit(rejected + "\n" + synthetic + "\n" + done), (False, 10))
+        refusal = json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error": "usage_limit_reached", "result": "You've hit your 5-hour limit"})
+        self.assertEqual(run.usage_limit(rejected + "\n" + refusal), (True, 10))
 
 
 if __name__ == "__main__":

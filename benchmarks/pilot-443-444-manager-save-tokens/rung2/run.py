@@ -15,7 +15,7 @@ reset is more than --max-wait-hours away, or unknown, or the limit is hit again 
 the same command plus --continue finishes the same state folder: every completed row and the ledger are kept. Every
 transcript is copied at once to <state>/transcripts/<case>__<arm>__<trial>/.
 An API overload or server error (see transient_error) is treated the same way with a short backoff instead of the reset
-(--backoff-seconds, then twice, then four times as long); a cell that ends this way a third time becomes an invalid row.
+(--backoff-seconds, then twice as long); a cell that ends this way a third time becomes an invalid row.
 
   python3 run.py --state <dir> --model claude-opus-5-5 --splits dev --arms a control --trials 2
 """
@@ -30,6 +30,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from pathlib import Path
 
 import edits
@@ -184,32 +185,25 @@ def events(stdout):
 
 
 def usage_limit(stdout):
-    """(refused, reset): whether the output shows the account's usage limit, and when it resets (epoch seconds, or None).
+    """(refused, reset): whether the session's final result is the account's usage limit, and when it resets (epoch seconds, or None).
 
-    Refused: the result carries api_error usage_limit_reached, or is an error that says "hit your ... limit", or the
-    CLI's own synthetic message says so, or a rate_limit_event is neither allowed nor a warning and the session never
-    finished with a text answer. An "allowed_warning" event alone is not a refusal."""
-    refused, rejected, worked, resets = False, False, False, []
+    Refused: the result is an error that carries api_error usage_limit_reached or says "hit your ... limit". A session whose
+    result is a successful answer is never refused, whatever else the output holds (a synthetic message, a rate_limit_event).
+    The reset comes from the rate_limit_event windows that are neither allowed nor a warning."""
+    refused, resets = False, []
     for event in events(stdout):
         kind = event.get("type")
         if kind == "rate_limit_event":
             info = event.get("rate_limit_info") or {}
             if info.get("status") not in (None, "allowed", "allowed_warning"):
-                rejected = True
                 windows = [w for w in (info.get("unifiedWindows") or {}).values()
                            if isinstance(w, dict) and w.get("status") not in (None, "allowed", "allowed_warning")]
                 resets += [w["resetsAt"] for w in windows if isinstance(w.get("resetsAt"), (int, float))]
                 if not windows and isinstance(info.get("resetsAt"), (int, float)):
                     resets.append(info["resetsAt"])
-        elif kind == "assistant":
-            message = event.get("message") or {}
-            text = " ".join(b.get("text", "") for b in message.get("content") or [] if isinstance(b, dict) and b.get("type") == "text")
-            refused = refused or (message.get("model") == "<synthetic>" and bool(USAGE_LIMIT.search(text)))
         elif kind == "result":
-            text = event.get("result") or ""
-            refused = refused or event.get("api_error") == "usage_limit_reached" or (bool(event.get("is_error")) and bool(USAGE_LIMIT.search(text)))
-            worked = event.get("subtype") == "success" and not event.get("is_error") and bool(text.strip())
-    return refused or (rejected and not worked), (max(resets) if resets else None)
+            refused = bool(event.get("is_error")) and (event.get("api_error") == "usage_limit_reached" or bool(USAGE_LIMIT.search(event.get("result") or "")))
+    return refused, (max(resets) if resets else None)
 
 
 def transient_error(stdout):
@@ -260,12 +254,12 @@ def cell_of(case, arm, trial):
     return f"{case}__{arm}__{trial}"
 
 
-def keep_transcript(state, cell, stdout, kind=None):
-    """Write the session's transcript into the state folder at once; the fixture folder is tmpfs and a rerun overwrites it."""
+def keep_transcript(state, cell, attempt, stdout, kind):
+    """Write the session's transcript into the state folder at once, under its own name: the fixture folder is tmpfs, and no
+    attempt overwrites another's file. kind is "refused", "transient" or "final" (the one that gets a row)."""
     folder = state / "transcripts" / cell
     folder.mkdir(parents=True, exist_ok=True)
-    name = "transcript.jsonl" if not kind else f"transcript.{kind}-{len(list(folder.glob(f'transcript.{kind}-*')))}.jsonl"
-    (folder / name).write_text(stdout, encoding="utf-8")
+    (folder / f"transcript.{kind}-{attempt}.jsonl").write_text(stdout, encoding="utf-8")
 
 
 def run_one(task, state, model, effort, arms, ledger, cap, backoff=60):
@@ -281,9 +275,8 @@ def run_one(task, state, model, effort, arms, ledger, cap, backoff=60):
         STOP.set()
         return None
     cell = cell_of(case["id"], arm, trial)
-    root = FIXTURES / state.name / cell
-    if root.exists():
-        shutil.rmtree(root)
+    attempt = uuid.uuid4().hex[:8]
+    root = FIXTURES / state.name / f"{cell}.{attempt}"
     work, ctl = build_fixture(root, case, arm, arms)
     started = time.time()
     build = claude_version()
@@ -308,7 +301,7 @@ def run_one(task, state, model, effort, arms, ledger, cap, backoff=60):
     transient = not refused and transient_error(stdout)
     earlier = len(list((state / "transcripts" / cell).glob("transcript.transient-*")))
     again = transient and earlier + 1 < MAX_TRANSIENT
-    keep_transcript(state, cell, stdout, "refused" if refused else "transient" if again else None)
+    keep_transcript(state, cell, attempt, stdout, "refused" if refused else "transient" if again else "final")
     if refused or again:
         with LOCK:
             PAUSE.set()
@@ -373,7 +366,7 @@ def main(argv=None):
     p.add_argument("--continue", dest="continue_run", action="store_true",
                    help="go on with this state folder after exit 5: keep every row in it, run only the cells without one; a folder that does not exist yet starts fresh")
     p.add_argument("--limit-grace-seconds", type=float, default=300, help="wait this long after the reset a usage-limit refusal reported")
-    p.add_argument("--backoff-seconds", type=float, default=60, help="wait after an API overload or server error: this, then twice, then four times as long")
+    p.add_argument("--backoff-seconds", type=float, default=60, help="wait after an API overload or server error: this, then twice as long (a third error makes the cell invalid)")
     p.add_argument("--max-wait-hours", type=float, default=6, help="a reset further away than this (the weekly window) stops the run with exit 5")
     p.add_argument("--resume", type=Path, help="pilot only: carry the valid results of an earlier dev run forward and run the rest")
     options = p.parse_args(argv)

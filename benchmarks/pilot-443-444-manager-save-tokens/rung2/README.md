@@ -55,7 +55,7 @@ session that dies keeps its full reservation. An exclusive `flock` on `ledger.lo
 check spends at the same time. `scored.py` also refuses to start (exit 4) when the cap minus what the ledger already holds is less than
 the 57.3 USD planned maximum (45.5 Sonnet and 11.8 Opus), so a rerun with a new suffix after INVALID or a cap stop needs that much room:
 after a run that charged more than 9.7 USD there is none, and the cap would have to be raised by the owner first. `--continue` (below) skips that
-check, because it goes on with a run already counted. `test_spend.py` tests all of this with a stand-in
+check only when `<suffix>-sonnet-look1/results.jsonl` exists, because then it goes on with a run already counted; a suffix that never ran is checked. `test_spend.py` tests all of this with a stand-in
 `claude`, and a full dry run of `scored.py` (714 sessions, stand-in `claude`, scratch folder) finished all three Sonnet looks and the Opus
 look and charged exactly the stand-in costs.
 
@@ -65,25 +65,28 @@ amendment of 2026-12-08 and the first design's README): on 2026-12-04 this accou
 Opus sessions in 61 minutes, this run is about 51 USD in about an hour as one process, and under the old rule one limit message
 would have voided a paid run that `scored.py` then refuses to repeat under the 67 USD cap.
 
-- *What counts as a refusal* (`run.usage_limit`): a result that carries `api_error: usage_limit_reached`; an error result whose text says
-  "hit your ... limit"; the CLI's own synthetic message saying so; or a `rate_limit_event` whose status is neither `allowed` nor
-  `allowed_warning`, in a session that never ended with a text answer. A warning alone is not a refusal: of the 4,595
-  `rate_limit_event` statuses in this account's earlier benchmark runs, 896 were warnings and 206 were rejections. Other failures (sign-in, an empty answer, a
+- *What counts as a refusal* (`run.usage_limit`): decided from the session's final `result` event only: an error result (`is_error`)
+  that carries `api_error: usage_limit_reached` or whose text says "hit your ... limit". A session whose result is a successful answer
+  is never a refusal, whatever else its output holds: the CLI has message variants ("You've hit your fast limit", "...session limit") that a
+  session can print and still answer, and a synthetic message or a `rate_limit_event` alone decides nothing. The `rate_limit_event`
+  gives only the reset time (`resetsAt` of a window that is neither `allowed` nor a warning). Read-only check on this account's 3,378
+  recorded sessions with a result: all 103 refusals are caught, each with a reset time, and no answered session is flagged. Warnings
+  are not refusals: the recorded `rate_limit_event`s hold 896 warnings and 103 rejections. Other failures (sign-in, an empty answer, a
   timeout, another build or model) are still INVALID, except the API errors below.
 - *API overload and server errors* (`run.transient_error`) get the same treatment with a short backoff instead of the reset: no row,
   cost settled, queued to run again from scratch, whatever the session had done. The exact shape treated this way: a `result` event with
   `is_error` true and `terminal_reason: "api_error"`, not `api_error: "usage_limit_reached"`, and either `api_error_status` of 500 or
   more (an integer) or `api_error_type` of `overloaded_error` or `api_error` (the Anthropic API's names for HTTP 529 and 500). Only the 429
   usage-limit shape is in this account's recorded transcripts; the overload and 5xx shapes follow the same fields and are tested with a
-  stand-in, not with a recorded real error. The backoff is 60 seconds, then 120, then 240 (`--backoff-seconds`), doubling with the
-  cell's earlier attempts; a cell that ends this way a third time becomes an invalid row, the run stops (exit 3), so a persistent fault
+  stand-in, not with a recorded real error. The backoff is 60 seconds, then 120 (`--backoff-seconds`, doubling with the
+  cell's earlier attempts); a cell that ends this way a third time becomes an invalid row, the run stops (exit 3), so a persistent fault
   still voids it. A 900-second timeout, a build or model mismatch and every other invalid row stay INVALID at once. The argument below
   covers these errors as well: the session is run again because the API failed it, whatever its result would have been.
 - *What the runner does.* The refused session gets no row. Its reported cost is charged to the ledger (its reservation in full when
   it reported none). The runner starts no new session, lets the sessions in flight finish (any of them that was also refused is
   treated the same way), waits until the reset time the event gives (`resetsAt`, epoch seconds) plus 5 minutes
   (`--limit-grace-seconds`), and goes on with the refused sessions first, in their original order, then the rest of the schedule. Each
-  refused session runs again from scratch in a fresh fixture. After six pauses in one look it stops instead of waiting again.
+  refused session runs again from scratch in a fresh fixture folder of its own (`<cell>.<8 hex digits>`), so a session left running after a kill cannot write into a later attempt's call log. After six pauses in one look it stops instead of waiting again.
 - *When it stops instead of waiting.* When the reset is more than 6 hours away (`--max-wait-hours`; the weekly window), or no refusal
   gave a reset time, the run stops with **exit 5**, logs `PAUSE: ...` and the resume command. Nothing is voided: every completed row and
   the ledger stay, and the same command plus `--continue` goes on in the same state folders, running only the cells that have no row:
@@ -93,25 +96,28 @@ would have voided a paid run that `scored.py` then refuses to repeat under the 6
   ```
 
   Exit 5 can be followed by exit 5 again. `--continue` refuses a state folder that holds an invalid row (that run is void).
-- *Why this does not depend on outcomes.* A session is run again because the account refused it, before it could pass or fail
-  anything: the reason is the same whatever the result would have been, and a refused session produces no row, so no result is dropped
-  or replaced. Every case-arm cell ends with exactly one complete row; `results.jsonl` is written in the schedule's order when a
+- *Why this does not depend on outcomes.* A session is run again because the account refused it (or the API failed it), not because of
+  what it did: the reason is the same whatever the result would have been, and a refused session produces no row, so no result is dropped
+  or replaced. A refusal can come after tool calls (19 of the 103 recorded did, costing up to 0.80 USD), so a refused session may already
+  have done what its key grades; the re-run is a fresh draw. What remains is a small selection effect: longer sessions are more likely to
+  be cut and drawn again, limited to the cells in flight at a pause (at most 6 on Sonnet or 4 on Opus per pause). Every case-arm cell ends with exactly one complete row; `results.jsonl` is written in the schedule's order when a
   look ends, whether or not it paused, so the rows `analyze` reads are the same as in a run that never hit the limit. A session that
   reached an answer is never run again, and an invalid one is never run again at all.
 - *Cost.* Refused sessions are charged and run again, so a pause costs more than the 51.3 USD expected (up to the reservation of
-  each refused session, 0.60 or 1.00 USD, when it was cut off late; one refused Opus session of 2026-12-02 reported 0.63 USD). The
+  each refused session, 0.60 or 1.00 USD, when it was cut off late; one refused Opus session of 2026-12-02 reported 0.63 USD, the largest recorded refusal cost 0.80 USD). The
   spend cap still applies to every reservation; a run that reaches it ends with exit 4 as before.
 - *Tested* in [test_limit.py](test_limit.py) with a stand-in `claude` that answers, refuses for a stretch of sessions with a
   `rate_limit_event` and a reset a few seconds ahead, and answers again: the run pauses, resumes, reruns exactly the refused sessions
   and ends with one row per cell, the ledger equal to every reported cost and the rows file equal to a run without refusals; with a reset
-  seven hours ahead it stops with exit 5 and `--continue` finishes it. A stand-in that overloads three sessions is rerun and ends like a clean run; one that always overloads one cell ends with exit 3 at its third attempt.
+  seven hours ahead it stops with exit 5 and `--continue` finishes it. A stand-in that prints a synthetic limit message and then answers gets its row and no pause; a session left running after `kill -9` of the runner writes nothing into the `--continue` re-run. A stand-in that overloads three sessions is rerun and ends like a clean run; one that always overloads one cell ends with exit 3 at its third attempt.
 
 **First invalid row stops the run.** Any invalid row that is not a usage-limit refusal sets the stop flag at once: no further session
 starts, sessions in flight finish, the run exits 3, and the whole run is repeated with a new suffix as before. Earlier a wrong
 build or model id let the rest of the look run and be charged (18.48 USD at stand-in prices) before exit 3.
 
-**Raw outputs.** Each session's transcript is written to `<state folder>/transcripts/<case>__<arm>__<trial>/transcript.jsonl` as soon
-as the session ends (a refused one as `transcript.refused-<n>.jsonl`, one that met an API error as `transcript.transient-<n>.jsonl`), beside the fixture folder's copy under `/tmp/claude-1000`, which is
+**Raw outputs.** Each session's transcript is written to `<state folder>/transcripts/<case>__<arm>__<trial>/transcript.<kind>-<attempt>.jsonl` as soon
+as the session ends, one file per attempt so a re-run never overwrites another (`<kind>` is `final` for the session that gets a row, `refused`
+for a usage-limit refusal, `transient` for an API error that was run again), beside the fixture folder's copy under `/tmp/claude-1000`, which is
 tmpfs and is lost at a reboot. The init events to read from them are therefore kept with the run.
 
 **Design chosen: two arms, no per-edit isolation, all 200 clusters on Sonnet, 26 on Opus.** [plan_final.py](plan_final.py)

@@ -80,7 +80,8 @@ def main(argv=None):
         with spend.hold(ledger):
             left = options.cap_usd - spend.spent(ledger)
             need = sum(PLANNED_MAX_USD.values())
-            if left < need and not options.continue_run:
+            resuming = options.continue_run and (parent / f"{options.suffix}-sonnet-look1" / "results.jsonl").exists()
+            if left < need and not resuming:
                 print(f"STOP: {left:.2f} USD of the {options.cap_usd} USD cap is left, less than the {need:.2f} USD the run may need", flush=True)
                 return 4
             extra = ["--limit-grace-seconds", str(options.limit_grace_seconds), "--backoff-seconds", str(options.backoff_seconds)] + (["--continue"] if options.continue_run else [])
