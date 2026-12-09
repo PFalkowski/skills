@@ -59,7 +59,7 @@ check, because it goes on with a run already counted. `test_spend.py` tests all 
 `claude`, and a full dry run of `scored.py` (714 sessions, stand-in `claude`, scratch folder) finished all three Sonnet looks and the Opus
 look and charged exactly the stand-in costs.
 
-**Usage limit: pause and resume.** A session the account's usage limit turns away is not a run, and the run does not end at it.
+**Usage limit: pause and resume.** A session the account's usage limit turns away (or the API fails with an overload or server error, below) is not a run, and the run does not end at it.
 This replaces, for this run only, the older rule that any limit message makes the run INVALID (the "Missing results" rule of the
 amendment of 2026-12-08 and the first design's README): on 2026-12-04 this account hit its five-hour limit after about 32 USD of
 Opus sessions in 61 minutes, this run is about 51 USD in about an hour as one process, and under the old rule one limit message
@@ -68,8 +68,17 @@ would have voided a paid run that `scored.py` then refuses to repeat under the 6
 - *What counts as a refusal* (`run.usage_limit`): a result that carries `api_error: usage_limit_reached`; an error result whose text says
   "hit your ... limit"; the CLI's own synthetic message saying so; or a `rate_limit_event` whose status is neither `allowed` nor
   `allowed_warning`, in a session that never ended with a text answer. A warning alone is not a refusal: of the 4,595
-  `rate_limit_event` statuses in this account's earlier benchmark runs, 896 were warnings and 206 were rejections. Other failures (`overloaded`, sign-in,
-  an empty answer, a timeout, another build or model) are still INVALID.
+  `rate_limit_event` statuses in this account's earlier benchmark runs, 896 were warnings and 206 were rejections. Other failures (sign-in, an empty answer, a
+  timeout, another build or model) are still INVALID, except the API errors below.
+- *API overload and server errors* (`run.transient_error`) get the same treatment with a short backoff instead of the reset: no row,
+  cost settled, queued to run again from scratch, whatever the session had done. The exact shape treated this way: a `result` event with
+  `is_error` true and `terminal_reason: "api_error"`, not `api_error: "usage_limit_reached"`, and either `api_error_status` of 500 or
+  more (an integer) or `api_error_type` of `overloaded_error` or `api_error` (the Anthropic API's names for HTTP 529 and 500). Only the 429
+  usage-limit shape is in this account's recorded transcripts; the overload and 5xx shapes follow the same fields and are tested with a
+  stand-in, not with a recorded real error. The backoff is 60 seconds, then 120, then 240 (`--backoff-seconds`), doubling with the
+  cell's earlier attempts; a cell that ends this way a third time becomes an invalid row, the run stops (exit 3), so a persistent fault
+  still voids it. A 900-second timeout, a build or model mismatch and every other invalid row stay INVALID at once. The argument below
+  covers these errors as well: the session is run again because the API failed it, whatever its result would have been.
 - *What the runner does.* The refused session gets no row. Its reported cost is charged to the ledger (its reservation in full when
   it reported none). The runner starts no new session, lets the sessions in flight finish (any of them that was also refused is
   treated the same way), waits until the reset time the event gives (`resetsAt`, epoch seconds) plus 5 minutes
@@ -95,14 +104,14 @@ would have voided a paid run that `scored.py` then refuses to repeat under the 6
 - *Tested* in [test_limit.py](test_limit.py) with a stand-in `claude` that answers, refuses for a stretch of sessions with a
   `rate_limit_event` and a reset a few seconds ahead, and answers again: the run pauses, resumes, reruns exactly the refused sessions
   and ends with one row per cell, the ledger equal to every reported cost and the rows file equal to a run without refusals; with a reset
-  seven hours ahead it stops with exit 5 and `--continue` finishes it.
+  seven hours ahead it stops with exit 5 and `--continue` finishes it. A stand-in that overloads three sessions is rerun and ends like a clean run; one that always overloads one cell ends with exit 3 at its third attempt.
 
 **First invalid row stops the run.** Any invalid row that is not a usage-limit refusal sets the stop flag at once: no further session
 starts, sessions in flight finish, the run exits 3, and the whole run is repeated with a new suffix as before. Earlier a wrong
 build or model id let the rest of the look run and be charged (18.48 USD at stand-in prices) before exit 3.
 
 **Raw outputs.** Each session's transcript is written to `<state folder>/transcripts/<case>__<arm>__<trial>/transcript.jsonl` as soon
-as the session ends (a refused one as `transcript.refused-<n>.jsonl`), beside the fixture folder's copy under `/tmp/claude-1000`, which is
+as the session ends (a refused one as `transcript.refused-<n>.jsonl`, one that met an API error as `transcript.transient-<n>.jsonl`), beside the fixture folder's copy under `/tmp/claude-1000`, which is
 tmpfs and is lost at a reboot. The init events to read from them are therefore kept with the run.
 
 **Design chosen: two arms, no per-edit isolation, all 200 clusters on Sonnet, 26 on Opus.** [plan_final.py](plan_final.py)
@@ -590,7 +599,7 @@ regressed, then runs the Opus subsample (`final-opus-look1`). Verdicts: `final-s
 | code | meaning | what to do |
 |---|---|---|
 | 0 | finished | read the two analysis files |
-| 3 | INVALID: the first session that failed, was empty, timed out or ran on another build or model than the pin stopped the run (no usage-limit refusal counts) | repeat the whole run with `--suffix final2`, same ledger (needs 57.3 USD of cap left, see Spend guard) |
+| 3 | INVALID: the first session that failed (or met an API error three times), was empty, timed out or ran on another build or model than the pin stopped the run (no usage-limit refusal counts) | repeat the whole run with `--suffix final2`, same ledger (needs 57.3 USD of cap left, see Spend guard) |
 | 4 | the 67 USD cap, a second run holding the lock, or too little cap left to start | read the log; do not raise the cap without the owner |
 | 5 | the usage limit stopped the run: reset more than 6 hours away or unknown, or six pauses in a look | after the reset: `python3 scored.py --state-parent $S --suffix final --continue` (nothing is void) |
 

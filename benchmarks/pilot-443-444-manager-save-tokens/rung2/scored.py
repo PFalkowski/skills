@@ -8,6 +8,7 @@ After every Sonnet look it writes <suffix>-sonnet-rows.jsonl and <suffix>-sonnet
 `efficient_pinned.py analyze` says so ("all claims decided" or "critical case"). Opus runs after Sonnet unless Sonnet was
 INVALID or hit the cap. A rerun after INVALID or a cap stop uses a new suffix; the ledger and its cap are shared.
 
+An API overload or server error is handled like it with a 60, 120 second backoff, and a cell that ends so a third time is INVALID.
 A refusal by the account's usage limit is not INVALID: the refused session gets no row and runs again from scratch (see run.py),
 after the reset the refusal reported plus 5 minutes. When the reset is more than 6 hours away or unknown, the run stops with exit 5;
 the same command plus --continue goes on in the same state folders, keeping every row and the ledger.
@@ -66,6 +67,7 @@ def main(argv=None):
     p.add_argument("--cap-usd", type=float, default=spend.CAP_USD)
     p.add_argument("--continue", dest="continue_run", action="store_true", help="go on after exit 5, in the same state folders")
     p.add_argument("--limit-grace-seconds", type=float, default=300)
+    p.add_argument("--backoff-seconds", type=float, default=60)
     options = p.parse_args(argv)
     parent = options.state_parent.expanduser().resolve()
     problems = freeze.check()
@@ -81,7 +83,7 @@ def main(argv=None):
             if left < need and not options.continue_run:
                 print(f"STOP: {left:.2f} USD of the {options.cap_usd} USD cap is left, less than the {need:.2f} USD the run may need", flush=True)
                 return 4
-            extra = ["--limit-grace-seconds", str(options.limit_grace_seconds)] + (["--continue"] if options.continue_run else [])
+            extra = ["--limit-grace-seconds", str(options.limit_grace_seconds), "--backoff-seconds", str(options.backoff_seconds)] + (["--continue"] if options.continue_run else [])
             for name in ("sonnet", "opus"):
                 code = one_model(parent, options.suffix, name, options.cap_usd, extra)
                 if code:
