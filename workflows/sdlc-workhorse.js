@@ -74,12 +74,10 @@ const maxPlanRounds = cfg.maxPlanRounds ?? 2
 if (!(maxPlanRounds >= 1)) throw new Error('sdlc-workhorse: maxPlanRounds must be at least 1 — the design gate cannot be skipped.')
 const maxSlices = cfg.maxSlices ?? 12
 // Refuters are the dominant cost of a run — 93 of 103 agents on a measured P3 fix, because every
-// gate refuted every extracted claim with three lenses and each plan round re-proved the last
-// round's claims from scratch. The answer is NOT fewer lenses: three perspective-diverse attacks
-// is what makes a verdict worth having, and thinning it degrades the check on the claims that
-// matter most. It is to spend them on the claims the artifact actually rests on. An extractor
-// handed a verbose spec will happily call fifteen things load-bearing; this bounds how many get
-// the full triple, most-blast-radius first, and says out loud what it dropped.
+// gate refuted every extracted claim and each plan round re-proved the last round's claims from
+// scratch. Each claim gets one refuter, and the budget goes to the claims the artifact actually
+// rests on. An extractor handed a verbose spec will happily call fifteen things load-bearing;
+// this bounds how many get a refuter, most-blast-radius first, and says out loud what it dropped.
 const maxClaimsPerGate = cfg.maxClaimsPerGate ?? 3
 // code-review-grill decides its Step 0 stance without asking, and has one human gate, Step 7 (posting). The script
 // sets the stance below and pre-answers that gate — there is no human to ask.
@@ -623,71 +621,59 @@ const RETRO_SCHEMA = {
 }
 
 // ---------------------------------------------------------------------------
-// Truth before all. Every load-bearing claim at a gate is decomposed and
-// attacked by perspective-diverse refuters. Unprovable is treated as FALSE —
+// Truth before all. Every load-bearing claim at a gate is attacked by a refuter.
+// Unprovable is treated as FALSE —
 // that is the whole point, and it is arithmetic here rather than a good
 // intention. Discovering a premise is wrong is a success of the process.
 // ---------------------------------------------------------------------------
-const LENSES = [
-  'correctness — is the claim simply, factually wrong?',
-  'evidence — is it asserted rather than shown? If executable, demand the run and its output; otherwise demand the path:line or the source.',
-  'reproduction — if you actually did what it says, would you observe what it claims?',
-]
+const REFUTER_LENS = 'correctness — is the claim simply, factually wrong?'
 
 // A claim's truth does not depend on which artifact quoted it, so proving it twice in one run buys
 // nothing. This matters most exactly where it hurt: a second plan round re-extracts most of the
-// first round's claims, and without this it pays the full triple for every one of them again.
+// first round's claims, and without this it pays for a refuter on every one of them again.
 // Scoped to a single run deliberately — across runs the repo has moved, and a git-state fact rots
 // the moment master does.
 const provenMemo = new Map()
 
-// Weaker evidence leaves a claim open rather than refuting it; the caller still holds only a confirmed majority.
+// Weaker evidence leaves a claim open rather than refuting it; the caller still holds only a confirmed claim.
 const EVEN_HANDED_OPENING = `Settle this claim either way on the same basis. Answer "refuted" or "confirmed" only on a run ` +
   `with its actual output, a quoted source, or two independent authoritative sources; otherwise answer "unverifiable" ` +
   `and say what would settle it.`
 
 // The fallbacks pass memo: false: they re-check a claim with evidence its first check did not have.
-async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = String(claim).trim(), memo = true, refuters = LENSES.length } = {}) {
+async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = String(claim).trim(), memo = true } = {}) {
   if (memo && provenMemo.has(memoKey)) return provenMemo.get(memoKey)
-  const lenses = LENSES.slice(0, refuters)
-  const votes = await parallel(lenses.map((lens, i) => () =>
+  const [vote] = await parallel([() =>
     agent(
       `${EVEN_HANDED_OPENING}\n\n` +
       `Claim: ${claim}\nWhy it is load-bearing: ${whyLoadBearing}\n` +
       `${context ? `Context:\n${context}\n` : ''}\n` +
-      `Your lens for this attempt: ${lens}\n\n` +
+      `Your lens for this attempt: ${REFUTER_LENS}\n\n` +
       // The evidence METHOD belongs to the fact-check skill — invoke it rather than
       // restating it here, or this workflow silently keeps a stale copy of the
-      // method the day fact-check improves. The VERDICT is not delegated: the
-      // caller counts these votes, so no single agent decides what is proven.
+      // method the day fact-check improves. The verdict is the refuter's own; the
+      // script only maps its status to proven, refuted or unverified.
       `Use the "fact-check" skill to ground this. Follow its method — the claim type fixes it, not your convenience: ` +
       `executable (what the code does at runtime) → run a minimal script and paste its ACTUAL output, never a ` +
       `citation or link in its place; about this codebase → cite the exact path:line; documentable → confirm across ` +
       `two or more independent authoritative sources. Attach the evidence itself, never your confidence.\n\n` +
-      `Return only your own verdict on this one claim. You are one vote of ${lenses.length}; do not try to reach a ` +
-      `balanced conclusion on your own — attack the claim from your lens and report what you actually found.\n\n` +
+      `Return only your own verdict on this one claim: attack it from your lens and report what you actually found.\n\n` +
       READ_ONLY_RULE,
-      { label: `refute:${i + 1}`, phase: phaseName, model: tiers.verify, effort: efforts.verify, schema: REFUTE_SCHEMA }
+      { label: 'refute:1', phase: phaseName, model: tiers.verify, effort: efforts.verify, schema: REFUTE_SCHEMA }
     )
-  ))
-  const valid = votes.filter(Boolean)
+  ])
   // Not memoized: no verdict is not a verdict, and a transient agent failure must not pin this
   // claim as unproven for the rest of the run.
-  if (!valid.length) return { proven: false, unverified: true, why: 'no verifier returned a verdict — treated as unproven' }
-  const confirmed = valid.filter(v => v.status === 'confirmed')
-  const refuted = valid.filter(v => v.status === 'refuted')
-  const majority = (side, other) => side.length > other.length && side.length >= Math.ceil(lenses.length / 2)
-  const isProven = majority(confirmed, refuted)
+  if (!vote) return { proven: false, unverified: true, why: 'no verifier returned a verdict — treated as unproven' }
+  const isProven = vote.status === 'confirmed'
   const verdict = {
     proven: isProven,
-    // No majority either way: a premise treats that as false, a review finding as open.
-    unverified: !isProven && !majority(refuted, confirmed),
-    why: refuted.length ? refuted.map(v => v.evidence).join(' | ')
-       : confirmed.length ? confirmed.map(v => v.evidence).join(' | ')
-       : valid.map(v => v.evidence).join(' | '),   // all-unverifiable: carry the reason and command onward
-    votes: valid,
+    // An unverifiable claim is open: a premise treats that as false, a review finding as open.
+    unverified: vote.status === 'unverifiable',
+    why: vote.evidence,
+    votes: [vote],
   }
-  if (memo && valid.length === votes.length) provenMemo.set(memoKey, verdict)
+  if (memo) provenMemo.set(memoKey, verdict)
   return verdict
 }
 
@@ -831,7 +817,7 @@ async function decompose(c, planText) {
   return { status: verdictOf('root'), trail }
 }
 
-// The agent that answers a claim never settles it: fresh refuters re-check every answer.
+// The agent that answers a claim never settles it: a fresh refuter re-checks every answer.
 async function answerRound(unsettled, planText) {
   const open = unsettled.filter((c, i) => unsettled.findIndex(d => claimKey(d) === claimKey(c)) === i)
   if (!open.length) return
@@ -839,10 +825,10 @@ async function answerRound(unsettled, planText) {
   let noAnswer = 'the answer round gave no answer for it'
   try {
     const reply = await agent(
-      `The plan review approved this plan, but no refuter majority and no decomposition settled the load-bearing ` +
+      `The plan review approved this plan, but no refuter and no decomposition settled the load-bearing ` +
       `claims below. Answer each claim once, by its id:\n` +
       `- "answered": give the evidence that settles it (a run with its actual output, an exact path:line, or two ` +
-      `independent sources). Reword it in "claim" only if the plan rests on the new wording. Fresh refuters re-check it.\n` +
+      `independent sources). Reword it in "claim" only if the plan rests on the new wording. A fresh refuter re-checks it.\n` +
       `- "withdrawn": the plan does not rest on it; give the reason.\n` +
       `- "settled-by-test": only as the last resort, when nothing short of running the built code settles it; name ` +
       `the test in "test". The build writes that test first, and it must fail before the change exists; the claim blocks ` +
@@ -1115,8 +1101,8 @@ const decompositions = new Map()
 const planClaims = []
 const claimKey = c => String(c.claim).trim()
 const firmness = c => c.proven ? 2 : c.unverified ? 1 : 0
-// An atom's refutation is a counterexample the whole-claim refuters never answered, so it outlives a fresh
-// majority that confirms; any other cached verdict only fills in where the fresh check settled nothing.
+// An atom's refutation is a counterexample the whole-claim refuter never answered, so it outlives a fresh
+// refuter that confirms; any other cached verdict only fills in where the fresh check settled nothing.
 const adoptDecomposition = (c, d) => { if (d.status === 'refuted' || c.unverified) Object.assign(c, { status: d.status, trail: [...d.trail] }) }
 let planUnchecked = []          // only the last round's plan is built on, so only its gaps count
 for (let round = 1; round <= maxPlanRounds; round++) {
@@ -1608,13 +1594,13 @@ const buildStages = [
       proven(f.summary, f.failureScenario, 'Review',
         `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}\n${rangeNote(prev.range)}` +
         (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : ''),
-        { memoKey: `${slice.id}::${f.file || ''}::${f.summary}`, refuters: blocksMerge(f) ? LENSES.length : 1 })
+        { memoKey: `${slice.id}::${f.file || ''}::${f.summary}` })
         .then(v => ({ ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }))
     ))
     const real = verified.filter(f => f && f.confirmed)
     const unadjudicated = findings.filter((f, i) => blocksMerge(f) && (!verified[i] || verified[i].unverified))
     if (unadjudicated.length) {
-      record.unchecked.push(`slice ${slice.id}: ${unadjudicated.length} finding(s) unadjudicated — the refuters reached no majority either way`)
+      record.unchecked.push(`slice ${slice.id}: ${unadjudicated.length} finding(s) unadjudicated — the refuter could not settle it`)
     }
     say(`slice ${slice.id}: ${findings.length} finding(s), ${real.length} survived verification`)
     return { ...prev, findings: real }
