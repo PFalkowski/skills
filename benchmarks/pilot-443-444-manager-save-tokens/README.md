@@ -21,6 +21,8 @@ toward the kinds with room. Nothing in this folder is edited by that choice; its
 `run.py` here is not to be run for a scored result. The suite did not use a rung of the ladder, because it never
 produced a score.
 
+After the design was set aside, a private project name in two case texts (one test case and the format examples) was replaced by a made-up name and `frozen.json` was rewritten for those two files; this design was never scored, so no result depends on them.
+
 ## The claim, stated so it can fail
 
 Arm B (the two files at `7faae5e`, the merge of PR 451, which follows PR 450) makes a Claude Opus 5.5

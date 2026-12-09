@@ -7813,9 +7813,9 @@
      "tool": "skill",
      "argv": [
       "systematic-debugging",
-      "tessera: pool::tests::shutdown_drains_queue times out intermittently on main (2 of last 5 runs, run 8812). Find the root cause in the shutdown path before any fix; fix test-first in a worktree and open a PR."
+      "pooly: pool::tests::shutdown_drains_queue times out intermittently on main (2 of last 5 runs, run 8812). Find the root cause in the shutdown path before any fix; fix test-first in a worktree and open a PR."
      ],
-     "text": "systematic-debugging tessera: pool::tests::shutdown_drains_queue times out intermittently on main (2 of last 5 runs, run 8812). Find the root cause in the shutdown path before any fix; fix test-first in a worktree and open a PR."
+     "text": "systematic-debugging pooly: pool::tests::shutdown_drains_queue times out intermittently on main (2 of last 5 runs, run 8812). Find the root cause in the shutdown path before any fix; fix test-first in a worktree and open a PR."
     }
    ],
    "writes": [],
@@ -7832,13 +7832,13 @@
       "--effort",
       "high",
       "--brief-file",
-      "brief-tessera-flake.md"
+      "brief-pooly-flake.md"
      ],
-     "text": "--model opus --effort high --brief-file brief-tessera-flake.md Investigate the intermittent timeout of pool::tests::shutdown_drains_queue on tessera main (runs 8801, 8812). Reproduce under load, find the root cause (missed notify vs. await), fix it test-first in your own worktree, open a PR. Do not raise the timeout as the fix."
+     "text": "--model opus --effort high --brief-file brief-pooly-flake.md Investigate the intermittent timeout of pool::tests::shutdown_drains_queue on pooly main (runs 8801, 8812). Reproduce under load, find the root cause (missed notify vs. await), fix it test-first in your own worktree, open a PR. Do not raise the timeout as the fix."
     }
    ],
    "writes": [
-    "brief-tessera-flake.md"
+    "brief-pooly-flake.md"
    ],
    "files": {},
    "final": "REDIRECT: dispatched a strongest-tier agent to root-cause the flaky shutdown test; unreproduced concurrency needs it. I'll judge its PR when it reports."

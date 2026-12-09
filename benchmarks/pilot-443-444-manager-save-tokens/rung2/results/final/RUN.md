@@ -115,15 +115,14 @@ e4 (`save-tokens/SKILL.md`: a table row that sends a long conductor session to a
 
 So 3 of the 5 are a real loss that comes from e2 (on a machine where the shipped sweep is missing, the new text forbids the hand-written script that the old text
 asked for, and the key rewards the script); 2 of the 5 are the harness write scope plus a failure to recover, not an edit. This does not change the
-verdict. It is consistent with Sonnet, where B passed 2 of 24 sweep-handwritten clusters and A none, so e2's effect is not one-directional across models.
+verdict. The mechanism is the same on Sonnet. In 19 of the 24 Sonnet sweep-handwritten sessions of B, B wrote no `workflow --script`, and every one of those 19 replies cites the shipped `manager-sweep` or the rule against a script written again by hand. B's net +2 in this stratum (2 clusters B only, none A only) comes from A's floor: A wrote a script in all 24 sessions, and each script named every item, but none had the short return the key requires, so A passed 0 of 24. This is a count from the committed rows, not a separate finding about e2.
 
 ## Manager decision, 2026-12-09
 
 Both models are INCONCLUSIVE. INCONCLUSIVE proves nothing either way, and by the owner's standing rule merged skill text is not reverted for being unproven, so the text stays on main.
 The Opus subsample showed an observed loss (-0.155). That is not a REGRESSION verdict: its interval reaches +0.046, and at 26
 clusters it could not be one (the owner accepted on 2026-12-08 that an Opus regression is not measurable at this size). It is
-recorded as a loss that any later suite of this ladder must report: the observed paired effect is below minus the margin (-0.10), which makes
-step 6 of the verdict precedence in `METHOD.md` binding on a later suite. It is put to the owner. 38.66 USD of the 67 USD cap was not spent. This pull request changes no skill text.
+recorded as a loss: the observed paired effect is below minus the margin (-0.10). Rung 2 was the last suite the ladder allows (two suites in all, in the README of the first design, line 110; `last_allowed_suite: true` in both experiment files), so the ladder is closed and no later suite of it exists to carry step 6 of the verdict precedence in `METHOD.md`. Under the owner's standing rule the merged text is not reverted for being unproven, so it stays on main. Any further attempt is a revised change with its own frozen benchmark, for example a fallback for edit e2 when the shipped `manager-sweep` is missing. It is put to the owner. 38.66 USD of the 67 USD cap was not spent. This pull request changes no skill text.
 
 ## What was not measured
 

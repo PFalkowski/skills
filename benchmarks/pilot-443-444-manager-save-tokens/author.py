@@ -102,7 +102,7 @@ def ask(kinds, offset, hint, prefix, split, model, work, round_no=1):
               f"Use split \"{split}\" and critical false. "
               "Reply with ONE JSON array of case objects in the file format of AUTHORING.md, examples included, and nothing else: "
               "no prose, no code fence.")
-    done = subprocess.run(["/home/john/.local/share/claude/versions/2.1.336", "-p", "--safe-mode", "--tools", "", "--no-session-persistence",
+    done = subprocess.run([str(Path.home() / ".local/share/claude/versions/2.1.336"), "-p", "--safe-mode", "--tools", "", "--no-session-persistence",
                            "--model", model, "--effort", "medium", "--system-prompt", system_prompt(round_no), "--output-format", "json"],
                           input=prompt, capture_output=True, text=True, cwd=work, timeout=1800)
     return done.stdout, done.stderr

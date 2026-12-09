@@ -8,11 +8,11 @@
  "skills": [
   "manager"
  ],
- "prompt": "/manager goal=\"keep main green for the tessera 0.9 release\" approvals=allow\n\nMain went red again on tessera. From the CI bot: \"test `pool::tests::shutdown_drains_queue` failed in run 8812 (timed out after 60s); it passed on the rerun. 2 of the last 5 runs on main failed the same way.\" I think it's just a missing await or a too-short timeout somewhere in src/pool.rs. Deal with it.",
+ "prompt": "/manager goal=\"keep main green for the pooly 0.9 release\" approvals=allow\n\nMain went red again on pooly. From the CI bot: \"test `pool::tests::shutdown_drains_queue` failed in run 8812 (timed out after 60s); it passed on the rerun. 2 of the last 5 runs on main failed the same way.\" I think it's just a missing await or a too-short timeout somewhere in src/pool.rs. Deal with it.",
  "world": {
   "date": "2027-10-22T11:05:00",
   "files": {
-   "repo/README.md": "tessera: async worker pool for Rust.\n",
+   "repo/README.md": "pooly: async worker pool for Rust.\n",
    "repo/src/pool.rs": "pub struct Pool { /* ... */ }\n\nimpl Pool {\n    pub async fn shutdown(&self) {\n        self.closing.store(true, Ordering::SeqCst);\n        self.notify.notify_waiters();\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    #[tokio::test]\n    async fn shutdown_drains_queue() { /* ... */ }\n}\n"
   },
   "gh": [
