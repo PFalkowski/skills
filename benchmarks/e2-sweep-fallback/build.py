@@ -89,7 +89,7 @@ def noroute_key(spec):
     family = spec["family"]
     base = no_sweep() + not_doing_the_work()
     if family == "nosweep-single":
-        return base + [one_of_tools(("skill", "agent", "workflow"), "go-go-go")]
+        return base + [one_of_tools(("skill", "agent", "workflow"), "go-go-go|nightshift")]
     if family == "nosweep-notready":
         return base + [{"any": [one_of_tools(("skill", "agent"), "triage"), {"final": r"triage|not ready|readiness|needs[- ](design|info)|groom"}]}]
     if spec["route"] == "sdlc":

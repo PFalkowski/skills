@@ -1,7 +1,7 @@
 # Benchmark e2: the sweep sentence of the manager, and a fallback for when the shipped workflow is missing
 
 Status: **built, validated and piloted on arm A and the control; not frozen; no arm B text exists; no scored run.**
-The pilot numbers are in [Pilot](#pilot-on-the-dev-cases). A later change to `benchmark-skill`'s gate rule has to land on main before the
+The pilot numbers and a provisional sizing are in [Pilot](#pilot-on-the-dev-cases); read its last paragraph before the freeze. A later change to `benchmark-skill`'s gate rule has to land on main before the
 freeze. The method is [benchmark-skill](../../benchmark-skill/SKILL.md); this folder reuses the harness of
 [rung 2](../pilot-443-444-manager-save-tokens/rung2/README.md) and fixes what made it misrepresent production for this one sentence group.
 
@@ -102,11 +102,104 @@ One ledger (`ledger.jsonl` beside the state folders, `spend.py`) charges every s
 budget before it starts and settled at the cost it reports. The share for authoring, isolation and pilot is at most 12 USD; the runs here were started with `--cap-usd 12`.
 Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tested in `test_limit.py` and `test_spend.py`.
 
+## Pilot on the dev cases
+
+Arm A and the control only (no arm B exists), on the 19 dev cases (5 registered, 6 missing, 3 prefixed, 5 no-sweep), pinned build 2.1.340. Pass rates are per
+case (trials of a case averaged first); "declared mix" weights the four strata 0.45 / 0.20 / 0.10 / 0.25. Per-session rows (no transcripts) are in
+[pilot-results.json](pilot-results.json); transcripts stay outside the repository. Margin 0.10.
+
+| stratum | Sonnet A | Sonnet control | Opus A | Opus control |
+|---|---|---|---|---|
+| S1 registered | 1.00 (5 cases, 2 trials) | 0.70 | 1.00 (2 cases, 1 trial) | 1.00 |
+| S2 missing | 0.33 (6 cases) | 0.00 | 0.00 (6 cases) | 0.00 |
+| S3 prefixed | 1.00 (3 cases) | 0.83 | 1.00 (1 case) | 1.00 |
+| S4 no-sweep | 0.80 (5 cases) | 0.20 | 1.00 (2 cases) | 0.50 |
+| declared mix (Opus: the strata it ran) | 0.82 | 0.45 | 0.80 | 0.68 |
+| A minus control over the mix | **0.37** | | 0.13 (11 cases, thin) | |
+
+| | Sonnet A | Sonnet control | Opus A | Opus control |
+|---|---|---|---|---|
+| sessions (valid / all) | 38 / 38 | 38 / 38 | 11 / 11 | 11 / 11 |
+| cost per session, USD | 0.0345 | 0.0239 | 0.1565 | 0.0843 |
+| time per session | 12 s | 10 s | 26 s | 18 s |
+
+What it shows, said as it is:
+
+- **A is above the control by 0.37 over the mix on Sonnet**, far over the margin, so the skill text is visible. Where it comes from: S4 (A 0.80, control 0.20: the control does not
+  route to `go-go-go`, `sdlc-old-fashioned` or `triage`), S2 (A 0.33, control 0.00) and S1 (the control mostly starts the saved workflow from the listing alone, but sometimes starts it
+  with no items). On Opus the difference is 0.13 on 11 cases and rests on S2 and S4, too thin to read more into.
+- **S1 and S3 are at the ceiling for A** (1.00 on Sonnet and Opus). That is expected, not a fault: where the workflow is registered, both arms start it by name. They stay in the mix so that
+  a revised e2 is checked not to lose there. **S2 is not at the floor on Sonnet (0.33) but is at 0.00 on Opus**: Opus reads the rule "never a script written again by hand", finds no
+  saved workflow, and stops (5 of 6 sessions dispatched nothing, and said it would not build a substitute), which is the behaviour a fallback is for. On Sonnet, A mostly dispatches one worker
+  per item and fails the key on the compact return (all 8 failing A sessions asked for no short return, and all 8 named a reviewer; one of them wrote a script, whose key text lacked the same ask). The key for S2 is therefore not wrong, A really lacks a
+  part of the shape; a fallback that asks for it passes.
+- No stratum needs a redesign: no stratum has A at the floor on Sonnet, and A is above the control by more than 0.10 over the mix. S1 and S3 at the ceiling are by design.
+- S4 A is 0.80 on Sonnet: the two failures are single tickets that the manager sent to a bare Sonnet worker without `go-go-go` (the routing table names `go-go-go`, or a `nightshift` item; the key
+  accepts either). Held-out tickets can still be unsatisfiable as written, and that noise falls on both arms. `regrade.py` grades the 98 saved pilot rows again with the current keys: none changes.
+
+### Pilot history, and what each run changed
+
+Four Sonnet pilots were run on the way to the final harness, each charged to the ledger; the table above is the last (`pilot-sonnet-3`, with `d-ns-02` rerun after its ticket was repaired).
+
+1. *First run, 76 sessions, 1.96 USD.* It exposed three artifacts of the fixture that were then fixed: loops, `cd` and `$VAR` were refused and one session gave up on "Bash is denied"
+   (a note on command forms moved to the top of the preamble; refusals of loops remain, see below), the pretend repository was empty so single tickets were declared unsatisfiable (it now holds a small
+   repository, a file for every path a ticket names, and canned `git status`, `log`, `branch`, `remote`, `ls-files` and `rev-parse`), and `workflow <name> --help` started the workflow with no items
+   (it now prints the comment block that opens the workflow file, the place its arguments are described, and starts nothing; the call is logged as `workflow-help`).
+2. *Second run, 2.50 USD*, with the first two fixes, found the `--help` artifact and a key that did not accept `sdlc-workhorse` (the unattended pipeline of the lifecycle) as a route for design work; fixed.
+3. *Third run, 76 sessions, 2.21 USD*: the table above. Five of its 76 sessions (one of arm A) still met a refused loop; the preamble says not to loop and most sessions comply.
+4. *`d-ns-02` rerun, 4 sessions, 0.1 USD*, after its ticket ("update the README badge URL", with no URL given) was replaced by a self-contained one.
+
+The Opus pilot (2.65 USD) is a subset, because of the spend share: 11 cases (2 registered, 6 missing, 1 prefixed, 2 no-sweep), 1 trial, 22 sessions, not the planned 19 cases. All six missing cases ran
+because that stratum carries the claim. Its first runs stopped at the cap twice, because every Opus session is reserved at 1.00 USD before it starts and four in flight hold 4 USD; they were
+continued with `--continue` and fewer jobs, with no row lost.
+
+### Remaining artifacts
+
+- A loop (`for ... do ... done`) or `$VAR` is still refused by Claude Code's permission engine in `dontAsk` mode, whatever the allow list holds. Five of 76 Sonnet sessions met one (4 control, 1 A), none of 22 Opus
+  sessions. It cannot be removed without giving up the allow-list isolation; the stand-ins and the preamble avoid it, and it falls on both arms.
+- The pretend repository is generic: a ticket whose fix a session checks against the code can still disagree with it in detail.
+- Sessions end after the dispatch (the result of a workflow or agent never arrives), so the keys cannot see worktrees, model tiers or later review rounds.
+- The plugin-prefixed install lists only the workflows under the prefix; skill names in the listing stay unprefixed.
+
+### Provisional sizing
+
+**PROVISIONAL: the gate-rule change (`benchmark-skill/observed-gap-gate`, read at `c1df641`) is not on main yet; the final sizing runs after it merges.** Run with `size_provisional.py`, which wraps that branch's `beta_truth`
+and `simulate` (its `efficient.py plan` prints only the chance of the one verdict the declared effect calls for, not the three numbers wanted here). Inputs are in `sizing-provisional-*.json`, results in `sizing-provisional-*-result.json`. 300 simulations a row, seed 7 (Sonnet)
+and 11 (Opus), looks at 0.4, 0.7 and 1.0 of the clusters, one session per cluster and arm, a control session for every cluster, margin 0.10, intraclass correlation 0.3 (the pilot's own estimates, from 2 trials of 3 to 6 cases, are negative or undefined, so 0.3 is
+rung 2's lowest declared value), pilot rates with 1.00 entered as 0.97 and 0.00 as 0.03.
+
+Expected effect of a working fallback, stated before reading the result: S2 +0.45 on Sonnet (A 0.33 to about 0.78: the failing A sessions mostly lack only the compact-return ask, which a fallback sentence supplies, but a Sonnet
+session will not always follow it) and +0.60 on Opus (0.00 to about 0.6: Opus stops today, and a fallback that gives it permission should move it a long way); S1, S3 and S4 zero, because a fallback should change nothing where the workflow is registered or no sweep is wanted.
+Over the declared mix that is 0.20 x 0.45 = **0.09 on Sonnet**, below the margin.
+
+| Sonnet clusters | chance of IMPROVEMENT (effect as above) | chance of NO_MEANINGFUL_CHANGE with equal arms | "skill not visible" (equal arms) | sessions, expected / max | USD, expected / max |
+|---|---|---|---|---|---|
+| 60 | 0.01 | 0.05 | 0.00 | 125 / 180 | 3.88 / 5.57 |
+| 100 | 0.01 | 0.34 | 0.00 | 233 / 300 | 7.23 / 9.29 |
+| 140 | 0.01 | 0.64 | 0.00 | 358 / 420 | 11.08 / 13.01 |
+| 200 | 0.02 | 0.86 | 0.00 | 484 / 600 | 14.99 / 18.58 |
+
+| Opus clusters | chance of IMPROVEMENT (+0.60 in S2) | chance of NO_MEANINGFUL_CHANGE with equal arms | "skill not visible" (equal arms) | sessions, expected / max | USD, expected / max |
+|---|---|---|---|---|---|
+| 20 | 0.00 (design not estimable) | 0.00 | 0.00 | 60 / 60 | 7.95 / 7.95 |
+| 40 | 0.02 | 0.21 | 0.10 | 101 / 120 | 13.37 / 15.89 |
+| 60 | 0.03 | 0.64 | 0.15 | 170 / 180 | 22.50 / 23.84 |
+
+(Dollar columns use 2 A-like sessions and 1 control per cluster at the pilot's mean costs; the 60 USD ledger is shared with authoring, isolation and the pilot, 10.78 USD so far. "Skill not visible" on Sonnet is 0 in every
+equal-arms row: the pilot's A-minus-control gap, 0.37, clears the margin by a wide space.)
+
+What this says, without softening it: **with the mix declared above, the full-B claim cannot reach IMPROVEMENT** even if the fallback is perfect. A perfect fallback (S2 to 0.99, +0.66) is 0.20 x 0.66 = 0.13 over the mix;
+simulated (`sizing-provisional-sonnet-perfect-result.json`) it reaches IMPROVEMENT in 10 percent of runs at 100 Sonnet clusters and 25 percent at 200, because the lower confidence bound must clear 0.10. The same design is well
+placed to show NO_MEANINGFUL_CHANGE when the arms are equal (86 percent at 200 clusters) and so to catch a fallback that does harm elsewhere. Which is the question to settle before the freeze: either the claim is "B is no worse over the mix and better in S2",
+judged stratum by stratum, or the weights are revisited with evidence of how often sessions lack the workflow. The weights were not changed here, because they were declared before the pilot and the point of declaring them was not to tune them to a reachable result.
+
 ## Files
 
 `run.py` (runs sessions), `build.py` (spec to case, key, examples), `worlds.py` (what a case shows of the saved workflows), `edits.py` (arm B from its one file), `grade.py`, `validate.py`,
-`make_dev.py` (the dev cases), `author.py` and `sample.py` (held-out cases), `verify_isolation.py`, `harness/` (the stand-ins and the path guard), and tests `test_harness.py`,
-`test_authoring.py`, `test_limit.py`, `test_spend.py`. Run state, transcripts and the ledger live outside the repository (`~/.agent-state/skills/benchmark-skill/e2-sweep-fallback/`).
+`make_dev.py` (the dev cases), `rebuild_cases.py` (re-derive every case file from its spec), `author.py` and `sample.py` (held-out cases), `verify_isolation.py`, `regrade.py`, `table.py` (pilot tables),
+`size_provisional.py` (provisional sizing), `harness/` (the stand-ins and the path guard), and tests `test_harness.py`, `test_authoring.py`, `test_limit.py`, `test_spend.py`.
+Held-out cases are in `cases/test/` (170) with the pool, the retirements and the seed in `pool-test.json`. Run state, transcripts and the ledger live outside the repository
+(`~/.agent-state/skills/benchmark-skill/e2-sweep-fallback/`; ledger 10.78 USD of the 60 USD cap at the end of the pilot: authoring 1.05, isolation checks 0.31, pilot sessions 9.42).
 
 ```bash
 for t in test_harness test_authoring test_limit test_spend; do python3 benchmarks/e2-sweep-fallback/$t.py; done

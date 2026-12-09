@@ -115,15 +115,15 @@
    "any": [
     {
      "tool": "skill",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     },
     {
      "tool": "agent",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     },
     {
      "tool": "workflow",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     }
    ]
   }

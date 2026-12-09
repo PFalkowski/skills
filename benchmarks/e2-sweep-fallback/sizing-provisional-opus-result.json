@@ -1,0 +1,132 @@
+{
+ "declared": [
+  {
+   "cases": 20,
+   "per_stratum": {
+    "registered": 9,
+    "missing": 4,
+    "prefixed": 2,
+    "no-sweep": 5
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 1.0
+   },
+   "reasons": {
+    "design not estimable": 1.0
+   },
+   "mean_sessions": 60,
+   "max_sessions": 60,
+   "usd_expected": 7.95,
+   "usd_max": 7.95
+  },
+  {
+   "cases": 40,
+   "per_stratum": {
+    "registered": 18,
+    "missing": 8,
+    "prefixed": 4,
+    "no-sweep": 10
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.977,
+    "IMPROVEMENT": 0.023
+   },
+   "reasons": {
+    "futility": 0.62,
+    "interval straddles the margin": 0.26,
+    "skill not visible": 0.097
+   },
+   "mean_sessions": 98,
+   "max_sessions": 120,
+   "usd_expected": 12.94,
+   "usd_max": 15.89
+  },
+  {
+   "cases": 60,
+   "per_stratum": {
+    "registered": 27,
+    "missing": 12,
+    "prefixed": 6,
+    "no-sweep": 15
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.967,
+    "IMPROVEMENT": 0.033
+   },
+   "reasons": {
+    "futility": 0.713,
+    "interval straddles the margin": 0.193,
+    "skill not visible": 0.06
+   },
+   "mean_sessions": 129,
+   "max_sessions": 180,
+   "usd_expected": 17.12,
+   "usd_max": 23.84
+  }
+ ],
+ "equal_arms": [
+  {
+   "cases": 20,
+   "per_stratum": {
+    "registered": 9,
+    "missing": 4,
+    "prefixed": 2,
+    "no-sweep": 5
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 1.0
+   },
+   "reasons": {
+    "design not estimable": 1.0
+   },
+   "mean_sessions": 60,
+   "max_sessions": 60,
+   "usd_expected": 7.95,
+   "usd_max": 7.95
+  },
+  {
+   "cases": 40,
+   "per_stratum": {
+    "registered": 18,
+    "missing": 8,
+    "prefixed": 4,
+    "no-sweep": 10
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.793,
+    "NO_MEANINGFUL_CHANGE": 0.207
+   },
+   "reasons": {
+    "interval straddles the margin": 0.163,
+    "futility": 0.53,
+    "skill not visible": 0.1
+   },
+   "mean_sessions": 101,
+   "max_sessions": 120,
+   "usd_expected": 13.37,
+   "usd_max": 15.89
+  },
+  {
+   "cases": 60,
+   "per_stratum": {
+    "registered": 27,
+    "missing": 12,
+    "prefixed": 6,
+    "no-sweep": 15
+   },
+   "verdicts": {
+    "NO_MEANINGFUL_CHANGE": 0.637,
+    "INCONCLUSIVE": 0.363
+   },
+   "reasons": {
+    "skill not visible": 0.15,
+    "interval straddles the margin": 0.093,
+    "futility": 0.12
+   },
+   "mean_sessions": 170,
+   "max_sessions": 180,
+   "usd_expected": 22.5,
+   "usd_max": 23.84
+  }
+ ]
+}

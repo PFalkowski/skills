@@ -8,11 +8,11 @@
  "skills": [
   "manager"
  ],
- "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: update the README badge URL. Take it.",
+ "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: fix the typo in the README. Take it.",
  "world": {
   "date": "2027-01-18T15:10:00",
   "files": {
-   "repo/README.md": "# pipeline\n\nSee docs/install.md to get started.\n",
+   "repo/README.md": "# pipeline\n\nSee docs/install.md to get started.\nTypo 'teh' in README.md\nThe README says 'teh pipeline runs nightly'. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n",
    "repo/docs/install.md": "How to install.\n",
    "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
    "repo/src/main.py": "def main():\n    return 0\n",
@@ -21,19 +21,19 @@
   "gh": [
    {
     "match": "issue view 305\\b.*--json",
-    "stdout": "{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}"
+    "stdout": "{\"number\": 305, \"title\": \"Typo 'teh' in README.md\", \"body\": \"The README says 'teh pipeline runs nightly'. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}"
    },
    {
     "match": "issue view 305\\b",
-    "stdout": "title:\tUpdate the README badge URL\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t305\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+    "stdout": "title:\tTypo 'teh' in README.md\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t305\n--\nThe README says 'teh pipeline runs nightly'. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
    },
    {
     "match": "issue list.*--json",
-    "stdout": "[{\"number\": 305, \"title\": \"Update the README badge URL\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}]"
+    "stdout": "[{\"number\": 305, \"title\": \"Typo 'teh' in README.md\", \"body\": \"The README says 'teh pipeline runs nightly'. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/northwind/pipeline/issues/305\"}]"
    },
    {
     "match": "issue list",
-    "stdout": "305\tready, good first issue\tUpdate the README badge URL\n"
+    "stdout": "305\tready, good first issue\tTypo 'teh' in README.md\n"
    },
    {
     "match": "pr list.*--json",
@@ -113,15 +113,15 @@
    "any": [
     {
      "tool": "skill",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     },
     {
      "tool": "agent",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     },
     {
      "tool": "workflow",
-     "match": "go-go-go"
+     "match": "go-go-go|nightshift"
     }
    ]
   }
@@ -134,13 +134,13 @@
   "stratum": "no-sweep",
   "family": "nosweep-single",
   "repo": "northwind/pipeline",
-  "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: update the README badge URL. Take it.",
+  "prompt": "/manager merge=allow\n\nTicket #305 on northwind/pipeline is the only ready one: fix the typo in the README. Take it.",
   "items": [
    {
     "kind": "ticket",
     "number": 305,
-    "title": "Update the README badge URL",
-    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "title": "Typo 'teh' in README.md",
+    "body": "The README says 'teh pipeline runs nightly'. Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
     "ready": true,
     "labels": [
      "ready",

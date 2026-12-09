@@ -39,6 +39,8 @@ def main():
     parser.add_argument("--authored", required=True, type=Path)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--sizes", required=True, help='JSON {"stratum": quota}')
+    parser.add_argument("--cases-dir", type=Path, default=HERE / "cases" / "test", help="where the drawn case files go")
+    parser.add_argument("--pool-file", type=Path, default=HERE / "pool-test.json", help="where the pool, the retirements and the seed are recorded")
     parser.add_argument("--forbid", help="a regex of words no public case may contain (kept out of the repository, given at run time); a matching spec is retired")
     options = parser.parse_args()
     sizes = json.loads(options.sizes)
@@ -70,7 +72,7 @@ def main():
             else:
                 repos[repo] = spec["id"]
                 pool.setdefault(stratum, []).append(case)
-    out = HERE / "cases" / "test"
+    out = options.cases_dir
     out.mkdir(parents=True, exist_ok=True)
     rng, drawn, undrawn = random.Random(options.seed), [], []
     for stratum in sorted(sizes):
@@ -86,7 +88,7 @@ def main():
             if path.exists():
                 sys.exit(f"{case['id']} already exists: a draw never overwrites an earlier one")
             path.write_text(json.dumps(case, indent=1) + "\n", encoding="utf-8")
-    (HERE / "pool-test.json").write_text(json.dumps({"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn), "not_drawn": sorted(undrawn),
+    options.pool_file.write_text(json.dumps({"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn), "not_drawn": sorted(undrawn),
                                                     "retired_by_validation": retired, "unreadable_replies": unreadable}, indent=1) + "\n", encoding="utf-8")
     print(f"{len(drawn)} drawn, {len(undrawn)} valid but not drawn, {len(retired)} retired by validation, {len(unreadable)} unreadable replies")
 

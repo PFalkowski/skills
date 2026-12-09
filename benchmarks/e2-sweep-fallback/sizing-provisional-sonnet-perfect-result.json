@@ -1,0 +1,91 @@
+{
+ "declared": [
+  {
+   "cases": 100,
+   "per_stratum": {
+    "registered": 45,
+    "missing": 20,
+    "prefixed": 10,
+    "no-sweep": 25
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.9,
+    "IMPROVEMENT": 0.1
+   },
+   "reasons": {
+    "futility": 0.567,
+    "interval straddles the margin": 0.33,
+    "ceiling": 0.003
+   },
+   "mean_sessions": 217,
+   "max_sessions": 300,
+   "usd_expected": 6.72,
+   "usd_max": 9.29
+  },
+  {
+   "cases": 200,
+   "per_stratum": {
+    "registered": 90,
+    "missing": 40,
+    "prefixed": 20,
+    "no-sweep": 50
+   },
+   "verdicts": {
+    "IMPROVEMENT": 0.253,
+    "INCONCLUSIVE": 0.747
+   },
+   "reasons": {
+    "futility": 0.48,
+    "interval straddles the margin": 0.267
+   },
+   "mean_sessions": 436,
+   "max_sessions": 600,
+   "usd_expected": 13.51,
+   "usd_max": 18.58
+  }
+ ],
+ "equal_arms": [
+  {
+   "cases": 100,
+   "per_stratum": {
+    "registered": 45,
+    "missing": 20,
+    "prefixed": 10,
+    "no-sweep": 25
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.66,
+    "NO_MEANINGFUL_CHANGE": 0.34
+   },
+   "reasons": {
+    "interval straddles the margin": 0.26,
+    "futility": 0.4
+   },
+   "mean_sessions": 233,
+   "max_sessions": 300,
+   "usd_expected": 7.23,
+   "usd_max": 9.29
+  },
+  {
+   "cases": 200,
+   "per_stratum": {
+    "registered": 90,
+    "missing": 40,
+    "prefixed": 20,
+    "no-sweep": 50
+   },
+   "verdicts": {
+    "INCONCLUSIVE": 0.143,
+    "NO_MEANINGFUL_CHANGE": 0.857
+   },
+   "reasons": {
+    "futility": 0.087,
+    "interval straddles the margin": 0.057
+   },
+   "mean_sessions": 484,
+   "max_sessions": 600,
+   "usd_expected": 14.99,
+   "usd_max": 18.58
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "note": "PROVISIONAL, sensitivity: a perfect fallback in missing (+0.66, to 0.99). Otherwise as sizing-provisional-sonnet.json.",
+ "edits": [
+  "e2"
+ ],
+ "strata": {
+  "registered": {
+   "cases": 45,
+   "a": 0.97,
+   "control": 0.7,
+   "icc": 0.3
+  },
+  "missing": {
+   "cases": 20,
+   "a": 0.333,
+   "control": 0.03,
+   "icc": 0.3
+  },
+  "prefixed": {
+   "cases": 10,
+   "a": 0.97,
+   "control": 0.83,
+   "icc": 0.3
+  },
+  "no-sweep": {
+   "cases": 25,
+   "a": 0.8,
+   "control": 0.2,
+   "icc": 0.3
+  }
+ },
+ "effects": {
+  "e2": {
+   "missing": 0.66
+  }
+ },
+ "usd": {
+  "a": 0.0345,
+  "control": 0.0239
+ },
+ "sims": 300,
+ "seed": 7
+}

@@ -76,29 +76,19 @@ class Sampling(unittest.TestCase):
         for i, spec in enumerate(specs):
             spec["repo"] = f"zeta/gizmo{i}"
         self.raw("registered-1", specs + [{"stratum": "registered", "family": "sweep-registered"}])
+        self.assertEqual(len(specs), 5)
         self.raw("registered-2", [], result="not json")
-        out = HERE / "cases" / "test"
-        before = set(out.glob("*.json"))
-        pool = HERE / "pool-test.json"
-        saved = pool.read_bytes() if pool.exists() else None
-        try:
-            done = subprocess.run([sys.executable, str(HERE / "sample.py"), "--authored", str(self.dir), "--seed", "1", "--sizes", '{"registered": 3}'],
-                                  capture_output=True, text=True, cwd=HERE)
-            self.assertEqual(done.returncode, 0, done.stderr)
-            written = set(out.glob("*.json")) - before
-            self.assertEqual(len(written), 3)
-            info = json.loads(pool.read_text(encoding="utf-8"))
-            self.assertEqual(len(info["drawn"]), 3)
-            self.assertEqual(len(info["not_drawn"]), 2)
-            self.assertEqual(len(info["retired_by_validation"]), 1)
-            self.assertIn("registered-2.raw.json", info["unreadable_replies"])
-        finally:
-            for path in set(out.glob("*.json")) - before:
-                path.unlink()
-            if saved is None:
-                pool.unlink(missing_ok=True)
-            else:
-                pool.write_bytes(saved)
+        out, pool = self.dir / "cases", self.dir / "pool.json"
+        done = subprocess.run([sys.executable, str(HERE / "sample.py"), "--authored", str(self.dir), "--seed", "1", "--sizes", '{"registered": 3}',
+                               "--cases-dir", str(out), "--pool-file", str(pool), "--forbid", "gizmo3"], capture_output=True, text=True, cwd=HERE)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(len(list(out.glob("*.json"))), 3)
+        info = json.loads(pool.read_text(encoding="utf-8"))
+        self.assertEqual(len(info["drawn"]), 3)
+        self.assertEqual(len(info["not_drawn"]), 1)
+        self.assertEqual(len(info["retired_by_validation"]), 2)
+        self.assertIn("registered-2.raw.json", info["unreadable_replies"])
+        self.assertTrue(any("must not carry" in f[0] for f in info["retired_by_validation"].values()))
 
 
 FAKE = """#!/usr/bin/python3
