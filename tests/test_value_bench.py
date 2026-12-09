@@ -69,7 +69,9 @@ class JailArgs(SandboxCase):
         resolver = os.path.realpath("/etc/resolv.conf")
         self.assertEqual(under_run, [resolver] if resolver.startswith("/run/") else [])
 
-    def test_real_config_never_mounted_and_credentials_read_only(self):
+    def test_real_config_never_mounted_and_credentials_read_only_for_the_tokenless_check(self):
+        self.assertFalse(any(".credentials.json" in a for a in self.args()))
+        self.sb = harness.new_sandbox(self.base, "w1-credentials", credentials=True)
         args = self.args()
         real = str(harness.REAL_CONFIG)
         for src, dest in pairs(args, "--bind"):
@@ -132,7 +134,7 @@ class BoundFolders(SandboxCase):
         self.patched(self.home / "claude")
         with mock.patch.object(harness.subprocess, "run") as run:
             with self.assertRaises(ValueError):
-                harness.run_session(self.sb, "p", None, {}, self.base / "out", model="m", effort="medium")
+                harness.run_session(harness.new_sandbox(self.base, "tok", token="t"), "p", None, {}, self.base / "out", model="m", effort="medium", cap=1.0)
         run.assert_not_called()
 
     def test_a_sandbox_that_contains_the_home_is_refused(self):
@@ -205,7 +207,7 @@ class SessionEnv(SandboxCase):
 class SessionArgv(SandboxCase):
     def test_claude_runs_only_inside_bwrap_with_the_fixed_flags(self):
         argv = harness.session_argv(self.sb, self.sb.root / "work-1", "do it", "memory duty", "sid-1",
-                                    model="claude-opus-5-5", effort="medium")
+                                    model="claude-opus-5-5", effort="medium", cap=1)
         self.assertEqual(argv[0], "bwrap")
         command = argv[argv.index("--") + 1:]
         self.assertEqual(command[:2], [harness.CLAUDE, "-p"])
@@ -219,7 +221,7 @@ class SessionArgv(SandboxCase):
         self.assertEqual(command[-1], "do it")
 
     def test_no_append_flag_without_arm_text(self):
-        argv = harness.session_argv(self.sb, self.sb.root, "p", None, "s", model="m", effort="medium")
+        argv = harness.session_argv(self.sb, self.sb.root, "p", None, "s", model="m", effort="medium", cap=1)
         self.assertNotIn("--append-system-prompt", argv)
 
 
@@ -432,11 +434,6 @@ class RatioInterval(unittest.TestCase):
     def test_summary_drops_zero_baselines(self):
         summary = stats.ratio_summary([(1, 2), (2, 2), (3, 0)], 0.05)
         self.assertEqual((summary["n"], summary["dropped"], summary["median"]), (2, 1, 0.75))
-
-
-class NoUnusedVerdict(unittest.TestCase):
-    def test_stats_has_no_verdict_function_until_stage_2_needs_one(self):
-        self.assertFalse(hasattr(stats, "primary_verdict"))
 
 
 class Freeze(unittest.TestCase):

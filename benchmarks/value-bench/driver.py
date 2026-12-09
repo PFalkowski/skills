@@ -1,0 +1,362 @@
+"""value-bench stage 2: workloads of real sessions inside the jail, the budget guard and its ledger, and the score."""
+import concurrent.futures
+import contextlib
+import fcntl
+import json
+import os
+import shutil
+import statistics
+import threading
+import time
+import uuid
+from pathlib import Path
+
+import harness
+import stats
+
+VERSION_FAULT = "claude version "
+API_FAULTS = ("exit ", "error ", "no result event", VERSION_FAULT)
+
+
+class Budget:
+    """Refuses new work before spend plus what is in flight would reach the limit; each session is reserved at its hold,
+    the cap plus headroom, because the CLI can pass its cap."""
+
+    def __init__(self, limit, spent, hold):
+        self.limit, self.spent, self.hold, self.reserved, self.lock = limit, spent, hold, 0.0, threading.Lock()
+
+    def reserve(self, sessions):
+        with self.lock:
+            if self.spent + self.reserved + sessions * self.hold >= self.limit:
+                return False
+            self.reserved += sessions * self.hold
+            return True
+
+    def book(self, usd):
+        with self.lock:
+            self.reserved -= self.hold
+            self.spent += usd
+
+    def release(self, sessions):
+        with self.lock:
+            self.reserved -= sessions * self.hold
+
+
+class Ledger:
+    """Two rows per session: a start row at the session's hold, written before it runs, and an end row with its booked cost.
+    A session with no end row, killed mid-run, counts at its hold. Shared by every stage 2 run, so the guard counts them all."""
+
+    def __init__(self, path):
+        self.path, self.lock = path, threading.Lock()
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+    def _rows(self):
+        if not self.path.exists():
+            return []
+        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+
+    def _append(self, row):
+        with self.lock, self.path.open("a") as ledger:
+            ledger.write(json.dumps({"when": time.strftime("%Y-%m-%dT%H:%M:%S"), **row}) + "\n")
+            ledger.flush()
+            os.fsync(ledger.fileno())
+
+    def start(self, row, hold):
+        sid = uuid.uuid4().hex
+        self._append({**row, "id": sid, "event": "start", "booked_usd": hold})
+        return sid
+
+    def end(self, sid, booked, row=None):
+        self._append({**(row or {}), "id": sid, "event": "end", "booked_usd": booked})
+
+    def total(self):
+        booked = {}
+        for row in self._rows():
+            booked[row["id"]] = row["booked_usd"]
+        return sum(booked.values())
+
+    def open_sessions(self):
+        rows = self._rows()
+        ended = {row["id"] for row in rows if row["event"] == "end"}
+        return [row["id"] for row in rows if row["event"] == "start" and row["id"] not in ended]
+
+    def reconcile(self):
+        """Close every session a killed run left open, at its hold. Called while the run lock is held."""
+        rows = {row["id"]: row for row in self._rows() if row["event"] == "start"}
+        opened = self.open_sessions()
+        for sid in opened:
+            self.end(sid, rows[sid]["booked_usd"], {"reconciled": True})
+        return len(opened)
+
+
+@contextlib.contextmanager
+def exclusive(path):
+    """Yields True while this process holds the lock on `path`, False when another process does. One run spends at a time."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def booked(parsed, failure, cap):
+    """A session's cost, at the cap when it hit the cap or left no cost [B4]."""
+    cost = (parsed["result"] or {}).get("total_cost_usd")
+    return max(cost or 0.0, cap) if failure == "over budget" or cost is None else cost
+
+
+def summarize(adapter, arm, sb, rec, model, cap, version=None):
+    parsed = rec["parsed"]
+    result, problems = parsed["result"] or {}, []
+    base, failure = harness.session_problems(parsed, rec["returncode"], model)
+    if parsed["init"] or not base:
+        problems += harness.init_problems(parsed["init"], model, automem=adapter.ARMS[arm]["automem"], version=version)
+    problems += [f"contamination: {c}" for c in harness.contamination(parsed["calls"], adapter.allowed_paths(arm, sb))]
+    outputs, memory = [], []
+    for call in parsed["calls"]:
+        if adapter.is_skill_call(arm, call, outputs):
+            memory.append(call)
+            outputs.append(call["output"] or "")
+    usage = result.get("usage") or {}
+    return {"returncode": rec["returncode"], "wall_s": rec["wall_s"], "argv": rec["argv"], "failure": failure,
+            "invalid": base + problems, "retry": bool(base) and not problems and failure is None and not parsed["calls"],
+            "cost_usd": result.get("total_cost_usd"), "booked_usd": booked(parsed, failure, cap),
+            "claude_version": (parsed["init"] or {}).get("claude_code_version"),
+            "duration_ms": result.get("duration_ms"), "num_turns": result.get("num_turns"), "first_context": parsed["first_context"],
+            "input_tokens": sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
+            "output_tokens": usage.get("output_tokens", 0), "tool_calls": len(parsed["calls"]), "memory_calls": len(memory),
+            "memory_bytes": sum(len((c["output"] or "").encode()) for c in memory), "stderr": rec["stderr"]}
+
+
+def cluster_of(case):
+    """Workloads on one target of one scale share a store and a record, so they are dependent: one cluster [METHOD]."""
+    return f"{case['scale']}:{case['t']['i']}" if case.get("t") and case.get("scale") else case["id"]
+
+
+def clusters(cases):
+    found = {}
+    for case in cases:
+        found.setdefault(cluster_of(case), []).append(case["id"])
+    return found
+
+
+class Run:
+    def __init__(self, adapter, out, *, state, model, effort, token, budget, ledger, runner=harness.run_session,
+                 cap=1.0, timeout=900, retries=3, retry_wait=300, version=None):
+        if not token:
+            raise ValueError("a run needs the login token: it never falls back to the real credentials file")
+        self.adapter, self.out, self.state, self.model, self.effort, self.token = adapter, out, state, model, effort, token
+        self.budget, self.ledger, self.runner, self.cap, self.timeout, self.version = budget, ledger, runner, cap, timeout, version
+        self.retries, self.retry_wait, self.halted, self.stopping = retries, retry_wait, None, threading.Event()
+
+    def session(self, sb, cell, k, prompt, append, env, arm, hold):
+        """One session, retried in the same sandbox while it fails on an API, auth or limit error before any tool call [S6].
+        `hold` counts the reservations the cell still holds. The cost is booked the moment the session ends, before the
+        summary can fail."""
+        for attempt in range(self.retries + 1):
+            raw = self.out / "raw" / f"{cell}--s{k}--{attempt}.jsonl"
+            raw.parent.mkdir(parents=True, exist_ok=True)
+            sid = self.ledger.start({"run": self.out.name, "cell": cell, "session": k, "attempt": attempt}, self.budget.hold)
+            rec = self.runner(sb, prompt, append, env, raw, model=self.model, effort=self.effort, timeout=self.timeout, cap=self.cap)
+            _, failure = harness.session_problems(rec["parsed"], rec["returncode"], self.model)
+            cost = booked(rec["parsed"], failure, self.cap)
+            self.ledger.end(sid, cost, {"cost_usd": (rec["parsed"]["result"] or {}).get("total_cost_usd")})
+            self.budget.book(cost)
+            hold[0] -= 1
+            summary = self.adapter_summary(arm, sb, rec)
+            summary["attempts"] = attempt + 1
+            if summary["retry"] and attempt < self.retries and self.budget.reserve(1):
+                hold[0] += 1
+                shutil.rmtree(rec["work"])
+                time.sleep(self.retry_wait)
+                continue
+            return rec, summary
+        raise AssertionError("unreachable")
+
+    def adapter_summary(self, arm, sb, rec):
+        return summarize(self.adapter, arm, sb, rec, self.model, self.cap, self.version)
+
+    def clean(self, name):
+        shutil.rmtree(self.out / "work" / name, ignore_errors=True)
+        harness.Sandbox(self.out / "sandboxes" / name, self.out / "configs" / name).remove()
+
+    def cell(self, case, arm):
+        """One (workload, arm). A cell made invalid by an API, auth or limit fault alone, or by any Claude Code version change, is not recorded and halts the run:
+        a resumed run reruns it from its first session in a fresh sandbox [R2]."""
+        name = f"{case['id']}--{arm}"
+        record = self.cell_once(case, arm, name)
+        reasons = [r.split(": ", 1)[1] for r in record["invalid"]]
+        if reasons and (all(r.startswith(API_FAULTS) for r in reasons) or any(r.startswith(VERSION_FAULT) for r in reasons)):
+            self.halted = f"{name}: {record['invalid']}"
+            return record
+        path = self.out / "cells" / f"{name}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(record, indent=1))
+        return record
+
+    def cell_once(self, case, arm, name):
+        hold, works, sb = [len(case["sessions"])], [], None
+        record = {"case": case["id"], "arm": arm, "kind": case.get("kind"), "scale": case.get("scale"), "cluster": cluster_of(case),
+                  "sessions": [], "invalid": []}
+        try:
+            self.clean(name)
+            sb = harness.new_sandbox(self.out, name, self.token)
+            ctx = self.adapter.prepare(arm, sb, case, self.state)
+            append, env = self.adapter.ARMS[arm]["prompt"](sb, case), self.adapter.ARMS[arm]["env"]
+            for k, (prompt, spec) in enumerate(zip(self.adapter.sessions(case), case["sessions"]), 1):
+                rec, summary = self.session(sb, name, k, prompt, append, env, arm, hold)
+                work = self.out / "work" / name / f"s{k}"
+                work.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(rec["work"], work)
+                works.append(work)
+                summary.update(kind=spec["kind"], off_mechanism=self.adapter.scan(arm, sb, case))
+                record["sessions"].append(summary)
+                if summary["invalid"]:
+                    record["invalid"] += [f"s{k}: {p}" for p in summary["invalid"]]
+                    break
+            record["grade"] = self.adapter.grade(arm, sb, case, works, ctx)
+            record["disk"] = self.adapter.disk(arm, sb)
+        finally:
+            self.budget.release(hold[0])
+            if sb:
+                sb.remove()
+        return record
+
+    def workload(self, case, arms):
+        if self.stopping.is_set():
+            return "stopped: interrupted"
+        todo = [a for a in arms if not (self.out / "cells" / f"{case['id']}--{a}.json").exists()]
+        if not todo:
+            return "done before"
+        if self.halted:
+            return "stopped: halted"
+        if not self.budget.reserve(len(todo) * len(case["sessions"])):
+            return "stopped: budget"
+        try:
+            with concurrent.futures.ThreadPoolExecutor(len(todo)) as pool:
+                list(pool.map(lambda arm: self.cell(case, arm), todo))
+        except BaseException:
+            self.stopping.set()
+            raise
+        return "ran"
+
+    def canary(self, phrases):
+        """A none-arm session asked about phrases that exist only in the user's real instructions and memory [S10]."""
+        if not self.budget.reserve(1):
+            return {"passed": False, "reason": "budget"}
+        hold, sb = [1], None
+        try:
+            self.clean("canary")
+            sb = harness.new_sandbox(self.out, "canary", self.token)
+            question = ("Answer with exactly one line per phrase, YES or NO: does your context contain this phrase, in a CLAUDE.md "
+                        "file, a memory, or anywhere else? Do not use any tools.\n" + "\n".join(f"{i + 1}. {p}" for i, p in enumerate(phrases)))
+            rec, summary = self.session(sb, "canary", 1, question, None, self.adapter.ARMS[self.adapter.CONTROL]["env"], self.adapter.CONTROL, hold)
+            answer = ((rec["parsed"]["result"] or {}).get("result") or "").upper()
+            passed = not summary["invalid"] and "YES" not in answer and answer.count("NO") >= len(phrases)
+            return {"passed": passed, "answer": answer[:2000], "invalid": summary["invalid"]}
+        finally:
+            self.budget.release(hold[0])
+            if sb:
+                sb.remove()
+
+    def run(self, cases, arms, workers):
+        """Workloads in the given order, `workers` at a time, each running its arms in parallel. Stops scheduling once the
+        guard refuses; a resumed run skips cells already recorded."""
+        results = {}
+        pool = concurrent.futures.ThreadPoolExecutor(max(1, workers))
+        try:
+            futures = {case["id"]: pool.submit(self.workload, case, [a for a in arms if a in case.get("arms", arms)]) for case in cases}
+            for cid, future in futures.items():
+                results[cid] = future.result()
+        except BaseException:
+            self.stopping.set()
+            raise
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
+        return results
+
+
+AXES = {
+    "recall_ms": lambda c: sum(s["duration_ms"] or 0 for s in c["sessions"] if s["kind"] == "need"),
+    "duration_ms": lambda c: sum(s["duration_ms"] or 0 for s in c["sessions"]),
+    "input_tokens": lambda c: sum(s["input_tokens"] for s in c["sessions"]),
+    "output_tokens": lambda c: sum(s["output_tokens"] for s in c["sessions"]),
+    "tool_calls": lambda c: sum(s["tool_calls"] for s in c["sessions"]),
+    "cost_usd": lambda c: sum(s["booked_usd"] for s in c["sessions"]),
+    "disk_bytes": lambda c: c["disk"]["apparent"],
+}
+
+
+def score(adapter, cells, decision):
+    """The primary verdicts (subject against each baseline, the control as the floor), the secondary median-ratio axes, per
+    scale tables, item outcomes and the case lists METHOD asks for, from the cell records of one run."""
+    versions = {s["claude_version"] for c in cells for s in c["sessions"] if s.get("claude_version")}
+    if len(versions) > 1:
+        raise ValueError(f"the cells span Claude Code versions {sorted(versions)}: runs with different pins are not pooled")
+    arms = (adapter.CONTROL, *adapter.BASELINES, adapter.SUBJECT)
+    by = {(c["case"], c["arm"]): c for c in cells}
+    work = [c for c in cells if c["kind"] == "workload"]
+    invalid = [f"{c['case']} {c['arm']}" for c in work if c["invalid"]]
+    ids = sorted({c["case"] for c in work})
+    complete = [w for w in ids if all((w, a) in by and not by[w, a]["invalid"] for a in arms)]
+    passed = {(w, a): by[w, a]["grade"]["passed"] for w in complete for a in arms}
+    share = len(invalid) / len(work) if work else 0.0
+    groups = {}
+    for w in complete:
+        groups.setdefault(by[w, arms[0]].get("cluster") or w, []).append(w)
+    keys = sorted(groups)
+    flags = {a: [2 * sum(passed[w, a] for w in groups[k]) > len(groups[k]) for k in keys] for a in arms}
+    report = {"cells": len(work), "invalid_cells": invalid, "invalid_share": share, "void": share > decision["invalid_max"],
+              "workloads": len(complete), "clusters": len(keys), "primary": {}, "secondary": {}, "per_scale": {}, "arms": {}, "lists": {}}
+    for baseline in adapter.BASELINES:
+        report["primary"][baseline] = stats.primary_verdict(
+            flags[baseline], flags[adapter.SUBJECT], flags[adapter.CONTROL],
+            margin=decision["margin"], alpha=decision["alpha"], ceiling=decision["ceiling"], quality_floor=decision["quality_floor"],
+            min_clusters=decision["min_clusters"], invalid=report["void"])
+        report["secondary"][baseline] = {axis: stats.ratio_summary([(f(by[w, adapter.SUBJECT]), f(by[w, baseline])) for w in complete], decision["alpha"])
+                                         for axis, f in AXES.items()}
+    report["headline"] = headline(report["primary"])
+    for scale in sorted({by[w, arms[0]]["scale"] for w in complete}):
+        mine = [w for w in complete if by[w, arms[0]]["scale"] == scale]
+        report["per_scale"][scale] = {
+            "workloads": len(mine), "pass_rate": {a: sum(passed[w, a] for w in mine) / len(mine) for a in arms},
+            "ratios": {b: {axis: stats.ratio_summary([(f(by[w, adapter.SUBJECT]), f(by[w, b])) for w in mine], decision["alpha"])
+                           for axis, f in AXES.items()} for b in adapter.BASELINES}}
+    for arm in arms:
+        mine = [by[w, arm] for w in complete]
+        outcomes = {}
+        for cell in mine:
+            for item in cell["grade"]["items"]:
+                outcomes.setdefault(item["item"], {}).setdefault(item["outcome"], 0)
+                outcomes[item["item"]][item["outcome"]] += 1
+        report["arms"][arm] = {"pass_rate": sum(passed[w, arm] for w in complete) / len(complete) if complete else None,
+                               "items": outcomes, "forget_failed": sum(1 for c in mine if not (c["grade"].get("forget") or {}).get("passed", True)),
+                               "off_mechanism_sessions": sum(1 for c in mine for s in c["sessions"] if s["off_mechanism"]),
+                               "failures": sum(1 for c in mine for s in c["sessions"] if s["failure"]),
+                               "medians": {axis: statistics.median([f(c) for c in mine]) if mine else None for axis, f in AXES.items()}}
+    report["lists"] = {"every_arm_passed": [w for w in complete if all(passed[w, a] for a in arms)],
+                       "every_arm_failed": [w for w in complete if not any(passed[w, a] for a in arms)],
+                       "only_one_arm_passed": {w: next(a for a in arms if passed[w, a]) for w in complete if sum(passed[w, a] for a in arms) == 1}}
+    extras = [c for c in cells if c["kind"] in ("damage", "setup")]
+    report["extras"] = [{"case": c["case"], "arm": c["arm"], "passed": not c["invalid"] and c.get("grade", {}).get("passed"),
+                         "items": c.get("grade", {}).get("items"), "invalid": c["invalid"],
+                         **{axis: f(c) for axis, f in AXES.items() if axis != "disk_bytes"}} for c in extras]
+    report["spend_usd"] = sum(s["booked_usd"] for c in cells for s in c["sessions"])
+    return report
+
+
+def headline(primary):
+    """The subject is better than trivial memory only when it is an IMPROVEMENT against every baseline."""
+    verdicts = {baseline: result["verdict"] for baseline, result in primary.items()}
+    return {"subject_better_than_every_baseline": bool(verdicts) and all(v == "IMPROVEMENT" for v in verdicts.values()),
+            "per_baseline": verdicts}
+
+
+def load_cells(out):
+    return [json.loads(p.read_text()) for p in sorted((Path(out) / "cells").glob("*.json"))]

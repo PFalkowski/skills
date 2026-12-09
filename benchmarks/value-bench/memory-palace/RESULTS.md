@@ -129,3 +129,7 @@ Per-query ratios, palace over each baseline: median, 97.5 % interval, label (not
 | palace-plain | bytes | 100 | 1.00 | 1.00 to 1.00 | EQUIVALENT |
 | palace-plain | calls | 100 | 1.00 | 1.00 to 1.00 | EQUIVALENT |
 
+
+## Stage 2
+
+Not run yet. The driver, the frozen cases and the decision rule are in place; the pilot and the scored run wait for a long-lived login token. See [README.md § Stage 2 status](README.md#stage-2-status).

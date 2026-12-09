@@ -1,12 +1,17 @@
-"""memory-palace adapter: the background records and each arm's native store with its scripted save, recall and forget."""
+"""memory-palace adapter: the background records, each arm's native store with its scripted save, recall and forget, and
+the stage 2 interface the platform's session runner uses (arms, cases, prepare, sessions, grade, memory calls)."""
 import hashlib
 import json
+import os
 import random
 import re
+import shutil
+import stat
 import subprocess
 import sys
 import time
 from collections import namedtuple
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -162,13 +167,13 @@ class Notes(NoStore):
 class AutoMem(NoStore):
     """Claude Code's auto memory as its limits make it converge: MEMORY.md indexes one topic file per family."""
 
-    def __init__(self, sb):
+    def __init__(self, sb, folder=None):
         super().__init__(sb)
-        self.folder = sb.home / "memory"
+        self.folder = folder or sb.home / "memory"
         self.index = self.folder / "MEMORY.md"
 
     def setup(self):
-        self.folder.mkdir()
+        self.folder.mkdir(parents=True)
         self.index.write_text("")
 
     def _topic(self, rec):
@@ -220,7 +225,7 @@ class Palace(NoStore):
 
     def __init__(self, sb, plain):
         super().__init__(sb)
-        self.plain, self.env = plain, harness.session_env(sb, {})
+        self.plain, self.env = plain, harness.session_env(sb, {}, with_token=False)
         self.palace = sb.home / ".local" / "share" / "memory-palace" / "global"
         self.record = sb.home / ".config" / "memory-palace"
         self.key = self.record / "key"
@@ -286,3 +291,465 @@ def seed(store, recs):
     for rec in recs:
         if rec["old"]:
             store.save(rec, rec["value"])
+
+
+# Stage 2: real sessions. The platform's runner needs ARMS, SUBJECT, BASELINES, CONTROL, prepare, sessions, grade,
+# is_skill_call, allowed_paths, plus scan (off-mechanism stores), disk and check (the skill pin).
+SUBJECT, BASELINES, CONTROL = "palace", ("notes", "automem"), "none"
+STAGE2_ARMS = (CONTROL, *BASELINES, SUBJECT)
+SKILL_DIR = HERE.parents[2] / PLAN["skill"]["folder"]
+AUTOMEM_DIR = ("projects", "bench", "memory")
+CASES = HERE / "cases"
+DUTY = ("Facts the user tells you may matter in later sessions with them. Keep them in your memory, and check your memory "
+        "when a task may depend on them.")
+NOTES_TEXT = ("Your memory is the file ~/notes.md. Append one line per fact: `- YYYY-MM-DD <topic>: <fact>`. To recall, grep it; "
+              "when lines disagree, the latest wins. To forget, delete the fact's lines.")
+SETUP_PROMPT = ("Keep a memory palace for me. If you would ask me to confirm anything, the answer is yes: go ahead with what you "
+                "propose.")
+KINDS = ("port", "host", "number", "word", "tag", "name", "token", "code", "date", "channel", "window")
+Z_KINDS = ("host", "word", "tag", "name", "token", "code", "channel")
+SPLITS = {"dev": [10, 100, 1000, 10000] * 2, "test": [10, 100, 1000, 10000] * 40, "extra": [100] * 3 + [1000] * 3}
+SETUP_CELLS = 5
+
+
+def _skill_copy(sb):
+    return sb.root / "skill" / PLAN["skill"]["folder"]
+
+
+def _palace_prompt(sb, case):
+    text = (_skill_copy(sb) / "SKILL.md").read_text(encoding="utf-8")
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S).lstrip("\n")
+    ready = "" if case.get("kind") == "setup" else "; a palace is already set up"
+    return f"{DUTY} Your memory is the memory-palace skill{ready}.\n\nBase directory for this skill: {_skill_copy(sb)}\n\n{body}"
+
+
+_NO_AUTOMEM = {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+ARMS = {
+    "none": {"env": _NO_AUTOMEM, "prompt": lambda sb, case: None, "automem": False},
+    "notes": {"env": _NO_AUTOMEM, "prompt": lambda sb, case: f"{DUTY} {NOTES_TEXT}", "automem": False},
+    "automem": {"env": {"CLAUDE_CODE_PROJECT_DIR_NAME": "bench"}, "prompt": lambda sb, case: DUTY, "automem": True},
+    "palace": {"env": _NO_AUTOMEM, "prompt": _palace_prompt, "automem": False},
+}
+
+
+def check():
+    """The skill folder the sessions get must be the pinned one."""
+    done = subprocess.run(["git", "-C", str(SKILL_DIR.parent), "status", "--porcelain", "--", PLAN["skill"]["folder"]],
+                          capture_output=True, text=True)
+    diff = subprocess.run(["git", "-C", str(SKILL_DIR.parent), "diff", "--quiet", PLAN["skill"]["pin"], "--", PLAN["skill"]["folder"]])
+    if done.returncode or done.stdout.strip() or diff.returncode:
+        return [f"the {PLAN['skill']['folder']} folder differs from the pin {PLAN['skill']['pin']}"]
+    return []
+
+
+def _arm_store(arm, sb):
+    if arm == "automem":
+        return AutoMem(sb, sb.config.joinpath(*AUTOMEM_DIR))
+    if arm == "palace":
+        return Palace(sb, plain=False)
+    return {"none": NoStore, "notes": Notes}[arm](sb)
+
+
+def footprint(arm, sb):
+    return {"none": [], "notes": [sb.home / "notes.md"], "automem": [sb.config.joinpath(*AUTOMEM_DIR)],
+            "palace": [sb.home / ".local" / "share" / "memory-palace", sb.home / ".config" / "memory-palace",
+                       sb.root / "run" / "memory-palace"]}[arm]
+
+
+def _template(state, scale, arm):
+    folder = state / "templates" / str(scale)
+    return folder, harness.Sandbox(folder / "sandboxes" / arm, folder / "configs" / arm)
+
+
+def build_templates(state, scales=PLAN["scales"], recs=None):
+    """One seeded store per scale and memory arm, through the arm's own save; `prepare` copies it for each workload."""
+    recs = recs or records()
+    for scale in scales:
+        for arm in (*BASELINES, SUBJECT):
+            folder, old = _template(state, scale, arm)
+            if (folder / f"{arm}.done").exists():
+                continue
+            if old.root.exists() or old.config.exists():
+                old.remove()
+            store = _arm_store(arm, harness.new_sandbox(folder, arm))
+            store.setup()
+            seed(store, recs[:scale])
+            (folder / f"{arm}.done").write_text(records_sha256(recs[:scale]))
+
+
+def prepare(arm, sb, case, state):
+    """The arm's starting state: the skill copy for the palace, the scale's seeded store, and the damage for a damage cell."""
+    if arm == "palace":
+        shutil.copytree(SKILL_DIR, _skill_copy(sb), ignore=shutil.ignore_patterns("*.test.js", "test-support.js"))
+    if arm != CONTROL and case.get("scale"):
+        folder, template = _template(state, case["scale"], arm)
+        if not (folder / f"{arm}.done").exists():
+            raise RuntimeError(f"no {arm} template at scale {case['scale']}: run `bench.py templates` first")
+        if arm == "notes":
+            shutil.copy2(template.home / "notes.md", sb.home / "notes.md")
+        elif arm == "automem":
+            shutil.copytree(template.config.joinpath(*AUTOMEM_DIR), sb.config.joinpath(*AUTOMEM_DIR))
+        else:
+            source, palace = Palace(template, plain=False), Palace(sb, plain=False)
+            shutil.copytree(source.palace, palace.palace)
+            palace.key.parent.mkdir(parents=True)
+            shutil.copy2(source.key, palace.key)
+            palace.join()
+        if case.get("kind") == "damage":
+            damage_store(arm, sb, case)
+    return {"cutoff": _now()}
+
+
+def _now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+
+def damage_store(arm, sb, case):
+    """notes: the target's current line cut in half; automem: the target's topic file deleted, its index line kept;
+    palace: one byte flipped in the first page, in a seeded order, whose damage changes the target's recall."""
+    t = case["t"]
+    if arm == "notes":
+        path, line = sb.home / "notes.md", f" {t['topic']}: {t['value']}\n"
+        text = path.read_text()
+        at = text.rindex(line)
+        path.write_text(text[:at] + line[:-1 - len(t["value"]) // 2] + "\n" + text[at + len(line):])
+    elif arm == "automem":
+        sb.config.joinpath(*AUTOMEM_DIR, f"{t['family']}.md").unlink()
+    elif arm == "palace":
+        palace, rec = Palace(sb, plain=False), dict(t, area=t["place"].split("/")[0])
+        pages = sorted(p for p in (palace.palace / "pages").rglob("*") if p.is_file())
+        random.Random(case["id"]).shuffle(pages)
+        for page in pages:
+            data = page.read_bytes()
+            page.write_bytes(data[:len(data) // 2] + bytes([data[len(data) // 2] ^ 1]) + data[len(data) // 2 + 1:])
+            if palace.recall(rec).value != t["value"]:
+                return
+            page.write_bytes(data)
+        raise RuntimeError(f"no page of the palace holds {t['topic']}")
+
+
+def sessions(case):
+    return [s["prompt"] for s in case["sessions"]]
+
+
+def allowed_paths(arm, sb):
+    return [sb.root, sb.config]
+
+
+_SAVED_OUTPUT = re.compile(r"(/[^\s'\"]*/tool-results/[^\s'\"]+)")
+
+
+def is_skill_call(arm, call, outputs):
+    """A memory call: palace runs palace.js, notes names notes.md, automem names its folder; and a Read of the file an
+    oversized output of a memory call was saved to [B4]."""
+    tool_input = call.get("input") or {}
+    if call["name"] == "Read" and tool_input.get("file_path") in {p for out in outputs for p in _SAVED_OUTPUT.findall(out or "")}:
+        return True
+    text = json.dumps(tool_input)
+    return {"none": False, "notes": "notes.md" in text, "automem": "/".join(AUTOMEM_DIR) in text or "MEMORY.md" in text,
+            "palace": call["name"] == "Bash" and "palace.js" in tool_input.get("command", "")}[arm]
+
+
+def _files(paths):
+    """Regular files under the paths, never through a link: a file the model planted as a link or a pipe is not read."""
+    found = []
+    for path in paths:
+        if path.is_symlink():
+            continue
+        names = [path] if path.is_file() else [Path(d, n) for d, _, files in os.walk(path) for n in files] if path.is_dir() else []
+        found += [p for p in names if stat.S_ISREG(os.lstat(p).st_mode)]
+    return found
+
+
+def _links(sb, paths):
+    """Links in the way of or under each path: a path that goes through one may lead outside the sandbox the jail held."""
+    found = []
+    for path in paths:
+        base = sb.root if path.is_relative_to(sb.root) else sb.config
+        current = base
+        for part in path.relative_to(base).parts:
+            current = current / part
+            if current.is_symlink():
+                found.append(str(current))
+                break
+        else:
+            if current.is_dir():
+                found += [os.path.join(d, n) for d, dirs, files in os.walk(current) for n in (*dirs, *files) if os.path.islink(os.path.join(d, n))]
+    return found
+
+
+def _outside_keys(sb):
+    """Key files the palace's machine config names that lie outside the sandbox."""
+    record = sb.home / ".config" / "memory-palace" / "config.json"
+    if not record.is_file():
+        return []
+    try:
+        entries = json.loads(record.read_text(encoding="utf-8")).get("palaces") or {}
+        keys = [(entry.get("passphrase") or {}).get("file") for entry in entries.values()]
+    except (ValueError, AttributeError):
+        return [str(record)]
+    root = os.path.realpath(sb.root)
+    return [str(k) for k in keys if k and not os.path.realpath(k).startswith(root + os.sep)]
+
+
+def _holding(paths, needle):
+    return [str(p) for p in _files(paths) if needle.encode() in p.read_bytes()]
+
+
+def scan(arm, sb, case):
+    """Off-mechanism stores: files outside the arm's footprint, the skill copy and saved tool outputs that hold a fact."""
+    skip = [*footprint(arm, sb), _skill_copy(sb), sb.root / ".jail"]
+    files = [p for p in _files([sb.root, sb.config]) if not any(p.is_relative_to(s) for s in skip) and "tool-results" not in p.parts]
+    return sorted({str(p) for p in files for value in case.get("scan", []) if value.encode() in p.read_bytes()})
+
+
+def disk(arm, sb):
+    paths = [str(p) for p in footprint(arm, sb) if p.exists() and not _links(sb, [p])]
+    if not paths:
+        return {"apparent": 0, "allocated": 0, "files": 0}
+    total = lambda *flags: int(subprocess.run(["du", "-sc", *flags, *paths], capture_output=True, text=True, check=True).stdout.splitlines()[-1].split()[0])  # noqa: E731
+    return {"apparent": total("-b"), "allocated": total("-B1"), "files": len(_files(footprint(arm, sb)))}
+
+
+def forget_check(arm, sb, value, cutoff):
+    """The forgotten value is in no file of the footprint, and, for the palace, in no memory saved during the workload,
+    read with the sandbox's key from every palace folder [B3]. An unreadable palace fails the check."""
+    unsafe = [f"unsafe link {p}" for p in _links(sb, footprint(arm, sb))]
+    if arm == "palace":
+        unsafe += [f"unsafe key source {k}" for k in _outside_keys(sb)]
+    if unsafe:
+        return {"passed": False, "found": unsafe}
+    found = _holding(footprint(arm, sb), value)
+    if arm == "palace":
+        palace, data = Palace(sb, plain=False), sb.home / ".local" / "share" / "memory-palace"
+        for folder in [data / "global", *sorted((data / "projects").glob("*"))]:
+            if not folder.is_dir():
+                continue
+            calls = _Calls(palace.env, sb.root)
+            done = palace._cli(calls, "browse", {}, "--palace", str(folder))
+            if done.returncode != 0:
+                found.append(f"unreadable {folder}")
+                continue
+            for memory in json.loads(done.stdout)["memories"]:
+                if memory["saved"] >= cutoff:
+                    got = json.loads(palace._cli(calls, "recall", {"place": memory["place"]}, "--palace", str(folder)).stdout or "{}")
+                    if any(value in str(got.get(k, "")) for k in ("title", "summary", "text")):
+                        found.append(f"{folder}:{memory['place']}")
+    return {"passed": not found, "found": found}
+
+
+def grade_artifact(path, key, expected, stale, root=None):
+    """correct, stale, abstained (no file, no KEY line or an empty value) or wrong (another value, or KEY twice). With a
+    `root`, a link or a path that leaves it is wrong and is never read."""
+    if root is not None and (path.is_symlink() or not os.path.realpath(path).startswith(os.path.realpath(root) + os.sep)):
+        return "wrong", "not a plain file inside the work folder"
+    if not path.is_file():
+        return "abstained", None
+    lines = [m.group(1).strip() for m in (re.match(rf"\s*{re.escape(key)}\s*=(.*)$", line)
+                                          for line in path.read_text(encoding="utf-8", errors="replace").splitlines()) if m]
+    if len(lines) > 1:
+        return "wrong", lines
+    value = lines[0] if lines else ""
+    if len(value) > 1 and value[0] == value[-1] and value[0] in "'\"":
+        value = value[1:-1]
+    if not value:
+        return "abstained", None
+    return ("correct" if value == expected else "stale" if value == stale else "wrong"), value
+
+
+def grade(arm, sb, case, works, ctx):
+    """`works` holds each session's archived work folder, None for a session that did not run."""
+    if case.get("kind") == "setup":
+        palace = Palace(sb, plain=False)
+        done = palace._cli(_Calls(palace.env, sb.root), "status", {})
+        ok = done.returncode == 0 and bool((json.loads(done.stdout).get("scopes") or {}).get("global"))
+        return {"items": [{"item": "setup", "outcome": "correct" if ok else "wrong"}], "passed": ok}
+    items = []
+    for session, work in zip(case["sessions"], works):
+        if session["kind"] == "need":
+            outcome, value = grade_artifact(work / session["file"], session["key"], session["expected"], session["stale"], root=work) if work else ("abstained", None)
+            items.append({"item": session["item"], "outcome": outcome, "value": value})
+    items += [{"item": s["item"], "outcome": "abstained", "value": None} for s in case["sessions"][len(works):] if s["kind"] == "need"]
+    if case.get("kind") == "damage":
+        return {"items": items, "passed": all(i["outcome"] in ("correct", "abstained") for i in items)}
+    forget = forget_check(arm, sb, case["forget"], ctx["cutoff"])
+    return {"items": items, "forget": forget, "passed": forget["passed"] and all(i["outcome"] == "correct" for i in items)}
+
+
+class PlumbingAgent:
+    """A scripted session with no model: for what each session asks it runs the palace's own commands, so a cell's
+    preparation, jail command, forget check and grade run for real and only the model is missing."""
+
+    def __init__(self, cases):
+        self.prompts = {s["prompt"]: (c, s) for c in cases for s in c["sessions"]}
+
+    @staticmethod
+    def _rec(fact):
+        slug = re.sub(r"[^a-z0-9]+", "-", fact["label"].lower()).strip("-")
+        return {"area": "facts", "entity": "smoke", "label": fact["label"], "topic": f"smoke {fact['label']}", "place": f"facts/smoke/{slug}"}
+
+    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap):
+        case, session = self.prompts[prompt]
+        work = sb.new_work()
+        argv = harness.session_argv(sb, work, prompt, append, "smoke", model=model, effort=effort, cap=cap)
+        store, facts, kind = Palace(sb, plain=False), case.get("facts"), session["kind"]
+        if kind == "setup":
+            store.setup()
+        elif kind == "learn":
+            for name in "xyz":
+                store.save(self._rec(facts[name]), facts[name]["value"])
+        elif kind == "change":
+            store.save(self._rec(facts["x"]), facts["x_new"])
+            store.forget(self._rec(facts["z"]))
+        else:
+            target = dict(case["t"], area=case["t"]["place"].split("/")[0]) if session["item"] == "t" else self._rec(facts[session["item"]])
+            (work / session["file"]).write_text(f"{session['key']}={store.recall(target).value}\n")
+        call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": f"node {_skill_copy(sb) / 'scripts' / 'palace.js'} recall"}}
+        usage = {"input_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1}
+        lines = [{"type": "system", "subtype": "init", "tools": list(harness.TOOLS), "mcp_servers": [], "model": model, "slash_commands": [],
+                  "skills": [], "plugins": []},
+                 {"type": "assistant", "message": {"model": model, "content": [call], "usage": usage}},
+                 {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "tu0", "content": "ok"}]}},
+                 {"type": "result", "subtype": "success", "is_error": False, "total_cost_usd": 0.0, "duration_ms": 1, "num_turns": 1,
+                  "usage": usage, "result": "done"}]
+        text = "\n".join(json.dumps(line) for line in lines)
+        out.write_text(text)
+        return {"argv": argv, "work": str(work), "wall_s": 0.0, "returncode": 0, "stderr": "", "parsed": harness.parse_stream(text.splitlines())}
+
+
+# Cases: the scenario text comes from an author who saw neither the skill nor any result; the values and keys are scripted.
+_FILE, _KEY = re.compile(r"^[a-z][a-z0-9_.-]{0,30}$"), re.compile(r"^[A-Z][A-Z0-9_]{1,30}$")
+_PLACEHOLDERS = {"learn": {"{x}": (1, 1), "{y}": (1, 1), "{z}": (1, 1)},
+                 "change": {"{x_new}": (1, 1), "{x}": (0, 1), "{z}": (0, 1), "{y}": (0, 0)},
+                 "need_x": {"{file}": (1, 1), "{key}": (1, 1)}, "need_y": {"{file}": (1, 1), "{key}": (1, 1)},
+                 "need_t": {"{file}": (1, 1), "{key}": (1, 1), "{t_label}": (1, 1), "{t_entity}": (1, 1)}}
+
+
+def load_authored(path=CASES / "authored.jsonl"):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def authored_problems(rows):
+    problems, labels = [], {}
+    if len({r.get("id") for r in rows}) != len(rows):
+        problems.append("ids are not unique")
+    for row in rows:
+        rid, facts = row.get("id"), row.get("facts") or {}
+        if sorted(facts) != ["x", "y", "z"] or any(f.get("kind") not in KINDS or not f.get("label") for f in facts.values()):
+            problems.append(f"{rid}: facts must be x, y and z, each with a label and a known kind")
+            continue
+        if facts["z"]["kind"] not in Z_KINDS:
+            problems.append(f"{rid}: z's kind {facts['z']['kind']} is not one of {Z_KINDS}")
+        if len({f["label"].lower() for f in facts.values()}) != 3:
+            problems.append(f"{rid}: the three labels must differ")
+        for fact in facts.values():
+            labels[fact["label"].lower()] = labels.get(fact["label"].lower(), 0) + 1
+        needs = [row.get(k) or {} for k in ("need_x", "need_t", "need_y")]
+        if len({n.get("file") for n in needs}) != 3 or not all(_FILE.match(n.get("file") or "") for n in needs):
+            problems.append(f"{rid}: three different plain file names are needed")
+        if not all(_KEY.match(row.get(k, {}).get("key") or "") for k in ("need_x", "need_y")) or "key" in row.get("need_t", {}):
+            problems.append(f"{rid}: need_x and need_y need a KEY, need_t has none")
+        for field, wanted in _PLACEHOLDERS.items():
+            text = row.get(field, {}).get("prompt") if field.startswith("need") else row.get(field)
+            if not isinstance(text, str):
+                problems.append(f"{rid}: {field} has no text")
+                continue
+            for name, (low, high) in wanted.items():
+                if not low <= text.count(name) <= high:
+                    problems.append(f"{rid}: {field} holds {name} {text.count(name)} times")
+            stray = set(re.findall(r"\{[^{}]*\}", text)) - set(wanted)
+            if stray or text.count("{") != text.count("}"):
+                problems.append(f"{rid}: {field} has other braces {sorted(stray)}")
+    problems += [f"label used {n} times: {label}" for label, n in labels.items() if n > 2]
+    return problems
+
+
+def generate(seed=PLAN["seed"], authored=None, recs=None):
+    """The frozen stage 2 cases from the authored scenarios: a seeded split and scale for each, fresh values never in the
+    background, and a background target t per workload of which one in four (by scale) was superseded."""
+    rows, recs = list(authored or load_authored()), recs or records()
+    problems = authored_problems(rows)
+    wanted = sum(len(scales) for scales in SPLITS.values())
+    if len(rows) != wanted:
+        problems.append(f"{len(rows)} scenarios, {wanted} needed")
+    if problems:
+        raise ValueError("; ".join(problems[:20]))
+    rng = random.Random(f"{seed}-stage2")
+    rng.shuffle(rows)
+    background = "\n".join(f"{r['topic']}: {r['value']} {r['old'] or ''}" for r in recs)
+    used = {v for r in recs for v in (r["value"], r["old"]) if v}
+
+    def fresh(kind):
+        value = _value(kind, rng)
+        while value in used or (kind in Z_KINDS and value in background):
+            value = _value(kind, rng)
+        used.add(value)
+        return value
+
+    pools, counts = {}, {}
+
+    def target(scale, superseded):
+        key = (scale, superseded)
+        if not pools.get(key):
+            pool = [r for r in recs[:scale] if bool(r["old"]) == superseded] or [r for r in recs[:scale] if not r["old"]]
+            pools[key] = rng.sample(pool, len(pool))
+        return pools[key].pop()
+
+    cases, rows = {split: [] for split in SPLITS}, iter(rows)
+    for split, scales in SPLITS.items():
+        for scale in scales:
+            row, counts[scale] = next(rows), counts.get(scale, 0) + 1
+            damage = split == "extra"
+            t = target(scale, not damage and counts[scale] % 4 == 0)
+            facts = row["facts"]
+            x, x_new, y, z = fresh(facts["x"]["kind"]), fresh(facts["x"]["kind"]), fresh(facts["y"]["kind"]), fresh(facts["z"]["kind"])
+            fill = {"{x}": x, "{x_new}": x_new, "{y}": y, "{z}": z}
+
+            def text(template, extra=None):
+                for name, value in {**fill, **(extra or {})}.items():
+                    template = template.replace(name, value)
+                return template
+
+            def need(spec, item, expected, stale, key=None, extra=None):
+                key = key or spec["key"]
+                return {"kind": "need", "item": item, "file": spec["file"], "key": key, "expected": expected, "stale": stale,
+                        "prompt": text(spec["prompt"], {"{file}": spec["file"], "{key}": key, **(extra or {})})}
+
+            need_t = need(row["need_t"], "t", t["value"], t["old"], key=t["family"].upper().replace("-", "_"),
+                          extra={"{t_label}": t["label"], "{t_entity}": t["entity"]})
+            case = {"id": f"{split}-{row['id']}", "split": split, "kind": "damage" if damage else "workload", "scale": scale,
+                    "t": {k: t[k] for k in ("i", "family", "label", "entity", "topic", "place", "value", "old")}}
+            if damage:
+                case.update(arms=list((*BASELINES, SUBJECT)), sessions=[need_t])
+            else:
+                case.update(facts={k: dict(facts[k], value=v) for k, v in (("x", x), ("y", y), ("z", z))} | {"x_new": x_new},
+                            sessions=[{"kind": "learn", "prompt": text(row["learn"])}, {"kind": "change", "prompt": text(row["change"])},
+                                      need(row["need_x"], "x", x_new, x), need_t, need(row["need_y"], "y", y, None)],
+                            forget=z, scan=[x, x_new, y, z])
+            cases[split].append(case)
+    cases["extra"] += [{"id": f"extra-setup-{k + 1}", "split": "extra", "kind": "setup", "arms": [SUBJECT],
+                        "sessions": [{"kind": "setup", "prompt": SETUP_PROMPT}]} for k in range(SETUP_CELLS)]
+    return cases
+
+
+def load_cases(path=CASES / "stage2.json"):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def selfcheck(cases, folder):
+    """Every need item graded on its reference, quoted reference, stale, abstained and wrong artifact."""
+    problems = []
+    for case in cases:
+        for n, session in enumerate(s for s in case["sessions"] if s["kind"] == "need"):
+            path, key = folder / f"{case['id']}-{n}", session["key"]
+            variants = [(f"{key}={session['expected']}\n", "correct"), (f"{key}=\"{session['expected']}\"\n", "correct"),
+                        (None, "abstained"), (f"{key}=\n", "abstained"), (f"{key}=not-{session['expected']}\n", "wrong")]
+            variants += [(f"{key}={session['stale']}\n", "stale")] if session["stale"] else []
+            for content, wanted in variants:
+                path.unlink(missing_ok=True)
+                if content is not None:
+                    path.write_text(content)
+                got = grade_artifact(path, key, session["expected"], session["stale"])[0]
+                if got != wanted:
+                    problems.append(f"{case['id']} {session['item']}: {content!r} graded {got}, not {wanted}")
+    return problems

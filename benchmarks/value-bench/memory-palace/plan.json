@@ -5,5 +5,9 @@
   "scales": [10, 100, 1000, 10000],
   "skill": {"folder": "memory-palace", "pin": "6c0533d"},
   "stage1": {"queries": 100, "superseded_queries": 25, "warmups": 5, "updates": 20, "forgets": 20, "setup_repeats": 5,
-             "damage_scale": 1000, "damage_choices": 10, "damage_recalls": 50}
+             "damage_scale": 1000, "damage_choices": 10, "damage_recalls": 50},
+  "stage2": {"model": "claude-opus-5-5", "effort": "medium", "session_cap_usd": 1, "session_headroom_usd": 0.5, "timeout_s": 900,
+             "margin": 0.10, "alpha": 0.025, "ceiling": 0.90, "quality_floor": 0.50, "min_clusters": 120, "invalid_max": 0.02,
+             "budget": {"total_usd": 400, "stage2_usd": 300, "spent_before_usd": 0.6572},
+             "sizing": {"candidates": [40, 49, 80, 120, 130, 160, 200], "max_workloads": 160, "budget_usd": 285, "safety": 1.5}}
 }
