@@ -70,7 +70,7 @@ The scenario text was written by an author agent that saw neither the skill's te
 - `test`: 160 workloads, 40 per scale, in an order that interleaves the scales. In every scale one t in four was superseded, so a stale value exists in notes.
 - `extra`: 6 damage cells (3 at 100, 3 at 1,000; notes, automem and palace) and 5 palace setup cells.
 
-`bench.py selfcheck` grades every need item of every case on its reference, a quoted reference, the stale value, no file, an empty value and a wrong value. Cases, plan.json and code are hashed in [FROZEN.sha256](FROZEN.sha256); `run` refuses on any mismatch, and a CI test fails when the hashes drift.
+`bench.py selfcheck` grades every need item of every case on its reference, a quoted reference, the stale value, no file, an empty value and a wrong value. Cases, plan.json and code are hashed in [FROZEN.sha256](FROZEN.sha256), frozen at commit `314fdf2ef9b622016118264e6fc313ce09c48063`; `run` refuses on any mismatch, and a CI test fails when the hashes drift.
 
 ### Checks per cell
 - **Forget check**, after session 5: z's value is in no file of the arm's footprint. For the palace, the check also opens every palace folder in the sandbox with its key, and reads every memory saved during the workload; an unreadable palace fails.
