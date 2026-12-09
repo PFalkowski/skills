@@ -163,7 +163,7 @@ continued with `--continue` and fewer jobs, with no row lost.
 
 ### Provisional sizing
 
-**PROVISIONAL: the gate-rule change (`benchmark-skill/observed-gap-gate`, read at `c1df641`) is not on main yet; the final sizing runs after it merges.** Run with `size_provisional.py`, which wraps that branch's `beta_truth`
+**PROVISIONAL: sized from the branch `benchmark-skill/observed-gap-gate` (read at `c1df641`), before the gate-rule change was on main. It merged as #539 (`0140577`) while this folder was being finished; `efficient.py` there is byte for byte the file used here (only three files under `proof/` differ), so the gate code is the same. The final sizing still runs after the freeze, from main, with the final pins and the owner's decision on the claim.** Run with `size_provisional.py`, which wraps that branch's `beta_truth`
 and `simulate` (its `efficient.py plan` prints only the chance of the one verdict the declared effect calls for, not the three numbers wanted here). Inputs are in `sizing-provisional-*.json`, results in `sizing-provisional-*-result.json`. 300 simulations a row, seed 7 (Sonnet)
 and 11 (Opus), looks at 0.4, 0.7 and 1.0 of the clusters, one session per cluster and arm, a control session for every cluster, margin 0.10, intraclass correlation 0.3 (the pilot's own estimates, from 2 trials of 3 to 6 cases, are negative or undefined, so 0.3 is
 rung 2's lowest declared value), pilot rates with 1.00 entered as 0.97 and 0.00 as 0.03.
