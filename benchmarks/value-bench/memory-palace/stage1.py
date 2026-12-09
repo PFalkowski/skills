@@ -187,7 +187,7 @@ def run(scales, state):
         result["machine"]["load_after"] = os.getloadavg()
         out.write_text(json.dumps(result, indent=1))
         seed_ms = result["scales"][str(n)]["arms"]["palace"]["seed"]["per_memory_ms"]
-        print(f"scale {n} done; palace seeding {seed_ms:.0f} ms per memory, so about {seed_ms * 11 / 60:.0f} min per 1,000 at the next scale", flush=True)
+        print(f"scale {n} done; palace seeding {seed_ms:.0f} ms per memory, so about {seed_ms * 1.1 / 60:.1f} min of seeding per 1,000 memories", flush=True)
     return out
 
 

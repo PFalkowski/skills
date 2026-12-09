@@ -17,7 +17,7 @@ Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library on
 
 ## The adapter interface
 
-An adapter is a folder with `adapter.py`. The platform needs only: `ARMS` (name to environment, appended prompt and expected init fields), `SUBJECT`, `BASELINES`, `CONTROL`, `generate(seed)`, `prepare(arm, sandbox, case)`, `sessions(case)`, `grade(arm, sandbox, case)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
+An adapter is a folder with `adapter.py`. The session runner, which comes with the first model stage, will need only: `ARMS` (name to environment, appended prompt and expected init fields), `SUBJECT`, `BASELINES`, `CONTROL`, `generate(seed)`, `prepare(arm, sandbox, case)`, `sessions(case)`, `grade(arm, sandbox, case)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
 
 ## The sandbox
 
