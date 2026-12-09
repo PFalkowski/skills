@@ -2,10 +2,11 @@
 """value-bench command line.
 
   verify-jail [--token-file F]       check the jail from inside, no model
+  smoke [--cases ids]                the palace's plumbing with a scripted agent: its templates, jail command, forget check and grade
   generate | freeze | verify         write the adapter's cases; hash them with the code; check the hashes
   templates | selfcheck              seed the per-scale starting stores; check the graders on every frozen case (no model)
   size [--cost-per-workload C]       what the suite can show (METHOD), and the plan's cost rule
-  run --run-id R --split S ...       real sessions in the jail, behind the budget guard
+  run --run-id R --split S ...       real sessions in the jail, behind the budget guard; the dev split never runs the subject arm
   score --run-id R                   the verdicts and tables of one run
 """
 import argparse
@@ -15,8 +16,10 @@ import json
 import math
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -27,7 +30,9 @@ import driver  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
 
-PLATFORM_FILES = ("harness.py", "stats.py", "bench.py", "driver.py")
+PLATFORM_FILES = ("harness.py", "stats.py", "bench.py", "driver.py", "../../benchmark-skill/scripts/score.py")
+RESUME_KEYS = ("split", "arms", "cases", "model", "effort", "freeze_commit", "claude_version")
+RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 HOME_PATH = re.compile(r"(?<![\w.~-])/(home|Users)/[^/\s]|^[dl-][rwxsStT-]{9}[.+@]?\s+\d+\s+\S+\s+\S+\s+\d+", re.M)
 
 
@@ -47,6 +52,54 @@ def verify(root, frozen):
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             changed.append(name)
     return changed
+
+
+def valid_run_id(run_id):
+    return bool(run_id) and bool(RUN_ID.match(run_id)) and ".." not in run_id
+
+
+def freeze_commit(frozen):
+    """The last commit that touched the frozen list: what a run records and a resume or a score must still find."""
+    done = subprocess.run(["git", "-C", str(REPO), "log", "-1", "--format=%H", "--", str(frozen)], capture_output=True, text=True)
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def freeze_problems(frozen):
+    done = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", str(frozen)], capture_output=True, text=True)
+    if done.returncode or done.stdout.strip() or not freeze_commit(frozen):
+        return [f"{frozen.name} is not committed: the freeze commit must exist before a run"]
+    return []
+
+
+def claude_version():
+    return harness.claude_version()
+
+
+def claude_pin(pin, version):
+    """The first run pins the Claude Code version; every later run must match it. Delete the file only to start a new
+    series: runs under different pins are never pooled."""
+    if not version:
+        return ["`claude --version` printed nothing"]
+    if not pin.exists():
+        pin.parent.mkdir(parents=True, exist_ok=True)
+        pin.write_text(version + "\n")
+        return []
+    pinned = pin.read_text().strip()
+    return [] if pinned == version else [f"Claude Code is {version} but the pin in {pin} is {pinned}"]
+
+
+def check_resume(out, record):
+    """Write run.json on the first start; on a resume the run must be the same one, and the resume is recorded."""
+    path = out / "run.json"
+    if not path.exists():
+        path.write_text(json.dumps({**record, "resumes": []}, indent=1))
+        return []
+    old = json.loads(path.read_text())
+    problems = [f"{key} differs from the run's first start" for key in RESUME_KEYS if old.get(key) != record.get(key)]
+    if not problems:
+        old["resumes"].append({"when": time.strftime("%Y-%m-%dT%H:%M:%S"), "spent_before_usd": record.get("spent_before_usd")})
+        path.write_text(json.dumps(old, indent=1))
+    return problems
 
 
 def adapter_files(adapter):
@@ -76,14 +129,20 @@ def load_adapter(name):
     return module
 
 
-def sizing(decision, cost=None, spent=0.0):
-    """The fixed-design table for the plan's margin and alpha, and the plan's cost rule when a pilot cost is given."""
+def sizing(decision, cost=None, spent=0.0, cases=None):
+    """The fixed-design table for the plan's margin and alpha, and the plan's cost rule when a pilot cost is given. Given the
+    test cases, also the independent clusters the planned workloads make, which is what the verdict counts."""
     rows = [stats.sizing_row(n, decision["margin"], decision["alpha"]) for n in decision["sizing"]["candidates"]]
     rule = decision["sizing"]
     planned = None
     if cost:
         planned = min(rule["max_workloads"], 4 * math.floor((rule["budget_usd"] - spent) / (4 * rule["safety"] * cost)))
-    return {"rows": rows, "planned_workloads": planned, "floor": decision["min_clusters"]}
+    out = {"rows": rows, "planned_workloads": planned, "floor": decision["min_clusters"]}
+    if cases and planned:
+        found = len(driver.clusters(pick({"test": cases}, "test", planned // 4)))
+        out.update(effective_clusters=found, clusters_row=stats.sizing_row(found, decision["margin"], decision["alpha"]),
+                   meets_floor=found >= decision["min_clusters"])
+    return out
 
 
 def pick(cases, split, per_scale=None, ids=None):
@@ -94,36 +153,93 @@ def pick(cases, split, per_scale=None, ids=None):
     return chosen
 
 
+def smoke(adapter, state, cases, out):
+    """The subject's plumbing with no model: each case through the real driver with a scripted agent that is always right.
+    A failure here is a fault of the templates, the jail command, the forget check or the grader."""
+    plan = adapter.PLAN["stage2"]
+    passed, failed = [], []
+    for case in cases:
+        run = driver.Run(adapter, out, state=state, model=plan["model"], effort=plan["effort"], token="no-model-smoke",
+                         budget=driver.Budget(1e9, 0.0, 0.0), ledger=driver.Ledger(out / "ledger.jsonl"), runner=adapter.PlumbingAgent([case]),
+                         cap=plan["session_cap_usd"], retries=0)
+        try:
+            run.run([case], [adapter.SUBJECT], 1)
+        except Exception as err:
+            failed.append(f"{case['id']}: {err!r}")
+            continue
+        path = out / "cells" / f"{case['id']}--{adapter.SUBJECT}.json"
+        cell = json.loads(path.read_text()) if path.exists() else {"invalid": ["no cell recorded"]}
+        if cell["invalid"] or not cell["grade"]["passed"]:
+            failed.append(f"{case['id']}: {cell['invalid'] or cell['grade']}")
+        else:
+            passed.append(case["id"])
+    return {"passed": passed, "failed": failed}
+
+
 def run(args, adapter, plan):
-    """Refuses unless the frozen files match, the skill is the pinned one, the graders pass, a token is given and the jail
-    holds. Then the canary (required for the test split) and the workloads, all behind the budget guard."""
+    """Refuses unless the frozen files match and are committed, the skill is the pinned one, the graders pass, the test split holds
+    enough independent clusters, a private token is given, the Claude Code version is the pinned one and the jail holds. Then
+    the canary (required for the test split) and the workloads, all behind the budget guard and the one-run lock."""
     decision, budget_plan = plan["stage2"], plan["stage2"]["budget"]
-    problems = verify(HERE, HERE / args.adapter / "FROZEN.sha256") + adapter.check()
+    frozen = HERE / args.adapter / "FROZEN.sha256"
+    problems = verify(HERE, frozen) + adapter.check()
     cases = adapter.load_cases()
     chosen = pick(cases, args.split, args.per_scale, set(args.cases.split(",")) if args.cases else None)
+    arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
+    if not valid_run_id(args.run_id):
+        problems.append(f"the run id {args.run_id!r} must be 1 to 64 letters, digits, dots, dashes or underscores")
+    if args.split == "dev" and adapter.SUBJECT in arms:
+        problems.append(f"the calibration never runs the {adapter.SUBJECT} arm (METHOD): use `smoke` for its plumbing")
     with tempfile.TemporaryDirectory() as tmp:
         problems += adapter.selfcheck(chosen, Path(tmp))
-    if args.split == "test" and not args.canary:
-        problems.append("the test split needs --canary")
+    if args.split == "test":
+        if not args.canary:
+            problems.append("the test split needs --canary")
+        found = len(driver.clusters(chosen))
+        if found < decision["min_clusters"]:
+            problems.append(f"{len(chosen)} workloads make {found} independent clusters, fewer than the floor {decision['min_clusters']}")
+    problems += freeze_problems(frozen)
     if problems:
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
-    token = harness.read_token(args.token_file)
-    if verify_jail(args.state, token):
+    try:
+        token = harness.read_token(args.token_file)
+    except (OSError, ValueError) as err:
+        print(f"REFUSED {err}")
         return 1
     state = args.state / args.adapter
+    version = claude_version()
+    with driver.exclusive(state / "stage2.lock") as held:
+        if not held:
+            print("REFUSED another run holds the ledger lock: one run spends at a time")
+            return 1
+        problems = claude_pin(state / "claude-version.pin", version)
+        if problems:
+            print("\n".join(f"REFUSED {p}" for p in problems))
+            return 1
+        if verify_jail(args.state, token):
+            return 1
+        return spend(args, adapter, plan, chosen, arms, token, version, frozen)
+
+
+def spend(args, adapter, plan, chosen, arms, token, version, frozen):
+    decision, budget_plan = plan["stage2"], plan["stage2"]["budget"]
+    state = args.state / args.adapter
     ledger = driver.Ledger(state / "stage2-ledger.jsonl")
+    reconciled = ledger.reconcile()
     spent = budget_plan["spent_before_usd"] + ledger.total()
     limit = min(budget_plan["total_usd"], budget_plan["spent_before_usd"] + budget_plan["stage2_usd"])
-    budget = driver.Budget(limit, spent, decision["session_cap_usd"])
+    budget = driver.Budget(limit, spent, decision["session_cap_usd"] + decision["session_headroom_usd"])
     out = state / "runs" / args.run_id
     out.mkdir(parents=True, exist_ok=True)
-    arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
-    (out / "run.json").write_text(json.dumps({"split": args.split, "arms": arms, "cases": [c["id"] for c in chosen], "model": decision["model"],
-                                              "effort": decision["effort"], "frozen": (HERE / args.adapter / "FROZEN.sha256").read_text(),
-                                              "spent_before_usd": spent, "limit_usd": limit}, indent=1))
+    problems = check_resume(out, {"split": args.split, "arms": arms, "cases": [c["id"] for c in chosen], "model": decision["model"],
+                                  "effort": decision["effort"], "frozen": frozen.read_text(), "freeze_commit": freeze_commit(frozen),
+                                  "claude_version": version, "spent_before_usd": spent, "limit_usd": limit})
+    if problems:
+        print("\n".join(f"REFUSED {p}" for p in problems))
+        return 1
     runner = driver.Run(adapter, out, state=state, model=decision["model"], effort=decision["effort"], token=token, budget=budget,
-                        ledger=ledger, cap=decision["session_cap_usd"], timeout=decision["timeout_s"])
+                        ledger=ledger, cap=decision["session_cap_usd"], timeout=decision["timeout_s"], version=version)
     if args.canary:
         canary = runner.canary(Path(args.canary).read_text(encoding="utf-8").split("\n"))
         (out / "canary.json").write_text(json.dumps(canary, indent=1))
@@ -133,13 +249,13 @@ def run(args, adapter, plan):
     results = runner.run(chosen, arms, max(1, args.workers // len(arms)))
     stopped = [cid for cid, r in results.items() if r.startswith("stopped")]
     print(json.dumps({"ran": sum(r == "ran" for r in results.values()), "stopped": len(stopped), "halted": runner.halted,
-                      "spent_usd": round(budget.spent, 4), "limit_usd": limit}))
+                      "reconciled_sessions": reconciled, "spent_usd": round(budget.spent, 4), "limit_usd": limit}))
     return 3 if runner.halted else 2 if stopped else 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("verify-jail", "generate", "freeze", "verify", "templates", "selfcheck", "size", "run", "score"))
+    parser.add_argument("command", choices=("verify-jail", "generate", "freeze", "verify", "templates", "selfcheck", "size", "smoke", "run", "score"))
     parser.add_argument("--adapter", default="memory-palace")
     parser.add_argument("--state", type=Path, default=harness.STATE)
     parser.add_argument("--token-file", type=Path, help="a file holding only the token `claude setup-token` printed")
@@ -178,16 +294,33 @@ def main(argv=None):
         return 1 if problems else 0
     if args.command == "size":
         spent = driver.Ledger(args.state / args.adapter / "stage2-ledger.jsonl").total()
-        print(json.dumps(sizing(plan["stage2"], args.cost_per_workload, plan["stage2"]["budget"]["spent_before_usd"] + spent), indent=1))
+        print(json.dumps(sizing(plan["stage2"], args.cost_per_workload, plan["stage2"]["budget"]["spent_before_usd"] + spent,
+                                adapter.load_cases()["test"]), indent=1))
         return 0
+    if args.command == "smoke":
+        with tempfile.TemporaryDirectory() as tmp:
+            result = smoke(adapter, args.state / args.adapter, pick(adapter.load_cases(), "dev", ids=set(args.cases.split(",")) if args.cases else None), Path(tmp))
+        print(json.dumps(result, indent=1))
+        return 1 if result["failed"] else 0
     if not args.run_id or (args.command == "run" and not (args.split and args.token_file)):
         parser.error("run needs --run-id, --split and --token-file; score needs --run-id")
+    if not valid_run_id(args.run_id):
+        parser.error("--run-id must be 1 to 64 letters, digits, dots, dashes or underscores")
     if args.command == "run":
         return run(args, adapter, plan)
     out = args.state / args.adapter / "runs" / args.run_id
-    report = driver.score(adapter, driver.load_cells(out), plan["stage2"])
+    record = json.loads((out / "run.json").read_text()) if (out / "run.json").exists() else {}
+    if not record or record.get("freeze_commit") != freeze_commit(frozen):
+        print(f"REFUSED the run was not recorded under the freeze commit {freeze_commit(frozen) or 'none'}: it is not scored")
+        return 1
+    try:
+        report = driver.score(adapter, driver.load_cells(out), plan["stage2"])
+    except ValueError as err:
+        print(f"REFUSED {err}")
+        return 1
     (out / "score.json").write_text(json.dumps(report, indent=1))
-    print(json.dumps({k: report[k] for k in ("cells", "invalid_share", "void", "workloads", "spend_usd")}, indent=1))
+    print(json.dumps({k: report[k] for k in ("cells", "invalid_share", "void", "workloads", "clusters", "spend_usd")}, indent=1))
+    print(json.dumps(report["headline"]))
     for baseline, verdict in report["primary"].items():
         print(f"{adapter.SUBJECT} vs {baseline}: {verdict['verdict']} ({verdict['reason']}), n={verdict['n']}, wins {verdict['wins']}, "
               f"losses {verdict['losses']}, interval {verdict['interval']}")

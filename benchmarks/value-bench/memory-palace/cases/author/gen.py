@@ -135,11 +135,9 @@ NZ = {
 
 def change_msg(tone, x, z):
     xs = R.choice(NX[tone]).replace("@xl", x['label'])
-    if "{x}" in xs and R.random() < 0.4:
-        pass
+    if "{x}" in xs:
+        R.random()
     zs = R.choice(NZ[tone]).replace("@zl", z['label']).replace("{r}", R.choice(REASONS))
-    if tone == "formal":
-        zs = zs.replace("as it has", "as it has") 
     items = [("x", xs), ("z", zs), ("task", task())]
     R.shuffle(items)
     out = []

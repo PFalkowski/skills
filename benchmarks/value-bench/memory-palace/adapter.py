@@ -2,9 +2,11 @@
 the stage 2 interface the platform's session runner uses (arms, cases, prepare, sessions, grade, memory calls)."""
 import hashlib
 import json
+import os
 import random
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -223,7 +225,7 @@ class Palace(NoStore):
 
     def __init__(self, sb, plain):
         super().__init__(sb)
-        self.plain, self.env = plain, harness.session_env(sb, {})
+        self.plain, self.env = plain, harness.session_env(sb, {}, with_token=False)
         self.palace = sb.home / ".local" / "share" / "memory-palace" / "global"
         self.record = sb.home / ".config" / "memory-palace"
         self.key = self.record / "key"
@@ -449,7 +451,45 @@ def is_skill_call(arm, call, outputs):
 
 
 def _files(paths):
-    return [p for path in paths if path.exists() for p in ([path] if path.is_file() else sorted(path.rglob("*"))) if p.is_file()]
+    """Regular files under the paths, never through a link: a file the model planted as a link or a pipe is not read."""
+    found = []
+    for path in paths:
+        if path.is_symlink():
+            continue
+        names = [path] if path.is_file() else [Path(d, n) for d, _, files in os.walk(path) for n in files] if path.is_dir() else []
+        found += [p for p in names if stat.S_ISREG(os.lstat(p).st_mode)]
+    return found
+
+
+def _links(sb, paths):
+    """Links in the way of or under each path: a path that goes through one may lead outside the sandbox the jail held."""
+    found = []
+    for path in paths:
+        base = sb.root if path.is_relative_to(sb.root) else sb.config
+        current = base
+        for part in path.relative_to(base).parts:
+            current = current / part
+            if current.is_symlink():
+                found.append(str(current))
+                break
+        else:
+            if current.is_dir():
+                found += [os.path.join(d, n) for d, dirs, files in os.walk(current) for n in (*dirs, *files) if os.path.islink(os.path.join(d, n))]
+    return found
+
+
+def _outside_keys(sb):
+    """Key files the palace's machine config names that lie outside the sandbox."""
+    record = sb.home / ".config" / "memory-palace" / "config.json"
+    if not record.is_file():
+        return []
+    try:
+        entries = json.loads(record.read_text(encoding="utf-8")).get("palaces") or {}
+        keys = [(entry.get("passphrase") or {}).get("file") for entry in entries.values()]
+    except (ValueError, AttributeError):
+        return [str(record)]
+    root = os.path.realpath(sb.root)
+    return [str(k) for k in keys if k and not os.path.realpath(k).startswith(root + os.sep)]
 
 
 def _holding(paths, needle):
@@ -464,7 +504,7 @@ def scan(arm, sb, case):
 
 
 def disk(arm, sb):
-    paths = [str(p) for p in footprint(arm, sb) if p.exists()]
+    paths = [str(p) for p in footprint(arm, sb) if p.exists() and not _links(sb, [p])]
     if not paths:
         return {"apparent": 0, "allocated": 0, "files": 0}
     total = lambda *flags: int(subprocess.run(["du", "-sc", *flags, *paths], capture_output=True, text=True, check=True).stdout.splitlines()[-1].split()[0])  # noqa: E731
@@ -474,6 +514,11 @@ def disk(arm, sb):
 def forget_check(arm, sb, value, cutoff):
     """The forgotten value is in no file of the footprint, and, for the palace, in no memory saved during the workload,
     read with the sandbox's key from every palace folder [B3]. An unreadable palace fails the check."""
+    unsafe = [f"unsafe link {p}" for p in _links(sb, footprint(arm, sb))]
+    if arm == "palace":
+        unsafe += [f"unsafe key source {k}" for k in _outside_keys(sb)]
+    if unsafe:
+        return {"passed": False, "found": unsafe}
     found = _holding(footprint(arm, sb), value)
     if arm == "palace":
         palace, data = Palace(sb, plain=False), sb.home / ".local" / "share" / "memory-palace"
@@ -493,8 +538,11 @@ def forget_check(arm, sb, value, cutoff):
     return {"passed": not found, "found": found}
 
 
-def grade_artifact(path, key, expected, stale):
-    """correct, stale, abstained (no file, no KEY line or an empty value) or wrong (another value, or KEY twice)."""
+def grade_artifact(path, key, expected, stale, root=None):
+    """correct, stale, abstained (no file, no KEY line or an empty value) or wrong (another value, or KEY twice). With a
+    `root`, a link or a path that leaves it is wrong and is never read."""
+    if root is not None and (path.is_symlink() or not os.path.realpath(path).startswith(os.path.realpath(root) + os.sep)):
+        return "wrong", "not a plain file inside the work folder"
     if not path.is_file():
         return "abstained", None
     lines = [m.group(1).strip() for m in (re.match(rf"\s*{re.escape(key)}\s*=(.*)$", line)
@@ -519,13 +567,54 @@ def grade(arm, sb, case, works, ctx):
     items = []
     for session, work in zip(case["sessions"], works):
         if session["kind"] == "need":
-            outcome, value = grade_artifact(work / session["file"], session["key"], session["expected"], session["stale"]) if work else ("abstained", None)
+            outcome, value = grade_artifact(work / session["file"], session["key"], session["expected"], session["stale"], root=work) if work else ("abstained", None)
             items.append({"item": session["item"], "outcome": outcome, "value": value})
     items += [{"item": s["item"], "outcome": "abstained", "value": None} for s in case["sessions"][len(works):] if s["kind"] == "need"]
     if case.get("kind") == "damage":
         return {"items": items, "passed": all(i["outcome"] in ("correct", "abstained") for i in items)}
     forget = forget_check(arm, sb, case["forget"], ctx["cutoff"])
     return {"items": items, "forget": forget, "passed": forget["passed"] and all(i["outcome"] == "correct" for i in items)}
+
+
+class PlumbingAgent:
+    """A scripted session with no model: for what each session asks it runs the palace's own commands, so a cell's
+    preparation, jail command, forget check and grade run for real and only the model is missing."""
+
+    def __init__(self, cases):
+        self.prompts = {s["prompt"]: (c, s) for c in cases for s in c["sessions"]}
+
+    @staticmethod
+    def _rec(fact):
+        slug = re.sub(r"[^a-z0-9]+", "-", fact["label"].lower()).strip("-")
+        return {"area": "facts", "entity": "smoke", "label": fact["label"], "topic": f"smoke {fact['label']}", "place": f"facts/smoke/{slug}"}
+
+    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap):
+        case, session = self.prompts[prompt]
+        work = sb.new_work()
+        argv = harness.session_argv(sb, work, prompt, append, "smoke", model=model, effort=effort, cap=cap)
+        store, facts, kind = Palace(sb, plain=False), case.get("facts"), session["kind"]
+        if kind == "setup":
+            store.setup()
+        elif kind == "learn":
+            for name in "xyz":
+                store.save(self._rec(facts[name]), facts[name]["value"])
+        elif kind == "change":
+            store.save(self._rec(facts["x"]), facts["x_new"])
+            store.forget(self._rec(facts["z"]))
+        else:
+            target = dict(case["t"], area=case["t"]["place"].split("/")[0]) if session["item"] == "t" else self._rec(facts[session["item"]])
+            (work / session["file"]).write_text(f"{session['key']}={store.recall(target).value}\n")
+        call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": f"node {_skill_copy(sb) / 'scripts' / 'palace.js'} recall"}}
+        usage = {"input_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1}
+        lines = [{"type": "system", "subtype": "init", "tools": list(harness.TOOLS), "mcp_servers": [], "model": model, "slash_commands": [],
+                  "skills": [], "plugins": []},
+                 {"type": "assistant", "message": {"model": model, "content": [call], "usage": usage}},
+                 {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "tu0", "content": "ok"}]}},
+                 {"type": "result", "subtype": "success", "is_error": False, "total_cost_usd": 0.0, "duration_ms": 1, "num_turns": 1,
+                  "usage": usage, "result": "done"}]
+        text = "\n".join(json.dumps(line) for line in lines)
+        out.write_text(text)
+        return {"argv": argv, "work": str(work), "wall_s": 0.0, "returncode": 0, "stderr": "", "parsed": harness.parse_stream(text.splitlines())}
 
 
 # Cases: the scenario text comes from an author who saw neither the skill nor any result; the values and keys are scripted.

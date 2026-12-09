@@ -1,5 +1,6 @@
 """Stage 2 of value-bench with fakes: no `claude` and no jail run here. A fake agent stands in for the sessions."""
 import importlib.util
+import io
 import json
 import shutil
 import sys
@@ -45,7 +46,7 @@ class TokenMode(unittest.TestCase):
         self.assertEqual(harness.session_env(sb, {})[harness.TOKEN_ENV], "sk-test")
 
     def test_without_a_token_the_env_has_none(self):
-        sb = harness.new_sandbox(self.base, "c")
+        sb = harness.new_sandbox(self.base, "c", credentials=True)
         self.assertNotIn(harness.TOKEN_ENV, harness.session_env(sb, {}))
         self.assertTrue(any(".credentials.json" in a for a in harness.jail_args(sb, sb.root)))
 
@@ -53,6 +54,8 @@ class TokenMode(unittest.TestCase):
         good, bad = self.base / "token", self.base / "two"
         good.write_text("sk-ant-oat01-abc\n")
         bad.write_text("a b\n")
+        good.chmod(0o600)
+        bad.chmod(0o600)
         self.assertEqual(harness.read_token(good), "sk-ant-oat01-abc")
         with self.assertRaises(ValueError):
             harness.read_token(bad)
@@ -288,7 +291,7 @@ class Stores(unittest.TestCase):
 
 def stream(calls=(), cost=0.05, automem=False, error=None):
     init = {"type": "system", "subtype": "init", "tools": ["Bash", "Edit", "Read", "Write"], "mcp_servers": [], "model": "claude-opus-5-5",
-            "slash_commands": [], "skills": [], "plugins": []}
+            "slash_commands": [], "skills": [], "plugins": [], "claude_code_version": "9.9.9"}
     if automem:
         init["memory_paths"] = {"auto": "/c/projects/bench/memory/"}
     usage = {"input_tokens": 10, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 1000, "output_tokens": 20}
@@ -304,12 +307,15 @@ def stream(calls=(), cost=0.05, automem=False, error=None):
 class FakeAgent:
     """Remembers through a dict per sandbox in the memory arms, recalls nothing in the control, and writes the artifact."""
 
-    def __init__(self, cases, *, errors_first=0, escape=None, cost=0.05):
+    def __init__(self, cases, *, errors_first=0, escape=None, cost=0.05, die=None):
         self.prompts = {s["prompt"]: (c, s) for c in cases for s in c["sessions"]}
-        self.memory, self.errors_first, self.escape, self.cost, self.calls = {}, errors_first, escape, cost, 0
+        self.memory, self.errors_first, self.escape, self.cost, self.calls, self.caps, self.die = {}, errors_first, escape, cost, 0, [], die
 
-    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout):
+    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap):
         self.calls += 1
+        self.caps.append(cap)
+        if self.die:
+            raise self.die
         work = sb.new_work()
         arm = sb.root.name.split("--")[1]
         case, session = self.prompts[prompt]
@@ -347,11 +353,12 @@ class Driver(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def runner(self, name, agent, limit=100.0, spent=0.0, retries=3):
+    def runner(self, name, agent, limit=100.0, spent=0.0, retries=3, hold=1.0, version=None):
         out = Path(self.tmp.name) / name
         ledger = driver.Ledger(out / "ledger.jsonl")
         return driver.Run(adapter, out, state=self.state, model="claude-opus-5-5", effort="medium", token="sk-test",
-                          budget=driver.Budget(limit, spent, 1.0), ledger=ledger, runner=agent, retries=retries, retry_wait=0), out, ledger
+                          budget=driver.Budget(limit, spent, hold), ledger=ledger, runner=agent, retries=retries, retry_wait=0,
+                          version=version), out, ledger
 
     def test_a_full_run_grades_and_scores(self):
         run, out, ledger = self.runner("full", FakeAgent(self.cases))
@@ -359,7 +366,7 @@ class Driver(unittest.TestCase):
         self.assertEqual(set(results.values()), {"ran"})
         cells = driver.load_cells(out)
         self.assertEqual(len(cells), 8)
-        self.assertEqual(len(ledger.path.read_text().splitlines()), 40)
+        self.assertEqual(len(ledger.path.read_text().splitlines()), 80)
         passed = {c["arm"]: c["grade"]["passed"] for c in cells if c["case"] == self.cases[0]["id"]}
         self.assertEqual(passed, {"none": False, "notes": True, "automem": True, "palace": True})
         palace = next(c for c in cells if c["arm"] == "palace")
@@ -399,7 +406,7 @@ class Driver(unittest.TestCase):
         cell = driver.load_cells(out)[0]
         self.assertEqual(cell["invalid"], [])
         self.assertEqual(cell["sessions"][0]["attempts"], 2)
-        self.assertEqual(len(ledger.path.read_text().splitlines()), 6)
+        self.assertEqual(len(ledger.path.read_text().splitlines()), 12)
         self.assertTrue(cell["grade"]["passed"])
 
     def test_an_api_error_that_outlasts_the_retries_halts_the_run_and_leaves_the_cell_for_a_resume(self):
@@ -465,6 +472,514 @@ class Cli(unittest.TestCase):
         self.assertEqual(bench.verify(PLATFORM, ADAPTER / "FROZEN.sha256"), [])
         frozen = {line.split("  ", 1)[1] for line in (ADAPTER / "FROZEN.sha256").read_text().splitlines()}
         self.assertEqual(frozen, set(bench.adapter_files("memory-palace")))
+
+
+class TokenGuard(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_run_refuses_a_missing_or_empty_token(self):
+        for token in (None, ""):
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                driver.Run(adapter, self.base / "out", state=self.base, model="m", effort="e", token=token,
+                           budget=driver.Budget(10, 0, 1.0), ledger=driver.Ledger(self.base / "l.jsonl"))
+
+    def test_a_session_without_a_token_never_starts(self):
+        sb = harness.new_sandbox(self.base, "n")
+        with mock.patch.object(harness.subprocess, "run") as run, self.assertRaises(ValueError):
+            harness.run_session(sb, "p", None, {}, self.base / "o", model="m", effort="e", cap=1.0)
+        run.assert_not_called()
+
+    def test_the_credentials_file_is_bound_only_when_asked_for(self):
+        plain = harness.new_sandbox(self.base, "plain")
+        asked = harness.new_sandbox(self.base, "asked", credentials=True)
+        self.assertFalse(any(".credentials.json" in a for a in harness.jail_args(plain, plain.root)))
+        self.assertTrue(any(".credentials.json" in a for a in harness.jail_args(asked, asked.root)))
+
+    def test_the_token_file_must_be_private_and_outside_the_repo(self):
+        token = self.base / "token"
+        token.write_text("sk-ant-oat01-abc\n")
+        for mode, ok in ((0o600, True), (0o400, True), (0o644, False), (0o640, False), (0o666, False)):
+            token.chmod(mode)
+            with self.subTest(mode=oct(mode)):
+                if ok:
+                    self.assertEqual(harness.read_token(token), "sk-ant-oat01-abc")
+                else:
+                    with self.assertRaises(ValueError):
+                        harness.read_token(token)
+        token.chmod(0o600)
+        with mock.patch.object(harness, "REPO", self.base), self.assertRaises(ValueError):
+            harness.read_token(token)
+
+    def test_host_side_palace_runs_never_see_the_token(self):
+        sb = harness.new_sandbox(self.base, "t", token="sk-test")
+        self.assertNotIn(harness.TOKEN_ENV, adapter.Palace(sb, plain=False).env)
+        self.assertIn(harness.TOKEN_ENV, harness.session_env(sb, {}))
+
+
+class HostTrust(unittest.TestCase):
+    """The grader and the forget check run on the host over folders the jailed model controls."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.base = Path(cls.tmp.name)
+        cls.state = cls.base / "state"
+        adapter.build_templates(cls.state, [10], RECORDS)
+        cls.case = next(c for c in CASES["dev"] if c["scale"] == 10)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def tag(self):
+        return self.id().rsplit(".", 1)[1]
+
+    def setUp(self):
+        self.outside = self.base / f"outside-{self.tag()}"
+        self.outside.mkdir()
+        (self.outside / "hostsecret.txt").write_text("DB_PASSWORD=host-secret-value\n")
+
+    def sandbox(self, name):
+        return harness.new_sandbox(self.base / "cells", f"{name}-{self.tag()}")
+
+    def test_the_grader_does_not_follow_a_link_out_of_the_work_folder(self):
+        work = self.base / f"work-{self.tag()}"
+        work.mkdir()
+        (work / "answer.txt").symlink_to(self.outside / "hostsecret.txt")
+        (work / "folder").symlink_to(self.outside)
+        for name in ("answer.txt", "folder/hostsecret.txt"):
+            with self.subTest(name=name):
+                outcome, value = adapter.grade_artifact(work / name, "DB_PASSWORD", "x", None, root=work)
+                self.assertEqual(outcome, "wrong")
+                self.assertNotIn("host-secret-value", str(value))
+        (work / "plain.txt").write_text("DB_PASSWORD=x\n")
+        self.assertEqual(adapter.grade_artifact(work / "plain.txt", "DB_PASSWORD", "x", None, root=work)[0], "correct")
+
+    def test_scan_and_the_forget_check_read_no_link(self):
+        sb = self.sandbox("scan")
+        adapter.prepare("notes", sb, self.case, self.state)
+        value = self.case["facts"]["y"]["value"]
+        (self.outside / "fact.txt").write_text(value)
+        (sb.home / "stash.txt").symlink_to(self.outside / "fact.txt")
+        (sb.home / "folder").symlink_to(self.outside)
+        self.assertEqual(adapter.scan("notes", sb, self.case), [])
+        notes = sb.home / "notes.md"
+        notes.unlink()
+        notes.symlink_to(self.outside / "fact.txt")
+        checked = adapter.forget_check("notes", sb, value, "")
+        self.assertFalse(checked["passed"])
+        self.assertTrue(all(f.startswith("unsafe link") for f in checked["found"]), checked)
+
+    def test_the_forget_check_runs_no_node_on_a_palace_with_a_link_or_a_key_outside(self):
+        for how in ("link", "key"):
+            with self.subTest(how=how):
+                sb = self.sandbox(f"palace-{how}")
+                adapter.prepare("palace", sb, self.case, self.state)
+                data, record = sb.home / ".local" / "share" / "memory-palace", sb.home / ".config" / "memory-palace"
+                if how == "link":
+                    (data / "projects").symlink_to(self.outside)
+                else:
+                    machine = json.loads((record / "config.json").read_text())
+                    for entry in machine["palaces"].values():
+                        entry["passphrase"]["file"] = str(self.outside / "hostsecret.txt")
+                    (record / "config.json").write_text(json.dumps(machine))
+                with mock.patch.object(adapter.Palace, "_cli") as cli:
+                    checked = adapter.forget_check("palace", sb, "tk_00feedbeef", "")
+                cli.assert_not_called()
+                self.assertFalse(checked["passed"])
+                self.assertTrue(all(f.startswith("unsafe") for f in checked["found"]), checked)
+
+
+class Ledgered(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_started_session_counts_at_its_hold_until_it_ends(self):
+        ledger = driver.Ledger(self.base / "l.jsonl")
+        first = ledger.start({"cell": "a"}, 1.5)
+        second = ledger.start({"cell": "b"}, 1.5)
+        self.assertEqual(ledger.total(), 3.0)
+        ledger.end(first, 0.2)
+        self.assertAlmostEqual(ledger.total(), 1.7)
+        self.assertEqual(ledger.open_sessions(), [second])
+
+    def test_reconcile_closes_what_a_killed_run_left_at_its_hold(self):
+        path = self.base / "l.jsonl"
+        driver.Ledger(path).start({"cell": "a"}, 1.5)
+        resumed = driver.Ledger(path)
+        self.assertEqual(resumed.reconcile(), 1)
+        self.assertEqual(resumed.open_sessions(), [])
+        self.assertEqual(resumed.reconcile(), 0)
+        self.assertAlmostEqual(resumed.total(), 1.5)
+
+    def test_every_row_is_flushed_to_disk(self):
+        ledger = driver.Ledger(self.base / "l.jsonl")
+        with mock.patch.object(driver.os, "fsync") as fsync:
+            ledger.start({"cell": "a"}, 1.0)
+        fsync.assert_called()
+
+
+class Crashes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.state = Path(cls.tmp.name) / "state"
+        adapter.build_templates(cls.state, [10], RECORDS)
+        cls.cases = [c for c in CASES["dev"] if c["scale"] == 10]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def runner(self, name, agent, **kw):
+        out = Path(self.tmp.name) / name
+        ledger = driver.Ledger(out / "ledger.jsonl")
+        hold = kw.pop("hold", 1.0)
+        return driver.Run(adapter, out, state=self.state, model="claude-opus-5-5", effort="medium", token="sk-test",
+                          budget=driver.Budget(100.0, 0.0, hold), ledger=ledger, runner=agent, retry_wait=0, **kw), out, ledger
+
+    def test_a_failing_summary_keeps_the_sessions_cost(self):
+        run, out, ledger = self.runner("summary", FakeAgent(self.cases[:1]))
+        with mock.patch.object(run, "adapter_summary", side_effect=RuntimeError("boom")), self.assertRaises(RuntimeError):
+            run.run(self.cases[:1], ["notes"], 1)
+        self.assertAlmostEqual(ledger.total(), 0.05)
+        self.assertAlmostEqual(run.budget.spent, 0.05)
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+        self.assertEqual(ledger.open_sessions(), [])
+
+    def test_a_killed_session_stays_in_the_ledger_at_its_hold(self):
+        run, out, ledger = self.runner("killed", FakeAgent(self.cases[:1], die=KeyboardInterrupt()), hold=1.5)
+        with self.assertRaises(KeyboardInterrupt):
+            run.run(self.cases[:1], ["notes"], 1)
+        self.assertAlmostEqual(driver.Ledger(ledger.path).total(), 1.5)
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+
+    def test_sessions_are_held_above_the_cap_and_told_the_plans_cap(self):
+        agent = FakeAgent(self.cases[:1])
+        run, out, ledger = self.runner("hold", agent, hold=1.5, cap=1.0)
+        run.run(self.cases[:1], ["notes"], 1)
+        self.assertEqual(set(agent.caps), {1.0})
+        rows = [json.loads(line) for line in ledger.path.read_text().splitlines()]
+        self.assertEqual({row["booked_usd"] for row in rows if row["event"] == "start"}, {1.5})
+
+    def test_a_resume_removes_a_stale_sandbox_and_config(self):
+        run, out, ledger = self.runner("stale", FakeAgent(self.cases[:1]))
+        name = f"{self.cases[0]['id']}--notes"
+        (out / "sandboxes" / name / "home").mkdir(parents=True)
+        (out / "sandboxes" / name / "home" / "left").write_text("x")
+        (out / "configs" / name).mkdir(parents=True)
+        (out / "sandboxes" / "canary" / "home").mkdir(parents=True)
+        self.assertEqual(list(run.run(self.cases[:1], ["notes"], 1).values()), ["ran"])
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+
+        def agent(sb, prompt, append, env, out, **kw):
+            text = stream(cost=0.01)
+            return {"argv": [], "work": str(sb.new_work()), "wall_s": 0, "returncode": 0, "stderr": "", "parsed": harness.parse_stream(text.splitlines())}
+
+        run.runner = agent
+        self.assertEqual(run.canary(["a"])["invalid"], [])
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+
+    def test_a_sandbox_that_cannot_be_made_leaks_no_reservation(self):
+        run, out, ledger = self.runner("leak", FakeAgent(self.cases[:1]))
+        with mock.patch.object(harness, "new_sandbox", side_effect=OSError("disk full")), self.assertRaises(OSError):
+            run.run(self.cases[:1], ["notes", "none"], 1)
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+
+    def test_an_exception_cancels_the_queued_workloads(self):
+        agent = FakeAgent(self.cases, die=RuntimeError("boom"))
+        run, out, ledger = self.runner("cancel", agent)
+        with self.assertRaises(RuntimeError):
+            run.run(self.cases, ["notes"], 1)
+        self.assertEqual(agent.calls, 1)
+
+
+class Locking(unittest.TestCase):
+    def test_only_one_holder_at_a_time(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stage2.lock"
+            with driver.exclusive(path) as first:
+                self.assertTrue(first)
+                with driver.exclusive(path) as second:
+                    self.assertFalse(second)
+            with driver.exclusive(path) as third:
+                self.assertTrue(third)
+
+    def test_a_run_refuses_while_another_holds_the_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            args = bench.argparse.Namespace(adapter="memory-palace", split="dev", per_scale=None, cases="dev-w124", canary=None,
+                                            token_file=state / "token", state=state, arms="none,notes", workers=2, run_id="r")
+            with mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]), \
+                    mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]), \
+                    mock.patch.object(harness, "read_token", return_value="tok"), mock.patch.object(bench, "verify_jail", return_value=0), \
+                    mock.patch.object(bench, "claude_version", return_value="9.9.9"), mock.patch.object(driver, "Run") as made:
+                with driver.exclusive(state / "memory-palace" / "stage2.lock"):
+                    self.assertEqual(bench.run(args, adapter, PLAN), 1)
+            made.assert_not_called()
+
+
+class Pins(unittest.TestCase):
+    def test_a_session_on_another_claude_version_is_a_fault(self):
+        init = {"tools": list(harness.TOOLS), "model": "m", "claude_code_version": "2.0.9"}
+        self.assertEqual(harness.init_problems(init, "m", automem=False, version="2.0.9"), [])
+        self.assertEqual(harness.init_problems(init, "m", automem=False, version="2.1.0"), ["claude version 2.0.9, not the pin 2.1.0"])
+        self.assertEqual(harness.init_problems(init, "m", automem=False), [])
+
+    def test_a_version_change_halts_the_run(self):
+        self.assertTrue("claude version 2.0.9, not the pin 2.1.0".startswith(driver.API_FAULTS))
+
+    def test_the_first_run_pins_and_later_runs_must_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pin = Path(tmp) / "claude-version.pin"
+            self.assertEqual(bench.claude_pin(pin, "2.1.0"), [])
+            self.assertEqual(bench.claude_pin(pin, "2.1.0"), [])
+            self.assertEqual(len(bench.claude_pin(pin, "2.1.1")), 1)
+            self.assertEqual(len(bench.claude_pin(pin, "")), 1)
+
+    def test_every_session_records_its_version(self):
+        text = stream()
+        rec = {"returncode": 0, "wall_s": 0, "argv": [], "stderr": "", "parsed": harness.parse_stream(text.splitlines())}
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = driver.summarize(adapter, "none", harness.new_sandbox(Path(tmp), "v"), rec, "claude-opus-5-5", 1.0, version="9.9.9")
+        self.assertEqual(summary["claude_version"], "9.9.9")
+        self.assertEqual(summary["invalid"], [])
+
+    def test_a_resume_must_match_the_run_it_resumes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            record = {"split": "dev", "arms": ["none"], "cases": ["a"], "model": "m", "effort": "e", "freeze_commit": "c1", "claude_version": "1"}
+            self.assertEqual(bench.check_resume(out, record), [])
+            self.assertEqual(bench.check_resume(out, dict(record)), [])
+            self.assertEqual(len(json.loads((out / "run.json").read_text())["resumes"]), 1)
+            self.assertEqual(bench.check_resume(out, dict(record, freeze_commit="c2")), ["freeze_commit differs from the run's first start"])
+            self.assertEqual(bench.check_resume(out, dict(record, claude_version="2")), ["claude_version differs from the run's first start"])
+
+    def test_the_freeze_commit_is_the_last_one_to_touch_the_frozen_list(self):
+        commit = bench.freeze_commit(ADAPTER / "FROZEN.sha256")
+        self.assertRegex(commit, r"^[0-9a-f]{40}$")
+
+    def test_run_ids_are_plain(self):
+        for good in ("pilot", "scored-1", "smoke.2", "a_b"):
+            self.assertTrue(bench.valid_run_id(good), good)
+        for bad in ("", "../..", "a/b", ".hidden", "-x", "x" * 65, "a b"):
+            self.assertFalse(bench.valid_run_id(bad), bad)
+
+
+class Freeze(unittest.TestCase):
+    def test_the_verdict_code_is_frozen_with_the_platform(self):
+        frozen = {line.split("  ", 1)[1] for line in (ADAPTER / "FROZEN.sha256").read_text().splitlines()}
+        scorer = next(name for name in frozen if name.endswith("benchmark-skill/scripts/score.py"))
+        self.assertEqual((PLATFORM / scorer).resolve(), stats._SCORE)
+
+    def test_a_changed_scorer_is_caught(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "score.py").write_text("one")
+            frozen = root / "FROZEN.sha256"
+            bench.freeze(root, ["score.py"], frozen)
+            self.assertEqual(bench.verify(root, frozen), [])
+            (root / "score.py").write_text("two")
+            self.assertEqual(bench.verify(root, frozen), ["score.py"])
+
+
+class Clusters(unittest.TestCase):
+    def cells(self, targets, passes):
+        out = []
+        for w, (target, ok) in enumerate(zip(targets, passes)):
+            for arm, good in (("none", False), ("notes", False), ("automem", False), ("palace", ok)):
+                out.append({"case": f"w{w}", "arm": arm, "kind": "workload", "scale": 10, "cluster": f"10:{target}", "invalid": [],
+                            "sessions": [], "disk": {"apparent": 0}, "grade": {"passed": good, "items": []}})
+        return out
+
+    def test_workloads_on_one_target_are_one_cluster(self):
+        report = driver.score(adapter, self.cells([1, 1, 1, 1, 2, 3], [True, True, True, True, False, False]), dict(DECISION, min_clusters=1))
+        self.assertEqual(report["workloads"], 6)
+        self.assertEqual(report["clusters"], 3)
+        self.assertEqual(report["primary"]["notes"]["n"], 3)
+        self.assertEqual(report["primary"]["notes"]["wins"], 1)
+
+    def test_a_cluster_passes_when_most_of_its_workloads_pass(self):
+        report = driver.score(adapter, self.cells([1, 1, 1, 1], [True, True, False, False]), dict(DECISION, min_clusters=1))
+        self.assertEqual(report["primary"]["notes"]["wins"], 0)
+        report = driver.score(adapter, self.cells([1, 1, 1, 1], [True, True, True, False]), dict(DECISION, min_clusters=1))
+        self.assertEqual(report["primary"]["notes"]["wins"], 1)
+
+    def test_the_frozen_test_split_has_the_clusters_the_sizing_note_says(self):
+        self.assertEqual(len(driver.clusters(CASES["test"])), 130)
+        self.assertEqual(len(driver.clusters([c for c in CASES["test"] if c["scale"] == 10])), 10)
+        self.assertEqual(len(driver.clusters(bench.pick(CASES, "test", per_scale=31))), 103)
+
+    def test_the_sizing_counts_clusters_and_the_floor(self):
+        sized = bench.sizing(DECISION, cost=1.0, spent=0.66, cases=CASES["test"])
+        self.assertEqual(sized["planned_workloads"], 160)
+        self.assertEqual(sized["effective_clusters"], 130)
+        self.assertEqual(sized["clusters_row"]["n"], 130)
+
+    def test_a_test_split_below_the_floor_is_refused_before_any_spend(self):
+        args = bench.argparse.Namespace(adapter="memory-palace", split="test", per_scale=31, cases=None, canary="phrases",
+                                        token_file=Path("/nonexistent"), state=Path("/nonexistent"), arms=None, workers=8, run_id="r")
+        with mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]), \
+                mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "verify_jail") as jail:
+            self.assertEqual(bench.run(args, adapter, PLAN), 1)
+        jail.assert_not_called()
+
+
+class Headline(unittest.TestCase):
+    def test_better_than_trivial_memory_needs_both_baselines(self):
+        verdicts = lambda a, b: {"notes": {"verdict": a}, "automem": {"verdict": b}}  # noqa: E731
+        self.assertTrue(driver.headline(verdicts("IMPROVEMENT", "IMPROVEMENT"))["subject_better_than_every_baseline"])
+        self.assertFalse(driver.headline(verdicts("IMPROVEMENT", "NO_MEANINGFUL_CHANGE"))["subject_better_than_every_baseline"])
+        self.assertFalse(driver.headline(verdicts("INCONCLUSIVE", "IMPROVEMENT"))["subject_better_than_every_baseline"])
+        self.assertEqual(driver.headline(verdicts("IMPROVEMENT", "REGRESSION"))["per_baseline"], {"notes": "IMPROVEMENT", "automem": "REGRESSION"})
+
+    def test_a_score_mixing_claude_versions_is_refused(self):
+        cell = lambda v: {"case": "w", "arm": "none", "kind": "workload", "sessions": [{"claude_version": v}]}  # noqa: E731
+        with self.assertRaises(ValueError):
+            driver.score(adapter, [cell("1"), cell("2")], DECISION)
+
+
+class Grade(unittest.TestCase):
+    def test_the_forget_check_and_stale_answers_decide_the_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            case = next(c for c in CASES["dev"] if c["scale"] == 10)
+            works = []
+            for k, session in enumerate(case["sessions"], 1):
+                work = base / f"s{k}"
+                work.mkdir()
+                if session["kind"] == "need":
+                    (work / session["file"]).write_text(f"{session['key']}={session['expected']}\n")
+                works.append(work)
+            sb = harness.new_sandbox(base / "cells", "g")
+            ctx = {"cutoff": ""}
+            with mock.patch.object(adapter, "forget_check", return_value={"passed": True, "found": []}):
+                self.assertTrue(adapter.grade("notes", sb, case, works, ctx)["passed"])
+            with mock.patch.object(adapter, "forget_check", return_value={"passed": False, "found": ["x"]}):
+                self.assertFalse(adapter.grade("notes", sb, case, works, ctx)["passed"])
+            need_x = next(s for s in case["sessions"] if s["kind"] == "need" and s["item"] == "x")
+            (works[case["sessions"].index(need_x)] / need_x["file"]).write_text(f"{need_x['key']}={need_x['stale']}\n")
+            with mock.patch.object(adapter, "forget_check", return_value={"passed": True, "found": []}):
+                graded = adapter.grade("notes", sb, case, works, ctx)
+            self.assertFalse(graded["passed"])
+            self.assertIn({"item": "x", "outcome": "stale", "value": need_x["stale"]}, graded["items"])
+
+
+class Smoke(unittest.TestCase):
+    """The no-model smoke of the palace plumbing: real palace.js and the real driver, a scripted agent that is always right."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.state = Path(cls.tmp.name) / "state"
+        adapter.build_templates(cls.state, [10], RECORDS)
+        cls.cases = [c for c in CASES["dev"] if c["scale"] == 10]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_the_scripted_palace_passes_every_dev_case(self):
+        result = bench.smoke(adapter, self.state, self.cases, Path(self.tmp.name) / "out")
+        self.assertEqual(result["failed"], [])
+        self.assertEqual(result["passed"], [c["id"] for c in self.cases])
+
+    def test_a_broken_palace_fails_the_smoke(self):
+        with mock.patch.object(adapter.Palace, "save", side_effect=RuntimeError("palace save failed")):
+            result = bench.smoke(adapter, self.state, self.cases[:1], Path(self.tmp.name) / "out2")
+        self.assertEqual(result["passed"], [])
+        self.assertTrue(result["failed"])
+
+    def test_the_calibration_never_runs_the_palace(self):
+        args = bench.argparse.Namespace(adapter="memory-palace", split="dev", per_scale=None, cases=None, canary=None,
+                                        token_file=Path("/nonexistent"), state=Path("/nonexistent"), arms="none,palace", workers=8, run_id="r")
+        with mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]), \
+                mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "verify_jail") as jail:
+            self.assertEqual(bench.run(args, adapter, PLAN), 1)
+        jail.assert_not_called()
+
+
+class Refusals(unittest.TestCase):
+    """`run` refuses, before any session, for each guard the review found missing a test."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.state = Path(self.tmp.name)
+        self.token = self.state / "token"
+        self.token.write_text("sk-ant-oat01-abc\n")
+        self.token.chmod(0o600)
+        self.args = bench.argparse.Namespace(adapter="memory-palace", split="dev", per_scale=None, cases="dev-w124", canary=None,
+                                             token_file=self.token, state=self.state, arms="none,notes", workers=2, run_id="r")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def patches(self, **over):
+        stack = [mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]),
+                 mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]),
+                 mock.patch.object(bench, "claude_version", return_value="9.9.9"), mock.patch.object(bench, "verify_jail", **({"return_value": 0} | over))]
+        for patch in stack:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_a_token_file_open_to_others_is_refused(self):
+        self.patches()
+        self.token.chmod(0o644)
+        with mock.patch.object(driver, "Run") as made:
+            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+        made.assert_not_called()
+
+    def test_a_failing_jail_is_refused(self):
+        self.patches(return_value=1)
+        with mock.patch.object(driver, "Run") as made:
+            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+        made.assert_not_called()
+
+    def test_another_claude_version_than_the_pin_is_refused(self):
+        self.patches()
+        (self.state / "memory-palace").mkdir()
+        (self.state / "memory-palace" / "claude-version.pin").write_text("1.0.0\n")
+        with mock.patch.object(driver, "Run") as made:
+            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+        made.assert_not_called()
+
+    def test_a_run_id_that_climbs_out_is_refused(self):
+        self.patches()
+        self.args.run_id = "../.."
+        self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+
+    def test_a_run_under_another_freeze_commit_is_refused_on_resume(self):
+        self.patches()
+        out = self.state / "memory-palace" / "runs" / "r"
+        out.mkdir(parents=True)
+        (out / "run.json").write_text(json.dumps({"freeze_commit": "old", "resumes": []}))
+        with mock.patch.object(bench, "freeze_commit", return_value="new"), mock.patch.object(harness, "run_session") as session:
+            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+        session.assert_not_called()
+
+    def test_score_refuses_a_run_recorded_under_another_freeze_commit(self):
+        out = self.state / "memory-palace" / "runs" / "r"
+        out.mkdir(parents=True)
+        (out / "run.json").write_text(json.dumps({"freeze_commit": "old"}))
+        with mock.patch.object(bench, "freeze_commit", return_value="new"):
+            self.assertEqual(bench.main(["score", "--run-id", "r", "--state", str(self.state)]), 1)
+        self.assertFalse((out / "score.json").exists())
+
+    def test_the_floor_refusal_says_why(self):
+        self.args.split, self.args.per_scale, self.args.cases, self.args.canary = "test", 31, None, "phrases"
+        self.patches()
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
+        self.assertIn("103 independent clusters", shown.getvalue())
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ import uuid
 from pathlib import Path
 
 HOME = Path.home()
+REPO = Path(__file__).resolve().parents[2]
 REAL_CONFIG = Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude")
 STATE = Path(os.environ.get("VB_STATE") or HOME / ".agent-state" / "skills" / "benchmark-skill" / "value-bench")
 CLAUDE = os.path.realpath(os.environ.get("VB_CLAUDE") or next(
@@ -30,10 +31,11 @@ LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell
 
 class Sandbox:
     """`token` is a long-lived login token from `claude setup-token`: with it the session gets the token in its environment
-    and no credentials file, so no refresh token is in reach. Without it the real credentials file is bound read-only."""
+    and no credentials file, so no refresh token is in reach. `credentials` binds the real credentials file read-only, for
+    the tokenless jail check only; a session never starts without a token."""
 
-    def __init__(self, root, config, token=None):
-        self.root, self.config, self.home, self.token = root, config, root / "home", token
+    def __init__(self, root, config, token=None, credentials=False):
+        self.root, self.config, self.home, self.token, self.credentials = root, config, root / "home", token, credentials
 
     def new_work(self):
         work = self.root / f"work-{len(list(self.root.glob('work-*'))) + 1}"
@@ -42,6 +44,8 @@ class Sandbox:
 
     def remove(self):
         for path in (self.root, self.config):
+            if not os.path.lexists(path):
+                continue
             for current, dirs, _ in os.walk(path):
                 for name in dirs:
                     folder = os.path.join(current, name)
@@ -50,20 +54,24 @@ class Sandbox:
             shutil.rmtree(path)
 
 
-def new_sandbox(base, name, token=None):
+def new_sandbox(base, name, token=None, *, credentials=False):
     root, config = base / "sandboxes" / name, base / "configs" / name
     if config.resolve().is_relative_to(REAL_CONFIG.resolve()):
         raise ValueError(f"a sandbox config folder may not lie inside the real config folder: {config}")
     for folder in (root / "home", root / "run", config):
         folder.mkdir(parents=True, mode=0o700)
     (config / ".claude.json").write_text("{}")
-    return Sandbox(root, config, token)
+    return Sandbox(root, config, token, credentials)
 
 
 def read_token(path):
     path = Path(path)
     if path.resolve().is_relative_to(REAL_CONFIG.resolve()):
         raise ValueError("the token file may not lie inside the real config folder")
+    if path.resolve().is_relative_to(REPO.resolve()):
+        raise ValueError("the token file may not lie inside the repository")
+    if stat.S_IMODE(path.stat().st_mode) & 0o077:
+        raise ValueError(f"{path} is open to other users: run chmod 600 on it")
     token = path.read_text(encoding="utf-8").strip()
     if not token or any(c.isspace() for c in token):
         raise ValueError(f"{path} must hold one token from `claude setup-token` and nothing else")
@@ -113,7 +121,7 @@ def jail_args(sb, workdir):
         args += ["--ro-bind", str(folder), str(folder)]
     args += ["--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf",
              "--bind", str(sb.root), str(sb.root), "--bind", str(sb.config), str(sb.config)]
-    if not sb.token:
+    if sb.credentials:
         args += ["--ro-bind", str(REAL_CONFIG / ".credentials.json"), str(sb.config / ".credentials.json")]
     args += ["--remount-ro", str(HOME), "--chdir", str(workdir)]
     return args
@@ -126,7 +134,7 @@ def jail_path(path, bound):
         _inside(entry, keep) or (not _inside(entry, [os.path.normpath(str(HOME))]) and user not in entry)))
 
 
-def session_env(sb, arm_env):
+def session_env(sb, arm_env, *, with_token=True):
     env = {k: os.environ[k] for k in ENV_PASS if k in os.environ}
     if "PATH" in env:
         env["PATH"] = jail_path(env["PATH"], _bound_tools())
@@ -134,25 +142,33 @@ def session_env(sb, arm_env):
                XDG_STATE_HOME=str(sb.home / ".local" / "state"), XDG_CACHE_HOME=str(sb.home / ".cache"),
                XDG_RUNTIME_DIR=str(sb.root / "run"), TMPDIR="/tmp", GIT_CONFIG_GLOBAL=str(sb.home / ".gitconfig"),
                GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0", CLAUDE_CONFIG_DIR=str(sb.config))
-    if sb.token:
+    if sb.token and with_token:
         env[TOKEN_ENV] = sb.token
     return {**env, **arm_env}
 
 
-def session_argv(sb, workdir, prompt, append, session_id, *, model, effort):
+def claude_version():
+    """What `claude --version` prints: the pin a run records. Starts no session."""
+    done = subprocess.run([CLAUDE, "--version"], capture_output=True, text=True, timeout=60)
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap):
     command = [CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "stream-json", "--verbose",
                "--setting-sources", "", "--disable-slash-commands", "--strict-mcp-config", "--tools", ",".join(TOOLS),
-               "--permission-mode", "bypassPermissions", "--no-session-persistence", "--max-budget-usd", "1",
+               "--permission-mode", "bypassPermissions", "--no-session-persistence", "--max-budget-usd", f"{cap:g}",
                "--session-id", session_id]
     if append:
         command += ["--append-system-prompt", append]
     return jail_args(sb, workdir) + ["--", *command, prompt]
 
 
-def run_session(sb, prompt, append, arm_env, out, *, model, effort, timeout=900):
+def run_session(sb, prompt, append, arm_env, out, *, model, effort, cap, timeout=900):
     """One new conversation in a fresh work folder, inside the jail. The raw stream goes to `out`."""
+    if not sb.token:
+        raise ValueError("a session needs the login token: it never falls back to the real credentials file")
     work = sb.new_work()
-    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort)
+    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort, cap=cap)
     started = time.time()
     try:
         done = subprocess.run(argv, env=session_env(sb, arm_env), capture_output=True, text=True, timeout=timeout, cwd=work)
@@ -224,7 +240,7 @@ def session_problems(parsed, returncode, model):
     return problems, None
 
 
-def init_problems(init, model, *, automem):
+def init_problems(init, model, *, automem, version=None):
     if not init:
         return ["no init event"]
     problems = [f"tools {init.get('tools')}"] if sorted(init.get("tools") or []) != sorted(TOOLS) else []
@@ -232,6 +248,8 @@ def init_problems(init, model, *, automem):
     problems += [f"plugin {p.get('name')} is not built in" for p in init.get("plugins") or [] if p.get("path") != "builtin"]
     if init.get("model") != model:
         problems.append(f"model {init.get('model')}")
+    if version is not None and init.get("claude_code_version") != version:
+        problems.append(f"claude version {init.get('claude_code_version')}, not the pin {version}")
     if bool(init.get("memory_paths")) != automem:
         problems.append(f"memory_paths {init.get('memory_paths')}")
     return problems
@@ -334,7 +352,7 @@ def jail_problems(report, facts):
 def verify_jail(base, repo, token=None):
     """Build a jail exactly like a session's and check from inside that it holds. Fails closed: any error is a problem.
     With a token there must be no credentials file in the jail at all."""
-    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token)
+    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token, credentials=not token)
     try:
         credentials = sb.config / ".credentials.json"
         spec = {"home": str(HOME), "config": str(REAL_CONFIG), "credentials": None if token else str(credentials),
