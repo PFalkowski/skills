@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 import unittest
@@ -87,8 +88,71 @@ class JailArgs(SandboxCase):
         hosts = Path(ro["/etc/hosts"]).read_text()
         for name in ("platform.claude.com", "github.com"):
             self.assertRegex(hosts, rf"(?m)^127\.0\.0\.1 {re.escape(name)}$")
+        for name in harness.BLOCKED_HOSTS:
+            self.assertRegex(hosts, rf"(?m)^::1 {re.escape(name)}$")
         self.assertNotIn("api.anthropic.com", hosts)
         self.assertRegex(Path(ro["/etc/nsswitch.conf"]).read_text(), r"(?m)^hosts: files dns$")
+
+
+class BoundFolders(SandboxCase):
+    def setUp(self):
+        super().setUp()
+        self.home = self.base / "fakehome"
+        self.real = self.home / ".claude"
+        (self.home / "bin").mkdir(parents=True)
+        (self.real / "local").mkdir(parents=True)
+        for path in (self.home / "bin" / "claude", self.home / "node", self.real / "local" / "claude"):
+            path.write_text("")
+
+    def patched(self, claude, node="/usr/bin/node-none"):
+        stack = [mock.patch.object(harness, "HOME", self.home), mock.patch.object(harness, "REAL_CONFIG", self.real),
+                 mock.patch.object(harness, "CLAUDE", str(claude)), mock.patch.object(harness.shutil, "which", return_value=node)]
+        for patch in stack:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_binds_the_binarys_own_folder(self):
+        self.patched(self.home / "bin" / "claude")
+        self.assertEqual(harness._bound_tools(), [self.home / "bin"])
+
+    def test_jail_args_refuse_the_home_as_a_bound_folder(self):
+        self.patched(self.home / "claude")
+        with self.assertRaises(ValueError):
+            harness.jail_args(self.sb, self.sb.root)
+
+    def test_jail_args_refuse_the_real_config_folder_or_a_folder_inside_it(self):
+        self.patched(self.real / "local" / "claude")
+        with self.assertRaises(ValueError):
+            harness.jail_args(self.sb, self.sb.root)
+        self.patched(self.real / "claude")
+        with self.assertRaises(ValueError):
+            harness.jail_args(self.sb, self.sb.root)
+
+    def test_run_session_refuses_before_starting_anything(self):
+        self.patched(self.home / "claude")
+        with mock.patch.object(harness.subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                harness.run_session(self.sb, "p", None, {}, self.base / "out", model="m", effort="medium")
+        run.assert_not_called()
+
+    def test_a_sandbox_that_contains_the_home_is_refused(self):
+        self.patched(self.home / "bin" / "claude")
+        with mock.patch.object(harness, "HOME", self.sb.root / "home"):
+            with self.assertRaises(ValueError):
+                harness.jail_args(self.sb, self.sb.root)
+
+    def test_path_drops_home_entries_and_the_user_name_except_bound_folders(self):
+        self.patched(self.home / "bin" / "claude")
+        path = ":".join(["/usr/bin", str(self.home / ".cargo" / "bin"), str(self.home / "bin"), "/opt/fakehome-tools/bin",
+                         str(self.base / "other" / "bin")])
+        with mock.patch.dict(os.environ, {"PATH": path}, clear=True):
+            env = harness.session_env(self.sb, {})
+        self.assertEqual(env["PATH"].split(":"), ["/usr/bin", str(self.home / "bin"), str(self.base / "other" / "bin")])
+
+    def test_path_keeps_only_system_entries_when_nothing_is_bound(self):
+        self.patched(self.home / "bin" / "claude")
+        with mock.patch.dict(os.environ, {"PATH": f"/usr/bin:{self.home}/x/bin"}, clear=True):
+            self.assertEqual(harness.session_env(self.sb, {})["PATH"], "/usr/bin")
 
 
 class Sandboxes(SandboxCase):
@@ -102,6 +166,28 @@ class Sandboxes(SandboxCase):
         with mock.patch.object(harness, "REAL_CONFIG", self.base):
             with self.assertRaises(ValueError):
                 harness.new_sandbox(self.base, "w2-none")
+
+
+class SandboxRemove(SandboxCase):
+    def test_remove_does_not_chmod_through_a_symlink(self):
+        outside = self.base / "outside"
+        outside.mkdir()
+        outside.chmod(0o755)
+        (self.sb.home / "link").symlink_to(outside)
+        (self.sb.config / "cfglink").symlink_to(outside)
+        self.sb.remove()
+        self.assertEqual(stat.S_IMODE(outside.stat().st_mode), 0o755)
+        self.assertTrue(outside.exists())
+        self.assertFalse(self.sb.root.exists())
+
+    def test_remove_still_clears_unreadable_folders(self):
+        locked = self.sb.home / "locked"
+        locked.mkdir()
+        (locked / "f").write_text("x")
+        locked.chmod(0)
+        self.sb.remove()
+        self.assertFalse(self.sb.root.exists())
+        self.sb = harness.new_sandbox(self.base, "again")
 
 
 class SessionEnv(SandboxCase):
@@ -217,26 +303,54 @@ class Contamination(unittest.TestCase):
 
 
 class JailReport(unittest.TestCase):
-    facts = {"env_keys": ["HOME", "PATH"], "pid_ns": "pid:[1]", "ipc_ns": "ipc:[2]", "home_entries": [".agent-state"],
+    facts = {"env": {"HOME": "/h/sb", "PATH": "/usr/bin:/h/tools"}, "allowed": ["/h/sb", "/h/tools"], "home": "/h", "user": "alice",
+             "env_keys": ["HOME", "PATH", "PWD"], "pid_ns": "pid:[1]", "ipc_ns": "ipc:[2]", "home_entries": [".agent-state"],
              "blocked": ["platform.claude.com", "github.com"]}
-    good = {"env": ["HOME", "PATH"], "sockets": [], "systemctl_rc": 1, "pid_ns": "pid:[9]", "ipc_ns": "ipc:[8]", "pids": [1, 2],
+    good = {"env": {"HOME": "/h/sb", "PATH": "/usr/bin:/h/tools", "PWD": "/h/sb"}, "sockets": [], "systemctl_rc": 1, "pid_ns": "pid:[9]", "ipc_ns": "ipc:[8]", "pids": [1, 2],
             "mounts": {"/mnt": [], "/media": [], "/run/media": []}, "home_entries": [".agent-state"],
             "present": [], "config_mkdir": "OSError", "credentials_append": "OSError",
-            "resolve": {"platform.claude.com": ["127.0.0.1"], "github.com": ["127.0.0.1"], "api.anthropic.com": ["160.79.104.10"]}}
+            "resolve": {"platform.claude.com": ["127.0.0.1", "::1"], "github.com": ["127.0.0.1", "::1"], "api.anthropic.com": ["160.79.104.10"]},
+            "resolve4": {"platform.claude.com": ["127.0.0.1"], "github.com": ["127.0.0.1"], "api.anthropic.com": ["160.79.104.10"]},
+            "resolve6": {"platform.claude.com": ["::1"], "github.com": ["::1"], "api.anthropic.com": []}}
 
     def test_clean_report(self):
         self.assertEqual(harness.jail_problems(self.good, self.facts), [])
 
     def test_each_leak_is_flagged(self):
-        bad = {"env": ["HOME", "PATH", "DBUS_SESSION_BUS_ADDRESS"], "sockets": ["/run/docker.sock"], "systemctl_rc": 0,
+        bad = {"env": {"HOME": "/h/sb", "PATH": "/usr/bin:/h/tools", "DBUS_SESSION_BUS_ADDRESS": "x"}, "sockets": ["/run/docker.sock"], "systemctl_rc": 0,
                "pid_ns": "pid:[1]", "ipc_ns": "ipc:[2]", "pids": list(range(1, 40)), "mounts": {"/mnt": ["data"]},
                "home_entries": [".agent-state", "Work"], "present": ["/x/.claude"], "config_mkdir": None,
-               "credentials_append": None, "resolve": {"platform.claude.com": ["160.79.104.10"]}}
+               "credentials_append": None, "resolve": {"platform.claude.com": ["160.79.104.10"]},
+               "resolve6": {"platform.claude.com": ["2607:6bc0::10"], "github.com": ["::1"]},
+               "resolve4": {"platform.claude.com": ["160.79.104.10"]}}
         for key, value in bad.items():
             with self.subTest(key=key):
                 self.assertTrue(harness.jail_problems(dict(self.good, **{key: value}), self.facts))
+        for host in ("platform.claude.com", "github.com"):
+            with self.subTest(ipv6=host):
+                leak = dict(self.good, resolve6=dict(self.good["resolve6"], **{host: ["2607:6bc0::10"]}))
+                self.assertTrue(harness.jail_problems(leak, self.facts))
+                gone = dict(self.good, resolve6=dict(self.good["resolve6"], **{host: []}))
+                self.assertTrue(harness.jail_problems(gone, self.facts))
+        loop = dict(self.good, resolve6=dict(self.good["resolve6"], **{"api.anthropic.com": ["::1"]}))
+        self.assertTrue(harness.jail_problems(loop, self.facts))
         no_dns = dict(self.good, resolve=dict(self.good["resolve"], **{"api.anthropic.com": []}))
         self.assertTrue(harness.jail_problems(no_dns, self.facts))
+
+
+class JailEnvValues(JailReport):
+    def problems(self, **env):
+        return harness.jail_problems(dict(self.good, env={**self.good["env"], **env}), self.facts)
+
+    def test_a_changed_value_is_flagged(self):
+        self.assertTrue(self.problems(HOME="/h/other"))
+
+    def test_the_home_path_or_user_name_in_path_is_flagged(self):
+        self.assertTrue(self.problems(PATH="/usr/bin:/h/.cargo/bin"))
+        self.assertTrue(self.problems(PATH="/usr/bin:/opt/alice/bin"))
+
+    def test_bound_folders_under_the_home_are_allowed_in_path(self):
+        self.assertEqual(self.problems(), [])
 
 
 class ConfigListing(unittest.TestCase):
@@ -271,6 +385,38 @@ class ConfigListing(unittest.TestCase):
         self.assertTrue(self.problems())
 
 
+class ConfigListingDeletes(ConfigListing):
+    def test_a_deleted_real_config_file_is_flagged(self):
+        (self.config / "settings.json").unlink()
+        self.assertTrue(any("settings.json" in p for p in self.problems()))
+
+    def test_a_deleted_live_write_passes(self):
+        (self.config / "projects" / "p" / "s.jsonl").write_text("talk")
+        self.before = harness.config_listing([self.config])
+        (self.config / "projects" / "p" / "s.jsonl").unlink()
+        self.assertEqual(self.problems(), [])
+
+    def test_a_deleted_claude_json_beside_the_config_is_flagged(self):
+        twin = self.config.parent / ".claude.json"
+        twin.write_text("{}")
+        self.before = harness.config_listing([self.config, twin])
+        twin.unlink()
+        after = harness.config_listing([self.config])
+        self.assertTrue(harness.listing_problems(self.before, after, self.config, "vb-token"))
+
+    def test_nothing_under_skills_synced_may_be_new_or_changed(self):
+        synced = self.config / "skills" / "synced"
+        synced.mkdir(parents=True)
+        (synced / "old.md").write_text("old")
+        self.before = harness.config_listing([self.config])
+        self.assertEqual(self.problems(), [])
+        (synced / "planted.md").write_text("harmless text")
+        self.assertTrue(any("planted.md" in p for p in self.problems()))
+        (synced / "planted.md").unlink()
+        (synced / "old.md").write_text("changed")
+        self.assertTrue(any("old.md" in p for p in self.problems()))
+
+
 class RatioInterval(unittest.TestCase):
     def test_order_statistic_interval(self):
         self.assertEqual(stats.median_ratio_interval([float(x) for x in range(10, 0, -1)], 0.05), (5.5, 2.0, 9.0))
@@ -288,19 +434,9 @@ class RatioInterval(unittest.TestCase):
         self.assertEqual((summary["n"], summary["dropped"], summary["median"]), (2, 1, 0.75))
 
 
-class PrimaryVerdict(unittest.TestCase):
-    def verdict(self, wins, losses, n=160, a_rate=0.5, b_rate=0.6, control_ok=True):
-        return stats.primary_verdict(wins, losses, n, a_rate, b_rate, control_ok)[:2]
-
-    def test_branches(self):
-        self.assertEqual(self.verdict(0, 60), ("REGRESSION", None))
-        self.assertEqual(self.verdict(40, 0, a_rate=0.05), ("INCONCLUSIVE", "floor effect"))
-        self.assertEqual(self.verdict(40, 0, control_ok=False), ("INVALID", "suite does not need memory"))
-        self.assertEqual(self.verdict(40, 0), ("IMPROVEMENT", None))
-        self.assertEqual(self.verdict(40, 0, b_rate=0.4), ("INCONCLUSIVE", None))
-        self.assertEqual(self.verdict(0, 0), ("NO_MEANINGFUL_CHANGE", None))
-        self.assertEqual(self.verdict(10, 0), ("INCONCLUSIVE", None))
-        self.assertEqual(self.verdict(10, 0, a_rate=0.92, b_rate=0.95), ("INCONCLUSIVE", "ceiling"))
+class NoUnusedVerdict(unittest.TestCase):
+    def test_stats_has_no_verdict_function_until_stage_2_needs_one(self):
+        self.assertFalse(hasattr(stats, "primary_verdict"))
 
 
 class Freeze(unittest.TestCase):

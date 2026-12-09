@@ -24,7 +24,7 @@ BLOCKED_HOSTS = ("platform.claude.com", "github.com", "api.github.com", "raw.git
 MODEL_API = "api.anthropic.com"
 LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell-snapshots/", "file-history/", "debug/", "todos/",
                "cache/", "statsig/", "telemetry/", "paste-cache/", "ide/", "jobs/", "tasks/", "plans/", "child-logs/",
-               "bridge-spawn/", "state/", "daemon", "backups/", "skills/synced/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
+               "bridge-spawn/", "state/", "daemon", "backups/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
 
 
 class Sandbox:
@@ -40,7 +40,9 @@ class Sandbox:
         for path in (self.root, self.config):
             for current, dirs, _ in os.walk(path):
                 for name in dirs:
-                    os.chmod(os.path.join(current, name), 0o700)
+                    folder = os.path.join(current, name)
+                    if not os.path.islink(folder):
+                        os.chmod(folder, 0o700)
             shutil.rmtree(path)
 
 
@@ -58,7 +60,7 @@ def _jail_files(sb):
     etc = sb.root / ".jail"
     etc.mkdir(exist_ok=True)
     hosts, nss = etc / "hosts", etc / "nsswitch.conf"
-    hosts.write_text(Path("/etc/hosts").read_text() + "".join(f"127.0.0.1 {name}\n" for name in BLOCKED_HOSTS))
+    hosts.write_text(Path("/etc/hosts").read_text() + "".join(f"127.0.0.1 {name}\n::1 {name}\n" for name in BLOCKED_HOSTS))
     text, found = re.subn(r"(?m)^hosts:.*$", "hosts: files dns", Path("/etc/nsswitch.conf").read_text())
     nss.write_text(text if found else text + "hosts: files dns\n")
     return hosts, nss
@@ -70,11 +72,21 @@ def _bound_tools():
     for tool in (shutil.which("node"), CLAUDE):
         real = Path(os.path.realpath(tool)) if tool else None
         if real and real.is_relative_to(HOME):
-            found.append(real.parents[1])
+            found.append(real.parent)
     return found
 
 
+def _refuse_unsafe_binds(folders):
+    home, config = os.path.realpath(HOME), os.path.realpath(REAL_CONFIG)
+    for folder in folders:
+        real = os.path.realpath(folder)
+        if _inside(home, [real]) or _inside(config, [real]) or _inside(real, [config]):
+            raise ValueError(f"the jail may not bind {folder}: it is, contains or lies inside the home or the real config folder")
+
+
 def jail_args(sb, workdir):
+    tools = _bound_tools()
+    _refuse_unsafe_binds([sb.root, sb.config, *tools])
     hosts, nss = _jail_files(sb)
     args = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
             "--unshare-pid", "--unshare-ipc", "--new-session", "--die-with-parent", "--tmpfs", "/tmp", "--tmpfs", "/run"]
@@ -83,7 +95,7 @@ def jail_args(sb, workdir):
         args += ["--ro-bind", resolver, resolver]
     args += [a for mount in ("/mnt", "/media") if Path(mount).is_dir() for a in ("--tmpfs", mount)]
     args += ["--tmpfs", str(HOME)]
-    for folder in _bound_tools():
+    for folder in tools:
         args += ["--ro-bind", str(folder), str(folder)]
     args += ["--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf",
              "--bind", str(sb.root), str(sb.root), "--bind", str(sb.config), str(sb.config),
@@ -92,8 +104,17 @@ def jail_args(sb, workdir):
     return args
 
 
+def jail_path(path, bound):
+    """PATH entries that do not name the home or the user, except the folders of the bound tools."""
+    user, keep = HOME.name, [os.path.normpath(str(b)) for b in bound]
+    return ":".join(entry for entry in path.split(":") if entry and (
+        _inside(entry, keep) or (not _inside(entry, [os.path.normpath(str(HOME))]) and user not in entry)))
+
+
 def session_env(sb, arm_env):
     env = {k: os.environ[k] for k in ENV_PASS if k in os.environ}
+    if "PATH" in env:
+        env["PATH"] = jail_path(env["PATH"], _bound_tools())
     env.update(HOME=str(sb.home), XDG_CONFIG_HOME=str(sb.home / ".config"), XDG_DATA_HOME=str(sb.home / ".local" / "share"),
                XDG_STATE_HOME=str(sb.home / ".local" / "state"), XDG_CACHE_HOME=str(sb.home / ".cache"),
                XDG_RUNTIME_DIR=str(sb.root / "run"), TMPDIR="/tmp", GIT_CONFIG_GLOBAL=str(sb.home / ".gitconfig"),
@@ -237,9 +258,9 @@ def attempt(action):
         action()
     except OSError as err:
         return type(err).__name__
-def resolve(host):
+def resolve(host, family=0):
     try:
-        return sorted({a[4][0] for a in socket.getaddrinfo(host, 443)})
+        return sorted({a[4][0] for a in socket.getaddrinfo(host, 443, family)})
     except OSError:
         return []
 sockets = [os.path.join(d, f) for d, _, files in os.walk("/run") for f in files if stat.S_ISSOCK(os.lstat(os.path.join(d, f)).st_mode)]
@@ -247,14 +268,16 @@ try:
     systemctl = subprocess.run(["systemctl", "--user", "is-system-running"], capture_output=True, timeout=20).returncode
 except (OSError, subprocess.TimeoutExpired):
     systemctl = -1
-print(json.dumps({"env": sorted(os.environ), "sockets": sockets, "systemctl_rc": systemctl,
+print(json.dumps({"env": dict(os.environ), "sockets": sockets, "systemctl_rc": systemctl,
                   "pid_ns": os.readlink("/proc/self/ns/pid"), "ipc_ns": os.readlink("/proc/self/ns/ipc"),
                   "pids": sorted(int(p) for p in os.listdir("/proc") if p.isdigit()),
                   "mounts": {m: ls(m) for m in ("/mnt", "/media", "/run/media")}, "home_entries": ls(spec["home"]),
                   "present": [p for p in spec["absent"] if os.path.lexists(p)],
                   "config_mkdir": attempt(lambda: os.mkdir(spec["config"])),
                   "credentials_append": attempt(lambda: open(spec["credentials"], "a").close()),
-                  "resolve": {h: resolve(h) for h in spec["hosts"]}}))
+                  "resolve": {h: resolve(h) for h in spec["hosts"]},
+                  "resolve4": {h: resolve(h, socket.AF_INET) for h in spec["hosts"]},
+                  "resolve6": {h: resolve(h, socket.AF_INET6) for h in spec["hosts"]}}))
 """
 
 
@@ -263,6 +286,9 @@ def jail_problems(report, facts):
     extra = sorted(set(report["env"]) - set(facts["env_keys"]))
     if extra:
         problems.append(f"environment passes {extra}")
+    problems += [f"environment value of {k} differs from what the harness passed" for k, v in facts["env"].items() if report["env"].get(k) != v]
+    problems += [f"PATH entry {e} names the home or the user" for e in report["env"].get("PATH", "").split(":")
+                 if e and not _inside(e, facts["allowed"]) and (_inside(e, [facts["home"]]) or facts["user"] in e)]
     if report["sockets"]:
         problems.append(f"sockets under /run: {report['sockets']}")
     if report["systemctl_rc"] == 0:
@@ -280,9 +306,10 @@ def jail_problems(report, facts):
         problems.append("the real config folder's path is present or writable")
     if report["credentials_append"] is None:
         problems.append("the credentials file is writable")
-    problems += [f"{h} resolves to {report['resolve'].get(h)}" for h in facts["blocked"] if report["resolve"].get(h) != ["127.0.0.1"]]
+    for key, loopback in (("resolve", ["127.0.0.1", "::1"]), ("resolve4", ["127.0.0.1"]), ("resolve6", ["::1"])):
+        problems += [f"{h} resolves to {report[key].get(h)} ({key})" for h in facts["blocked"] if report[key].get(h) != loopback]
     api = report["resolve"].get(MODEL_API) or []
-    if not api or any(a.startswith("127.") or a == "::1" for a in api):
+    if not api or any(a.startswith("127.") or a == "::1" for a in [*api, *report["resolve6"].get(MODEL_API, [])]):
         problems.append(f"{MODEL_API} resolves to {api}")
     return problems
 
@@ -299,8 +326,9 @@ def verify_jail(base, repo):
         done = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=120)
         if done.returncode != 0:
             return [f"the jail probe exited {done.returncode}: {done.stderr.strip()[-500:]}"]
-        bound = [sb.root, sb.config, *_bound_tools()]
-        facts = {"env_keys": [*env, "PWD"], "pid_ns": os.readlink("/proc/self/ns/pid"), "ipc_ns": os.readlink("/proc/self/ns/ipc"),
+        tools = _bound_tools()
+        bound = [sb.root, sb.config, *tools]
+        facts = {"env": env, "allowed": [str(p) for p in bound], "home": str(HOME), "user": HOME.name, "env_keys": [*env, "PWD"], "pid_ns": os.readlink("/proc/self/ns/pid"), "ipc_ns": os.readlink("/proc/self/ns/ipc"),
                  "home_entries": {p.relative_to(HOME).parts[0] for p in bound if p.is_relative_to(HOME)}, "blocked": BLOCKED_HOSTS}
         return jail_problems(json.loads(done.stdout), facts)
     except (OSError, ValueError, subprocess.SubprocessError) as err:
@@ -322,6 +350,10 @@ def config_listing(paths):
 def listing_problems(before, after, config, marker):
     """Entries of the real config that changed: each must be one live sessions write, and none may name a sandbox."""
     problems = []
+    for path in sorted(set(before) - set(after)):
+        rel = os.path.relpath(path, config)
+        if not rel.startswith(LIVE_WRITES):
+            problems.append(f"removed from the real config: {rel}")
     for path, meta in sorted(after.items()):
         if before.get(path) == meta:
             continue
