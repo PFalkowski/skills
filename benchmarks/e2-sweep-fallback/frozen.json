@@ -1,7 +1,7 @@
 {
  "unfrozen_after_freeze": [],
  "files": {
-  "plan.md": "62d9f6d2869a86a4029108a9773f7d10a80b42086e959438b35a0a2b08694dbe",
+  "plan.md": "e41a1505bc2d79f80cf2e39892cd0b6c63bace42e751d8c88bb21a1cdecb4e7c",
   "arms.json": "d9dcfe4e2162a2e9b28f301c82060b1bdde17a09e2355bef8ab4b055596e55b8",
   "PREAMBLE.md": "0fcb4ea7395001b085d01f9562d05b523b978d0e35f1e63aaa82741357d8560b",
   "AUTHORING.md": "86edefc589713ef96ab67d094721268aaf65de6d625af5d856f0e6eb6aa1ebba",
@@ -10,7 +10,7 @@
   "worlds.py": "678f7a5c56c5ae221942cf93833484fd84e36430c39dd2b145a2a74828a0bbaf",
   "edits.py": "8bb8d1d21d8ab090153050bbd51a9c29872c04baea8f48506470de8afffd258f",
   "run.py": "6255c8278c45bd34a95ee273d60b82e22f9c2fa0b263366d047ee8d8893e9cd1",
-  "scored.py": "d6953d3247186b4dee7fd2e578e3ff7f2529ecbcb5d3d89780ff6dab0cfd95ce",
+  "scored.py": "1df5249d59ec6b17dccef542fff5b8bcbfc5c0d485e1f2afd9fcb687f0ed92fa",
   "spend.py": "4ce903ebe6c061593131c50078acc175df01e0ea5e3ca65d322683674d3d51a0",
   "freeze.py": "c33fc0eff07ee95b1ffcddc451fe13dd55cebce4cc17c35608551c4a3356fde9",
   "e2score.py": "18c096922f761f858b68ae5dd2b99cb63ba12faac10402f2ecac7b331c1c144e",
