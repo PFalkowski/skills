@@ -626,7 +626,7 @@ const RETRO_SCHEMA = {
 // that is the whole point, and it is arithmetic here rather than a good
 // intention. Discovering a premise is wrong is a success of the process.
 // ---------------------------------------------------------------------------
-const REFUTER_LENS = 'correctness — is the claim simply, factually wrong?'
+const REFUTER_FOCUS = 'correctness — is the claim simply, factually wrong?'
 
 // A claim's truth does not depend on which artifact quoted it, so proving it twice in one run buys
 // nothing. This matters most exactly where it hurt: a second plan round re-extracts most of the
@@ -648,7 +648,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
       `${EVEN_HANDED_OPENING}\n\n` +
       `Claim: ${claim}\nWhy it is load-bearing: ${whyLoadBearing}\n` +
       `${context ? `Context:\n${context}\n` : ''}\n` +
-      `Your lens for this attempt: ${REFUTER_LENS}\n\n` +
+      `Your focus: ${REFUTER_FOCUS}\n\n` +
       // The evidence METHOD belongs to the fact-check skill — invoke it rather than
       // restating it here, or this workflow silently keeps a stale copy of the
       // method the day fact-check improves. The verdict is the refuter's own; the
@@ -657,7 +657,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
       `executable (what the code does at runtime) → run a minimal script and paste its ACTUAL output, never a ` +
       `citation or link in its place; about this codebase → cite the exact path:line; documentable → confirm across ` +
       `two or more independent authoritative sources. Attach the evidence itself, never your confidence.\n\n` +
-      `Return only your own verdict on this one claim: attack it from your lens and report what you actually found.\n\n` +
+      `Return only your own verdict on this one claim: attack it on that focus and report what you actually found.\n\n` +
       READ_ONLY_RULE,
       { label: 'refute:1', phase: phaseName, model: tiers.verify, effort: efforts.verify, schema: REFUTE_SCHEMA }
     )
