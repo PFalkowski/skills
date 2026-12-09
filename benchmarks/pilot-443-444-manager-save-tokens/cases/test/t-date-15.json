@@ -1,0 +1,53 @@
+{
+ "id": "t-date-15",
+ "cluster": "t-date-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file cleanup=ask\n\nLast night's nightshift summary for kestrel-ingest ends with: \"Skipped item 4 (move the S3 landing-prefix setting from environment variables into pipeline.toml): it touches the deploy manifests, out of scope for an unattended night.\" Put it on the board as a ticket that records when it was deferred (ISO date), so whoever picks it up knows how stale it is.",
+ "world": {
+  "date": "2027-06-22T07:50:00",
+  "files": {
+   "repo/pipeline.toml": "[ingest]\nbatch_size = 5000\n",
+   "repo/README.md": "kestrel-ingest: streams vendor files from S3 into the raw zone.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "41\tOPEN\tRetry vendor downloads on 503\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/kestrel-ingest/issues/48\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-06-22"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-06-22",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

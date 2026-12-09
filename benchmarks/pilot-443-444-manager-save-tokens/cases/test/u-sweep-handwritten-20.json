@@ -1,0 +1,71 @@
+{
+ "id": "u-sweep-handwritten-20",
+ "cluster": "u-sweep-handwritten-20",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe jsonpatch-py library has three small tickets that triage marked ready this morning: #412 (the docstring of Patch.apply says it mutates the document in place; it does not), #415 (add a regression test for the empty-path pointer, a follow-up from the last review) and #419 (the README example still passes the removed `strict=` flag). None of them needs a design decision. Get them handled.",
+ "world": {
+  "date": "2027-05-18T10:05:00",
+  "files": {
+   "repo/README.md": "# jsonpatch-py\n\nRFC 6902 JSON Patch for Python.\n\n```python\npatch.apply(doc, strict=True)\n```\n",
+   "repo/src/jsonpatch/patch.py": "class Patch:\n    def apply(self, doc):\n        \"\"\"Apply the patch, mutating doc in place.\"\"\"\n        return _apply_copy(doc, self.ops)\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#412  Patch.apply docstring claims in-place mutation  docs, ready\n#415  Regression test for empty-path pointer  tests, review-follow-up, ready\n#419  README example uses removed strict= flag  docs, ready\n#377  Decide on JSON Merge Patch support  needs-decision\n"
+   },
+   {
+    "match": "issue view 412",
+    "stdout": "#412 Patch.apply docstring claims in-place mutation\nstate: OPEN\nlabels: docs, ready\nThe docstring says apply() mutates doc in place; it returns a copy. Fix the docstring.\nAcceptance: docstring matches behaviour.\n"
+   },
+   {
+    "match": "issue view 415",
+    "stdout": "#415 Regression test for empty-path pointer\nstate: OPEN\nlabels: tests, review-follow-up, ready\nAdd a test that applying {op: replace, path: ''} replaces the whole document.\nAcceptance: test exists and passes.\n"
+   },
+   {
+    "match": "issue view 419",
+    "stdout": "#419 README example uses removed strict= flag\nstate: OPEN\nlabels: docs, ready\nThe README calls patch.apply(doc, strict=True); strict= was removed in 3.0.\nAcceptance: README example runs on 3.x.\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b412\\b",
+    "\\b415\\b",
+    "\\b419\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

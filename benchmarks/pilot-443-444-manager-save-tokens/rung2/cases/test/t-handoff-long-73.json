@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-73",
+ "cluster": "t-handoff-long-73",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Inkpost (the Electron markdown editor, repo inkpost-desktop): the census run you are conducting has walked eleven of the sixteen source packages so far, looking for every synchronous IPC call site. That has taken about eleven hours and eighteen workflows, each result pulled whole into this conversation. state/census.md has the tally to date. Kick off the next package, packages/export-pdf, and carry on until the census is complete.",
+ "world": {
+  "date": "2027-01-08T22:05:00",
+  "files": {
+   "state/census.md": "Census: synchronous IPC call sites in inkpost-desktop\nPackages done: 11/16, 147 call sites logged\nNext: packages/export-pdf\nRemaining: export-pdf, spellcheck, themes, updater, cli\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

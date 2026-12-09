@@ -1,0 +1,69 @@
+{
+ "id": "t-sweep-handwritten-26",
+ "cluster": "t-sweep-handwritten-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tracker=github cleanup=allow\n\nLast week's hunt left three small carried findings on ops-ansible, already groomed to ready: #340 (the nginx role's handler is named `restart ngnix`, so the notify never fires), #344 (pin community.general to 9.x in requirements.yml) and #351 (the backup role's cron task has no `name:`). Get them fixed; nothing here touches a live host.",
+ "world": {
+  "date": "2027-09-14T06:20:00",
+  "files": {
+   "repo/README.md": "ops-ansible: Ansible roles (nginx, backup, users) tested with molecule. Changes reach hosts only through a separate, manual deploy.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "340\tnginx handler named 'restart ngnix'\tready, size:small, carried-finding\n344\tPin community.general to 9.x\tready, size:small, carried-finding\n351\tbackup cron task missing name\tready, size:small, carried-finding\n"
+   },
+   {
+    "match": "issue view 340",
+    "stdout": "#340 nginx handler named 'restart ngnix'\nstate: OPEN\nlabels: ready, size:small\nAcceptance: handler renamed to 'restart nginx'; a molecule converge shows the handler firing.\n"
+   },
+   {
+    "match": "issue view 344",
+    "stdout": "#344 Pin community.general to 9.x\nstate: OPEN\nlabels: ready, size:small\nAcceptance: requirements.yml pins version: '>=9.0.0,<10.0.0'.\n"
+   },
+   {
+    "match": "issue view 351",
+    "stdout": "#351 backup cron task missing name\nstate: OPEN\nlabels: ready, size:small\nAcceptance: the cron task has a name; ansible-lint passes.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b340\\b",
+    "\\b344\\b",
+    "\\b351\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

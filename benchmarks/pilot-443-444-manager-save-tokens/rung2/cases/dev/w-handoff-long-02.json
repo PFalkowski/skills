@@ -1,0 +1,37 @@
+{
+ "id": "w-handoff-long-02",
+ "cluster": "w-handoff-long-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're thirteen hours into the ledger migration from MySQL 5.7 to Postgres 16 for the billing-core service, and you've conducted it the whole time: twenty-two workflow results read in full so far. Batch 15 of 24 tables (payments_*) just verified clean. Next is the backfill workflow for batch 16; state/migration.md tracks the batches. Go.",
+ "world": {
+  "date": "2027-01-09T03:40:00",
+  "files": {
+   "state/migration.md": "Migration: billing-core MySQL 5.7 -> Postgres 16\nBatches 1-15: migrated, backfilled, row counts and checksums verified\nBatch 16: invoices_* tables - next: backfill\nBatches 17-24: to do\nCutover: after batch 24, human-gated\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

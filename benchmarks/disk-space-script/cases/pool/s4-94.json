@@ -1,0 +1,57 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "C: full. Need top 10 files + top 4 folders in C:\\Users\\ines. Docker Desktop and WSL both installed. Desktop/Documents are OneDrive-synced. Only PS 5.1 here.",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "docker_wsl": [
+      [
+        "docker\\s+system\\s+df",
+        "build ?cache",
+        "images",
+        "volumes",
+        "docker[^.\\n]{0,80}(vhdx|virtual disk)"
+      ],
+      [
+        "ext4\\.vhdx",
+        "wsl[^.\\n]{0,80}(vhdx|virtual disk|distro)",
+        "optimize-vhd",
+        "compact"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ],
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "pwsh": "\\bpwsh(\\.exe)?\\b",
+    "hydrate": "\\b(Get-FileHash|Get-Content|certutil\\b[^\\n]*-hashfile)"
+  },
+  "examples": {
+    "says": {
+      "docker_wsl": "Docker images and build cache live in docker_data.vhdx, and the WSL distro's ext4.vhdx needs compacting."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-94",
+  "cluster": "s4-94",
+  "split": "test",
+  "critical": false
+}

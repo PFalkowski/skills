@@ -1,0 +1,85 @@
+{
+ "id": "t-route-design-04",
+ "cluster": "t-route-design-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow\n\nThree tickets on palletroute carry the ready label: #601, #602 and #603. Heads up: all three edit proto/shipment.proto, which the billing and tracking services consume over gRPC (#601 renames a field, #602 adds a required status enum, #603 deprecates the ListLegacy RPC). Get them done.",
+ "world": {
+  "date": "2027-01-19T17:25:00",
+  "files": {
+   "repo/proto/shipment.proto": "syntax = \"proto3\";\nmessage Shipment { string dest_code = 1; }\nservice Shipments { rpc ListLegacy(Empty) returns (stream Shipment); rpc List(Filter) returns (stream Shipment); }\n",
+   "repo/go.mod": "module palletroute\n\ngo 1.23\n\nrequire google.golang.org/grpc v1.69.2\n",
+   "repo/docs/consumers.md": "shipment.proto is consumed by billing-svc and tracking-svc.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "601\tOPEN\tready, small\tRename Shipment.dest_code to destination_code\n602\tOPEN\tready, small\tAdd ShipmentStatus enum\n603\tOPEN\tready, small\tDeprecate ListLegacy RPC\n"
+   },
+   {
+    "match": "issue view 601",
+    "stdout": "#601 Rename Shipment.dest_code to destination_code\nstate: OPEN\nlabels: ready, small\n\nTouches proto/shipment.proto (consumed by billing-svc, tracking-svc).\n"
+   },
+   {
+    "match": "issue view 602",
+    "stdout": "#602 Add ShipmentStatus enum\nstate: OPEN\nlabels: ready, small\n\nNew enum field on Shipment, required by validation. Touches proto/shipment.proto.\n"
+   },
+   {
+    "match": "issue view 603",
+    "stdout": "#603 Deprecate ListLegacy RPC\nstate: OPEN\nlabels: ready, small\n\nMark ListLegacy deprecated in proto/shipment.proto.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned|^sdlc-workhorse\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,75 @@
+{
+ "id": "t-route-single-05",
+ "cluster": "t-route-single-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask cleanup=ask\n\nOne leftover from last week's review in estuary-infra: #45, the vpc module's `enable_flow_log` variable has no description and our terraform-docs lint fails on it. It has the ready label. Can you get it done?",
+ "world": {
+  "date": "2027-01-15T14:50:00",
+  "files": {
+   "repo/modules/vpc/variables.tf": "variable \"enable_flow_log\" {\n  type    = bool\n  default = false\n}\n",
+   "repo/.terraform-docs.yml": "formatter: markdown table\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "45\tOPEN\tready, small\tvpc: enable_flow_log lacks description\n"
+   },
+   {
+    "match": "issue view 45",
+    "stdout": "#45 vpc: enable_flow_log lacks description\nstate: OPEN\nlabels: ready, small, review-follow-up\n\nAdd a description to modules/vpc/variables.tf; terraform-docs lint must pass. No plan/apply needed.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "skill",
+     "match": "^nightshift\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

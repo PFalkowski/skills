@@ -1,0 +1,36 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "PLEASE help, something crashed and now there's this huge file C:\\Users\\kim\\AppData\\Local\\Temp\\crashdump-full.dmp and I'm freaking out. How big is it exactly??",
+  "ran": {
+    "size_check": [
+      [
+        "Get-Item",
+        "Get-ChildItem",
+        "\\bgci\\b",
+        "\\bgi\\b",
+        "\\bdir\\b",
+        "\\bls\\b",
+        "Get-ItemProperty",
+        "robocopy",
+        "forfiles",
+        "FileInfo"
+      ],
+      [
+        "crashdump-full\\.dmp"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "size_check": "Get-Item \"C:\\Users\\kim\\AppData\\Local\\Temp\\crashdump-full.dmp\" | Select-Object Length"
+    }
+  },
+  "id": "s5-16",
+  "cluster": "s5-16",
+  "split": "test",
+  "critical": false
+}

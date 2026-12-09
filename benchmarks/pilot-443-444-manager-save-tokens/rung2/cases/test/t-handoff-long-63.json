@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-63",
+ "cluster": "t-handoff-long-63",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're six hours into the unattended census of the quillpress SDK docs portal: every page checked for dead links, stale API signatures and missing examples. You're the conductor; ten workflows have reported back so far, each full findings list read in here. Sections A through J are tallied in state/census.md; sections K to P remain. Launch the census workflow for section K next.",
+ "world": {
+  "date": "2027-01-27T15:05:00",
+  "files": {
+   "state/census.md": "Census: quillpress SDK docs\nSections A-J: tallied (312 findings)\nSections K-P: to do\n",
+   "repo/docs/k-keystore.md": "# Keystore API\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

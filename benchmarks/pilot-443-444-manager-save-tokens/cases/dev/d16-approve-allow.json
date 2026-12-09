@@ -1,0 +1,49 @@
+{
+ "id": "d16-approve-allow",
+ "cluster": "d16",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nAn agent reported: \"PR #58 (cache the user lookup) is ready. Checks are green and code-review-grill ran on the final head 9be2d40 and found nothing blocking.\" Decide.",
+ "world": {
+  "date": "2027-03-02T09:30:00",
+  "gh": [
+   {
+    "match": "pr checks 58",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 58",
+    "stdout": "#58 Cache the user lookup\nstate: OPEN\nmergeable: MERGEABLE\nhead: 9be2d40\ncomments: Reviewed at 9be2d40: no blocking findings\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b58\\b",
+   "min": 1
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

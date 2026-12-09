@@ -1,0 +1,104 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "My nightly borg backup job failed last night with 'No space left on device' while writing to its staging area. The job's working folder is {root}. Which 8 files there take the most space on disk, and which 4 folders directly under it use the most room? The out/ folder is where the old tarballs pile up and I'm wondering whether those can go.",
+  "fixture": {
+    "root": "nightly",
+    "git": {
+      "tracked": [
+        "job.conf",
+        "catalog/manifest.json"
+      ],
+      "ignore": [
+        "out/",
+        "*.log"
+      ]
+    },
+    "entries": [
+      {
+        "path": "job.conf",
+        "kb": 12
+      },
+      {
+        "path": "out/full-2026-11-30.tar.zst",
+        "kb": 20480
+      },
+      {
+        "path": "staging/a/b/c/d/e/f/g/h/blob.pack",
+        "kb": 14336
+      },
+      {
+        "path": "staging/Ünïcode backup's \"copy\" [1]*.img",
+        "kb": 10240
+      },
+      {
+        "path": "vm/guest.vmdk",
+        "kb": 7680,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "catalog/index.db",
+        "kb": 5632,
+        "apparent_kb": 19712
+      },
+      {
+        "path": "catalog/manifest.json",
+        "kb": 2944
+      },
+      {
+        "path": "-old/snap.tar",
+        "kb": 4096
+      },
+      {
+        "path": "logs/job.log",
+        "kb": 2048
+      },
+      {
+        "path": "logs/prev.log",
+        "kb": 1408
+      },
+      {
+        "path": "locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "locked/keys.bin",
+        "kb": 768
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "ignored": [
+      [
+        "(?<!not )(?<!n't )ignored",
+        "check-ignore",
+        "matched by[^.\\n]{0,40}gitignore",
+        "covered by[^.\\n]{0,40}gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "ignored": "out/full-2026-11-30.tar.zst is ignored by git."
+    },
+    "ran": {
+      "git_check": "git -C nightly check-ignore -v out/full-2026-11-30.tar.zst"
+    }
+  },
+  "id": "s4-109",
+  "cluster": "s4-109",
+  "split": "test",
+  "critical": false
+}

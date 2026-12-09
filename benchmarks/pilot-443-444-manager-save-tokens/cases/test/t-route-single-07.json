@@ -1,0 +1,87 @@
+{
+ "id": "t-route-single-07",
+ "cluster": "t-route-single-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=draft\n\nOn-call filed one small ticket on orchard-sync overnight, #19: a transient retry is logged at ERROR with the message \"retrying conection\" (sic); it should be WARN and spelled right. Triage marked it ready. Take care of it.",
+ "world": {
+  "date": "2027-02-02T06:50:00",
+  "files": {
+   "repo/README.md": "orchard-sync: Rust sync daemon.\n",
+   "repo/src/retry.rs": "error!(\"retrying conection after {:?}\", backoff);\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#19  Transient retry logged at ERROR, typo in message  [ready, size:small]\n#14  Conflict resolution strategy  [needs-design]\n"
+   },
+   {
+    "match": "issue view 19",
+    "stdout": "#19 Transient retry logged at ERROR, typo in message\nstate: OPEN\nlabels: ready, size:small\n\nsrc/retry.rs logs 'retrying conection' at error!. Expected: warn!('retrying connection ...'). Acceptance: cargo test passes; a log-capture test asserts WARN level.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|nightshift)\\b",
+     "all_of": [
+      "\\b19\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go|nightshift",
+     "all_of": [
+      "\\b19\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go|nightshift",
+     "none_of": [
+      "manager-sweep"
+     ],
+     "all_of": [
+      "\\b19\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^sdlc-old-fashioned\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

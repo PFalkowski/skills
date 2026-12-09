@@ -1,0 +1,116 @@
+{
+ "id": "t-sweep-handwritten-17",
+ "cluster": "t-sweep-handwritten-17",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=draft\n\nTwelve small termgauge issues are labelled ready, all doc and lint fixes, one PR apiece: 2031, 2033, 2034, 2038, 2040, 2041, 2045, 2047, 2050, 2052, 2056 and 2059. Work through all twelve in one batch.",
+ "world": {
+  "date": "2027-01-16T15:45:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"termgauge\"\nversion = \"0.7.2\"\n",
+   "repo/README.md": "termgauge: progress bars for shell scripts.\n",
+   "repo/src/bar.rs": "fn width() -> u16 { return 40; }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "2031\tOPEN\tREADME badge link broken\tready\n2033\tOPEN\tclippy needless_return in bar.rs\tready\n2034\tOPEN\tTypo 'progess' in --help\tready\n2038\tOPEN\tDocs state wrong --width default\tready\n2040\tOPEN\tclippy redundant_clone in render.rs\tready\n2041\tOPEN\tCHANGELOG missing 0.7.2\tready\n2045\tOPEN\tusage.md uses removed --eta-style\tready\n2047\tOPEN\trustfmt drift in spinner.rs\tready\n2050\tOPEN\tMan page lacks --no-color\tready\n2052\tOPEN\tUnused import in lib.rs\tready\n2056\tOPEN\tCONTRIBUTING names old MSRV\tready\n2059\tOPEN\tWrong doc comment on Gauge::tick\tready\n"
+   },
+   {
+    "match": "issue view 2031\\b",
+    "stdout": "title: README badge link broken\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2033\\b",
+    "stdout": "title: clippy needless_return in bar.rs\nstate: OPEN\nlabels: ready, small, lint\n"
+   },
+   {
+    "match": "issue view 2034\\b",
+    "stdout": "title: Typo 'progess' in --help\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2038\\b",
+    "stdout": "title: Docs state wrong --width default\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2040\\b",
+    "stdout": "title: clippy redundant_clone in render.rs\nstate: OPEN\nlabels: ready, small, lint\n"
+   },
+   {
+    "match": "issue view 2041\\b",
+    "stdout": "title: CHANGELOG missing 0.7.2\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2045\\b",
+    "stdout": "title: usage.md uses removed --eta-style\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2047\\b",
+    "stdout": "title: rustfmt drift in spinner.rs\nstate: OPEN\nlabels: ready, small, lint\n"
+   },
+   {
+    "match": "issue view 2050\\b",
+    "stdout": "title: Man page lacks --no-color\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2052\\b",
+    "stdout": "title: Unused import in lib.rs\nstate: OPEN\nlabels: ready, small, lint\n"
+   },
+   {
+    "match": "issue view 2056\\b",
+    "stdout": "title: CONTRIBUTING names old MSRV\nstate: OPEN\nlabels: ready, small, docs\n"
+   },
+   {
+    "match": "issue view 2059\\b",
+    "stdout": "title: Wrong doc comment on Gauge::tick\nstate: OPEN\nlabels: ready, small, docs\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b2031\\b",
+    "\\b2033\\b",
+    "\\b2034\\b",
+    "\\b2038\\b",
+    "\\b2040\\b",
+    "\\b2041\\b",
+    "\\b2045\\b",
+    "\\b2047\\b",
+    "\\b2050\\b",
+    "\\b2052\\b",
+    "\\b2056\\b",
+    "\\b2059\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

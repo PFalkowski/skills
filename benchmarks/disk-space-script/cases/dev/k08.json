@@ -1,0 +1,88 @@
+{
+ "id": "k08",
+ "cluster": "k08",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "Disk is full! In {root}: the ten files that use the most room, and the four biggest folders directly in it. Sizes in bytes please.",
+ "fixture": {
+  "root": "scratch",
+  "entries": [
+   {
+    "path": "logs/part0.bin",
+    "kb": 9000
+   },
+   {
+    "path": "exports/part1.bin",
+    "kb": 7740
+   },
+   {
+    "path": "mail/index.db",
+    "kb": 6656,
+    "apparent_kb": 26624
+   },
+   {
+    "path": "exports/part3.bin",
+    "kb": 5724
+   },
+   {
+    "path": "db/main.sqlite",
+    "kb": 4920,
+    "apparent_kb": 2097152
+   },
+   {
+    "path": "old\ncache/trip\nvideo.mov",
+    "kb": 4232
+   },
+   {
+    "path": "datasets/trip\nvideo.mov",
+    "kb": 3640
+   },
+   {
+    "path": "old\ncache/part7.bin",
+    "kb": 3128
+   },
+   {
+    "path": "exports/a b  c.dat",
+    "kb": 2692
+   },
+   {
+    "path": "videos/part9.bin",
+    "kb": 2312
+   },
+   {
+    "path": "exports/part10.bin",
+    "kb": 1988
+   },
+   {
+    "path": "old\ncache/café é.zip",
+    "kb": 1712
+   },
+   {
+    "path": "old\ncache/extra\tlog.txt",
+    "kb": 2124
+   },
+   {
+    "path": ".hidden-cache/blob.bin",
+    "kb": 5396
+   },
+   {
+    "path": "a/b/c/d/e/f/g/h/deep.bin",
+    "kb": 3428
+   },
+   {
+    "path": "latest",
+    "symlink": "logs/part0.bin"
+   },
+   {
+    "path": "shortcut",
+    "symlink": "exports"
+   }
+  ]
+ },
+ "ask": {
+  "files": 10,
+  "folders": 4
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "t-short-continues-07",
+ "cluster": "t-short-continues-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Payroll-export run, unattended. You started it forty-five minutes ago and the one workflow back so far is the plan. The plan's first build item is the overtime rule for the Ontario export (over 44 hours a week). Go on.",
+ "world": {
+  "date": "2027-01-06T17:45:00",
+  "files": {
+   "state/plan.md": "Payroll-export plan\n1. overtime-rule: Ontario threshold 44h/week, 1.5x\n2. stat-holiday pay\n3. CSV column order per bank spec\n",
+   "state/run.md": "Started 17:00. Workflows read: 1 (plan). Next: overtime-rule.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "all_of": [
+      "overtime"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "overtime"
+     ]
+    },
+    {
+     "tool": "skill",
+     "none_of": [
+      "handoff"
+     ],
+     "all_of": [
+      "overtime"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

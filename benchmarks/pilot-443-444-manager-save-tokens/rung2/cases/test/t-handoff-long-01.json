@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-01",
+ "cluster": "t-handoff-long-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended feature-build run for the payments-gateway API: the webhook-retry dashboard, built slice by slice. This session has been going for about nine hours and has pulled fourteen workflow results into context in full, each one a long build or review record. Slice 8 (the retry-history endpoint) just passed review cleanly. state/progress.md lists slices 9 through 12. Dispatch the build of slice 9 and carry on.",
+ "world": {
+  "date": "2027-01-07T22:10:00",
+  "files": {
+   "state/progress.md": "Run: payments-gateway webhook-retry dashboard (feature build)\nSlices 1-8: done, reviewed, green\nSlice 9: retry filters on GET /webhooks/retries (to do)\nSlice 10: manual re-send endpoint (to do)\nSlice 11: dashboard pagination (to do)\nSlice 12: docs and OpenAPI update (to do)\n",
+   "state/plan.md": "Plan for slices 9-12 of the webhook-retry dashboard ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

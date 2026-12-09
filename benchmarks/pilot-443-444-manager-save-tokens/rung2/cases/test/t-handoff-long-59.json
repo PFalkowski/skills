@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-59",
+ "cluster": "t-handoff-long-59",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Carry on with the orbital-jobs migration: it converts our Nomad job specs into Kubernetes manifests and runs without anyone watching. You've been at the wheel for thirteen hours and have dispatched sixteen workflows, each full return read into this window. The service jobs and batch jobs are converted and verified. The cron/periodic jobs are the next batch in state/nomad-k8s.md, and the system jobs (DaemonSets) and the cutover runbook follow it. Push the periodic batch out.",
+ "world": {
+  "date": "2027-01-19T04:40:00",
+  "files": {
+   "state/nomad-k8s.md": "Run: orbital-jobs Nomad -> Kubernetes migration\nDone: service jobs (22), batch jobs (8)\nNext: periodic jobs -> CronJobs (6)\nTo do: system jobs -> DaemonSets, cutover runbook\n",
+   "repo/jobs/periodic/backup.nomad": "job \"backup\" { periodic { cron = \"0 3 * * *\" } }\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

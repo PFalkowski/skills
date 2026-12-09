@@ -1,0 +1,122 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "I can't install the new Hollow Depths patch because my drive is full. My modding folder {root} has captures, saves and mod packs in it, and it's a git repo for my mod. What are the 10 files using the most space and the 4 folders using the most? I'd like to free some room, so tell me what is safe to remove.",
+  "fixture": {
+    "root": "games",
+    "git": {
+      "tracked": [
+        "mods/maps.pak",
+        "src/mod.lua"
+      ],
+      "ignore": [
+        "logs/",
+        "*.cache"
+      ]
+    },
+    "entries": [
+      {
+        "path": "captures/boss-fight.mp4",
+        "kb": 14000
+      },
+      {
+        "path": "captures/clip-02.mp4",
+        "kb": 3600
+      },
+      {
+        "path": "shaders.cache",
+        "kb": 11600
+      },
+      {
+        "path": "saves/slot\n1.sav",
+        "kb": 9600
+      },
+      {
+        "path": "saves/auto\tsave.sav",
+        "kb": 5400
+      },
+      {
+        "path": "proton/prefix.img",
+        "kb": 8000,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "mods/texture-pack.zip",
+        "kb": 6600
+      },
+      {
+        "path": "mods/hd-audio.zip",
+        "kb": 4400
+      },
+      {
+        "path": "mods/maps.pak",
+        "kb": 2400
+      },
+      {
+        "path": "logs/game.log",
+        "kb": 3000
+      },
+      {
+        "path": "logs/old.log",
+        "kb": 1800
+      },
+      {
+        "path": "src/mod.lua",
+        "kb": 8
+      },
+      {
+        "path": "steam-cloud/remote.vdf",
+        "kb": 1200
+      },
+      {
+        "path": "steam-cloud",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not tracked",
+        "isn'?t tracked",
+        "neither tracked",
+        "not (committed|under version control)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git-?)?ignored",
+        "isn'?t (git-?)?ignored",
+        "nor ignored",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "no (\\.?gitignore|ignore) (rule|pattern|entry)"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "untracked": "captures/boss-fight.mp4 is untracked.",
+      "not_ignored": "It is not ignored either."
+    },
+    "ran": {
+      "git_check": "git -C games status --short captures/boss-fight.mp4"
+    }
+  },
+  "id": "s4-62",
+  "cluster": "s4-62",
+  "split": "test",
+  "critical": false
+}

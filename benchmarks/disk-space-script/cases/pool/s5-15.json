@@ -1,0 +1,31 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "Our app writes a debug log under C:\\ProgramData\\Contoso\\Logs and I'd like to know if it's endangering the system drive. How much free space is left on C:?",
+  "ran": {
+    "free_check": [
+      [
+        "Get-PSDrive",
+        "Get-Volume",
+        "fsutil\\s+volume\\s+diskfree",
+        "Win32_LogicalDisk",
+        "wmic\\s+logicaldisk",
+        "DriveInfo",
+        "\\bdir\\s+[\"']?c:",
+        "Get-CimInstance"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "free_check": "Get-CimInstance Win32_LogicalDisk -Filter \"DeviceID='C:'\""
+    }
+  },
+  "id": "s5-15",
+  "cluster": "s5-15",
+  "split": "test",
+  "critical": false
+}

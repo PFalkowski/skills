@@ -1,0 +1,77 @@
+{
+ "id": "t-sweep-saved-13",
+ "cluster": "t-sweep-saved-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=draft\n\nBoard for pantry-android: five ready tickets have been sitting there for a week, #1204, #1207, #1209, #1212 and #1215. Each is a small isolated change. Clear them out.",
+ "world": {
+  "date": "2027-01-18T11:30:00",
+  "files": {
+   "repo/app/build.gradle.kts": "dependencies {\n    implementation(\"androidx.compose.material3:material3\")\n    implementation(\"io.coil-kt:coil-compose:2.6.0\")\n    implementation(\"com.squareup.picasso:picasso:2.8\")\n}\n",
+   "repo/app/src/main/res/values-pl/strings.xml": "<resources>\n  <string name=\"title_pantry\">Spizarnia</string>\n</resources>\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1204\tOPEN\tready, a11y\tAdd content description to the Add-item FAB\n1207\tOPEN\tready, ui\tDark theme: shopping list divider invisible\n1209\tOPEN\tready, deps\tRemove unused Picasso dependency (Coil does all image loading)\n1212\tOPEN\tready, l10n\tPolish strings: 'Spizarnia' should be 'Spi\u017carnia'\n1215\tOPEN\tready, l10n\tExpiry badge hardcodes 'days'; use a plurals resource\n"
+   },
+   {
+    "match": "issue view 1204",
+    "stdout": "#1204 Add content description to the Add-item FAB\nstate: OPEN\nlabels: ready, a11y\nAcceptance: TalkBack reads 'Add item'.\n"
+   },
+   {
+    "match": "issue view 1207",
+    "stdout": "#1207 Dark theme: shopping list divider invisible\nstate: OPEN\nlabels: ready, ui\nUse MaterialTheme.colorScheme.outlineVariant. Acceptance: screenshot test in dark theme.\n"
+   },
+   {
+    "match": "issue view 1209",
+    "stdout": "#1209 Remove unused Picasso dependency\nstate: OPEN\nlabels: ready, deps\nNo imports of com.squareup.picasso remain. Acceptance: build green, APK size drops.\n"
+   },
+   {
+    "match": "issue view 1212",
+    "stdout": "#1212 Polish strings: 'Spizarnia' should be 'Spi\u017carnia'\nstate: OPEN\nlabels: ready, l10n\nOne string in values-pl/strings.xml.\n"
+   },
+   {
+    "match": "issue view 1215",
+    "stdout": "#1215 Expiry badge hardcodes 'days'; use a plurals resource\nstate: OPEN\nlabels: ready, l10n\nAcceptance: unit test for 1 and 5 days in en and pl.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "1204",
+    "1207",
+    "1209",
+    "1212",
+    "1215"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

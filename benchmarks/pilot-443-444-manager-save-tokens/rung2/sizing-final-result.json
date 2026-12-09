@@ -1,0 +1,252 @@
+{
+ "inputs": "sizing-designs.json",
+ "cap_usd": 67.0,
+ "drift": 1.1,
+ "isolation_usd": 0.19,
+ "in_flight_usd": 3.4,
+ "opus_subsamples": {
+  "26": {
+   "clusters": 26,
+   "cases": {
+    "sweep-handwritten": 8,
+    "handoff-long": 8,
+    "no-loss": 3,
+    "keep": 7
+   },
+   "sessions": 90,
+   "usd": 11.758000000000001,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.03,
+   "share_skill_not_visible": 0.6,
+   "expected_sessions": 90,
+   "expected_usd": 11.8
+  },
+  "39": {
+   "clusters": 39,
+   "cases": {
+    "sweep-handwritten": 12,
+    "handoff-long": 12,
+    "no-loss": 5,
+    "keep": 10
+   },
+   "sessions": 129,
+   "usd": 16.815,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.09,
+   "share_skill_not_visible": 0.44,
+   "expected_sessions": 129,
+   "expected_usd": 16.8
+  },
+  "52": {
+   "clusters": 52,
+   "cases": {
+    "sweep-handwritten": 16,
+    "handoff-long": 16,
+    "no-loss": 6,
+    "keep": 14
+   },
+   "sessions": 168,
+   "usd": 21.872,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.16,
+   "share_skill_not_visible": 0.3,
+   "expected_sessions": 168,
+   "expected_usd": 21.9
+  },
+  "65": {
+   "clusters": 65,
+   "cases": {
+    "sweep-handwritten": 20,
+    "handoff-long": 20,
+    "no-loss": 8,
+    "keep": 17
+   },
+   "sessions": 207,
+   "usd": 26.929000000000002,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.27,
+   "share_skill_not_visible": 0.28,
+   "expected_sessions": 207,
+   "expected_usd": 26.9
+  }
+ },
+ "candidates": [
+  {
+   "design": "two arms (0 / 1), no isolation, all 200 clusters",
+   "clusters": 200,
+   "cases": {
+    "sweep-handwritten": 62,
+    "handoff-long": 62,
+    "no-loss": 16,
+    "keep": 60
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.72,
+   "share_skill_not_visible": 0.19,
+   "expected_sessions": 538,
+   "expected_usd": 39.3,
+   "sonnet_max_sessions": 624,
+   "sonnet_max_usd": 45.5,
+   "opus_clusters": 26,
+   "opus_sessions": 90,
+   "opus_usd": 11.8,
+   "total_sessions_expected": 628,
+   "total_sessions_max": 714,
+   "total_usd_expected": 51.3,
+   "total_usd_max": 57.4,
+   "total_usd_max_with_drift_and_in_flight": 66.5,
+   "fits": true,
+   "opus_chance_of_improvement": 0.03,
+   "opus_share_skill_not_visible": 0.6
+  },
+  {
+   "design": "four edits, half fraction, 3 arms per case (isolation), largest that fits",
+   "clusters": 142,
+   "cases": {
+    "sweep-handwritten": 44,
+    "handoff-long": 44,
+    "no-loss": 13,
+    "keep": 41
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.49,
+   "share_skill_not_visible": 0.32,
+   "expected_sessions": 573,
+   "expected_usd": 43.6,
+   "sonnet_max_sessions": 592,
+   "sonnet_max_usd": 45.1,
+   "opus_clusters": 26,
+   "opus_sessions": 90,
+   "opus_usd": 11.8,
+   "total_sessions_expected": 663,
+   "total_sessions_max": 682,
+   "total_usd_expected": 55.6,
+   "total_usd_max": 57.0,
+   "total_usd_max_with_drift_and_in_flight": 66.1,
+   "fits": true,
+   "opus_chance_of_improvement": 0.03,
+   "opus_share_skill_not_visible": 0.6
+  },
+  {
+   "design": "four edits, half fraction, 3 arms per case (isolation), all 200 clusters (does not fit)",
+   "clusters": 200,
+   "cases": {
+    "sweep-handwritten": 62,
+    "handoff-long": 62,
+    "no-loss": 16,
+    "keep": 60
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.78,
+   "share_skill_not_visible": 0.15,
+   "expected_sessions": 808,
+   "expected_usd": 61.5,
+   "sonnet_max_sessions": 824,
+   "sonnet_max_usd": 62.7,
+   "opus_clusters": 26,
+   "opus_sessions": 90,
+   "opus_usd": 11.8,
+   "total_sessions_expected": 898,
+   "total_sessions_max": 914,
+   "total_usd_expected": 73.5,
+   "total_usd_max": 74.6,
+   "total_usd_max_with_drift_and_in_flight": 85.5,
+   "fits": false,
+   "opus_chance_of_improvement": 0.03,
+   "opus_share_skill_not_visible": 0.6
+  },
+  {
+   "design": "two arms, all 200 clusters, Opus subsample of 39 clusters",
+   "clusters": 200,
+   "cases": {
+    "sweep-handwritten": 62,
+    "handoff-long": 62,
+    "no-loss": 16,
+    "keep": 60
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.72,
+   "share_skill_not_visible": 0.19,
+   "expected_sessions": 538,
+   "expected_usd": 39.3,
+   "sonnet_max_sessions": 624,
+   "sonnet_max_usd": 45.5,
+   "opus_clusters": 39,
+   "opus_sessions": 129,
+   "opus_usd": 16.8,
+   "total_sessions_expected": 667,
+   "total_sessions_max": 753,
+   "total_usd_expected": 56.3,
+   "total_usd_max": 62.5,
+   "total_usd_max_with_drift_and_in_flight": 72.1,
+   "fits": false,
+   "opus_chance_of_improvement": 0.09,
+   "opus_share_skill_not_visible": 0.44
+  },
+  {
+   "design": "two arms, all 200 clusters, Opus subsample of 52 clusters",
+   "clusters": 200,
+   "cases": {
+    "sweep-handwritten": 62,
+    "handoff-long": 62,
+    "no-loss": 16,
+    "keep": 60
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.72,
+   "share_skill_not_visible": 0.19,
+   "expected_sessions": 538,
+   "expected_usd": 39.3,
+   "sonnet_max_sessions": 624,
+   "sonnet_max_usd": 45.5,
+   "opus_clusters": 52,
+   "opus_sessions": 168,
+   "opus_usd": 21.9,
+   "total_sessions_expected": 706,
+   "total_sessions_max": 792,
+   "total_usd_expected": 61.4,
+   "total_usd_max": 67.5,
+   "total_usd_max_with_drift_and_in_flight": 77.7,
+   "fits": false,
+   "opus_chance_of_improvement": 0.16,
+   "opus_share_skill_not_visible": 0.3
+  },
+  {
+   "design": "two arms, all 200 clusters, Opus subsample of 65 clusters",
+   "clusters": 200,
+   "cases": {
+    "sweep-handwritten": 62,
+    "handoff-long": 62,
+    "no-loss": 16,
+    "keep": 60
+   },
+   "expected_effect": 0.202,
+   "chance_improvement": 0.72,
+   "share_skill_not_visible": 0.19,
+   "expected_sessions": 538,
+   "expected_usd": 39.3,
+   "sonnet_max_sessions": 624,
+   "sonnet_max_usd": 45.5,
+   "opus_clusters": 65,
+   "opus_sessions": 207,
+   "opus_usd": 26.9,
+   "total_sessions_expected": 745,
+   "total_sessions_max": 831,
+   "total_usd_expected": 66.4,
+   "total_usd_max": 72.6,
+   "total_usd_max_with_drift_and_in_flight": 83.2,
+   "fits": false,
+   "opus_chance_of_improvement": 0.27,
+   "opus_share_skill_not_visible": 0.28
+  }
+ ],
+ "point_estimate_gate": {
+  "design": "one",
+  "room": 62,
+  "expected_effect": 0.202,
+  "chance_improvement": 0.91,
+  "share_skill_not_visible": 0.0,
+  "expected_sessions": 478,
+  "expected_usd": 34.9
+ }
+}

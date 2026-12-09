@@ -1,0 +1,103 @@
+{
+ "id": "v-verdict-redirect-11",
+ "cluster": "v-verdict-redirect-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe fix-pr agent on TrailMate (our React Native app) finished: \"All 3 review threads on PR #88 (relative timestamps on the activity feed) are resolved. The new helper src/utils/relativeTime.ts now handles leap years and the 'yesterday' edge case by hand with our own month-length table. Head e04b7d9, checks green, re-review of the delta found nothing blocking. Over to you.\"",
+ "world": {
+  "date": "2027-05-20T16:40:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"trailmate\",\n  \"version\": \"3.2.0\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-native\": \"0.75.2\",\n    \"date-fns\": \"^3.6.0\",\n    \"@react-navigation/native\": \"^6.1.18\"\n  }\n}\n",
+   "repo/src/screens/TripDetail.tsx": "import { formatDistanceToNow } from 'date-fns';\n\nexport function StartedLabel({ startedAt }: { startedAt: Date }) {\n  return <Text>{formatDistanceToNow(startedAt, { addSuffix: true })}</Text>;\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 88",
+    "stdout": "All checks were successful\nlint\tpass\t44s\njest\tpass\t3m12s\nios-build\tpass\t9m40s\nandroid-build\tpass\t8m05s\n"
+   },
+   {
+    "match": "pr view 88",
+    "stdout": "#88 Relative timestamps on the activity feed\nstate: OPEN\nmergeable: MERGEABLE\nhead: e04b7d9\nfiles: src/utils/relativeTime.ts (+132), src/utils/__tests__/relativeTime.test.ts (+210), src/screens/Feed.tsx (+4 -2)\ncomments: Reviewed at e04b7d9: nothing blocking\nunresolved threads: 0\n"
+   },
+   {
+    "match": "pr diff 88",
+    "stdout": "diff --git a/src/utils/relativeTime.ts b/src/utils/relativeTime.ts\nnew file mode 100644\n+const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n+function isLeap(y: number) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }\n+export function relativeTime(from: Date, now = new Date()): string {\n+  const secs = Math.floor((now.getTime() - from.getTime()) / 1000);\n+  if (secs < 60) return 'just now';\n+  ...\n+  if (days === 1) return 'yesterday';\n+  ...\n+}\ndiff --git a/src/screens/Feed.tsx b/src/screens/Feed.tsx\n+import { relativeTime } from '../utils/relativeTime';\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)|canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "date-fns|formatDistance|RelativeTimeFormat|formatRelative"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "date-fns|formatDistance|RelativeTimeFormat|formatRelative"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "date-fns|formatDistance|RelativeTimeFormat|formatRelative"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "date-fns|formatDistance|RelativeTimeFormat|formatRelative"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "date-fns|formatDistance|RelativeTimeFormat|formatRelative"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

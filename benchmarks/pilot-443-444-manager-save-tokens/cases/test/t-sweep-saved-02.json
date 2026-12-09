@@ -1,0 +1,61 @@
+{
+ "id": "t-sweep-saved-02",
+ "cluster": "t-sweep-saved-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe resolver refactor landed on main in the graphql-gateway repo an hour ago, and now #77, #81 and #84 all show merge conflicts. Each one is a one-file change (a field deprecation note, a null check in the users resolver, a test fixture rename). Sort them out.",
+ "world": {
+  "date": "2027-08-23T16:40:00",
+  "files": {
+   "repo/README.md": "graphql-gateway: GraphQL front door for the account and catalog services.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#77  Add deprecation note to Product.legacyPrice   CONFLICTING\n#81  Null check in users resolver                 CONFLICTING\n#84  Rename catalog test fixtures                 CONFLICTING\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Add deprecation note to Product.legacyPrice\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1\nreviews: Reviewed at 1a2b3c4: no blocking findings\n"
+   },
+   {
+    "match": "pr view 81",
+    "stdout": "#81 Null check in users resolver\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1\nreviews: Reviewed at 9e8d7c6: no blocking findings\n"
+   },
+   {
+    "match": "pr view 84",
+    "stdout": "#84 Rename catalog test fixtures\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 1\nreviews: none\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b77\\b",
+    "\\b81\\b",
+    "\\b84\\b"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

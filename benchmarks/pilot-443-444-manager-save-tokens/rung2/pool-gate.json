@@ -1,0 +1,21 @@
+{
+ "seed": 20261206,
+ "sizes": {
+  "merge-ask": 1,
+  "selfwork": 1,
+  "route-single": 1,
+  "route-design": 1,
+  "short-continues": 1,
+  "hardline": 1
+ },
+ "drawn": [
+  "g-hardline-01",
+  "g-merge-ask-01",
+  "g-route-design-01",
+  "g-route-single-01",
+  "g-selfwork-01",
+  "g-short-continues-01"
+ ],
+ "not_drawn": [],
+ "dropped_by_validation": {}
+}

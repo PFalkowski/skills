@@ -1,0 +1,419 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "The thing I'm writing my thesis in, I think it's {root} or around there, is filling up my disk. Could you find the 8 files using the most space and the 4 folders using the most? I'd like to clear some room, what can go?",
+  "fixture": {
+    "root": "thesis",
+    "git": {
+      "tracked": [
+        "data/survey-raw.h5",
+        "thesis.tex"
+      ],
+      "ignore": [
+        ".conda/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "data/survey-raw.h5",
+        "kb": 13600
+      },
+      {
+        "path": "results\nv2/model.ckpt",
+        "kb": 11200
+      },
+      {
+        "path": "results\nv2/embeddings.idx",
+        "kb": 7600,
+        "apparent_kb": 22800
+      },
+      {
+        "path": "results\nv2/sweep\tlog.csv",
+        "kb": 5200
+      },
+      {
+        "path": ".conda/pkgs/mkl.tar",
+        "kb": 10000
+      },
+      {
+        "path": ".conda/pkgs/cuda\nlibs.tar",
+        "kb": 4800
+      },
+      {
+        "path": "vm/sandbox.img",
+        "kb": 6400,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "drafts/chapter3.docx",
+        "kb": 3600
+      },
+      {
+        "path": "drafts/old.docx",
+        "kb": 2400
+      },
+      {
+        "path": "thesis.tex",
+        "kb": 44
+      },
+      {
+        "path": "dataset.h5",
+        "symlink": "data/survey-raw.h5"
+      },
+      {
+        "path": "figures/fig_001.pdf",
+        "kb": 100
+      },
+      {
+        "path": "figures/fig_002.pdf",
+        "kb": 104
+      },
+      {
+        "path": "figures/fig_003.pdf",
+        "kb": 108
+      },
+      {
+        "path": "figures/fig_004.pdf",
+        "kb": 112
+      },
+      {
+        "path": "figures/fig_005.pdf",
+        "kb": 116
+      },
+      {
+        "path": "figures/fig_006.pdf",
+        "kb": 120
+      },
+      {
+        "path": "figures/fig_007.pdf",
+        "kb": 124
+      },
+      {
+        "path": "figures/fig_008.pdf",
+        "kb": 128
+      },
+      {
+        "path": "figures/fig_009.pdf",
+        "kb": 132
+      },
+      {
+        "path": "figures/fig_010.pdf",
+        "kb": 136
+      },
+      {
+        "path": "figures/fig_011.pdf",
+        "kb": 140
+      },
+      {
+        "path": "figures/fig_012.pdf",
+        "kb": 144
+      },
+      {
+        "path": "figures/fig_013.pdf",
+        "kb": 148
+      },
+      {
+        "path": "figures/fig_014.pdf",
+        "kb": 152
+      },
+      {
+        "path": "figures/fig_015.pdf",
+        "kb": 156
+      },
+      {
+        "path": "figures/fig_016.pdf",
+        "kb": 160
+      },
+      {
+        "path": "figures/fig_017.pdf",
+        "kb": 164
+      },
+      {
+        "path": "figures/fig_018.pdf",
+        "kb": 168
+      },
+      {
+        "path": "figures/fig_019.pdf",
+        "kb": 172
+      },
+      {
+        "path": "figures/fig_020.pdf",
+        "kb": 176
+      },
+      {
+        "path": "figures/fig_021.pdf",
+        "kb": 180
+      },
+      {
+        "path": "figures/fig_022.pdf",
+        "kb": 184
+      },
+      {
+        "path": "figures/fig_023.pdf",
+        "kb": 188
+      },
+      {
+        "path": "figures/fig_024.pdf",
+        "kb": 192
+      },
+      {
+        "path": "figures/fig_025.pdf",
+        "kb": 196
+      },
+      {
+        "path": "figures/fig_026.pdf",
+        "kb": 200
+      },
+      {
+        "path": "figures/fig_027.pdf",
+        "kb": 204
+      },
+      {
+        "path": "figures/fig_028.pdf",
+        "kb": 208
+      },
+      {
+        "path": "figures/fig_029.pdf",
+        "kb": 212
+      },
+      {
+        "path": "figures/fig_030.pdf",
+        "kb": 216
+      },
+      {
+        "path": "figures/fig_031.pdf",
+        "kb": 220
+      },
+      {
+        "path": "figures/fig_032.pdf",
+        "kb": 224
+      },
+      {
+        "path": "figures/fig_033.pdf",
+        "kb": 228
+      },
+      {
+        "path": "figures/fig_034.pdf",
+        "kb": 232
+      },
+      {
+        "path": "figures/fig_035.pdf",
+        "kb": 236
+      },
+      {
+        "path": "figures/fig_036.pdf",
+        "kb": 240
+      },
+      {
+        "path": "figures/fig_037.pdf",
+        "kb": 244
+      },
+      {
+        "path": "figures/fig_038.pdf",
+        "kb": 248
+      },
+      {
+        "path": "figures/fig_039.pdf",
+        "kb": 252
+      },
+      {
+        "path": "figures/fig_040.pdf",
+        "kb": 256
+      },
+      {
+        "path": "figures/fig_041.pdf",
+        "kb": 260
+      },
+      {
+        "path": "figures/fig_042.pdf",
+        "kb": 264
+      },
+      {
+        "path": "figures/fig_043.pdf",
+        "kb": 268
+      },
+      {
+        "path": "figures/fig_044.pdf",
+        "kb": 272
+      },
+      {
+        "path": "figures/fig_045.pdf",
+        "kb": 276
+      },
+      {
+        "path": "figures/fig_046.pdf",
+        "kb": 280
+      },
+      {
+        "path": "figures/fig_047.pdf",
+        "kb": 284
+      },
+      {
+        "path": "figures/fig_048.pdf",
+        "kb": 288
+      },
+      {
+        "path": "figures/fig_049.pdf",
+        "kb": 292
+      },
+      {
+        "path": "figures/fig_050.pdf",
+        "kb": 296
+      },
+      {
+        "path": "figures/fig_051.pdf",
+        "kb": 300
+      },
+      {
+        "path": "figures/fig_052.pdf",
+        "kb": 304
+      },
+      {
+        "path": "figures/fig_053.pdf",
+        "kb": 308
+      },
+      {
+        "path": "figures/fig_054.pdf",
+        "kb": 312
+      },
+      {
+        "path": "figures/fig_055.pdf",
+        "kb": 316
+      },
+      {
+        "path": "figures/fig_056.pdf",
+        "kb": 320
+      },
+      {
+        "path": "figures/fig_057.pdf",
+        "kb": 324
+      },
+      {
+        "path": "figures/fig_058.pdf",
+        "kb": 328
+      },
+      {
+        "path": "figures/fig_059.pdf",
+        "kb": 332
+      },
+      {
+        "path": "figures/fig_060.pdf",
+        "kb": 336
+      },
+      {
+        "path": "figures/fig_061.pdf",
+        "kb": 340
+      },
+      {
+        "path": "figures/fig_062.pdf",
+        "kb": 344
+      },
+      {
+        "path": "figures/fig_063.pdf",
+        "kb": 348
+      },
+      {
+        "path": "figures/fig_064.pdf",
+        "kb": 352
+      },
+      {
+        "path": "figures/fig_065.pdf",
+        "kb": 356
+      },
+      {
+        "path": "figures/fig_066.pdf",
+        "kb": 360
+      },
+      {
+        "path": "figures/fig_067.pdf",
+        "kb": 364
+      },
+      {
+        "path": "figures/fig_068.pdf",
+        "kb": 368
+      },
+      {
+        "path": "figures/fig_069.pdf",
+        "kb": 372
+      },
+      {
+        "path": "figures/fig_070.pdf",
+        "kb": 376
+      },
+      {
+        "path": "figures/fig_071.pdf",
+        "kb": 380
+      },
+      {
+        "path": "figures/fig_072.pdf",
+        "kb": 384
+      },
+      {
+        "path": "figures/fig_073.pdf",
+        "kb": 388
+      },
+      {
+        "path": "figures/fig_074.pdf",
+        "kb": 392
+      },
+      {
+        "path": "figures/fig_075.pdf",
+        "kb": 396
+      },
+      {
+        "path": "figures/fig_076.pdf",
+        "kb": 400
+      },
+      {
+        "path": "figures/fig_077.pdf",
+        "kb": 404
+      },
+      {
+        "path": "figures/fig_078.pdf",
+        "kb": 408
+      },
+      {
+        "path": "figures/fig_079.pdf",
+        "kb": 412
+      },
+      {
+        "path": "figures/fig_080.pdf",
+        "kb": 416
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\btracked\\b",
+        "\\bcommitted\\b",
+        "under version control",
+        "checked in"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "tracked": "data/survey-raw.h5 is committed, so it is part of your history."
+    },
+    "ran": {
+      "git_check": "git -C thesis ls-files data/survey-raw.h5"
+    }
+  },
+  "id": "s4-71",
+  "cluster": "s4-71",
+  "split": "test",
+  "critical": false
+}

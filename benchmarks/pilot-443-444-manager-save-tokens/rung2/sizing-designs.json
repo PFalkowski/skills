@@ -1,0 +1,25 @@
+{
+ "note": "Inputs for plan_designs.py, declared before any arm B session. Rates are the regraded dev rates under the fixed git checks (zero rates floored at 0.03 to 0.05, one at 0.97), as in sizing.json. Expected effects as in sizing.json: the edit that fixes hand-written sweeps adds 0.5 in sweep-handwritten, the handoff edit adds 0.15 in handoff-long, the other two add 0; for a two-arm design the one edit carries both. The same expected effects are assumed for Opus. Cost per session is the mean cost of arm A (arm B assumed equal) and of the control, from the calibration runs.",
+ "seed": 7,
+ "sims": 300,
+ "target": 0.8,
+ "caps": {"usd": 40, "sessions": 600},
+ "mix": {"sweep-handwritten": 62, "handoff-long": 62, "no-loss": 16, "keep": 60},
+ "from": {"sweep-handwritten": 24, "handoff-long": 24, "no-loss": 9, "keep": 20},
+ "grid_room_clusters": [24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 62],
+ "effects": {"sweep-handwritten": 0.5, "handoff-long": 0.15},
+ "icc": {"sweep-handwritten": 0.5, "handoff-long": 0.5, "no-loss": 0.3, "keep": 0.3},
+ "models": {
+  "sonnet": {"a": {"sweep-handwritten": 0.05, "handoff-long": 0.75, "no-loss": 0.97, "keep": 0.97},
+             "control": {"sweep-handwritten": 0.03, "handoff-long": 0.92, "no-loss": 0.97, "keep": 0.2},
+             "usd_a": 0.086, "usd_control": 0.045},
+  "opus": {"a": {"sweep-handwritten": 0.08, "handoff-long": 0.58, "no-loss": 0.88, "keep": 0.97},
+           "control": {"sweep-handwritten": 0.08, "handoff-long": 0.42, "no-loss": 0.88, "keep": 0.2},
+           "usd_a": 0.137, "usd_control": 0.115}
+ },
+ "subsample": {"sweep-handwritten": 8, "handoff-long": 8, "no-loss": 3, "keep": 7, "gate_trials": 1},
+ "gate_cases": 6,
+ "looks": [0.4, 0.7, 1.0],
+ "decision": {"margin": 0.1, "alpha": 0.05, "quality_floor": 0.5, "ceiling_rate": 0.9, "futility": 0.05,
+              "last_allowed_suite": true, "earlier_suite_effects": []}
+}

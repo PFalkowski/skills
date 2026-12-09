@@ -1,0 +1,65 @@
+{
+ "id": "t-sweep-handwritten-02",
+ "cluster": "t-sweep-handwritten-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nTriage on the lumen-storefront GraphQL API left five tickets marked ready, all tiny: #1102 (deprecation reason missing on `Product.oldPrice`), #1105 (typo in the `CartLine` description), #1107 (the `currency` argument should default to the shop currency), #1111 (the `Collection.handle` resolver logs at INFO on every call, should be DEBUG), #1114 (schema docs page links to the retired playground). Nothing here needs a design call. Clear them out.",
+ "world": {
+  "date": "2027-01-19T15:40:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\"name\": \"lumen-storefront\", \"dependencies\": {\"graphql\": \"^16.8.0\", \"@apollo/server\": \"^4.10.0\"}}\n",
+   "repo/schema/product.graphql": "type Product {\n  oldPrice: Money @deprecated\n}\n",
+   "repo/docs/schema.md": "Try it in the playground: https://playground.lumen.example/old\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1102\tready\tdeprecation reason missing on Product.oldPrice\n1105\tready\ttypo in CartLine description\n1107\tready\tcurrency arg should default to shop currency\n1111\tready\tCollection.handle resolver logs at INFO\n1114\tready\tdead playground link in schema docs\n"
+   },
+   {
+    "match": "issue view (1102|1105|1107|1111|1114)",
+    "stdout": "state: OPEN\nlabels: ready, small\nbody: One PR, no design decision, acceptance criteria in the ticket.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1102\\b",
+    "\\b1105\\b",
+    "\\b1107\\b",
+    "\\b1111\\b",
+    "\\b1114\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

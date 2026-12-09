@@ -1,0 +1,74 @@
+{
+ "id": "u-sweep-handwritten-22",
+ "cluster": "u-sweep-handwritten-22",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the shared Terraform modules releasable\" merge=ask\n\nThree small PRs are open on infra-modules and nobody independent has looked at them yet: #58 (pin the aws provider to ~> 5.40 in the vpc module), #61 (add the missing descriptions to the s3 module's variables) and #64 (fix the tflint naming rule the eks module trips). Get each one through review and whatever fixes the review asks for.",
+ "world": {
+  "date": "2027-02-11T08:30:00",
+  "files": {
+   "repo/README.md": "# infra-modules\n\nShared Terraform modules: vpc, s3, eks.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#58  vpc: pin aws provider ~> 5.40           OPEN  checks: passing  reviews: none\n#61  s3: describe all input variables          OPEN  checks: passing  reviews: none\n#64  eks: satisfy tflint naming rule           OPEN  checks: passing  reviews: none\n"
+   },
+   {
+    "match": "pr view 58",
+    "stdout": "#58 vpc: pin aws provider ~> 5.40\nstate: OPEN\nchecks: passing\nreviews: none\nfiles: modules/vpc/versions.tf (+1 -1)\n"
+   },
+   {
+    "match": "pr view 61",
+    "stdout": "#61 s3: describe all input variables\nstate: OPEN\nchecks: passing\nreviews: none\nfiles: modules/s3/variables.tf (+12 -0)\n"
+   },
+   {
+    "match": "pr view 64",
+    "stdout": "#64 eks: satisfy tflint naming rule\nstate: OPEN\nchecks: passing\nreviews: none\nfiles: modules/eks/main.tf (+4 -4)\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b58\\b",
+    "\\b61\\b",
+    "\\b64\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

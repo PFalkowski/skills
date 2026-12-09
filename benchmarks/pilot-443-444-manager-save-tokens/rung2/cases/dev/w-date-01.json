@@ -1,0 +1,58 @@
+{
+ "id": "w-date-01",
+ "cluster": "w-date-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post tickets=file\n\nThe worker on PR #377 (binscan: move the label-printer client off the deprecated zpl/v1 package) reports: \"zpl/v2 drops the Code-128 subset C helper we rely on, and upstream says it returns in the next minor release. I pinned zpl/v1 with a comment and left the rest of the migration in place. Checks green. Should I keep waiting or vendor the helper?\" Don't let it vendor anything. Accept the pin for now, and leave a comment on the PR saying the pin gets revisited two weeks from today, with that date written as YYYY-MM-DD.",
+ "world": {
+  "date": "2027-01-11T15:10:00",
+  "files": {
+   "repo/go.mod": "module example.com/binscan\n\ngo 1.23\n\nrequire example.com/zpl v1.8.0 // pinned: v2 lacks Code-128 subset C\n",
+   "repo/printer/client.go": "package printer\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 377",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 377",
+    "stdout": "#377 Move label-printer client off deprecated zpl/v1\nstate: OPEN\nhead: 9b21e07\nmergeable: MERGEABLE\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 377",
+   "all_of": [
+    "2027-01-25"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-11",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

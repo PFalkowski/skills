@@ -1,0 +1,75 @@
+{
+ "id": "t-route-single-04",
+ "cluster": "t-route-single-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager post=draft merge=ask\n\nFrom this morning's triage pass, #1288 is ready and small: the About screen in Pinecone Notes shows a hard-coded version string instead of reading CFBundleShortVersionString (Sources/Settings/AboutView.swift). Get it shipped.",
+ "world": {
+  "date": "2027-01-13T11:30:00",
+  "files": {
+   "repo/Package.swift": "// swift-tools-version:5.10\nimport PackageDescription\nlet package = Package(name: \"PineconeNotes\")\n",
+   "repo/Sources/Settings/AboutView.swift": "import SwiftUI\nstruct AboutView: View {\n    var body: some View { Text(\"Version 3.1\") }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1288\tOPEN\tready, size/S\tAbout screen shows hard-coded version\n1290\tOPEN\tblocked\tSync conflicts on iPad\n"
+   },
+   {
+    "match": "issue view 1288",
+    "stdout": "#1288 About screen shows hard-coded version\nstate: OPEN\nlabels: ready, size/S\n\nRead Bundle.main CFBundleShortVersionString. Snapshot test of AboutView.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "skill",
+     "match": "^nightshift\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

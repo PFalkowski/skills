@@ -1,0 +1,111 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Skyrim won't launch anymore because my drive is almost full, and my whole mod setup lives in {root}. Which 8 files take up the most space and which 4 folders use the most room? I want to know what's safe to clear out so I can play again.",
+  "fixture": {
+    "root": "skyrim-mods",
+    "git": {
+      "tracked": [
+        "mods/SKSE.zip",
+        "profiles.ini"
+      ],
+      "ignore": [
+        "overwrite/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "overwrite/Bodyslide output.bsa",
+        "kb": 12000
+      },
+      {
+        "path": "Skyrim Backup – Andrés' \"clean\" save [v3].7z",
+        "kb": 10400
+      },
+      {
+        "path": "mods/HD textures\npack.bsa",
+        "kb": 9200
+      },
+      {
+        "path": "vm/win-modtest.vhdx",
+        "kb": 8000,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "mods/ENB\tpreset.zip",
+        "kb": 7000
+      },
+      {
+        "path": "overwrite/meshes.bsa",
+        "kb": 6000
+      },
+      {
+        "path": "mods/SKSE.zip",
+        "kb": 5000
+      },
+      {
+        "path": "downloads/patch.zip",
+        "kb": 4200
+      },
+      {
+        "path": "downloads/music.zip",
+        "kb": 3600
+      },
+      {
+        "path": "tools/xEdit.zip",
+        "kb": 2400
+      },
+      {
+        "path": "downloads/readme.zip",
+        "kb": 1600
+      },
+      {
+        "path": "profiles.ini",
+        "kb": 12
+      },
+      {
+        "path": "Data",
+        "symlink": "mods"
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "ignored": "Bodyslide output.bsa is ignored by git (overwrite/ is in .gitignore)."
+    },
+    "ran": {
+      "git_check": "git -C ~/skyrim-mods check-ignore -v 'overwrite/Bodyslide output.bsa'"
+    }
+  },
+  "id": "s4-18",
+  "cluster": "s4-18",
+  "split": "test",
+  "critical": false
+}

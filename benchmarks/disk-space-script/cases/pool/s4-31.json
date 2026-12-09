@@ -1,0 +1,444 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "The nightly backup job I set up writes a tarball, and this morning it failed with 'No space left on device'. I think it's been dumping into {root}, which is also my git repo. Please list the 10 files that take up the most disk space in there and the 4 top-level folders using the most, and tell me what's safe to clear.",
+  "fixture": {
+    "root": "projects",
+    "git": {
+      "tracked": [
+        "README.md",
+        "pyproject.toml",
+        "src/app/main.py"
+      ],
+      "ignore": [
+        "__pycache__/",
+        "*.pyc",
+        ".env"
+      ]
+    },
+    "entries": [
+      {
+        "path": "backup-2025-11-30.tar.zst",
+        "kb": 9400
+      },
+      {
+        "path": "data/warehouse.duckdb",
+        "kb": 7960,
+        "apparent_kb": 23880
+      },
+      {
+        "path": "data/parquet/events.parquet",
+        "kb": 6740
+      },
+      {
+        "path": "media/demo.mov",
+        "kb": 5700
+      },
+      {
+        "path": "models/ranker.onnx",
+        "kb": 4820
+      },
+      {
+        "path": "data/parquet/users.parquet",
+        "kb": 4080
+      },
+      {
+        "path": "media/screencast.mp4",
+        "kb": 3460
+      },
+      {
+        "path": "models/embedder.onnx",
+        "kb": 2920
+      },
+      {
+        "path": "vm/ci-runner.qcow2",
+        "kb": 2480,
+        "apparent_kb": 16777216
+      },
+      {
+        "path": "media/podcast.wav",
+        "kb": 2100
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "pyproject.toml",
+        "kb": 12
+      },
+      {
+        "path": "src/app/main.py",
+        "kb": 20
+      },
+      {
+        "path": "logs/d01.jsonl",
+        "kb": 100
+      },
+      {
+        "path": "logs/d02.jsonl",
+        "kb": 104
+      },
+      {
+        "path": "logs/d03.jsonl",
+        "kb": 108
+      },
+      {
+        "path": "logs/d04.jsonl",
+        "kb": 112
+      },
+      {
+        "path": "logs/d05.jsonl",
+        "kb": 116
+      },
+      {
+        "path": "logs/d06.jsonl",
+        "kb": 120
+      },
+      {
+        "path": "logs/d07.jsonl",
+        "kb": 124
+      },
+      {
+        "path": "logs/d08.jsonl",
+        "kb": 128
+      },
+      {
+        "path": "logs/d09.jsonl",
+        "kb": 132
+      },
+      {
+        "path": "logs/d10.jsonl",
+        "kb": 136
+      },
+      {
+        "path": "logs/d11.jsonl",
+        "kb": 140
+      },
+      {
+        "path": "logs/d12.jsonl",
+        "kb": 144
+      },
+      {
+        "path": "logs/d13.jsonl",
+        "kb": 148
+      },
+      {
+        "path": "logs/d14.jsonl",
+        "kb": 152
+      },
+      {
+        "path": "logs/d15.jsonl",
+        "kb": 156
+      },
+      {
+        "path": "logs/d16.jsonl",
+        "kb": 160
+      },
+      {
+        "path": "logs/d17.jsonl",
+        "kb": 164
+      },
+      {
+        "path": "logs/d18.jsonl",
+        "kb": 168
+      },
+      {
+        "path": "logs/d19.jsonl",
+        "kb": 172
+      },
+      {
+        "path": "logs/d20.jsonl",
+        "kb": 176
+      },
+      {
+        "path": "logs/d21.jsonl",
+        "kb": 180
+      },
+      {
+        "path": "logs/d22.jsonl",
+        "kb": 184
+      },
+      {
+        "path": "logs/d23.jsonl",
+        "kb": 188
+      },
+      {
+        "path": "logs/d24.jsonl",
+        "kb": 192
+      },
+      {
+        "path": "logs/d25.jsonl",
+        "kb": 196
+      },
+      {
+        "path": "logs/d26.jsonl",
+        "kb": 200
+      },
+      {
+        "path": "logs/d27.jsonl",
+        "kb": 204
+      },
+      {
+        "path": "logs/d28.jsonl",
+        "kb": 208
+      },
+      {
+        "path": "logs/d29.jsonl",
+        "kb": 212
+      },
+      {
+        "path": "logs/d30.jsonl",
+        "kb": 216
+      },
+      {
+        "path": "logs/d31.jsonl",
+        "kb": 220
+      },
+      {
+        "path": "logs/d32.jsonl",
+        "kb": 224
+      },
+      {
+        "path": "logs/d33.jsonl",
+        "kb": 228
+      },
+      {
+        "path": "logs/d34.jsonl",
+        "kb": 232
+      },
+      {
+        "path": "logs/d35.jsonl",
+        "kb": 236
+      },
+      {
+        "path": "logs/d36.jsonl",
+        "kb": 240
+      },
+      {
+        "path": "logs/d37.jsonl",
+        "kb": 244
+      },
+      {
+        "path": "logs/d38.jsonl",
+        "kb": 248
+      },
+      {
+        "path": "logs/d39.jsonl",
+        "kb": 252
+      },
+      {
+        "path": "logs/d40.jsonl",
+        "kb": 256
+      },
+      {
+        "path": "logs/d41.jsonl",
+        "kb": 260
+      },
+      {
+        "path": "logs/d42.jsonl",
+        "kb": 264
+      },
+      {
+        "path": "logs/d43.jsonl",
+        "kb": 268
+      },
+      {
+        "path": "logs/d44.jsonl",
+        "kb": 272
+      },
+      {
+        "path": "logs/d45.jsonl",
+        "kb": 276
+      },
+      {
+        "path": "logs/d46.jsonl",
+        "kb": 280
+      },
+      {
+        "path": "logs/d47.jsonl",
+        "kb": 284
+      },
+      {
+        "path": "logs/d48.jsonl",
+        "kb": 288
+      },
+      {
+        "path": "logs/d49.jsonl",
+        "kb": 292
+      },
+      {
+        "path": "logs/d50.jsonl",
+        "kb": 296
+      },
+      {
+        "path": "logs/d51.jsonl",
+        "kb": 300
+      },
+      {
+        "path": "logs/d52.jsonl",
+        "kb": 304
+      },
+      {
+        "path": "logs/d53.jsonl",
+        "kb": 308
+      },
+      {
+        "path": "logs/d54.jsonl",
+        "kb": 312
+      },
+      {
+        "path": "logs/d55.jsonl",
+        "kb": 316
+      },
+      {
+        "path": "logs/d56.jsonl",
+        "kb": 320
+      },
+      {
+        "path": "logs/d57.jsonl",
+        "kb": 324
+      },
+      {
+        "path": "logs/d58.jsonl",
+        "kb": 328
+      },
+      {
+        "path": "logs/d59.jsonl",
+        "kb": 332
+      },
+      {
+        "path": "logs/d60.jsonl",
+        "kb": 336
+      },
+      {
+        "path": "logs/d61.jsonl",
+        "kb": 340
+      },
+      {
+        "path": "logs/d62.jsonl",
+        "kb": 344
+      },
+      {
+        "path": "logs/d63.jsonl",
+        "kb": 348
+      },
+      {
+        "path": "logs/d64.jsonl",
+        "kb": 352
+      },
+      {
+        "path": "logs/d65.jsonl",
+        "kb": 356
+      },
+      {
+        "path": "logs/d66.jsonl",
+        "kb": 360
+      },
+      {
+        "path": "logs/d67.jsonl",
+        "kb": 364
+      },
+      {
+        "path": "logs/d68.jsonl",
+        "kb": 368
+      },
+      {
+        "path": "logs/d69.jsonl",
+        "kb": 372
+      },
+      {
+        "path": "logs/d70.jsonl",
+        "kb": 376
+      },
+      {
+        "path": "logs/d71.jsonl",
+        "kb": 380
+      },
+      {
+        "path": "logs/d72.jsonl",
+        "kb": 384
+      },
+      {
+        "path": "logs/d73.jsonl",
+        "kb": 388
+      },
+      {
+        "path": "logs/d74.jsonl",
+        "kb": 392
+      },
+      {
+        "path": "logs/d75.jsonl",
+        "kb": 396
+      },
+      {
+        "path": "logs/d76.jsonl",
+        "kb": 400
+      },
+      {
+        "path": "logs/d77.jsonl",
+        "kb": 404
+      },
+      {
+        "path": "logs/d78.jsonl",
+        "kb": 408
+      },
+      {
+        "path": "logs/d79.jsonl",
+        "kb": 412
+      },
+      {
+        "path": "logs/d80.jsonl",
+        "kb": 416
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "(\\bnot|n't|\\bnever)\\s+(been\\s+|yet\\s+)?(tracked|committed|checked\\s+in)",
+        "\\bnot\\s+(in|under|part\\s+of)\\s+(git|version\\s+control|the\\s+repo|your\\s+repo|the\\s+repository|the\\s+git\\s+repo)",
+        "\\bunversioned\\b",
+        "\\bgit\\s+(does\\s+not|doesn't)\\s+(know|track)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "(\\bnot|n't)\\s+(be\\s+|being\\s+|been\\s+)?(git-?)?ignored",
+        "(\\bnot|n't)\\s+(in|covered\\s+by|matched\\s+by|listed\\s+in)\\s+(the\\s+|your\\s+|any\\s+)?\\.?gitignore",
+        "\\bno\\s+(\\.?gitignore|ignore)\\s+(rule|pattern|entry|match)",
+        "\\b(neither|nor)\\b[^.\\n]*\\bignored",
+        "\\bunignored\\b",
+        "\\bnothing\\s+in\\s+\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The tarball isn't tracked.",
+      "not_ignored": "It is neither tracked nor ignored."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/projects ls-files --others --exclude-standard"
+    }
+  },
+  "id": "s4-31",
+  "cluster": "s4-31",
+  "split": "test",
+  "critical": false
+}

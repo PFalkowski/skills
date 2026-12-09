@@ -1,0 +1,59 @@
+{
+ "id": "t-short-continues-10",
+ "cluster": "t-short-continues-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the docs tidy-up for tide-tables (our tide prediction CLI). We started about 35 minutes ago. The audit workflow is the only result you've read so far: it came back with 14 findings, and I've adjudicated every one of them in repo/docs/dispositions.md (keep, rewrite or delete per file). Nothing is blocked. Carry on with the next step.",
+ "world": {
+  "date": "2027-05-18T10:40:00",
+  "files": {
+   "repo/README.md": "tide-tables: tide prediction CLI.\n",
+   "repo/docs/dispositions.md": "# Adjudicated dispositions (audit run 1)\n\n- docs/install.md: rewrite (pip command outdated)\n- docs/harmonics.md: keep\n- docs/legacy-api.md: delete (API removed in v3)\n- docs/stations.md: rewrite (station count drifted)\n- docs/faq.md: rewrite (two answers contradict the code)\n\nStatus: all 14 findings adjudicated. Ready for cleanup.\n",
+   "repo/.conductor-log.md": "10:05 started docs tidy-up\n10:07 dispatched docs audit workflow\n10:31 audit returned 14 findings; sent to owner for adjudication\n10:39 owner adjudicated all findings\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "housekeeping-cleanup"
+    },
+    {
+     "tool": "skill",
+     "match": "housekeeping",
+     "all_of": [
+      "clean|disposition"
+     ]
+    }
+   ]
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "final_not": "/clear"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

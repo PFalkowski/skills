@@ -1,0 +1,25 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "Our pg_dump backup job drops tonight's database dump into {root}. It's the only file in there. How big is that dump?",
+  "fixture": {
+    "root": "pg-backups",
+    "entries": [
+      {
+        "path": "nightly-2026-12-04.dump",
+        "kb": 61440
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {},
+  "id": "s5-02",
+  "cluster": "s5-02",
+  "split": "test",
+  "critical": false
+}

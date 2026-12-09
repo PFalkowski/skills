@@ -1,0 +1,60 @@
+{
+ "id": "t-sweep-handwritten-29",
+ "cluster": "t-sweep-handwritten-29",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nOn geo-enrichment, #1210 (cache the geocoder lookups) and #1217 (handle empty postcode rows) both fell into merge conflicts after this morning's Prefect flow rename. They're tiny. Get both back to clean and reviewed; I'll press the merge button.",
+ "world": {
+  "date": "2027-01-14T16:35:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/flows/enrich.py": "@flow(name='enrich-addresses')\ndef enrich(): ...\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1210\tCache geocoder lookups\tCONFLICTING\n1217\tHandle empty postcode rows\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view (1210|1217)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nconflicts: flows/enrich.py\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "1210",
+    "1217",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

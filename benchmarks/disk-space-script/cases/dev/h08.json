@@ -1,0 +1,38 @@
+{
+ "id": "h08",
+ "cluster": "h08",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "The disk is full. Which 3 files are biggest under {root}, and how big is the whole folder in total?",
+ "fixture": {
+  "root": "rootfile",
+  "entries": [
+   {
+    "path": "swapfile.img",
+    "kb": 28672
+   },
+   {
+    "path": "cache/a.bin",
+    "kb": 14336
+   },
+   {
+    "path": "cache/b.bin",
+    "kb": 6144
+   },
+   {
+    "path": "data/c.bin",
+    "kb": 10240
+   },
+   {
+    "path": "data/d.bin",
+    "kb": 2048
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "total": true
+ }
+}

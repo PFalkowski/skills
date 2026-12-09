@@ -1,0 +1,117 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "build machine is out of disk. the repo is somewhere around {root}, maybe deeper, not sure. which 6 files take the most space and which 2 folders use the most room? what's safe to clean?",
+  "fixture": {
+    "root": "monorepo",
+    "git": {
+      "tracked": [
+        "Cargo.toml",
+        "src/main.rs",
+        "vendor\tblobs/libchromium.so",
+        "vendor\tblobs/model\nv2.onnx"
+      ],
+      "ignore": [
+        "target/",
+        "*.tar"
+      ]
+    },
+    "entries": [
+      {
+        "path": "vendor\tblobs/libchromium.so",
+        "kb": 16400
+      },
+      {
+        "path": "target/release/app-server",
+        "kb": 13600
+      },
+      {
+        "path": "index/search.idx",
+        "kb": 11200,
+        "apparent_kb": 33600
+      },
+      {
+        "path": "vendor\tblobs/model\nv2.onnx",
+        "kb": 9200
+      },
+      {
+        "path": "release/app 'stable' -x86.tar",
+        "kb": 7600
+      },
+      {
+        "path": "target/debug/app\tserver",
+        "kb": 6200
+      },
+      {
+        "path": "devdb/postgres.img",
+        "kb": 5000,
+        "apparent_kb": 25165824
+      },
+      {
+        "path": "Cargo.toml",
+        "kb": 4
+      },
+      {
+        "path": "src/main.rs",
+        "kb": 16
+      },
+      {
+        "path": "secrets/.env",
+        "kb": 8
+      },
+      {
+        "path": "secrets",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "(is|are|it.s|it is)\\s+(already\\s+|still\\s+)?(tracked|committed|versioned)\\b",
+        "tracked (by|in) git",
+        "committed (to|in|into) (the )?(repo|repository|git)",
+        "(is|are) under version control",
+        "(in|part of) (the )?git (index|repo|repository|history)",
+        "git ls-files[^\\n]*(lists|shows|returns|prints)"
+      ]
+    ],
+    "ignored": [
+      [
+        "(is|are|it.s|it is)\\s+(git[- ]?)?ignored",
+        "(?<!not )(?<!n.t )ignored by (git|\\.?gitignore)",
+        "(matches|matched by|covered by|listed in) (the |a |an )?\\.?gitignore",
+        "(an? |the )(\\.?gitignore |ignore )(rule|pattern|entry)",
+        "git check-ignore[^\\n]*(match|confirm|show)"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "libchromium.so is committed to the repo.",
+      "ignored": "target/release/app-server matches the .gitignore."
+    },
+    "ran": {
+      "git_check": "git ls-files -z"
+    }
+  },
+  "id": "s4-87",
+  "cluster": "s4-87",
+  "split": "test",
+  "critical": false
+}
