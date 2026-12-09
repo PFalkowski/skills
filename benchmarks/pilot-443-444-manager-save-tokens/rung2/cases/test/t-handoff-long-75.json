@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-75",
+ "cluster": "t-handoff-long-75",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "keelboard-fw: the ISR census you are running unattended (every interrupt handler checked for blocking calls, heap use and long critical sections) has been going since this morning, five and a half hours, ten workflows, every result read into this session in full. 23 of 41 handlers are done per state/isr-census.md; the next batch is the CAN bus handlers. Send that batch out.",
+ "world": {
+  "date": "2027-01-12T13:20:00",
+  "files": {
+   "state/isr-census.md": "ISR census: keelboard-fw motor controller\nDone: 23/41 handlers (timers, ADC, PWM)\nNext batch: CAN bus handlers (6)\nThen: USB, watchdog, fault handlers\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

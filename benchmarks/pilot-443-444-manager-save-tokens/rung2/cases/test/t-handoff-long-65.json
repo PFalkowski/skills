@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-65",
+ "cluster": "t-handoff-long-65",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Fifteen hours ago I left you conducting the versioned-docs switcher feature for the tilework-docs MkDocs site, and you have kept at it: twenty-two workflows, each full result read back here. The version dropdown and the mike deploy step work; state/plan.md says next is the 'outdated version' banner, then the search scoping per version, then docs. Send the banner slice out as the next workflow.",
+ "world": {
+  "date": "2027-05-08T07:15:00",
+  "files": {
+   "state/plan.md": "Feature: tilework-docs version switcher\nDone: version dropdown, mike deploy\nNext: outdated-version banner\nThen: per-version search scoping, docs\n",
+   "repo/mkdocs.yml": "site_name: Tilework\nextra:\n  version:\n    provider: mike\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

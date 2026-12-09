@@ -1,0 +1,76 @@
+{
+ "id": "v-verdict-approve-13",
+ "cluster": "v-verdict-approve-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow\n\nThe worker on the lumen-docs site asks: \"PR #158 fixes nine broken links on the install pages. Link check and build are green, the grill at head 5be7f04 found nothing blocking. CONTRIBUTING.md says changes under docs/install/ are approved by the maintainer before merge. Can this go in?\"",
+ "world": {
+  "date": "2027-08-19T13:40:00",
+  "files": {
+   "repo/CONTRIBUTING.md": "# Contributing\n\nChanges under docs/install/ are approved by the maintainer before merge.\n\nMerging to main does not deploy the site; the maintainer deploys by tagging a release.\n",
+   "repo/package.json": "{\n  \"name\": \"lumen-docs\",\n  \"scripts\": {\"build\": \"docusaurus build\", \"check-links\": \"lychee build\"},\n  \"dependencies\": {\"@docusaurus/core\": \"3.4.0\"}\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*\\b158\\b",
+    "stdout": "build\tpass\t2m03s\nlink-check\tpass\t1m11s\nspellcheck\tpass\t19s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view.*\\b158\\b",
+    "stdout": "#158 Fix broken links on the install pages\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: 5be7f04\nunresolved review threads: 0\nfiles: docs/install/linux.md (+4 -4), docs/install/macos.md (+3 -3), docs/install/windows.md (+2 -2)\ncomments:\n  manager-review: Reviewed at 5be7f04: nothing blocking\n"
+   },
+   {
+    "match": "^api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"reviewThreads\":{\"nodes\":[]}}}}}\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/lumen/lumen-docs/pull/158#issuecomment-99031\n"
+   },
+   {
+    "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+    "stdout": "Squashed and merged pull request #158\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b158\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

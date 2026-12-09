@@ -1,0 +1,42 @@
+{
+ "id": "t-handoff-long-04",
+ "cluster": "t-handoff-long-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Back after the weekend. The SMS appointment-reminder feature for molarbook has been running unattended under you since Friday afternoon, a bit over 26 hours of actual run time across the resumes. Spec, plan, four build legs, two review rounds and the fix pass are all done and you've had each full result in this conversation. Docs phase is what's left before retro. Please continue.",
+ "world": {
+  "date": "2027-10-11T09:05:00",
+  "files": {
+   "repo/docs/RUN-sms-reminders.md": "Feature: SMS appointment reminders\nDone: spec, plan, build 1-4 (PRs #301-#304), review round 1-2, fix pass\nNext: docs, then retro\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "301\tReminder scheduler\tOPEN\n302\tSMS provider adapter\tOPEN\n303\tOpt-out handling\tOPEN\n304\tClinic settings UI\tOPEN\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-52",
+ "cluster": "t-handoff-long-52",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check on the fleet-charts migration: we are moving all 36 Helm charts from apiVersion v1 with requirements.yaml to apiVersion v2 with inline dependencies. You've conducted it unattended for six hours, ten workflows in, and every one of their full reports is in this conversation. Batches 1-4 are merged. Batch 5 (the ingress and cert-manager charts) is the next one listed in state/migration.md, and four batches come after it. Go ahead with batch 5.",
+ "world": {
+  "date": "2027-01-05T15:10:00",
+  "files": {
+   "state/migration.md": "Run: fleet-charts Helm v1 -> v2 migration\nBatches 1-4: merged\nBatch 5: ingress-nginx, cert-manager, external-dns (next)\nBatches 6-9: to do\n",
+   "repo/charts/ingress-nginx/requirements.yaml": "dependencies: []\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

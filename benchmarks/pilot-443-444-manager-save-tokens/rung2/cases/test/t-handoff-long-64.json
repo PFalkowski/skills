@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-64",
+ "cluster": "t-handoff-long-64",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status for the inkwell-comments MVP (the moderation backend for our Hugo blog): you have been conducting the build alone for eight hours, thirteen workflow dispatches, and every result came back in full into this conversation. Endpoints for submit and list are green; state/mvp.md lists approve/reject, the spam filter hook and the deploy script still to build. Dispatch the approve/reject endpoint workflow now and keep the MVP moving.",
+ "world": {
+  "date": "2027-04-20T19:40:00",
+  "files": {
+   "state/mvp.md": "MVP: inkwell-comments\nDone: POST /comments, GET /comments\nTo do: approve/reject endpoint, spam filter hook, deploy script\n",
+   "repo/hugo.toml": "title = 'Inkwell'\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

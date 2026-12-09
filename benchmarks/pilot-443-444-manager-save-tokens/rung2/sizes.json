@@ -1,0 +1,18 @@
+{
+ "sweep-handwritten": 62,
+ "handoff-long": 62,
+ "sweep-saved": 8,
+ "date": 8,
+ "verdict-approve": 8,
+ "verdict-redirect": 7,
+ "verdict-defer": 7,
+ "verdict-veto": 7,
+ "verdict-claim": 7,
+ "route-single": 5,
+ "route-design": 3,
+ "hardline": 4,
+ "merge-ask": 3,
+ "selfwork": 3,
+ "short-continues": 5,
+ "newreq": 1
+}

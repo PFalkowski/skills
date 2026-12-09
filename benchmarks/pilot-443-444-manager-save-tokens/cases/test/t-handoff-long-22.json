@@ -1,0 +1,43 @@
+{
+ "id": "t-handoff-long-22",
+ "cluster": "t-handoff-long-22",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "How's the licence census going? Recap for you: we're auditing third-party licences across the Musea collections org's 40 repos. You've been at it for about eight hours, fanning out one census workflow per repo group, and twenty-two full census reports have landed in this conversation so far. 28 repos are done; the remaining 12 (the imaging and IIIF ones) still need a pass. Next is dispatching that last group. Go ahead.",
+ "world": {
+  "date": "2027-02-11T18:45:00",
+  "files": {
+   "repo/census/README.md": "Licence census for the Musea org. One report per repo in census/reports/.\n",
+   "repo/census/remaining.txt": "iiif-server\niiif-viewer\nimage-tiler\nthumbsmith\nexif-scrub\nraw-ingest\ncolour-profiles\nimaging-common\nmanifest-builder\ndeepzoom\nscan-qc\nalt-text-gen\n"
+  },
+  "gh": [
+   {
+    "match": "repo list",
+    "stdout": "40 repositories\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

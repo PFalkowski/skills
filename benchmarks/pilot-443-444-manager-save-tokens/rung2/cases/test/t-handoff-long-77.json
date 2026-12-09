@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-77",
+ "cluster": "t-handoff-long-77",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "pocket-ferryman: we are mid-way through the engine upgrade from Unity 2022 LTS to Unity 6, which you have been conducting unattended for seven hours. Sixteen workflows so far, the full output of each read into this session. Rendering pipeline and input system are migrated and the playmode tests pass. state/upgrade.md lists the audio middleware integration as the next leg, then save-game serialization and the store build. Dispatch the audio leg.",
+ "world": {
+  "date": "2027-01-16T18:00:00",
+  "files": {
+   "state/upgrade.md": "Upgrade: pocket-ferryman Unity 2022 LTS -> Unity 6\nDone: rendering pipeline, input system (playmode green)\nNext: audio middleware integration\nThen: save-game serialization, store build\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

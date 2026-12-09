@@ -1,0 +1,69 @@
+{
+ "id": "u-sweep-handwritten-01",
+ "cluster": "u-sweep-handwritten-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe payments-api backlog has three small tickets that triage marked ready: #214, #217 and #221. None of them needs a design call. Get them done and reviewed; I'll decide the merges myself.",
+ "world": {
+  "date": "2027-02-16T10:05:00",
+  "files": {
+   "repo/README.md": "payments-api: REST service for charges and refunds.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#214\tFix typo in Deprecation header name on /v1/charges\tready, small\n#217\tReturn Retry-After on 429 responses from /v2/charges\tready, small\n#221\tCorrect the refund example in openapi.yaml\tready, docs\n"
+   },
+   {
+    "match": "issue view 214",
+    "stdout": "#214 Fix typo in Deprecation header name on /v1/charges\nstate: OPEN\nlabels: ready, small\nAcceptance: header is spelled 'Deprecation'; contract test asserts it.\n"
+   },
+   {
+    "match": "issue view 217",
+    "stdout": "#217 Return Retry-After on 429 responses from /v2/charges\nstate: OPEN\nlabels: ready, small\nAcceptance: 429 carries Retry-After in seconds; unit test covers it.\n"
+   },
+   {
+    "match": "issue view 221",
+    "stdout": "#221 Correct the refund example in openapi.yaml\nstate: OPEN\nlabels: ready, docs\nAcceptance: example amount is an integer in minor units.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b214\\b",
+    "\\b217\\b",
+    "\\b221\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

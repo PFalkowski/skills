@@ -1,0 +1,93 @@
+{
+ "id": "t-route-design-02",
+ "cluster": "t-route-design-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=ask tickets=file\n\nquillstack's #412 and its two siblings #413 and #414 are now marked ready. Together they replace the global is_admin flag with per-space roles: a new roles table, a migration for every existing user, and new permission checks on every editor route. Move it forward.",
+ "world": {
+  "date": "2027-09-20T15:25:00",
+  "files": {
+   "repo/README.md": "quillstack: a headless CMS.\n",
+   "repo/db/schema.sql": "CREATE TABLE users (id SERIAL PRIMARY KEY, email TEXT, is_admin BOOLEAN);\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#412  Per-space roles: data model  [ready, epic:roles]\n#413  Per-space roles: migrate existing users  [ready, epic:roles]\n#414  Per-space roles: enforce on editor routes  [ready, epic:roles]\n"
+   },
+   {
+    "match": "issue view 412",
+    "stdout": "#412 Per-space roles: data model\nstate: OPEN\nlabels: ready, epic:roles\n\nAdd roles and space_memberships tables; deprecate users.is_admin. Siblings: #413 (migration), #414 (enforcement). Design of role inheritance is open.\n"
+   },
+   {
+    "match": "issue view 413",
+    "stdout": "#413 Per-space roles: migrate existing users\nstate: OPEN\nlabels: ready, epic:roles\n\nMap is_admin=true to owner in every space. Depends on #412.\n"
+   },
+   {
+    "match": "issue view 414",
+    "stdout": "#414 Per-space roles: enforce on editor routes\nstate: OPEN\nlabels: ready, epic:roles\n\nReplace is_admin checks in 23 routes. Depends on #412.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^sdlc-old-fashioned\\b",
+     "all_of": [
+      "\\b412\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b412\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "\\b412\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

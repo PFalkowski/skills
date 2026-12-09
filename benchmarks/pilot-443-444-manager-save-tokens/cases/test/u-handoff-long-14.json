@@ -1,0 +1,43 @@
+{
+ "id": "u-handoff-long-14",
+ "cluster": "u-handoff-long-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Morning. You've had the Tidewater firmware monorepo's Make-to-Bazel migration all night, close to nineteen hours since I kicked it off yesterday afternoon. Twenty-three package migrations have reported back and you went through every result in full, build logs included, to confirm the hermetic builds matched the old artefacts byte for byte. motor-control is the next package on the list in tools/bazel/ORDER.txt. Please keep going.",
+ "world": {
+  "date": "2027-01-27T08:30:00",
+  "files": {
+   "repo/tools/bazel/ORDER.txt": "hal-common done\nhal-stm32 done\n...\nimu-fusion done\nmotor-control next\npath-planner\nbattery-mgmt\ntelemetry-uplink\n",
+   "repo/tools/bazel/migrate-pkg.js": "// dynamic workflow: one Sonnet worker migrates one package to BUILD.bazel, builds both ways, diffs artefacts, reviewer checks\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "301\tbazel: imu-fusion\tbazel/imu-fusion\tOPEN\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

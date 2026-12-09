@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-67",
+ "cluster": "t-handoff-long-67",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're running the accessibility census of the civic-guides Eleventy site as the conductor of an unattended run. Ten hours so far and sixteen workflows, every full audit result pulled into this context. state/a11y-census.md shows the benefits and housing sections done; transport, tax and the shared templates are left. Fire off the transport section audit next as a workflow, please.",
+ "world": {
+  "date": "2027-06-14T22:25:00",
+  "files": {
+   "state/a11y-census.md": "Census: civic-guides accessibility\nDone: benefits (41 findings), housing (37 findings)\nLeft: transport, tax, shared templates\n",
+   "repo/.eleventy.js": "module.exports = function(){};\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

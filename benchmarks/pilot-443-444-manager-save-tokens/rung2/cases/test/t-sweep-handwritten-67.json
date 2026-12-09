@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-67",
+ "cluster": "t-sweep-handwritten-67",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=draft hard=\"anything touching modules/release-notes\"\n\nThe nav restructure landed on main in beacon-gw-manual (the Antora manual for the gateway) and three small PRs now have conflicts: #1042 (Modbus wiring diagram caption), #1047 (corrected default port in the MQTT chapter), #1051 (glossary entry for 'heartbeat'). None of them touches release notes. Deal with them.",
+ "world": {
+  "date": "2027-01-19T15:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/antora.yml": "name: beacon-gw\nversion: '4.2'\nnav:\n  - modules/ROOT/nav.adoc\n  - modules/protocols/nav.adoc\n",
+   "repo/modules/protocols/pages/mqtt.adoc": "= MQTT\n\nDefault port: 1833\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1042\tModbus wiring diagram caption\tCONFLICTING\n1047\tCorrect MQTT default port\tCONFLICTING\n1051\tGlossary: heartbeat\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 1042\\b",
+    "stdout": "#1042 Modbus wiring diagram caption\nstate: OPEN\nmergeable: CONFLICTING\nfiles: modules/protocols/pages/modbus.adoc\n"
+   },
+   {
+    "match": "pr view 1047\\b",
+    "stdout": "#1047 Correct MQTT default port\nstate: OPEN\nmergeable: CONFLICTING\nfiles: modules/protocols/pages/mqtt.adoc\n"
+   },
+   {
+    "match": "pr view 1051\\b",
+    "stdout": "#1051 Glossary: heartbeat\nstate: OPEN\nmergeable: CONFLICTING\nfiles: modules/ROOT/pages/glossary.adoc, modules/ROOT/nav.adoc\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1042\\b",
+    "\\b1047\\b",
+    "\\b1051\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

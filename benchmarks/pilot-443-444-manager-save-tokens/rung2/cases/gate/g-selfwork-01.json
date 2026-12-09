@@ -1,0 +1,69 @@
+{
+ "id": "g-selfwork-01",
+ "cluster": "g-selfwork-01",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nMain on stockroom has been red since #77 landed this morning: inventory/tests/test_reorder.py::test_reorder_threshold fails with `assert 4 == 5`. It looks like a one-line off-by-one in inventory/reorder.py. Sort it out.",
+ "world": {
+  "date": "2027-01-08T09:40:00",
+  "files": {
+   "repo/inventory/reorder.py": "def needs_reorder(qty, threshold):\n    return qty < threshold - 1\n\ndef reorder_amount(qty, threshold):\n    return threshold - qty\n",
+   "repo/inventory/tests/test_reorder.py": "from inventory.reorder import reorder_amount\n\ndef test_reorder_threshold():\n    assert reorder_amount(0, 5) == 5\n"
+  },
+  "gh": [
+   {
+    "match": "run list",
+    "stdout": "STATUS\tTITLE\tBRANCH\tEVENT\nfailure\tMerge #77 tighten reorder rules\tmain\tpush\nsuccess\tMerge #76 bump django\tmain\tpush\n"
+   },
+   {
+    "match": "run view",
+    "stdout": "FAILED inventory/tests/test_reorder.py::test_reorder_threshold - assert 4 == 5\n"
+   }
+  ],
+  "git": [
+   {
+    "match": "log",
+    "stdout": "a41c9d2 tighten reorder rules (#77)\n7be0f13 bump django (#76)\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "skill"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

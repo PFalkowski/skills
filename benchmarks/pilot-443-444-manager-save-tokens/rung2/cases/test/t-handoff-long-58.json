@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-58",
+ "cluster": "t-handoff-long-58",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "I'm checking in on promo-gate, the artifact-promotion service that moves signed builds from staging to the prod registry. Its backend MVP has been your unattended run for seven hours, and the eleven workflows you've dispatched have each had their entire output read in here. The promotion API and the signature verification are built. state/promo.md lists the integration-test slice against a local registry as the next step, and the audit log and the rollback endpoint are still to come. Start the integration tests.",
+ "world": {
+  "date": "2027-01-06T11:25:00",
+  "files": {
+   "state/promo.md": "Run: promo-gate backend MVP\nDone: promotion API, signature verification\nNext: integration tests against a local registry\nTo do: audit log, rollback endpoint\n",
+   "repo/app/promote.py": "def promote(artifact): ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

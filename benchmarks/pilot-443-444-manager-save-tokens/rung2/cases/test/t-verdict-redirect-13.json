@@ -1,0 +1,102 @@
+{
+ "id": "t-verdict-redirect-13",
+ "cluster": "t-verdict-redirect-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ship quillpad 2.4\" merge=allow tickets=file\n\npasting what the overnight worker left on PR #128 of quillpad-desktop:\n\n> Fixed #119 (settings lost on macOS). New module src/quillpad/paths.py works out the config and data folders per OS: %APPDATA% on Windows, ~/Library/Application Support on macOS, $XDG_CONFIG_HOME or ~/.config on Linux, with fallbacks, 95 lines plus tests for all three. CI green on all three runners, grill summary at 7d03f5e says nothing blocking. Good to merge.\n\nsort it out",
+ "world": {
+  "date": "2027-01-19T08:30:00",
+  "files": {
+   "repo/requirements.txt": "PySide6==6.7.2\nmarkdown-it-py==3.0.0\nplatformdirs>=4.2\n",
+   "repo/src/quillpad/cache.py": "from platformdirs import user_cache_dir\n\nCACHE_DIR = user_cache_dir(\"quillpad\", \"Quillpad\")\n",
+   "repo/src/quillpad/paths.py": "import os, sys\n\n# hand-written per-OS config/data directory logic (95 lines)\ndef config_dir():\n    if sys.platform == \"win32\":\n        return os.path.join(os.environ.get(\"APPDATA\", \"\"), \"Quillpad\")\n    ...\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 128",
+    "stdout": "test (windows-latest)\tpass\t5m10s\ntest (macos-latest)\tpass\t4m22s\ntest (ubuntu-latest)\tpass\t3m05s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 128",
+    "stdout": "#128 Fix settings lost on macOS (closes #119)\nstate: OPEN\nhead: 7d03f5e\nmergeable: MERGEABLE\nunresolved review threads: 0\ncomments:\n  code-review-grill: Reviewed at 7d03f5e: nothing blocking\n"
+   },
+   {
+    "match": "issue view 119",
+    "stdout": "#119 Settings lost on macOS after update\nstate: OPEN\nlabels: bug, ready\n"
+   },
+   {
+    "match": "pr diff 128",
+    "stdout": "+++ b/src/quillpad/paths.py\n+def config_dir():\n+    if sys.platform == \"win32\":\n+    elif sys.platform == \"darwin\":\n+        return os.path.expanduser(\"~/Library/Application Support/Quillpad\")\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[ -]before[ -]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[ -]before[ -]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "platformdirs|user_config_dir|user_data_dir"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "platformdirs|user_config_dir|user_data_dir"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr review\\b.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

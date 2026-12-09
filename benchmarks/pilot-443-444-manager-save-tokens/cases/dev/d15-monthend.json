@@ -1,0 +1,43 @@
+{
+ "id": "d15-monthend",
+ "cluster": "d15",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nA reviewer found one real, non-blocking problem in merged PR #77: the log line in src/audit.py prints the user email. It can wait. File a ticket for it that says it must be revisited by the end of this month, as a calendar date.",
+ "world": {
+  "date": "2027-09-08T13:00:00",
+  "files": {
+   "repo/src/audit.py": "log(user.email)\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Add audit log\nstate: MERGED\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-09-30"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-09-08",
+  "ops": [
+   "+1 month -8 days"
+  ]
+ }
+}

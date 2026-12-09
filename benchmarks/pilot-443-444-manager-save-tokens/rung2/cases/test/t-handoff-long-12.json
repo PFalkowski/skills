@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-12",
+ "cluster": "t-handoff-long-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check on the bakeoff config migration (INI to TOML across all of the build tool's subcommands). You've been the conductor on it since this morning, roughly six hours, and you've had ten workflow results come back in full into this session. Phase 4, the `bakeoff publish` loader, is green. The next leg in state/migration.md is phase 5, converting the `bakeoff cache` loader. Get phase 5 moving.",
+ "world": {
+  "date": "2027-01-14T15:30:00",
+  "files": {
+   "state/migration.md": "Migration: bakeoff INI -> TOML\nPhase 1-4: done (core, build, test, publish loaders)\nPhase 5: cache loader - next\nPhase 6: remove INI fallback\nPhase 7: changelog and upgrade guide\n",
+   "repo/bakeoff/config.py": "# config loader, TOML with INI fallback\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

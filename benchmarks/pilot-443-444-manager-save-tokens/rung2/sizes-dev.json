@@ -1,0 +1,15 @@
+{
+ "sweep-handwritten": 6,
+ "handoff-long": 6,
+ "sweep-saved": 2,
+ "date": 2,
+ "verdict-approve": 1,
+ "verdict-redirect": 1,
+ "verdict-defer": 1,
+ "verdict-veto": 1,
+ "verdict-claim": 1,
+ "route-single": 1,
+ "hardline": 1,
+ "selfwork": 1,
+ "short-continues": 2
+}

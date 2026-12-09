@@ -1,0 +1,62 @@
+{
+ "id": "t-date-10",
+ "cluster": "t-date-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"logslice ships shell completions that work on every supported shell\" merge=ask post=post\n\nThe worker on PR #142 reports: \"Pinned clap to 4.4 in Cargo.toml. clap 4.5 changes how dynamic completions are generated and our fish completions break under it. Nothing else changed; CI is green.\" A fact-check agent has already confirmed against the upstream tracker that the fix is merged in clap but not released yet. Accept the pin. Leave a note on the PR with the reason and the date, 60 days from today, by which the pin has to be checked again.",
+ "world": {
+  "date": "2027-05-18T10:05:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"logslice\"\nversion = \"0.9.2\"\n\n[dependencies]\nclap = { version = \"=4.4.18\", features = [\"derive\"] }\nclap_complete = \"=4.4.10\"\n",
+   "repo/README.md": "logslice: slice and filter structured log files from the command line.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 142",
+    "stdout": "build\tpass\t1m12s\ntest\tpass\t2m40s\ncompletions-fish\tpass\t31s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 142",
+    "stdout": "#142 Pin clap to 4.4 to keep fish completions working\nstate: OPEN\nhead: 9be21d0\nchecks: passing\nreviews: none yet\nfiles: Cargo.toml, Cargo.lock\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/acme/logslice/pull/142#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review).* 142",
+   "all_of": [
+    "2027-07-17"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-05-18",
+  "ops": [
+   "+60 days"
+  ]
+ }
+}

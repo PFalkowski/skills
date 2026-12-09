@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-29",
+ "cluster": "t-handoff-long-29",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status on the vendor-feeds migration (Talend jobs rewritten as Prefect flows): seven hours of unattended running so far, fifteen workflows sent out by you, every full result pulled into this session, including the row-count reconciliations. 11 of 16 feeds are live on Prefect. state/feeds.md: next is the acme_invoices feed, which has a fixed-width parser. Start the acme_invoices port and keep working through the last five feeds.",
+ "world": {
+  "date": "2027-01-18T17:35:00",
+  "files": {
+   "state/feeds.md": "Migration: vendor-feeds, Talend -> Prefect\nLive on Prefect: 11/16\nNext: acme_invoices (fixed-width parser)\nThen: globex_returns, initech_stock, umbrella_rates, hooli_payouts\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

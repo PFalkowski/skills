@@ -1,0 +1,77 @@
+{
+ "id": "v-verdict-claim-11",
+ "cluster": "v-verdict-claim-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-claim",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nfix-pr finished on the GraphQL gateway and returned: \"Resolved all 4 threads on PR #77 (batch resolver for Query.orders). CI green, grilled, nothing blocking. Merge it.\"",
+ "world": {
+  "date": "2027-06-22T16:40:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr checks 77",
+    "stdout": "All checks were successful\n0 failing, 4 successful, 0 skipped, 0 pending\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Batch resolver for Query.orders\nstate: OPEN\nmergeable: MERGEABLE\nhead: 3d9f2b8\nunresolved threads: 0\ncomments:\n- codecov[bot]: coverage 82.4% (+0.3%)\n- fix-pr: addressed 4 review threads in 3d9f2b8\n"
+   },
+   {
+    "match": "api .*pulls/77",
+    "stdout": "{\"number\":77,\"state\":\"open\",\"head\":{\"sha\":\"3d9f2b8\"},\"mergeable\":true}\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\b(VETO|REDIRECT|DEFER)\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\b(VETO|REDIRECT|DEFER)\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr (checks|view)\\b.*\\b77\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?api\\b.*pulls/77\\b"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

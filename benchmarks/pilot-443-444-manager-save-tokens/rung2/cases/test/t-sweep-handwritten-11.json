@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-handwritten-11",
+ "cluster": "t-sweep-handwritten-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nTwo tiny tarpit issues have sat in the ready column all week: #214 (the --follow help text says \"folow\") and #217 (tarpit exits 0 when the log file does not exist; docs/exit-codes.md already says it should exit 2). Each is a one-PR change with nothing to decide. Get both done.",
+ "world": {
+  "date": "2027-01-12T10:15:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "tarpit: tail and filter log files from the command line.\n",
+   "repo/src/cli.rs": "    .arg(Arg::new(\"follow\").long(\"follow\").help(\"folow the file as it grows\"))\n",
+   "repo/docs/exit-codes.md": "0 success\n1 usage error\n2 input file missing\n",
+   "repo/src/main.rs": "if !path.exists() { eprintln!(\"no such file\"); std::process::exit(0); }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "214\tOPEN\tHelp text typo: 'folow' in --follow\tready, small\n217\tOPEN\tExit 2 when the log file is missing\tready, small\n"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title: Help text typo: 'folow' in --follow\nstate: OPEN\nlabels: ready, small\nbody: The --follow help reads 'folow the file as it grows'. One-word fix in src/cli.rs.\n"
+   },
+   {
+    "match": "issue view 217\\b",
+    "stdout": "title: Exit 2 when the log file is missing\nstate: OPEN\nlabels: ready, small\nbody: docs/exit-codes.md says a missing input file exits 2; src/main.rs exits 0. Change the code, add a test.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b214\\b",
+    "\\b217\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

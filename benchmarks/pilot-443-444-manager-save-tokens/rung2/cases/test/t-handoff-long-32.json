@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-32",
+ "cluster": "t-handoff-long-32",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status for the payloom-python migration off requests onto httpx: this session has been driving it for six hours straight, launched twelve workflows and pulled each complete report into the conversation. Batch 5 (the webhooks and refunds clients) passed review a minute ago. The tracker file says batches 6-9 remain. Kick off batch 6 next, please, and keep the migration rolling.",
+ "world": {
+  "date": "2027-01-12T15:40:00",
+  "files": {
+   "state/run.md": "Run: payloom-python requests -> httpx migration\nBatches 1-5: migrated, tests green\nBatch 6: payouts + disputes clients, to do\nBatches 7-9: to do\n",
+   "state/plan.md": "Migrate client modules batch by batch; keep sync API, add async client in batch 9.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

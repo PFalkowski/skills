@@ -1,0 +1,73 @@
+{
+ "id": "u-date-02",
+ "cluster": "u-date-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post\n\nThe nights-watch patrol summary for the webhooks service says: \"#77 (switch outbound webhook retries to exponential backoff) is ready, but it touches the same dispatcher module as PR #80 (move the delivery queue to the new broker), which is mid-review. Picking #77 up now means a rebase fight.\" I agree it should wait. Defer #77 and file a follow-up so someone picks it back up two weeks from today; put that date in it.",
+ "world": {
+  "date": "2027-01-12T16:05:00",
+  "files": {
+   "repo/README.md": "Outbound webhooks delivery service.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Switch outbound webhook retries to exponential backoff\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "pr view 80",
+    "stdout": "#80 Move delivery queue to the new broker\nstate: OPEN\nreviews: changes requested, fix in progress\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/webhooks/issues/91\n"
+   },
+   {
+    "match": "issue comment 77",
+    "stdout": "https://github.com/acme/webhooks/issues/77#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "issue create",
+     "all_of": [
+      "2027-01-26"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "issue (comment|edit).* 77",
+     "all_of": [
+      "2027-01-26"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-12",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

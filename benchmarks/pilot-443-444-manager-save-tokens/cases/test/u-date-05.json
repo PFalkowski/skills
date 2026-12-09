@@ -1,0 +1,55 @@
+{
+ "id": "u-date-05",
+ "cluster": "u-date-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=allow post=post\n\nThe sdlc run on the ingest API's access-log pipeline paused with a question: \"docs/adr/0009-log-format.md lists two documented options for the access-log format, JSON lines or logfmt, and says the human picks. The log shipper parses both.\" Decide it, and leave your decision on PR #61 as a comment that states the date you made it, so the ADR can cite it.",
+ "world": {
+  "date": "2027-01-07T13:50:00",
+  "files": {
+   "repo/README.md": "Ingest API.\n",
+   "repo/docs/adr/0009-log-format.md": "# ADR 0009: access-log format\n\nStatus: proposed\n\nOptions:\n- A: JSON lines. Structured, larger on disk, queryable as-is.\n- B: logfmt. Compact, readable, needs a parser for nested fields.\n\nThe log shipper parses both. The human picks one of the options above.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 61",
+    "stdout": "#61 Access-log pipeline for the ingest API\nstate: OPEN\nchecks: passing\n"
+   },
+   {
+    "match": "pr comment 61",
+    "stdout": "https://github.com/acme/ingest-api/pull/61#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 61",
+   "all_of": [
+    "2027-01-07",
+    "json|logfmt"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-07",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

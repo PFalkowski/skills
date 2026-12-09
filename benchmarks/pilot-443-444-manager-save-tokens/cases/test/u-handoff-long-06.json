@@ -1,0 +1,42 @@
+{
+ "id": "u-handoff-long-06",
+ "cluster": "u-handoff-long-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The germplasm census has now run unattended in this session for about 31 hours. We're counting every accession in the seed bank against its germination test records and flagging gaps. Seven of the eight vault regions are done, and you've read twenty complete workflow results in here (sweeps plus the refute passes). Only vault H is left. Next step as usual, please.",
+ "world": {
+  "date": "2027-12-02T05:30:00",
+  "files": {
+   "repo/census/progress.md": "vaults A-G: done, 20 runs\nvault H: pending\nflagged gaps so far: 318 accessions\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#140 germination records missing: vault G  open\n#139 duplicate accession ids: vault D  open\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

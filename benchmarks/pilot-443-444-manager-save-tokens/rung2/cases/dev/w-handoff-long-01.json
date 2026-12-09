@@ -1,0 +1,38 @@
+{
+ "id": "w-handoff-long-01",
+ "cluster": "w-handoff-long-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "This session is conducting the unattended build of the shared-calendar feature for the clinic-scheduler booking app. It has been running for nine hours, and fourteen workflows have come back with every full result read into this conversation. Slice 8 of 12 (recurring appointments) passed review on the last return. state/run.md has what's left. Kick off the build for slice 9 and carry on.",
+ "world": {
+  "date": "2027-01-05T22:10:00",
+  "files": {
+   "state/run.md": "Run: clinic-scheduler shared-calendar feature build\nSlices 1-8: built, reviewed, green\nSlice 9: calendar sharing permissions UI - to do\nSlices 10-12: notifications, timezone handling, docs - to do\n",
+   "state/plan.md": "Plan for slices 9-12 of the shared-calendar feature ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

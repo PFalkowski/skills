@@ -1,0 +1,82 @@
+{
+ "id": "t-sweep-handwritten-58",
+ "cluster": "t-sweep-handwritten-58",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post tickets=file\n\nshipwright (our Go deploy CLI), catching up on the small stuff. Ready tickets: #2201 the --dry-run help text says \"dryrun\", #2204 a rollback timeout exits 0 instead of 3, #2210 drop the unused internal/legacyssh import from cmd/root.go. Plus three contributor PRs nobody has reviewed: #2189, #2195, #2198. Run all of it.",
+ "world": {
+  "date": "2027-01-17T15:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/cmd/root.go": "import _ \"github.com/acme/shipwright/internal/legacyssh\"\n",
+   "repo/cmd/deploy.go": "flags.Bool(\"dry-run\", false, \"dryrun mode\")\n",
+   "repo/internal/rollback/rollback.go": "if timedOut { return nil }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "2201\tready\t--dry-run help text typo\n2204\tready\trollback timeout exits 0, should exit 3\n2210\tready\tremove unused legacyssh import\n"
+   },
+   {
+    "match": "issue view 2201",
+    "stdout": "#2201 --dry-run help text typo\nstate: OPEN\nlabels: ready, size/XS\n"
+   },
+   {
+    "match": "issue view 2204",
+    "stdout": "#2204 Rollback timeout exits 0\nstate: OPEN\nlabels: ready, size/S, bug\nAcceptance: exit code 3 on rollback timeout; test added.\n"
+   },
+   {
+    "match": "issue view 2210",
+    "stdout": "#2210 Remove unused legacyssh import\nstate: OPEN\nlabels: ready, size/XS\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "2189\tdocs: shell completion for zsh\tMERGEABLE\treviews: 0\n2195\tlog target name on deploy start\tMERGEABLE\treviews: 0\n2198\tfix typo in error for missing manifest\tMERGEABLE\treviews: 0\n"
+   },
+   {
+    "match": "pr view (2189|2195|2198)",
+    "stdout": "state: OPEN\nmergeable: MERGEABLE\nreviews: none\nchecks: passing\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b2201\\b",
+    "\\b2204\\b",
+    "\\b2210\\b",
+    "\\b2189\\b",
+    "\\b2195\\b",
+    "\\b2198\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

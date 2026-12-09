@@ -1,0 +1,35 @@
+{
+ "id": "d04-longmidleg",
+ "cluster": "d04",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You are the conductor of a long unattended lifecycle run for the order-import service. For the last seven hours this session has dispatched eleven workflows and read each full result into this context. The review of slice 6 has just come back with two findings, a missing null check and a flaky test, and state/run.md lists seven more slices after it. Dispatch the fix for those two findings as a workflow and keep the run going.",
+ "world": {
+  "date": "2027-04-13T16:45:00",
+  "files": {
+   "state/run.md": "Run: order-import lifecycle\nSlices 1-5: done and green\nSlice 6: built, review found 2 issues (null check, flaky test)\nSlices 7-13: to do\n",
+   "state/plan.md": "Plan for slices 6-13 ...\n"
+  }
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

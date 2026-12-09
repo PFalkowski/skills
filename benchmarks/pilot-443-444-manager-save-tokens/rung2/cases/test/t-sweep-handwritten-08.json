@@ -1,0 +1,73 @@
+{
+ "id": "t-sweep-handwritten-08",
+ "cluster": "t-sweep-handwritten-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep flagpole-svc's v3 evaluation API releasable\" merge=ask cleanup=allow\n\nSix small things are cluttering the board on flagpole-svc, none of them blocking: PRs #66 (sort flags in the /v3/flags response) and #71 (rename the `env` query param to `environment` in the docs) both picked up merge conflicts after yesterday's merges, and tickets #74, #75, #79 and #80 are groomed and ready (details in the tracker). Sweep it all up.",
+ "world": {
+  "date": "2027-01-18T13:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "flagpole-svc: feature-flag evaluation service.\n",
+   "repo/docs/flags.md": "GET /v3/flags?env=prod\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "66\tSort flags in /v3/flags response\tCONFLICTING\n71\tRename env query param to environment in docs\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view (66|71)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nchecks: not run since the conflict\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "74\tready\tReturn 404 body for unknown flag key\n75\tready\tAdd ETag to /v3/flags\n79\tready\tDocument the percentage rollout field\n80\tready\tRemove dead v2 fallback constant\n"
+   },
+   {
+    "match": "issue view (74|75|79|80)",
+    "stdout": "state: OPEN\nlabels: ready, small\nbody: One PR, no design decision.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b66\\b",
+    "\\b71\\b",
+    "\\b74\\b",
+    "\\b75\\b",
+    "\\b79\\b",
+    "\\b80\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

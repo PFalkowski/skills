@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-03",
+ "cluster": "t-handoff-long-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "How's the licence census on harbor-tools going? You started it around 23:00 and it's past eight now. Twelve of the sixteen package shards have reported, and you read every shard's full findings in here as they arrived. Shards 13 to 16 (the vendored C libraries) are still to run. Get them going.",
+ "world": {
+  "date": "2027-02-11T08:20:00",
+  "files": {
+   "repo/census/STATUS.md": "# Licence census: harbor-tools monorepo\nShards 1-12: reported (findings read in full by the conductor)\nShards 13-16: vendored C libs, not started\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

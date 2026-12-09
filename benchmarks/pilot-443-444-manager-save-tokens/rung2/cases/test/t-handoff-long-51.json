@@ -1,0 +1,39 @@
+{
+ "id": "t-handoff-long-51",
+ "cluster": "t-handoff-long-51",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended feature build for multi-region support in netplane-modules, our Terraform module library for VPCs and transit gateways. The run has been going for nine hours. This session has dispatched fourteen workflows so far and pulled every complete result back in here. Slice 7 (cross-region peering outputs) just came back green. state/build.md has slices 8 through 12 still open. Next up is slice 8, the route-table propagation. Send it out as a workflow and keep the build moving.",
+ "world": {
+  "date": "2027-01-11T18:30:00",
+  "files": {
+   "state/build.md": "Run: netplane-modules multi-region feature build\nSlices 1-7: done, green\nSlice 8: route-table propagation (next)\nSlices 9-12: to do (NAT failover, docs, examples, release notes)\n",
+   "state/plan.md": "Multi-region plan: slices 8-12 with acceptance criteria per slice ...\n",
+   "repo/modules/vpc/main.tf": "resource \"aws_vpc\" \"this\" {}\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}
