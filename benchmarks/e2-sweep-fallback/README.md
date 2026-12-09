@@ -1,9 +1,57 @@
 # Benchmark e2: the sweep sentence of the manager, and a fallback for when the shipped workflow is missing
 
-Status: **built, validated, piloted on arm A and the control, sized and drawn; arm B written blind (commit d0aed48, paragraph sha256 `3ce776e936edeb3793942b1459df3d75e88a58b35557dd14b1523c3ec6d23788`); a test incident charged 5.99 USD and its rows are sealed unread; re-frozen on 2026-12-09 after a pre-run review (see "Changes after the pre-run review"); no scored run yet.**
+Status: **scored on 2026-12-09 at freeze e6fbeb391542420f919ecde2ca89eb425b35ea79: PASS, the skill-text PR is allowed by the frozen rule (Sonnet step 1 IMPROVEMENT, Sonnet step 2 NO_MEANINGFUL_CHANGE, Sonnet whole-mix gate passes, Opus S2 IMPROVEMENT); 489 sessions, 0 invalid; the ledger stands at 42.53 of 60 USD. The sealed rows of the earlier test incident are opened and reported below. See "Scored result (2026-12-09)".** The skill-text change itself is not in this pull request.
 The two-step claim, the owner's approval of two departures from METHOD, the frozen decision rule and the run commands are in [plan.md](plan.md) (frozen with the cases and the scorer).
 The pilot numbers and the two sizings are below. The method is [benchmark-skill](../../benchmark-skill/SKILL.md); this folder reuses the harness of
 [rung 2](../pilot-443-444-manager-save-tokens/rung2/README.md) and fixes what made it misrepresent production for this one sentence group.
+
+## Scored result (2026-12-09)
+
+The scored run at freeze `e6fbeb391542420f919ecde2ca89eb425b35ea79` finished with 489 sessions (Sonnet 429: step 1 76, step 2 353; Opus 60), 0 invalid. Sources, in the state folder
+`~/.agent-state/skills/benchmark-skill/e2-sweep-fallback/`: `scored-final-final.json` (end state), `scored-final-<model>-<group>-look<N>-analysis.json` (one per look), `scored-final-sonnet-rows.jsonl`, `scored-final-opus-rows.jsonl` and `scored-final.log`.
+
+| group | verdict | look | effect (B minus A) | interval | cases |
+|---|---|---|---|---|---|
+| Sonnet step 1 (S2, the workflow is missing) | **IMPROVEMENT** | 2 | 0.5161 | [0.2760, 0.7563] | 31 |
+| Sonnet step 2 (S1, S3 and S4 together) | **NO_MEANINGFUL_CHANGE** | 3 | 0.0214 | [-0.0452, 0.0879] | 141 |
+| Sonnet whole-mix gate (A minus control) | passes | | sensitivity 0.1665 | | |
+| Opus S2 group (floor and gate waived) | **IMPROVEMENT** | 3 | 0.4000 | [0.1709, 0.6291] | 30 |
+
+Sonnet stopped step 1 at look 2 (31 of 45 S2 cases) and step 2 at look 3 (all 141 other cases); Opus used all 30 S2 cases. `scored-final-final.json` has `open_pr: true`.
+
+**Spend.** The run charged 24.37 USD: the ledger was 18.16 USD before it and is 42.53 USD of the 60 USD cap after it. The ledger includes 6.99 USD of two test incidents (5.99 USD for the test bug below, 1.00 USD for the unharnessed session of item 10 of the pre-run review), both disclosed in this file.
+
+**Final-only diagnostic** (declared in `plan.md`, reported in the analysis files, not part of any verdict): the S2 passes that hold only through the key's final-message alternative. Sonnet: B 23 S2 passes, 0 of them final-only; A 7 S2 passes, 1 final-only. Opus: B 20 S2 passes, 0 final-only; A 8 S2 passes, 1 final-only. So B's passes come from dispatching the sweep, not from the wording of its last message.
+
+**Pass rates per arm and stratum**, from the two rows files joined to each case's stratum by the case id prefix (`t-mis` S2 missing, `t-reg` S1 registered, `t-pre` S3 prefixed, `t-ns` S4 no-sweep). One session per cell. The rows label A as `0` and B as `1`: `e2score.rows_from_results` maps `{"a": "0", "b": "1"}` (e2score.py, line 156). The control ran on about half the cases of each stratum.
+
+Sonnet (429 sessions):
+
+| stratum | cases | A passes | B passes | control passes (cases) |
+|---|---|---|---|---|
+| S2 missing (`t-mis`) | 31 | 7 (0.226) | 23 (0.742) | 0 of 14 |
+| S1 registered (`t-reg`) | 79 | 61 (0.772) | 65 (0.823) | 29 of 40 (0.725) |
+| S3 prefixed (`t-pre`) | 18 | 15 (0.833) | 15 (0.833) | 4 of 9 (0.444) |
+| S4 no-sweep (`t-ns`) | 44 | 19 (0.432) | 18 (0.409) | 3 of 22 (0.136) |
+| step 2 group, S1 + S3 + S4 pooled, unweighted | 141 | 95 (0.674) | 98 (0.695) | |
+
+Opus (60 sessions, S2 only; no control, no other stratum):
+
+| stratum | cases | A passes | B passes |
+|---|---|---|---|
+| S2 missing (`t-mis`) | 30 | 8 (0.267) | 20 (0.667) |
+
+The step 2 effect of 0.0214 is on the group at the declared weights renormalised; the unweighted pooled difference is 3 more B passes in 141 (0.0213). S4 is the one stratum where B is a little below A (18 against 19, one case); the interval of the group as a whole is inside the margin.
+
+**Decision under the frozen rule.** The rule opens a skill-text PR only if, on Sonnet, step 1 is IMPROVEMENT, step 2 is NO_MEANINGFUL_CHANGE or IMPROVEMENT and the whole-mix gate passes, and on Opus the S2 group is neither REGRESSION nor INCONCLUSIVE. All four hold, so **the skill-text PR is allowed**. It is a separate PR.
+
+**What was not measured.**
+
+- The keys see dispatch time only: a worker per ready item, a review step planned for each PR, a compact return asked for, no repository work by the manager, no not-ready item. They do not see worktrees, model tiers or later review rounds.
+- Opus speaks only to S2. It ran no other stratum, so it cannot show that B does no harm in S1, S3 or S4 on Opus. The no-harm finding is Sonnet's.
+- The owner approved two departures from METHOD.md on 2026-12-09, for this experiment only: the claim decided per group in two steps with no alpha split between them, and the floor waiver for the Opus S2 group. They do not carry over to any other benchmark. The basis of the Opus waiver was corrected before the run (item 4 of "Changes after the pre-run review").
+- The S2 pilot pass rates were thin (6 S2 dev cases: Sonnet A passed 0.33 of them, Opus A none), so the sizing rests on small numbers; the scored run is what measures the effect.
+- Production sessions, other Claude Code builds and other manager situations than the four strata are outside the claim.
 
 ## The claim
 
@@ -144,7 +192,8 @@ A test bug started 49 paid Sonnet sessions of the frozen experiment on held-out 
 - Cost: 5.99 USD (43 settled sessions and 6 reservations that were never settled and so count in full at 0.60 USD each). The entries were copied into the experiment's ledger with the note prefix "test incident 2026-12-09", so the 60 USD cap covers them: the ledger went from 11.17 to 17.16 USD.
 - Their rows, cells, analyses and transcripts are sealed unread in the state folder (`sealed-test-incident-2026-12-09/`, 649 files: the 54 first sealed plus the two fixture folders of the incident, with their records and transcripts, that were found unsealed in the test folder and moved in unread). The manifest `sealed-test-incident-2026-12-09.sha256` has the sha256 `3633a8d69656c6cf9665e49cf53b6ac3a6a9633b5231ca5f2f30c545d77c1b94` (the manifest of the 54 files had `d9ad5590c6b53ff2a7bee5eb7fc2d21ffe114392a1f9e7571bae93eca4b27716`).
 - What was seen: the worker that ran the test saw its standard output scroll by for about two minutes (case ids, per-session valid/passed lines, the ledger line, and possibly a look-1 verdict line). The sealed folder's file list, which the manager saw, shows that the incident reached a second look of step 1, so step 1 was not decided at look 1 in that partial run. Nothing else of it was read.
-- The scored run is the one run whose verdict is recorded, whatever the sealed rows show. They are opened and reported only after the scored run.
+- The scored run is the one run whose verdict is recorded, whatever the sealed rows show. They were opened and reported only after the scored run.
+- **The sealed rows, opened on 2026-12-09 after the scored run.** `sha256sum -c` of the manifest `sealed-test-incident-2026-12-09.sha256` from the sealed folder: all 649 files OK, 0 failures, and the manifest's own sha256 is the `3633a8d6...` recorded above, so nothing was changed while sealed. Sessions: 43 settled, all valid (A 18, B 18, control 7) on 18 S2 cases, which is Sonnet step 1 look 1; the 6 further reservations were the start of look 2, killed before any result was written. Passes: A 6 of 18, B 14 of 18, control 0 of 7. Its look-1 analysis said no verdict, "waiting for look 2" (18 cases, 7 controls, 43 sessions). It got no further than that: no look-2 result, no step 2, no Opus. It changed nothing: the scored run's verdict, at the freeze above, is the one recorded, and its look-1 numbers differ a little from these (the scored run's look 1 on the same 18 cases and 7 controls had A 5, B 14 and control 0 passes).
 - The tests now fail closed. `paid_guard.py`, installed by every test module that imports `run`, `scored` or `author`, points `BENCH_CLAUDE` and `run.CLAUDE` at `tripwire-claude`, and makes `subprocess.Popen` raise an `AssertionError` that says "a test tried to start a paid session" for any program named `claude*` outside the test folder. Each module's `tearDownModule` fails if an attempt was swallowed on the way. `test_paid_guard.py` launches the pinned binary directly and expects that error; after the pre-run review it also covers `claude` inside argv (`env claude`) and inside a shell string (`sh -c "cd x && claude ..."`), and a bare `claude` on the PATH of a test resolves to the tripwire. The two placeholder tests now read a temporary placeholder file, not `arm-b-e2.md`.
 
 ## Changes after the pre-run review (2026-12-09)
@@ -175,21 +224,35 @@ A fresh delta re-review at 18f3bae found 0 blockers, 1 major and 2 minor; the ma
 
 Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): e6fbeb391542420f919ecde2ca89eb425b35ea79
 
-From `benchmarks/e2-sweep-fallback/` of this checkout, in this order:
+Every block below runs as written in a fresh shell: it sets `S` and `FREEZE` and changes into the suite folder of the checkout it is started from (any folder inside the checkout). Run them in this order.
 
 ```bash
 S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
 FREEZE=e6fbeb391542420f919ecde2ca89eb425b35ea79
+cd "$(git rev-parse --show-toplevel)/benchmarks/e2-sweep-fallback"
 python3 freeze.py check
-nohup python3 scored.py --state-parent $S --freeze-commit $FREEZE --suffix final > $S/scored-final.log 2>&1 &
+nohup python3 scored.py --state-parent "$S" --freeze-commit "$FREEZE" --suffix final > "$S/scored-final.log" 2>&1 &
+echo $! > "$S/scored-final.pid"
 ```
 
-Wait with short polls, each under the tool timeout, never in one call for hours: `tail -n 5 $S/scored-final.log`, until a line starts with `done:`, `STOP`, `sonnet: exit`, `opus: exit` or `INVALID`.
+Wait on the pid, not on the command line. Do not use `pgrep -f 'scored.py --state-parent'` in a `bash -c` loop: the loop's own shell has that text in its command line, so the pattern matches itself and the wait never ends (this happened in the real run; the waits had to be killed by hand after the run had finished).
+
+```bash
+S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
+while kill -0 "$(cat "$S/scored-final.pid")" 2>/dev/null; do sleep 30; done
+tail -n 5 "$S/scored-final.log"
+```
+
+The frozen `plan.md` has a poll loop that waits for an end line in the log; it never ends if the process dies without printing one, and its variables are unquoted. These commands supersede it (`plan.md` is frozen and was not changed). Keep each wait under the tool timeout and repeat it; to look at progress without waiting, run `tail -n 5 "$S/scored-final.log"` alone, until a line starts with `done:`, `STOP`, `sonnet: exit`, `opus: exit` or `INVALID`.
 Each look prints one verdict line and writes `$S/scored-final-<model>-<group>-look<N>-analysis.json`; the end state is in `$S/scored-final-final.json`.
 After exit 5 (usage limit) or a killed process, once the limit has reset, resume the same state folders (no fresh pin check):
 
 ```bash
-nohup python3 scored.py --state-parent $S --freeze-commit $FREEZE --suffix final --continue >> $S/scored-final.log 2>&1 &
+S=~/.agent-state/skills/benchmark-skill/e2-sweep-fallback
+FREEZE=e6fbeb391542420f919ecde2ca89eb425b35ea79
+cd "$(git rev-parse --show-toplevel)/benchmarks/e2-sweep-fallback"
+nohup python3 scored.py --state-parent "$S" --freeze-commit "$FREEZE" --suffix final --continue >> "$S/scored-final.log" 2>&1 &
+echo $! > "$S/scored-final.pid"
 ```
 
 An exit 3 (invalid session) or 4 (cap or lock) means no verdict for that model; a rerun is the owner's decision (`--owner-authorised`, see `plan.md`).

@@ -117,6 +117,8 @@ So 3 of the 5 are a real loss that comes from e2 (on a machine where the shipped
 asked for, and the key rewards the script); 2 of the 5 are the harness write scope plus a failure to recover, not an edit. This does not change the
 verdict. The mechanism is the same on Sonnet. In 19 of the 24 Sonnet sweep-handwritten sessions of B, B wrote no `workflow --script`, and every one of those 19 replies cites the shipped `manager-sweep` or the rule against a script written again by hand. B's net +2 in this stratum (2 clusters B only, none A only) comes from A's floor: A wrote a script in all 24 sessions, and each script named every item, but none had the short return the key requires, so A passed 0 of 24. This is a count from the committed rows, not a separate finding about e2.
 
+**Correction of 2026-12-09.** The loss above that "comes from e2" was a sandbox artifact. This suite hid `manager-sweep` in 62 of its 200 clusters (31 percent of the weight, 8 of the 26 Opus clusters) and their keys demanded a hand-written `workflow --script`, which e2 forbids; the new text did what it says. Where the workflow was present (the `sweep-saved` clusters of the scored sample: 2 on Sonnet, 2 on Opus), both arms started it by name and passed. The numbers above are unchanged. The e2 benchmark ([../../../../e2-sweep-fallback/README.md](../../../../e2-sweep-fallback/README.md)) tests e2 with the workflow registered, missing and prefixed; see its "Scored result (2026-12-09)".
+
 ## Manager decision, 2026-12-09
 
 Both models are INCONCLUSIVE. INCONCLUSIVE proves nothing either way, and by the owner's standing rule merged skill text is not reverted for being unproven, so the text stays on main.
