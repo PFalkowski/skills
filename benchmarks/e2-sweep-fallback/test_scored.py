@@ -7,9 +7,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import paid_guard
+
+paid_guard.install()
 import e2score
 import edits
 import freeze
@@ -172,20 +176,26 @@ class Driver(unittest.TestCase):
         self.assertEqual(code, 3)
 
     def test_the_planned_maximum_comes_from_the_frozen_sizing_and_fits_the_cap_with_what_is_spent(self):
-        self.assertLess(scored.planned_max_usd() + 11.17, 60)
+        self.assertLess(scored.planned_max_usd() + 17.16, 60)
 
     def test_main_refuses_an_unfrozen_experiment_and_a_placeholder_arm_b(self):
-        saved = scored.freeze.check
-        scored.freeze.check = lambda *a: ["run.py: changed or missing"]
-        self.addCleanup(lambda: setattr(scored.freeze, "check", saved))
-        with self.assertRaises(SystemExit) as stop:
-            scored.main(["--state-parent", str(self.dir)])
+        placeholder = self.dir / "placeholder-b.md"
+        placeholder.write_text("PLACEHOLDER: arm B is not written\n", encoding="utf-8")
+        read_b = edits.b_paragraph
+        with mock.patch.object(scored.freeze, "check", lambda *a: ["run.py: changed or missing"]):
+            with self.assertRaises(SystemExit) as stop:
+                scored.main(["--state-parent", str(self.dir)])
         self.assertIn("frozen", str(stop.exception))
-        scored.freeze.check = lambda *a: []
-        scored.run.claude_version = lambda: scored.run.PIN
-        with self.assertRaises(SystemExit) as stop:
-            scored.main(["--state-parent", str(self.dir)])
+        with mock.patch.object(scored.freeze, "check", lambda *a: []), mock.patch.object(scored.run, "claude_version", lambda: scored.run.PIN), \
+                mock.patch.object(scored.edits, "b_paragraph", lambda: read_b(placeholder)):
+            with self.assertRaises(SystemExit) as stop:
+                scored.main(["--state-parent", str(self.dir)])
         self.assertIn("arm B is not written", str(stop.exception))
+        self.assertEqual(list(self.dir.glob("scored-*")), [])
+
+
+def tearDownModule():
+    paid_guard.assert_none_started()
 
 
 if __name__ == "__main__":

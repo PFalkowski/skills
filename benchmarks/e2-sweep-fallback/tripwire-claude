@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+import sys
+
+sys.exit("a test tried to start a paid session: BENCH_CLAUDE reached the tripwire instead of a stand-in")

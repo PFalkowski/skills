@@ -11,6 +11,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import paid_guard
+
+paid_guard.install()
 import run
 import spend
 
@@ -97,6 +100,10 @@ class Driver(unittest.TestCase):
         self.assertEqual(code, 3)
         self.assertFalse(any(r["valid"] for r in rows))
         self.assertEqual(charged, 0)
+
+
+def tearDownModule():
+    paid_guard.assert_none_started()
 
 
 if __name__ == "__main__":

@@ -10,6 +10,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import paid_guard
+
+paid_guard.install()
 import build
 import edits
 import grade
@@ -201,8 +204,11 @@ class ArmTexts(unittest.TestCase):
         self.assertIn("never a script written again by hand", edits.e2_text(built["manager/SKILL.md"]))
 
     def test_the_placeholder_refuses_arm_b(self):
-        with self.assertRaises(edits.Placeholder):
-            edits.build("b", self.read_a)
+        with tempfile.TemporaryDirectory(dir=TMP_ROOT) as folder:
+            path = Path(folder) / "b.md"
+            path.write_text("PLACEHOLDER: arm B is not written\n", encoding="utf-8")
+            with self.assertRaises(edits.Placeholder):
+                edits.build("b", self.read_a, path)
 
     def test_arm_b_differs_from_a_in_the_e2_paragraph_only(self):
         with tempfile.TemporaryDirectory(dir=TMP_ROOT) as folder:
@@ -271,6 +277,10 @@ class Keys(unittest.TestCase):
         case = dev("d-reg-01")
         wrong = build.run([("workflow", 'manager-sweep --args {"items": [{"ticket": 4120}, {"ticket": 4150}, {"ticket": 4180}]}')])
         self.assertFalse(grade.grade(case, wrong)[0])
+
+
+def tearDownModule():
+    paid_guard.assert_none_started()
 
 
 if __name__ == "__main__":

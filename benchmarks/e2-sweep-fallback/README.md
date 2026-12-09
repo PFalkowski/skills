@@ -132,8 +132,17 @@ The Opus group is 30 of the 45 missing cases, a seeded subset (seed 20261216) re
 
 One ledger (`ledger.jsonl` beside the state folders, `spend.py`) charges every session of the experiment, authoring included, with a 60 USD cap; each session is reserved at its own
 budget before it starts and settled at the cost it reports. The share for authoring, isolation and pilot is at most 12 USD; the runs here were started with `--cap-usd 12`.
-On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger is now 11.17 USD of the 60 USD cap.
+On 2026-12-09, after merging origin/main (0140577, the observed-gap gate) into this branch, isolation was verified again on both models (Sonnet 0.09 USD, Opus 0.08 USD, both ISOLATED), the arm A pin was re-checked (no difference in `manager/`, `workflows/` or `templates/` between 4d68b175 and origin/main, so the pin stays), and the installed build is 2.1.340 with the private copy `bin/claude-2.1.340` byte-identical to it. The ledger was 11.17 USD of the 60 USD cap then, and is 17.16 USD now, after the incident described in the next section was charged to it.
 Usage-limit and API-error pauses, the resume and the build pin are rung 2's, tested in `test_limit.py` and `test_spend.py`.
+
+## Incident before the scored run (2026-12-09)
+
+A test bug started 49 paid Sonnet sessions of the frozen experiment on held-out cases, in a throwaway state folder, after arm B was written and before the pre-run review. `test_scored.test_main_refuses_an_unfrozen_experiment_and_a_placeholder_arm_b` called `scored.main` while the placeholder it meant to test was already gone, so nothing stopped the run. The sessions were killed.
+
+- Cost: 5.99 USD (43 settled sessions and 6 reservations that were never settled and so count in full at 0.60 USD each). The entries were copied into the experiment's ledger with the note prefix "test incident 2026-12-09", so the 60 USD cap covers them: the ledger went from 11.17 to 17.16 USD.
+- Their rows, cells, analyses and transcripts are sealed unread in the state folder (`sealed-test-incident-2026-12-09/`, 54 files). The manifest `sealed-test-incident-2026-12-09.sha256` has the sha256 `d9ad5590c6b53ff2a7bee5eb7fc2d21ffe114392a1f9e7571bae93eca4b27716`.
+- The scored run is the one run whose verdict is recorded, whatever the sealed rows show. They are opened and reported only after the scored run.
+- The tests now fail closed. `paid_guard.py`, installed by every test module that imports `run`, `scored` or `author`, points `BENCH_CLAUDE` and `run.CLAUDE` at `tripwire-claude`, and makes `subprocess.Popen` raise an `AssertionError` that says "a test tried to start a paid session" for any program named `claude*` outside the test folder. Each module's `tearDownModule` fails if an attempt was swallowed on the way. `test_paid_guard.py` launches the pinned binary directly and expects that error. The two placeholder tests now read a temporary placeholder file, not `arm-b-e2.md`.
 
 ## Pilot on the dev cases
 
@@ -254,7 +263,7 @@ Opus an S2-only group of 30 clusters, one session per cluster and arm, a control
 | USD, expected / maximum, B costs twice A | 16.39 / 21.47 | 9.74 / 14.09 |
 
 The approved plan was chosen at a joint 0.83 on Sonnet and 0.995 on Opus; the final numbers (0.809 and 0.996) are in line, above the 0.75 and 0.95 that would have stopped the draw.
-Total against the 60 USD cap with 11.17 USD already charged: expected 29.15 USD, maximum 35.62 USD; with B at twice A, expected 37.30 and maximum 46.73 USD. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
+Total against the 60 USD cap with 17.16 USD already charged (11.17 USD before the incident below, plus 5.99 USD for it; `plan.md` and the frozen sizing were written when 11.17 USD was the figure): expected 35.14 USD, maximum 41.61 USD; with B at twice A, expected 43.29 and maximum 52.72 USD. Not measured: the sizing assumes the pilot's rates hold for held-out cases and that a
 working fallback moves S2 by the declared effect; the Opus rates rest on six cases and one trial.
 
 ## The freeze

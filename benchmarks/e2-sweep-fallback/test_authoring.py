@@ -11,6 +11,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import paid_guard
+
+paid_guard.install()
 import author
 import build
 import make_dev
@@ -120,6 +123,10 @@ class Ledgered(unittest.TestCase):
                                capture_output=True, text=True, env=env)
         self.assertEqual(again.returncode, 4)
         self.assertFalse((folder / "o2" / "registered-2.raw.json").exists())
+
+
+def tearDownModule():
+    paid_guard.assert_none_started()
 
 
 if __name__ == "__main__":

@@ -13,6 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import paid_guard
+
+paid_guard.install()
 import run
 import spend
 
@@ -253,6 +256,10 @@ class Detection(unittest.TestCase):
         self.assertEqual(run.usage_limit(rejected + "\n" + synthetic + "\n" + done), (False, 10))
         refusal = json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error": "usage_limit_reached", "result": "You've hit your 5-hour limit"})
         self.assertEqual(run.usage_limit(rejected + "\n" + refusal), (True, 10))
+
+
+def tearDownModule():
+    paid_guard.assert_none_started()
 
 
 if __name__ == "__main__":
