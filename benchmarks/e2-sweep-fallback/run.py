@@ -34,6 +34,7 @@ import uuid
 from pathlib import Path
 
 import edits
+import freeze
 import grade
 import spend
 import worlds
@@ -290,6 +291,12 @@ def run_one(task, state, model, effort, arms, ledger, cap, backoff=60):
     case, arm, trial = task
     if STOP.is_set() or PAUSE.is_set():
         return None
+    if case["split"] == "test":
+        problems = freeze.check()
+        if problems:
+            print("STOP: the frozen files changed, no session starts: " + "; ".join(problems[:5]), flush=True)
+            STOP.set()
+            return None
     try:
         charge = spend.reserve(ledger, spend.SESSION_BUDGET_USD.get(model, 1.0), cap, f"{case['id']} {arm} t{trial}")
     except spend.Stop as stop:
@@ -366,6 +373,7 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--seed", type=int, default=20261202)
     p.add_argument("--cases", nargs="*", help="only these case ids")
+    p.add_argument("--cells", type=Path, help="scored run: a JSON list of [case id, arm] cells (e2score.py cells), one session each, run in that order; implies --splits test")
     p.add_argument("--cap-usd", type=float, default=spend.CAP_USD, help="hard cap on the ledger; every session is reserved at its budget first")
     p.add_argument("--continue", dest="continue_run", action="store_true",
                    help="go on with this state folder after exit 5: keep every row in it, run only the cells without one; a folder that does not exist yet starts fresh")
@@ -373,8 +381,12 @@ def main(argv=None):
     p.add_argument("--backoff-seconds", type=float, default=60, help="wait after an API overload or server error: this, then twice as long (a third error makes the cell invalid)")
     p.add_argument("--max-wait-hours", type=float, default=6, help="a reset further away than this (the weekly window) stops the run with exit 5")
     options = p.parse_args(argv)
-    if "test" in options.splits and not (HERE / "frozen.json").exists():
-        sys.exit("the held-out test split is run only after the freeze (frozen.json); the pilot runs on the dev split")
+    if options.cells:
+        options.splits = ["test"]
+    if "test" in options.splits:
+        problems = freeze.check()
+        if problems:
+            sys.exit("the held-out test split is run only after the freeze, with every frozen file unchanged: " + "; ".join(problems[:5]))
     arms = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))
     cases = [c for c in load_cases(options.splits) if not options.cases or c["id"] in options.cases]
     state = options.state.expanduser().resolve()
@@ -419,7 +431,11 @@ def execute(options, state, arms, cases, ledger):
     state.mkdir(parents=True, exist_ok=True)
     tasks = [(c, a, t) for c in cases for a in options.arms for t in range(options.trials)]
     carried = []
-    random.Random(options.seed).shuffle(tasks)
+    if options.cells:
+        by_id = {c["id"]: c for c in cases}
+        tasks = [(by_id[case], arm, 0) for case, arm in json.loads(options.cells.read_text(encoding="utf-8"))]
+    else:
+        random.Random(options.seed).shuffle(tasks)
     order = {(t[0]["id"], t[1], t[2]): i for i, t in enumerate(tasks)}
     have = read_rows(results)
     if any(not r["valid"] for r in have):

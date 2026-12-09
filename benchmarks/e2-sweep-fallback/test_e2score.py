@@ -177,6 +177,38 @@ class TwoStep(unittest.TestCase):
         tmp.rmdir()
 
 
+class PlanFiles(unittest.TestCase):
+    def load(self, name):
+        return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+    def test_the_experiment_files_hold_the_planned_clusters_and_the_opus_ones_are_a_subset_of_the_sonnet_missing_ones(self):
+        sonnet, opus = self.load("experiment-sonnet.json"), self.load("experiment-opus.json")
+        count = lambda spec: {s: sum(c["stratum"] == s for c in spec["cases"]) for s in sorted({c["stratum"] for c in spec["cases"]})}
+        self.assertEqual(count(sonnet), {"missing": 45, "no-sweep": 44, "prefixed": 18, "registered": 79})
+        self.assertEqual(count(opus), {"missing": 30})
+        missing = {c["id"] for c in sonnet["cases"] if c["stratum"] == "missing"}
+        self.assertLessEqual({c["id"] for c in opus["cases"]}, missing)
+        self.assertEqual({c["id"] for c in sonnet["cases"]}, {p.stem for p in (HERE / "cases" / "test").glob("*.json")})
+        self.assertEqual(sonnet, e2score_make()[0])
+        self.assertEqual(opus, e2score_make()[1])
+
+    def test_the_sonnet_control_runs_on_half_the_cases_of_every_stratum_and_opus_runs_none(self):
+        sonnet, opus = self.load("experiment-sonnet.json"), self.load("experiment-opus.json")
+        controls = {}
+        for group in sonnet["groups"]:
+            for row in EFF.schedule(e2score.group_spec(sonnet, group))["cases"]:
+                controls.setdefault(row["stratum"], []).append(row["control"])
+        self.assertEqual({s: (sum(v), len(v)) for s, v in controls.items()}, {"missing": (22, 45), "registered": (40, 79), "prefixed": (9, 18), "no-sweep": (22, 44)})
+        self.assertFalse(any(r["control"] for r in EFF.schedule(e2score.group_spec(opus, "step1"))["cases"]))
+        self.assertFalse(opus["gate"])
+        self.assertNotIn("step2", opus["groups"])
+
+
+def e2score_make():
+    import make_experiments
+    return make_experiments.build()
+
+
 class SizingSharesTheScorer(unittest.TestCase):
     def test_the_sizing_calls_the_scorers_decision_function(self):
         self.assertIs(size_staged.e2score, e2score)
