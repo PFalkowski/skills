@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Proof of the observed-gap sensitivity gate against the lower-bound gate it replaces. The plan is gate-plan.json.
 
-  python3 gate_proof.py            rewrites gate_results.json (about 9 minutes on 32 cores; --workers N to change)
+  python3 gate_proof.py            rewrites gate_results.json (about 30 seconds on 32 cores; --workers N to change)
   python3 gate_proof.py --check-old OLD_EFFICIENT.py   confirms the old-rule stand-in below matches the pre-change script
 
 Each experiment draws its schedule, case probabilities and run outcomes once and analyses them under both rules, looks and futility

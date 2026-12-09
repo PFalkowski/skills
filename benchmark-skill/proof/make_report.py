@@ -114,6 +114,8 @@ The A-to-control gap and the B-minus-A effect are exact in expectation over the 
 - C2 {verdict(crit['C2'])}: the new rule's IMPROVEMENT count is at least the old rule's on all 30 power rows, and its NO_MEANINGFUL_CHANGE count on all 20 equal-arm rows.
 - C3 {verdict(crit['C3'])}: IMPROVEMENT is higher in the sum and in at least one row on the light-tier mix ({crit['C3']['mixes']['tier']['old_sum']} to {crit['C3']['mixes']['tier']['new_sum']} of 6000, {crit['C3']['mixes']['tier']['rows_higher']} of 6 rows higher) and on the rung 2 mix ({crit['C3']['mixes']['rung2']['old_sum']} to {crit['C3']['mixes']['rung2']['new_sum']} of 6000, {crit['C3']['mixes']['rung2']['rows_higher']} of 6 rows higher).
 
+**C1 is a per-cell bound.** With 80 cells at 2000 experiments each, all cells pass together only about 62% of the time even when every true rate is below 2.5%. An independent rerun on fresh seeds missed one cell: disk-space, true effect -margin, false REGRESSION 41 of 2000. The change cannot move that cell (REGRESSION was identical under both rules in 20000 paired runs), and a 20000-experiment follow-up put it at 307 of 20000 (Wilson 1.37 to 1.71%), under 2.5%. The plan and the results above are unchanged.
+
 **False verdicts.** Null rows are B equal to A at the true gap named; boundary rows are a true effect of +margin or -margin at gap 0.30 or margin plus 0.05. A verdict is false when it names a direction the truth is not beyond. The gate cannot block REGRESSION (step 4 comes first): the two rules give the same count in every row ({paired_regress} experiments differ on REGRESSION in {sum(r['n'] for r in G['rows'])}).
 
 {gate_false_table()}
