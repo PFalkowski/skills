@@ -14,7 +14,8 @@ from pathlib import Path
 import harness
 import stats
 
-API_FAULTS = ("exit ", "error ", "no result event", "claude version ")
+VERSION_FAULT = "claude version "
+API_FAULTS = ("exit ", "error ", "no result event", VERSION_FAULT)
 
 
 class Budget:
@@ -186,11 +187,12 @@ class Run:
         harness.Sandbox(self.out / "sandboxes" / name, self.out / "configs" / name).remove()
 
     def cell(self, case, arm):
-        """One (workload, arm). A cell made invalid by an API, auth or limit fault alone is not recorded and halts the run:
+        """One (workload, arm). A cell made invalid by an API, auth or limit fault alone, or by any Claude Code version change, is not recorded and halts the run:
         a resumed run reruns it from its first session in a fresh sandbox [R2]."""
         name = f"{case['id']}--{arm}"
         record = self.cell_once(case, arm, name)
-        if record["invalid"] and all(r.split(": ", 1)[1].startswith(API_FAULTS) for r in record["invalid"]):
+        reasons = [r.split(": ", 1)[1] for r in record["invalid"]]
+        if reasons and (all(r.startswith(API_FAULTS) for r in reasons) or any(r.startswith(VERSION_FAULT) for r in reasons)):
             self.halted = f"{name}: {record['invalid']}"
             return record
         path = self.out / "cells" / f"{name}.json"

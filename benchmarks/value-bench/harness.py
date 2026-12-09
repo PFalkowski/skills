@@ -148,9 +148,10 @@ def session_env(sb, arm_env, *, with_token=True):
 
 
 def claude_version():
-    """What `claude --version` prints: the pin a run records. Starts no session."""
+    """The version number `claude --version` prints, as the init event reports it: the pin a run records. Starts no session."""
     done = subprocess.run([CLAUDE, "--version"], capture_output=True, text=True, timeout=60)
-    return done.stdout.strip() if done.returncode == 0 else ""
+    found = re.match(r"\d+(\.\d+)+", done.stdout.strip()) if done.returncode == 0 else None
+    return found.group() if found else ""
 
 
 def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap):

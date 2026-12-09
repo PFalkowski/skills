@@ -420,6 +420,20 @@ class Driver(unittest.TestCase):
         self.assertEqual(set(run.run(self.cases, ["notes"], 1).values()), {"ran"})
         self.assertTrue(all(c["grade"]["passed"] for c in driver.load_cells(out)))
 
+    def test_a_version_change_halts_the_run_even_with_another_init_problem(self):
+        agent = FakeAgent(self.cases)
+
+        def drifted(*args, **kw):
+            rec = agent(*args, **kw)
+            rec["parsed"]["init"]["skills"] = ["new-built-in"]
+            return rec
+
+        run, out, _ = self.runner("drift", drifted, version="1.0.0")
+        results = run.run(self.cases, ["notes"], 1)
+        self.assertEqual(list(results.values()), ["ran", "stopped: halted"])
+        self.assertEqual(driver.load_cells(out), [])
+        self.assertEqual(agent.calls, 1)
+
     def test_a_failure_before_the_init_event_is_retryable(self):
         rec = {"returncode": 1, "wall_s": 0, "argv": [], "stderr": "", "parsed": harness.parse_stream([])}
         summary = driver.summarize(adapter, "notes", harness.new_sandbox(Path(self.tmp.name), "pre-init"), rec, "claude-opus-5-5", 1.0)
@@ -737,6 +751,15 @@ class Pins(unittest.TestCase):
 
     def test_a_version_change_halts_the_run(self):
         self.assertTrue("claude version 2.0.9, not the pin 2.1.0".startswith(driver.API_FAULTS))
+
+    def test_the_pin_is_the_bare_version_number_the_init_event_reports(self):
+        for printed, pin in (("2.1.340 (Claude Code)\n", "2.1.340"), ("2.1.340\n", "2.1.340"), ("not a version\n", ""), ("", "")):
+            done = mock.Mock(returncode=0, stdout=printed)
+            with mock.patch.object(harness.subprocess, "run", return_value=done):
+                self.assertEqual(harness.claude_version(), pin)
+        init = {"tools": list(harness.TOOLS), "model": "m", "claude_code_version": "2.1.340"}
+        with mock.patch.object(harness.subprocess, "run", return_value=mock.Mock(returncode=0, stdout="2.1.340 (Claude Code)\n")):
+            self.assertEqual(harness.init_problems(init, "m", automem=False, version=harness.claude_version()), [])
 
     def test_the_first_run_pins_and_later_runs_must_match(self):
         with tempfile.TemporaryDirectory() as tmp:
