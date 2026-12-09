@@ -3,7 +3,7 @@
 Date: 2026-12-08, started 12:18, report written 14:03 (local time). Run at commit 60e566f199d5e344b8cb575dda17a958a05c77a8
 (`manifest.json` records it, with the frozen-file and grader hashes). Claude Code 2.1.337 in every one of the 413 sessions
 (`manifest.json`, and `claude_code_version` in each transcript). Arms pinned in `manifest.json`: `original` is 1a48a61, `a` is 81a0be5, the
-control has no skill. In `rows-*.jsonl` and `grades-*.jsonl` arm "0" is `original` and arm "1" is `a`; the report's `a_rate` is the
+control has no skill. In `rows-*.jsonl` arm "0" is `original` and arm "1" is `a` (`grades-*.jsonl` name the arms `original`, `a` and `control`); the report's `a_rate` is the
 rate of `original` and its `b_rate` is the rate of `a`.
 
 Commands (from the README, "Run it" and "Amendment: original to a is the deciding comparison", run from the repository root):

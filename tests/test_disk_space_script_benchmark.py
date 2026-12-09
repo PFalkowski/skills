@@ -220,10 +220,16 @@ class Harness(unittest.TestCase):
     def test_the_sandbox_hides_home_and_the_sdk(self):
         if not os.path.exists("/usr/bin/bwrap"):
             self.skipTest("bubblewrap is not installed")
+        bound = [harness.HOME / ".claude", harness.HOME / ".claude.json", Path(harness.CLAUDE).parents[1]]
+        missing = [str(path) for path in bound if not path.exists()]
+        if missing:
+            self.skipTest(f"the sandbox binds paths that do not exist on this machine (no Claude Code install): {', '.join(missing)}")
+        hidden = f"{harness.HOME}/Work"
         with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
-            done = subprocess.run(harness.sandbox(Path(tmp)) + ["bash", "-c", f"ls {Path.home()}/Work; ls /home/*/Work; echo ok > {tmp}/w; ls {tmp}/w"],
+            done = subprocess.run(harness.sandbox(Path(tmp)) + ["bash", "-c", f"ls {hidden}; echo ok > {tmp}/w; ls {tmp}/w"],
                                   capture_output=True, text=True)
-        self.assertIn("No such file", done.stderr)
+        self.assertIn(f"ls: cannot access '{hidden}': No such file or directory", done.stderr)
+        self.assertNotIn("Can't find source path", done.stderr)
         self.assertIn("/w", done.stdout)
 
     def test_a_clone_address_in_a_command_is_not_a_fault(self):
