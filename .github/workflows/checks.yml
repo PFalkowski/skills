@@ -1,16 +1,29 @@
 name: checks
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: '10.0.x'
       - name: Run checks
@@ -20,6 +33,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_benchmark_skill*.py'
           python3 -m unittest discover -s tests -p 'test_attention_rewrite_benchmark.py'
           python3 -m unittest discover -s tests -p 'test_manager_modes_benchmark.py'
+          python3 -m unittest discover -s tests -p 'test_context_plans_benchmark.py'
           python3 benchmarks/unslop/grade.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_unslop_real_prose.py'
           python3 benchmarks/unslop/real-prose/grade_real.py --self-test > /dev/null
@@ -32,6 +46,8 @@ jobs:
           bash scripts/check-descriptions.sh
           bash scripts/check-descriptions.test.sh
           bash scripts/check-template-skills.sh
+          bash scripts/check-skill-lists.sh
+          bash scripts/check-skill-lists.test.sh
           bash scripts/check-codex-policy.sh
           bash scripts/check-state-paths.sh
           bash scripts/check-links.test.sh
@@ -39,6 +55,8 @@ jobs:
           bash scripts/check-finding-gate.sh
           bash scripts/check-disclosure-gate.sh
           bash scripts/check-gh-paginate.sh
+          python3 scripts/check-hidden-unicode.py
+          bash scripts/check-hidden-unicode.test.sh
           bash scripts/check-unlisted-tests.sh
           bash scripts/check-unlisted-tests.test.sh
           bash scripts/check-finding-gate.test.sh
