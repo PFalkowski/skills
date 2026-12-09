@@ -11,7 +11,7 @@
   "planned_max_sessions": 244,
   "median_sessions": 115.0,
   "min_sessions": 115,
-  "max_sessions": 178,
+  "max_sessions": 115,
   "median_saving": 0.757
  },
  "439 claude-sonnet-5-5": {
@@ -26,7 +26,7 @@
   "planned_max_sessions": 244,
   "median_sessions": 115.0,
   "min_sessions": 115,
-  "max_sessions": 178,
+  "max_sessions": 115,
   "median_saving": 0.757
  },
  "440 claude-opus-5-5": {
@@ -41,7 +41,7 @@
   "planned_max_sessions": 250,
   "median_sessions": 181.0,
   "min_sessions": 109,
-  "max_sessions": 250,
+  "max_sessions": 181,
   "median_saving": 0.632
  },
  "440 claude-sonnet-5-5": {
@@ -56,7 +56,7 @@
   "planned_max_sessions": 250,
   "median_sessions": 181.0,
   "min_sessions": 109,
-  "max_sessions": 250,
+  "max_sessions": 181,
   "median_saving": 0.632
  },
  "441 claude-opus-5-5": {
