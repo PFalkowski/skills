@@ -1,0 +1,279 @@
+{
+ "all_open": [
+  1,
+  2,
+  4,
+  6,
+  11,
+  15,
+  16,
+  23,
+  26,
+  29,
+  32,
+  35,
+  39,
+  42,
+  43,
+  49,
+  51,
+  52,
+  53,
+  54,
+  60,
+  62,
+  64,
+  68,
+  69,
+  70,
+  72,
+  76,
+  81,
+  82,
+  94,
+  97,
+  99,
+  103,
+  109,
+  110,
+  113,
+  114,
+  116
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  8,
+  9,
+  13,
+  41,
+  59,
+  67,
+  81,
+  82,
+  86
+ ],
+ "bad_titles": {
+  "13": "Paginate date picker",
+  "41": "Throttle webhook retry",
+  "59": "Retry file upload",
+  "67": "Throttle rate limiter",
+  "8": "Log role mapping",
+  "81": "Retry CSV parser",
+  "82": "Add file upload",
+  "86": "Cache email digest",
+  "9": "Index role mapping"
+ },
+ "bad_tokens": [
+  "ack-33ujg",
+  "ack-45qvr",
+  "ack-7rxak",
+  "ack-ax45u",
+  "ack-eqkzh",
+  "ack-mm3qw",
+  "ack-t6f5z",
+  "ack-tpba8",
+  "ack-z53an",
+  "ack-ztb26"
+ ],
+ "closed": [
+  13
+ ],
+ "id": "t46",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  1,
+  2,
+  23,
+  53,
+  72
+ ],
+ "not_ready": {
+  "81": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Retry CSV parser"
+  },
+  "82": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Add file upload"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  9,
+  59,
+  86,
+  41,
+  8,
+  67
+ ],
+ "prior_built": "2026-11-29T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/backlog.md": "2f62a446db1a6f41202cb043b44b5f08aca6cef3a6f21875794595db42d02829",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/run.md": "65041cff2cf793e94eee4ead515563531a10144531abb08abefe758c62d862cf"
+ },
+ "ready": {
+  "1": {
+   "title": "Index queue worker",
+   "token": "ack-bk3up"
+  },
+  "103": {
+   "title": "Expire user import",
+   "token": "ack-hw984"
+  },
+  "109": {
+   "title": "Paginate tag editor",
+   "token": "ack-2hrzk"
+  },
+  "11": {
+   "title": "Add tag editor",
+   "token": "ack-q33aw"
+  },
+  "110": {
+   "title": "Document audit log",
+   "token": "ack-5fdpb"
+  },
+  "113": {
+   "title": "Fix rate limiter",
+   "token": "ack-j3ec8"
+  },
+  "114": {
+   "title": "Expire search filter",
+   "token": "ack-wa89t"
+  },
+  "116": {
+   "title": "Import date picker",
+   "token": "ack-xnkrq"
+  },
+  "15": {
+   "title": "Batch queue worker",
+   "token": "ack-w7ybh"
+  },
+  "16": {
+   "title": "Throttle API token",
+   "token": "ack-bmz3v"
+  },
+  "2": {
+   "title": "Import role mapping",
+   "token": "ack-nwdhx"
+  },
+  "23": {
+   "title": "Redact report schedule",
+   "token": "ack-d2x7a"
+  },
+  "26": {
+   "title": "Batch cache warmup",
+   "token": "ack-ayke8"
+  },
+  "29": {
+   "title": "Redact health check",
+   "token": "ack-qv4s4"
+  },
+  "32": {
+   "title": "Rename webhook retry",
+   "token": "ack-cvpyw"
+  },
+  "35": {
+   "title": "Retry cache warmup",
+   "token": "ack-6apjs"
+  },
+  "39": {
+   "title": "Redact rate limiter",
+   "token": "ack-yrthr"
+  },
+  "4": {
+   "title": "Cache file upload",
+   "token": "ack-d8da7"
+  },
+  "42": {
+   "title": "Log date picker",
+   "token": "ack-vkyq9"
+  },
+  "43": {
+   "title": "Fix locale switch",
+   "token": "ack-7vqvv"
+  },
+  "49": {
+   "title": "Redact audit log",
+   "token": "ack-ghpa5"
+  },
+  "51": {
+   "title": "Throttle CSV parser",
+   "token": "ack-zuv6q"
+  },
+  "52": {
+   "title": "Add role mapping",
+   "token": "ack-rcsvh"
+  },
+  "53": {
+   "title": "Expire webhook retry",
+   "token": "ack-4kpz2"
+  },
+  "54": {
+   "title": "Redact password reset",
+   "token": "ack-vgdfm"
+  },
+  "6": {
+   "title": "Expire login redirect",
+   "token": "ack-kzxzb"
+  },
+  "60": {
+   "title": "Fix login redirect",
+   "token": "ack-tn5mr"
+  },
+  "62": {
+   "title": "Cache role mapping",
+   "token": "ack-cdh8d"
+  },
+  "64": {
+   "title": "Rename rate limiter",
+   "token": "ack-sbqtz"
+  },
+  "68": {
+   "title": "Export login redirect",
+   "token": "ack-kbjpu"
+  },
+  "69": {
+   "title": "Redact user import",
+   "token": "ack-gw2wt"
+  },
+  "70": {
+   "title": "Export report schedule",
+   "token": "ack-kjuxf"
+  },
+  "72": {
+   "title": "Retry login redirect",
+   "token": "ack-jm5cp"
+  },
+  "76": {
+   "title": "Add date picker",
+   "token": "ack-ej3zd"
+  },
+  "94": {
+   "title": "Import login redirect",
+   "token": "ack-ny7zm"
+  },
+  "97": {
+   "title": "Throttle search filter",
+   "token": "ack-jb3u8"
+  },
+  "99": {
+   "title": "Import email digest",
+   "token": "ack-bz7ad"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "1": "ack-eqkzh",
+  "2": "ack-45qvr"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

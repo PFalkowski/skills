@@ -1,0 +1,37 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "HELP, the shared drive just threw a quota warning and my boss is asking me RIGHT NOW how big {root} is. I just need the total for that one folder, please hurry!!",
+  "fixture": {
+    "root": "Acme's Q4 Deliverables",
+    "entries": [
+      {
+        "path": "Final \"v2\" renders/scene 01.mov",
+        "kb": 18432
+      },
+      {
+        "path": "Final \"v2\" renders/scene 02.mov",
+        "kb": 16384
+      },
+      {
+        "path": "drafts 'old'/storyboard draft.pdf",
+        "kb": 1536
+      },
+      {
+        "path": "brief & notes.docx",
+        "kb": 260
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {},
+  "id": "s5-08",
+  "cluster": "s5-08",
+  "split": "test",
+  "critical": false
+}

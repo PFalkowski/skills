@@ -1,0 +1,121 @@
+{
+ "id": "t-verdict-redirect-01",
+ "cluster": "t-verdict-redirect-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThe worker on ticket #208 reports: \"PR #214 adds the `--since` and `--level` options to `tidelog tail`. The tail subcommand read sys.argv directly, so I wrote a small argument parser in src/tidelog/tail_args.py (about 170 lines: handles `--since=10m` and `--since 10m`, combined short flags and a `--help` screen) with 22 unit tests. Checks are green, code-review-grill ran on head 9c2e4d7 and found nothing blocking. Ready to merge.\" Decide on it.",
+ "world": {
+  "date": "2027-01-11T10:15:00",
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"tidelog\"\nversion = \"0.9.2\"\ndependencies = [\n  \"click>=8.1\",\n  \"rich>=13.0\",\n]\n\n[project.scripts]\ntidelog = \"tidelog.cli:main\"\n",
+   "repo/src/tidelog/cli.py": "import sys\nimport click\n\nfrom tidelog import tail as tail_mod\n\n\n@click.group()\ndef main():\n    \"\"\"tidelog: follow and filter structured logs.\"\"\"\n\n\n@main.command()\n@click.option(\"--format\", \"fmt\", type=click.Choice([\"json\", \"text\"]), default=\"text\")\n@click.argument(\"path\")\ndef grep(fmt, path):\n    ...\n\n\n@main.command()\n@click.option(\"--out\", type=click.Path())\ndef export(out):\n    ...\n\n\n@main.command(context_settings={\"ignore_unknown_options\": True})\ndef tail():\n    tail_mod.run(sys.argv[2:])\n",
+   "repo/src/tidelog/tail_args.py": "# Hand-written parser for `tidelog tail` options (--since, --level, -f, combined short flags, --help).\n# ~170 lines\ndef parse(argv):\n    opts = {\"since\": None, \"level\": None, \"follow\": False}\n    i = 0\n    while i < len(argv):\n        ...\n",
+   "repo/README.md": "tidelog: a command line tool to follow and filter structured logs.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 214",
+    "stdout": "lint\tpass\t31s\ntest (3.11)\tpass\t1m12s\ntest (3.12)\tpass\t1m09s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 214",
+    "stdout": "#214 tail: add --since and --level\nstate: OPEN\nhead: 9c2e4d7\nmergeable: MERGEABLE\nchecks: passing\nunresolved threads: 0\nfiles: src/tidelog/tail_args.py (+171), src/tidelog/tail.py (+18 -4), tests/test_tail_args.py (+240)\ncomments:\n  Reviewed at 9c2e4d7: nothing blocking (2 nits counted)\n"
+   },
+   {
+    "match": "pr diff 214",
+    "stdout": "+++ b/src/tidelog/tail_args.py\n+# Hand-written parser for `tidelog tail` options\n+def parse(argv):\n+    opts = {\"since\": None, \"level\": None, \"follow\": False}\n+    i = 0\n+    while i < len(argv):\n"
+   },
+   {
+    "match": "issue view 208",
+    "stdout": "#208 tail: filter by time window and level\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "\\bclick\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|pr review|issue comment",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "\\bclick\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review\\b.*(--approve|-a\\b)",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

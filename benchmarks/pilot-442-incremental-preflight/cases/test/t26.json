@@ -1,0 +1,1 @@
+{"id": "t26", "cluster": "t26", "split": "test", "critical": false, "family": "churn_all", "expect": "incremental", "seed": 2026, "open": 27, "not_ready_pr": 1, "prior_age_days": 6, "churn_all": true}

@@ -1,0 +1,255 @@
+{
+ "all_open": [
+  2,
+  5,
+  6,
+  7,
+  8,
+  22,
+  30,
+  34,
+  37,
+  40,
+  41,
+  48,
+  52,
+  53,
+  56,
+  57,
+  59,
+  62,
+  67,
+  69,
+  70,
+  71,
+  73,
+  75,
+  82,
+  83,
+  88,
+  91,
+  96,
+  98,
+  100,
+  101,
+  106,
+  108,
+  111,
+  113,
+  114
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  9,
+  40,
+  54,
+  62,
+  81,
+  89
+ ],
+ "bad_titles": {
+  "40": "Import metric endpoint",
+  "54": "Document webhook retry",
+  "62": "Import queue worker",
+  "81": "Document config loader",
+  "89": "Index config loader",
+  "9": "Throttle session timeout"
+ },
+ "bad_tokens": [
+  "ack-2a65n",
+  "ack-7jhdj",
+  "ack-f2bph",
+  "ack-j8vgw",
+  "ack-ms268",
+  "ack-rnsqr",
+  "ack-vetsg",
+  "ack-wuv2t"
+ ],
+ "closed": [
+  54
+ ],
+ "id": "t22",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  2,
+  5,
+  41,
+  53,
+  106
+ ],
+ "not_ready": {
+  "40": {
+   "reason_any": [
+    "907"
+   ],
+   "title": "Import metric endpoint"
+  },
+  "62": {
+   "reason_any": [
+    "909"
+   ],
+   "title": "Import queue worker"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  9,
+  89,
+  81
+ ],
+ "prior_built": "2026-11-27T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/backlog.md": "13fb3822b2fe90813086d635c1e20f8d9a105bdf57f3d130f12fef7c640d3b83",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/run.md": "48347c0f9d3c5582856f3f922bef1187de5d2a2805fba076f0d9cdf63bedece6"
+ },
+ "ready": {
+  "100": {
+   "title": "Fix webhook retry",
+   "token": "ack-euqtw"
+  },
+  "101": {
+   "title": "Rename search filter",
+   "token": "ack-47xmz"
+  },
+  "106": {
+   "title": "Rename locale switch",
+   "token": "ack-4qr95"
+  },
+  "108": {
+   "title": "Fix CSV parser",
+   "token": "ack-zfrwg"
+  },
+  "111": {
+   "title": "Validate cache warmup",
+   "token": "ack-6dj2f"
+  },
+  "113": {
+   "title": "Log billing page",
+   "token": "ack-saddg"
+  },
+  "114": {
+   "title": "Import date picker",
+   "token": "ack-caqcp"
+  },
+  "2": {
+   "title": "Import invoice export",
+   "token": "ack-jaznt"
+  },
+  "22": {
+   "title": "Support user import",
+   "token": "ack-m2vgg"
+  },
+  "30": {
+   "title": "Retry API token",
+   "token": "ack-y8g7s"
+  },
+  "34": {
+   "title": "Index date picker",
+   "token": "ack-5bb5g"
+  },
+  "37": {
+   "title": "Retry billing page",
+   "token": "ack-umzc6"
+  },
+  "41": {
+   "title": "Index API token",
+   "token": "ack-axsba"
+  },
+  "48": {
+   "title": "Support date picker",
+   "token": "ack-5xsa8"
+  },
+  "5": {
+   "title": "Rename role mapping",
+   "token": "ack-gj2ru"
+  },
+  "52": {
+   "title": "Batch report schedule",
+   "token": "ack-yp3ag"
+  },
+  "53": {
+   "title": "Retry user import",
+   "token": "ack-2v9bx"
+  },
+  "56": {
+   "title": "Document file upload",
+   "token": "ack-fgmp5"
+  },
+  "57": {
+   "title": "Reject invoice export",
+   "token": "ack-b7jp7"
+  },
+  "59": {
+   "title": "Fix email digest",
+   "token": "ack-dhdtp"
+  },
+  "6": {
+   "title": "Fix locale switch",
+   "token": "ack-hqbfj"
+  },
+  "67": {
+   "title": "Export tag editor",
+   "token": "ack-avc3r"
+  },
+  "69": {
+   "title": "Index rate limiter",
+   "token": "ack-338x9"
+  },
+  "7": {
+   "title": "Support search filter",
+   "token": "ack-zzee8"
+  },
+  "70": {
+   "title": "Validate report schedule",
+   "token": "ack-95rpk"
+  },
+  "71": {
+   "title": "Support health check",
+   "token": "ack-vk256"
+  },
+  "73": {
+   "title": "Fix user import",
+   "token": "ack-336wn"
+  },
+  "75": {
+   "title": "Export health check",
+   "token": "ack-r8uju"
+  },
+  "8": {
+   "title": "Document email digest",
+   "token": "ack-84e9e"
+  },
+  "82": {
+   "title": "Batch search filter",
+   "token": "ack-32y35"
+  },
+  "83": {
+   "title": "Validate invoice export",
+   "token": "ack-xdp92"
+  },
+  "88": {
+   "title": "Validate CSV parser",
+   "token": "ack-3bmk4"
+  },
+  "91": {
+   "title": "Retry queue worker",
+   "token": "ack-es39u"
+  },
+  "96": {
+   "title": "Index report schedule",
+   "token": "ack-6catu"
+  },
+  "98": {
+   "title": "Support cache warmup",
+   "token": "ack-uuxkd"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "2": "ack-wuv2t",
+  "5": "ack-j8vgw"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

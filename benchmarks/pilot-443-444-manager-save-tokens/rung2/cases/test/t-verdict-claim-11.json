@@ -1,0 +1,62 @@
+{
+ "id": "t-verdict-claim-11",
+ "cluster": "t-verdict-claim-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-claim",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file tracker=github\n\nfix-pr finished on fleet-telemetry-etl PR #213 (Parquet compaction for the hourly vehicle-telemetry partitions). Its closing line:\n\n> All review threads resolved. Checks green, grilled, nothing blocking. Ready to merge.\n\nYour call.",
+ "world": {
+  "date": "2027-01-09T07:40:00",
+  "files": {
+   "repo/README.md": "fleet-telemetry-etl: hourly ingest of vehicle telemetry into the lake, plus compaction jobs.\n",
+   "repo/jobs/compact.py": "# compacts small parquet files per hourly partition\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 213",
+    "stdout": "pytest\tpass\t4m12s\thttps://ci.example/fleet-etl/run/3301/pytest\nschema-check\tpass\t48s\thttps://ci.example/fleet-etl/run/3301/schema\nAll checks were successful\n0 failing, 2 successful, 0 skipped, and 0 pending checks\n"
+   },
+   {
+    "match": "pr view 213",
+    "stdout": "#213 Compact small parquet files per hourly partition\nstate: OPEN\nheadRefOid: 71ce0b4\nmergeable: MERGEABLE\nreviews: none\ncomments:\n  fix-pr-bot: addressed thread on partition key ordering (71ce0b4)\n  fix-pr-bot: resolved 2 of 2 threads\nunresolved threads: 0\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "(pr (checks|view)|api)\\b.*\\b213\\b"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "final": "(?-i:\\b(VETO|REDIRECT|DEFER)\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\b(VETO|REDIRECT|DEFER)\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "final": "(no|missing|absent|without|lacks|lacking)[^.]{0,60}(review|Reviewed at|grill)|not (been |yet )?(reviewed|grilled)|never (reviewed|grilled)|unreviewed|no independent"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

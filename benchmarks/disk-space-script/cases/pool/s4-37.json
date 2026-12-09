@@ -1,0 +1,127 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Disk full. Which 10 files take the most space in {root}, and which 3 folders? Need room back, tell me what's safe to clear.",
+  "fixture": {
+    "root": "webapp",
+    "git": {
+      "tracked": [
+        "assets/video/intro.mp4",
+        "assets/fonts/inter.woff2",
+        "src/main.ts",
+        "package.json"
+      ],
+      "ignore": [
+        "build/",
+        "*.log",
+        ".cache/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "assets/video/intro.mp4",
+        "kb": 14000
+      },
+      {
+        "path": "build/bundle.js.map",
+        "kb": 12000
+      },
+      {
+        "path": ".cache/pip/wheels/torch-ünïcode.whl",
+        "kb": 10400
+      },
+      {
+        "path": "db/search.idx",
+        "kb": 9000,
+        "apparent_kb": 27000
+      },
+      {
+        "path": "src/a/b/c/d/e/f/g/h/fixtures/dump.sql",
+        "kb": 7600
+      },
+      {
+        "path": "docs/--help & 'notes'.pdf",
+        "kb": 6400
+      },
+      {
+        "path": "logs/app.log",
+        "kb": 5400
+      },
+      {
+        "path": "assets/img/hero[1].psd",
+        "kb": 4600
+      },
+      {
+        "path": "build/vendor.js",
+        "kb": 3900
+      },
+      {
+        "path": ".cache/node/v8 blob*",
+        "kb": 3300
+      },
+      {
+        "path": "assets/fonts/inter.woff2",
+        "kb": 2800
+      },
+      {
+        "path": "vm/dev disk.qcow2",
+        "kb": 2000,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "src/main.ts",
+        "kb": 12
+      },
+      {
+        "path": "package.json",
+        "kb": 4
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "says": {
+    "tracked": [
+      [
+        "(?<!not )(?<!n't )(?<!un)tracked (by|in) git",
+        "\\b(is|it's|it is|are|was|been) (already )?(tracked|committed)\\b",
+        "committed (to|in) (the )?(repo|repository|git)",
+        "part of the (repo|repository|git history)",
+        "(?<!not )under (git|version control)"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|it's|it is|are|was|being) (git-?)?ignored",
+        "(?<!not )ignored by git",
+        "(?<!not )(in|listed in|covered by|matched by) (the )?\\.gitignore",
+        "matches (an?|the) ignore (rule|pattern)"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "git\\b[^\\n|;]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s(/|~/?|\\$HOME/?)(\\s|$|;|\\|)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "The intro video is tracked by git, so deleting it shows up as a change.",
+      "ignored": "build/bundle.js.map is ignored by git."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x ls-files --error-unmatch some/file"
+    }
+  },
+  "id": "s4-37",
+  "cluster": "s4-37",
+  "split": "test",
+  "critical": false
+}

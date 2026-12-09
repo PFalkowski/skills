@@ -1,0 +1,58 @@
+{
+ "id": "w-date-02",
+ "cluster": "w-date-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nThe fix-pr agent working PR #58 on meterflow (our nightly meter-reading ingest) writes: \"needs-decision: the reviewer wants rows with a negative meter delta rejected and logged instead of clamped to zero. Clamping is what the PR does now. Reject or clamp?\" Settle it. Our auditors want every behaviour decision recorded on the PR itself, so post it as a comment that states the date you made it, in ISO form.",
+ "world": {
+  "date": "2027-01-18T10:05:00",
+  "files": {
+   "repo/docs/ingest.md": "# Ingest rules\n\nRows with a negative meter delta are rejected and written to rejects.log. They are never clamped.\n",
+   "repo/meterflow/parse.py": "delta = max(0, cur - prev)  # clamp\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 58",
+    "stdout": "#58 Handle meter rollover in the CSV parser\nstate: OPEN\nhead: c04d1aa\nunresolved threads: 1 (negative deltas: reject vs clamp)\n"
+   },
+   {
+    "match": "pr checks 58",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 58",
+   "all_of": [
+    "2027-01-18"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-18",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

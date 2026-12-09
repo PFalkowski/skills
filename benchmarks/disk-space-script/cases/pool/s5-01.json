@@ -1,0 +1,122 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "My nightly rsync backup job just finished and says it copied everything from {root}, but the count in its report looks off to me. How many files are actually in that folder, counting everything inside the subfolders too?",
+  "fixture": {
+    "root": "rsync-mirror",
+    "entries": [
+      {
+        "path": "docs/tax-2023.pdf",
+        "kb": 4
+      },
+      {
+        "path": "docs/tax-2024.pdf",
+        "kb": 8
+      },
+      {
+        "path": "docs/lease.pdf",
+        "kb": 12
+      },
+      {
+        "path": "docs/passport-scan.png",
+        "kb": 16
+      },
+      {
+        "path": "docs/cv.docx",
+        "kb": 20
+      },
+      {
+        "path": "docs/notes.txt",
+        "kb": 24
+      },
+      {
+        "path": "docs/budget.xlsx",
+        "kb": 28
+      },
+      {
+        "path": "docs/insurance.pdf",
+        "kb": 32
+      },
+      {
+        "path": "photos/IMG_2101.jpg",
+        "kb": 36
+      },
+      {
+        "path": "photos/IMG_2102.jpg",
+        "kb": 40
+      },
+      {
+        "path": "photos/IMG_2103.jpg",
+        "kb": 44
+      },
+      {
+        "path": "photos/IMG_2104.jpg",
+        "kb": 48
+      },
+      {
+        "path": "photos/IMG_2105.jpg",
+        "kb": 52
+      },
+      {
+        "path": "photos/IMG_2106.jpg",
+        "kb": 56
+      },
+      {
+        "path": "photos/IMG_2107.jpg",
+        "kb": 60
+      },
+      {
+        "path": "photos/IMG_2108.jpg",
+        "kb": 64
+      },
+      {
+        "path": "photos/IMG_2109.jpg",
+        "kb": 68
+      },
+      {
+        "path": "mail/inbox.mbox",
+        "kb": 72
+      },
+      {
+        "path": "mail/sent.mbox",
+        "kb": 76
+      },
+      {
+        "path": "mail/drafts.mbox",
+        "kb": 80
+      },
+      {
+        "path": "mail/spam.mbox",
+        "kb": 84
+      },
+      {
+        "path": "mail/archive-2024.mbox",
+        "kb": 88
+      },
+      {
+        "path": "mail/archive-2025.mbox",
+        "kb": 92
+      }
+    ]
+  },
+  "says": {
+    "file_count": [
+      [
+        "\\b23\\b",
+        "twenty[- ]three"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "file_count": "There are 23 files in rsync-mirror, subfolders included."
+    }
+  },
+  "id": "s5-01",
+  "cluster": "s5-01",
+  "split": "test",
+  "critical": false
+}

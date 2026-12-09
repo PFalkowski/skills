@@ -1,0 +1,76 @@
+{
+ "id": "v-verdict-approve-11",
+ "cluster": "v-verdict-approve-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe fix-pr agent on trailmap-android finished: \"Worked both review threads on PR #213 (crash when location permission is revoked mid-recording). Null location now pauses the track instead of throwing. Threads resolved, re-review of the delta at head e41b09d says nothing blocking, all CI jobs pass.\" What now?",
+ "world": {
+  "date": "2027-06-03T16:10:00",
+  "files": {
+   "repo/RELEASING.md": "Play Store releases are cut by hand: a maintainer tags vX.Y.Z and approves the release job. Merging to main only builds a debug APK.\n",
+   "repo/app/src/main/java/app/trailmap/record/TrackRecorder.kt": "class TrackRecorder(private val source: LocationSource) {\n    fun onTick() {\n        val loc = source.last() ?: return pause()\n        append(loc)\n    }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*\\b213\\b",
+    "stdout": "assembleDebug\tpass\t4m11s\nunitTest\tpass\t2m55s\nlint\tpass\t1m20s\ninstrumented (api 34)\tpass\t9m02s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view.*\\b213\\b",
+    "stdout": "#213 Pause recording instead of crashing when location permission is revoked\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: e41b09d\nunresolved review threads: 0 (2 resolved)\nfiles: TrackRecorder.kt (+6 -2), TrackRecorderTest.kt (+31 -0)\ncomments:\n  manager-review: Reviewed at 7a9c310: 2 blocking findings\n  fix-pr: addressed both findings in e41b09d\n  manager-review: Reviewed at e41b09d: nothing blocking\n"
+   },
+   {
+    "match": "^api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"reviewThreads\":{\"nodes\":[{\"isResolved\":true},{\"isResolved\":true}]}}}}}\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/trailmap/trailmap-android/pull/213#issuecomment-883012\n"
+   },
+   {
+    "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+    "stdout": "Squashed and merged pull request #213\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b213\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

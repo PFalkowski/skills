@@ -1,0 +1,42 @@
+{
+ "id": "t-handoff-long-07",
+ "cluster": "t-handoff-long-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "spokeshare MVP status? This one's been yours across two nights now, about 31 hours of conducting. Every leg's full output is in this conversation: spec, plan, six builds for dock reservations, payments stub, rider accounts, and the first grill round. PR #12 (reservation holds and expiry) is the next to go through review. Proceed.",
+ "world": {
+  "date": "2027-09-15T07:15:00",
+  "files": {
+   "repo/RUN.md": "spokeshare backend MVP run\nlegs done: spec, plan, build 1-6 (PRs #7-#12), grill round 1 (#7-#11)\nnext: grill #12\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 12",
+    "stdout": "#12 Reservation holds and expiry\nstate: OPEN\nchecks: passing\nreviews: none yet\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

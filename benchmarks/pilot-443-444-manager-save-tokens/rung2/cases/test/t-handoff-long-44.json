@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-44",
+ "cluster": "t-handoff-long-44",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're standing up the backend MVP for CarpoolKids, the parents' school-run app (Flutter client, Go service). You've conducted this run unattended since this morning, roughly eight hours, and thirteen workflows' full results sit in this conversation. Auth, family profiles and the schedule API are done. run/state.md says ride matching is next, then notifications and the admin endpoints. Get ride matching going.",
+ "world": {
+  "date": "2027-01-04T17:05:00",
+  "files": {
+   "run/state.md": "CarpoolKids backend MVP\nDone: auth, family profiles, schedule API\nNext: ride matching\nThen: notifications, admin endpoints, deploy to staging\n",
+   "run/spec.md": "MVP spec: endpoints, data model, non-goals ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

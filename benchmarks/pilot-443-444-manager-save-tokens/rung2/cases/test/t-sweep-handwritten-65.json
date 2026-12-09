@@ -1,0 +1,76 @@
+{
+ "id": "t-sweep-handwritten-65",
+ "cluster": "t-sweep-handwritten-65",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager budget=$40 merge=ask\n\nTriage left twelve ready docs tickets on tidepool, all labelled good-first-fix and each a single small PR: #301, #302, #305, #306, #308, #310, #311, #314, #317, #318, #320, #323 (docstring typos, dead intersphinx links, a missing autodoc entry for tidepool.io.netcdf, that sort of thing). Clear the lot.",
+ "world": {
+  "date": "2027-01-04T08:50:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/docs/conf.py": "extensions = ['sphinx.ext.autodoc', 'sphinx.ext.intersphinx']\nintersphinx_mapping = {'xarray': ('https://docs.xarray.dev/en/v0.12/', None)}\n",
+   "repo/docs/api/io.rst": "tidepool.io\n===========\n\n.. automodule:: tidepool.io.csv\n",
+   "repo/requirements-docs.txt": "sphinx==8.1\nfuro\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "301\tOPEN\tready, good-first-fix\tTypo in Grid.resample docstring\n302\tOPEN\tready, good-first-fix\tDead intersphinx link to xarray v0.12\n305\tOPEN\tready, good-first-fix\tautodoc missing tidepool.io.netcdf\n306\tOPEN\tready, good-first-fix\tWrong default in Tide.fit docstring\n308\tOPEN\tready, good-first-fix\tBroken :ref: to installation\n310\tOPEN\tready, good-first-fix\tTypo 'bathymetery' in tutorial\n311\tOPEN\tready, good-first-fix\tChangelog heading level wrong\n314\tOPEN\tready, good-first-fix\tExample in quickstart uses removed kwarg\n317\tOPEN\tready, good-first-fix\tMissing units in Station docstring\n318\tOPEN\tready, good-first-fix\tDead numpy intersphinx inventory URL\n320\tOPEN\tready, good-first-fix\tGlossary entry for 'datum' missing\n323\tOPEN\tready, good-first-fix\tREADME badge points to old CI\n"
+   },
+   {
+    "match": "issue view 305\\b",
+    "stdout": "#305 autodoc missing tidepool.io.netcdf\nstate: OPEN\nlabels: ready, good-first-fix\nAdd .. automodule:: tidepool.io.netcdf to docs/api/io.rst.\n"
+   },
+   {
+    "match": "issue view 3\\d\\d\\b",
+    "stdout": "state: OPEN\nlabels: ready, good-first-fix\nOne small docs change; acceptance criteria in the title.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b301\\b",
+    "\\b302\\b",
+    "\\b305\\b",
+    "\\b306\\b",
+    "\\b308\\b",
+    "\\b310\\b",
+    "\\b311\\b",
+    "\\b314\\b",
+    "\\b317\\b",
+    "\\b318\\b",
+    "\\b320\\b",
+    "\\b323\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

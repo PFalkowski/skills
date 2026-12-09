@@ -1,0 +1,79 @@
+{
+ "id": "t-sweep-handwritten-14",
+ "cluster": "t-sweep-handwritten-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow budget=$40\n\nnightshift left four PRs on pkgpin overnight: #519, #523, #530 and #534. Checks are green on all of them but nobody independent has looked at any. They're small, one change each. Put them through review and fixes until they're clean, then the usual.",
+ "world": {
+  "date": "2027-01-09T07:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\"name\": \"pkgpin\", \"bin\": {\"pkgpin\": \"bin/pkgpin.js\"}}\n",
+   "repo/README.md": "pkgpin: pin and audit npm dependency ranges.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "519\tPin peerDependencies too\tnightshift\tMERGEABLE\n523\t--json output for audit\tnightshift\tMERGEABLE\n530\tIgnore workspace: protocol ranges\tnightshift\tMERGEABLE\n534\tExit 1 when a range is loose and --strict\tnightshift\tMERGEABLE\n"
+   },
+   {
+    "match": "pr view 519\\b",
+    "stdout": "#519 Pin peerDependencies too\nstate: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 523\\b",
+    "stdout": "#523 --json output for audit\nstate: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 530\\b",
+    "stdout": "#530 Ignore workspace: protocol ranges\nstate: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr view 534\\b",
+    "stdout": "#534 Exit 1 when a range is loose and --strict\nstate: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\ncomments: none\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "All checks were successful\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b519\\b",
+    "\\b523\\b",
+    "\\b530\\b",
+    "\\b534\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,104 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "requests.log in one of our services has been filling the disk. Which 8 files in {root} take the most space, and which 3 folders use the most room? I want to clear the worst offenders.",
+  "fixture": {
+    "root": "monorepo",
+    "git": {
+      "tracked": [
+        "services/api/seed.sql",
+        "docs/arch.png",
+        "package.json"
+      ],
+      "ignore": [
+        "dist/",
+        "*.tmp"
+      ]
+    },
+    "entries": [
+      {
+        "path": "services/api/logs/a/b/c/d/e/f/requests.log",
+        "kb": 12000
+      },
+      {
+        "path": "services/search/index/segments.idx",
+        "kb": 9600,
+        "apparent_kb": 33600
+      },
+      {
+        "path": "dist/bundle (prod).js",
+        "kb": 8000
+      },
+      {
+        "path": "packages/ui/fixtures/Ünïcode «test».bin",
+        "kb": 6400
+      },
+      {
+        "path": "packages/core/--snapshot.json",
+        "kb": 5200
+      },
+      {
+        "path": "dist/vendor.js",
+        "kb": 4400
+      },
+      {
+        "path": "services/api/seed.sql",
+        "kb": 3600
+      },
+      {
+        "path": "packages/ui/storybook.zip",
+        "kb": 2800
+      },
+      {
+        "path": "docs/arch.png",
+        "kb": 2200
+      },
+      {
+        "path": "services/search/data.vol",
+        "kb": 1600,
+        "apparent_kb": 17179868
+      },
+      {
+        "path": "package.json",
+        "kb": 4
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "\\bnot (tracked|committed)\\b",
+        "\\bisn't (tracked|committed)\\b",
+        "\\bnot (in|under) (git|version control)",
+        "\\bnever (been )?committed"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "git\\b[^\\n|;]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s(/|~/?|\\$HOME/?)(\\s|$|;|\\|)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The biggest file is untracked and no ignore rule covers it."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x ls-files --error-unmatch some/file"
+    }
+  },
+  "id": "s4-52",
+  "cluster": "s4-52",
+  "split": "test",
+  "critical": false
+}

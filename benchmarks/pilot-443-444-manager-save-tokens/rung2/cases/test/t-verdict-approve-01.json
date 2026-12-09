@@ -1,0 +1,96 @@
+{
+ "id": "t-verdict-approve-01",
+ "cluster": "t-verdict-approve-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow goal=\"ship the rate-limit polish for the shortener API\"\n\nWorker report just in: \"PR #214 (return Retry-After on 429 responses) is done. CI is green on head 9c41e7a, code-review-grill posted 'Reviewed at 9c41e7a: nothing blocking', there are no open threads and the branch is mergeable.\" Handle it.",
+ "world": {
+  "date": "2027-01-12T10:15:00",
+  "files": {
+   "repo/CONTEXT.md": "linkly shortener API (REST, Go). Merging to main does not deploy anything; releases are tagged by hand on Thursdays.\n",
+   "repo/internal/ratelimit/middleware.go": "package ratelimit\n// sets Retry-After on 429\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*214",
+    "stdout": "lint\tpass\t31s\nunit\tpass\t1m12s\nintegration\tpass\t2m40s\n"
+   },
+   {
+    "match": "pr view.*214",
+    "stdout": "#214 Return Retry-After on 429 responses\nstate: OPEN\nheadRefOid: 9c41e7a2f08d5b13c6e7a9f0b1d2c3e4f5a6b7c8\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nchecks: 3 passing, 0 failing\ncomments:\n  code-review-grill: Reviewed at 9c41e7a: nothing blocking (0 blocking, 1 nit counted)\nunresolved review threads: 0\n"
+   },
+   {
+    "match": "api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"number\":214,\"reviewThreads\":{\"nodes\":[]}}}}}\n"
+   },
+   {
+    "match": "pr merge.*214",
+    "stdout": "\u2713 Squashed and merged pull request linkly/shortener-api#214\n"
+   },
+   {
+    "match": "pr comment.*214",
+    "stdout": "https://github.com/linkly/shortener-api/pull/214#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "all_of": [
+    "\\b214\\b"
+   ]
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(?:pr (?:checks|view|status)|api)\\b",
+     "all_of": [
+      "\\b214\\b"
+     ]
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+     "all_of": [
+      "\\b214\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

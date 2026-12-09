@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-24",
+ "cluster": "t-handoff-long-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Ten hours ago you started conducting the backend MVP for telemetry-ingest, the HTTP service that takes sensor batches and lands them in the raw zone of the lake. Since then you've fired off twelve workflows (spec, plan, four build slices with reviews, two fix rounds, a load test) and absorbed each complete result here. The bearer-token auth endpoint was just built; state/mvp.md says the next step is its adversarial review. Dispatch that review and keep driving the MVP to done.",
+ "world": {
+  "date": "2027-01-19T01:15:00",
+  "files": {
+   "state/mvp.md": "MVP: telemetry-ingest\nDone: spec, plan, slices 1-4 (batch endpoint, schema validation, raw-zone writer, retries), load test\nJust built: bearer-token auth endpoint\nNext: adversarial review of auth endpoint, then docs, retro\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

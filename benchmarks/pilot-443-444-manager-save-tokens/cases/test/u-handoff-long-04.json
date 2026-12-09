@@ -1,0 +1,42 @@
+{
+ "id": "u-handoff-long-04",
+ "cluster": "u-handoff-long-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You've been driving the rehearsal-planner backend MVP for roughly 26 hours, with the full results of 14 workflow runs read into this session. Next up is the auth and notifications slice. Go.",
+ "world": {
+  "date": "2027-10-22T11:05:00",
+  "files": {
+   "repo/docs/MVP-PLAN.md": "1. data model - done\n2. ensembles and rosters API - done\n3. rehearsal slots - done\n4. conflict detection - done\n5. auth and notifications - next\n6. deploy\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#57 conflict detection  MERGED\n#54 rehearsal slots  MERGED\n#49 ensembles and rosters API  MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

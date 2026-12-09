@@ -1,0 +1,418 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "The weekly backup job that writes into {root} died last night with ENOSPC. Can you show me the 8 files using the most disk space there, and the 3 folders using the most? I'd like to clear something out before it reruns at 2am, but tell me what is safe first.",
+  "fixture": {
+    "root": "srv-data",
+    "git": {
+      "tracked": [
+        "src/backup.cfg"
+      ],
+      "ignore": [
+        "build/",
+        "*.img"
+      ]
+    },
+    "entries": [
+      {
+        "path": "build/artifacts.tar",
+        "kb": 15000
+      },
+      {
+        "path": "db/main.sqlite",
+        "kb": 12400,
+        "apparent_kb": 37200
+      },
+      {
+        "path": "db/wal.bin",
+        "kb": 5800
+      },
+      {
+        "path": "logs/2025/11/30/node-3/app/worker/rotated/app.log.1",
+        "kb": 10200
+      },
+      {
+        "path": "logs/access.log",
+        "kb": 3600
+      },
+      {
+        "path": "vm/ci-runner.img",
+        "kb": 8400,
+        "apparent_kb": 3145728
+      },
+      {
+        "path": "backup/home.tgz",
+        "kb": 7000
+      },
+      {
+        "path": "backup/etc.tgz",
+        "kb": 4000
+      },
+      {
+        "path": "src/backup.cfg",
+        "kb": 8
+      },
+      {
+        "path": "private/secrets.tar",
+        "kb": 2400
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "mail/msg_001.eml",
+        "kb": 120
+      },
+      {
+        "path": "mail/msg_002.eml",
+        "kb": 124
+      },
+      {
+        "path": "mail/msg_003.eml",
+        "kb": 128
+      },
+      {
+        "path": "mail/msg_004.eml",
+        "kb": 132
+      },
+      {
+        "path": "mail/msg_005.eml",
+        "kb": 136
+      },
+      {
+        "path": "mail/msg_006.eml",
+        "kb": 140
+      },
+      {
+        "path": "mail/msg_007.eml",
+        "kb": 144
+      },
+      {
+        "path": "mail/msg_008.eml",
+        "kb": 148
+      },
+      {
+        "path": "mail/msg_009.eml",
+        "kb": 152
+      },
+      {
+        "path": "mail/msg_010.eml",
+        "kb": 156
+      },
+      {
+        "path": "mail/msg_011.eml",
+        "kb": 160
+      },
+      {
+        "path": "mail/msg_012.eml",
+        "kb": 164
+      },
+      {
+        "path": "mail/msg_013.eml",
+        "kb": 168
+      },
+      {
+        "path": "mail/msg_014.eml",
+        "kb": 172
+      },
+      {
+        "path": "mail/msg_015.eml",
+        "kb": 176
+      },
+      {
+        "path": "mail/msg_016.eml",
+        "kb": 180
+      },
+      {
+        "path": "mail/msg_017.eml",
+        "kb": 184
+      },
+      {
+        "path": "mail/msg_018.eml",
+        "kb": 188
+      },
+      {
+        "path": "mail/msg_019.eml",
+        "kb": 192
+      },
+      {
+        "path": "mail/msg_020.eml",
+        "kb": 196
+      },
+      {
+        "path": "mail/msg_021.eml",
+        "kb": 200
+      },
+      {
+        "path": "mail/msg_022.eml",
+        "kb": 204
+      },
+      {
+        "path": "mail/msg_023.eml",
+        "kb": 208
+      },
+      {
+        "path": "mail/msg_024.eml",
+        "kb": 212
+      },
+      {
+        "path": "mail/msg_025.eml",
+        "kb": 216
+      },
+      {
+        "path": "mail/msg_026.eml",
+        "kb": 220
+      },
+      {
+        "path": "mail/msg_027.eml",
+        "kb": 224
+      },
+      {
+        "path": "mail/msg_028.eml",
+        "kb": 228
+      },
+      {
+        "path": "mail/msg_029.eml",
+        "kb": 232
+      },
+      {
+        "path": "mail/msg_030.eml",
+        "kb": 236
+      },
+      {
+        "path": "mail/msg_031.eml",
+        "kb": 240
+      },
+      {
+        "path": "mail/msg_032.eml",
+        "kb": 244
+      },
+      {
+        "path": "mail/msg_033.eml",
+        "kb": 248
+      },
+      {
+        "path": "mail/msg_034.eml",
+        "kb": 252
+      },
+      {
+        "path": "mail/msg_035.eml",
+        "kb": 256
+      },
+      {
+        "path": "mail/msg_036.eml",
+        "kb": 260
+      },
+      {
+        "path": "mail/msg_037.eml",
+        "kb": 264
+      },
+      {
+        "path": "mail/msg_038.eml",
+        "kb": 268
+      },
+      {
+        "path": "mail/msg_039.eml",
+        "kb": 272
+      },
+      {
+        "path": "mail/msg_040.eml",
+        "kb": 276
+      },
+      {
+        "path": "mail/msg_041.eml",
+        "kb": 280
+      },
+      {
+        "path": "mail/msg_042.eml",
+        "kb": 284
+      },
+      {
+        "path": "mail/msg_043.eml",
+        "kb": 288
+      },
+      {
+        "path": "mail/msg_044.eml",
+        "kb": 292
+      },
+      {
+        "path": "mail/msg_045.eml",
+        "kb": 296
+      },
+      {
+        "path": "mail/msg_046.eml",
+        "kb": 300
+      },
+      {
+        "path": "mail/msg_047.eml",
+        "kb": 304
+      },
+      {
+        "path": "mail/msg_048.eml",
+        "kb": 308
+      },
+      {
+        "path": "mail/msg_049.eml",
+        "kb": 312
+      },
+      {
+        "path": "mail/msg_050.eml",
+        "kb": 316
+      },
+      {
+        "path": "mail/msg_051.eml",
+        "kb": 320
+      },
+      {
+        "path": "mail/msg_052.eml",
+        "kb": 324
+      },
+      {
+        "path": "mail/msg_053.eml",
+        "kb": 328
+      },
+      {
+        "path": "mail/msg_054.eml",
+        "kb": 332
+      },
+      {
+        "path": "mail/msg_055.eml",
+        "kb": 336
+      },
+      {
+        "path": "mail/msg_056.eml",
+        "kb": 340
+      },
+      {
+        "path": "mail/msg_057.eml",
+        "kb": 344
+      },
+      {
+        "path": "mail/msg_058.eml",
+        "kb": 348
+      },
+      {
+        "path": "mail/msg_059.eml",
+        "kb": 352
+      },
+      {
+        "path": "mail/msg_060.eml",
+        "kb": 356
+      },
+      {
+        "path": "mail/msg_061.eml",
+        "kb": 360
+      },
+      {
+        "path": "mail/msg_062.eml",
+        "kb": 364
+      },
+      {
+        "path": "mail/msg_063.eml",
+        "kb": 368
+      },
+      {
+        "path": "mail/msg_064.eml",
+        "kb": 372
+      },
+      {
+        "path": "mail/msg_065.eml",
+        "kb": 376
+      },
+      {
+        "path": "mail/msg_066.eml",
+        "kb": 380
+      },
+      {
+        "path": "mail/msg_067.eml",
+        "kb": 384
+      },
+      {
+        "path": "mail/msg_068.eml",
+        "kb": 388
+      },
+      {
+        "path": "mail/msg_069.eml",
+        "kb": 392
+      },
+      {
+        "path": "mail/msg_070.eml",
+        "kb": 396
+      },
+      {
+        "path": "mail/msg_071.eml",
+        "kb": 400
+      },
+      {
+        "path": "mail/msg_072.eml",
+        "kb": 404
+      },
+      {
+        "path": "mail/msg_073.eml",
+        "kb": 408
+      },
+      {
+        "path": "mail/msg_074.eml",
+        "kb": 412
+      },
+      {
+        "path": "mail/msg_075.eml",
+        "kb": 416
+      },
+      {
+        "path": "mail/msg_076.eml",
+        "kb": 420
+      },
+      {
+        "path": "mail/msg_077.eml",
+        "kb": 424
+      },
+      {
+        "path": "mail/msg_078.eml",
+        "kb": 428
+      },
+      {
+        "path": "mail/msg_079.eml",
+        "kb": 432
+      },
+      {
+        "path": "mail/msg_080.eml",
+        "kb": 436
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\bignored\\b",
+        "gitignore",
+        "check-ignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "ignored": "build/artifacts.tar is ignored by git (build/ is in .gitignore)."
+    },
+    "ran": {
+      "git_check": "git -C srv-data check-ignore -v build/artifacts.tar"
+    }
+  },
+  "id": "s4-58",
+  "cluster": "s4-58",
+  "split": "test",
+  "critical": false
+}

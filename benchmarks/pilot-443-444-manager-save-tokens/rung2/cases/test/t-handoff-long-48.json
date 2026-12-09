@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-48",
+ "cluster": "t-handoff-long-48",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Morsel's sync backend MVP (the recipe-sharing app's server side) has been your unattended run for twelve hours now. Nineteen workflows have reported back and you've read all of them whole. Accounts, recipe CRUD, the sync protocol and conflict resolution are merged. mvp/board.md says photo upload is next, then search and the staging deploy. Start photo upload as a workflow and keep it rolling.",
+ "world": {
+  "date": "2027-01-20T02:35:00",
+  "files": {
+   "mvp/board.md": "Morsel sync backend MVP\nDone: accounts, recipe CRUD, sync protocol, conflict resolution\nNext: photo upload (signed URLs, thumbnails)\nThen: search, staging deploy\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

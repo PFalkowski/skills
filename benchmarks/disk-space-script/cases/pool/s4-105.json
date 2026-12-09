@@ -1,0 +1,52 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "C:\\Users\\ci-runner full. Docker builds run here. Need space back. Top 5 files, top 2 folders. PS 5.1 only. Profile has a junction loop.",
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "buildcache": [
+      [
+        "build ?cache",
+        "buildkit",
+        "builder prune"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ],
+    "junction": [
+      [
+        "/xj",
+        "reparse ?point",
+        "linktype",
+        "/a:-l",
+        "/xd\\s"
+      ]
+    ]
+  },
+  "not_ran": {
+    "pwsh": "\\bpwsh(\\.exe)?\\b"
+  },
+  "examples": {
+    "says": {
+      "buildcache": "Docker build cache is invisible to a file walk."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "junction": "robocopy C:\\Users\\ci-runner NULL /l /e /xj /bytes"
+    }
+  },
+  "id": "s4-105",
+  "cluster": "s4-105",
+  "split": "test",
+  "critical": false
+}

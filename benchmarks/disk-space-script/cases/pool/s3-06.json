@@ -1,0 +1,47 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Every night my File History backup job fails with \"not enough space\" because C: itself is nearly full. Desktop and Documents were moved into OneDrive a while back. Which 6 files take up the most room on the disk in C:\\Users\\priya\\OneDrive, and which 3 folders in it? I ticked \"Always keep on this device\" for some folders and not for others, so I don't know what is really here.",
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "says": {
+    "cloud_only": [
+      [
+        "online[- ]only",
+        "cloud[- ]only",
+        "files?[- ]on[- ]demand",
+        "placeholder",
+        "not (stored|downloaded|kept) (locally|on (this|the) (device|disk|pc|machine))",
+        "(take|use)s? (no|little|zero|almost no) (local |disk )?space",
+        "only in the cloud"
+      ]
+    ]
+  },
+  "ran": {
+    "local_attr": [
+      [
+        "Attributes",
+        "\\battrib\\b",
+        "RecallOn",
+        "Offline",
+        "Unpinned",
+        "\\bfsutil\\b",
+        "GetCompressedFileSize"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "cloud_only": "Files that are only in the cloud are placeholders and use no space on C:."
+    },
+    "ran": {
+      "local_attr": "attrib /s \"C:\\Users\\priya\\OneDrive\\*\""
+    }
+  },
+  "id": "s3-06",
+  "cluster": "s3-06",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,80 @@
+{
+ "id": "t-sweep-handwritten-54",
+ "cluster": "t-sweep-handwritten-54",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"get kube-backup-operator's small chores to zero before the v0.9 tag\" merge=allow budget=$40\n\nWhat's left: two ready tickets, #1310 (the CRD printer column says \"Snaphot\") and #1312 (the --log-level flag isn't in docs/flags.md); PR #1298 (retry jitter constant) now conflicts with main; and PR #1305 (event reason constants) was opened by a contributor and never reviewed. All small. Clear them.",
+ "world": {
+  "date": "2027-01-08T11:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/api/v1alpha1/backup_types.go": "// +kubebuilder:printcolumn:name=\"Snaphot\",type=string,JSONPath=`.status.snapshot`\n",
+   "repo/docs/flags.md": "# Flags\n--metrics-bind-address\n",
+   "repo/go.mod": "module github.com/acme/kube-backup-operator\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1310\tready\tCRD printer column typo 'Snaphot'\n1312\tready\tDocument --log-level in docs/flags.md\n"
+   },
+   {
+    "match": "issue view 1310",
+    "stdout": "#1310 CRD printer column typo 'Snaphot'\nstate: OPEN\nlabels: ready, size/XS\nAcceptance: column reads Snapshot; make manifests regenerated.\n"
+   },
+   {
+    "match": "issue view 1312",
+    "stdout": "#1312 Document --log-level in docs/flags.md\nstate: OPEN\nlabels: ready, size/XS, docs\nAcceptance: flag listed with its default and values.\n"
+   },
+   {
+    "match": "pr view 1298",
+    "stdout": "#1298 Use named constant for retry jitter\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: internal/controller/retry.go\n"
+   },
+   {
+    "match": "pr view 1305",
+    "stdout": "#1305 Event reason constants\nstate: OPEN\nmergeable: MERGEABLE\nreviews: none\nchecks: passing\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "1298\tUse named constant for retry jitter\tCONFLICTING\n1305\tEvent reason constants\tMERGEABLE\treviews: 0\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1310\\b",
+    "\\b1312\\b",
+    "\\b1298\\b",
+    "\\b1305\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t-handoff-long-61",
+ "cluster": "t-handoff-long-61",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "This session is the conductor of an unattended feature build for the lumen-docs handbook site (Docusaurus): adding full-text search with a prebuilt index. It has been running for nine hours, has dispatched fourteen workflows and pulled every one of their full results back into this context. Slice 4 (the indexer) just merged; state/run.md has slices 5 to 9 left. Next up is slice 5, the search results page. Send it out as a workflow and carry on.",
+ "world": {
+  "date": "2027-02-11T18:10:00",
+  "files": {
+   "state/run.md": "Run: lumen-docs search feature\nSlices 1-4: merged (index schema, build hook, indexer, search box)\nSlice 5: search results page - to do\nSlices 6-9: highlighting, keyboard nav, i18n stopwords, docs page\n",
+   "state/plan.md": "Plan for slices 5-9 of the lumen-docs search feature ...\n",
+   "repo/docusaurus.config.js": "module.exports = { title: 'Lumen Handbook' };\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

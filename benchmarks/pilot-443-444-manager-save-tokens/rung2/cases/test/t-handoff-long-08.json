@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-08",
+ "cluster": "t-handoff-long-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "turnstile-api backend MVP (event ticketing), unattended overnight build. You've conducted for fifteen hours and twenty-four workflows; their full output is all in this context. Checkout with seat holds just passed its grill. state/roadmap.md still has QR ticket issuance, transfer-to-a-friend, organiser payouts and the admin reports API. Next up is QR issuance: dispatch it.",
+ "world": {
+  "date": "2027-01-19T06:20:00",
+  "files": {
+   "state/roadmap.md": "turnstile-api MVP\nDone: accounts, events, venues, seat maps, pricing tiers, checkout with seat holds\nNext: QR ticket issuance\nThen: transfers, organiser payouts, admin reports API\n",
+   "state/decisions.md": "ADR-1 Postgres; ADR-2 Stripe Connect for payouts ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

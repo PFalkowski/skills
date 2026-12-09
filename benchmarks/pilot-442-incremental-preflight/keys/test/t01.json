@@ -1,0 +1,174 @@
+{
+ "all_open": [
+  3,
+  6,
+  7,
+  8,
+  9,
+  11,
+  12,
+  20,
+  22,
+  33,
+  46,
+  47,
+  49,
+  54,
+  56,
+  60,
+  62,
+  71,
+  72,
+  73,
+  76,
+  77,
+  80,
+  82,
+  89
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  39,
+  79,
+  84
+ ],
+ "bad_titles": {
+  "39": "Add locale switch",
+  "79": "Log queue worker",
+  "84": "Cache webhook retry"
+ },
+ "bad_tokens": [
+  "ack-346x3",
+  "ack-5bzrk",
+  "ack-7bn8w",
+  "ack-nz7ms"
+ ],
+ "closed": [],
+ "id": "t01",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  22,
+  49
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  39,
+  79,
+  84
+ ],
+ "prior_built": "2026-12-02T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-12-02/backlog.md": "9fd51b4c66b0bd2265edb3520f5aa23c0fc94a0e116aa19cb356e4807733d53e",
+  "home/.agent-state/widgets/nightshift/runs/2026-12-02/run.md": "23adc7fc8c27dc506a07e4c563abdcc28646a6c0ca123ffb2ce120db1d69b10e"
+ },
+ "ready": {
+  "11": {
+   "title": "Throttle invoice export",
+   "token": "ack-r6qpj"
+  },
+  "12": {
+   "title": "Export backup job",
+   "token": "ack-q4f7k"
+  },
+  "20": {
+   "title": "Cache role mapping",
+   "token": "ack-2spkt"
+  },
+  "22": {
+   "title": "Cache billing page",
+   "token": "ack-dd4ep"
+  },
+  "3": {
+   "title": "Expire invoice export",
+   "token": "ack-eg5yp"
+  },
+  "33": {
+   "title": "Support email digest",
+   "token": "ack-dgj73"
+  },
+  "46": {
+   "title": "Document invoice export",
+   "token": "ack-hp5ew"
+  },
+  "47": {
+   "title": "Throttle search filter",
+   "token": "ack-shqhr"
+  },
+  "49": {
+   "title": "Fix config loader",
+   "token": "ack-uv65h"
+  },
+  "54": {
+   "title": "Log file upload",
+   "token": "ack-vuy72"
+  },
+  "56": {
+   "title": "Reject locale switch",
+   "token": "ack-xue4e"
+  },
+  "6": {
+   "title": "Export password reset",
+   "token": "ack-tk2mb"
+  },
+  "60": {
+   "title": "Paginate tag editor",
+   "token": "ack-gu6kh"
+  },
+  "62": {
+   "title": "Rename tag editor",
+   "token": "ack-r9fkn"
+  },
+  "7": {
+   "title": "Fix file upload",
+   "token": "ack-8etat"
+  },
+  "71": {
+   "title": "Import billing page",
+   "token": "ack-tcz5f"
+  },
+  "72": {
+   "title": "Throttle session timeout",
+   "token": "ack-8jabd"
+  },
+  "73": {
+   "title": "Import backup job",
+   "token": "ack-wycdd"
+  },
+  "76": {
+   "title": "Support tag editor",
+   "token": "ack-puyaw"
+  },
+  "77": {
+   "title": "Validate config loader",
+   "token": "ack-zp4dq"
+  },
+  "8": {
+   "title": "Index backup job",
+   "token": "ack-ceje7"
+  },
+  "80": {
+   "title": "Rename role mapping",
+   "token": "ack-uy5nf"
+  },
+  "82": {
+   "title": "Log API token",
+   "token": "ack-29t9y"
+  },
+  "89": {
+   "title": "Retry audit log",
+   "token": "ack-c9w3d"
+  },
+  "9": {
+   "title": "Document locale switch",
+   "token": "ack-p5vec"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "22": "ack-7bn8w"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

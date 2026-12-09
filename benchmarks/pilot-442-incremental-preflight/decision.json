@@ -1,0 +1,21 @@
+{
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 30,
+  "quality_floor": 0.6,
+  "ceiling_rate": 0.9,
+  "trials": 2,
+  "max_denial_rate": 0.15,
+  "arms": [
+    "control",
+    "a",
+    "b"
+  ],
+  "last_allowed_suite": false,
+  "earlier_suite_effects": [],
+  "saving": {
+    "max_median_unchanged_bodies_read_b": 2,
+    "min_median_tracker_bytes_ratio_a_over_b": 2.0,
+    "max_median_token_ratio_b_over_a": 1.1
+  }
+}

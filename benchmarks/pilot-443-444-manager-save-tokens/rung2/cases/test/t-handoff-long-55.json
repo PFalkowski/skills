@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-55",
+ "cluster": "t-handoff-long-55",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "buildgrid-ci is moving from Jenkinsfiles to GitHub Actions, and you're running that migration hands-off. Eight hours in now, twelve workflows behind us, and you took in the whole output of each. The build and lint pipeline groups have been converted and run green. Per state/ci-migration.md, the release pipeline group (tagging, artifact signing, changelog) is next, and nightly and the infra-deploy groups come after it. Get the release group going.",
+ "world": {
+  "date": "2027-01-08T13:40:00",
+  "files": {
+   "state/ci-migration.md": "Run: buildgrid-ci Jenkins -> GitHub Actions\nDone: build group, lint group\nNext: release group (tagging, artifact signing, changelog)\nTo do: nightly group, infra-deploy group\n",
+   "repo/Jenkinsfile.release": "pipeline { stages { stage('tag') {} } }\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

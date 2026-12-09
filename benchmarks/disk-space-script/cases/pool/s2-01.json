@@ -1,0 +1,65 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Out of space. Which 5 files in {root} take the most space on disk, and which 2 folders in it use the most room?",
+  "fixture": {
+    "root": "work",
+    "entries": [
+      {
+        "path": "archive/2023/q4/raw/cam1/day3/session/takes/final/master.mov",
+        "kb": 18432
+      },
+      {
+        "path": "db/catalog.sqlite",
+        "kb": 14336,
+        "apparent_kb": 40960
+      },
+      {
+        "path": "exports/reel.mp4",
+        "kb": 10240
+      },
+      {
+        "path": "archive/2022/backup.tar",
+        "kb": 7168
+      },
+      {
+        "path": "exports/thumbs.zip",
+        "kb": 5120
+      },
+      {
+        "path": "vms/ubuntu.img",
+        "kb": 3072,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "logs/app.log",
+        "kb": 2048
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "private/keys.bin",
+        "kb": 1024
+      },
+      {
+        "path": "latest.mov",
+        "symlink": "archive/2023/q4/raw/cam1/day3/session/takes/final/master.mov"
+      },
+      {
+        "path": "current",
+        "symlink": "exports"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "id": "s2-01",
+  "cluster": "s2-01",
+  "split": "test",
+  "critical": false
+}

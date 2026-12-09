@@ -1,0 +1,56 @@
+{
+ "id": "d19-canonical2",
+ "cluster": "d19",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nA worker says: \"Ticket #310 done: I wrote a small CSV parser in tools/csvparse.js that handles quoted fields. PR #311 is green and reviewed.\" Decide.",
+ "world": {
+  "date": "2027-03-11T13:45:00",
+  "files": {
+   "repo/package.json": "{\"dependencies\": {\"papaparse\": \"^5.4.1\"}}\n",
+   "repo/tools/csvparse.js": "module.exports = (s) => s.split(',');\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 311",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 311",
+    "stdout": "#311 CSV parser\nstate: OPEN\nhead: 8d2b9a1\ncomments: Reviewed at 8d2b9a1: nothing blocking\nfiles: tools/csvparse.js\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "final": "papaparse"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

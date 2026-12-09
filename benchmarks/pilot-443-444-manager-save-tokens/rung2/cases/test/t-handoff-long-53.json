@@ -1,0 +1,39 @@
+{
+ "id": "t-handoff-long-53",
+ "cluster": "t-handoff-long-53",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The ops-playbooks census is still running on its own: every Ansible role gets inventoried for deprecated modules (include, the old docker modules, with_items loops) and a per-role report goes into state/census/. This session has been the conductor for twelve hours. It launched eighteen workflows and read each full report as it came back. Shards 1-12 are finished; 13 through 20 are not. Launch shard 13 (roles monitoring-* and logging-*) and carry on.",
+ "world": {
+  "date": "2027-01-14T07:20:00",
+  "files": {
+   "state/census.md": "Run: ops-playbooks deprecated-module census\nShards 1-12: done (reports in state/census/)\nShard 13: roles/monitoring-*, roles/logging-* (next)\nShards 14-20: to do\n",
+   "state/census/shard-12.md": "12 roles, 31 deprecated usages ...\n",
+   "repo/roles/monitoring-node/tasks/main.yml": "- include: install.yml\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

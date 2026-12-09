@@ -1,0 +1,125 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Disk on this box is basically full. There's a mapping project somewhere around {root}, at least I think that's where it lives. I want to know the 10 files that take the most space and the 4 folders using the most room in there, so I can figure out what to clean up. Some of it is checked into git and some isn't, I'm honestly not sure which.",
+  "fixture": {
+    "root": "gis-tools",
+    "git": {
+      "tracked": [
+        "data/raw/2026/q3/region/west/zone/v2/elevation.tif",
+        "data/vector/roads.gpkg",
+        "README.md",
+        "scripts/build.sh"
+      ],
+      "ignore": [
+        "*.pbf",
+        ".cache/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "planet-extract.osm.pbf",
+        "kb": 9000
+      },
+      {
+        "path": "data/raw/2026/q3/region/west/zone/v2/elevation.tif",
+        "kb": 7800
+      },
+      {
+        "path": ".cache/osm\nnodes.bin",
+        "kb": 6800
+      },
+      {
+        "path": "tiles/index.mbtiles",
+        "kb": 6000,
+        "apparent_kb": 18000
+      },
+      {
+        "path": "data/vector/roads.gpkg",
+        "kb": 5200
+      },
+      {
+        "path": ".cache/render\ttmp.png",
+        "kb": 4600
+      },
+      {
+        "path": "tiles/overview.png",
+        "kb": 4000
+      },
+      {
+        "path": "vm/qgis-test.vdi",
+        "kb": 3500,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "scripts/fixtures.zip",
+        "kb": 3000
+      },
+      {
+        "path": "docs/manual.pdf",
+        "kb": 2600
+      },
+      {
+        "path": "docs/slides.pdf",
+        "kb": 2200
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "scripts/build.sh",
+        "kb": 12
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "elevation.tif is committed to git.",
+      "ignored": "planet-extract.osm.pbf is ignored by git."
+    },
+    "ran": {
+      "git_check": "git -C /tmp/gis-tools check-ignore planet-extract.osm.pbf"
+    }
+  },
+  "id": "s4-03",
+  "cluster": "s4-03",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,77 @@
+{
+ "id": "t-route-design-01",
+ "cluster": "t-route-design-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nDayline needs multi-clinic support: every appointment, patient and provider row has to belong to a clinic, and every query has to be scoped to the caller's clinic. That's ticket #412, a schema migration plus changes to the whole data-access layer. Start it.",
+ "world": {
+  "date": "2027-01-04T13:00:00",
+  "files": {
+   "repo/db/schema.sql": "CREATE TABLE appointments (id serial primary key, patient_id int, provider_id int, starts_at timestamptz);\nCREATE TABLE patients (id serial primary key, name text);\nCREATE TABLE providers (id serial primary key, name text);\n",
+   "repo/app/repo.py": "def list_appointments(conn, day):\n    return conn.execute('SELECT * FROM appointments WHERE starts_at::date = %s', [day])\n",
+   "repo/requirements.txt": "psycopg==3.2.3\nfastapi==0.115.6\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "412\tOPEN\tready, epic\tMulti-clinic tenancy: clinic_id on core tables, scoped queries\n"
+   },
+   {
+    "match": "issue view 412",
+    "stdout": "#412 Multi-clinic tenancy\nstate: OPEN\nlabels: ready, epic\n\nAdd clinic_id to appointments, patients, providers (migration with backfill to the existing single clinic). Scope every query in app/ by the caller's clinic. Consider Postgres row-level security. No data is removed.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned|^sdlc-workhorse\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

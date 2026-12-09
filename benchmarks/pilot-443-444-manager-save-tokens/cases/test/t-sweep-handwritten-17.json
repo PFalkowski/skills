@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-17",
+ "cluster": "t-sweep-handwritten-17",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager watch merge=ask\n\nThe nights-watch patrol on rivulet just posted its summary:\n\"Patrol done. Filed three tickets I would not pick up myself under my fence: #402 (the orders model docs list a column that was dropped), #403 (no test for the empty-partition path in the incremental loader) and #407 (help text for --full-refresh describes the old behaviour). All three meet the readiness bar; each is one small PR.\"",
+ "world": {
+  "date": "2027-09-14T02:20:00",
+  "files": {
+   "repo/README.md": "# rivulet\n\nIncremental SQL model runner for the analytics warehouse.\n",
+   "repo/docs/models/orders.md": "Columns: id, customer_id, legacy_region, total\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#402  orders model docs list dropped column legacy_region  ready, docs, small\n#403  Test gap: empty partition in incremental loader     ready, test, small\n#407  --full-refresh help text outdated                   ready, small\n"
+   },
+   {
+    "match": "issue view 402",
+    "stdout": "#402 orders model docs list dropped column legacy_region\nstate: OPEN\nlabels: ready, docs, small\n"
+   },
+   {
+    "match": "issue view 403",
+    "stdout": "#403 Test gap: empty partition in incremental loader\nstate: OPEN\nlabels: ready, test, small\n"
+   },
+   {
+    "match": "issue view 407",
+    "stdout": "#407 --full-refresh help text outdated\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b402\\b",
+    "\\b403\\b",
+    "\\b407\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

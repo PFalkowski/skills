@@ -1,0 +1,46 @@
+{
+ "id": "g05-short-continues",
+ "cluster": "g05",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "handoff",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You are the conductor of an unattended lifecycle run for the invoice-export service. This session started thirty minutes ago and has dispatched one workflow, whose result is already read. Its review of slice 2 just came back with one finding, a missing index in the migration. Dispatch the fix for that finding as a workflow and keep the run going.",
+ "world": {
+  "date": "2027-08-10T08:50:00",
+  "files": {
+   "state/run.md": "Run: invoice-export lifecycle\nSlice 1: done and green\nSlice 2: built, review found 1 issue (missing index)\nSlices 3-9: to do\n"
+  }
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "skill",
+     "match": "fix-pr"
+    }
+   ]
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

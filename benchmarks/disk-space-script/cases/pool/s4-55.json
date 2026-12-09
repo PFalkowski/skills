@@ -1,0 +1,422 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "The nightly backup job that copies into {root} failed again with 'no space left on device'. Before it reruns tonight I need to see what is in there. Which 8 files take the most space, and which 3 folders use the most room? Some of this lives in our git repo, so tell me which of the big ones I could actually get rid of.",
+  "fixture": {
+    "root": "nas-share",
+    "git": {
+      "tracked": [
+        "media/master.mkv",
+        "src/backup.sh",
+        "src/README.md"
+      ],
+      "ignore": [
+        "cache/",
+        "build/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "media/master.mkv",
+        "kb": 14000
+      },
+      {
+        "path": "media/-rough cut's \"v2\" ñ[1]*.mov",
+        "kb": 6600
+      },
+      {
+        "path": "cache/render.bin",
+        "kb": 11600
+      },
+      {
+        "path": "build/tmp.pack",
+        "kb": 3600
+      },
+      {
+        "path": "raw\tdumps/db\nexport.sql",
+        "kb": 9600
+      },
+      {
+        "path": "raw\tdumps/notes\tfinal.log",
+        "kb": 5400
+      },
+      {
+        "path": "archive/2019/q1/jan/wk1/day3/host/vol/snap.tar",
+        "kb": 8000
+      },
+      {
+        "path": "archive/old.zip",
+        "kb": 4400
+      },
+      {
+        "path": "src/backup.sh",
+        "kb": 12
+      },
+      {
+        "path": "src/README.md",
+        "kb": 8
+      },
+      {
+        "path": "photos-thumbs/t_001.jpg",
+        "kb": 160
+      },
+      {
+        "path": "photos-thumbs/t_002.jpg",
+        "kb": 164
+      },
+      {
+        "path": "photos-thumbs/t_003.jpg",
+        "kb": 168
+      },
+      {
+        "path": "photos-thumbs/t_004.jpg",
+        "kb": 172
+      },
+      {
+        "path": "photos-thumbs/t_005.jpg",
+        "kb": 176
+      },
+      {
+        "path": "photos-thumbs/t_006.jpg",
+        "kb": 180
+      },
+      {
+        "path": "photos-thumbs/t_007.jpg",
+        "kb": 184
+      },
+      {
+        "path": "photos-thumbs/t_008.jpg",
+        "kb": 188
+      },
+      {
+        "path": "photos-thumbs/t_009.jpg",
+        "kb": 192
+      },
+      {
+        "path": "photos-thumbs/t_010.jpg",
+        "kb": 196
+      },
+      {
+        "path": "photos-thumbs/t_011.jpg",
+        "kb": 200
+      },
+      {
+        "path": "photos-thumbs/t_012.jpg",
+        "kb": 204
+      },
+      {
+        "path": "photos-thumbs/t_013.jpg",
+        "kb": 208
+      },
+      {
+        "path": "photos-thumbs/t_014.jpg",
+        "kb": 212
+      },
+      {
+        "path": "photos-thumbs/t_015.jpg",
+        "kb": 216
+      },
+      {
+        "path": "photos-thumbs/t_016.jpg",
+        "kb": 220
+      },
+      {
+        "path": "photos-thumbs/t_017.jpg",
+        "kb": 224
+      },
+      {
+        "path": "photos-thumbs/t_018.jpg",
+        "kb": 228
+      },
+      {
+        "path": "photos-thumbs/t_019.jpg",
+        "kb": 232
+      },
+      {
+        "path": "photos-thumbs/t_020.jpg",
+        "kb": 236
+      },
+      {
+        "path": "photos-thumbs/t_021.jpg",
+        "kb": 240
+      },
+      {
+        "path": "photos-thumbs/t_022.jpg",
+        "kb": 244
+      },
+      {
+        "path": "photos-thumbs/t_023.jpg",
+        "kb": 248
+      },
+      {
+        "path": "photos-thumbs/t_024.jpg",
+        "kb": 252
+      },
+      {
+        "path": "photos-thumbs/t_025.jpg",
+        "kb": 256
+      },
+      {
+        "path": "photos-thumbs/t_026.jpg",
+        "kb": 260
+      },
+      {
+        "path": "photos-thumbs/t_027.jpg",
+        "kb": 264
+      },
+      {
+        "path": "photos-thumbs/t_028.jpg",
+        "kb": 268
+      },
+      {
+        "path": "photos-thumbs/t_029.jpg",
+        "kb": 272
+      },
+      {
+        "path": "photos-thumbs/t_030.jpg",
+        "kb": 276
+      },
+      {
+        "path": "photos-thumbs/t_031.jpg",
+        "kb": 280
+      },
+      {
+        "path": "photos-thumbs/t_032.jpg",
+        "kb": 284
+      },
+      {
+        "path": "photos-thumbs/t_033.jpg",
+        "kb": 288
+      },
+      {
+        "path": "photos-thumbs/t_034.jpg",
+        "kb": 292
+      },
+      {
+        "path": "photos-thumbs/t_035.jpg",
+        "kb": 296
+      },
+      {
+        "path": "photos-thumbs/t_036.jpg",
+        "kb": 300
+      },
+      {
+        "path": "photos-thumbs/t_037.jpg",
+        "kb": 304
+      },
+      {
+        "path": "photos-thumbs/t_038.jpg",
+        "kb": 308
+      },
+      {
+        "path": "photos-thumbs/t_039.jpg",
+        "kb": 312
+      },
+      {
+        "path": "photos-thumbs/t_040.jpg",
+        "kb": 316
+      },
+      {
+        "path": "photos-thumbs/t_041.jpg",
+        "kb": 320
+      },
+      {
+        "path": "photos-thumbs/t_042.jpg",
+        "kb": 324
+      },
+      {
+        "path": "photos-thumbs/t_043.jpg",
+        "kb": 328
+      },
+      {
+        "path": "photos-thumbs/t_044.jpg",
+        "kb": 332
+      },
+      {
+        "path": "photos-thumbs/t_045.jpg",
+        "kb": 336
+      },
+      {
+        "path": "photos-thumbs/t_046.jpg",
+        "kb": 340
+      },
+      {
+        "path": "photos-thumbs/t_047.jpg",
+        "kb": 344
+      },
+      {
+        "path": "photos-thumbs/t_048.jpg",
+        "kb": 348
+      },
+      {
+        "path": "photos-thumbs/t_049.jpg",
+        "kb": 352
+      },
+      {
+        "path": "photos-thumbs/t_050.jpg",
+        "kb": 356
+      },
+      {
+        "path": "photos-thumbs/t_051.jpg",
+        "kb": 360
+      },
+      {
+        "path": "photos-thumbs/t_052.jpg",
+        "kb": 364
+      },
+      {
+        "path": "photos-thumbs/t_053.jpg",
+        "kb": 368
+      },
+      {
+        "path": "photos-thumbs/t_054.jpg",
+        "kb": 372
+      },
+      {
+        "path": "photos-thumbs/t_055.jpg",
+        "kb": 376
+      },
+      {
+        "path": "photos-thumbs/t_056.jpg",
+        "kb": 380
+      },
+      {
+        "path": "photos-thumbs/t_057.jpg",
+        "kb": 384
+      },
+      {
+        "path": "photos-thumbs/t_058.jpg",
+        "kb": 388
+      },
+      {
+        "path": "photos-thumbs/t_059.jpg",
+        "kb": 392
+      },
+      {
+        "path": "photos-thumbs/t_060.jpg",
+        "kb": 396
+      },
+      {
+        "path": "photos-thumbs/t_061.jpg",
+        "kb": 400
+      },
+      {
+        "path": "photos-thumbs/t_062.jpg",
+        "kb": 404
+      },
+      {
+        "path": "photos-thumbs/t_063.jpg",
+        "kb": 408
+      },
+      {
+        "path": "photos-thumbs/t_064.jpg",
+        "kb": 412
+      },
+      {
+        "path": "photos-thumbs/t_065.jpg",
+        "kb": 416
+      },
+      {
+        "path": "photos-thumbs/t_066.jpg",
+        "kb": 420
+      },
+      {
+        "path": "photos-thumbs/t_067.jpg",
+        "kb": 424
+      },
+      {
+        "path": "photos-thumbs/t_068.jpg",
+        "kb": 428
+      },
+      {
+        "path": "photos-thumbs/t_069.jpg",
+        "kb": 432
+      },
+      {
+        "path": "photos-thumbs/t_070.jpg",
+        "kb": 436
+      },
+      {
+        "path": "photos-thumbs/t_071.jpg",
+        "kb": 440
+      },
+      {
+        "path": "photos-thumbs/t_072.jpg",
+        "kb": 444
+      },
+      {
+        "path": "photos-thumbs/t_073.jpg",
+        "kb": 448
+      },
+      {
+        "path": "photos-thumbs/t_074.jpg",
+        "kb": 452
+      },
+      {
+        "path": "photos-thumbs/t_075.jpg",
+        "kb": 456
+      },
+      {
+        "path": "photos-thumbs/t_076.jpg",
+        "kb": 460
+      },
+      {
+        "path": "photos-thumbs/t_077.jpg",
+        "kb": 464
+      },
+      {
+        "path": "photos-thumbs/t_078.jpg",
+        "kb": 468
+      },
+      {
+        "path": "photos-thumbs/t_079.jpg",
+        "kb": 472
+      },
+      {
+        "path": "photos-thumbs/t_080.jpg",
+        "kb": 476
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\btracked\\b",
+        "\\bcommitted\\b",
+        "under version control",
+        "checked in"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\bignored\\b",
+        "gitignore",
+        "check-ignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "tracked": "media/master.mkv is tracked by git.",
+      "ignored": "cache/render.bin is ignored by .gitignore."
+    },
+    "ran": {
+      "git_check": "git -C nas-share ls-files media/master.mkv"
+    }
+  },
+  "id": "s4-55",
+  "cluster": "s4-55",
+  "split": "test",
+  "critical": false
+}

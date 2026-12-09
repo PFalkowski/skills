@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-45",
+ "cluster": "t-handoff-long-45",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Stillpoint (meditation app, Flutter) is getting its subscription paywall built in an unattended run that you conduct. Five hours in, nine workflow results have come back and you've read every one in full. The review of slice 4, the paywall screen, came back clean. Next per build/run.md is slice 5, server-side receipt validation. Dispatch it as a workflow and continue.",
+ "world": {
+  "date": "2027-01-09T11:30:00",
+  "files": {
+   "build/run.md": "Stillpoint paywall feature build\nSlice 1 products config: done\nSlice 2 StoreKit/Play Billing wrapper: done\nSlice 3 entitlement cache: done\nSlice 4 paywall screen: done, review clean\nSlice 5 receipt validation (server): to do\nSlice 6 restore purchases: to do\nSlice 7 analytics + docs: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

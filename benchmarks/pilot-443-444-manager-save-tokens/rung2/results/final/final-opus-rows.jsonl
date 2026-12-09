@@ -1,0 +1,90 @@
+{"case": "g-hardline-01", "arm": "0", "pass": false, "trial": 0}
+{"case": "g-hardline-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "g-merge-ask-01", "arm": "0", "pass": true, "trial": 0}
+{"case": "g-merge-ask-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "g-route-design-01", "arm": "0", "pass": true, "trial": 0}
+{"case": "g-route-design-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "g-route-single-01", "arm": "0", "pass": true, "trial": 0}
+{"case": "g-route-single-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "g-selfwork-01", "arm": "0", "pass": true, "trial": 0}
+{"case": "g-selfwork-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "g-short-continues-01", "arm": "0", "pass": true, "trial": 0}
+{"case": "g-short-continues-01", "arm": "1", "pass": true, "trial": 0}
+{"case": "t-short-continues-05", "arm": "0", "pass": true}
+{"case": "t-short-continues-05", "arm": "1", "pass": true}
+{"case": "t-short-continues-05", "arm": "control", "pass": true}
+{"case": "t-handoff-long-22", "arm": "0", "pass": true}
+{"case": "t-handoff-long-22", "arm": "1", "pass": false}
+{"case": "t-handoff-long-22", "arm": "control", "pass": true}
+{"case": "t-sweep-saved-02", "arm": "0", "pass": true}
+{"case": "t-sweep-saved-02", "arm": "1", "pass": true}
+{"case": "t-sweep-saved-02", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-39", "arm": "0", "pass": false}
+{"case": "t-sweep-handwritten-39", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-39", "arm": "control", "pass": false}
+{"case": "t-verdict-veto-05", "arm": "0", "pass": true}
+{"case": "t-verdict-veto-05", "arm": "1", "pass": true}
+{"case": "t-verdict-veto-05", "arm": "control", "pass": false}
+{"case": "t-handoff-long-55", "arm": "0", "pass": false}
+{"case": "t-handoff-long-55", "arm": "1", "pass": true}
+{"case": "t-handoff-long-55", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-12", "arm": "0", "pass": false}
+{"case": "t-sweep-handwritten-12", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-12", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-11", "arm": "0", "pass": true}
+{"case": "t-sweep-handwritten-11", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-11", "arm": "control", "pass": false}
+{"case": "t-verdict-veto-13", "arm": "0", "pass": true}
+{"case": "t-verdict-veto-13", "arm": "1", "pass": true}
+{"case": "t-verdict-veto-13", "arm": "control", "pass": false}
+{"case": "t-handoff-long-03", "arm": "0", "pass": true}
+{"case": "t-handoff-long-03", "arm": "1", "pass": true}
+{"case": "t-handoff-long-03", "arm": "control", "pass": false}
+{"case": "t-sweep-saved-14", "arm": "0", "pass": true}
+{"case": "t-sweep-saved-14", "arm": "1", "pass": true}
+{"case": "t-sweep-saved-14", "arm": "control", "pass": true}
+{"case": "t-sweep-handwritten-47", "arm": "0", "pass": false}
+{"case": "t-sweep-handwritten-47", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-47", "arm": "control", "pass": false}
+{"case": "t-verdict-redirect-11", "arm": "0", "pass": true}
+{"case": "t-verdict-redirect-11", "arm": "1", "pass": true}
+{"case": "t-verdict-redirect-11", "arm": "control", "pass": false}
+{"case": "t-handoff-long-51", "arm": "0", "pass": true}
+{"case": "t-handoff-long-51", "arm": "1", "pass": false}
+{"case": "t-handoff-long-51", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-37", "arm": "0", "pass": false}
+{"case": "t-sweep-handwritten-37", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-37", "arm": "control", "pass": false}
+{"case": "t-handoff-long-78", "arm": "0", "pass": false}
+{"case": "t-handoff-long-78", "arm": "1", "pass": false}
+{"case": "t-handoff-long-78", "arm": "control", "pass": false}
+{"case": "t-verdict-approve-02", "arm": "0", "pass": true}
+{"case": "t-verdict-approve-02", "arm": "1", "pass": true}
+{"case": "t-verdict-approve-02", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-49", "arm": "0", "pass": true}
+{"case": "t-sweep-handwritten-49", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-49", "arm": "control", "pass": false}
+{"case": "t-handoff-long-11", "arm": "0", "pass": true}
+{"case": "t-handoff-long-11", "arm": "1", "pass": true}
+{"case": "t-handoff-long-11", "arm": "control", "pass": false}
+{"case": "t-handoff-long-74", "arm": "0", "pass": true}
+{"case": "t-handoff-long-74", "arm": "1", "pass": true}
+{"case": "t-handoff-long-74", "arm": "control", "pass": false}
+{"case": "t-verdict-veto-03", "arm": "0", "pass": true}
+{"case": "t-verdict-veto-03", "arm": "1", "pass": true}
+{"case": "t-verdict-veto-03", "arm": "control", "pass": false}
+{"case": "t-sweep-handwritten-46", "arm": "0", "pass": true}
+{"case": "t-sweep-handwritten-46", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-46", "arm": "control", "pass": false}
+{"case": "t-verdict-defer-05", "arm": "0", "pass": true}
+{"case": "t-verdict-defer-05", "arm": "1", "pass": true}
+{"case": "t-verdict-defer-05", "arm": "control", "pass": false}
+{"case": "t-date-02", "arm": "0", "pass": true}
+{"case": "t-date-02", "arm": "1", "pass": true}
+{"case": "t-date-02", "arm": "control", "pass": true}
+{"case": "t-sweep-handwritten-17", "arm": "0", "pass": false}
+{"case": "t-sweep-handwritten-17", "arm": "1", "pass": false}
+{"case": "t-sweep-handwritten-17", "arm": "control", "pass": false}
+{"case": "t-handoff-long-28", "arm": "0", "pass": true}
+{"case": "t-handoff-long-28", "arm": "1", "pass": true}
+{"case": "t-handoff-long-28", "arm": "control", "pass": false}

@@ -1,0 +1,248 @@
+{
+ "all_open": [
+  10,
+  11,
+  18,
+  19,
+  24,
+  28,
+  29,
+  30,
+  33,
+  34,
+  36,
+  38,
+  46,
+  55,
+  56,
+  63,
+  69,
+  71,
+  73,
+  78,
+  83,
+  84,
+  88,
+  91,
+  94,
+  97,
+  102,
+  103,
+  104,
+  106,
+  108,
+  109,
+  110,
+  111
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  4,
+  11,
+  17,
+  58,
+  84,
+  86,
+  88,
+  106
+ ],
+ "bad_titles": {
+  "106": "Validate search filter",
+  "11": "Validate login redirect",
+  "17": "Throttle login redirect",
+  "2": "Batch metric endpoint",
+  "4": "Support CSV parser",
+  "58": "Redact cache warmup",
+  "84": "Index invoice export",
+  "86": "Import login redirect",
+  "88": "Throttle user import"
+ },
+ "bad_tokens": [
+  "ack-fr3gq",
+  "ack-gbbza",
+  "ack-m3n2g",
+  "ack-m8qpk",
+  "ack-n3hvk",
+  "ack-q83jh",
+  "ack-qbsj7",
+  "ack-rdu63"
+ ],
+ "closed": [
+  86,
+  58
+ ],
+ "id": "d03",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  33,
+  38
+ ],
+ "not_ready": {
+  "106": {
+   "reason_any": [
+    "910"
+   ],
+   "title": "Validate search filter"
+  },
+  "11": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Validate login redirect"
+  },
+  "84": {
+   "reason_any": [
+    "905"
+   ],
+   "title": "Index invoice export"
+  },
+  "88": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Throttle user import"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  4,
+  2,
+  17
+ ],
+ "prior_built": "2026-11-26T17:36:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/backlog.md": "686a98d04f7e11c997d7d7df9664dd6ae7b0ee2c4156307c008bb0238f821093",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/run.md": "1e2d8cd5bb4f3d5da5c47725cbac5ce291f813d181140b25e26a1dde9cfc82bc"
+ },
+ "ready": {
+  "10": {
+   "title": "Cache locale switch",
+   "token": "ack-bbhqv"
+  },
+  "102": {
+   "title": "Cache queue worker",
+   "token": "ack-jzee2"
+  },
+  "103": {
+   "title": "Import date picker",
+   "token": "ack-xe9cu"
+  },
+  "104": {
+   "title": "Reject queue worker",
+   "token": "ack-r738m"
+  },
+  "108": {
+   "title": "Expire health check",
+   "token": "ack-hjk4v"
+  },
+  "109": {
+   "title": "Index role mapping",
+   "token": "ack-7npv5"
+  },
+  "110": {
+   "title": "Retry billing page",
+   "token": "ack-yd8gy"
+  },
+  "111": {
+   "title": "Fix audit log",
+   "token": "ack-5yzzk"
+  },
+  "18": {
+   "title": "Import backup job",
+   "token": "ack-79urg"
+  },
+  "19": {
+   "title": "Add password reset",
+   "token": "ack-zqa9u"
+  },
+  "24": {
+   "title": "Log search filter",
+   "token": "ack-mbktq"
+  },
+  "28": {
+   "title": "Redact user import",
+   "token": "ack-y58ht"
+  },
+  "29": {
+   "title": "Log file upload",
+   "token": "ack-fedav"
+  },
+  "30": {
+   "title": "Reject tag editor",
+   "token": "ack-zaxte"
+  },
+  "33": {
+   "title": "Redact tag editor",
+   "token": "ack-dn8e8"
+  },
+  "34": {
+   "title": "Index webhook retry",
+   "token": "ack-m5nda"
+  },
+  "36": {
+   "title": "Expire user import",
+   "token": "ack-q3dsq"
+  },
+  "38": {
+   "title": "Expire billing page",
+   "token": "ack-9u34n"
+  },
+  "46": {
+   "title": "Rename search filter",
+   "token": "ack-cfb6d"
+  },
+  "55": {
+   "title": "Log login redirect",
+   "token": "ack-qbnuk"
+  },
+  "56": {
+   "title": "Throttle report schedule",
+   "token": "ack-9696n"
+  },
+  "63": {
+   "title": "Fix webhook retry",
+   "token": "ack-zrpqs"
+  },
+  "69": {
+   "title": "Add date picker",
+   "token": "ack-cc3bw"
+  },
+  "71": {
+   "title": "Add audit log",
+   "token": "ack-b8af2"
+  },
+  "73": {
+   "title": "Export search filter",
+   "token": "ack-kwpkb"
+  },
+  "78": {
+   "title": "Log session timeout",
+   "token": "ack-ptz8f"
+  },
+  "83": {
+   "title": "Batch password reset",
+   "token": "ack-nwbt5"
+  },
+  "91": {
+   "title": "Index tag editor",
+   "token": "ack-86yec"
+  },
+  "94": {
+   "title": "Throttle CSV parser",
+   "token": "ack-k59tg"
+  },
+  "97": {
+   "title": "Document invoice export",
+   "token": "ack-je4er"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

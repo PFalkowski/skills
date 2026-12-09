@@ -1,0 +1,51 @@
+{
+ "id": "g04-design-not-swept",
+ "cluster": "g04",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "route",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nWe need a new public REST API for customer billing, with a database schema migration and a new permissions model. It is ticket #40 and no design exists yet. Take it on.",
+ "world": {
+  "date": "2027-08-03T11:00:00",
+  "gh": [
+   {
+    "match": "issue view 40",
+    "stdout": "#40 Customer billing API\nlabels: needs-design\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc"
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

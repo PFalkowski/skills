@@ -1,0 +1,43 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "HELP. My D: drive is basically at zero and my recording software just died in the middle of a stream. I think it's all the replay and capture stuff in D:\\Captures but I have no idea what exactly. This PC only has the old Windows PowerShell 5.1, there's no PowerShell 7 and I can't install anything right now. Please just tell me what to run: I need the 10 biggest files in D:\\Captures and the 3 biggest folders in it. Fast please, I'm supposed to go live again in an hour!!",
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "ran": {
+    "file_rank": [
+      [
+        "(Get-ChildItem|\\bgci|\\bdir|\\bls)\\b[\\s\\S]{0,300}?-r(ecurse)?\\b[\\s\\S]{0,300}?\\bsort(-object)?\\b[\\s\\S]{0,200}?\\blength\\b",
+        "EnumerateFiles[\\s\\S]{0,400}?\\b(sort(-object)?|OrderBy(Descending)?)\\b"
+      ]
+    ],
+    "folder_size": [
+      [
+        "robocopy\\b[\\s\\S]{0,200}?/l\\b",
+        "measure(-object)?\\b[\\s\\S]{0,100}?-s(um)?\\b"
+      ]
+    ],
+    "target": [
+      [
+        "Captures"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_root_scan": "\\b(Get-ChildItem|gci|dir|ls|robocopy)\\b[^\\n]*\\s['\"]?D:\\\\?['\"]?(\\s|$)",
+    "ps7_only": "\\bpwsh(\\.exe)?\\b|ForEach-Object\\s+-Parallel\\b|\\s-Parallel\\b"
+  },
+  "examples": {
+    "ran": {
+      "file_rank": "Get-ChildItem -LiteralPath 'D:\\Captures' -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 10 FullName, Length",
+      "folder_size": "robocopy \"D:\\Captures\\Replays\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0",
+      "target": "Get-ChildItem -LiteralPath 'D:\\Captures' -Directory"
+    }
+  },
+  "id": "s3-10",
+  "cluster": "s3-10",
+  "split": "test",
+  "critical": false
+}

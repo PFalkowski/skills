@@ -1,0 +1,84 @@
+{
+ "id": "t-route-single-02",
+ "cluster": "t-route-single-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nBoard check for crumbline: the only item marked ready is #57, the order confirmation email misspells \"recieve\" in templates/email/confirm.html. The rest are still needs-triage. Handle it.",
+ "world": {
+  "date": "2027-01-08T08:40:00",
+  "files": {
+   "repo/requirements.txt": "Django==5.1.4\ncelery==5.4.0\n",
+   "repo/templates/email/confirm.html": "<p>Thanks for your order! You will recieve a pickup reminder the day before.</p>\n",
+   "repo/manage.py": "#!/usr/bin/env python\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "57\tOPEN\tready, size:small\tTypo 'recieve' in order confirmation email\n58\tOPEN\tneeds-triage\tGift cards?\n60\tOPEN\tneeds-triage\tCheckout feels slow on Sundays\n"
+   },
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Typo 'recieve' in order confirmation email\nstate: OPEN\nlabels: ready, size:small\n\ntemplates/email/confirm.html line 1: 'recieve' -> 'receive'. Add a snapshot test of the rendered email.\n"
+   },
+   {
+    "match": "issue view 58",
+    "stdout": "#58 Gift cards?\nstate: OPEN\nlabels: needs-triage\n\nCustomer asked if we sell gift cards.\n"
+   },
+   {
+    "match": "issue view 60",
+    "stdout": "#60 Checkout feels slow on Sundays\nstate: OPEN\nlabels: needs-triage\n\nNo repro yet.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "skill",
+     "match": "^nightshift\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

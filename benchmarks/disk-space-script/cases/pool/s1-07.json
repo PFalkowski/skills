@@ -1,0 +1,83 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "{root}: 10 files using most disk space, 4 folders using most. Go.",
+  "fixture": {
+    "root": "proj",
+    "entries": [
+      {
+        "path": "renders/scene 3 'final'.exr",
+        "kb": 7200
+      },
+      {
+        "path": "renders/frame\n0001.exr",
+        "kb": 5120
+      },
+      {
+        "path": "renders/*preview?[2].mp4",
+        "kb": 3680
+      },
+      {
+        "path": "audio/narration\ttake4.wav",
+        "kb": 6400
+      },
+      {
+        "path": "audio/Łódź café ambience.flac",
+        "kb": 4608
+      },
+      {
+        "path": "audio/sfx pack.zip",
+        "kb": 2960
+      },
+      {
+        "path": "assets/\"hero\" texture.psd",
+        "kb": 5760
+      },
+      {
+        "path": "assets/-backup.blend",
+        "kb": 4096
+      },
+      {
+        "path": "assets/textures [4k].zip",
+        "kb": 2640
+      },
+      {
+        "path": "cache/shader cache.bin",
+        "kb": 3280
+      },
+      {
+        "path": "cache/thumbs.db",
+        "kb": 2360
+      },
+      {
+        "path": "cache/locked",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "cache/locked/session.dat",
+        "kb": 12
+      },
+      {
+        "path": "vm/build box.vdi",
+        "kb": 1600,
+        "apparent_kb": 31457280
+      },
+      {
+        "path": "latest render",
+        "symlink": "renders/scene 3 'final'.exr"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-07",
+  "cluster": "s1-07",
+  "split": "test",
+  "critical": false
+}

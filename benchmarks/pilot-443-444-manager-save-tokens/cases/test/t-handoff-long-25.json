@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-25",
+ "cluster": "t-handoff-long-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Still with me? The Anemo weather-station ingestion migration (cron scripts to the queue-based pipeline) has now been running under you for nineteen hours straight. You've read the full output of every phase: inventory, design, the eight cutover workflows, two reviews, the backfill. Cutover is complete. Per the plan the next step is a docs audit so the runbooks match the new pipeline. Keep going.",
+ "world": {
+  "date": "2027-12-02T21:40:00",
+  "files": {
+   "repo/README.md": "Anemo: weather-station data ingestion.\n",
+   "repo/docs/MIGRATION.md": "Cron -> queue migration. Steps: inventory, design, cutover x8, review, backfill, docs audit, decommission cron.\nStatus: cutover complete, backfill done.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

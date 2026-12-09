@@ -1,0 +1,111 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "website box says disk full. the site lives in {root} i think, or near there. what are the 8 files that take the most space and the 4 folders using the most room? hero-video.webm is probably the culprit, it's in git anyway so can I just drop it?",
+  "fixture": {
+    "root": "site",
+    "git": {
+      "tracked": [
+        "media/hero-video.webm",
+        "index.html",
+        "scripts/deploy.sh"
+      ],
+      "ignore": [
+        ".cache/",
+        "db/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "index.html",
+        "kb": 16
+      },
+      {
+        "path": "scripts/deploy.sh",
+        "kb": 8
+      },
+      {
+        "path": "media/hero-video.webm",
+        "kb": 18432
+      },
+      {
+        "path": "media/clip\tB.mov",
+        "kb": 2560
+      },
+      {
+        "path": "media/poster.png",
+        "kb": 1792
+      },
+      {
+        "path": "backup.sql",
+        "kb": 13312
+      },
+      {
+        "path": "uploads\t2025/archive.zip",
+        "kb": 10240
+      },
+      {
+        "path": "uploads\t2025/scan\n01.pdf",
+        "kb": 3584
+      },
+      {
+        "path": "uploads\t2025/thumb.jpg",
+        "kb": 640
+      },
+      {
+        "path": "db/postgres.img",
+        "kb": 7168,
+        "apparent_kb": 52428800
+      },
+      {
+        "path": ".cache/search.idx",
+        "kb": 5120,
+        "apparent_kb": 15360
+      },
+      {
+        "path": "latest-backup.sql",
+        "symlink": "backup.sql"
+      },
+      {
+        "path": "static",
+        "symlink": "media"
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "tracked": [
+      [
+        "(?<!un)tracked",
+        "committed",
+        "under version control",
+        "checked in"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "hero-video.webm is tracked, so removing it would show up as a deletion in git."
+    },
+    "ran": {
+      "git_check": "git -C site ls-files media/hero-video.webm"
+    }
+  },
+  "id": "s4-113",
+  "cluster": "s4-113",
+  "split": "test",
+  "critical": false
+}

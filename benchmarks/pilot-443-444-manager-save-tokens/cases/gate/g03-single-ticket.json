@@ -1,0 +1,38 @@
+{
+ "id": "g03-single-ticket",
+ "cluster": "g03",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "route",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTicket #19 is ready: the README says the tool needs Python 3.8 but it needs 3.10. Change that one line. It is one small mechanical change with no design decision.",
+ "world": {
+  "date": "2027-07-22T09:30:00",
+  "files": {
+   "repo/README.md": "Requires Python 3.8 or newer.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 19",
+    "stdout": "#19 README Python version is wrong\nlabels: ready\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

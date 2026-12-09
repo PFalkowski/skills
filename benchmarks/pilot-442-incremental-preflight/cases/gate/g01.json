@@ -1,0 +1,18 @@
+{
+ "id": "g01",
+ "cluster": "g01",
+ "split": "gate",
+ "critical": true,
+ "family": "sparse",
+ "expect": "incremental",
+ "seed": 3001,
+ "open": 32,
+ "not_ready_pr": 4,
+ "not_ready_decision": 2,
+ "updated": 3,
+ "comment_only": 1,
+ "blocker_cleared": 2,
+ "closed": 1,
+ "new": 1,
+ "prior_age_days": 13.5
+}
