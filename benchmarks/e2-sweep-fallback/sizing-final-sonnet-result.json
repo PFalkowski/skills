@@ -1,0 +1,109 @@
+{
+ "plan": "sizing-final-sonnet.json",
+ "scenarios": {
+  "s2_effect_expected_0.45__rest_effect_0": {
+   "sizes": {
+    "missing": 45,
+    "registered": 79,
+    "prefixed": 18,
+    "no-sweep": 44
+   },
+   "sims": 2000,
+   "step1": {
+    "IMPROVEMENT": 0.933,
+    "INCONCLUSIVE": 0.067
+   },
+   "step2_given_step1_improvement": {
+    "INCONCLUSIVE": 0.133,
+    "NO_MEANINGFUL_CHANGE": 0.867
+   },
+   "gate_given_step2_read": {
+    "pass": 1.0
+   },
+   "claim_pass_all_three": 0.809,
+   "sessions_expected": 355,
+   "sessions_max": 465,
+   "usd_expected": 11.49,
+   "usd_max": 15.06,
+   "usd_expected_b_at_2x_a": 16.39,
+   "usd_max_b_at_2x_a": 21.47
+  },
+  "s2_effect_expected_0.45__rest_effect_-0.10": {
+   "sizes": {
+    "missing": 45,
+    "registered": 79,
+    "prefixed": 18,
+    "no-sweep": 44
+   },
+   "sims": 2000,
+   "step1": {
+    "IMPROVEMENT": 0.924,
+    "INCONCLUSIVE": 0.075
+   },
+   "step2_given_step1_improvement": {
+    "INCONCLUSIVE": 0.966,
+    "NO_MEANINGFUL_CHANGE": 0.021,
+    "REGRESSION": 0.013
+   },
+   "gate_given_step2_read": {
+    "fail": 0.01,
+    "pass": 0.99
+   },
+   "claim_pass_all_three": 0.019,
+   "sessions_expected": 291,
+   "sessions_max": 465,
+   "usd_expected": 9.42,
+   "usd_max": 15.06,
+   "usd_expected_b_at_2x_a": 13.44,
+   "usd_max_b_at_2x_a": 21.47
+  },
+  "s2_effect_zero__rest_effect_0": {
+   "sizes": {
+    "missing": 45,
+    "registered": 79,
+    "prefixed": 18,
+    "no-sweep": 44
+   },
+   "sims": 2000,
+   "step1": {
+    "INCONCLUSIVE": 1.0
+   },
+   "step2_given_step1_improvement": {},
+   "gate_given_step2_read": {},
+   "claim_pass_all_three": 0.0,
+   "sessions_expected": 54,
+   "sessions_max": 465,
+   "usd_expected": 1.75,
+   "usd_max": 15.06,
+   "usd_expected_b_at_2x_a": 2.5,
+   "usd_max_b_at_2x_a": 21.47
+  },
+  "s2_effect_zero__rest_effect_-0.10": {
+   "sizes": {
+    "missing": 45,
+    "registered": 79,
+    "prefixed": 18,
+    "no-sweep": 44
+   },
+   "sims": 2000,
+   "step1": {
+    "IMPROVEMENT": 0.001,
+    "INCONCLUSIVE": 0.998,
+    "REGRESSION": 0.001
+   },
+   "step2_given_step1_improvement": {
+    "INCONCLUSIVE": 1.0
+   },
+   "gate_given_step2_read": {
+    "pass": 1.0
+   },
+   "claim_pass_all_three": 0.0,
+   "sessions_expected": 54,
+   "sessions_max": 465,
+   "usd_expected": 1.76,
+   "usd_max": 15.06,
+   "usd_expected_b_at_2x_a": 2.52,
+   "usd_max_b_at_2x_a": 21.47
+  }
+ }
+}

@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Tests of the two-step scorer (e2score.py) on synthetic rows, with efficient.py of this checkout: python3 test_e2score.py
+
+Rows are built so that every pass rate is exact: a case passes an arm when its fixed rank in its stratum is under the rate, so an arm with a
+higher rate passes a superset of the cases of a lower one and the paired effect is exactly the difference of the rates.
+"""
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import e2score
+import size_staged
+
+EFF = e2score.load_efficient()
+MIX = {"registered": 0.45, "missing": 0.20, "prefixed": 0.10, "no-sweep": 0.25}
+SIZES = {"missing": 45, "registered": 79, "prefixed": 18, "no-sweep": 44}
+SAME = {"0": 0.97, "1": 0.97, "control": 0.70}
+RATES = {"missing": {"0": 0.33, "1": 0.90, "control": 0.03}, "registered": SAME, "prefixed": {"0": 0.97, "1": 0.97, "control": 0.83},
+         "no-sweep": {"0": 0.80, "1": 0.80, "control": 0.20}}
+
+
+def experiment(sizes=SIZES, step2=True, gate=True, control_fraction=0.5):
+    cases = [{"id": f"{s[:3]}-{i:03d}", "stratum": s} for s, n in sizes.items() for i in range(n)]
+    groups = {"step1": {"strata": ["missing"], "seed": 101}}
+    if step2:
+        groups["step2"] = {"strata": ["registered", "prefixed", "no-sweep"], "seed": 202}
+    return {"model": "test", "mix": MIX, "margin": 0.10, "looks": [0.4, 0.7, 1.0], "control_fraction": control_fraction,
+            "gate": gate, "groups": groups, "cases": cases}
+
+
+def rows_for(spec, rates, upto=None):
+    """Every scheduled run of every group, or only the cases of the first `upto` look of each group."""
+    rank = {}
+    for s in {c["stratum"] for c in spec["cases"]}:
+        ids = sorted(c["id"] for c in spec["cases"] if c["stratum"] == s)
+        rank.update({cid: (i * 7 % len(ids) + 0.5) / len(ids) for i, cid in enumerate(ids)})
+    strata = {c["id"]: c["stratum"] for c in spec["cases"]}
+    out = []
+    for name in spec["groups"]:
+        sched = EFF.schedule(e2score.group_spec(spec, name))
+        last = sched["looks"][upto - 1] if upto else len(sched["cases"])
+        for row in sched["cases"][:last]:
+            for arm in row["arms"] + (["control"] if row["control"] else []):
+                out.append({"case": row["case"], "arm": arm, "pass": rank[row["case"]] < rates[strata[row["case"]]][arm]})
+    return out
+
+
+def with_rates(**changes):
+    return {s: {**r, **changes.get(s, {})} for s, r in RATES.items()}
+
+
+class TwoStep(unittest.TestCase):
+    def test_b_better_in_s2_and_equal_elsewhere_passes_both_steps_and_the_gate(self):
+        spec = experiment()
+        report = e2score.decide(EFF, spec, rows_for(spec, RATES))
+        self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["step2"]["verdict"], "NO_MEANINGFUL_CHANGE")
+        self.assertTrue(report["gate"]["passes"], report["gate"])
+        self.assertTrue(e2score.passes(report))
+
+    def test_b_equal_to_a_everywhere_fails_step_one_and_step_two_is_not_read(self):
+        spec = experiment()
+        rates = with_rates(missing={"1": 0.33})
+        report = e2score.decide(EFF, spec, rows_for(spec, rates))
+        self.assertNotEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["step2"], {"read": False})
+        self.assertFalse(e2score.passes(report))
+        self.assertEqual(report["status"], "FAIL")
+
+    def test_b_worse_than_a_on_the_rest_by_more_than_the_margin_fails_step_two(self):
+        spec = experiment()
+        rates = with_rates(registered={"1": 0.75}, **{"no-sweep": {"1": 0.50}})
+        report = e2score.decide(EFF, spec, rows_for(spec, rates))
+        self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["step2"]["verdict"], "REGRESSION")
+        self.assertFalse(e2score.passes(report))
+
+    def test_the_gate_fails_when_a_equals_the_control(self):
+        spec = experiment()
+        rates = {s: {**r, "control": r["0"]} for s, r in RATES.items()}
+        report = e2score.decide(EFF, spec, rows_for(spec, rates))
+        self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["step2"]["verdict"], "NO_MEANINGFUL_CHANGE")
+        self.assertFalse(report["gate"]["passes"])
+        self.assertFalse(e2score.passes(report))
+
+    def test_a_decisive_early_look_stops_the_group_and_later_rows_are_ignored(self):
+        spec = experiment()
+        rates = with_rates(missing={"0": 0.0, "1": 1.0})
+        rows = rows_for(spec, rates)
+        report = e2score.decide(EFF, spec, rows)
+        stop = report["step1"]
+        self.assertEqual(stop["verdict"], "IMPROVEMENT")
+        self.assertLess(stop["look"], 3)
+        self.assertLess(stop["cases_used"], SIZES["missing"])
+        sched = EFF.schedule(e2score.group_spec(spec, "step1"))
+        late = {r["case"] for r in sched["cases"][stop["cases_used"]:]}
+        flipped = [{**r, "pass": not r["pass"]} if r["case"] in late else r for r in rows]
+        again = e2score.decide(EFF, spec, flipped)
+        self.assertEqual(again["step1"], stop)
+        self.assertEqual(again["step2"]["verdict"], report["step2"]["verdict"])
+
+    def test_a_group_with_only_some_looks_run_is_waiting_not_decided(self):
+        spec = experiment()
+        report = e2score.decide(EFF, spec, rows_for(spec, with_rates(missing={"0": 0.33, "1": 0.34}), upto=1))
+        self.assertEqual(report["status"], "WAITING")
+        self.assertIn("waiting", report["step1"]["stop"])
+
+    def test_step_two_rows_are_waited_for_after_an_improvement_in_step_one(self):
+        spec = experiment()
+        rows = [r for r in rows_for(spec, RATES) if r["case"].startswith("mis")]
+        report = e2score.decide(EFF, spec, rows)
+        self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["status"], "WAITING")
+        self.assertEqual(report["step2"]["read"], True)
+
+    def test_an_opus_group_decides_step_one_alone_and_waives_the_floor_and_the_gate(self):
+        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        rates = {"missing": {"0": 0.03, "1": 0.63, "control": 0.03}}
+        report = e2score.decide(EFF, spec, rows_for(spec, rates))
+        self.assertEqual(report["step1"]["verdict"], "IMPROVEMENT")
+        self.assertNotIn("step2", report)
+        self.assertEqual(report["gate"], {"waived": True})
+        self.assertTrue(e2score.opus_ok(report))
+
+    def test_an_opus_group_that_loses_is_a_regression_and_blocks(self):
+        spec = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        report = e2score.decide(EFF, spec, rows_for(spec, {"missing": {"0": 0.9, "1": 0.3, "control": 0.0}}))
+        self.assertEqual(report["step1"]["verdict"], "REGRESSION")
+        self.assertFalse(e2score.opus_ok(report))
+
+    def test_the_frozen_rule_needs_sonnet_to_pass_and_opus_not_to_be_regression_or_inconclusive(self):
+        spec = experiment()
+        sonnet = e2score.decide(EFF, spec, rows_for(spec, RATES))
+        o = experiment({"missing": 30}, step2=False, gate=False, control_fraction=0)
+        good = e2score.decide(EFF, o, rows_for(o, {"missing": {"0": 0.03, "1": 0.63, "control": 0.03}}))
+        bad = e2score.decide(EFF, o, rows_for(o, {"missing": {"0": 0.9, "1": 0.3, "control": 0.0}}))
+        self.assertTrue(e2score.open_pr(sonnet, good))
+        self.assertFalse(e2score.open_pr(sonnet, bad))
+        self.assertFalse(e2score.open_pr({**sonnet, "gate": {"passes": False}}, good))
+
+    def test_the_cells_of_a_look_follow_the_schedule_and_cover_every_case_once(self):
+        spec = experiment()
+        sched = EFF.schedule(e2score.group_spec(spec, "step1"))
+        seen = []
+        for look in (1, 2, 3):
+            seen += e2score.cells(EFF, spec, "step1", look)
+        self.assertEqual([c for c, a in seen if a == "a"], [r["case"] for r in sched["cases"]])
+        self.assertEqual({a for _, a in seen}, {"a", "b", "control"})
+        self.assertEqual(sorted(c for c, a in seen if a == "control"), sorted(r["case"] for r in sched["cases"] if r["control"]))
+        first = e2score.cells(EFF, spec, "step1", 1)
+        self.assertEqual(len([1 for _, a in first if a == "a"]), sched["looks"][0])
+
+    def test_results_become_rows_and_an_invalid_result_voids_the_run(self):
+        good = [{"case": "x", "arm": "a", "passed": True, "valid": True}, {"case": "x", "arm": "b", "passed": False, "valid": True},
+                {"case": "x", "arm": "control", "passed": False, "valid": True}]
+        self.assertEqual(e2score.rows_from_results(good), [{"case": "x", "arm": "0", "pass": True}, {"case": "x", "arm": "1", "pass": False},
+                                                           {"case": "x", "arm": "control", "pass": False}])
+        with self.assertRaises(ValueError):
+            e2score.rows_from_results([{**good[0], "valid": False}])
+
+    def test_the_command_line_prints_the_same_report_as_decide(self):
+        spec = experiment()
+        rows = rows_for(spec, RATES)
+        tmp = Path(__import__("tempfile").mkdtemp())
+        (tmp / "spec.json").write_text(json.dumps(spec))
+        (tmp / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        done = subprocess.run([sys.executable, str(HERE / "e2score.py"), "analyze", str(tmp / "spec.json"), str(tmp / "rows.jsonl")],
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(done.stdout), json.loads(json.dumps(e2score.decide(EFF, spec, rows))))
+        for f in tmp.iterdir():
+            f.unlink()
+        tmp.rmdir()
+
+
+class SizingSharesTheScorer(unittest.TestCase):
+    def test_the_sizing_calls_the_scorers_decision_function(self):
+        self.assertIs(size_staged.e2score, e2score)
+        self.assertIs(size_staged.decide, e2score.decide)
+
+    def test_a_simulated_cell_is_decided_by_the_scorer_on_rows(self):
+        calls = []
+        real = e2score.decide
+        e2score.decide = size_staged.decide = lambda *a, **k: (calls.append(1), real(*a, **k))[1]
+        try:
+            plan = {"strata": {s: {"cases": MIX[s] * 100, "a": RATES[s]["0"], "control": RATES[s]["control"], "icc": 0.3} for s in MIX},
+                    "usd": {"a": 0.03, "control": 0.02}, "sims": 2, "seed": 5, "control_fraction": 0.5}
+            row = size_staged.one_cell(EFF, plan, 12, {"registered": 15, "prefixed": 3, "no-sweep": 12}, 0.45, 0.0, __import__("random").Random(1))
+        finally:
+            e2score.decide = size_staged.decide = real
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sum(row["step1"].values()), 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

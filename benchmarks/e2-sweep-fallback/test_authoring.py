@@ -88,6 +88,8 @@ class Sampling(unittest.TestCase):
         self.assertEqual(len(info["not_drawn"]), 1)
         self.assertEqual(len(info["retired_by_validation"]), 2)
         self.assertIn("registered-2.raw.json", info["unreadable_replies"])
+        self.assertEqual(info["forbid_sha256"], __import__("hashlib").sha256(b"gizmo3").hexdigest())
+        self.assertNotIn("gizmo3", pool.read_text(encoding="utf-8"))
         self.assertTrue(any("must not carry" in f[0] for f in info["retired_by_validation"].values()))
 
 

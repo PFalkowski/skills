@@ -9,6 +9,7 @@ A draw never overwrites an earlier case.
   python3 sample.py --authored <dir> --seed 20261209 --sizes '{"registered": 60, "missing": 60, "prefixed": 20, "no-sweep": 30}'
 """
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -41,7 +42,7 @@ def main():
     parser.add_argument("--sizes", required=True, help='JSON {"stratum": quota}')
     parser.add_argument("--cases-dir", type=Path, default=HERE / "cases" / "test", help="where the drawn case files go")
     parser.add_argument("--pool-file", type=Path, default=HERE / "pool-test.json", help="where the pool, the retirements and the seed are recorded")
-    parser.add_argument("--forbid", help="a regex of words no public case may contain (kept out of the repository, given at run time); a matching spec is retired")
+    parser.add_argument("--forbid", help="a regex of words no public case may contain (kept out of the repository, given at run time; only its sha256 is recorded in the pool file); a matching spec is retired")
     options = parser.parse_args()
     sizes = json.loads(options.sizes)
     pool, retired, unreadable, counter, repos = {}, {}, {}, {}, {}
@@ -88,8 +89,11 @@ def main():
             if path.exists():
                 sys.exit(f"{case['id']} already exists: a draw never overwrites an earlier one")
             path.write_text(json.dumps(case, indent=1) + "\n", encoding="utf-8")
-    options.pool_file.write_text(json.dumps({"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn), "not_drawn": sorted(undrawn),
-                                                    "retired_by_validation": retired, "unreadable_replies": unreadable}, indent=1) + "\n", encoding="utf-8")
+    record = {"seed": options.seed, "sizes": sizes, "drawn": sorted(drawn), "not_drawn": sorted(undrawn),
+              "retired_by_validation": retired, "unreadable_replies": unreadable}
+    if options.forbid:
+        record["forbid_sha256"] = hashlib.sha256(options.forbid.encode("utf-8")).hexdigest()
+    options.pool_file.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     print(f"{len(drawn)} drawn, {len(undrawn)} valid but not drawn, {len(retired)} retired by validation, {len(unreadable)} unreadable replies")
 
 
