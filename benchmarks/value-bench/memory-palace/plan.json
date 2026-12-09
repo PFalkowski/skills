@@ -1,0 +1,9 @@
+{
+  "seed": 20261209,
+  "records": 10000,
+  "records_sha256": "90aaf1240227b235d94f0cc19ac5f0ebeb843cea735fd715363a06ea30b3855e",
+  "scales": [10, 100, 1000, 10000],
+  "skill": {"folder": "memory-palace", "pin": "6c0533d"},
+  "stage1": {"queries": 100, "superseded_queries": 25, "warmups": 5, "updates": 20, "forgets": 20, "setup_repeats": 5,
+             "damage_scale": 1000, "damage_choices": 10, "damage_recalls": 50}
+}
