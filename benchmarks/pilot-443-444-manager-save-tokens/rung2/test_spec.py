@@ -19,6 +19,12 @@ class Experiment(unittest.TestCase):
         self.opus = json.loads((HERE / "experiment-opus.json").read_text(encoding="utf-8"))
         self.frozen = set(make_spec.frozen("test"))
 
+    def test_sonnet_runs_every_frozen_test_cluster_and_the_gates_twice(self):
+        self.assertEqual({c["id"] for c in self.spec["cases"]}, self.frozen)
+        self.assertEqual(self.spec["gate_trials"], 2)
+        self.assertEqual(self.spec["decision"]["min_clusters"], 200)
+        self.assertEqual(self.opus["decision"]["min_clusters"], 26)
+
     def test_cases_are_frozen_test_cases_and_gates_are_the_gate_cases(self):
         self.assertTrue({c["id"] for c in self.spec["cases"]} <= self.frozen)
         self.assertEqual(self.spec["gate_cases"], make_spec.frozen("gate"))
@@ -30,16 +36,13 @@ class Experiment(unittest.TestCase):
     def test_the_design_has_arm_a_and_arm_b_and_every_case_runs_both(self):
         sched = efficient.schedule(self.spec)
         for row in sched["cases"]:
-            self.assertIn("0000", row["arms"])
-            self.assertIn("1111", row["arms"])
-            self.assertEqual(len(row["arms"]), 3)
+            self.assertEqual(row["arms"], ["0", "1"])
             self.assertTrue(row["control"])
 
     def test_sessions_stay_inside_the_cap(self):
         sonnet = efficient.sessions(efficient.schedule(self.spec))
         opus = efficient.sessions(efficient.schedule(self.opus))
-        self.assertEqual((sonnet, opus), (332, 90))
-        self.assertLessEqual(sonnet + opus, 600)
+        self.assertEqual((sonnet, opus), (624, 90))
 
     def test_opus_cases_are_a_subset_of_the_sonnet_cases_with_enough_per_stratum(self):
         sched = efficient.schedule(self.opus)
@@ -56,7 +59,7 @@ class Experiment(unittest.TestCase):
         rows = []
         for r in sched["cases"]:
             for arm in r["arms"]:
-                good = {"sweep-handwritten": arm[1] == "1", "keep": True, "no-loss": True, "handoff-long": True}[r["stratum"]]
+                good = {"sweep-handwritten": arm == "1", "keep": True, "no-loss": True, "handoff-long": True}[r["stratum"]]
                 rows.append({"case": r["case"], "arm": arm, "pass": good if r["stratum"] != "sweep-handwritten" else good and rng.random() < 0.8})
             rows.append({"case": r["case"], "arm": "control", "pass": r["stratum"] in ("no-loss", "handoff-long")})
         for g in sched["gates"]:

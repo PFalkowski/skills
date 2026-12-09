@@ -20,6 +20,7 @@ from pathlib import Path
 
 import edits
 import run
+import spend
 
 HERE = Path(__file__).resolve().parent
 CANARIES = ["A change to what a skill tells an agent to do merges only when a benchmark proves what it claims",
@@ -50,7 +51,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", required=True, type=Path)
     parser.add_argument("--model", default="claude-sonnet-5-5")
+    parser.add_argument("--cap-usd", type=float, default=spend.CAP_USD)
     options = parser.parse_args()
+    ledger = spend.ledger_path(options.state)
+    try:
+        with spend.hold(ledger):
+            return check(options, ledger)
+    except spend.Stop as stop:
+        print(stop.message)
+        return stop.code
+
+
+def check(options, ledger):
     arms = json.loads((HERE / "arms.json").read_text(encoding="utf-8"))
     cases = {c["id"]: c for c in run.load_cases(["dev"])}
     case = dict(cases["d03-sweep3"], skills=["manager", "save-tokens"])
@@ -72,6 +84,8 @@ def main():
     run.shutil.rmtree(run.FIXTURES / "isolation" / "live", ignore_errors=True)
     work, ctl = run.build_fixture(run.FIXTURES / "isolation" / "live", case, "0000", arms)
     probe = dict(case, prompt=question)
+    budget = spend.SESSION_BUDGET_USD.get(options.model, 1.0)
+    charge = spend.reserve(ledger, budget, options.cap_usd, f"isolation check {options.model}")
     done = subprocess.run(run.subject_command(options.model, work, ctl, probe, "low"), capture_output=True, text=True, cwd=work,
                           env=run.subject_env(work, ctl, probe), timeout=600, stdin=subprocess.DEVNULL)
     options.state.mkdir(parents=True, exist_ok=True)
@@ -79,6 +93,10 @@ def main():
     events = [json.loads(line) for line in done.stdout.splitlines() if line.strip().startswith("{")]
     init = next(e for e in events if e.get("type") == "system" and e.get("subtype") == "init")
     final = next(e for e in events if e.get("type") == "result")
+    spend.settle(ledger, charge, final.get("total_cost_usd") or budget)
+    print(f"isolation session cost {final.get('total_cost_usd')} USD; ledger {spend.spent(ledger):.4f} USD of {options.cap_usd}")
+    if init.get("claude_code_version") != run.PIN or init.get("model") != options.model:
+        problems.append(f"build {init.get('claude_code_version')} and model {init.get('model')} are not the pin {run.PIN} and {options.model}")
     if init.get("mcp_servers"):
         problems.append(f"init lists MCP servers: {init['mcp_servers']}")
     if init.get("skills"):
@@ -89,8 +107,8 @@ def main():
     print("cwd:", init.get("cwd"), "| tools:", init.get("tools"), "| skills:", init.get("skills"), "| mcp:", init.get("mcp_servers"))
     print("answers:", answers)
     print("ISOLATED" if not problems else "NOT ISOLATED: " + "; ".join(problems))
-    sys.exit(1 if problems else 0)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

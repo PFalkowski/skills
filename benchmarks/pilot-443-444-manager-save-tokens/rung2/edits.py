@@ -1,12 +1,13 @@
 """The four edits of arm B over arm A, as exact string replacements on arm A's bytes.
 
-An arm is four bits, one per edit in EDIT_ORDER: "0000" is arm A, "1111" is arm B. build() applies the
+An arm is four bits, one per edit in EDIT_ORDER: "0000" is arm A, "1111" is arm B. The one-edit design of two arms calls them "0" and "1" (ALIAS). build() applies the
 replacements of the edits that are on to the text of arm A's commit, so every other arm is made mechanically
 and checked byte for byte: "0000" must equal arm A and "1111" must equal arm B (test_harness.py and run.py).
 """
 import re
 
 EDIT_ORDER = ["e1", "e2", "e3", "e4"]
+ALIAS = {"0": "0000", "1": "1111"}
 
 SWEEP_OLD_1 = "the manager runs the sweep as one dynamic `Workflow` (orchestrating it, not doing it itself):"
 SWEEP_NEW_1 = ("the manager runs the sweep as the shipped [`manager-sweep`](../workflows/manager-sweep.js) `Workflow` "

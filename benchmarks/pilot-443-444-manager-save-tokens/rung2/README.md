@@ -6,11 +6,111 @@ This is a new frozen experiment on fresh held-out cases. It replaces [the first 
 set aside on 2026-12-06 before arm B ran on any case: that suite was sized for an effect of 0.25 while its own
 pilot expects 0.21, so it would most likely have ended INCONCLUSIVE. This one puts 62 percent of its clusters in
 the two kinds where the pilots found room, so the same true behaviour change gives a larger effect over `n`.
-Status: **amended and keys fixed on 2026-12-08, frozen again, not run on arm B; design not chosen.** A fault in the
-held-out keys, found in the calibration, was fixed before any scored run (see [Key fix](#key-fix-of-2026-12-08-a-key-that-failed-a-correct-run)),
-and the choice among four designs is open (see [Sizing of four designs](#sizing-of-four-designs-design-not-chosen)). Read the
-[amendment](#amendment-of-2026-12-08-before-any-arm-b-session) first: where it and a section below differ, the
-amendment rules. Sections it replaces are marked "superseded".
+Status: **amended on 2026-12-09, design chosen, frozen again, not run on arm B.** A fault in the held-out keys,
+found in the calibration, was fixed before any scored run (see [Key fix](#key-fix-of-2026-12-08-a-key-that-failed-a-correct-run)).
+Read the [amendment of 2026-12-09](#amendment-of-2026-12-09-latest-main-67-usd) first, then the
+[amendment of 2026-12-08](#amendment-of-2026-12-08-before-any-arm-b-session): where an amendment and a section below
+differ, the newest amendment rules. Sections they replace are marked "superseded".
+
+## Amendment of 2026-12-09: latest main, 67 USD
+
+No arm B session has run on any case of this folder. The owner's instructions of 2026-12-08: use the latest code on
+main, and the budget is 67 USD (it was 40) for every session of the comparison, Opus subsample, isolation checks and
+any rerun included; no cap on the number of sessions. The owner also accepted that the Opus subsample cannot show a
+regression at these sizes (see "What the verdict will and will not cover" below).
+
+**Latest main.** `git merge origin/main` took in 19 commits (origin/main at `e1a65be`, 2026-12-09; 32 since `f4d34ca`), no conflict. Since
+`f4d34ca`, the commit arm B was pinned to, nothing under `manager/` or `save-tokens/` changed (`git diff f4d34ca
+origin/main -- manager save-tokens` is empty). By byte comparison against origin/main: arm B (`edits.build("1111")`) equals
+origin/main's `manager/SKILL.md`, `manager/PRINCIPAL.md` and `save-tokens/SKILL.md`, and origin/main's three files with the
+four edits reverted equal arm A (`d9c8a7f`). `efficient_pinned.py` is byte-equal to `benchmark-skill/scripts/efficient.py`
+on origin/main. `arms.json` now pins arm B, the saved workflows and the house rules to `e1a65be`. The only files the
+folder copies from main that differ between `f4d34ca` and `e1a65be` are `templates/CLAUDE.md` (a new paragraph, "Never hand
+the human a bare reference...") and `workflows/sdlc-workhorse.js`; `workflows/manager-sweep.js` and `templates/autonomy.md`
+are unchanged. Both differences reach every arm alike, the control too. The dev calibration ran on the older versions and was not
+repeated.
+
+**Claude Code build.** The installed build is 2.1.340 (`claude --version`; the packaged binary at `/usr/lib/claude-code/claude`;
+`~/.local/share/claude/versions/` holds only 2.1.336 and 2.1.337). The calibration of 2026-12-08 ran on 2.1.336. The run uses a
+private byte copy of the 2.1.340 binary (`~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2/bin/claude-2.1.340`, made with
+`cp -p /usr/lib/claude-code/claude <that path>`, so a system update cannot swap it mid-run) and sets `DISABLE_AUTOUPDATER=1`,
+`DISABLE_UPDATES=1` and `DISABLE_INSTALLATION_CHECKS=1` for the run's processes only (the last two are what the packaged launcher
+sets). `arms.json` holds `claude_version`. `run.py` runs `--version` before every session and refuses to start it on another
+build, and reads the init event of every session: a row whose build or model differs from the pin and the experiment's model is
+invalid, and so is the run. Every row records `claude_version` and `init_model`. A fresh isolation session (below) used 15,669
+cache-creation tokens against 15,651 on 2.1.336 for the same prompt, and cost 0.1267 USD on Opus against 0.1266, so per-session
+costs are taken as unchanged; the dev rates were not measured again on 2.1.340.
+
+**Isolation, re-run on 2.1.340 with the new pin.** `verify_isolation.py`: the eight arms of the old fraction and the control hold
+the text of an edit exactly when its bit is on, and the live session lists no skills and no MCP servers, sees only
+`Bash Edit Glob Grep Read Write`, runs on the pinned build and model, and answers NO to the three canary phrases. Sonnet:
+ISOLATED, 0.0631 USD. Opus: ISOLATED, 0.1267 USD. 0.19 USD in all, charged to the run's ledger (transcripts in
+`isolation-claude-<model>-2.1.340` beside the ledger).
+
+**Spend guard.** [spend.py](spend.py): one ledger file, `ledger.jsonl` in the folder that holds the state folders, charges every
+session of the comparison. Before each session `run.py` reserves it at its own `--max-budget-usd` (Sonnet 0.60, Opus 1.00 USD, which
+the session also gets as its limit; the dev maxima were 0.17 and 0.35), and refuses to start it when the charged total plus the
+reservation would pass 67 USD (exit 4, nothing else starts). After the session the reservation is settled at the cost it reports; a
+session that dies keeps its full reservation. An exclusive `flock` on `ledger.lock` is held for the whole run, so no second run or
+check spends at the same time. `scored.py` also refuses to start when less than the 57.3 USD planned maximum is left. A
+rerun after INVALID or a cap stop uses a new suffix and the same ledger. `test_spend.py` tests all of this with a stand-in
+`claude`, and a full dry run of `scored.py` (714 sessions, stand-in `claude`, scratch folder) finished all three Sonnet looks and the Opus
+look and charged exactly the stand-in costs.
+
+**Design chosen: two arms, no per-edit isolation, all 200 clusters on Sonnet, 26 on Opus.** [plan_final.py](plan_final.py)
+(same inputs as [plan_designs.py](plan_designs.py): [sizing-designs.json](sizing-designs.json), the regraded dev rates, the declared
+effects, 300 simulations, seed 7, dev data only; no arm B output exists) sized the candidates, [sizing-final-result.json](sizing-final-result.json).
+A design counts as fitting when its planned maximum at the last look, Opus subsample included, at 110 percent of the measured session
+costs, plus the isolation checks (0.19 USD) and 3.2 USD of sessions that can be in flight when the ledger nears the cap, stays at or
+under 67 USD. The chance is that of the full claim (B against A) reaching IMPROVEMENT; "not visible" is the share of simulations
+that end "skill not visible" (the sensitivity gate). Sessions and USD include the Opus subsample (and 0.19 USD of isolation). The
+sampling error of a chance from 300 simulations is about 0.05.
+
+| candidate | Sonnet clusters (sweep-handwritten / handoff-long / no-loss / keep) | chance | not visible | sessions, expected / max | USD, expected / max (with drift) |
+|---|---|---|---|---|---|
+| **two arms, all 200 clusters, Opus 26 (chosen)** | 200 (62 / 62 / 16 / 60) | **0.72** | 0.19 | 628 / 714 | 51.3 / 57.4 (66.3) |
+| four edits, half fraction, 3 arms a case, largest that fits, Opus 26 | 145 (45 / 45 / 13 / 42) | 0.55 | 0.24 | 674 / 694 | 56.5 / 57.9 (66.9) |
+| four edits, half fraction, 3 arms a case, all 200, Opus 26 (does not fit) | 200 | 0.78 | 0.15 | 898 / 914 | 73.5 / 74.6 (85.3) |
+| two arms, 200, Opus 39 (does not fit) | 200 | 0.72 | 0.19 | 667 / 753 | 56.3 / 62.5 (71.9) |
+| two arms, 200, Opus 52 (does not fit) | 200 | 0.72 | 0.19 | 706 / 792 | 61.4 / 67.5 (77.5) |
+
+Why this one. It uses every frozen cluster, the most the frozen cases allow, and it has the highest chance of IMPROVEMENT of the
+candidates that fit: dropping the per-edit factorial frees a third of the Sonnet sessions, which buys 55 more clusters (0.55 to 0.72). The
+factorial with isolation would reach 0.78 at 200 clusters but needs 74.6 USD at the mean and 85.3 USD with drift. A larger Opus
+subsample does not fit beside 200 Sonnet clusters, and the Sonnet headline gains nothing from it. The Opus subsample keeps
+the amendment's 26 clusters (8, 8, 3, 7 per stratum; `make_spec.py` draws them with seed 20261208): arms 0 and 1 and the control
+on each, the six gate cases once, one look. Its own chance of IMPROVEMENT is 0.03 and its gate fails in 0.60 of simulations.
+Looks at 40, 70 and 100 percent of the 200 clusters (80, 140, 200 cases): the run stops early only when `analyze` says all claims are
+decided; with one combined edit only the full claim is left to decide, so early stops are possible (expected 538 Sonnet sessions
+against a maximum of 624). Per-edit effects are not estimated: the one factor is the whole text change.
+
+Information only, not adopted. If the sensitivity gate (METHOD.md step 7) read the observed A-minus-control effect, as the fixed
+design did, instead of its one-sided lower bound, the chosen design's chance would be **0.91** (not visible 0.00, 478 Sonnet sessions
+expected, 34.9 USD), against 0.72. The gate in `efficient.py` stays as it is.
+
+**Opus.** The Opus experiment is the declared factor of the owner's model rule, on a subsample of 26 clusters. At that size it
+cannot show a regression, and it can show an improvement only if the effect is near the largest one the text could have (chance 0.03);
+the owner accepted this on 2026-12-08. Expect INCONCLUSIVE.
+
+**What the verdict will and will not cover.** The Sonnet verdict, over the 200 frozen clusters weighted 62 / 62 / 16 / 60, is
+the headline: IMPROVEMENT lets the text change stand as needed on Sonnet, NO_MEANINGFUL_CHANGE says it was not needed, any other
+verdict blocks, and a REGRESSION on the critical gate cases or the interval blocks and the text on main is revised. It does not
+cover Opus, the model that runs these skills in production: the Opus subsample can report a REGRESSION only if the loss is
+large and would otherwise report INCONCLUSIVE, which is "not measured at this power" and not a failure to improve or a clean bill.
+It does not say which of the four edits did the work; the edits are one factor. It does not cover the saving in tokens,
+another Claude Code build, real repositories, or whether the skill loads for the right requests. The 2.1.340 build, the new house
+rules paragraph and the changed `sdlc-workhorse.js` were not piloted; they reach every arm alike.
+
+**Cost, from the design above.** Maximum at the last look: 714 sessions (624 Sonnet, 90 Opus), 57.4 USD at the measured session costs
+including the isolation checks, 66.3 USD with 10 percent drift and the sessions in flight; expected 628 sessions and 51.3 USD. The ledger cap is
+67 USD. Arm B is assumed to cost what arm A does; if its sessions cost much more, the cap stops the Opus subsample first (it runs last)
+and the run reports that.
+
+**Superseded by this amendment** (from the amendment of 2026-12-08): the four-edit half fraction and its per-edit claims, "arms_per_case 3",
+the 77 planned clusters, the control on 77 cases, `claude` 2.1.336, the 600 sessions and 40 USD cap, the sizing tables of 2026-12-08 as a
+choice (they stay as the record), and the instruction to run `run.py` look by look by hand. Unchanged: the claim, the four behaviours, the
+arm texts, the case files and keys, the graders, the harness, the key fix, the Opus subsample's size and structure, the six
+gate cases.
 
 ## Amendment of 2026-12-08 (before any arm B session)
 
@@ -85,6 +185,10 @@ files, their keys, the graders and the harness are unchanged, except for what th
   of clusters (it was 77, copied from the Sonnet file, so METHOD.md's too-few-cases rule could not apply).
 - **Old scorer.** `score.py`, `test_score.py` and `table.py` belong to the fixed design and are not used. Rows for
   `efficient.py analyze` come from `python3 make_spec.py rows`.
+
+Superseded on 2026-12-09 (see the amendment above) from this amendment: the fraction, arms per case, the 77 clusters, the control count,
+the looks' case counts (31, 54, 77), `claude` 2.1.336, the 600 sessions and 40 USD cap, the experiment files and the Opus subsample's
+fraction. The Opus subsample is now 26 clusters drawn as 8, 8, 3, 7 per stratum from the 200.
 
 ### Calibration of 2026-12-08, control and arm A only
 
@@ -214,7 +318,7 @@ path that contains a space is not seen as one word by the key; the sandbox paths
 After the fix: `python3 freeze.py write` (so `frozen.json` and the manifest match), and `run.py` no longer refuses a
 scored run.
 
-### Sizing of four designs, design not chosen
+### Sizing of four designs (2026-12-08; the choice is made in the amendment of 2026-12-09)
 
 [plan_designs.py](plan_designs.py) (inputs [sizing-designs.json](sizing-designs.json), output
 [sizing-designs-result.json](sizing-designs-result.json)) calls the same `schedule`, `simulate` and `beta_truth` as
@@ -410,29 +514,47 @@ and arm A only: **arm B never ran on any case of this folder**. Opus 5.5, medium
 
 ## Run it
 
-Superseded by the amendment. The keys are fixed and `frozen.json` is written (`python3 freeze.py check` passes); the design is still to be chosen:
+The keys are fixed and `frozen.json` is written (`python3 freeze.py check` passes). Before the run, from this folder:
 
 ```bash
-python3 validate.py && python3 test_harness.py && python3 test_spec.py       # keys, tools, arm texts, design
-python3 freeze.py check                                                      # frozen.json matches
-python3 verify_isolation.py --state <state>/isolation --model claude-sonnet-5-5   # and claude-opus-5-5
-E=efficient_pinned.py
-python3 $E schedule experiment-sonnet.json                                   # the order, arms and looks
-for L in 1 2 3; do                                                           # stop at the look analyze decides
-  python3 run.py --state <state>/sonnet/look$L --model claude-sonnet-5-5 --schedule experiment-sonnet.json --look $L --jobs 6
-  python3 make_spec.py rows --results <state>/sonnet/look*/results.jsonl --out <state>/sonnet/rows.jsonl
-  python3 $E analyze experiment-sonnet.json <state>/sonnet/rows.jsonl
-done
-python3 run.py --state <state>/opus/look1 --model claude-opus-5-5 --schedule experiment-opus.json --look 1 --jobs 6
-python3 make_spec.py rows --results <state>/opus/look1/results.jsonl --out <state>/opus/rows.jsonl
-python3 $E analyze experiment-opus.json <state>/opus/rows.jsonl
+python3 validate.py && python3 test_harness.py && python3 test_spec.py && python3 test_score.py && python3 test_spend.py
+python3 freeze.py check
+S=~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2          # state folders and the ledger live here
+ls $S/bin/claude-2.1.340 && $S/bin/claude-2.1.340 --version          # else: mkdir -p $S/bin && cp -p /usr/lib/claude-code/claude $S/bin/claude-2.1.340
 ```
 
-`<state>` is `~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2/` (a fresh directory per run). Raw
-transcripts, records and the report stay there, outside the tree; the author replies are in `authored-test`,
-`authored-dev` and `authored-gate`, the calibration run in `cal1`, the isolation transcript in `isolation`. Start the
-run with the account's five-hour usage limit fully available (the first design's dev pilot hit it at about $9);
-treat any limit message as an INVALID run to repeat whole. Authoring commands:
+The scored run, unattended (it survives a closed shell; the whole run is one process under the ledger lock):
+
+```bash
+cd ~/Work/PFalkowski/skills/.claude/worktrees/pilot-443-444-manager-save-tokens/benchmarks/pilot-443-444-manager-save-tokens/rung2
+S=~/.agent-state/skills/benchmark-skill/pilot-443-444-rung2
+setsid nohup python3 scored.py --state-parent $S --suffix final > $S/final.log 2>&1 < /dev/null &
+```
+
+`scored.py` checks the frozen files, the pinned build and the money left, runs the six gate cases and the first 80 clusters
+(look 1), writes `final-sonnet-look1-analysis.json`, goes on to looks 2 and 3 unless `analyze` says all claims are decided, then runs the
+Opus subsample (`final-opus-look1`). Verdicts: `final-sonnet-look<N>-analysis.json` and `final-opus-look1-analysis.json` in `$S`
+(the `claims.full` entry). Raw rows, transcripts and the ledger stay there. Exit code 0 finished; 3 INVALID (a session failed, was
+empty, or ran on another build or model than the pin: repeat the whole run with `--suffix final2`, same ledger); 4 the 67 USD cap or
+a second run holding the lock. Expected time: about 50 to 60 minutes (Sonnet 21 seconds a session with 6 in parallel for 624 sessions, Opus
+30 seconds with 4 in parallel for 90, plus the analysis between looks), up to 90 minutes if the account is slow. Start with the account's
+five-hour usage limit fully available; any limit message makes the run INVALID. Progress: `tail -f $S/final.log` (one line a session, the ledger
+total after each look); money charged: `python3 -c "import spend; print(spend.spent('$S/ledger.jsonl'))"` from this folder.
+
+By hand, look by look (the same steps `scored.py` runs; use fresh state folders under `$S`):
+
+```bash
+python3 efficient_pinned.py schedule experiment-sonnet.json
+python3 run.py --state $S/final-sonnet-look1 --model claude-sonnet-5-5 --schedule experiment-sonnet.json --look 1 --jobs 6
+python3 make_spec.py rows --results $S/final-sonnet-look1/results.jsonl --out $S/final-sonnet-rows.jsonl
+python3 efficient_pinned.py analyze experiment-sonnet.json $S/final-sonnet-rows.jsonl      # then looks 2 and 3 the same way
+python3 verify_isolation.py --state $S/isolation-claude-sonnet-5-5-2.1.340 --model claude-sonnet-5-5   # and claude-opus-5-5
+```
+
+The state folders are flat under `$S` because the ledger is the file `ledger.jsonl` in their parent. Authoring commands:
 `python3 author.py --out <dir> --split test --prefix t --batches <names>` (names in `author.py`), then
 `python3 sample.py --authored <dir> --split test --seed 20261206 --sizes sizes.json`; the dev and gate pools use
-`--split dev --prefix w` with `sizes-dev.json` and `--split gate --prefix g` with `sizes-gate.json`.
+`--split dev --prefix w` with `sizes-dev.json` and `--split gate --prefix g` with `sizes-gate.json`. The experiment files are rebuilt by
+`python3 make_spec.py spec --out experiment-sonnet.json --one-edit --arms-per-case 2 --control-fraction 1.0` and
+`python3 make_spec.py spec --out experiment-opus.json --one-edit --arms-per-case 2 --control-fraction 1.0 --looks 1.0 --gate-trials 1 --per-stratum sweep-handwritten=8 handoff-long=8 no-loss=3 keep=7`
+(byte-identical to the frozen files).

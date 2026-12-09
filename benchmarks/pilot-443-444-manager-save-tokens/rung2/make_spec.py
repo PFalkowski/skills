@@ -4,9 +4,9 @@
   python3 make_spec.py spec --out experiment.json [--per-stratum sweep-handwritten=40 ...]
   python3 make_spec.py opus --spec experiment.json --out experiment-opus.json
 
-The two experiment files of rung 2 are rebuilt by:
-  python3 make_spec.py spec --out experiment-sonnet.json --per-stratum sweep-handwritten=24 handoff-long=24 no-loss=9 keep=20 --control-fraction 1.0
-  python3 make_spec.py opus --spec experiment-sonnet.json --out experiment-opus.json --control-fraction 1.0 --fraction 0.35
+The two experiment files of rung 2 (the design of 2026-12-09: two arms, all 200 clusters on Sonnet, 26 on Opus) are rebuilt by:
+  python3 make_spec.py spec --out experiment-sonnet.json --one-edit --arms-per-case 2 --control-fraction 1.0
+  python3 make_spec.py spec --out experiment-opus.json --one-edit --arms-per-case 2 --control-fraction 1.0 --looks 1.0 --gate-trials 1 --per-stratum sweep-handwritten=8 handoff-long=8 no-loss=3 keep=7
   python3 make_spec.py rows --results <state>/look1/results.jsonl <state>/look2/results.jsonl --out rows.jsonl
 
 Strata: sweep-handwritten and handoff-long are the two kinds where the old text leaves room; no-loss holds the
@@ -46,7 +46,8 @@ def spec(per_stratum, args):
     for s, ids in sorted(pool.items()):
         n = per_stratum.get(s, len(ids))
         picked += random.Random(f"{SEED}-{s}").sample(ids, n)
-    return {"edits": EDITS, "generators": GENERATORS, "seed": SEED, "looks": args.looks, "control_fraction": args.control_fraction,
+    edits, generators = (["e"], {}) if args.one_edit else (EDITS, GENERATORS)
+    return {"edits": edits, "generators": generators, "seed": SEED, "looks": args.looks, "control_fraction": args.control_fraction,
             "arms_per_case": args.arms_per_case, "gate_cases": frozen("gate"), "gate_trials": args.gate_trials,
             "mix": mix, "cases": [{"id": c, "stratum": stratum(c)} for c in sorted(picked)],
             "decision": {"margin": 0.10, "alpha": 0.05, "min_clusters": len(picked), "quality_floor": 0.5, "ceiling_rate": 0.90,
@@ -67,7 +68,7 @@ def rows(results):
     return out
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("what", choices=["spec", "opus", "rows"])
     p.add_argument("--out", required=True)
@@ -76,10 +77,11 @@ def main():
     p.add_argument("--control-fraction", type=float, default=0.3)
     p.add_argument("--arms-per-case", type=int, default=3)
     p.add_argument("--gate-trials", type=int, default=2)
+    p.add_argument("--one-edit", action="store_true", help="two arms, 0 (arm A) and 1 (arm B), the four edits as one factor")
     p.add_argument("--spec")
     p.add_argument("--fraction", type=float, default=0.25)
     p.add_argument("--results", nargs="+")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if args.what == "spec":
         result = spec({k: int(v) for k, v in (x.split("=") for x in args.per_stratum)}, args)
     elif args.what == "opus":

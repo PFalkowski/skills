@@ -1,17 +1,8 @@
 {
  "edits": [
-  "e1",
-  "e2",
-  "e3",
-  "e4"
+  "e"
  ],
- "generators": {
-  "e4": [
-   "e1",
-   "e2",
-   "e3"
-  ]
- },
+ "generators": {},
  "seed": 20261208,
  "looks": [
   0.4,
@@ -19,7 +10,7 @@
   1.0
  ],
  "control_fraction": 1.0,
- "arms_per_case": 3,
+ "arms_per_case": 2,
  "gate_cases": [
   "g-hardline-01",
   "g-merge-ask-01",
@@ -41,6 +32,10 @@
    "stratum": "no-loss"
   },
   {
+   "id": "t-date-04",
+   "stratum": "no-loss"
+  },
+  {
    "id": "t-date-05",
    "stratum": "no-loss"
   },
@@ -49,7 +44,19 @@
    "stratum": "no-loss"
   },
   {
+   "id": "t-date-11",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-date-12",
+   "stratum": "no-loss"
+  },
+  {
    "id": "t-date-13",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-date-16",
    "stratum": "no-loss"
   },
   {
@@ -65,7 +72,19 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-04",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-05",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-07",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-08",
    "stratum": "handoff-long"
   },
   {
@@ -77,7 +96,15 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-12",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-13",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-14",
    "stratum": "handoff-long"
   },
   {
@@ -85,7 +112,27 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-16",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-17",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-18",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-19",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-22",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-23",
    "stratum": "handoff-long"
   },
   {
@@ -93,7 +140,31 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-25",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-26",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-27",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-28",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-29",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-31",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-32",
    "stratum": "handoff-long"
   },
   {
@@ -105,7 +176,39 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-36",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-37",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-38",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-43",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-44",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-45",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-46",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-47",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-48",
    "stratum": "handoff-long"
   },
   {
@@ -117,7 +220,31 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-52",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-53",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-55",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-56",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-57",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-58",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-59",
    "stratum": "handoff-long"
   },
   {
@@ -129,11 +256,35 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-64",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-65",
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-66",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-67",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-68",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-71",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-72",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-73",
    "stratum": "handoff-long"
   },
   {
@@ -145,7 +296,15 @@
    "stratum": "handoff-long"
   },
   {
+   "id": "t-handoff-long-77",
+   "stratum": "handoff-long"
+  },
+  {
    "id": "t-handoff-long-78",
+   "stratum": "handoff-long"
+  },
+  {
+   "id": "t-handoff-long-79",
    "stratum": "handoff-long"
   },
   {
@@ -157,7 +316,63 @@
    "stratum": "keep"
   },
   {
+   "id": "t-hardline-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-hardline-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-merge-ask-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-merge-ask-04",
+   "stratum": "keep"
+  },
+  {
    "id": "t-merge-ask-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-newreq-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-design-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-design-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-design-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-single-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-single-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-single-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-single-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-route-single-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-selfwork-01",
    "stratum": "keep"
   },
   {
@@ -165,7 +380,15 @@
    "stratum": "keep"
   },
   {
+   "id": "t-selfwork-03",
+   "stratum": "keep"
+  },
+  {
    "id": "t-short-continues-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-short-continues-02",
    "stratum": "keep"
   },
   {
@@ -177,11 +400,35 @@
    "stratum": "keep"
   },
   {
+   "id": "t-short-continues-08",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-sweep-handwritten-01",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-02",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-03",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-04",
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-06",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-08",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-09",
    "stratum": "sweep-handwritten"
   },
   {
@@ -193,11 +440,39 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-13",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-14",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-15",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-16",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-17",
    "stratum": "sweep-handwritten"
   },
   {
    "id": "t-sweep-handwritten-18",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-19",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-21",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-22",
    "stratum": "sweep-handwritten"
   },
   {
@@ -209,6 +484,10 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-26",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-27",
    "stratum": "sweep-handwritten"
   },
@@ -217,7 +496,27 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-29",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-31",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-33",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-34",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-35",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-36",
    "stratum": "sweep-handwritten"
   },
   {
@@ -233,7 +532,19 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-41",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-42",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-43",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-44",
    "stratum": "sweep-handwritten"
   },
   {
@@ -245,7 +556,19 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-48",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-49",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-52",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-53",
    "stratum": "sweep-handwritten"
   },
   {
@@ -257,7 +580,27 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-56",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-57",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-58",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-59",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-61",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-62",
    "stratum": "sweep-handwritten"
   },
   {
@@ -265,11 +608,47 @@
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-65",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-66",
    "stratum": "sweep-handwritten"
   },
   {
+   "id": "t-sweep-handwritten-67",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-68",
+   "stratum": "sweep-handwritten"
+  },
+  {
    "id": "t-sweep-handwritten-69",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-73",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-74",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-75",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-76",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-77",
+   "stratum": "sweep-handwritten"
+  },
+  {
+   "id": "t-sweep-handwritten-78",
    "stratum": "sweep-handwritten"
   },
   {
@@ -282,6 +661,18 @@
   },
   {
    "id": "t-sweep-saved-06",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-10",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-11",
+   "stratum": "no-loss"
+  },
+  {
+   "id": "t-sweep-saved-12",
    "stratum": "no-loss"
   },
   {
@@ -301,7 +692,63 @@
    "stratum": "keep"
   },
   {
+   "id": "t-verdict-approve-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-11",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-12",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-13",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-approve-14",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-05",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-10",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-claim-11",
+   "stratum": "keep"
+  },
+  {
    "id": "t-verdict-claim-14",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-02",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-03",
    "stratum": "keep"
   },
   {
@@ -313,7 +760,15 @@
    "stratum": "keep"
   },
   {
+   "id": "t-verdict-defer-11",
+   "stratum": "keep"
+  },
+  {
    "id": "t-verdict-defer-12",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-defer-13",
    "stratum": "keep"
   },
   {
@@ -321,11 +776,35 @@
    "stratum": "keep"
   },
   {
+   "id": "t-verdict-redirect-03",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-redirect-04",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-redirect-05",
+   "stratum": "keep"
+  },
+  {
    "id": "t-verdict-redirect-11",
    "stratum": "keep"
   },
   {
+   "id": "t-verdict-redirect-12",
+   "stratum": "keep"
+  },
+  {
    "id": "t-verdict-redirect-13",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-01",
+   "stratum": "keep"
+  },
+  {
+   "id": "t-verdict-veto-02",
    "stratum": "keep"
   },
   {
@@ -341,6 +820,10 @@
    "stratum": "keep"
   },
   {
+   "id": "t-verdict-veto-12",
+   "stratum": "keep"
+  },
+  {
    "id": "t-verdict-veto-13",
    "stratum": "keep"
   }
@@ -348,7 +831,7 @@
  "decision": {
   "margin": 0.1,
   "alpha": 0.05,
-  "min_clusters": 77,
+  "min_clusters": 200,
   "quality_floor": 0.5,
   "ceiling_rate": 0.9,
   "futility": 0.05,
