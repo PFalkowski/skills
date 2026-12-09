@@ -141,8 +141,9 @@ def run_scale(n, records, base, settings, damage=False):
                                   "bytes": got.out_bytes, "calls": got.calls, "error": got.error})
     for arm, arm_rows in rows.items():
         arms[arm]["recall"] = {"outcomes": dict(Counter(r["status"] for r in arm_rows)), "rows": arm_rows}
-    picks = rng.sample(recs, settings["updates"] + settings["forgets"])
-    updates, forgets = picks[:settings["updates"]], picks[settings["updates"]:]
+    count = min(settings["updates"], n // 2)
+    picks = rng.sample(recs, count + min(settings["forgets"], n - count))
+    updates, forgets = picks[:count], picks[count:]
     for arm in adapter.MEMORY_ARMS:
         store = stores[arm]
         if damage:

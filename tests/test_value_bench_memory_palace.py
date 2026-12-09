@@ -154,7 +154,7 @@ class Join(StoreCase):
 
 class Stage1Smoke(unittest.TestCase):
     def test_a_tiny_run_measures_every_arm(self):
-        settings = dict(PLAN["stage1"], queries=4, superseded_queries=1, warmups=1, updates=1, forgets=1, setup_repeats=1,
+        settings = dict(PLAN["stage1"], queries=4, superseded_queries=1, warmups=1, updates=20, forgets=20, setup_repeats=1,
                         damage_choices=1, damage_recalls=2)
         with tempfile.TemporaryDirectory() as tmp:
             result = stage1.run_scale(10, RECORDS[:10], Path(tmp), settings, damage=True)
