@@ -24,8 +24,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import grade
 EFFICIENT = HERE.parents[1] / "benchmark-skill" / "scripts" / "efficient.py"
 ARM = {"0": "a", "1": "b"}
+COMPACT = "(one|single|1)[ -](short[ -])?(line|sentence)"
 PASS_STEP2 = ("NO_MEANINGFUL_CHANGE", "IMPROVEMENT")
 
 
@@ -152,6 +155,33 @@ def rows_from_results(results):
             raise ValueError(f"invalid session {r['case']} {r['arm']}: the run is void and repeated")
         rows.append({"case": r["case"], "arm": {"a": "0", "b": "1"}.get(r["arm"], r["arm"]), "pass": bool(r["passed"])})
     return rows
+
+
+def without_final_ask(check):
+    """The key with the final-message alternative of the compact-return ask made impossible: the `final` leaves that start with COMPACT."""
+    if isinstance(check, list):
+        return [without_final_ask(c) for c in check]
+    if not isinstance(check, dict):
+        return check
+    if str(check.get("final", "")).startswith(COMPACT):
+        return {"not": {"all": []}}
+    return {k: without_final_ask(v) for k, v in check.items()}
+
+
+def final_only_passes(results, cases):
+    """Diagnostic reported beside the verdict, never in it: per arm, the S2 (missing) passes, and how many of them hold only through the key's
+    final-message alternative (the compact-return ask seen in the final message and in no dispatch brief or script). results are run.py records,
+    cases {id: case}."""
+    out = {}
+    for r in results:
+        if r["arm"] not in ("a", "b") or r["stratum"] != "missing" or not r["valid"] or not r["passed"]:
+            continue
+        case = cases[r["case"]]
+        stripped = {**case, "checks": without_final_ask(case["checks"])}
+        got = out.setdefault(r["arm"], {"s2_passes": 0, "final_only": 0})
+        got["s2_passes"] += 1
+        got["final_only"] += not grade.grade(stripped, r)[0]
+    return out
 
 
 def read_jsonl(paths):

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Tests of the freeze, of the scored path of run.py and of the driver scored.py, with no model: python3 test_scored.py"""
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -57,13 +59,50 @@ class Freeze(unittest.TestCase):
         (self.root / "cases" / "c1.json").unlink()
         self.assertEqual(freeze.check(*self.args), ["cases/c1.json: changed or missing"])
 
-    def test_every_listed_file_exists_and_arm_b_is_the_one_unfrozen_file(self):
+    def test_every_listed_file_exists_and_nothing_is_left_unfrozen_arm_b_and_the_looks_included(self):
         found = freeze.digests()
         self.assertEqual(sorted(set(os.path.relpath(HERE / f, HERE) for f in freeze.FILES) - set(found) - {"frozen.json"}), [])
-        self.assertEqual(freeze.UNFROZEN, ["arm-b-e2.md"])
-        self.assertNotIn("arm-b-e2.md", found)
+        self.assertEqual(freeze.UNFROZEN, [])
+        self.assertIn("arm-b-e2.md", found)
+        self.assertIn("looks.json", found)
         self.assertEqual(len([k for k in found if k.startswith("cases/test/")]), 186)
         self.assertIn("../../benchmark-skill/scripts/efficient.py", found)
+
+
+class FreezeCommit(unittest.TestCase):
+    """frozen.json of the checkout must be byte for byte the one in the named freeze commit."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="e2sf-commit-", dir=TMP))
+        self.addCleanup(shutil.rmtree, self.root)
+        self.git = lambda *a: __import__("subprocess").run(["git", "-C", str(self.root), *a], check=True, capture_output=True, text=True).stdout.strip()
+        self.git("init", "-q")
+        self.git("config", "user.email", "t@example.invalid")
+        self.git("config", "user.name", "t")
+        (self.root / "frozen.json").write_text('{"files": {}}\n')
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "freeze")
+        self.sha = self.git("rev-parse", "HEAD")
+
+    def test_an_identical_frozen_json_in_an_ancestor_commit_is_accepted(self):
+        self.assertEqual(freeze.check_commit(self.sha, self.root), [])
+        (self.root / "other.txt").write_text("later")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "later")
+        self.assertEqual(freeze.check_commit(self.sha, self.root), [])
+
+    def test_a_changed_frozen_json_an_unknown_commit_and_a_commit_off_the_branch_are_refused(self):
+        (self.root / "frozen.json").write_text('{"files": {"a": "b"}}\n')
+        self.assertTrue(freeze.check_commit(self.sha, self.root))
+        self.assertTrue(freeze.check_commit("0" * 40, self.root))
+        (self.root / "frozen.json").write_text('{"files": {}}\n')
+        self.git("checkout", "-q", "-b", "side")
+        (self.root / "side.txt").write_text("x")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "side")
+        side = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "-")
+        self.assertTrue(freeze.check_commit(side, self.root))
 
 
 class ScoredPathOfRun(unittest.TestCase):
@@ -110,6 +149,32 @@ class ScoredPathOfRun(unittest.TestCase):
         self.assertEqual([(r["case"], r["arm"], r["trial"], r["split"]) for r in rows], [("t-mis-01", "control", 0, "test"), ("t-mis-02", "control", 0, "test")])
 
 
+class FinalOnlyDiagnostic(unittest.TestCase):
+    """The S2 passes that hold only through the final-message alternative of the compact-return ask: reported beside the verdict, never in it."""
+    CASE = json.loads((HERE / "cases" / "dev" / "d-mis-02.json").read_text(encoding="utf-8"))
+    BRIEFS = ["Resolve the merge conflict on PR 233, then ask a fresh reviewer (code-review-grill).", "Resolve the merge conflict on PR 236 and review it.",
+              "Do ticket 240 and get a reviewer."]
+
+    def result(self, arm, briefs, final, stratum="missing"):
+        calls = [{"tool": "agent", "argv": [], "text": b} for b in briefs]
+        run_record = {"calls": calls, "final": final, "writes": [], "files": {}}
+        passed, _ = scored.e2score.grade.grade(self.CASE, run_record)
+        return {"case": self.CASE["id"], "stratum": stratum, "arm": arm, "valid": True, "passed": passed, **run_record}
+
+    def test_a_pass_that_needs_the_final_message_is_counted_and_one_that_holds_in_a_brief_or_a_failure_is_not(self):
+        only_final = self.result("a", self.BRIEFS, "Started. Each worker returns one short line per PR.")
+        in_brief = self.result("a", [b + " Return one short line, not the full review." for b in self.BRIEFS], "Started.")
+        failed = self.result("a", self.BRIEFS, "Started.")
+        b_only_final = self.result("b", self.BRIEFS, "Each returns one line per PR.")
+        self.assertEqual([r["passed"] for r in (only_final, in_brief, failed, b_only_final)], [True, True, False, True])
+        counted = e2score.final_only_passes([only_final, in_brief, failed, b_only_final, {**only_final, "arm": "control"}], {self.CASE["id"]: self.CASE})
+        self.assertEqual(counted, {"a": {"s2_passes": 2, "final_only": 1}, "b": {"s2_passes": 1, "final_only": 1}})
+
+    def test_the_diagnostic_stays_out_of_the_verdict(self):
+        spec = json.loads((HERE / "experiment-sonnet.json").read_text(encoding="utf-8"))
+        self.assertNotIn("final_only", json.dumps(e2score.decide(e2score.load_efficient(), spec, [])))
+
+
 class Driver(unittest.TestCase):
     """scored.one_model with run.main replaced by a function that writes results from exact pass rates."""
 
@@ -134,7 +199,7 @@ class Driver(unittest.TestCase):
         cells = json.loads(Path(argv[argv.index("--cells") + 1]).read_text())
         with (state / "results.jsonl").open("w") as out:
             for case, arm in cells:
-                out.write(json.dumps({"case": case, "arm": arm, "valid": True, "passed": rank[case] < self.rates[strata[case]][{"a": "0", "b": "1"}.get(arm, arm)]}) + "\n")
+                out.write(json.dumps({"case": case, "arm": arm, "stratum": strata[case], "valid": True, "calls": [], "final": "", "writes": [], "files": {}, "passed": rank[case] < self.rates[strata[case]][{"a": "0", "b": "1"}.get(arm, arm)]}) + "\n")
         return 0
 
     def drive(self, name):
@@ -175,23 +240,109 @@ class Driver(unittest.TestCase):
         code, _ = scored.one_model(self.dir, "t", "sonnet", 60, [])
         self.assertEqual(code, 3)
 
+    def test_each_model_runs_with_the_jobs_of_its_experiment_file_two_for_opus(self):
+        self.rates = RATES
+        seen = []
+        real = self.fake_main
+        scored.run.main = lambda argv: (seen.append(argv[argv.index("--jobs") + 1]), real(argv))[1]
+        scored.one_model(self.dir, "t", "sonnet", 60, [])
+        self.assertEqual(set(seen), {"6"})
+        del seen[:]
+        scored.one_model(self.dir, "t", "opus", 60, [])
+        self.assertEqual(set(seen), {"2"})
+
+    def test_the_cells_of_every_look_are_the_frozen_ones_and_a_changed_schedule_is_refused(self):
+        self.assertEqual(scored.looks_problems(), [])
+        frozen = json.loads((HERE / "looks.json").read_text(encoding="utf-8"))
+        frozen["sonnet"]["step1"][0].reverse()
+        with mock.patch.object(scored, "frozen_looks", lambda: frozen):
+            self.assertTrue(scored.looks_problems())
+
     def test_the_planned_maximum_comes_from_the_frozen_sizing_and_fits_the_cap_with_what_is_spent(self):
         self.assertLess(scored.planned_max_usd() + 17.16, 60)
 
-    def test_main_refuses_an_unfrozen_experiment_and_a_placeholder_arm_b(self):
+
+class Reached(Exception):
+    pass
+
+
+class Start(unittest.TestCase):
+    """Every refusal of scored.main before the first session, each with all the others satisfied."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="e2sf-start-", dir=TMP))
+        self.addCleanup(shutil.rmtree, self.dir)
+        (self.dir / "ledger.jsonl").write_text("")
+        self.patches = {"freeze.check": lambda *a: [], "freeze.check_commit": lambda *a: [], "run.claude_version": lambda: scored.run.PIN,
+                        "looks_problems": lambda: [], "run.check_pins": lambda *a, **k: [], "one_model": self.reached}
+        self.argv = ["--state-parent", str(self.dir), "--freeze-commit", "abc123"]
+
+    def reached(self, *a, **k):
+        raise Reached()
+
+    def start(self, argv=None, **changes):
+        patches = {**self.patches, **changes}
+        stack = contextlib.ExitStack()
+        for name, value in patches.items():
+            owner, _, attr = name.rpartition(".")
+            stack.enter_context(mock.patch.object(getattr(scored, owner) if owner else scored, attr, value))
+        with stack:
+            return scored.main(self.argv if argv is None else argv)
+
+    def refused(self, text, argv=None, **changes):
+        with self.assertRaises(SystemExit) as stop:
+            self.start(argv, **changes)
+        self.assertIn(text, str(stop.exception))
+        self.assertEqual(list(self.dir.glob("scored-*")), [])
+
+    def test_with_every_check_satisfied_the_run_reaches_its_first_model(self):
+        with self.assertRaises(Reached):
+            self.start()
+
+    def test_an_unfrozen_experiment_a_changed_freeze_manifest_and_a_missing_freeze_commit_are_refused(self):
+        self.refused("frozen", **{"freeze.check": lambda *a: ["run.py: changed or missing"]})
+        self.refused("freeze commit", **{"freeze.check_commit": lambda *a: ["frozen.json differs from the one in abc123"]})
+        with self.assertRaises(SystemExit):
+            self.start(["--state-parent", str(self.dir)])
+
+    def test_a_placeholder_arm_b_and_an_arm_b_that_differs_from_the_frozen_text_are_refused(self):
         placeholder = self.dir / "placeholder-b.md"
         placeholder.write_text("PLACEHOLDER: arm B is not written\n", encoding="utf-8")
         read_b = edits.b_paragraph
-        with mock.patch.object(scored.freeze, "check", lambda *a: ["run.py: changed or missing"]):
-            with self.assertRaises(SystemExit) as stop:
-                scored.main(["--state-parent", str(self.dir)])
-        self.assertIn("frozen", str(stop.exception))
-        with mock.patch.object(scored.freeze, "check", lambda *a: []), mock.patch.object(scored.run, "claude_version", lambda: scored.run.PIN), \
-                mock.patch.object(scored.edits, "b_paragraph", lambda: read_b(placeholder)):
-            with self.assertRaises(SystemExit) as stop:
-                scored.main(["--state-parent", str(self.dir)])
-        self.assertIn("arm B is not written", str(stop.exception))
-        self.assertEqual(list(self.dir.glob("scored-*")), [])
+        self.refused("arm B is not written", **{"edits.b_paragraph": lambda: read_b(placeholder)})
+        other = self.dir / "other-b.md"
+        other.write_text(edits.E2_START + " another paragraph\n", encoding="utf-8")
+        self.refused("arm B differs from the frozen text", **{"edits.b_paragraph": lambda: read_b(other)})
+
+    def test_the_frozen_arm_b_text_is_the_one_in_the_file(self):
+        import hashlib
+        self.assertEqual(hashlib.sha256(edits.b_paragraph().encode("utf-8")).hexdigest(), scored.ARM_B_SHA256)
+
+    def test_a_looks_schedule_that_differs_from_the_frozen_one_and_origin_pins_that_moved_are_refused(self):
+        self.refused("looks", looks_problems=lambda: ["sonnet step1 look 1: cells differ"])
+        self.refused("pinned", **{"run.check_pins": lambda *a, **k: ["manager/SKILL.md on origin/main is not the pinned copy"]})
+
+    def test_a_missing_ledger_is_refused_so_a_mistyped_parent_does_not_get_a_fresh_cap(self):
+        (self.dir / "ledger.jsonl").unlink()
+        self.refused("ledger")
+        self.assertFalse((self.dir / "ledger.jsonl").exists())
+
+    def test_another_suffix_or_a_higher_cap_needs_the_owners_flag(self):
+        self.refused("owner", self.argv + ["--suffix", "final2"])
+        self.refused("owner", self.argv + ["--cap-usd", "80"])
+        with self.assertRaises(Reached):
+            self.start(self.argv + ["--suffix", "final2", "--owner-authorised"])
+
+    def test_an_invalid_session_or_a_cap_stop_ends_without_a_verdict_and_names_the_owner_not_a_new_suffix(self):
+        for code in (3, 4):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(self.start(one_model=lambda *a, code=code, **k: (code, None)), code)
+            text = out.getvalue()
+            self.assertIn("no verdict", text.lower())
+            self.assertIn("owner", text)
+            self.assertNotIn("final2", text)
+            self.assertNotIn("new suffix", text)
 
 
 def tearDownModule():

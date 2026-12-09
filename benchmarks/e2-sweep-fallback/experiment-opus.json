@@ -14,6 +14,7 @@
  "effort": "medium",
  "trials": 1,
  "model": "claude-opus-5-5",
+ "jobs": 2,
  "control_fraction": 0,
  "gate": false,
  "floor": false,

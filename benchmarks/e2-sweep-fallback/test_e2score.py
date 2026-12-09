@@ -222,9 +222,20 @@ class PlanFiles(unittest.TestCase):
         self.assertEqual({s: (sum(v), len(v)) for s, v in controls.items()}, {"missing": (22, 45), "registered": (40, 79), "prefixed": (9, 18), "no-sweep": (22, 44)})
         self.assertFalse(any(r["control"] for r in EFF.schedule(e2score.group_spec(opus, "step1"))["cases"]))
         self.assertFalse(opus["gate"])
+        self.assertEqual((sonnet["jobs"], opus["jobs"]), (6, 2))
         self.assertFalse(opus["floor"])
         self.assertTrue(sonnet["floor"])
         self.assertNotIn("step2", opus["groups"])
+
+
+class LooksFile(unittest.TestCase):
+    def test_looks_json_holds_the_cells_of_every_look_of_both_models_and_is_what_make_experiments_writes(self):
+        import make_experiments
+        frozen = json.loads((HERE / "looks.json").read_text(encoding="utf-8"))
+        self.assertEqual(frozen, make_experiments.looks())
+        self.assertEqual({m: sorted(g) for m, g in frozen.items()}, {"sonnet": ["step1", "step2"], "opus": ["step1"]})
+        self.assertEqual([len(look) for look in frozen["sonnet"]["step1"]], [len(e2score.cells(EFF, json.loads((HERE / "experiment-sonnet.json").read_text()), "step1", n)) for n in (1, 2, 3)])
+        self.assertEqual(sum(len(look) for look in frozen["opus"]["step1"]), 60)
 
 
 def e2score_make():
