@@ -116,7 +116,7 @@ python3 freeze.py check
 S=~/.agent-state/skills/benchmark-skill/skill-surface/scored-route-sonnet
 for look in 1 2 3; do
   python3 run.py --experiment experiment-route.json --look $look --state "$S" --jobs 3 --cap-usd 12
-  python3 score.py experiment-route.json "$S/rows.jsonl"   # stop here once no claim is "waiting"
+  python3 score.py experiment-route.json "$S/rows.jsonl"   # stop once "stop" reads "all claims decided"
 done
 O=~/.agent-state/skills/benchmark-skill/skill-surface/scored-route-opus
 python3 run.py --experiment experiment-route-opus.json --look 1 --state "$O" --jobs 3 --cap-usd 25
