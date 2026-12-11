@@ -49,7 +49,7 @@ the differences are exact. These measured figures are the declared savings of th
 | 3 to 7 together | about 52 | 79 saved |
 | 1, arm B (fold) | +69 | +69 |
 | 1, arm C (invoke-only fallback) | 70 saved | 70 saved |
-| 2, arm B (fold) | +32 | +32 |
+| 2, arm B (fold) | +32 | +32 on `6a143b5`; the final text of `0343504` is about 7 tokens longer (estimate, not measured) |
 | 2, arm C (invoke-only fallback) | 38 saved | 38 saved |
 
 ## The routing suite (changes 3 to 7)

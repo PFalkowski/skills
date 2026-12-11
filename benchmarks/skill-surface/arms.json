@@ -34,7 +34,7 @@
       "a": {"label": "house rules as on main; whatever listed and loadable", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e"},
       "b": {"label": "house rules with the ask test (change 2); whatever absent", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
             "drop": ["whatever"],
-            "replace": [{"from_commit": "c42b0bba929db891ccb3303348017b431ed4e38c", "to_commit": "6a143b56b79ce4a2715f5f5a35d0f11406eaec3c"}]},
+            "replace": [{"from_commit": "c42b0bba929db891ccb3303348017b431ed4e38c", "to_commit": "03435046c8e8158d2019a63c13506bbe2903acf4"}]},
       "c": {"label": "fallback: house rules as on main; whatever invoke-only, so not listed and not loadable by the model", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
             "drop": ["whatever"]}
     }
