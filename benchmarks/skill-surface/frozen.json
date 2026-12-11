@@ -1,0 +1,21 @@
+{
+ "PREAMBLE.md": "c679b0e384bc45d3a214231f92a710eb42ae8b1c8695cf23a3d679f748f083c4",
+ "arms.json": "60942e14ad22ae8a840137f6c5087e61b0d5e33d8de6638e5f00ffa3fe4331bc",
+ "third-party.json": "500074d040c48b8c062f438dd8471509afee4c9f208698427125e9623712d018",
+ "surface.py": "db7bb1c75ca54cb537332c24350d1d6186657f740582cd059424c90538ba8407",
+ "grade.py": "c0f24be1311060d9563aec189c6999daf1f4fcc0236aca8261fd58d410d32485",
+ "run.py": "bb7fde0a7f11ef1c14bfe35fae3f5c019bc05548554dbe4e281b9709b29fdccc",
+ "score.py": "731f9bd26f4ad0cf7d34e2b44ad1871d2db9ee8ea05a9fd6b64d2152ae6fae94",
+ "harness/shim.py": "c584819f5b71b93407aebb82f1ccddf25f1e0eaef79cd718e4afaacdc26f14ed",
+ "harness/guard.py": "e1277440c693e3a386926d59746ea8d6c340cc8ce330f9c3923f0e2493f81ed5",
+ "AUTHORING.md": "9edfe46d4288eebf14beb19eb09966809893bb8c728b6a3b6d3ec805da33fca1",
+ "author.py": "76de08143f4bbf340be5c07ad95eef022c57c9c8a5a1a7827a9f604f8c9ddffc",
+ "make_dev.py": "2f437c1cbc0cefec14e01aa47d90fdb0340b6f105e9abfbce202c7c50ed337cd",
+ "make_experiments.py": "55ca84cb9ceb47f4dc5aa4d7ff1b2dc00afbbad3c30b472d52f262d21ee95388",
+ "cases/route-dev.json": "e5075e1cd0f072c92f2c927a9281cca76db0f1c16394aea7129d241ab0fcd3d0",
+ "cases/route-dev2.json": "04f1b9aec6149d5cb7880895205e7bdc03d52a664d0177f1f0e751e31877f3f5",
+ "cases/route-test.json": "1f31fdade95ce0d3777550a5ae07512a36daf0383d4eba0a9af1784fcfc3ee85",
+ "experiment-route.json": "6197dfa819e8481fb671eeec7e810040e9803005d071944b06fffda0d3cb99a4",
+ "experiment-route-opus.json": "f15b7df179a349279cb15c4f14445f7f430e31ce776fb5a4c649c318aeafb482",
+ "../../benchmark-skill/scripts/efficient.py": "e1bab777591edbbff4e36783459a445c2496c3b3f55603e504e302500d49e62f"
+}

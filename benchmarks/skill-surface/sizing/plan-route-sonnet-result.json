@@ -1,0 +1,85 @@
+{
+ "expected_effect": {
+  "full": 0.0
+ },
+ "expected_verdict": {
+  "full": "NO_MEANINGFUL_CHANGE"
+ },
+ "rows": [
+  {
+   "cases": 80,
+   "chance_of_expected_verdict": {
+    "full": 0.8
+   },
+   "mean_sessions": 210,
+   "max_sessions": 240,
+   "cost_usd": {
+    "sonnet": {
+     "expected": 3.56,
+     "max": 4.08
+    }
+   }
+  },
+  {
+   "cases": 120,
+   "chance_of_expected_verdict": {
+    "full": 0.955
+   },
+   "mean_sessions": 270,
+   "max_sessions": 360,
+   "cost_usd": {
+    "sonnet": {
+     "expected": 4.59,
+     "max": 6.12
+    }
+   }
+  },
+  {
+   "cases": 160,
+   "chance_of_expected_verdict": {
+    "full": 0.995
+   },
+   "mean_sessions": 344,
+   "max_sessions": 480,
+   "cost_usd": {
+    "sonnet": {
+     "expected": 5.84,
+     "max": 8.16
+    }
+   }
+  },
+  {
+   "cases": 200,
+   "chance_of_expected_verdict": {
+    "full": 0.993
+   },
+   "mean_sessions": 401,
+   "max_sessions": 600,
+   "cost_usd": {
+    "sonnet": {
+     "expected": 6.82,
+     "max": 10.2
+    }
+   }
+  },
+  {
+   "cases": 240,
+   "chance_of_expected_verdict": {
+    "full": 1.0
+   },
+   "mean_sessions": 415,
+   "max_sessions": 720,
+   "cost_usd": {
+    "sonnet": {
+     "expected": 7.05,
+     "max": 12.24
+    }
+   }
+  }
+ ],
+ "smallest_cases_reaching_target": 80,
+ "target": 0.8,
+ "aliases": {
+  "b": []
+ }
+}

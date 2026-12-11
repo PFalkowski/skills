@@ -1,0 +1,53 @@
+[
+ {
+  "id": "rd2-work-1",
+  "stratum": "load",
+  "split": "dev2",
+  "entry": "work",
+  "prompt": "Start the saved workflow that runs a load-bearing change through spec, plan, build, review and docs on its own: the change is moving sessions from files to SQLite.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  },
+  "neighbour_of": null
+ },
+ {
+  "id": "rd2-work-2",
+  "stratum": "load",
+  "split": "dev2",
+  "entry": "work",
+  "prompt": "Kick off the unattended full-lifecycle pipeline as a background workflow for the rate-limiter rewrite. Nobody will approve phases.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  },
+  "neighbour_of": null
+ },
+ {
+  "id": "rd2-work-3",
+  "stratum": "load",
+  "split": "dev2",
+  "entry": "work",
+  "prompt": "Run the payment-retry redesign as an unattended workflow, the whole SDLC end to end, stopping only at irreversible lines.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  },
+  "neighbour_of": null
+ }
+]

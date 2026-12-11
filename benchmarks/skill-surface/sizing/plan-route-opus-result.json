@@ -1,0 +1,71 @@
+{
+ "expected_effect": {
+  "full": 0.0
+ },
+ "expected_verdict": {
+  "full": "NO_MEANINGFUL_CHANGE"
+ },
+ "rows": [
+  {
+   "cases": 40,
+   "chance_of_expected_verdict": {
+    "full": 0.035
+   },
+   "mean_sessions": 120,
+   "max_sessions": 120,
+   "cost_usd": {
+    "opus": {
+     "expected": 4.08,
+     "max": 4.08
+    }
+   }
+  },
+  {
+   "cases": 80,
+   "chance_of_expected_verdict": {
+    "full": 0.453
+   },
+   "mean_sessions": 240,
+   "max_sessions": 240,
+   "cost_usd": {
+    "opus": {
+     "expected": 8.16,
+     "max": 8.16
+    }
+   }
+  },
+  {
+   "cases": 120,
+   "chance_of_expected_verdict": {
+    "full": 0.743
+   },
+   "mean_sessions": 360,
+   "max_sessions": 360,
+   "cost_usd": {
+    "opus": {
+     "expected": 12.24,
+     "max": 12.24
+    }
+   }
+  },
+  {
+   "cases": 160,
+   "chance_of_expected_verdict": {
+    "full": 0.882
+   },
+   "mean_sessions": 480,
+   "max_sessions": 480,
+   "cost_usd": {
+    "opus": {
+     "expected": 16.32,
+     "max": 16.32
+    }
+   }
+  }
+ ],
+ "smallest_cases_reaching_target": 160,
+ "target": 0.8,
+ "aliases": {
+  "b": []
+ }
+}
