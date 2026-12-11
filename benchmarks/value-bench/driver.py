@@ -111,13 +111,15 @@ def booked(parsed, failure, cap):
     return max(cost or 0.0, cap) if failure == "over budget" or cost is None else cost
 
 
-def summarize(adapter, arm, sb, rec, model, cap, version=None):
+def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True):
     parsed = rec["parsed"]
     result, problems = parsed["result"] or {}, []
     base, failure = harness.session_problems(parsed, rec["returncode"], model)
     if parsed["init"] or not base:
         problems += harness.init_problems(parsed["init"], model, automem=adapter.ARMS[arm]["automem"], version=version)
     problems += [f"contamination: {c}" for c in harness.contamination(parsed["calls"], adapter.allowed_paths(arm, sb))]
+    if validate and hasattr(adapter, "valid"):
+        problems += adapter.valid(arm, sb, rec)
     outputs, memory = [], []
     for call in parsed["calls"]:
         if adapter.is_skill_call(arm, call, outputs):
@@ -155,7 +157,7 @@ class Run:
         self.budget, self.ledger, self.runner, self.cap, self.timeout, self.version = budget, ledger, runner, cap, timeout, version
         self.retries, self.retry_wait, self.halted, self.stopping = retries, retry_wait, None, threading.Event()
 
-    def session(self, sb, cell, k, prompt, append, env, arm, hold):
+    def session(self, sb, cell, k, prompt, append, env, arm, hold, *, settings=None, validate=True):
         """One session, retried in the same sandbox while it fails on an API, auth or limit error before any tool call [S6].
         `hold` counts the reservations the cell still holds. The cost is booked the moment the session ends, before the
         summary can fail."""
@@ -163,13 +165,14 @@ class Run:
             raw = self.out / "raw" / f"{cell}--s{k}--{attempt}.jsonl"
             raw.parent.mkdir(parents=True, exist_ok=True)
             sid = self.ledger.start({"run": self.out.name, "cell": cell, "session": k, "attempt": attempt}, self.budget.hold)
-            rec = self.runner(sb, prompt, append, env, raw, model=self.model, effort=self.effort, timeout=self.timeout, cap=self.cap)
+            extra = {"settings": settings} if settings else {}
+            rec = self.runner(sb, prompt, append, env, raw, model=self.model, effort=self.effort, timeout=self.timeout, cap=self.cap, **extra)
             _, failure = harness.session_problems(rec["parsed"], rec["returncode"], self.model)
             cost = booked(rec["parsed"], failure, self.cap)
             self.ledger.end(sid, cost, {"cost_usd": (rec["parsed"]["result"] or {}).get("total_cost_usd")})
             self.budget.book(cost)
             hold[0] -= 1
-            summary = self.adapter_summary(arm, sb, rec)
+            summary = self.adapter_summary(arm, sb, rec, validate)
             summary["attempts"] = attempt + 1
             if summary["retry"] and attempt < self.retries and self.budget.reserve(1):
                 hold[0] += 1
@@ -179,8 +182,8 @@ class Run:
             return rec, summary
         raise AssertionError("unreachable")
 
-    def adapter_summary(self, arm, sb, rec):
-        return summarize(self.adapter, arm, sb, rec, self.model, self.cap, self.version)
+    def adapter_summary(self, arm, sb, rec, validate=True):
+        return summarize(self.adapter, arm, sb, rec, self.model, self.cap, self.version, validate)
 
     def clean(self, name):
         shutil.rmtree(self.out / "work" / name, ignore_errors=True)
@@ -200,8 +203,27 @@ class Run:
         path.write_text(json.dumps(record, indent=1))
         return record
 
+    def dreams(self, case, arm):
+        return len(case["sessions"]) - 1 if arm in getattr(self.adapter, "DREAM_ARMS", ()) else 0
+
+    def dream(self, sb, name, k, rec, arm, hold, env, record):
+        """The adapter may ask for one budgeted dream session after session k; it runs through the same `session` path and is
+        recorded under `dream`. Returns False when that session was invalid."""
+        ask = self.adapter.between(arm, sb, k, rec)
+        if not ask:
+            return True
+        try:
+            drec, summary = self.session(sb, name, f"d{k}", ask["prompt"], ask.get("append"), {**env, **ask.get("env", {})}, arm, hold, validate=False)
+        finally:
+            if ask.get("after"):
+                ask["after"]()
+        shutil.rmtree(drec["work"], ignore_errors=True)
+        record.setdefault("dream", []).append(summary)
+        record["invalid"] += [f"d{k}: {p}" for p in summary["invalid"]]
+        return not summary["invalid"]
+
     def cell_once(self, case, arm, name):
-        hold, works, sb = [len(case["sessions"])], [], None
+        hold, works, sb = [len(case["sessions"]) + self.dreams(case, arm)], [], None
         record = {"case": case["id"], "arm": arm, "kind": case.get("kind"), "scale": case.get("scale"), "cluster": cluster_of(case),
                   "sessions": [], "invalid": []}
         try:
@@ -209,8 +231,9 @@ class Run:
             sb = harness.new_sandbox(self.out, name, self.token)
             ctx = self.adapter.prepare(arm, sb, case, self.state)
             append, env = self.adapter.ARMS[arm]["prompt"](sb, case), self.adapter.ARMS[arm]["env"]
+            settings = self.adapter.ARMS[arm].get("settings")
             for k, (prompt, spec) in enumerate(zip(self.adapter.sessions(case), case["sessions"]), 1):
-                rec, summary = self.session(sb, name, k, prompt, append, env, arm, hold)
+                rec, summary = self.session(sb, name, k, prompt, append, env, arm, hold, settings=settings(sb) if settings else None)
                 work = self.out / "work" / name / f"s{k}"
                 work.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(rec["work"], work)
@@ -219,6 +242,8 @@ class Run:
                 record["sessions"].append(summary)
                 if summary["invalid"]:
                     record["invalid"] += [f"s{k}: {p}" for p in summary["invalid"]]
+                    break
+                if self.dreams(case, arm) and k < len(case["sessions"]) and not self.dream(sb, name, k, rec, arm, hold, env, record):
                     break
             record["grade"] = self.adapter.grade(arm, sb, case, works, ctx)
             record["disk"] = self.adapter.disk(arm, sb)
@@ -236,7 +261,7 @@ class Run:
             return "done before"
         if self.halted:
             return "stopped: halted"
-        if not self.budget.reserve(len(todo) * len(case["sessions"])):
+        if not self.budget.reserve(sum(len(case["sessions"]) + self.dreams(case, a) for a in todo)):
             return "stopped: budget"
         try:
             with concurrent.futures.ThreadPoolExecutor(len(todo)) as pool:
@@ -348,6 +373,26 @@ def score(adapter, cells, decision):
                          "items": c.get("grade", {}).get("items"), "invalid": c["invalid"],
                          **{axis: f(c) for axis, f in AXES.items() if axis != "disk_bytes"}} for c in extras]
     report["spend_usd"] = sum(s["booked_usd"] for c in cells for s in c["sessions"])
+    return report
+
+
+def descriptive(cells):
+    """Counts only, for a pilot-only adapter: no verdict, no ratio, no interval."""
+    work = [c for c in cells if c["kind"] == "workload"]
+    report = {"cells": len(work), "invalid_cells": [f"{c['case']} {c['arm']}" for c in work if c["invalid"]], "arms": {}}
+    for arm in sorted({c["arm"] for c in work}):
+        mine = [c for c in work if c["arm"] == arm]
+        dream = [d for c in mine for d in c.get("dream", [])]
+        report["arms"][arm] = {
+            "cells": len(mine), "passed": sum(1 for c in mine if not c["invalid"] and c["grade"]["passed"]),
+            "sessions_usd": sum(s["booked_usd"] for c in mine for s in c["sessions"]),
+            "dream_sessions": len(dream), "dream_usd": sum(d["booked_usd"] for d in dream),
+            "dream_usd_per_workload": sum(d["booked_usd"] for d in dream) / len(mine), "dream_tool_calls": sum(d["tool_calls"] for d in dream),
+            "memory_calls": sum(s["memory_calls"] for c in mine for s in c["sessions"]),
+            "memory_bytes": sum(s["memory_bytes"] for c in mine for s in c["sessions"]),
+            "duration_ms": sum(s["duration_ms"] or 0 for c in mine for s in c["sessions"]),
+            "disk_bytes": sum(c["disk"]["apparent"] for c in mine if "disk" in c)}
+    report["spend_usd"] = sum(a["sessions_usd"] + a["dream_usd"] for a in report["arms"].values())
     return report
 
 

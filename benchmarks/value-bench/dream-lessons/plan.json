@@ -1,0 +1,66 @@
+{
+ "seed": 20261209,
+ "records": 10000,
+ "records_sha256": "90aaf1240227b235d94f0cc19ac5f0ebeb843cea735fd715363a06ea30b3855e",
+ "scales": [
+  10,
+  100,
+  1000,
+  10000
+ ],
+ "skill": {
+  "folder": "dream",
+  "pin_tree": "8f971bbe05cf9b663ffe4adb1710259651d20eff"
+ },
+ "stage1": {
+  "queries": 100,
+  "superseded_queries": 25,
+  "warmups": 5,
+  "updates": 20,
+  "forgets": 20,
+  "setup_repeats": 5,
+  "damage_scale": 1000,
+  "damage_choices": 10,
+  "damage_recalls": 50,
+  "sessions": 50,
+  "session_prompts": 10,
+  "session_facts": 2,
+  "path_only": 20,
+  "path_unrelated": 20,
+  "capped_queries": 100,
+  "damage_file_recalls": 20,
+  "damage_file_trials": 5
+ },
+ "stage2": {
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_cap_usd": 0.5,
+  "session_headroom_usd": 0.25,
+  "timeout_s": 900,
+  "margin": 0.1,
+  "alpha": 0.025,
+  "ceiling": 0.9,
+  "quality_floor": 0.5,
+  "min_clusters": 120,
+  "invalid_max": 0.02,
+  "budget": {
+   "total_usd": 25,
+   "stage2_usd": 25,
+   "spent_before_usd": 0
+  },
+  "sizing": {
+   "candidates": [
+    40,
+    49,
+    80,
+    120,
+    130,
+    160,
+    200
+   ],
+   "max_workloads": 160,
+   "budget_usd": 285,
+   "safety": 1.5
+  }
+ }
+}

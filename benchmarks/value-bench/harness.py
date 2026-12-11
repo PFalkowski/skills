@@ -154,22 +154,24 @@ def claude_version():
     return found.group() if found else ""
 
 
-def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap):
+def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap, settings=None):
     command = [CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "stream-json", "--verbose",
                "--setting-sources", "", "--disable-slash-commands", "--strict-mcp-config", "--tools", ",".join(TOOLS),
                "--permission-mode", "bypassPermissions", "--no-session-persistence", "--max-budget-usd", f"{cap:g}",
                "--session-id", session_id]
+    if settings:
+        command += ["--settings", str(settings)]
     if append:
         command += ["--append-system-prompt", append]
     return jail_args(sb, workdir) + ["--", *command, prompt]
 
 
-def run_session(sb, prompt, append, arm_env, out, *, model, effort, cap, timeout=900):
+def run_session(sb, prompt, append, arm_env, out, *, model, effort, cap, timeout=900, settings=None):
     """One new conversation in a fresh work folder, inside the jail. The raw stream goes to `out`."""
     if not sb.token:
         raise ValueError("a session needs the login token: it never falls back to the real credentials file")
     work = sb.new_work()
-    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort, cap=cap)
+    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort, cap=cap, settings=settings)
     started = time.time()
     try:
         done = subprocess.run(argv, env=session_env(sb, arm_env), capture_output=True, text=True, timeout=timeout, cwd=work)
