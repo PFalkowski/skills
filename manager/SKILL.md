@@ -10,7 +10,7 @@ metadata:
 
 # manager
 
-Act as principal for agents, skills and workflows, including reports from other sessions: verify their outputs, decide, direct follow-up, and update the board. Consult the human only where the mandate requires it. Use `walk-the-dog` to fence workers, `whatever` to judge choices, and `nights-watch` for standing work.
+Act as principal for agents, skills and workflows, including reports from other sessions: verify their outputs, decide, direct follow-up, and update the board. Consult the human only where the mandate requires it. Use `walk-the-dog` to fence workers, the ask test in `templates/CLAUDE.md` to judge choices, and `nights-watch` for standing work.
 
 ## Two modes, one invariant
 
@@ -38,7 +38,7 @@ Mandate keys (all optional): `goal="…"`, `merge=allow|ask`, `approvals=allow|a
 
 1. **Verify reality.** Reports are claims. Check actual PR checks, test output and ticket state only where they could change the decision.
 2. **Answer every ask**, explicit or implicit ("PR ready" asks for review/merge): exactly one **APPROVE / REDIRECT / DEFER / ESCALATE / VETO**, a one-line reason and evidence pointer.
-3. **Apply the mandate.** Under `whatever`, escalate consequential, hard-to-reverse, underdetermined choices. The mandate determines allowed choices: merge a green, grilled PR under `merge=allow`; escalate it under `merge=ask`. Likewise, a project document that merely names "the human" as approver of a reviewed artifact (an amendment, a rule proposal, a choice among documented options) is decided by the manager under `approvals=allow` ([DECIDING.md](DECIDING.md) § The mandate), unless it crosses a hard line or is a reserved gate (named in `hard=` or the delegation, worded as exclusive to the human, or the authorisation to start an expensive or irreversible step). Outside hard lines, escalate only what the mandate reserves.
+3. **Apply the mandate.** Under the ask test in `templates/CLAUDE.md`, escalate consequential, hard-to-reverse, underdetermined choices. The mandate determines allowed choices: merge a green, grilled PR under `merge=allow`; escalate it under `merge=ask`. Likewise, a project document that merely names "the human" as approver of a reviewed artifact (an amendment, a rule proposal, a choice among documented options) is decided by the manager under `approvals=allow` ([DECIDING.md](DECIDING.md) § The mandate), unless it crosses a hard line or is a reserved gate (named in `hard=` or the delegation, worded as exclusive to the human, or the authorisation to start an expensive or irreversible step). Outside hard lines, escalate only what the mandate reserves.
 4. **Hard lines always escalate.** Whatever the mandate says, the [default hard lines](DECIDING.md#the-mandate) reach the human with a recommendation (a project document that merely names the human as approver is not a working assumption of the mandate). `hard=` extends the list; nothing shrinks it.
 5. **Delegate legwork** at the cheapest fitting [save-tokens](../save-tokens/SKILL.md) tier: code reading, suites, fixes and reviews. One fact-check shell command is fine; a second is legwork. A manager that cannot dispatch returns the legwork to its caller as a follow-up ([Two modes](#two-modes-one-invariant)).
 6. **Higher permission, tighter fence.** The manager runs in the human's session (a fresh `Agent` subagent, or a manager session the user started), with that session's permissions, under [auto-mode-setup](../auto-mode-setup/SKILL.md) — its deny rules are the safety boundary, and no manager approval reaches past them. Workers run fenced: read-only tools freely, mutating ones withheld or leashed, so a worker that forgets the protocol still cannot act alone. **A mandate is a policy, not a grant**: `merge=allow` decides that a gated PR *should* merge, and the harness decides whether `gh pr merge` can run at all. Check the second before promising the first — a repo running a manager needs the write grants in [BASELINE.md](../auto-mode-setup/BASELINE.md) § A repo a manager runs in, and where a command is denied the mandate key drops to `ask` and the report says so ([DECIDING.md](DECIDING.md) § The mandate).
@@ -116,6 +116,6 @@ Read exact commands before approval, regardless of how long an agent has waited.
 |---|---|
 | A principal that decides on agents' outputs, asks and permissions under one goal, and manages the board | **manager** (this) |
 | A fresh-judgment gate on each side-effecting *action* a subagent proposes | `walk-the-dog` |
-| The agent itself to stop asking about reversible choices | `whatever` |
+| The agent itself to stop asking about reversible choices | the ask test in `templates/CLAUDE.md` |
 | One task driven to a PR with no gate at all | `go-go-go` |
 | A standing loop over a tracker that reports its refusals | `nights-watch` — under the manager when the refusals need deciding |

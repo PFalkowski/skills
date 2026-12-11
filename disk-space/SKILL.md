@@ -1,6 +1,6 @@
 ---
 name: disk-space
-description: 'Find what fills a disk or folder; use for "what takes space", "biggest files", "no space left on device".'
+description: 'Find what fills a disk or folder: biggest files, "no space left on device".'
 license: MIT
 metadata:
   author: Piotr Falkowski

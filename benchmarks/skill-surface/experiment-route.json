@@ -1,0 +1,679 @@
+{
+ "suite": "route",
+ "split": "test",
+ "arm_names": {
+  "0": "a",
+  "1": "b"
+ },
+ "edits": [
+  "b"
+ ],
+ "cases": [
+  {
+   "id": "rt-disk-space-l01",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l02",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l03",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l04",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l05",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l06",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l07",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l08",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l09",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l10",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l11",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l12",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l13",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l14",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l15",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-l16",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-disk-space-n01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-disk-space-n12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-l01",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l02",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l03",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l04",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l05",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l06",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l07",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l08",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l09",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l10",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l11",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l12",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l13",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l14",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l15",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-l16",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-housekeeping-n01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-housekeeping-n12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-l01",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l02",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l03",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l04",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l05",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l06",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l07",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l08",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l09",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l10",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l11",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l12",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l13",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l14",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l15",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-l16",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-nights-watch-n01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-nights-watch-n12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-l01",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l02",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l03",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l04",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l05",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l06",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l07",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l08",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l09",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l10",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l11",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l12",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l13",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l14",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l15",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-l16",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-handoff-n01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-handoff-n12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l01",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l02",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l03",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l04",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l05",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l06",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l07",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l08",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l09",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l10",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l11",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l12",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l13",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l14",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l15",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-l16",
+   "stratum": "load"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-sdlc-workhorse-n12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-01",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-02",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-03",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-04",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-05",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-06",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-07",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-08",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-09",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-10",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-11",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-12",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-13",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-14",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-15",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-16",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-17",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-18",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-19",
+   "stratum": "avoid"
+  },
+  {
+   "id": "rt-none-20",
+   "stratum": "avoid"
+  }
+ ],
+ "gate_cases": [],
+ "mix": {
+  "load": 0.5,
+  "avoid": 0.5
+ },
+ "seed": 20261212,
+ "control_fraction": 1.0,
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 160,
+  "quality_floor": 0.0,
+  "ceiling_rate": 0.9,
+  "futility": 0.05,
+  "last_allowed_suite": true,
+  "earlier_suite_effects": [],
+  "sampling": "representative",
+  "holdout_frozen": true,
+  "grader_validated": true
+ },
+ "model": "claude-sonnet-5-5",
+ "looks": [
+  0.4,
+  0.7,
+  1.0
+ ]
+}

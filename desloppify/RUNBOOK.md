@@ -14,7 +14,7 @@ that read it. If a value is omitted, use the defaults there.
   repository-root entry points, and restrict the step-3 hotspot ranking to files under it.
   Files outside `scope` are `uncovered`, never `clean`.
 - `focus` selects which steps run. `all` runs steps 2–5; `docs` runs step 2 only; `comments`
-  runs step 4's no-comment pass only; `code` runs steps 3–4 without the document audit;
+  runs step 4's comment pass only; `code` runs steps 3–4 without the document audit;
   `architecture` runs step 3 item 6 only; `tests` runs the test-gap lenses only. A step a
   `focus` value excludes is reported as `uncovered`, never as clean.
 - `mode` selects what a run covers; `apply` selects whether it writes. They are orthogonal and
@@ -112,10 +112,11 @@ named hotspot, and the report must then say which lenses were never fanned out. 
 catalogue, the kill-list, and the routing rules live in
 [housekeeping/SWEEP.md](../housekeeping/SWEEP.md).
 
-Apply no-comment to code comments: rename, extract, or encode first; delete commented-out code
-and TODO/FIXME promises. The exempt categories are
-[ALLOWLIST.md](../no-comment/ALLOWLIST.md) and a project's own additions, which override it — do
-not paraphrase that list here. A comment about behavior belongs beside the behavior it protects,
+Apply the comment rule in [templates/CLAUDE.md](../templates/CLAUDE.md) to code comments: rename,
+extract, or encode first; delete commented-out code and TODO/FIXME promises. The exempt categories
+are the ones that rule lists (test phase markers, license headers, published API docs, reasoned
+lint suppressions, workarounds citing a ticket or source) and a project's own additions, which
+override it — do not paraphrase that list here. A comment about behavior belongs beside the behavior it protects,
 and important behavior belongs in a test.
 
 Every surviving finding needs:
@@ -167,7 +168,7 @@ move. Keep each slice behavior-preserving unless the user approved a behavior ch
 
 Never add a wrapper, interface, flag, helper, DDD layer, Clean Architecture layer, or document
 just to make a hotspot appear tidy. Add structure only when it reduces total reader cost and the
-repo's guidance or user intent supports it — apply [less-is-more](../less-is-more/SKILL.md).
+repo's guidance or user intent supports it — apply the least-code rule in [templates/CLAUDE.md](../templates/CLAUDE.md).
 
 After every slice, run the narrowest relevant tests, then the repository's build/test/lint checks,
 and compare them against the step-1 baseline. For a material diff, invoke code-review-grill's
