@@ -30,7 +30,7 @@ Low load goes directly to route 3. High load takes the first applicable route am
 
 1. **Discoverable:** inspect the repo/ticket/history; cite `path:line`. Never ask what a search can answer.
 2. **Executable or documentable:** use [`fact-check`](../fact-check/SKILL.md) to run or source the claim.
-3. **Low load:** decide, state the default in one line, continue. Look up only if cheaper than defaulting; do not ask. This is [`whatever`](../whatever/SKILL.md)'s consequential/hard-to-reverse/underdetermined test.
+3. **Low load:** decide, state the default in one line, continue. Look up only if cheaper than defaulting; do not ask. This is the ask test in [templates/CLAUDE.md](../templates/CLAUDE.md): consequential, hard to reverse and underdetermined.
 4. **High load, undiscoverable preference or requirements fork, human available:** batch questions into one checkpoint, each with a recommendation.
 5. **High load, unattended or decision delegated:** proceed and flag the assumption prominently in the PR/report/handoff for review.
 
@@ -68,4 +68,4 @@ Optional for load-bearing work such as APIs, migrations, security, or [`sdlc-old
 
 ## Relationship to sibling skills
 
-[`whatever`](../whatever/SKILL.md) handles low-load choices; [`fact-check`](../fact-check/SKILL.md) grounds claims. [`triage`](../triage/SKILL.md) READINESS and [`sdlc-old-fashioned`](../sdlc-old-fashioned/SKILL.md) apply this check to tickets and requirements. [`manager`](../manager/SKILL.md) adjudicates other agents' questions.
+The ask test in [templates/CLAUDE.md](../templates/CLAUDE.md) handles low-load choices; [`fact-check`](../fact-check/SKILL.md) grounds claims. [`triage`](../triage/SKILL.md) READINESS and [`sdlc-old-fashioned`](../sdlc-old-fashioned/SKILL.md) apply this check to tickets and requirements. [`manager`](../manager/SKILL.md) adjudicates other agents' questions.
