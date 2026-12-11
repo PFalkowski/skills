@@ -11,7 +11,7 @@ metadata:
 
 # desloppify
 
-Reduce cognitive load without changing behavior; see [less-is-more](../less-is-more/SKILL.md).
+Reduce cognitive load without changing behavior: the smallest change that fits the repo, and no comment a name, an extracted function or a type could replace (the quality rules in [templates/CLAUDE.md](../templates/CLAUDE.md)).
 
 ## Invocation
 
@@ -29,7 +29,7 @@ Defaults: whole repository, `mode=assess`, `focus=all`, `budget=standard`, `arch
 
 - Preserve user changes and generated/vendor boundaries. Isolate broad campaigns in a branch or worktree before editing.
 - Establish document truth before judging code: classify drift, bloat, gaps, contradictions, and orphans; identify each claim's source of truth.
-- Apply [no-comment](../no-comment/SKILL.md) and [less-is-more](../less-is-more/SKILL.md) together. Propose removal of superseded code, tests, config, or abstractions in the same bounded change. Never add architectural layers merely for appearance.
+- Apply the quality rules in [templates/CLAUDE.md](../templates/CLAUDE.md) together: change existing code rather than add a parallel path, say it in code before a comment, and let a surviving comment say why, not what. Propose removal of superseded code, tests, config, or abstractions in the same bounded change. Never add architectural layers merely for appearance.
 - Keep one canonical statement per load-bearing fact. Correct every restatement of a disproven fact.
 - Do not replace deletion with summaries, indexes, knowledge graphs, or archives. Keep campaign notes untracked; durable truth belongs in code, tests, git history, one ADR, or necessary user docs.
 - Use [fact-check](../fact-check/SKILL.md): minimal runs for executable claims, exact locations for code claims, authoritative sources for external claims. Refute findings and group them by root cause.

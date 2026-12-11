@@ -300,7 +300,7 @@ const INVERT_RULE =
   `or state why it cannot happen. If no copy is found, say so in your chronicle and apply those three steps anyway.`
 
 const QUALITY_RULE =
-  `QUALITY STANDARD — use the "less-is-more" and "no-comment" skills. less-is-more: the smallest change that fits ` +
+  `QUALITY STANDARD — follow the two quality rules of the house template, labelled "less-is-more" and "no-comment". less-is-more: the smallest change that fits ` +
   `the repo's architecture — modify existing code rather than add a parallel path, no abstraction with one caller, ` +
   `delete what the change orphans. no-comment: no comment that a name, an extracted function or a type would ` +
   `replace; a comment that survives says why, not what.`
@@ -587,7 +587,7 @@ const REVIEW_SCHEMA = {
         properties: {
           summary: { type: 'string' },
           failureScenario: { type: 'string', description: 'A behaviour finding: concrete inputs/state → wrong ' +
-            'output/crash. A less-is-more or no-comment finding: the rule quoted from that skill, the diff lines that ' +
+            'output/crash. A less-is-more or no-comment finding: the rule quoted, the diff lines that ' +
             'break it (path:line), and the smaller change that satisfies it. No scenario means no finding.' },
           severity: { type: 'string', enum: ['blocker', 'major', 'minor', 'nit'] },
           rule: { type: 'string', enum: ['behaviour', 'less-is-more', 'no-comment'], description: 'Absent means ' +

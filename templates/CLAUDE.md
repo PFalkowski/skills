@@ -19,7 +19,8 @@ In a local-model session (`CLAUDE_LOCAL=1`) run one subagent or nested Claude Co
 # What good looks like
 In order: software that works and is worth having; security by design; then simplicity, maintainability, and the least context to load.
 
-- Write the least code that solves the problem: no speculative abstraction, no flexibility nobody asked for. Push back when a simpler approach exists. `less-is-more` and `no-comment` gate every line of production code.
+- Write the least code a stranger can follow: change existing code rather than add a parallel helper, wrapper or flag; reuse what exists; no interface, layer or setting with one user; delete what the change orphans. Never shrink a diff by cutting error handling, validation or tests. Push back when a simpler approach exists.
+- Say it in code before a comment: a name, an extracted function, a type. A surviving comment says why, not what; allowed too are test phase markers, license headers, published API docs, reasoned lint suppressions, and workarounds citing a ticket or source. Delete commented-out code and stale comments; a TODO becomes a ticket.
 - Touch only what the task needs. Every changed line traces to the request; leave working neighbors alone.
 - Before a plan or a hard-to-reverse change, invert it: name what would guarantee failure and make each impossible (`/invert` runs the full pass).
 - Work test-first: a failing test, then the code that makes it pass. Done means proven: run the checks before you start and show the evidence at the end.
