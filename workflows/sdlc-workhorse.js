@@ -1,7 +1,7 @@
 export const meta = {
   name: 'sdlc-workhorse',
   description: 'The full SDLC as an unattended pipeline: spec, plan, TDD build, review, docs, retro. Stops at irreversible lines.',
-  whenToUse: 'A load-bearing change that deserves the full lifecycle, run unattended. Dispatched by sdlc-old-fashioned in dynamic-workflow mode, and by nights-watch for load-bearing tickets.',
+  whenToUse: 'A load-bearing change that deserves the full lifecycle, run unattended.',
   phases: [
     { title: 'Workspace', detail: 'one git worktree and branch for the whole run; every later agent works there, never in the main checkout' },
     { title: 'Baseline', detail: 'catalogue the repo pitfalls and prove the guardrails are green before touching anything' },
