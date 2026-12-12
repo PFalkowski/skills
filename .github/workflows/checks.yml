@@ -42,6 +42,7 @@ jobs:
           python3 benchmarks/dream/grade.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_value_bench*.py'
           python3 -m unittest discover -s tests -p 'test_disk_space_script_benchmark.py'
+          python3 -m unittest discover -s tests -p 'test_workspace_map.py'
           python3 benchmarks/disk-space-script/grade.py --self-test > /dev/null
           python3 benchmarks/disk-space-script/cases.py check > /dev/null
           bash scripts/check-links.sh
