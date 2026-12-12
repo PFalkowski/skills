@@ -164,6 +164,13 @@ def toml(text):
 
 def manifest_deps(manifest, text):
     """Return (dependency names, declares a command-line script) for a non-JS manifest."""
+    try:
+        return parse_deps(manifest, text)
+    except (TypeError, AttributeError):
+        return set(), False
+
+
+def parse_deps(manifest, text):
     if manifest == "pyproject.toml":
         data = toml(text)
         project, poetry = data.get("project", {}), data.get("tool", {}).get("poetry", {})
@@ -288,7 +295,7 @@ def load_hint(p, keys=HINT_KEYS):
 
 def scan_repo(repo, root, override):
     rel = repo.relative_to(root).as_posix()
-    remote = re.sub(r"^([a-z+]+://)[^@/]+@", r"\1", git(repo, "config", "--get", "remote.origin.url"))
+    remote = re.sub(r"(?i)^([a-z+]+://)[^/]*@", r"\1", git(repo, "config", "--get", "remote.origin.url"))
     host, system, canon = parse_remote(remote)
     own = load_hint(repo / ".workspace-map.toml")
     hint = {**own, **override, "roles": {**own.get("roles", {}), **override.get("roles", {})}}
@@ -356,7 +363,7 @@ def write_map_md(repos, path):
         if r["do_not_edit"]:
             details.append("do not edit")
         if r.get("duplicates"):
-            details.append("duplicate of " + ", ".join(f"{d} ({dates[d]})" for d in r["duplicates"]))
+            details.append("duplicate of " + ", ".join(f"{d} ({dates[d]})" if dates[d] else d for d in r["duplicates"]))
         lines.append(f"{r['path']} | repo | " + " | ".join(details))
         for d in r["docs"]:
             lines.append(f"{join(r['path'], d['path'])} | {d['kind'] if d['kind'] == 'doc' else 'doc adr'} | {d['summary']}")

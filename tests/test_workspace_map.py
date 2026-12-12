@@ -255,6 +255,26 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("tracks", result.stderr)
 
+    def test_wrong_shaped_pyproject_has_no_dependencies(self):
+        make_repo(self.root / "r", None, {
+            "a/pyproject.toml": '[project]\ndependencies = "flask"\n',
+            "b/pyproject.toml": 'project = "x"\n[tool]\npoetry = "x"\n',
+            "c/pyproject.toml": '[project]\ndependencies = [1]\n',
+        })
+        repos, _ = self.build_and_load()
+        self.assertEqual({c["path"]: c["role"] for c in repos["r"]["components"]},
+                         {"a": "library", "b": "library", "c": "library"})
+
+    def test_remote_credentials_stripped_in_every_form(self):
+        make_repo(self.root / "up", "HTTPS://bob:SECRET1@example.com/acme/up.git")
+        make_repo(self.root / "at", "https://alice:p@ssSECRET2@example.com/acme/at.git")
+        make_repo(self.root / "scp", "git@example.com:acme/scp.git")
+        repos, _ = self.build_and_load()
+        self.assertEqual(repos["up"]["remote"], "HTTPS://example.com/acme/up.git")
+        self.assertEqual(repos["at"]["remote"], "https://example.com/acme/at.git")
+        self.assertEqual(repos["scp"]["remote"], "git@example.com:acme/scp.git")
+        self.assertNotIn("SECRET", self.map_md())
+
     def test_map_md_one_entry_per_line(self):
         make_repo(self.root / "shop", "https://github.com/acme/shop", {
             "README.md": "# Shop\n\nA long\nwrapped first sentence. Second.\n",
