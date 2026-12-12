@@ -53,6 +53,7 @@
     "./walk-the-dog",
     "./whatever",
     "./whats-next",
+    "./workspace-map",
     "./worktree-guard",
     "./wrap-up"
   ]
