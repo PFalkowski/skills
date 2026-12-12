@@ -2,6 +2,7 @@
 """Build an agent-friendly map of every git repo under a root folder."""
 import argparse
 import datetime
+import fnmatch
 import json
 import os
 import re
@@ -59,12 +60,16 @@ def is_repo(d):
     return (d / ".git").exists()
 
 
-def find_repos(root):
+def find_repos(root, exclude):
+    def stop(c):
+        rel = c.relative_to(root).as_posix()
+        if any(fnmatch.fnmatch(rel, pattern.strip("/")) for pattern in exclude):
+            return True
+        return is_repo(c) and found.append(c) is None
+
     found = []
-    for d, _ in walk(root, REPO_DEPTH, lambda c: is_repo(c) and found.append(c) is None):
+    for d, _ in walk(root, REPO_DEPTH, stop):
         pass
-    if is_repo(root):
-        found.append(root)
     return sorted(found)
 
 
@@ -236,8 +241,7 @@ def compose_links(repo, root):
     return links
 
 
-def load_hint(repo):
-    p = repo / ".workspace-map.toml"
+def load_hint(p, keys=HINT_KEYS):
     if not p.is_file():
         return {}
     try:
@@ -245,16 +249,17 @@ def load_hint(repo):
     except tomllib.TOMLDecodeError as e:
         print(f"warning: {p}: {e}", file=sys.stderr)
         return {}
-    for key in set(hint) - HINT_KEYS:
+    for key in set(hint) - keys:
         print(f"warning: {p}: unknown key {key!r} ignored", file=sys.stderr)
     return hint
 
 
-def scan_repo(repo, root):
+def scan_repo(repo, root, override):
     rel = repo.relative_to(root).as_posix()
     remote = git(repo, "config", "--get", "remote.origin.url")
     host, system, canon = parse_remote(remote)
-    hint = load_hint(repo)
+    own = load_hint(repo / ".workspace-map.toml")
+    hint = {**own, **override, "roles": {**own.get("roles", {}), **override.get("roles", {})}}
     comps = []
     for d, _ in walk(repo, COMPONENT_DEPTH, is_repo):
         c = classify(d, d.relative_to(repo).as_posix())
@@ -374,12 +379,16 @@ def main():
     ap.add_argument("--root", required=True)
     ap.add_argument("--out")
     ap.add_argument("--write-root", action="store_true")
+    ap.add_argument("--config", help="root config; default <root>/.workspace-map.toml")
     a = ap.parse_args()
     root = Path(a.root).expanduser().resolve()
     slug = re.sub(r"[^a-z0-9]+", "-", root.name.lower()).strip("-") or "root"
     out = Path(a.out).expanduser().resolve() if a.out else Path.home() / ".agent-state" / slug / "workspace-map"
     out.mkdir(parents=True, exist_ok=True)
-    repos = [scan_repo(r, root) for r in find_repos(root)]
+    config = load_hint(Path(a.config).expanduser() if a.config else root / ".workspace-map.toml", {"exclude", "repo"})
+    overrides = config.get("repo", {})
+    repos = [scan_repo(r, root, overrides.get(r.relative_to(root).as_posix(), {}))
+             for r in find_repos(root, config.get("exclude", []))]
     seen = {r["path"] for r in repos}
     try:
         previous = json.loads(read(out / "map.json", 50_000_000)).get("repos", [])

@@ -49,6 +49,18 @@ do_not_edit = true         # for example, a live-install clone
 "src/admin" = "frontend"   # role of a component path, relative to the repo
 ```
 
+## Root config
+
+An optional `<root>/.workspace-map.toml` (or `--config <file>`) holds `exclude`, a list of paths or globs relative to the root whose trees are never walked (fetched source corpora, for example), and `[repo."<path>"]` tables with the hint-file keys. A root entry wins over that repo's own hint file, so two clones of one remote can differ, such as a live-install clone marked `do_not_edit` and a working copy that is not.
+
+```toml
+exclude = ["fetched-sources", "archive/*"]
+[repo."tools-live"]
+do_not_edit = true
+```
+
+The root is not a repo the map lists, so this file is usually untracked: keep a backed-up copy.
+
 ## Working in another repo
 
 - Paths in that repo are relative to its own root.

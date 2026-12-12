@@ -165,6 +165,33 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertFalse((self.root / "CLAUDE.md").exists())
         repos, _ = self.build_and_load()
         self.assertIn("child", repos)
+        self.assertNotIn(".", repos)
+
+
+    def test_root_config_entries_win_over_repo_hint(self):
+        hint = {"README.md": "# R\n", ".workspace-map.toml": 'purpose = "Own."\ndo_not_edit = false\n'}
+        make_repo(self.root / "live" / "tool", "https://github.com/acme/tool", hint)
+        make_repo(self.root / "work" / "tool", "https://github.com/acme/tool", hint)
+        (self.root / ".workspace-map.toml").write_text(
+            'exclude = ["old/*"]\n[repo."live/tool"]\npurpose = "Live install."\ndo_not_edit = true\n'
+            '[repo."live/tool".roles]\n"." = "cli"\n')
+        make_repo(self.root / "old" / "x", "https://github.com/acme/x")
+        repos, _ = self.build_and_load()
+        self.assertEqual((repos["live/tool"]["purpose"], repos["live/tool"]["do_not_edit"]), ("Live install.", True))
+        self.assertEqual((repos["work/tool"]["purpose"], repos["work/tool"]["do_not_edit"]), ("Own.", False))
+        self.assertNotIn("old/x", repos)
+
+    def test_excluded_folder_of_many_repos_keeps_index_small(self):
+        for i in range(50):
+            (self.root / "corpus" / "sources" / str(i) / ".git").mkdir(parents=True)
+        make_repo(self.root / "app", "https://github.com/acme/app")
+        config = Path(self.tmp.name) / "config.toml"
+        config.write_text('exclude = ["corpus"]\n')
+        self.build("--config", str(config))
+        repos, _ = self.load()
+        self.assertEqual(list(repos), ["app"])
+        self.assertLess(len((self.out / "INDEX.md").read_text().splitlines()), 15)
+        self.assertNotIn("corpus", self.map_md())
 
     def test_map_md_one_entry_per_line(self):
         make_repo(self.root / "shop", "https://github.com/acme/shop", {
