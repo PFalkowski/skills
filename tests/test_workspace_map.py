@@ -62,6 +62,9 @@ class WorkspaceMapTest(unittest.TestCase):
             "web/package.json": json.dumps({"scripts": {"dev": "vite"}, "dependencies": {"react": "18"}}),
             "api/Api.csproj": '<Project Sdk="Microsoft.NET.Sdk.Web"></Project>',
             "api/Program.cs": "var app = 1;",
+            "api.tests/Api.Tests.csproj": '<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>'
+                                          '<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />'
+                                          '<PackageReference Include="Microsoft.NET.Test.Sdk" /></ItemGroup></Project>',
             "docs/adr/0001-use-react.md": "# Use React\n",
             "docs/troubleshooting.md": "Intro line\n## Build fails\n",
             "node_modules/dep/package.json": "{}",
@@ -74,6 +77,7 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertEqual((comps["web"]["role"], comps["web"]["language"]), ("frontend", "javascript"))
         self.assertEqual((comps["api"]["role"], comps["api"]["language"]), ("backend", "csharp"))
         self.assertIn("api/Program.cs", comps["api"]["entry"])
+        self.assertEqual(comps["api.tests"]["role"], "tests")
         self.assertIn("npm run dev", comps["web"]["entry"])
         self.assertNotIn("node_modules/dep", comps)
         docs = {d["path"]: d["summary"] for d in shop["docs"]}

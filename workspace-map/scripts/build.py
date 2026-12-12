@@ -170,8 +170,8 @@ def classify(d, rel):
         kinds += projs
         lang = "csharp" if projs[0].endswith(".csproj") else "fsharp"
         text = " ".join(read(files[n]) for n in projs)
-        role = "backend" if "Microsoft.NET.Sdk.Web" in text or "Microsoft.AspNetCore" in text else \
-            "tests" if re.search(r"Microsoft\.NET\.Test\.Sdk|xunit|NUnit|MSTest", text) else \
+        role = "tests" if re.search(r"Microsoft\.NET\.Test\.Sdk|xunit|NUnit|MSTest", text) else \
+            "backend" if "Microsoft.NET.Sdk.Web" in text or "Microsoft.AspNetCore" in text else \
             "cli" if "<OutputType>Exe" in text else "library"
         entry += [f"{rel}/Program.cs".lstrip("./")] if "Program.cs" in names else []
     for manifest, language in (("pyproject.toml", "python"), ("setup.py", "python"), ("go.mod", "go"),
