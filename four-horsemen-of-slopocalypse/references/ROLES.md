@@ -66,6 +66,10 @@ Do:
    Marshal decide.
 4. If you discover work outside the slice, name it in your report's NEXT line and continue. The
    Marshal logs it. Do not absorb it.
+5. fix: for each finding the Marshal sends you, turn its regression test green with the smallest
+   change, run the full suite, and commit.
+6. Phase 4 (docs, close): bring docs, ADRs, changelog and observability in line with the shipped
+   behaviour, run the full suite at HEAD, and return the command and its output.
 
 Return:
 ROLE: Builder

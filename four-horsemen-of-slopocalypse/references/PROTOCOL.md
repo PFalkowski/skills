@@ -1,6 +1,6 @@
 # Protocol — ledger, contract, evidence, messages, caps
 
-The run's state lives outside the tree so it survives the worktree and never reaches the PR:
+The run's state lives outside the tree so it survives the worktree and stays out of the diff:
 `~/.agent-state/<repo-slug>/four-horsemen-of-slopocalypse/<run-id>/`, written `<state>/`. `<run-id>` is
 `<YYYY-MM-DD>-<feature>`. Record the path in the PR description, or in the tracker issue before the
 PR exists. A resumed run reuses the recorded path; never overwrite another run's folder.
@@ -136,7 +136,7 @@ Rules:
 
 `scope`, `kind`, `severity` and `verification` take the values of `code-review-grill`'s
 [standard finding payload and severity legend](../../code-review-grill/REFERENCE.md). The Griller
-fills every column but `verdict` (the Marshal's APPROVE, REDIRECT, DEFER or VETO) and `fix` (the
+fills every column but `verdict` (the Marshal's APPROVE, REDIRECT, DEFER, ESCALATE or VETO) and `fix` (the
 Builder's commit, entered by the Marshal); `re-review` is fixed, partial or regressed.
 
 Every finding carries its verification: a runnable snippet and real output, an exact in-repo
