@@ -148,7 +148,7 @@ Link every skill in this repo into both `~/.claude/skills/` and `~/.agents/skill
 
 Idempotent and self-healing — run it after adding a skill or to repair a machine: already-correct links are left alone (`=`), missing ones are created (`+`), and stale copies / wrong targets are replaced with a junction (`~`). Junctions need no admin rights or developer mode.
 
-Every link, and a `~/.claude/CLAUDE.md` that imports `templates/`, follows whatever the linked checkout has checked out: switch it to a feature branch and every session loads that branch's skills and rules; let it fall behind and new rules never arrive. So for everyday use, link from a separate clone that stays on `main` and is only ever fast-forwarded. To try in-progress edits live, link from your working checkout for the session and link back afterwards:
+Every link, and a `~/.claude/CLAUDE.md` that imports `templates/`, follows whatever the linked checkout has checked out: switch it to a feature branch and every session loads that branch's skills and rules; let it fall behind and new rules never arrive. So for everyday use, link from a separate clone that stays on `main` and is only ever fast-forwarded. This repo's tracked `.claude/settings.json` excludes `**/skills-main/templates/*.md`, so a session in a working copy loads the templates once, not twice. In the `skills-main` clone itself the import and the repo copy are one file, so a session started there loads no templates; do your work in a clone or worktree with another name. To try in-progress edits live, link from your working checkout for the session and link back afterwards:
 
 ```powershell
 git clone https://github.com/PFalkowski/skills skills-main
