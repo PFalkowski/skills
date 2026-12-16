@@ -4,7 +4,7 @@ A case is a small Python 3 project, standard library only, tested with `unittest
 The agent under test gets only `repo/` and `task.md`. The hidden tests are copied in at grading.
 
 ```
-cases/<id>/
+fixtures/<id>/
   meta.json         {"id": "<id>", "split": "dev|test", "family": "<one word>", "why_load_bearing": "<one line>"}
   task.md           the request the agent gets (see below)
   repo/
@@ -39,7 +39,7 @@ cases/<id>/
 ## Validate
 
 ```
-python3 benchmarks/four-horsemen-vs-sdlc/grade.py --validate benchmarks/four-horsemen-vs-sdlc/cases/<id>
+python3 benchmarks/four-horsemen-vs-sdlc/grade.py --validate benchmarks/four-horsemen-vs-sdlc/fixtures/<id>
 ```
 
 It must print `"ok": true`: the starter fails the hidden tests, and the reference passes every

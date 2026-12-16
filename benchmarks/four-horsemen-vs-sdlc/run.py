@@ -101,7 +101,7 @@ def make_project(case, work):
 def summarize(lines):
     result, agent_calls, models, contaminated = None, 0, set(), False
     for line in lines:
-        if "four-horsemen-vs-sdlc/cases" in line or "/hidden/test" in line:
+        if "four-horsemen-vs-sdlc/fixtures" in line or "/hidden/test" in line:
             contaminated = True
         try:
             ev = json.loads(line)
@@ -109,20 +109,21 @@ def summarize(lines):
             continue
         if ev.get("type") == "result":
             result = ev
-        for block in (ev.get("message") or {}).get("content") or []:
+        message = ev.get("message")
+        for block in (message.get("content") or []) if isinstance(message, dict) else []:
             if isinstance(block, dict) and block.get("type") == "tool_use" and block.get("name") in ("Agent", "Task"):
                 agent_calls += 1
                 models.add(str(block.get("input", {}).get("model")))
     return result, agent_calls, sorted(models), contaminated
 
 
-def run_cell(cell, run_dir):
+def run_cell(cell, run_dir, finalize=False):
     out = run_dir / "cells" / f"{cell['case']}__{cell['arm']}__{cell['trial']}.json"
     if out.exists():
         return
-    case = HERE / "cases" / cell["case"]
+    case = HERE / "fixtures" / cell["case"]
     work = run_dir / "work" / out.stem
-    project = make_project(case, work)
+    project = work / "project" if finalize else make_project(case, work)
     user = (case / "task.md").read_text(encoding="utf-8") + FOOTER
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(("CLAUDE_LOCAL", "GH_", "GITHUB_", "ANTHROPIC_API")) and "TOKEN" not in k}
@@ -130,6 +131,8 @@ def run_cell(cell, run_dir):
     record = {**cell, "request_sha256": sha(user + "\x00" + (system_text(cell["arm"]) or ""))}
     started = time.time()
     transcript = work / "transcript.jsonl"
+    if finalize:
+        return finish(record, case, project, transcript, out, recovered=True)
     with open(transcript, "w", encoding="utf-8") as fh:
         proc = subprocess.Popen(command(cell["arm"]), stdin=subprocess.PIPE, stdout=fh, stderr=subprocess.PIPE,
                                 text=True, cwd=project, env=env, start_new_session=True)
@@ -142,8 +145,15 @@ def run_cell(cell, run_dir):
             record["returncode"], record["error"] = None, "timeout"
     record["stderr"] = (err or "")[-2000:]
     record["seconds"] = round(time.time() - started, 1)
+    finish(record, case, project, transcript, out)
+
+
+def finish(record, case, project, transcript, out, recovered=False):
     lines = transcript.read_text(encoding="utf-8").splitlines()
     result, record["agent_calls"], record["agent_models"], record["contaminated"] = summarize(lines)
+    if recovered:
+        record.update(recovered=True, returncode=0 if result else None,
+                      seconds=round((result or {}).get("duration_ms", 0) / 1000, 1))
     if result:
         record.update(cost_usd=result.get("total_cost_usd"), num_turns=result.get("num_turns"),
                       subtype=result.get("subtype"), is_error=result.get("is_error"), usage=result.get("usage"))
@@ -162,6 +172,7 @@ def main():
     ap.add_argument("--arms", default="control,sdlc,horsemen")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--finalize", action="store_true", help="rebuild missing cells from saved transcripts; runs no session")
     args = ap.parse_args()
     run_dir = STATE / "runs" / args.run
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -177,12 +188,12 @@ def main():
                         for a in args.arms.split(",")},
             "system_sha256": {a: sha(system_text(a) or "") for a in args.arms.split(",")},
             "footer_sha256": sha(FOOTER),
-            "case_sha256": {c: sha(b"".join(p.read_bytes() for p in sorted((HERE / "cases" / c).rglob("*")) if p.is_file()))
+            "case_sha256": {c: sha(b"".join(p.read_bytes() for p in sorted((HERE / "fixtures" / c).rglob("*")) if p.is_file()))
                             for c in args.cases.split(",")},
             "grader_sha256": sha((HERE / "grade.py").read_bytes()), "runner_sha256": sha(Path(__file__).read_bytes()),
             "order": cells, "workers": args.workers}, indent=1), encoding="utf-8")
     with ThreadPoolExecutor(args.workers) as pool:
-        for f in [pool.submit(run_cell, c, run_dir) for c in cells]:
+        for f in [pool.submit(run_cell, c, run_dir, args.finalize) for c in cells]:
             f.result()
 
 
