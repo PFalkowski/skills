@@ -34,3 +34,22 @@ python3 benchmark-skill/scripts/efficient.py analyze benchmarks/workspace-map-in
 ## Revision B2 (declared before its run)
 
 The first run of arm B gave INCONCLUSIVE (see Results). Arm B cost an extra turn on component questions, which the compact index cannot answer by itself. The one allowed revision, B2, adds a short component hint to each repo line: the last path segment of up to three main components (not tests, docs or unknown), such as `(Drift.Api, web)`, none for a repo that is one component at its root. Arm B2 is run on the same 50 frozen scored cases, one run each, against the arm A and control runs of the first run (arm A's text and the cases are unchanged, so those scores stand). The cases, keys and grader are untouched.
+
+## Results
+
+Sonnet subjects, 50 scored cases, one run each, verdicts by `efficient.py analyze` (single look, margin 0.10, alpha 0.05).
+
+| Arm | Passes | Mean tokens per answer | Mean turns |
+|---|---|---|---|
+| A, full index | 48/50 | 43,556 | 1.52 |
+| B, compact index | 49/50 | 48,402 | 1.74 |
+| B2, compact index with component hints | 47/50 | 46,011 | 1.64 |
+| C, no index | 47/50 | 118,162 | 4.66 |
+
+- B against A: only B passed 1 case (c32), only A passed none, both failed 1. Effect +0.02, interval [-0.053, +0.093]. Verdict INCONCLUSIVE, reason "skill not visible".
+- B2 against A (the one allowed revision): only A passed 2 cases (c39, c41), only B2 passed 1 (c36), both failed 1. Effect -0.02, interval [-0.103, +0.063]. Verdict INCONCLUSIVE, reason "skill not visible".
+- The sensitivity gate (METHOD.md step 7) fails in both runs: arm A passes 0.96 and the no-index control 0.94, a gap of 0.02 against a margin of 0.10. The control can grep the fixture, so these routing questions do not need an index to be answered. A's rate is also above the 0.90 ceiling rate. This suite cannot show that the index helps accuracy, so it cannot certify that shrinking it keeps that help. The rung cap (2 runs) is used up.
+- Cost: on the fixture the compact index spares tokens on duplicate and absent questions and costs an extra turn on component and system questions. Mean tokens per answer are 5.6 percent higher for B2 than for A. Index size on the fixture: A 6,921 bytes, B 4,718, B2 5,255 (24.1 percent smaller, short of the declared 25 percent).
+- Real workspace (73 repos): the root index goes from 16,595 to 9,513 bytes. A `claude -p "reply with exactly: ok"` run, measured twice, reads 33,196 tokens with the old index and 30,310 with the new one, so 2,886 fewer input tokens per turn (8.7 percent of a run's input); the two runs of each index matched exactly.
+
+Not measured: Opus subjects (the owner limited this run to Sonnet), Haiku, other workspaces, trial-to-trial variance (one run per case and arm), and any suite on which the no-index control fails.
