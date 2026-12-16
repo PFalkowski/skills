@@ -2,7 +2,7 @@
 
 Is the dream's lessons store worth having, compared with not remembering and with trivial memory? The store keeps short lessons in a per-repository folder and a hook injects the ones that match each prompt. It is the design in the dream skill's lessons scripts; this folder measures it. It reuses the [memory-palace](../memory-palace/README.md) experiment's 10,000 facts, its cases and its two baselines, and imports that adapter without editing it. The platform additions below changed `bench.py`, `driver.py` and `harness.py`, so the palace experiment was frozen again in the same change; its stage 2 had not run, so no result depended on the old freeze.
 
-Stage 1 drives each store with scripts and no model. Stage 2 would run real `claude -p` sessions; it has not run, and nothing in this folder starts one except `bench.py run`, which refuses without the owner's setup token (see [Stage 2 status](#stage-2-status)).
+Stage 1 drives each store with scripts and no model; its numbers are in [RESULTS.md](RESULTS.md). Stage 2 would run real `claude -p` sessions; it has not run, and nothing in this folder starts one except `bench.py run`, which refuses without the owner's setup token (see [Stage 2 status](#stage-2-status)).
 
 ## Arms
 
