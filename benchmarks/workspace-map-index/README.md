@@ -2,7 +2,7 @@
 
 Claim: the compact root index (no component lines, purposes cut to 80 characters, no "no purpose found" text, one purpose per duplicate group) plus `MAP.md` answers routing questions as accurately as the full index plus `MAP.md`, at fewer tokens per turn.
 
-Arm A is the index from `origin/main`'s `build.py` (commit 490c2f4). Arm B is the index from this branch's `build.py`. Arm C (development control, feeds the sensitivity gate only) has no index. `MAP.md` is the same file in every arm. `FIXTURE-README.md` describes the invented fixture (50 repos), `cases.jsonl` the 60 frozen cases (10 pilot, 50 scored), `grade.py` the scripted grader. The fixture, cases, keys and grader were written by another agent and are copied unchanged.
+Arm A is the index from `origin/main`'s `build.py` (commit 490c2f4). Arm B is the index from `build.py` at commit 1529d00, the first compact format. Arm B2 (see Revision B2) is the index from `build.py` at commit 7dfe514, which is also this branch's output on the fixture. Arm C (development control, feeds the sensitivity gate only) has no index. `MAP.md` is the same file in every arm. `FIXTURE-README.md` describes the invented fixture (50 repos), `cases.jsonl` the 60 frozen cases (10 pilot, 50 scored), `grade.py` the scripted grader. The fixture, cases, keys and grader were written by another agent and are copied unchanged.
 
 ## Frozen before the scored run
 
@@ -15,18 +15,20 @@ Arm A is the index from `origin/main`'s `build.py` (commit 490c2f4). Arm B is th
 ## Run
 
 ```bash
-S=<scratch dir>; FX=$S/fx; AR=$S/arms; mkdir -p $FX/root $AR
-bash benchmarks/workspace-map-index/fixture.sh $FX/root
-git show origin/main:workspace-map/scripts/build.py > $S/build_main.py
-for arm in A B; do
-  f=$S/build_main.py; [ $arm = B ] && f=workspace-map/scripts/build.py
-  python3 -I $f --root $FX/root --out $FX/root-out --write-root
-  cp $FX/root/AGENTS.md $AR/index_$arm.md; rm $FX/root/AGENTS.md $FX/root/CLAUDE.md
+S=$(mktemp -d); FX="$S/fx"; AR="$S/arms"; mkdir -p "$FX/root" "$AR"
+bash benchmarks/workspace-map-index/fixture.sh "$FX/root"
+git show origin/main:workspace-map/scripts/build.py > "$S/build_A.py"
+git show 1529d00:workspace-map/scripts/build.py > "$S/build_B.py"
+git show 7dfe514:workspace-map/scripts/build.py > "$S/build_B2.py"
+for arm in A B B2; do
+  python3 -I "$S/build_$arm.py" --root "$FX/root" --out "$FX/root-out" --write-root
+  cp "$FX/root/AGENTS.md" "$AR/index_$arm.md"
+  rm "$FX/root/AGENTS.md" "$FX/root/CLAUDE.md"
 done
-python3 benchmarks/workspace-map-index/run.py --run-dir $FX --arms-dir $AR --arms A,B,C --scored --workers 2 --out $S/scored.jsonl
-python3 -I benchmarks/workspace-map-index/grade.py benchmarks/workspace-map-index/cases.jsonl $S/scored.jsonl
-python3 benchmarks/workspace-map-index/rows.py benchmarks/workspace-map-index/cases.jsonl $S/scored.jsonl > $S/rows.jsonl
-python3 benchmark-skill/scripts/efficient.py analyze benchmarks/workspace-map-index/experiment.json $S/rows.jsonl
+python3 benchmarks/workspace-map-index/run.py --run-dir "$FX" --arms-dir "$AR" --arms A,B,B2,C --scored --workers 2 --out "$S/scored.jsonl"
+python3 -I benchmarks/workspace-map-index/grade.py benchmarks/workspace-map-index/cases.jsonl "$S/scored.jsonl"
+python3 benchmarks/workspace-map-index/rows.py benchmarks/workspace-map-index/cases.jsonl "$S/scored.jsonl" B > "$S/rows.jsonl"   # B2 against A: pass B2 as the last argument
+python3 benchmark-skill/scripts/efficient.py analyze benchmarks/workspace-map-index/experiment.json "$S/rows.jsonl"
 ```
 
 `run.py` runs each subject as `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude -p "<question>" --model sonnet --output-format json --append-system-prompt-file <arm index> --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --allowedTools Read,Grep,Glob`, with at most two running at once. Tokens are input plus cache-creation plus cache-read tokens of the whole run.
@@ -34,6 +36,8 @@ python3 benchmark-skill/scripts/efficient.py analyze benchmarks/workspace-map-in
 ## Revision B2 (declared before its run)
 
 The first run of arm B gave INCONCLUSIVE (see Results). Arm B cost an extra turn on component questions, which the compact index cannot answer by itself. The one allowed revision, B2, adds a short component hint to each repo line: the last path segment of up to three main components (not tests, docs or unknown), such as `(Drift.Api, web)`, none for a repo that is one component at its root. Arm B2 is run on the same 50 frozen scored cases, one run each, against the arm A and control runs of the first run (arm A's text and the cases are unchanged, so those scores stand). The cases, keys and grader are untouched.
+
+After the results, a review found two defects in the index code (a duplicate's purpose hidden when it differs from its twin's, and a text of exactly 80 characters cut short). Both are fixed on this branch with tests. The fixed `build.py` writes the same fixture index as 7dfe514 byte for byte (checked by diff), so the B2 scores stand.
 
 ## Results
 

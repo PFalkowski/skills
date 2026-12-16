@@ -21,7 +21,7 @@ A greppable map of every git repo under one root folder, such as `~/Work`: each 
 The map lives in `~/.agent-state/<root-slug>/workspace-map/`, where `<root-slug>` is the root folder's name in lowercase (`~/Work` gives `work`). When `AGENTS_STATE` is set, the map goes to `$AGENTS_STATE/<root-slug>/workspace-map/` instead.
 
 1. If `map.json` is older than a day, or a repo was cloned, moved or deleted since, rebuild first.
-2. Read `INDEX.md` for the overview: systems, then one short line per repo with its flags. Components, docs, commit dates and full purposes are only in `MAP.md`.
+2. Read `INDEX.md` for the overview: systems, then one short line per repo with its flags. Each line also names up to three main components in parentheses. All components, docs, commit dates and full purposes are only in `MAP.md`.
 3. Grep `MAP.md` for a word (`grep -i payment MAP.md`). Each line is one repo, doc or component: `path | kind | details`.
 4. Open only the file a line points to. The map holds pointers and one-line summaries, never content.
 

@@ -236,6 +236,29 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertIn("- live: Live copy. [do not edit]", lines)
         self.assertIn("- gone [missing; clone from https://github.com/acme/gone]", lines)
 
+    def test_index_keeps_a_duplicate_purpose_that_differs_from_its_twin(self):
+        make_repo(self.root / "lib", "https://github.com/acme/lib", {"main.py": "x"})
+        make_repo(self.root / "old" / "lib", "https://github.com/acme/lib", {"README.md": "# L\n\nLists.\n"})
+        make_repo(self.root / "s", "https://github.com/acme/s")
+        make_repo(self.root / "s2", "https://github.com/acme/s")
+        (self.root / ".workspace-map.toml").write_text(
+            '[repo."s"]\npurpose = "Edit here."\n[repo."s2"]\npurpose = "Never edit; use s."\n')
+        self.build()
+        lines = self.index_lines()
+        self.assertIn("- old/lib: Lists. [duplicate of lib]", lines)
+        self.assertIn("- s: Edit here. [duplicate of s2]", lines)
+        self.assertIn("- s2: Never edit; use s. [duplicate of s]", lines)
+
+    def test_short_keeps_text_that_fits_the_limit_exactly(self):
+        sys.path.insert(0, str(BUILD.parent))
+        try:
+            from build import short
+        finally:
+            sys.path.pop(0)
+        text = "x" * 75 + " abcd"
+        self.assertEqual(short(text), text)
+        self.assertEqual(short("x" * 75 + " abcd efgh"), "x" * 75 + " abcd")
+
     def test_index_keeps_systems_and_rules(self):
         make_repo(self.root / "a", "https://github.com/acme/a")
         make_repo(self.root / "b", "https://github.com/acme/b")

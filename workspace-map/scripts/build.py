@@ -381,7 +381,8 @@ def join(a, b):
 def short(text, limit=80):
     if len(text) <= limit:
         return text
-    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    cut = text[:limit] if text[limit] == " " else text[:limit].rsplit(" ", 1)[0]
+    return cut.rstrip(",;:-")
 
 
 def index_text(repos, systems, out):
@@ -393,14 +394,15 @@ def index_text(repos, systems, out):
     if single:
         lines.append(f"- single-repo systems: {', '.join(single)}")
     lines += ["", "## Repos"]
-    seen = set()
+    printed = {}
     for r in repos:
         twins = r.get("duplicates", [])
         flags = [f for f, on in (("missing; clone from " + str(r["remote"]), r["missing"]),
                                  ("do not edit", r["do_not_edit"]),
                                  ("duplicate of " + ", ".join(twins), twins)) if on]
-        purpose = "" if seen.intersection(twins) else short(r["purpose"])
-        seen.add(r["path"])
+        full = short(r["purpose"])
+        purpose = "" if any(printed.get(t) == full for t in twins) else full
+        printed[r["path"]] = full
         names = [os.path.basename(c["path"]) for c in r["components"]
                  if c["path"] != "." and c["role"] not in ("unknown", "tests", "docs")][:3]
         hint = f" ({', '.join(names)})" if names else ""
