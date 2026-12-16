@@ -22,6 +22,7 @@
     "./fix-pr",
     "./fix-windows-terminal-rendering",
     "./formal-check",
+    "./four-horsemen-of-slopocalypse",
     "./go-go-go",
     "./handoff",
     "./housekeeping",
