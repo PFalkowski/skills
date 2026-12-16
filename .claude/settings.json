@@ -8,5 +8,8 @@
       "Bash(pwsh -File link-skills.ps1:*)",
       "PowerShell(./link-skills.ps1 *)"
     ]
-  }
+  },
+  "claudeMdExcludes": [
+    "**/skills-main/templates/*.md"
+  ]
 }
