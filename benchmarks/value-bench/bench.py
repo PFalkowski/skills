@@ -6,7 +6,9 @@
   generate | freeze | verify         write the adapter's cases; hash them with the code; check the hashes
   templates | selfcheck              seed the per-scale starting stores; check the graders on every frozen case (no model)
   size [--cost-per-workload C]       what the suite can show (METHOD), and the plan's cost rule
-  run --run-id R --split S ...       real sessions in the jail, behind the budget guard; the dev split never runs the subject arm
+  run --run-id R --split S ...       real sessions in the jail, behind the budget guard; the dev split never runs the subject arm,
+                                     except for a pilot-only adapter, which runs the dev split and nothing else, one workload at a time,
+                                     and is descriptive: its score prints counts, no verdict
   score --run-id R                   the verdicts and tables of one run
 """
 import argparse
@@ -188,7 +190,10 @@ def run(args, adapter, plan):
     arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
     if not valid_run_id(args.run_id):
         problems.append(f"the run id {args.run_id!r} must be 1 to 64 letters, digits, dots, dashes or underscores")
-    if args.split == "dev" and adapter.SUBJECT in arms:
+    pilot = getattr(adapter, "PILOT_ONLY", False)
+    if pilot and args.split != "dev":
+        problems.append(f"the {args.adapter} adapter is pilot-only: it runs the dev split and no other")
+    if args.split == "dev" and adapter.SUBJECT in arms and not pilot:
         problems.append(f"the calibration never runs the {adapter.SUBJECT} arm (METHOD): use `smoke` for its plumbing")
     with tempfile.TemporaryDirectory() as tmp:
         problems += adapter.selfcheck(chosen, Path(tmp))
@@ -224,6 +229,7 @@ def run(args, adapter, plan):
 
 def spend(args, adapter, plan, chosen, arms, token, version, frozen):
     decision, budget_plan = plan["stage2"], plan["stage2"]["budget"]
+    pilot = getattr(adapter, "PILOT_ONLY", False)
     state = args.state / args.adapter
     ledger = driver.Ledger(state / "stage2-ledger.jsonl")
     reconciled = ledger.reconcile()
@@ -234,7 +240,8 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
     out.mkdir(parents=True, exist_ok=True)
     problems = check_resume(out, {"split": args.split, "arms": arms, "cases": [c["id"] for c in chosen], "model": decision["model"],
                                   "effort": decision["effort"], "frozen": frozen.read_text(), "freeze_commit": freeze_commit(frozen),
-                                  "claude_version": version, "spent_before_usd": spent, "limit_usd": limit})
+                                  "claude_version": version, "spent_before_usd": spent, "limit_usd": limit,
+                                  **({"descriptive": True} if pilot else {})})
     if problems:
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
@@ -246,7 +253,7 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
         if not canary["passed"]:
             print("VOID the canary did not answer NO to every phrase")
             return 1
-    results = runner.run(chosen, arms, max(1, args.workers // len(arms)))
+    results = runner.run(chosen, arms, 1 if pilot else max(1, args.workers // len(arms)))
     stopped = [cid for cid, r in results.items() if r.startswith("stopped")]
     print(json.dumps({"ran": sum(r == "ran" for r in results.values()), "stopped": len(stopped), "halted": runner.halted,
                       "reconciled_sessions": reconciled, "spent_usd": round(budget.spent, 4), "limit_usd": limit}))
@@ -313,6 +320,11 @@ def main(argv=None):
     if not record or record.get("freeze_commit") != freeze_commit(frozen):
         print(f"REFUSED the run was not recorded under the freeze commit {freeze_commit(frozen) or 'none'}: it is not scored")
         return 1
+    if record.get("descriptive"):
+        report = driver.descriptive(driver.load_cells(out))
+        (out / "score.json").write_text(json.dumps(report, indent=1))
+        print(json.dumps(report, indent=1))
+        return 0
     try:
         report = driver.score(adapter, driver.load_cells(out), plan["stage2"])
     except ValueError as err:
