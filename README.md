@@ -155,11 +155,11 @@ git clone https://github.com/PFalkowski/skills skills-main
 ./skills-main/link-skills.ps1
 ```
 
-Keep it current with a `SessionStart` hook in `~/.claude/settings.json`. A pull updates the skills already linked; re-running the script links a skill added since, so the hook does both. A hook's output goes into the session, so it keeps only the lines that report a changed link or a checkout warning:
+Keep it current with a `SessionStart` hook in `~/.claude/settings.json`. A pull updates the skills already linked; re-running the script links a skill added since, so the hook does both. A hook's output goes into the session, so it keeps only the lines that report a changed link or a checkout warning. It fetches, then fast-forwards, instead of running `git pull`: two sessions that start together would race on `FETCH_HEAD` and one `pull` would fail with `Cannot fast-forward to multiple branches`. The loser of a fetch race fails on a ref lock, so the fetch is tried a second time, after the winner is done; a real failure (no network, a diverged checkout) still fails both tries and stops the chain:
 
 ```json
 "hooks": { "SessionStart": [{ "hooks": [{ "type": "command", "timeout": 30,
-  "command": "git -C /path/to/skills-main pull --ff-only -q origin main && { pwsh -NoProfile -File /path/to/skills-main/link-skills.ps1 | grep -v -e '^=' -e '^!  CLAUDE.md' || true; }" }] }] }
+  "command": "cd /path/to/skills-main && { git fetch -q origin main || git fetch -q origin main; } && git merge --ff-only -q origin/main && { pwsh -NoProfile -File /path/to/skills-main/link-skills.ps1 | grep -v -e '^=' -e '^!  CLAUDE.md' || true; }" }] }] }
 ```
 
 The script warns (`!  checkout`) when the checkout it runs from is on another branch, on a detached HEAD, or behind `origin/main` as of the last fetch. It still links: linking a branch on purpose to try in-progress edits is fine.
@@ -180,7 +180,7 @@ The matching `SessionStart` hook:
 
 ```json
 "hooks": { "SessionStart": [{ "hooks": [{ "type": "command", "timeout": 30,
-  "command": "git -C /path/to/skills-main pull --ff-only -q origin main && /path/to/skills-main/link-skills.sh" }] }] }
+  "command": "cd /path/to/skills-main && { git fetch -q origin main || git fetch -q origin main; } && git merge --ff-only -q origin/main && /path/to/skills-main/link-skills.sh" }] }] }
 ```
 
 Removing a junction/symlink doesn't delete the source — they're pointers, not copies.
