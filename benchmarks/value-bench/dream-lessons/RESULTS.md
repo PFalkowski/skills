@@ -10,7 +10,7 @@ Stage 1 drives each store with scripts at 10, 100, 1,000 and 10,000 memories; th
 - **Disk.** The lessons store is always 6 files: 3.9 KB apparent (24.6 KB allocated) at 10, 242 KB at 1,000 and 2.0 MB at 10,000. That is about 3.7 times the notes file (545 KB) at 10,000 and 0.77 times palace-plain's 2.6 MB apparent, which is spread over 10,462 files and 44 MB allocated. Seeding went through `add` in batches, so the seed time per memory (3.4 ms at 10, then under 0.5 ms) is not comparable with the one-call-per-memory writes of the other arms.
 - **False-positive rate.** Of 132 prompts that ask for no fact, 6 injected a lesson at 10 and at 100 memories (4.5 %; at most 297 bytes), and none did at 1,000 and 10,000 (0.0 %). The run does not record which prompts fired or why the rate falls with scale; no cause was investigated. Facts named only in a file path are never injected, because the hook sees the prompt alone; a lookup on the path's terms found 100 %, 95 %, 90 % and 100 % of them (5, 20, 20 and 20 facts), and 3 of 20 unrelated paths (15 %) returned a lesson at 10 memories, 0 of 20 at every larger scale.
 - **Starvation and caps.** No fact query was starved by the per-session cap, and no query lost its lesson to the hook's 64 candidates (0 of 5, 80, 100 and 100). A hook run reads a median 18, 32, 101 and 160 index entries at the four scales, 1.4 to 15 KB.
-- **Damage, at 1,000 memories.** Cutting a file to half or deleting it was detected every time (all 500 recalls in the aggregate cells; 100 of 100 for every file of the live generation). A flipped byte was detected in 258 of 500 recalls, with no silent error in the aggregate cell, and the other 242 recalled correctly. File by file, a flipped byte in `keys.idx`, `post.bin`, `lessons.off` or `lessons.dat` produced 7 silent wrong answers in 400 recalls (3, 2, 1 and 1), against 393 correct or detected. `CURRENT` and `manifest.json` flips were detected every time. The same damage to a notes file lost or staled 237 of 500 recalls with no error (D2), and automem lost a few facts silently; the lessons store had no silent misses, but its 7 silent wrong answers all came from single flipped bytes in its data files. The per-file table exists for the lessons arm only, so the other arms have no comparable count.
+- **Damage, at 1,000 memories.** Cutting a file to half or deleting it was detected every time (all 500 recalls in the aggregate cells; 100 of 100 for every file of the live generation). A flipped byte was detected in 258 of 500 recalls, with no silent error in the aggregate cell, and the other 242 recalled correctly. File by file, a flipped byte in `keys.idx`, `post.bin`, `lessons.off` or `lessons.dat` gave no silent wrong answer in 400 recalls: 388 were correct and 12 were detected (2, 4, 4 and 2). `CURRENT` and `manifest.json` flips were detected every time. The same damage to a notes file lost or staled 237 of 500 recalls with no error (D2), and automem lost a few facts silently; the lessons store had no silent misses and no silent wrong answers. An earlier version of this cell reported 7 silent wrong answers; that was a grading error (the 20 updated records were graded against their value before the update), fixed and rerun. The per-file cells were rerun alone at 1,000 memories, so the other tables of this file are from the first run. The per-file table exists for the lessons arm only, so the other arms have no comparable count.
 - **Update residue.** 0 replaced values were left in a file of the store at any scale.
 
 ### What was not measured
@@ -25,7 +25,7 @@ Stage 1 drives each store with scripts at 10, 100, 1,000 and 10,000 memories; th
 
 ## Stage 1: the stores driven by scripts, no model
 
-Machine: AMD Ryzen 9 5950X 16-Core Processor, 32 CPUs, load 3.76 at the start; Python 3.14.10, node v26.14.0; dream folder tree `8f971bbe05cf`.
+Machine: AMD Ryzen 9 5950X 16-Core Processor, 32 CPUs, load 3.76 at the start; Python 3.14.10, node v26.14.0; dream folder tree `8f971bbe05cf` (the per-file damage cells were rerun on `e748f38892e0`).
 
 ### 10 memories
 
@@ -182,16 +182,16 @@ Damage per file (lessons arm; D1 one byte flipped, D2 cut to half, D3 deleted):
 | manifest.json D1 | 0 | 100 | 0 | 0 |
 | manifest.json D2 | 0 | 100 | 0 | 0 |
 | manifest.json D3 | 0 | 100 | 0 | 0 |
-| keys.idx D1 | 95 | 2 | 0 | 3 |
+| keys.idx D1 | 98 | 2 | 0 | 0 |
 | keys.idx D2 | 0 | 100 | 0 | 0 |
 | keys.idx D3 | 0 | 100 | 0 | 0 |
-| post.bin D1 | 94 | 4 | 0 | 2 |
+| post.bin D1 | 96 | 4 | 0 | 0 |
 | post.bin D2 | 0 | 100 | 0 | 0 |
 | post.bin D3 | 0 | 100 | 0 | 0 |
-| lessons.off D1 | 95 | 4 | 0 | 1 |
+| lessons.off D1 | 96 | 4 | 0 | 0 |
 | lessons.off D2 | 0 | 100 | 0 | 0 |
 | lessons.off D3 | 0 | 100 | 0 | 0 |
-| lessons.dat D1 | 97 | 2 | 0 | 1 |
+| lessons.dat D1 | 98 | 2 | 0 | 0 |
 | lessons.dat D2 | 0 | 100 | 0 | 0 |
 | lessons.dat D3 | 0 | 100 | 0 | 0 |
 
