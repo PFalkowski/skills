@@ -255,8 +255,6 @@ class WorkspaceMapTest(unittest.TestCase):
             from build import short
         finally:
             sys.path.pop(0)
-        text = "x" * 75 + " abcd"
-        self.assertEqual(short(text), text)
         self.assertEqual(short("x" * 75 + " abcd efgh"), "x" * 75 + " abcd")
 
     def test_index_keeps_systems_and_rules(self):

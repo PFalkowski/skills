@@ -2,7 +2,7 @@
 
 Claim: the compact root index (no component lines, purposes cut to 80 characters, no "no purpose found" text, one purpose per duplicate group) plus `MAP.md` answers routing questions as accurately as the full index plus `MAP.md`, at fewer tokens per turn.
 
-Arm A is the index from `origin/main`'s `build.py` (commit 490c2f4). Arm B is the index from `build.py` at commit 1529d00, the first compact format. Arm B2 (see Revision B2) is the index from `build.py` at commit 7dfe514, which is also this branch's output on the fixture. Arm C (development control, feeds the sensitivity gate only) has no index. `MAP.md` is the same file in every arm. `FIXTURE-README.md` describes the invented fixture (50 repos), `cases.jsonl` the 60 frozen cases (10 pilot, 50 scored), `grade.py` the scripted grader. The fixture, cases, keys and grader were written by another agent and are copied unchanged.
+Arm A is the index from `build.py` at commit 490c2f4, the tip of `main` when this PR was opened. Arm B is the index from `build.py` at commit 1529d00, the first compact format. Arm B2 (see Revision B2) is the index from `build.py` at commit 7dfe514, which is also this branch's output on the fixture. Arm C (development control, feeds the sensitivity gate only) has no index. `MAP.md` is the same file in every arm. `FIXTURE-README.md` describes the invented fixture (50 repos), `cases.jsonl` the 60 frozen cases (10 pilot, 50 scored), `grade.py` the scripted grader. The fixture, cases, keys and grader were written by another agent and are copied unchanged.
 
 ## Frozen before the scored run
 
@@ -17,13 +17,14 @@ Arm A is the index from `origin/main`'s `build.py` (commit 490c2f4). Arm B is th
 ```bash
 S=$(mktemp -d); FX="$S/fx"; AR="$S/arms"; mkdir -p "$FX/root" "$AR"
 bash benchmarks/workspace-map-index/fixture.sh "$FX/root"
-git show origin/main:workspace-map/scripts/build.py > "$S/build_A.py"
+git fetch origin refs/pull/556/head   # commits 1529d00 and 7dfe514 exist only on this PR
+git show 490c2f4:workspace-map/scripts/build.py > "$S/build_A.py"
 git show 1529d00:workspace-map/scripts/build.py > "$S/build_B.py"
 git show 7dfe514:workspace-map/scripts/build.py > "$S/build_B2.py"
 for arm in A B B2; do
   python3 -I "$S/build_$arm.py" --root "$FX/root" --out "$FX/root-out" --write-root
   cp "$FX/root/AGENTS.md" "$AR/index_$arm.md"
-  rm "$FX/root/AGENTS.md" "$FX/root/CLAUDE.md"
+  rm "${FX:?}/root/AGENTS.md" "${FX:?}/root/CLAUDE.md"
 done
 python3 benchmarks/workspace-map-index/run.py --run-dir "$FX" --arms-dir "$AR" --arms A,B,B2,C --scored --workers 2 --out "$S/scored.jsonl"
 python3 -I benchmarks/workspace-map-index/grade.py benchmarks/workspace-map-index/cases.jsonl "$S/scored.jsonl"
@@ -54,6 +55,6 @@ Sonnet subjects, 50 scored cases, one run each, verdicts by `efficient.py analyz
 - B2 against A (the one allowed revision): only A passed 2 cases (c39, c41), only B2 passed 1 (c36), both failed 1. Effect -0.02, interval [-0.103, +0.063]. Verdict INCONCLUSIVE, reason "skill not visible".
 - The sensitivity gate (METHOD.md step 7) fails in both runs: arm A passes 0.96 and the no-index control 0.94, a gap of 0.02 against a margin of 0.10. The control can grep the fixture, so these routing questions do not need an index to be answered. A's rate is also above the 0.90 ceiling rate. This suite cannot show that the index helps accuracy, so it cannot certify that shrinking it keeps that help. The rung cap (2 runs) is used up.
 - Cost: on the fixture the compact index spares tokens on duplicate and absent questions and costs an extra turn on component and system questions. Mean tokens per answer are 5.6 percent higher for B2 than for A. Index size on the fixture: A 6,921 bytes, B 4,718, B2 5,255 (24.1 percent smaller, short of the declared 25 percent).
-- Real workspace (73 repos): the root index goes from 16,595 to 9,513 bytes. A `claude -p "reply with exactly: ok"` run, measured twice, reads 33,196 tokens with the old index and 30,310 with the new one, so 2,886 fewer input tokens per turn (8.7 percent of a run's input); the two runs of each index matched exactly.
+- Real workspace (73 repos): the root index went from 16,595 to 9,513 bytes before the duplicate-purpose fix; the fix prints purposes that were hidden and adds 142 bytes (INDEX.md 8,949 to 9,091 on the same workspace), so 9,655 bytes now. A `claude -p "reply with exactly: ok"` run, measured twice, reads 33,196 tokens with the old index and 30,310 with the new one, so 2,886 fewer input tokens per turn (8.7 percent of a run's input); the two runs of each index matched exactly. The token figures were measured before the fix and not re-measured; the saving is a little smaller now.
 
 Not measured: Opus subjects (the owner limited this run to Sonnet), Haiku, other workspaces, trial-to-trial variance (one run per case and arm), and any suite on which the no-index control fails.
