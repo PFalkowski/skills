@@ -263,7 +263,7 @@ def _residue(store, needles):
     return sum(any(needle.encode() in p.read_bytes() for p in files) for needle in needles)
 
 
-def damage_files(store, recs, settings, n):
+def damage_files(store, recs, settings, n, updated_to):
     """Per damaged file and kind: what a recall answers. D1 flips one byte, D2 cuts the file to half, D3 deletes it."""
     rng = random.Random(f"{PLAN['seed']}-{n}-damage-files")
     backup = store.sb.root / "home.backup"
@@ -276,7 +276,7 @@ def damage_files(store, recs, settings, n):
             for _ in range(settings["damage_file_trials"]):
                 target = next(p for p in store.store_files() if p.name == name)
                 core.damage(kind, target, rng)
-                counts.update(core.outcome(r, store.recall(r)) for r in rng.sample(recs, min(settings["damage_file_recalls"], len(recs))))
+                counts.update(core.outcome(r, store.recall(r), updated_to.get(r["topic"])) for r in rng.sample(recs, min(settings["damage_file_recalls"], len(recs))))
                 shutil.rmtree(store.sb.home)
                 shutil.copytree(backup, store.sb.home, symlinks=True)
             cells[f"{name} {kind}"] = dict(counts)
@@ -290,9 +290,9 @@ def extras(n, recs, kept, forgotten, updated, settings, damage):
     prompts = distractors(recs)
     out = {"distractors": distractor_cell(store, prompts), "sessions": session_cells(kept, live, prompts, settings, n),
            "path_only": path_cell(store, live, recs, settings, n), "capped": capped_cell(store, live, settings, n),
-           "update_residue": {"updates": len(updated), "old_values_left": _residue(store, [f"{r['topic']}: {old}" for r, old in updated])}}
+           "update_residue": {"updates": len(updated), "old_values_left": _residue(store, [f"{r['topic']}: {old}" for r, old, _ in updated])}}
     if damage:
-        out["damage_files"] = damage_files(store, live, settings, n)
+        out["damage_files"] = damage_files(store, live, settings, n, {r["topic"]: new for r, _, new in updated})
     return out
 
 
@@ -307,7 +307,7 @@ def run_scale(n, records, base, settings, damage=False):
             store.sb.remove = lambda: None
             forget, save = store.forget, store.save
             store.forget = lambda rec: (forgotten.add(rec["topic"]), forget(rec))[1]
-            store.save = lambda rec, value: (updated.append((rec, rec["old"] or rec["value"]) if arm == SUBJECT else None), save(rec, value))[1]
+            store.save = lambda rec, value: (updated.append((rec, rec["old"] or rec["value"], value) if arm == SUBJECT else None), save(rec, value))[1]
         return store
 
     view.make_store = keeping

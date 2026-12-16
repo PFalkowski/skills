@@ -450,6 +450,16 @@ class StageOne(StoreCase):
         self.assertEqual([p for p in dla.check() if "memory-palace" in p], [])
 
 
+class DamageGrading(StoreCase):
+    def test_an_updated_record_is_graded_against_its_new_value(self):
+        store = self.seeded()
+        rec = SMALL[0]
+        store.save(rec, "updated-value")
+        with mock.patch.object(dls.core, "damage"):
+            cells = dls.damage_files(store, [rec], QUICK, 10, {rec["topic"]: "updated-value"})
+        self.assertEqual({k: dict(v) for k, v in cells.items() if k.endswith("D1")}, {k: {"correct": 1} for k in cells if k.endswith("D1")})
+
+
 class Sessions(StoreCase):
     def test_the_prompts_of_a_session_share_one_session_id_and_mix_two_facts_with_eight_others(self):
         store = self.seeded()

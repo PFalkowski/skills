@@ -188,6 +188,15 @@ test('round trip: find returns the lesson for its subject words in any order, a 
   }
 });
 
+test('add: a keyword with an edge hyphen is stored as its prompt form and is found by the prompt', () => {
+  const sb = sandbox();
+  const rows = [lesson('push hooks', 'r1'), lesson('commit hooks', 'r2'), lesson('commit push', 'never use --no-verify', { keywords: ['--no-verify'] })];
+  assert.equal(run(sb, ['add'], { input: jsonl(...rows) }).status, 0);
+  const done = run(sb, ['find', 'commit', 'push', '--no-verify']);
+  assert.equal(done.status, 0, done.stderr);
+  assert.ok(done.stdout.includes('never use --no-verify'), done.stdout);
+});
+
 test('show rule: a word shared by 5,000 lessons plus a rare entity returns the right lesson', () => {
   const sb = sandbox();
   storeOf(sb, Array.from({ length: 5000 }, (_, i) => lesson(`${entity(i)} service port`, `${entity(i)} service port: ${i}`)));

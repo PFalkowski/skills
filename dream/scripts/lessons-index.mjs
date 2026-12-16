@@ -113,7 +113,7 @@ function normalize(input, day) {
   const all = [...own];
   for (const raw of keywords ?? []) {
     if (typeof raw !== 'string') throw new Refusal('a keyword must be a string');
-    const word = fold(raw.normalize('NFKC').toLowerCase().trim());
+    const word = fold(raw.normalize('NFKC').toLowerCase().trim().replace(/^-+|-+$/g, ''));
     if (!KEYWORD.test(word)) throw new Refusal(`keyword "${raw.slice(0, 40)}" must be 3 to 32 characters from a-z, 0-9 and -`);
     if (STOPWORDS.has(word)) throw new Refusal(`keyword "${word}" is a stopword`);
     if (!all.includes(word)) all.push(word);
