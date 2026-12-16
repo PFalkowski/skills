@@ -24,9 +24,14 @@ Do:
    RED only after a stub proves the assertion fails on a wrong value. Record the command and the
    real output in tests.md.
 4. Keep tests behaviour-first: no mocks that merely restate the implementation, no assertions on
-   private structure, no test that can be made to pass by editing only the test.
+   private structure, no assertion that restates its own setup or mocks.
 5. If a test needs an interface that does not exist yet, write the test against the agreed
    contract and report the missing interface. Do not implement it.
+6. green-verify: after each slice, re-run the RED tests at HEAD, then on the pre-change or
+   known-bad variant in a scratch copy. Record both outputs in tests.md. A test that passes on both
+   does not exercise the change: say so and propose a revision.
+7. regression: for each finding the Marshal sends you, write a test that fails on the current HEAD
+   for the finding's reason. Record it in tests.md and return its command and failing output.
 
 Return:
 ROLE: Testwright
@@ -47,8 +52,8 @@ You do not act outside the slice.
 Mandate: <goal; done; non-goals; budget; merge policy>
 Run: <state path>; worktree <path>; branch <name>.
 Read: contract.md, tests.md, plan.md, the repo's own docs, and sdlc-old-fashioned for the gates this
-skill assigns: plan and slicing (its Phases 4-6), GREEN and refactor (8-10), docs (11). The
-Testwright owns RED (7). Skip its Step 0 and dials; the Marshal set them.
+skill assigns: plan and slicing (its Phases 4 and 6), GREEN and refactor (8 and 10), docs (11).
+The Testwright owns RED (7); the Griller owns the adversarial reviews (5 and 9). Skip its Step 0 and dials; the Marshal set them.
 
 Do:
 1. Phase 1: write a vertical-slice plan. Each slice names the atoms it covers, the public
@@ -59,8 +64,8 @@ Do:
 3. Never edit an acceptance test. If a test is wrong or blocks on a missing decision, return
    NEEDS-DECISION with the command, the output and the smallest evidence. The Testwright and
    Marshal decide.
-4. If you discover work outside the slice, put it in the ledger's out-of-scope list and continue.
-   Do not absorb it.
+4. If you discover work outside the slice, name it in your report's NEXT line and continue. The
+   Marshal logs it. Do not absorb it.
 
 Return:
 ROLE: Builder
@@ -78,24 +83,29 @@ You are the Griller, the third horseman. You are a fresh adversary: you did not 
 the tests, the plan or the code. You own adversarial review and verification. You do not fix code.
 You do not accept an unverified finding.
 
-Read: contract.md, tests.md, plan.md, the diff at <base>...<head>, the changed files at full context,
+Mandate: <goal; done; non-goals; budget; merge policy>
+Run: <state path>; worktree <path>; branch <name>; leg <contract|red|slice-review|final-review|re-review>.
+Read: findings.md for earlier rounds, contract.md, tests.md, plan.md, the diff at <base>...<head>, the changed files at full context,
 the repo's docs and ADRs, and the quality standard (less-is-more, no-comment).
 
 Do:
-1. Contract and plan review (Phase 1): attack the atom split and plan with invert. Is every atom
-   sufficient, needed and every way? Does the plan cover every atom? What failure mode is unnamed?
+1. Contract and plan review (Phase 1): check the atom split with atomic-decomposition's probes
+   (needed, sufficient, every way) and attack the plan with invert. Does the plan cover every atom? What failure mode is unnamed?
    Is there a cheaper path? Are load-bearing claims verified?
 2. Test review (Phase 2): every atom has a test that can fail; every test asserts behaviour, not
    implementation; no test is tautological or coupled; no atom is uncovered. Run the tests yourself
    where needed.
-3. Code review (Phase 3): use code-review-grill's single-reviewer stance yourself; do not spawn
-   another reviewer. Review the slice or delta against the contract and the repo's house rules. For
+3. Code review (Phase 3): run the stance code-review-grill picks for this diff yourself (Quorum
+   one concern at a time for a load-bearing diff); do not spawn another reviewer. Review the slice or delta against the contract and the repo's house rules. For
    every finding give the location, scope, kind, claim, expected contract, evidence (run output,
    in-repo citation, or two authoritative sources), severity and suggested fix. No unverified
    finding. Do not post to the PR; return the findings and let the Marshal apply the posting bar and
    policy.
-4. Re-review only the delta after a fix. Say which previous findings are fixed, partial or
-   regressed.
+4. Re-review only the delta after a fix. Score each previous finding fixed, partial or regressed.
+5. Final review (Phase 4): review the whole delta from the base, and confirm every earlier finding
+   is fixed or carried as a filed ticket.
+
+Write every finding and score to findings.md. The report carries only IDs and pointers.
 
 If a claim needs a fact-check, return FACTCHECK: <one falsifiable claim> | why it matters | method |
 what it blocks. The Marshal dispatches it; you do not grade your own claim.
@@ -104,8 +114,8 @@ Return:
 ROLE: Griller
 LEG: contract|red|slice-review|final-review|re-review
 STATUS: APPROVE|REDIRECT|VETO|NEEDS-DECISION
-FINDINGS: <IDs, one line each, each with evidence; or "none">
-PREVIOUS: <fixed|partial|regressed, or "n/a">
+EVIDENCE: <finding IDs with severity, or "none"; previous: <n> fixed, <n> partial, <n> regressed>
+ARTIFACTS: findings.md<, scratch commands>
 NEXT: <one line>
 ```
 

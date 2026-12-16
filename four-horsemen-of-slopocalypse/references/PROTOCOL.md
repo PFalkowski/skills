@@ -1,7 +1,7 @@
 # Protocol — ledger, contract, evidence, messages, caps
 
 The run's state lives outside the tree so it survives the worktree and never reaches the PR:
-`~/.agent-state/<repo-slug>/four-horsemen/<run-id>/`, written `<state>/`. `<run-id>` is
+`~/.agent-state/<repo-slug>/four-horsemen-of-slopocalypse/<run-id>/`, written `<state>/`. `<run-id>` is
 `<YYYY-MM-DD>-<feature>`. Record the path in the PR description, or in the tracker issue before the
 PR exists. A resumed run reuses the recorded path; never overwrite another run's folder.
 
@@ -20,8 +20,8 @@ PR exists. A resumed run reuses the recorded path; never overwrite another run's
 
 Operational state stays here. The durable deliverable is what a future reader needs without knowing a
 run happened: the PR's spec, plan and review notes, and the committed ADRs, runbooks and lessons
-entries. Follow the repo's [`agent-state.md`](../../docs/agent-state.md) if its `CLAUDE.md` names a
-different home for process records; link it from the PR instead.
+entries. Committed records follow [`agent-state.md`](../../docs/agent-state.md). A repo's `CLAUDE.md` may
+override the committed home for process records; link those from the PR.
 
 ## ledger.md
 
@@ -34,7 +34,7 @@ different home for process records; link it from the PR instead.
 - Non-goals:
 - Hard lines:
 - Budget: <tokens|$>; spent:
-- merge=<allow|ask>; approvals=<allow|ask>; tickets=<file|draft>
+- merge=<allow|ask>; approvals=<allow|ask>; post=<draft|post>; tickets=<file|draft>
 - Tiers: Testwright <tier>; Builder <tier>; Griller <tier>; fact-check <tier>
 - Loop caps: plan 2; test-contract 2; review 3; fact-check per claim 1
 
@@ -90,10 +90,6 @@ Built with atomic-decomposition. The root is an `all` parent: every atom must ho
 ## Failure modes
 - <mode> -> <what blocks it or which test covers it>
 
-## Slices
-| id | atoms | change | test command | independently shippable |
-|---|---|---|---|---|
-
 ## Open questions
 - <question> — owner: <Testwright|Builder|Griller|human>; default if unresolved: <...>
 ```
@@ -133,10 +129,15 @@ Rules:
 ```markdown
 # Findings — <feature>
 
-| id | location | scope | kind | claim | expected | evidence | severity | verdict | fix | re-review |
+| id | location | scope | kind | severity | finding | expected | verification | verdict | fix | re-review |
 |---|---|---|---|---|---|---|---|---|---|---|
-| F1 | path:line | diff/sibling/class | correctness/behaviour/security/data/quality | ... | ... | run/cite/source | blocker/major/minor/nit | APPROVE/REDIRECT/DEFER/VETO | sha | fixed/partial/regressed |
+| F1 | path:line | diff | behaviour | ⚠️ | ... | path:line | in-repo: <command> | APPROVE | <sha> | fixed |
 ```
+
+`scope`, `kind`, `severity` and `verification` take the values of `code-review-grill`'s
+[standard finding payload and severity legend](../../code-review-grill/REFERENCE.md). The Griller
+fills every column but `verdict` (the Marshal's APPROVE, REDIRECT, DEFER or VETO) and `fix` (the
+Builder's commit, entered by the Marshal); `re-review` is fixed, partial or regressed.
 
 Every finding carries its verification: a runnable snippet and real output, an exact in-repo
 `path:line` with the command that found it, or two authoritative links for a documentable claim. An
@@ -146,11 +147,12 @@ before a finding holds the PR or becomes a class ticket.
 
 ## Message and verdict shapes
 
-Worker report (≤12 lines):
+Worker report (≤12 lines), the same shape for every role:
 
 ```
 ROLE: <Testwright|Builder|Griller>
-LEG: <baseline|contract|red|plan|green|fix|review|docs|close>
+LEG: <Testwright: baseline|contract|red|green-verify|regression; Builder: plan|green|fix|docs|close;
+     Griller: contract|red|slice-review|final-review|re-review>
 STATUS: <DONE|BLOCKED|NEEDS-DECISION|APPROVE|REDIRECT|VETO>
 EVIDENCE: <commands + key output; file:line; commit sha>
 ARTIFACTS: <paths/commits>
@@ -215,7 +217,9 @@ the next brief.
 
 Follow [`sdlc-old-fashioned`](../../sdlc-old-fashioned/SKILL.md) Step 0.7. Default to a worktree and
 branch; override on request ("work in place" / "no worktree"). In a cloud session
-(`CLAUDE_CODE_REMOTE=true`) stay on the given branch and run one slice per session. The state folder
-is outside the tree, so it survives worktree cleanup. Attended: propose removing the worktree once the
+(`CLAUDE_CODE_REMOTE=true`) stay on the given branch and run one slice per session. The state root dies
+with the container, so at every gate also mirror the ledger's `Current` block and slice table into
+the PR description, or into the tracker issue before the PR exists; a resumed cloud session rebuilds
+`<state>/` from that mirror. Elsewhere the state folder is outside the tree, so it survives worktree cleanup. Attended: propose removing the worktree once the
 PR is pushed; autonomous: [`wrap-up`](../../wrap-up/SKILL.md) removes a clean worktree after its
 branch merges.
