@@ -7,7 +7,7 @@ Files: `fixture.sh` (builds the workspace), `cases.jsonl` (60 cases, the first 1
 ## Build the fixture and the index
 
 ```bash
-BENCH=/tmp/claude-1000/s/700249411513/scratchpad/bench-550
+BENCH=benchmarks/workspace-map-index
 ROOT=$(mktemp -d)
 bash "$BENCH/fixture.sh" "$ROOT"
 python3 -I <skill-dir>/workspace-map/scripts/build.py --root "$ROOT" --out "$ROOT-out" --write-root
