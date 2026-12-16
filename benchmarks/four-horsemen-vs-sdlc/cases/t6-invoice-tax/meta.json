@@ -1,0 +1,1 @@
+{"id": "t6-invoice-tax", "split": "test", "family": "money", "why_load_bearing": "Invoice totals mix per-line rounding, discounts, per-currency minor units and strict input validation; a plausible implementation rounds at the wrong step or lets floats and bad quantities through."}

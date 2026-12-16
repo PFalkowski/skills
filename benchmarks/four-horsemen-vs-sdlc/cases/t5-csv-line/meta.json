@@ -1,0 +1,1 @@
+{"id": "t5-csv-line", "split": "test", "family": "parsing", "why_load_bearing": "Quote handling, empty-field edge cases, three distinct parse errors and a format/parse round trip must all agree; a split-based or regex fix misses several."}
