@@ -30,3 +30,7 @@ python3 benchmark-skill/scripts/efficient.py analyze benchmarks/workspace-map-in
 ```
 
 `run.py` runs each subject as `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude -p "<question>" --model sonnet --output-format json --append-system-prompt-file <arm index> --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --allowedTools Read,Grep,Glob`, with at most two running at once. Tokens are input plus cache-creation plus cache-read tokens of the whole run.
+
+## Revision B2 (declared before its run)
+
+The first run of arm B gave INCONCLUSIVE (see Results). Arm B cost an extra turn on component questions, which the compact index cannot answer by itself. The one allowed revision, B2, adds a short component hint to each repo line: the last path segment of up to three main components (not tests, docs or unknown), such as `(Drift.Api, web)`, none for a repo that is one component at its root. Arm B2 is run on the same 50 frozen scored cases, one run each, against the arm A and control runs of the first run (arm A's text and the cases are unchanged, so those scores stand). The cases, keys and grader are untouched.

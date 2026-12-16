@@ -401,7 +401,10 @@ def index_text(repos, systems, out):
                                  ("duplicate of " + ", ".join(twins), twins)) if on]
         purpose = "" if seen.intersection(twins) else short(r["purpose"])
         seen.add(r["path"])
-        lines.append(f"- {r['path']}" + (f": {purpose}" if purpose else "") + "".join(f" [{f}]" for f in flags))
+        names = [os.path.basename(c["path"]) for c in r["components"]
+                 if c["path"] != "." and c["role"] not in ("unknown", "tests", "docs")][:3]
+        hint = f" ({', '.join(names)})" if names else ""
+        lines.append(f"- {r['path']}" + (f": {purpose}" if purpose else "") + hint + "".join(f" [{f}]" for f in flags))
     return "\n".join(lines) + "\n"
 
 

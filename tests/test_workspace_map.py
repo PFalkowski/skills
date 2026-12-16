@@ -184,13 +184,23 @@ class WorkspaceMapTest(unittest.TestCase):
     def index_lines(self):
         return (self.out / "INDEX.md").read_text().splitlines()
 
-    def test_index_has_no_component_lines(self):
+    def test_index_has_short_component_hints_on_the_repo_line(self):
         make_repo(self.root / "shop", "https://github.com/acme/shop", {
-            "README.md": "# Shop\n\nShop sells widgets.\n", "web/package.json": json.dumps({"dependencies": {"react": "18"}})})
+            "README.md": "# Shop\n\nShop sells widgets.\n",
+            "web/package.json": json.dumps({"dependencies": {"react": "18"}}),
+            "src/Api/Api.csproj": '<Project Sdk="Microsoft.NET.Sdk.Web"></Project>', "src/Api/Program.cs": "x",
+            "a/A.csproj": "<Project/>", "b/B.csproj": "<Project/>"})
         self.build()
-        self.assertIn("- shop: Shop sells widgets.", self.index_lines())
+        shop = next(l for l in self.index_lines() if l.startswith("- shop"))
+        self.assertEqual(shop, "- shop: Shop sells widgets. (a, b, Api)")
         self.assertFalse([l for l in self.index_lines() if l.startswith("  ")])
         self.assertIn("web | component | frontend javascript", self.map_md())
+
+    def test_index_has_no_hint_for_a_repo_that_is_one_component(self):
+        make_repo(self.root / "tool", "https://github.com/acme/tool", {
+            "README.md": "# T\n\nTool.\n", "pyproject.toml": '[project]\nname = "tool"\n'})
+        self.build()
+        self.assertIn("- tool: Tool.", self.index_lines())
 
     def test_index_cuts_long_purpose_at_a_word(self):
         long = "Alpha beta gamma delta " * 12
