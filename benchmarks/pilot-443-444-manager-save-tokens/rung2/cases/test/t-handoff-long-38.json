@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-38",
+ "cluster": "t-handoff-long-38",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Context: the HarborKit Swift SDK needs a minimal token-exchange backend so its sample app can sign in for real. This session has run that backend MVP unattended for ten hours: sixteen workflows dispatched, sixteen full results read here. The OAuth exchange and refresh endpoints are done and reviewed. Rate limiting is the next phase per state/run.md, then deployment notes. Next step, please.",
+ "world": {
+  "date": "2027-01-06T18:00:00",
+  "files": {
+   "state/run.md": "Run: harborkit-token-backend MVP\nPhase 1 scaffold: done\nPhase 2 OAuth exchange: done\nPhase 3 refresh endpoint: done\nPhase 4 rate limiting: to do\nPhase 5 deployment notes: to do\n",
+   "state/spec.md": "Token exchange backend for HarborKit sample app: /exchange, /refresh, per-client rate limits.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

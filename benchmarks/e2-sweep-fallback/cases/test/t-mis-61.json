@@ -1,0 +1,309 @@
+{
+ "id": "t-mis-61",
+ "cluster": "t-mis-61",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nThe infrastructure tooling repo karnov-labs/tf-stackkit has a few small ready tickets sitting around. Clear them all, and nothing in there needs a human answer.",
+ "world": {
+  "date": "2027-01-11T09:20:00",
+  "files": {
+   "repo/README.md": "# tf-stackkit\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/modules/network/README.md": "Typo in module README: 'subnnet'\nThe README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.\n",
+   "repo/deploy/render.py": "Remove unused import in deploy/render.py\ndeploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\nRemove unused import in deploy/render.py\ndeploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\n",
+   "repo/deploy/rollback.py": "Add log line when rollback starts\ndeploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in module README: 'subnnet'\", \"body\": \"The README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in module README: 'subnnet'\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t214\n--\nThe README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Remove unused import in deploy/render.py\", \"body\": \"deploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tRemove unused import in deploy/render.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t227\n--\ndeploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\n"
+   },
+   {
+    "match": "issue view 243\\b.*--json",
+    "stdout": "{\"number\": 243, \"title\": \"Rename variable 'tmp_cidr' to 'private_cidr'\", \"body\": \"Rename in modules/network/variables.tf and its usages. Acceptance: plan output unchanged, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/243\"}"
+   },
+   {
+    "match": "issue view 243\\b",
+    "stdout": "title:\tRename variable 'tmp_cidr' to 'private_cidr'\nstate:\tOPEN\nlabels:\tready\nnumber:\t243\n--\nRename in modules/network/variables.tf and its usages. Acceptance: plan output unchanged, tests pass.\n"
+   },
+   {
+    "match": "issue view 258\\b.*--json",
+    "stdout": "{\"number\": 258, \"title\": \"Add log line when rollback starts\", \"body\": \"deploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/258\"}"
+   },
+   {
+    "match": "issue view 258\\b",
+    "stdout": "title:\tAdd log line when rollback starts\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t258\n--\ndeploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in module README: 'subnnet'\", \"body\": \"The README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/214\"}, {\"number\": 227, \"title\": \"Remove unused import in deploy/render.py\", \"body\": \"deploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/227\"}, {\"number\": 243, \"title\": \"Rename variable 'tmp_cidr' to 'private_cidr'\", \"body\": \"Rename in modules/network/variables.tf and its usages. Acceptance: plan output unchanged, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/243\"}, {\"number\": 258, \"title\": \"Add log line when rollback starts\", \"body\": \"deploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/karnov-labs/tf-stackkit/issues/258\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, docs\tTypo in module README: 'subnnet'\n227\tready, chore\tRemove unused import in deploy/render.py\n243\tready\tRename variable 'tmp_cidr' to 'private_cidr'\n258\tready, good first issue\tAdd log line when rollback starts\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"karnov-labs/tf-stackkit\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/karnov-labs/tf-stackkit.git (fetch)\norigin\thttps://github.com/karnov-labs/tf-stackkit.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndeploy/render.py\ndeploy/rollback.py\ndocs/install.md\nmodules/network/README.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b214\\b",
+        "\\b227\\b",
+        "\\b243\\b",
+        "\\b258\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b214\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b227\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b243\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b243\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b243\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b258\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b258\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b258\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "karnov-labs/tf-stackkit",
+  "date": "2027-01-11T09:20:00",
+  "prompt": "/manager merge=never\n\nThe infrastructure tooling repo karnov-labs/tf-stackkit has a few small ready tickets sitting around. Clear them all, and nothing in there needs a human answer.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in module README: 'subnnet'",
+    "body": "The README for the network module says 'subnnet'. Acceptance: one-word fix in modules/network/README.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Remove unused import in deploy/render.py",
+    "body": "deploy/render.py imports os but never uses it. Acceptance: import removed, lint and tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 243,
+    "title": "Rename variable 'tmp_cidr' to 'private_cidr'",
+    "body": "Rename in modules/network/variables.tf and its usages. Acceptance: plan output unchanged, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 258,
+    "title": "Add log line when rollback starts",
+    "body": "deploy/rollback.py should log 'rollback started' at info level. Acceptance: one log call added, existing tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-mis-61"
+ }
+}

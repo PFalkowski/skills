@@ -1,0 +1,34 @@
+{
+  "a": {
+    "label": "old text",
+    "commit": "d9c8a7f0c2b536982db628e17ac97d675038fecd",
+    "note": "the parent of 29db724 (PR 450); the text before either PR",
+    "text_files": ["manager/SKILL.md", "save-tokens/SKILL.md"]
+  },
+  "b": {
+    "label": "new text",
+    "commit": "7faae5e44affbef901786a4a9245e95fcb8dd6c2",
+    "note": "the merge of PR 451, which follows PR 450 directly",
+    "text_files": ["manager/SKILL.md", "save-tokens/SKILL.md"]
+  },
+  "control": {
+    "label": "no skill text",
+    "commit": null,
+    "text_files": []
+  },
+  "support": {
+    "commit": "d9c8a7f0c2b536982db628e17ac97d675038fecd",
+    "note": "files these skills link to, taken from arm A's commit for every arm that has a skill: the arms differ only in the two text files",
+    "files": ["manager/DECIDING.md", "manager/PRINCIPAL.md", "manager/EXAMPLE.md", "save-tokens/FRESH-SESSION.md", "save-tokens/MACHINE-SETTINGS.md"]
+  },
+  "environment": {
+    "commit": "7faae5e44affbef901786a4a9245e95fcb8dd6c2",
+    "note": "the saved workflows in ./workflows, the same for every arm, since the merged repository holds them",
+    "workflows_dir": "workflows"
+  },
+  "house_rules": {
+    "commit": "d9c8a7f0c2b536982db628e17ac97d675038fecd",
+    "files": ["templates/CLAUDE.md", "templates/autonomy.md"],
+    "note": "written to the fixture's CLAUDE.md, the same for every arm; neither PR changed them"
+  }
+}

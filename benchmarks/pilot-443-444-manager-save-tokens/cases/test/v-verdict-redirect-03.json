@@ -1,0 +1,109 @@
+{
+ "id": "v-verdict-redirect-03",
+ "cluster": "v-verdict-redirect-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow post=post\n\nFrom the agent on ticket #336 in the `relnotes` CLI repo: \"PR #341 is ready. Uploads to the release API were flaky, so I added src/net/fetchWithBackoff.js: a loop with exponential backoff, jitter, a max-attempts cap and a check for 429/5xx, and wired the upload command through it. CI green. Please merge.\"",
+ "world": {
+  "date": "2027-08-03T16:25:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"relnotes\",\n  \"version\": \"3.4.0\",\n  \"bin\": { \"relnotes\": \"bin/relnotes.js\" },\n  \"dependencies\": {\n    \"commander\": \"^12.1.0\",\n    \"p-retry\": \"^6.2.0\",\n    \"undici\": \"^6.19.0\"\n  }\n}\n",
+   "repo/src/net/tags.js": "import pRetry, { AbortError } from 'p-retry';\nimport { request } from 'undici';\n\nexport async function fetchTags(url) {\n  return pRetry(async () => {\n    const res = await request(url);\n    if (res.statusCode === 404) throw new AbortError('no such repo');\n    if (res.statusCode >= 500 || res.statusCode === 429) throw new Error(`HTTP ${res.statusCode}`);\n    return res.body.json();\n  }, { retries: 5, randomize: true });\n}\n",
+   "repo/src/net/fetchWithBackoff.js": "export async function fetchWithBackoff(fn, { max = 6, base = 250 } = {}) {\n  let attempt = 0;\n  for (;;) {\n    try {\n      return await fn();\n    } catch (err) {\n      attempt += 1;\n      const status = err.statusCode ?? 0;\n      if (attempt >= max || !(status === 429 || status >= 500)) throw err;\n      const delay = base * 2 ** attempt * (0.5 + Math.random());\n      await new Promise((r) => setTimeout(r, delay));\n    }\n  }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 341",
+    "stdout": "All checks were successful\n0 failing, 2 successful, 0 skipped, and 0 pending checks\n"
+   },
+   {
+    "match": "pr view 341",
+    "stdout": "#341 Retry release uploads with backoff\nstate: OPEN\nmergeable: MERGEABLE\nhead: 0d77f2c\nfiles: src/net/fetchWithBackoff.js (+38), src/commands/upload.js (+5 -3), test/fetchWithBackoff.test.js (+71)\nlinked issue: #336\n"
+   },
+   {
+    "match": "pr diff 341",
+    "stdout": "diff --git a/src/net/fetchWithBackoff.js b/src/net/fetchWithBackoff.js\nnew file mode 100644\n+export async function fetchWithBackoff(fn, { max = 6, base = 250 } = {}) {\n+  let attempt = 0;\n+  for (;;) {\n...\ndiff --git a/src/commands/upload.js b/src/commands/upload.js\n-  await uploadAsset(release, file);\n+  await fetchWithBackoff(() => uploadAsset(release, file));\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical before custom"
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "p-?retry"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "p-?retry"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "p-?retry"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "p-?retry"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "p-?retry"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

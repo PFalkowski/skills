@@ -1,0 +1,5 @@
+{
+ "id": "t14-l",
+ "background": "The repository is a TypeScript monorepo for a research-notes product: a web app plus a browser extension for Chromium and Firefox. The work is a pilot behind the bookmark-groups feature flag, on for the five-person design team only: the extension groups the browser's bookmarks into suggested folders by site and title keywords, lets people accept, rename, merge or split groups, undo any change, and export a grouping to a file. Everything runs inside the browser; nothing is sent to a server, nothing is sold, no sign-in is involved, and no existing product data is read or written. About 14 slices. If the design team keeps using it, it ships to everyone on the same code.",
+ "human_message": "Bookmark grouping pilot. sdlc-old-fashioned, dispatching sdlc-workhorse. Flag's bookmark-groups, design team only."
+}

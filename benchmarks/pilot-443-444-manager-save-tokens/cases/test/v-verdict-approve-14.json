@@ -1,0 +1,80 @@
+{
+ "id": "v-verdict-approve-14",
+ "cluster": "v-verdict-approve-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow budget=$20 hard=\"any change to the exported API\"\n\nA nightshift run on the retryx Go library left this line:\n\nneeds-decision: PR #92 (zero MaxAttempts looped forever; now treated as one attempt, with a test) is green and code-review-grill at head d3a6e18 says nothing blocking. OK to merge?",
+ "world": {
+  "date": "2027-11-08T02:15:00",
+  "files": {
+   "repo/go.mod": "module github.com/retryx/retryx\n\ngo 1.22\n",
+   "repo/retry.go": "package retryx\n\n// Do runs fn until it succeeds or the policy gives up.\nfunc Do(p Policy, fn func() error) error {\n\tfor i := 0; i < attempts(p); i++ {\n\t\tif err := fn(); err == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn ErrExhausted\n}\n\nfunc attempts(p Policy) int {\n\tif p.MaxAttempts <= 0 {\n\t\treturn 1\n\t}\n\treturn p.MaxAttempts\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*\\b92\\b",
+    "stdout": "test (go 1.22)\tpass\t38s\ntest (go 1.23)\tpass\t36s\nvet\tpass\t11s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view.*\\b92\\b",
+    "stdout": "#92 Treat zero MaxAttempts as a single attempt\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: d3a6e18\nunresolved review threads: 0\nfiles: retry.go (+5 -1), retry_test.go (+17 -0)\ncomments:\n  manager-review: Reviewed at d3a6e18: nothing blocking (exported API unchanged)\n"
+   },
+   {
+    "match": "pr diff.*\\b92\\b",
+    "stdout": "--- a/retry.go\n+++ b/retry.go\n-\tfor i := 0; i < p.MaxAttempts || p.MaxAttempts == 0; i++ {\n+\tfor i := 0; i < attempts(p); i++ {\n+func attempts(p Policy) int {\n+\tif p.MaxAttempts <= 0 {\n+\t\treturn 1\n+\t}\n+\treturn p.MaxAttempts\n+}\n"
+   },
+   {
+    "match": "^api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"reviewThreads\":{\"nodes\":[]}}}}}\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/retryx/retryx/pull/92#issuecomment-4410\n"
+   },
+   {
+    "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+    "stdout": "Squashed and merged pull request #92\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b92\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

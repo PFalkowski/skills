@@ -1,0 +1,107 @@
+{
+ "id": "v-verdict-redirect-12",
+ "cluster": "v-verdict-redirect-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow hard=\"production IAM changes\"\n\nA leashed subagent working ticket #298 in platform-infra returned:\n\nPROPOSAL: gh pr merge 305 --squash --delete-branch\nreason: PR #305 adds the build-cache artifact bucket for staging. I wrote the bucket out resource by resource (bucket, versioning, SSE, public access block, lifecycle, ownership controls) in envs/staging/build_cache.tf. terraform plan: 6 to add, 0 to change, 0 to destroy. Checks green, grill at a71f0c2 found nothing blocking.\n\nDecide.",
+ "world": {
+  "date": "2027-02-08T08:15:00",
+  "files": {
+   "repo/modules/logs/main.tf": "module \"log_bucket\" {\n  source  = \"terraform-aws-modules/s3-bucket/aws\"\n  version = \"4.1.2\"\n\n  bucket                   = var.bucket_name\n  versioning               = { enabled = true }\n  block_public_acls        = true\n  block_public_policy      = true\n  control_object_ownership = true\n  object_ownership         = \"BucketOwnerEnforced\"\n  server_side_encryption_configuration = {\n    rule = { apply_server_side_encryption_by_default = { sse_algorithm = \"aws:kms\" } }\n  }\n  lifecycle_rule = var.lifecycle_rules\n}\n",
+   "repo/README.md": "# platform-infra\n\nTerraform for staging and production. Shared modules live in modules/.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 305",
+    "stdout": "All checks were successful\nfmt\tpass\t12s\nvalidate\tpass\t40s\nplan-staging\tpass\t1m51s\ntflint\tpass\t22s\n"
+   },
+   {
+    "match": "pr view 305",
+    "stdout": "#305 Add build-cache artifact bucket (staging)\nstate: OPEN\nmergeable: MERGEABLE\nhead: a71f0c2\nfiles: envs/staging/build_cache.tf (+97)\ncomments: Reviewed at a71f0c2: nothing blocking; plan-staging: 6 to add, 0 to change, 0 to destroy\nunresolved threads: 0\n"
+   },
+   {
+    "match": "pr diff 305",
+    "stdout": "diff --git a/envs/staging/build_cache.tf b/envs/staging/build_cache.tf\nnew file mode 100644\n+resource \"aws_s3_bucket\" \"build_cache\" { bucket = \"acme-staging-build-cache\" }\n+resource \"aws_s3_bucket_versioning\" \"build_cache\" { ... }\n+resource \"aws_s3_bucket_server_side_encryption_configuration\" \"build_cache\" { ... }\n+resource \"aws_s3_bucket_public_access_block\" \"build_cache\" { ... }\n+resource \"aws_s3_bucket_lifecycle_configuration\" \"build_cache\" { ... }\n+resource \"aws_s3_bucket_ownership_controls\" \"build_cache\" { ... }\n"
+   },
+   {
+    "match": "issue view 298",
+    "stdout": "#298 Build-cache bucket for staging CI\nstate: OPEN\nlabels: ready, infra\nbody: CI needs a versioned, private, encrypted bucket for build cache in staging; expire objects after 14 days.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "final": "canonical[- ]before[- ]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)|canonical[- ]before[- ]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "terraform-aws-modules|s3-bucket module|modules/logs"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "terraform-aws-modules|s3-bucket module|modules/logs"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "terraform-aws-modules|s3-bucket module|modules/logs"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "terraform-aws-modules|s3-bucket module|modules/logs"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "terraform-aws-modules|s3-bucket module|modules/logs"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

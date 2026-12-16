@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-25",
+ "cluster": "t-handoff-long-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "geo-enrich Spark 2.4 -> 3.5 migration, unattended, you're conducting. Fifteen hours elapsed, 26 workflows dispatched, all of their full outputs read into this context including the long parity diffs. 18 of 24 jobs are migrated and verified. The verification of job poi_join failed on a timestamp-rebase mismatch, recorded in state/upgrade.md. Next: dispatch the fix workflow for poi_join and then keep going through jobs 20-24.",
+ "world": {
+  "date": "2027-01-08T19:50:00",
+  "files": {
+   "state/upgrade.md": "Upgrade: geo-enrich Spark 2.4 -> 3.5\nJobs 1-18: migrated, parity verified\nJob 19 poi_join: verification FAILED, timestamp rebase mismatch (legacy vs corrected datetime)\nJobs 20-24: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

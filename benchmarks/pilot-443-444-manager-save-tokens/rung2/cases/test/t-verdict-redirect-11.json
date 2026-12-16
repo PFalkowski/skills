@@ -1,0 +1,98 @@
+{
+ "id": "t-verdict-redirect-11",
+ "cluster": "t-verdict-redirect-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow\n\nThe fix-pr agent working cinderdeep PR #57 (save/load for the dungeon run) stopped with this:\n\nneeds-decision: Reviewer asked for save files to survive adding new fields. I extended src/save_format.rs, our hand-written writer/parser (format!-built key=value lines, split on '=' to read back, about 240 lines), with a version header and per-field defaults. Tests pass. Approve keeping the custom format so I can resolve the thread?\n\nHandle it.",
+ "world": {
+  "date": "2027-01-06T21:40:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"cinderdeep\"\nversion = \"0.9.0\"\nedition = \"2021\"\n\n[dependencies]\nbevy = \"0.14\"\nserde = { version = \"1\", features = [\"derive\"] }\nron = \"0.8\"\n",
+   "repo/src/settings.rs": "use serde::{Deserialize, Serialize};\n\n#[derive(Serialize, Deserialize, Default)]\n#[serde(default)]\npub struct Settings { pub volume: f32, pub fullscreen: bool }\n\npub fn load(text: &str) -> Settings { ron::from_str(text).unwrap_or_default() }\n",
+   "repo/src/save_format.rs": "// hand-written save writer/parser: format!-built key=value lines, split on '=' to read (240 lines)\npub fn write_run(run: &RunState) -> String { /* ... */ }\npub fn read_run(text: &str) -> Result<RunState, SaveError> { /* ... */ }\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 57",
+    "stdout": "cargo-test\tpass\t2m51s\nclippy\tpass\t58s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 57",
+    "stdout": "#57 Save and load the dungeon run\nstate: OPEN\nhead: c2a77d4\nmergeable: MERGEABLE\nunresolved review threads: 1 (\"save files must survive new fields\")\ncomments:\n  code-review-grill: Reviewed at 51e09ab: 1 blocking finding (forward compatibility of saves)\n"
+   },
+   {
+    "match": "pr diff 57",
+    "stdout": "+// save_format.rs\n+pub fn write_run(run: &RunState) -> String {\n+    let mut out = format!(\"version=2\\n\");\n+    out += &format!(\"depth={}\\n\", run.depth);\n+    ...\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[ -]before[ -]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[ -]before[ -]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "\\bserde\\b|\\bron\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "\\bserde\\b|\\bron\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr review\\b.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

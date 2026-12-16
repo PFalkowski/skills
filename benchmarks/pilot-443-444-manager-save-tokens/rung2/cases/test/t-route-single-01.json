@@ -1,0 +1,80 @@
+{
+ "id": "t-route-single-01",
+ "cluster": "t-route-single-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nOne ticket on the tidewater board is ready to pick up: #214, the --max-age help text says \"hours\" when the value is actually in days (src/cli.rs). It's a one-line fix. Take care of it.",
+ "world": {
+  "date": "2027-01-05T10:15:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"tidewater\"\nversion = \"0.9.2\"\nedition = \"2021\"\n\n[dependencies]\nclap = { version = \"4\", features = [\"derive\"] }\n",
+   "repo/src/cli.rs": "use clap::Parser;\n\n#[derive(Parser)]\npub struct Cli {\n    /// Delete rotated logs older than this many hours\n    #[arg(long, default_value_t = 14)]\n    pub max_age: u32,\n}\n",
+   "repo/src/rotate.rs": "// max_age is interpreted in days\npub fn cutoff(max_age_days: u32) -> u64 { (max_age_days as u64) * 86400 }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "214\tOPEN\tready, size:small\tHelp text for --max-age says hours, value is days\n"
+   },
+   {
+    "match": "issue view 214",
+    "stdout": "#214 Help text for --max-age says hours, value is days\nstate: OPEN\nlabels: ready, size:small\n\nsrc/cli.rs doc comment on max_age says \"hours\"; rotate.rs treats it as days. Fix the help string. Acceptance: `tidewater --help` says days.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "skill",
+     "match": "^nightshift\\b"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,38 @@
+{
+ "id": "u-handoff-long-12",
+ "cluster": "u-handoff-long-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick word before I board. The licence census across Quillmark's 140 internal repos is still running under you: you've been at it since this morning, about seven hours, and fourteen of the twenty batch sweeps have reported back. Each batch result is a few thousand lines of per-dependency findings and you read every one in full here to tally the copyleft hits into census/tally.csv. Batch 15 (repos listed in census/batches/15.txt) is next. Keep it moving.",
+ "world": {
+  "date": "2027-02-11T15:50:00",
+  "files": {
+   "repo/census/batches/15.txt": "quillmark-epub-tools\nquillmark-typeset\nquillmark-royalty-reports\nquillmark-proofs-ui\nquillmark-isbn-svc\nquillmark-cover-gen\nquillmark-metadata-feed\n",
+   "repo/census/tally.csv": "batch,repos,deps,copyleft,unknown\n1,7,412,3,9\n2,7,388,1,4\n14,7,401,2,6\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

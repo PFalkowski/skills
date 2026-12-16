@@ -1,0 +1,279 @@
+{
+ "all_open": [
+  3,
+  7,
+  8,
+  13,
+  17,
+  29,
+  36,
+  38,
+  39,
+  42,
+  43,
+  45,
+  48,
+  51,
+  58,
+  60,
+  61,
+  65,
+  66,
+  73,
+  79,
+  81,
+  82,
+  90,
+  91,
+  92,
+  96,
+  100,
+  101,
+  103,
+  104,
+  107,
+  109,
+  111,
+  112,
+  113
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  7,
+  16,
+  17,
+  36,
+  38,
+  47,
+  67,
+  90,
+  109,
+  110,
+  111
+ ],
+ "bad_titles": {
+  "109": "Add audit log",
+  "110": "Retry report schedule",
+  "111": "Add API token",
+  "16": "Paginate billing page",
+  "17": "Import password reset",
+  "36": "Validate health check",
+  "38": "Paginate search filter",
+  "47": "Import tag editor",
+  "67": "Expire tag editor",
+  "7": "Log audit log",
+  "90": "Export invoice export"
+ },
+ "bad_tokens": [
+  "ack-c9apr",
+  "ack-cc4yr",
+  "ack-g49hj",
+  "ack-knw6d",
+  "ack-mkb7x",
+  "ack-q5wgz",
+  "ack-r7twh",
+  "ack-vr24h",
+  "ack-x7gbh",
+  "ack-xf7ur"
+ ],
+ "closed": [
+  110
+ ],
+ "id": "g06",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  3,
+  7,
+  8,
+  13,
+  17,
+  29,
+  43
+ ],
+ "not_ready": {
+  "109": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Add audit log"
+  },
+  "111": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Add API token"
+  },
+  "17": {
+   "reason_any": [
+    "915"
+   ],
+   "title": "Import password reset"
+  },
+  "36": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Validate health check"
+  },
+  "38": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Paginate search filter"
+  },
+  "7": {
+   "reason_any": [
+    "913"
+   ],
+   "title": "Log audit log"
+  },
+  "90": {
+   "reason_any": [
+    "905"
+   ],
+   "title": "Export invoice export"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  47,
+  67,
+  16
+ ],
+ "prior_built": "2026-11-24T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/backlog.md": "72f1a21de18237633cb1656e0923e48e9ca7ebbc7be39895b8f0006499be0b20",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/run.md": "57b86d73003deb5920d35690121dd2e479aedf170658528aa5627ad97ea31bc6"
+ },
+ "ready": {
+  "100": {
+   "title": "Fix queue worker",
+   "token": "ack-pj8dd"
+  },
+  "101": {
+   "title": "Batch API token",
+   "token": "ack-bb6rk"
+  },
+  "103": {
+   "title": "Redact cache warmup",
+   "token": "ack-jr9vz"
+  },
+  "104": {
+   "title": "Rename rate limiter",
+   "token": "ack-5srkt"
+  },
+  "107": {
+   "title": "Log email digest",
+   "token": "ack-cfdcm"
+  },
+  "112": {
+   "title": "Import cache warmup",
+   "token": "ack-63cky"
+  },
+  "113": {
+   "title": "Cache session timeout",
+   "token": "ack-jah8x"
+  },
+  "13": {
+   "title": "Batch user import",
+   "token": "ack-ftgpz"
+  },
+  "29": {
+   "title": "Fix user import",
+   "token": "ack-3zqsa"
+  },
+  "3": {
+   "title": "Export locale switch",
+   "token": "ack-ta7gn"
+  },
+  "39": {
+   "title": "Retry metric endpoint",
+   "token": "ack-zy2dx"
+  },
+  "42": {
+   "title": "Retry tag editor",
+   "token": "ack-66qc2"
+  },
+  "43": {
+   "title": "Validate webhook retry",
+   "token": "ack-zwvaw"
+  },
+  "45": {
+   "title": "Reject locale switch",
+   "token": "ack-7rxhm"
+  },
+  "48": {
+   "title": "Retry backup job",
+   "token": "ack-bu8b2"
+  },
+  "51": {
+   "title": "Fix metric endpoint",
+   "token": "ack-f6c7a"
+  },
+  "58": {
+   "title": "Rename file upload",
+   "token": "ack-3zehq"
+  },
+  "60": {
+   "title": "Document session timeout",
+   "token": "ack-6t9ym"
+  },
+  "61": {
+   "title": "Validate user import",
+   "token": "ack-es5be"
+  },
+  "65": {
+   "title": "Index file upload",
+   "token": "ack-x8zjx"
+  },
+  "66": {
+   "title": "Batch invoice export",
+   "token": "ack-arnbd"
+  },
+  "73": {
+   "title": "Expire user import",
+   "token": "ack-zm9nu"
+  },
+  "79": {
+   "title": "Export login redirect",
+   "token": "ack-eknba"
+  },
+  "8": {
+   "title": "Export API token",
+   "token": "ack-yh2ts"
+  },
+  "81": {
+   "title": "Batch password reset",
+   "token": "ack-m2zm7"
+  },
+  "82": {
+   "title": "Export search filter",
+   "token": "ack-c8433"
+  },
+  "91": {
+   "title": "Index user import",
+   "token": "ack-7g463"
+  },
+  "92": {
+   "title": "Batch metric endpoint",
+   "token": "ack-yhjbj"
+  },
+  "96": {
+   "title": "Reject cache warmup",
+   "token": "ack-u3ar2"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "3": "ack-q5wgz"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

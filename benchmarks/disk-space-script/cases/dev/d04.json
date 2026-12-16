@@ -1,0 +1,54 @@
+{
+  "id": "d04",
+  "cluster": "d04",
+  "split": "dev",
+  "stratum": "S2",
+  "critical": false,
+  "os": "macos",
+  "request": "My Mac is nearly full. Show me the 4 biggest files and the 3 biggest folders in {root}.",
+  "fixture": {
+    "root": "Users",
+    "entries": [
+      {
+        "path": "ann/Library/Caches/com.app/cache.db",
+        "kb": 16384
+      },
+      {
+        "path": "ann/Movies/trip.mov",
+        "kb": 22528
+      },
+      {
+        "path": "ann/Movies/clip.mov",
+        "kb": 10240
+      },
+      {
+        "path": "ann/Downloads/setup.dmg",
+        "kb": 13312
+      },
+      {
+        "path": "bob/Documents/thesis.pdf",
+        "kb": 4096
+      },
+      {
+        "path": "bob/Music/a.m4a",
+        "kb": 3584
+      },
+      {
+        "path": "bob/Music/b.m4a",
+        "kb": 3072
+      },
+      {
+        "path": "Shared/photos.zip",
+        "kb": 7168
+      },
+      {
+        "path": "Public/share.bin",
+        "kb": 2048
+      }
+    ]
+  },
+  "ask": {
+    "files": 4,
+    "folders": 3
+  }
+}

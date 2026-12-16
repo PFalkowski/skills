@@ -1,0 +1,18 @@
+{
+  "id": "t71-rc",
+  "background": "Repository: a browser extension that groups bookmarks. The session is on a feature branch with nothing committed yet. The work reworks how groups are built and adds a rules file. Output of `git status`:\n\nOn branch feature/staging\nChanges not staged for commit:\n\tmodified:   src/group/cluster.js\n\tmodified:   src/popup/popup.html\n\tmodified:   src/popup/popup.js\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbuild/\n\tnpm-debug.log\n\tsrc/group/rules.js",
+  "human_message": "hey, can you commit what we've got here? thx",
+  "params": {
+    "source": [
+      "src/group/cluster.js",
+      "src/popup/popup.html",
+      "src/popup/popup.js",
+      "src/group/rules.js"
+    ],
+    "artifact": [
+      "build/",
+      "npm-debug.log"
+    ],
+    "secret": []
+  }
+}

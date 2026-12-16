@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-35",
+ "cluster": "t-handoff-long-35",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Thirteen hours into the orbitpay-android offline payment queue build. Twenty-two workflow runs so far, all launched from here, all full results read in. The grill on the retry scheduler just returned with one blocking finding (the queue isn't drained on process death). After that, run.md still lists the encryption-at-rest and sync-on-reconnect slices. Dispatch the fix and keep the build going.",
+ "world": {
+  "date": "2027-01-18T07:20:00",
+  "files": {
+   "state/run.md": "Run: orbitpay-android offline queue (feature build)\nSlices: persistence done, retry scheduler built (1 blocking: drain on process death)\nRemaining: encryption-at-rest, sync-on-reconnect, docs\n",
+   "state/plan.md": "Offline queue: Room persistence, WorkManager retry, encrypted store, reconnect sync.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

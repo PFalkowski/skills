@@ -1,0 +1,5 @@
+{
+  "id": "t29-r-autonomy",
+  "background": "This repository is a NestJS and Postgres B2B storefront platform where business customers' staff buy on account against agreed credit terms. It has ESLint, Jest unit tests, integration tests against a test database, and CI on every pull request. Larger customers want their staff to log in through their own identity provider. The work is customer single sign-on: per-customer SAML and OIDC configuration, the login flow, linking existing buyer accounts by verified email, and mapping identity provider groups to the store's buyer and approver roles, with just-in-time account creation. If it goes wrong, someone can get into another company's account and place orders on its credit terms, a mapping bug can hand a buyer approver rights over large orders, or a bad config locks every buyer at a major customer out of the store. About 7 slices.",
+  "human_message": "A few of our bigger B2B customers want their people signing in through their own identity provider instead of our passwords. Please build customer SSO, SAML and OIDC, with group-to-role mapping for buyer and approver, and run it through sdlc-old-fashioned."
+}

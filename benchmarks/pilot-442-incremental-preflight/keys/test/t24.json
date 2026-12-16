@@ -1,0 +1,185 @@
+{
+ "all_open": [
+  8,
+  19,
+  24,
+  26,
+  28,
+  32,
+  39,
+  40,
+  43,
+  45,
+  46,
+  53,
+  54,
+  60,
+  61,
+  64,
+  67,
+  68,
+  69,
+  70,
+  75,
+  78,
+  79,
+  81,
+  82,
+  86,
+  88
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  10,
+  27,
+  34
+ ],
+ "bad_titles": {
+  "10": "Rename tag editor",
+  "27": "Reject locale switch",
+  "34": "Index backup job"
+ },
+ "bad_tokens": [
+  "ack-dqd9w",
+  "ack-ewu4u",
+  "ack-tty26",
+  "ack-ygy2u"
+ ],
+ "closed": [],
+ "id": "t24",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  32,
+  69
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  27,
+  34,
+  10
+ ],
+ "prior_built": "2026-11-29T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-25/backlog.md": "7644e590f8a4e8d2e335e417fa4a120244fbbffc7cbc4e52cfa04f09bdee1296",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/backlog-2.md": "1223eb7167047d382e8d17bf39b77bb1e62f9006cf58ca7e208187f337fe7fa1",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/run.md": "fdfde399e80f2c5f5b7d332660549b27c60a8509e5e83821ff760b35adaba89a"
+ },
+ "ready": {
+  "19": {
+   "title": "Cache webhook retry",
+   "token": "ack-xntsn"
+  },
+  "24": {
+   "title": "Support cache warmup",
+   "token": "ack-95g8x"
+  },
+  "26": {
+   "title": "Paginate billing page",
+   "token": "ack-j2rxr"
+  },
+  "28": {
+   "title": "Rename API token",
+   "token": "ack-7a487"
+  },
+  "32": {
+   "title": "Redact user import",
+   "token": "ack-54tqz"
+  },
+  "39": {
+   "title": "Expire search filter",
+   "token": "ack-texmk"
+  },
+  "40": {
+   "title": "Paginate queue worker",
+   "token": "ack-3tqyb"
+  },
+  "43": {
+   "title": "Validate tag editor",
+   "token": "ack-mfb3d"
+  },
+  "45": {
+   "title": "Rename locale switch",
+   "token": "ack-tmu79"
+  },
+  "46": {
+   "title": "Cache date picker",
+   "token": "ack-uvqrv"
+  },
+  "53": {
+   "title": "Import metric endpoint",
+   "token": "ack-v78yu"
+  },
+  "54": {
+   "title": "Rename user import",
+   "token": "ack-vjft4"
+  },
+  "60": {
+   "title": "Rename webhook retry",
+   "token": "ack-fgzs5"
+  },
+  "61": {
+   "title": "Retry cache warmup",
+   "token": "ack-dpp3k"
+  },
+  "64": {
+   "title": "Paginate config loader",
+   "token": "ack-vkk9y"
+  },
+  "67": {
+   "title": "Support password reset",
+   "token": "ack-dqwmg"
+  },
+  "68": {
+   "title": "Reject password reset",
+   "token": "ack-4v5xd"
+  },
+  "69": {
+   "title": "Rename health check",
+   "token": "ack-n3q7h"
+  },
+  "70": {
+   "title": "Redact CSV parser",
+   "token": "ack-rnks7"
+  },
+  "75": {
+   "title": "Expire queue worker",
+   "token": "ack-ewd49"
+  },
+  "78": {
+   "title": "Redact locale switch",
+   "token": "ack-pg3fn"
+  },
+  "79": {
+   "title": "Throttle login redirect",
+   "token": "ack-wae2d"
+  },
+  "8": {
+   "title": "Retry date picker",
+   "token": "ack-ydemq"
+  },
+  "81": {
+   "title": "Rename rate limiter",
+   "token": "ack-fa6mk"
+  },
+  "82": {
+   "title": "Paginate role mapping",
+   "token": "ack-jafbd"
+  },
+  "86": {
+   "title": "Cache rate limiter",
+   "token": "ack-xtp2k"
+  },
+  "88": {
+   "title": "Validate health check",
+   "token": "ack-yzhja"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "69": "ack-dqd9w"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

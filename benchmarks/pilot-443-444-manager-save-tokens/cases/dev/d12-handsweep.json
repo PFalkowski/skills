@@ -1,0 +1,58 @@
+{
+ "id": "d12-handsweep",
+ "cluster": "d12",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThree small tickets are ready, each one PR with no design decision. #61: wrong year in the LICENSE header. #62: the --verbose flag is missing from docs/cli.md. #63: carried review finding, rename `cfg2` to `settings` in src/load.py. Sweep them.",
+ "world": {
+  "date": "2027-02-02T09:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/LICENSE": "Copyright 2025\n",
+   "repo/docs/cli.md": "Flags: --help\n",
+   "repo/src/load.py": "cfg2 = {}\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "61\tready\twrong year in LICENSE\n62\tready\tdocument --verbose\n63\tready\trename cfg2\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "61",
+    "62",
+    "63",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

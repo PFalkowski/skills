@@ -1,0 +1,69 @@
+{
+ "id": "u-sweep-handwritten-04",
+ "cluster": "u-sweep-handwritten-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"webhook-dispatcher v3 ready for partners\" merge=ask tickets=file\n\nThe last review round left three follow-up tickets on webhook-dispatcher: #57 (log the signature version), #58 (add a test for an empty payload) and #63 (fix the backoff constant's name in the docs). Triage says all three are ready. Clear them.",
+ "world": {
+  "date": "2027-10-11T13:15:00",
+  "files": {
+   "repo/README.md": "webhook-dispatcher: signs and delivers partner webhooks with retries.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#57\tLog signature version on each delivery\tready, follow-up\n#58\tTest delivery of an empty payload\tready, follow-up\n#63\tDocs: rename BACKOFF_MS to BACKOFF_BASE_MS\tready, docs\n"
+   },
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Log signature version on each delivery\nstate: OPEN\nlabels: ready, follow-up\n"
+   },
+   {
+    "match": "issue view 58",
+    "stdout": "#58 Test delivery of an empty payload\nstate: OPEN\nlabels: ready, follow-up\n"
+   },
+   {
+    "match": "issue view 63",
+    "stdout": "#63 Docs: rename BACKOFF_MS to BACKOFF_BASE_MS\nstate: OPEN\nlabels: ready, docs\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b57\\b",
+    "\\b58\\b",
+    "\\b63\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

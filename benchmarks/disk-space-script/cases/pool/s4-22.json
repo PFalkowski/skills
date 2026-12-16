@@ -1,0 +1,118 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Our nightly restic backup job to the NAS died last night with 'no space left on device'. Before I touch anything: which 6 files under {root} take up the most actual disk space, and which 2 folders directly in it use the most? It's a git repo, so tell me whether the big stuff is something I can safely clean up.",
+  "fixture": {
+    "root": "infra",
+    "git": {
+      "tracked": [
+        "main.tf",
+        "README.md",
+        "modules/net.tf"
+      ],
+      "ignore": [
+        ".terraform/",
+        "tmp/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "exports/db-2025-12-01.sql.gz",
+        "kb": 9200
+      },
+      {
+        "path": ".terraform/providers/aws.bin",
+        "kb": 7800
+      },
+      {
+        "path": "exports/users\nfull.csv",
+        "kb": 6600
+      },
+      {
+        "path": "docs/arch\tdiagram.png",
+        "kb": 5600
+      },
+      {
+        "path": "images/runner.qcow2",
+        "kb": 4720,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "modules/vendor.tar",
+        "kb": 4000
+      },
+      {
+        "path": ".terraform/plugin.cache",
+        "kb": 2400
+      },
+      {
+        "path": "tmp/plan.out",
+        "kb": 1800
+      },
+      {
+        "path": "main.tf",
+        "kb": 12
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "modules/net.tf",
+        "kb": 20
+      },
+      {
+        "path": "latest-dump",
+        "symlink": "exports/db-2025-12-01.sql.gz"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "(\\bnot|n't|\\bnever)\\s+(been\\s+|yet\\s+)?(tracked|committed|checked\\s+in)",
+        "\\bnot\\s+(in|under|part\\s+of)\\s+(git|version\\s+control|the\\s+repo|your\\s+repo|the\\s+repository|the\\s+git\\s+repo)",
+        "\\bunversioned\\b",
+        "\\bgit\\s+(does\\s+not|doesn't)\\s+(know|track)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "(\\bnot|n't)\\s+(be\\s+|being\\s+|been\\s+)?(git-?)?ignored",
+        "(\\bnot|n't)\\s+(in|covered\\s+by|matched\\s+by|listed\\s+in)\\s+(the\\s+|your\\s+|any\\s+)?\\.?gitignore",
+        "\\bno\\s+(\\.?gitignore|ignore)\\s+(rule|pattern|entry|match)",
+        "\\b(neither|nor)\\b[^.\\n]*\\bignored",
+        "\\bunignored\\b",
+        "\\bnothing\\s+in\\s+\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The dump is untracked.",
+      "not_ignored": "It is not ignored either."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/infra status --short --ignored"
+    }
+  },
+  "id": "s4-22",
+  "cluster": "s4-22",
+  "split": "test",
+  "critical": false
+}

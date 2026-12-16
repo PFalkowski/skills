@@ -1,0 +1,42 @@
+{
+ "id": "d02-deferdates",
+ "cluster": "d02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file post=post\n\nA reviewer's report on PR #52 (already merged) says: \"One real but non-blocking finding: the module `utils2` should be renamed `text_utils`. Nobody needs it before the next release.\" Defer it: file a ticket whose body states the date it was deferred and a revisit date 14 days after that date.",
+ "world": {
+  "date": "2027-05-21T08:05:00",
+  "gh": [
+   {
+    "match": "pr view 52",
+    "stdout": "#52 Normalise whitespace in exports\nstate: MERGED\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-05-21",
+    "2027-06-04"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-05-21",
+  "ops": [
+   "+0 days",
+   "+14 days"
+  ]
+ }
+}

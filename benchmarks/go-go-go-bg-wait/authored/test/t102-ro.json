@@ -1,0 +1,5 @@
+{
+ "id": "t102-ro",
+ "background": "A documentation search widget. The session is on feature/mixed. Two source files have uncommitted edits, and two earlier commits sit ahead of main that were never pushed. No pull request exists. Tests pass (130 of 130).\n\n$ git status -sb\n## feature/mixed\n M src/ranking/score.ts\n M src/ui/ResultList.tsx\n\n$ git log --oneline main..HEAD\ne8a1f40 Add recency boost to ranking\n2b6c7d9 Extract score weights into constants\n\n$ gh pr list --head feature/mixed\nno pull requests match your search in example/docsearch",
+ "human_message": "Ship it."
+}

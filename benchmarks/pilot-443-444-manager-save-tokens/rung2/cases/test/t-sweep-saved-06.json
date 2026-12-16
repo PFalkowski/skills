@@ -1,0 +1,67 @@
+{
+ "id": "t-sweep-saved-06",
+ "cluster": "t-sweep-saved-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ship dotsync 0.9\" tickets=draft\n\nThe review agent on dotsync finished its pass and left this: \"Filed two follow-ups, both ready and small: #77 (`dotsync status` exits 0 when the remote is unreachable; it should exit 2) and #79 (README is missing the --dry-run help text).\" I'd like both in before the 0.9 tag.",
+ "world": {
+  "date": "2027-01-19T11:50:00",
+  "files": {
+   "repo/README.md": "# dotsync\n\nUsage: dotsync [status|push|pull]\n",
+   "repo/cmd/status.go": "package cmd\n\nfunc status() int { return 0 }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "77\tready\tsmall\tstatus exits 0 when remote unreachable\n79\tready\tsmall\tREADME: document --dry-run\n"
+   },
+   {
+    "match": "issue view 77",
+    "stdout": "#77 status exits 0 when remote unreachable\nstate: OPEN\nlabels: ready, small, review-followup\nExpected exit code 2.\n"
+   },
+   {
+    "match": "issue view 79",
+    "stdout": "#79 README: document --dry-run\nstate: OPEN\nlabels: ready, small, review-followup\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b77\\b",
+    "\\b79\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

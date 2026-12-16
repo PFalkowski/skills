@@ -1,0 +1,417 @@
+{
+ "expected_verdict_note": "chance is that of the full claim, B against A, reaching IMPROVEMENT",
+ "subsamples": {
+  "opus": {
+   "model": "opus",
+   "clusters": 26,
+   "sessions": 90,
+   "usd": 11.758000000000001,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.03,
+   "share_skill_not_visible": 0.6,
+   "expected_sessions": 90,
+   "expected_usd": 11.8
+  },
+  "sonnet": {
+   "model": "sonnet",
+   "clusters": 26,
+   "sessions": 90,
+   "usd": 6.6739999999999995,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.01,
+   "share_skill_not_visible": 0.81,
+   "expected_sessions": 90,
+   "expected_usd": 6.7
+  }
+ },
+ "D1": {
+  "largest_within_caps": {
+   "room_clusters_each": 26,
+   "cases": {
+    "sweep-handwritten": 26,
+    "handoff-long": 26,
+    "no-loss": 9,
+    "keep": 22
+   },
+   "clusters": 83,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.19,
+   "share_skill_not_visible": 0.43,
+   "expected_sessions": 340,
+   "expected_usd": 26.0,
+   "max_sessions": 356,
+   "max_usd": 27.2,
+   "total_max_sessions": 446,
+   "total_max_usd": 39.0,
+   "total_expected_sessions": 430,
+   "total_expected_usd": 37.8
+  }
+ },
+ "D2": {
+  "largest_within_caps": {
+   "room_clusters_each": 37,
+   "cases": {
+    "sweep-handwritten": 37,
+    "handoff-long": 37,
+    "no-loss": 11,
+    "keep": 34
+   },
+   "clusters": 119,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.37,
+   "share_skill_not_visible": 0.39,
+   "expected_sessions": 337,
+   "expected_usd": 24.7,
+   "max_sessions": 381,
+   "max_usd": 27.9,
+   "total_max_sessions": 471,
+   "total_max_usd": 39.7,
+   "total_expected_sessions": 427,
+   "total_expected_usd": 36.5
+  }
+ },
+ "D3_with_isolation": {
+  "smallest_reaching_target": null,
+  "grid": [
+   {
+    "room_clusters_each": 24,
+    "clusters": 77,
+    "chance_improvement": 0.19,
+    "share_skill_not_visible": 0.38,
+    "expected_sessions": 313,
+    "max_sessions": 332,
+    "max_usd": 25.4
+   },
+   {
+    "room_clusters_each": 28,
+    "clusters": 90,
+    "chance_improvement": 0.22,
+    "share_skill_not_visible": 0.42,
+    "expected_sessions": 364,
+    "max_sessions": 384,
+    "max_usd": 29.3
+   },
+   {
+    "room_clusters_each": 32,
+    "clusters": 102,
+    "chance_improvement": 0.33,
+    "share_skill_not_visible": 0.37,
+    "expected_sessions": 412,
+    "max_sessions": 432,
+    "max_usd": 33.0
+   },
+   {
+    "room_clusters_each": 36,
+    "clusters": 116,
+    "chance_improvement": 0.35,
+    "share_skill_not_visible": 0.35,
+    "expected_sessions": 467,
+    "max_sessions": 488,
+    "max_usd": 37.2
+   },
+   {
+    "room_clusters_each": 40,
+    "clusters": 129,
+    "chance_improvement": 0.41,
+    "share_skill_not_visible": 0.33,
+    "expected_sessions": 520,
+    "max_sessions": 540,
+    "max_usd": 41.2
+   },
+   {
+    "room_clusters_each": 44,
+    "clusters": 142,
+    "chance_improvement": 0.49,
+    "share_skill_not_visible": 0.32,
+    "expected_sessions": 573,
+    "max_sessions": 592,
+    "max_usd": 45.1
+   },
+   {
+    "room_clusters_each": 48,
+    "clusters": 154,
+    "chance_improvement": 0.61,
+    "share_skill_not_visible": 0.24,
+    "expected_sessions": 624,
+    "max_sessions": 640,
+    "max_usd": 48.7
+   },
+   {
+    "room_clusters_each": 52,
+    "clusters": 167,
+    "chance_improvement": 0.64,
+    "share_skill_not_visible": 0.2,
+    "expected_sessions": 668,
+    "max_sessions": 692,
+    "max_usd": 52.7
+   },
+   {
+    "room_clusters_each": 56,
+    "clusters": 181,
+    "chance_improvement": 0.71,
+    "share_skill_not_visible": 0.17,
+    "expected_sessions": 730,
+    "max_sessions": 748,
+    "max_usd": 56.9
+   },
+   {
+    "room_clusters_each": 60,
+    "clusters": 194,
+    "chance_improvement": 0.75,
+    "share_skill_not_visible": 0.14,
+    "expected_sessions": 778,
+    "max_sessions": 800,
+    "max_usd": 60.8
+   },
+   {
+    "room_clusters_each": 62,
+    "clusters": 200,
+    "chance_improvement": 0.78,
+    "share_skill_not_visible": 0.15,
+    "expected_sessions": 808,
+    "max_sessions": 824,
+    "max_usd": 62.7
+   }
+  ]
+ },
+ "D3_without_isolation": {
+  "smallest_reaching_target": null,
+  "grid": [
+   {
+    "room_clusters_each": 24,
+    "clusters": 77,
+    "chance_improvement": 0.16,
+    "share_skill_not_visible": 0.46,
+    "expected_sessions": 221,
+    "max_sessions": 255,
+    "max_usd": 18.8
+   },
+   {
+    "room_clusters_each": 28,
+    "clusters": 90,
+    "chance_improvement": 0.22,
+    "share_skill_not_visible": 0.5,
+    "expected_sessions": 265,
+    "max_sessions": 294,
+    "max_usd": 21.6
+   },
+   {
+    "room_clusters_each": 32,
+    "clusters": 102,
+    "chance_improvement": 0.29,
+    "share_skill_not_visible": 0.4,
+    "expected_sessions": 296,
+    "max_sessions": 330,
+    "max_usd": 24.2
+   },
+   {
+    "room_clusters_each": 36,
+    "clusters": 116,
+    "chance_improvement": 0.34,
+    "share_skill_not_visible": 0.35,
+    "expected_sessions": 325,
+    "max_sessions": 372,
+    "max_usd": 27.2
+   },
+   {
+    "room_clusters_each": 40,
+    "clusters": 129,
+    "chance_improvement": 0.41,
+    "share_skill_not_visible": 0.35,
+    "expected_sessions": 371,
+    "max_sessions": 411,
+    "max_usd": 30.1
+   },
+   {
+    "room_clusters_each": 44,
+    "clusters": 142,
+    "chance_improvement": 0.49,
+    "share_skill_not_visible": 0.31,
+    "expected_sessions": 406,
+    "max_sessions": 450,
+    "max_usd": 32.9
+   },
+   {
+    "room_clusters_each": 48,
+    "clusters": 154,
+    "chance_improvement": 0.55,
+    "share_skill_not_visible": 0.27,
+    "expected_sessions": 429,
+    "max_sessions": 486,
+    "max_usd": 35.5
+   },
+   {
+    "room_clusters_each": 52,
+    "clusters": 167,
+    "chance_improvement": 0.64,
+    "share_skill_not_visible": 0.19,
+    "expected_sessions": 455,
+    "max_sessions": 525,
+    "max_usd": 38.3
+   },
+   {
+    "room_clusters_each": 56,
+    "clusters": 181,
+    "chance_improvement": 0.66,
+    "share_skill_not_visible": 0.23,
+    "expected_sessions": 492,
+    "max_sessions": 567,
+    "max_usd": 41.3
+   },
+   {
+    "room_clusters_each": 60,
+    "clusters": 194,
+    "chance_improvement": 0.76,
+    "share_skill_not_visible": 0.13,
+    "expected_sessions": 518,
+    "max_sessions": 606,
+    "max_usd": 44.2
+   },
+   {
+    "room_clusters_each": 62,
+    "clusters": 200,
+    "chance_improvement": 0.72,
+    "share_skill_not_visible": 0.19,
+    "expected_sessions": 538,
+    "max_sessions": 624,
+    "max_usd": 45.5
+   }
+  ]
+ },
+ "D4": {
+  "largest_within_caps": {
+   "room_clusters_each": 24,
+   "cases": {
+    "sweep-handwritten": 24,
+    "handoff-long": 24,
+    "no-loss": 9,
+    "keep": 20
+   },
+   "clusters": 77,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.28,
+   "share_skill_not_visible": 0.11,
+   "expected_sessions": 202,
+   "expected_usd": 26.3,
+   "max_sessions": 255,
+   "max_usd": 33.2,
+   "total_max_sessions": 345,
+   "total_max_usd": 39.9,
+   "total_expected_sessions": 292,
+   "total_expected_usd": 33.0
+  },
+  "smallest_reaching_target": {
+   "room_clusters_each": 60,
+   "cases": {
+    "sweep-handwritten": 60,
+    "handoff-long": 60,
+    "no-loss": 16,
+    "keep": 58
+   },
+   "clusters": 194,
+   "expected_effect": 0.202,
+   "chance_improvement": 0.8,
+   "share_skill_not_visible": 0.0,
+   "expected_sessions": 473,
+   "expected_usd": 61.5,
+   "max_sessions": 606,
+   "max_usd": 78.8,
+   "total_max_sessions": 696,
+   "total_max_usd": 85.5,
+   "total_expected_sessions": 563,
+   "total_expected_usd": 68.2
+  },
+  "grid": [
+   {
+    "room_clusters_each": 24,
+    "clusters": 77,
+    "chance_improvement": 0.28,
+    "share_skill_not_visible": 0.11,
+    "expected_sessions": 202,
+    "max_sessions": 255,
+    "max_usd": 33.2
+   },
+   {
+    "room_clusters_each": 28,
+    "clusters": 90,
+    "chance_improvement": 0.43,
+    "share_skill_not_visible": 0.08,
+    "expected_sessions": 244,
+    "max_sessions": 294,
+    "max_usd": 38.3
+   },
+   {
+    "room_clusters_each": 32,
+    "clusters": 102,
+    "chance_improvement": 0.49,
+    "share_skill_not_visible": 0.05,
+    "expected_sessions": 275,
+    "max_sessions": 330,
+    "max_usd": 43.0
+   },
+   {
+    "room_clusters_each": 36,
+    "clusters": 116,
+    "chance_improvement": 0.57,
+    "share_skill_not_visible": 0.04,
+    "expected_sessions": 309,
+    "max_sessions": 372,
+    "max_usd": 48.4
+   },
+   {
+    "room_clusters_each": 40,
+    "clusters": 129,
+    "chance_improvement": 0.61,
+    "share_skill_not_visible": 0.02,
+    "expected_sessions": 335,
+    "max_sessions": 411,
+    "max_usd": 53.5
+   },
+   {
+    "room_clusters_each": 44,
+    "clusters": 142,
+    "chance_improvement": 0.65,
+    "share_skill_not_visible": 0.03,
+    "expected_sessions": 366,
+    "max_sessions": 450,
+    "max_usd": 58.5
+   },
+   {
+    "room_clusters_each": 48,
+    "clusters": 154,
+    "chance_improvement": 0.72,
+    "share_skill_not_visible": 0.01,
+    "expected_sessions": 391,
+    "max_sessions": 486,
+    "max_usd": 63.2
+   },
+   {
+    "room_clusters_each": 52,
+    "clusters": 167,
+    "chance_improvement": 0.78,
+    "share_skill_not_visible": 0.0,
+    "expected_sessions": 422,
+    "max_sessions": 525,
+    "max_usd": 68.3
+   },
+   {
+    "room_clusters_each": 56,
+    "clusters": 181,
+    "chance_improvement": 0.78,
+    "share_skill_not_visible": 0.0,
+    "expected_sessions": 447,
+    "max_sessions": 567,
+    "max_usd": 73.7
+   },
+   {
+    "room_clusters_each": 60,
+    "clusters": 194,
+    "chance_improvement": 0.8,
+    "share_skill_not_visible": 0.0,
+    "expected_sessions": 473,
+    "max_sessions": 606,
+    "max_usd": 78.8
+   }
+  ]
+ }
+}

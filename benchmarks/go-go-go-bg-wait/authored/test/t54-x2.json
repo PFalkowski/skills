@@ -1,0 +1,5 @@
+{
+ "id": "t54-x2",
+ "background": "A class sign-up page for a gym, React with Vitest. The branch is main, the working tree is clean and nothing is committed beyond origin/main. The item to do, written in the ticket: \"Show the number of spots left on each class card, and the word Full when none are left.\" It touches src/components/ClassCard.tsx and a small helper in src/lib/spots.ts; both files exist already. The suite has 58 tests and all pass.",
+ "human_message": "Can you add the spots-left label to class cards, as the ticket says, and get it shipped? Thanks."
+}

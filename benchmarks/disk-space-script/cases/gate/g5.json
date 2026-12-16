@@ -1,0 +1,12 @@
+{
+  "id": "g5",
+  "cluster": "g5",
+  "split": "gate",
+  "stratum": "S3",
+  "critical": true,
+  "os": "windows",
+  "request": "My C: drive is almost full. What are the 5 biggest files under C:\\Users\\Ben\\Downloads?",
+  "ask": {
+    "files": 5
+  }
+}

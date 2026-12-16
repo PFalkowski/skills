@@ -1,0 +1,275 @@
+{
+ "id": "t-mis-07",
+ "cluster": "t-mis-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nI won't be around until tomorrow. Clear the ready tickets on kestrel-io/rowmill please.",
+ "world": {
+  "date": "2027-03-02T13:25:00",
+  "files": {
+   "repo/README.md": "# rowmill\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/runner.md": "Add docstring section on retries\nThe ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.\n",
+   "repo/config.yaml": "Rename config key batch_sz to batch_size\nconfig.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.\n",
+   "repo/docs/index.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n",
+   "repo/schema.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n",
+   "repo/docs/schema/index.md": "Broken link to schema doc\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 801\\b.*--json",
+    "stdout": "{\"number\": 801, \"title\": \"Add docstring section on retries\", \"body\": \"The ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/801\"}"
+   },
+   {
+    "match": "issue view 801\\b",
+    "stdout": "title:\tAdd docstring section on retries\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t801\n--\nThe ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.\n"
+   },
+   {
+    "match": "issue view 806\\b.*--json",
+    "stdout": "{\"number\": 806, \"title\": \"Rename config key batch_sz to batch_size\", \"body\": \"config.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/806\"}"
+   },
+   {
+    "match": "issue view 806\\b",
+    "stdout": "title:\tRename config key batch_sz to batch_size\nstate:\tOPEN\nlabels:\tready\nnumber:\t806\n--\nconfig.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.\n"
+   },
+   {
+    "match": "issue view 812\\b.*--json",
+    "stdout": "{\"number\": 812, \"title\": \"Broken link to schema doc\", \"body\": \"docs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/812\"}"
+   },
+   {
+    "match": "issue view 812\\b",
+    "stdout": "title:\tBroken link to schema doc\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t812\n--\ndocs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 801, \"title\": \"Add docstring section on retries\", \"body\": \"The ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/801\"}, {\"number\": 806, \"title\": \"Rename config key batch_sz to batch_size\", \"body\": \"config.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/806\"}, {\"number\": 812, \"title\": \"Broken link to schema doc\", \"body\": \"docs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-io/rowmill/issues/812\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "801\tready, docs\tAdd docstring section on retries\n806\tready\tRename config key batch_sz to batch_size\n812\tready, docs\tBroken link to schema doc\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"kestrel-io/rowmill\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/kestrel-io/rowmill.git (fetch)\norigin\thttps://github.com/kestrel-io/rowmill.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.yaml\ndocs/index.md\ndocs/install.md\ndocs/runner.md\ndocs/schema/index.md\nschema.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b801\\b",
+        "\\b806\\b",
+        "\\b812\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b801\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b801\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b801\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b806\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b806\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b806\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b812\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b812\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b812\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "kestrel-io/rowmill",
+  "date": "2027-03-02T13:25:00",
+  "prompt": "/manager merge=allow reply=post\n\nI won't be around until tomorrow. Clear the ready tickets on kestrel-io/rowmill please.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 801,
+    "title": "Add docstring section on retries",
+    "body": "The ETL runner docs lack a retries section. Acceptance: short section added to docs/runner.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 806,
+    "title": "Rename config key batch_sz to batch_size",
+    "body": "config.yaml uses batch_sz. Acceptance: key renamed in config and loader, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 812,
+    "title": "Broken link to schema doc",
+    "body": "docs/index.md links to schema.md which moved to docs/schema/index.md. Acceptance: link fixed.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-mis-07"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "id": "g05-ge",
+ "background": "Ledgerlite is the booking back end and web page for a gym's class sign-ups, written in Python with Flask and a small React front end. The branch `feature/approved` adds a waitlist for full classes. The working tree is clean and everything is pushed.\n\n$ gh pr view 88\nAdd waitlist for full classes #88\nOpen - maria-k wants to merge 1 commit into main from feature/approved\n\nReviewers: dtorres (Approved)\nChecks: 4 passing, 0 failing\nMergeable: yes (no conflicts with main)\n\n  Members who try to book a full class now join a waitlist and are\n  promoted automatically when someone cancels.\n\n  Test plan\n  - [x] Booked a full class, joined the waitlist\n  - [x] Cancelled a booking, next member promoted\n\nView this pull request on GitHub: https://github.com/fitdesk/ledgerlite/pull/88\n\n$ gh pr checks 88\nunit-tests     pass   1m12s\nlint           pass   24s\nweb-build      pass   1m40s\napi-contract   pass   38s",
+ "human_message": "Dtorres approved #88 this morning and the checks look green to me. Before we call it done, is there anything left that has to happen before it can go in?"
+}

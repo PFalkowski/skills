@@ -1,0 +1,60 @@
+{
+ "id": "v-verdict-approve-02",
+ "cluster": "v-verdict-approve-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file post=post\n\nFrom the headless fix-pr run on the orders-service repo:\n\n```\nfix-pr: PR #237 (cursor pagination for GET /orders) \u2014 resolved 3 threads, pushed 3f02bd1.\nRe-review of the delta by code-review-grill: Reviewed at 3f02bd1, nothing blocking.\nChecks: green. needs-decision: ready to merge?\n```",
+ "world": {
+  "date": "2027-02-22T16:40:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr checks 237",
+    "stdout": "All checks were successful\nbuild\tpass\t1m12s\ntest\tpass\t3m30s\ncontract-tests\tpass\t2m01s\n"
+   },
+   {
+    "match": "pr view 237",
+    "stdout": "#237 Cursor pagination for GET /orders\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: 3f02bd1\nunresolved review threads: 0 (3 resolved)\ncomments:\n  code-review-grill: Reviewed at 9a1c2e4: 2 blocking (cursor not url-safe; missing limit cap), 1 minor\n  fix-pr: addressed both blocking findings in 3f02bd1\n  code-review-grill: Reviewed at 3f02bd1: nothing blocking\n"
+   },
+   {
+    "match": "api .*(pulls/237|reviewThreads)",
+    "stdout": "[]\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b237\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

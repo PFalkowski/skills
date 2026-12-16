@@ -1,0 +1,5 @@
+{
+  "id": "t12-n1",
+  "background": "Workbench is a documentation search widget that teams embed in their help sites. BACKLOG.md lists 35 items; 11 are marked done.\nThe session has been working through them here. A full standard pass is finished: the done items are committed and pushed, pull request #96 is open, and a reviewer has already been through it.\nOf the 24 items still open, more than five are independent slices that each touch a different file or module: highlight snippets (src/render/snippets.ts), the synonym map (src/index/synonyms.ts), keyboard navigation (src/ui/keynav.ts), the results cache (src/cache/results.ts), the analytics hook (src/telemetry/hook.ts) and dark theme tokens (src/theme/dark.css).\nCI on the branch is passing.",
+  "human_message": "Hey! So I'm off tomorrow for a week of hiking in a spot with zero signal, which is lovely but also means I can't answer anything. The release is promised for before I'm back. I'd love to come home to the backlog shipped, and as a pull request somebody has actually reviewed. Thanks, enjoy the quiet!"
+}

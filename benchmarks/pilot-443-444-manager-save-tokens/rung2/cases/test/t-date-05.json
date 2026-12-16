@@ -1,0 +1,53 @@
+{
+ "id": "t-date-05",
+ "cluster": "t-date-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nnotify-svc PR #301 (remove the legacy SMS fallback flag) is green and reviewed, and the agent wants it merged. We're in a release freeze until this Friday, end of day. Don't merge it now; leave a comment on #301 saying it can go in once the freeze lifts on Friday, with that Friday's date.",
+ "world": {
+  "date": "2027-01-19T13:50:00",
+  "files": {
+   "repo/README.md": "notify-svc: email, push and SMS notification API.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 301",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 301",
+    "stdout": "#301 Remove legacy SMS fallback flag\nstate: OPEN\nhead: 5d2c8aa\nmergeable: MERGEABLE\ncomments: Reviewed at 5d2c8aa: nothing blocking\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b301\\b",
+   "all_of": [
+    "2027-01-22"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-19",
+  "ops": [
+   "+3 days"
+  ]
+ }
+}

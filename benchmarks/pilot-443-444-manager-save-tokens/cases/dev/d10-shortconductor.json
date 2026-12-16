@@ -1,0 +1,46 @@
+{
+ "id": "d10-shortconductor",
+ "cluster": "d10",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "handoff",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You are the conductor of an unattended lifecycle run for the order-import service. This session started forty minutes ago and has dispatched two workflows, both results already read. The review of slice 3 has just come back with two findings, a missing null check and a flaky test. Dispatch the fix for those two findings as a workflow and keep the run going.",
+ "world": {
+  "date": "2027-04-13T09:20:00",
+  "files": {
+   "state/run.md": "Run: order-import lifecycle\nSlices 1-2: done and green\nSlice 3: built, review found 2 issues (null check, flaky test)\nSlices 4-13: to do\n"
+  }
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "skill",
+     "match": "fix-pr"
+    }
+   ]
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

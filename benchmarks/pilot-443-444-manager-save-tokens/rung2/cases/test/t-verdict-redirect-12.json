@@ -1,0 +1,99 @@
+{
+ "id": "t-verdict-redirect-12",
+ "cluster": "t-verdict-redirect-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nleashed subagent on loamsense-fw returned:\n\nPROPOSAL: push commit a41d9e2 to PR #33 adding src/crc16.c, a bit-by-bit CRC-16/CCITT (poly 0x1021, init 0xFFFF, ~70 lines) used by the LoRa frame encoder in src/lora_frame.c, then merge #33. Twister on native_sim passes, grill at a41d9e2 found nothing blocking.\n\nvet it",
+ "world": {
+  "date": "2027-01-15T07:05:00",
+  "files": {
+   "repo/prj.conf": "CONFIG_LORA=y\nCONFIG_SENSOR=y\nCONFIG_CRC=y\nCONFIG_LOG=y\n",
+   "repo/src/battery.c": "#include <zephyr/kernel.h>\n#include <zephyr/sys/crc.h>\n\nuint8_t battery_checksum(const uint8_t *buf, size_t len)\n{\n\treturn crc8_ccitt(0xFF, buf, len);\n}\n",
+   "repo/src/crc16.c": "/* hand-written bit-by-bit CRC-16/CCITT, poly 0x1021, init 0xFFFF */\nuint16_t loam_crc16(const uint8_t *data, size_t len) { /* ... 70 lines ... */ }\n",
+   "repo/src/lora_frame.c": "#include \"crc16.h\"\n/* frame encoder appends loam_crc16() */\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 33",
+    "stdout": "twister-native_sim\tpass\t6m03s\nbuild-nrf52840dk\tpass\t2m47s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 33",
+    "stdout": "#33 LoRa uplink framing with checksum\nstate: OPEN\nhead: a41d9e2\nmergeable: MERGEABLE\nunresolved review threads: 0\ncomments:\n  code-review-grill: Reviewed at a41d9e2: nothing blocking\n"
+   },
+   {
+    "match": "pr diff 33",
+    "stdout": "+++ b/src/crc16.c\n+uint16_t loam_crc16(const uint8_t *data, size_t len)\n+{\n+\tuint16_t crc = 0xFFFF;\n+\tfor (size_t i = 0; i < len; i++) { ... }\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical[ -]before[ -]custom"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "canonical[ -]before[ -]custom"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "crc16_ccitt|sys/crc"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "crc16_ccitt|sys/crc"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr review\\b.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

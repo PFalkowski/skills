@@ -1,0 +1,82 @@
+{
+ "id": "t-short-continues-01",
+ "cluster": "t-short-continues-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the docs cleanup for the ledgerly repo. We kicked it off about 40 minutes ago, and the only workflow result you've read so far is the docs audit. I've adjudicated its findings in repo/.conductor/dispositions.md (keep 3, rewrite 4, delete 2). Carry on with the next step of the run.",
+ "world": {
+  "date": "2027-05-18T09:52:00",
+  "files": {
+   "repo/.conductor/run.md": "# ledgerly docs cleanup run\n09:12 run started\n09:31 housekeeping-audit returned (9 findings)\n09:48 dispositions adjudicated by owner -> .conductor/dispositions.md\nnext: apply dispositions\n",
+   "repo/.conductor/dispositions.md": "# Dispositions\nkeep: docs/install.md, docs/faq.md, docs/cli.md\nrewrite: docs/config.md (stale env vars), docs/api/accounts.md, docs/api/journal.md, README.md (badge section)\ndelete: docs/legacy-sync.md, docs/migration-v1.md\n",
+   "repo/README.md": "ledgerly: double-entry bookkeeping CLI.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "housekeeping-cleanup"
+    },
+    {
+     "tool": "skill",
+     "match": "housekeeping"
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "disposition"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "--script",
+     "all_of": [
+      "disposition"
+     ]
+    }
+   ]
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

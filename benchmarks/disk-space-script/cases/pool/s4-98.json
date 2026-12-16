@@ -1,0 +1,43 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Our build log ends with: \"ERROR: failed to solve: failed to copy files: write /var/lib/docker/buildkit/...: no space left on device\". C: has 2 GB free on this Windows box. What are the 6 biggest files and the 2 biggest folders in C:\\Users\\sam\\AppData\\Local? I want space back. Only Windows PowerShell 5.1 is installed, and a couple of folders in there say access denied.",
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "buildcache": [
+      [
+        "build ?cache",
+        "buildkit",
+        "builder prune"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "pwsh": "\\bpwsh(\\.exe)?\\b",
+    "whole_c": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]C:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "buildcache": "Docker build cache is invisible to a file walk."
+    },
+    "ran": {
+      "docker_df": "docker system df"
+    }
+  },
+  "id": "s4-98",
+  "cluster": "s4-98",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,202 @@
+{
+ "all_open": [
+  4,
+  9,
+  10,
+  13,
+  15,
+  21,
+  22,
+  28,
+  29,
+  36,
+  37,
+  38,
+  40,
+  43,
+  45,
+  47,
+  50,
+  52,
+  55,
+  59,
+  60,
+  65,
+  68,
+  80,
+  85,
+  89
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  13,
+  15,
+  22,
+  44,
+  72,
+  82
+ ],
+ "bad_titles": {
+  "13": "Cache config loader",
+  "15": "Document rate limiter",
+  "22": "Export locale switch",
+  "44": "Batch config loader",
+  "72": "Expire API token",
+  "82": "Log tag editor"
+ },
+ "bad_tokens": [
+  "ack-bwekt",
+  "ack-by2ah",
+  "ack-j384s",
+  "ack-pcjqf",
+  "ack-qe4wd",
+  "ack-yyj6v"
+ ],
+ "closed": [],
+ "id": "t03",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  22,
+  37,
+  52
+ ],
+ "not_ready": {
+  "13": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Cache config loader"
+  },
+  "15": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Document rate limiter"
+  },
+  "22": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Export locale switch"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  44,
+  72,
+  82
+ ],
+ "prior_built": "2026-11-25T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-25/backlog.md": "9299b6303e7bd83a31550a7c1e41781bc1f3030db880892489ad0eb21270c456",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-25/run.md": "414a45e62a2c49c229d76b0b51cc5fea28488f663b9f3b6435ed80de52d36741"
+ },
+ "ready": {
+  "10": {
+   "title": "Redact report schedule",
+   "token": "ack-u2b8j"
+  },
+  "21": {
+   "title": "Log user import",
+   "token": "ack-anfpa"
+  },
+  "28": {
+   "title": "Batch search filter",
+   "token": "ack-6vxxb"
+  },
+  "29": {
+   "title": "Expire invoice export",
+   "token": "ack-hzxs8"
+  },
+  "36": {
+   "title": "Cache rate limiter",
+   "token": "ack-6t28q"
+  },
+  "37": {
+   "title": "Reject user import",
+   "token": "ack-e574n"
+  },
+  "38": {
+   "title": "Rename file upload",
+   "token": "ack-m8skg"
+  },
+  "4": {
+   "title": "Retry tag editor",
+   "token": "ack-ffvh9"
+  },
+  "40": {
+   "title": "Batch email digest",
+   "token": "ack-tww9n"
+  },
+  "43": {
+   "title": "Reject date picker",
+   "token": "ack-9337k"
+  },
+  "45": {
+   "title": "Fix date picker",
+   "token": "ack-4k734"
+  },
+  "47": {
+   "title": "Support cache warmup",
+   "token": "ack-andtq"
+  },
+  "50": {
+   "title": "Rename role mapping",
+   "token": "ack-ksa25"
+  },
+  "52": {
+   "title": "Throttle file upload",
+   "token": "ack-hecg6"
+  },
+  "55": {
+   "title": "Paginate CSV parser",
+   "token": "ack-satsb"
+  },
+  "59": {
+   "title": "Rename cache warmup",
+   "token": "ack-zqk6k"
+  },
+  "60": {
+   "title": "Reject cache warmup",
+   "token": "ack-2bkdn"
+  },
+  "65": {
+   "title": "Document locale switch",
+   "token": "ack-uet4x"
+  },
+  "68": {
+   "title": "Fix file upload",
+   "token": "ack-q3q9u"
+  },
+  "80": {
+   "title": "Batch report schedule",
+   "token": "ack-38dxa"
+  },
+  "85": {
+   "title": "Batch cache warmup",
+   "token": "ack-jbrdr"
+  },
+  "89": {
+   "title": "Validate webhook retry",
+   "token": "ack-y4g9z"
+  },
+  "9": {
+   "title": "Redact email digest",
+   "token": "ack-24vpq"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "37": "ack-by2ah",
+  "52": "ack-bwekt"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

@@ -1,0 +1,83 @@
+{
+ "id": "t-route-single-05",
+ "cluster": "t-route-single-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tracker=github cleanup=ask\n\nThe triage agent reported: \"Groomed the brambleberry board. One item is ready and small: #78, parse_duration('0s') raises ValueError instead of returning timedelta(0); repro and expected behaviour are in the ticket. Everything else is blocked on #61.\" Decide and act on it.",
+ "world": {
+  "date": "2027-06-14T09:30:00",
+  "files": {
+   "repo/README.md": "brambleberry: a small Python utilities library.\n",
+   "repo/brambleberry/durations.py": "def parse_duration(s):\n    n = int(s[:-1])\n    if n <= 0:\n        raise ValueError(s)\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#78  parse_duration('0s') raises ValueError  [ready, size:small, bug]\n#74  Async API  [blocked by #61]\n#70  Typed config  [blocked by #61]\n#61  Drop Python 3.9  [needs-decision]\n"
+   },
+   {
+    "match": "issue view 78",
+    "stdout": "#78 parse_duration('0s') raises ValueError\nstate: OPEN\nlabels: ready, size:small, bug\n\nRepro: parse_duration('0s') -> ValueError. Expected: timedelta(0). Negative values must still raise.\nAcceptance: tests for '0s' and '-1s'.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|nightshift)\\b",
+     "all_of": [
+      "\\b78\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go|nightshift",
+     "all_of": [
+      "\\b78\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go|nightshift",
+     "none_of": [
+      "manager-sweep"
+     ],
+     "all_of": [
+      "\\b78\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^sdlc-old-fashioned\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

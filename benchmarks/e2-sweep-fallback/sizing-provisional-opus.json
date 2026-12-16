@@ -1,0 +1,14 @@
+{
+ "note": "PROVISIONAL, Opus subsample. Pilot rates on 8 to 11 dev cases, 1 trial (A / control): registered 1.00 / 1.00 (2 cases), missing 0.00 / 0.00 (6 cases), prefixed 1.00 / 1.00 (1 case), no-sweep 1.00 / 0.50 (2 cases): about as thin as a pilot gets, so rates of 1.00 are entered as 0.97, 0.00 as 0.03, and the registered and prefixed controls as 0.9 (the Sonnet pilot's 0.7 and 0.83 are lower, and Opus read the saved workflow listing every time). Opus A stops in missing because the rule forbids a hand-written script (6 of 6 sessions, 5 of them without any dispatch). Expected effect of a working fallback in missing: +0.6 (to about 0.63).",
+ "edits": ["e2"],
+ "strata": {
+  "registered": {"cases": 45, "a": 0.97, "control": 0.90, "icc": 0.3},
+  "missing": {"cases": 20, "a": 0.03, "control": 0.03, "icc": 0.3},
+  "prefixed": {"cases": 10, "a": 0.97, "control": 0.90, "icc": 0.3},
+  "no-sweep": {"cases": 25, "a": 0.97, "control": 0.50, "icc": 0.3}
+ },
+ "effects": {"e2": {"missing": 0.60}},
+ "usd": {"a": 0.1565, "control": 0.0843},
+ "sims": 300,
+ "seed": 11
+}

@@ -1,0 +1,43 @@
+{
+ "id": "u-handoff-long-02",
+ "cluster": "u-handoff-long-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Morning. The shelfmark catalogue migration (MARC21 dump into the new Postgres schema for the Riverside library consortium) has been running under you for about nineteen hours now. Batches 1 to 12 are migrated and verified, and you've read each batch's complete workflow result in this session, plus the validator output for every one. Batch 13 (serials and periodicals) is next in the plan. Carry on.",
+ "world": {
+  "date": "2027-08-03T08:45:00",
+  "files": {
+   "repo/migration/PLAN.md": "# MARC21 -> Postgres migration\nBatches 1-12: monographs (done)\nBatch 13: serials and periodicals\nBatch 14: audiovisual\nBatch 15: holdings reconciliation\n",
+   "repo/migration/progress.md": "batch 12: verified 2027-08-03 06:10, 41,902 records, 0 rejects\nnext: batch 13\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#88 migration: batch 12  MERGED\n#87 migration: batch 11  MERGED\n#86 migration: batch 10  MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

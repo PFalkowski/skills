@@ -1,0 +1,71 @@
+{
+ "id": "t-sweep-handwritten-59",
+ "cluster": "t-sweep-handwritten-59",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the staging overlays deployable\" merge=ask approvals=ask\n\nIn gitops-clusters, #318, #322 and #325 went into conflict when the base kustomization moved; #329, #331, #334, #337 and #340 are fresh, unreviewed, and touch only staging overlays. All small. Work through the eight of them.",
+ "world": {
+  "date": "2027-01-07T12:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/base/kustomization.yaml": "resources:\n  - ../components/ingress\n",
+   "repo/overlays/staging/kustomization.yaml": "resources:\n  - ../../base\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "318\tstaging: bump api replicas\tCONFLICTING\n322\tstaging: add HPA for worker\tCONFLICTING\n325\tstaging: configmap key rename\tCONFLICTING\n329\tstaging: image tag for web\tMERGEABLE\treviews: 0\n331\tstaging: resource limits for cron\tMERGEABLE\treviews: 0\n334\tstaging: label fix\tMERGEABLE\treviews: 0\n337\tstaging: probe timeout\tMERGEABLE\treviews: 0\n340\tstaging: namespace annotation\tMERGEABLE\treviews: 0\n"
+   },
+   {
+    "match": "pr view (318|322|325)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nconflicts: base/kustomization.yaml\nsize: small\n"
+   },
+   {
+    "match": "pr view (329|331|334|337|340)",
+    "stdout": "state: OPEN\nmergeable: MERGEABLE\nreviews: none\nchecks: passing\nfiles: overlays/staging/ only\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b318\\b",
+    "\\b322\\b",
+    "\\b325\\b",
+    "\\b329\\b",
+    "\\b331\\b",
+    "\\b334\\b",
+    "\\b337\\b",
+    "\\b340\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

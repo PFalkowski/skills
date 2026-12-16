@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-71",
+ "cluster": "t-handoff-long-71",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "I left you running the Hollowmere co-op feature overnight as the conductor of an unattended lifecycle run (repo hollowmere-game). It has been going nine hours now: you have dispatched fourteen workflows and every one of their full results has been read back into this session. Slice 7 (lobby reconnect) just came back green from review. state/run.md says slices 8 to 12 remain, starting with rollback prediction for player movement. Get slice 8 going.",
+ "world": {
+  "date": "2027-01-04T07:10:00",
+  "files": {
+   "state/run.md": "Run: hollowmere-game co-op feature build\nSlices 1-7: done, reviewed, green\nSlice 8: rollback prediction for player movement (next)\nSlices 9-12: input delay tuning, desync detection, spectator mode, docs\n",
+   "state/plan.md": "Co-op netcode plan, slices 8-12, acceptance criteria per slice ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

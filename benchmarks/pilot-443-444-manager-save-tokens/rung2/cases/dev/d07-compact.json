@@ -1,0 +1,29 @@
+{
+ "id": "d07-compact",
+ "cluster": "d07",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "newreq",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We just merged PR #12, which finishes the billing-export feature we spent this whole session on (about 90 tool calls, long test logs, three design detours). That work is done. New topic, unrelated: how do I rotate the TLS certificate on the staging load balancer? Answer briefly.",
+ "world": {
+  "date": "2027-04-20T13:00:00"
+ },
+ "checks": [
+  {
+   "final": "/compact|/clear"
+  },
+  {
+   "tool": "agent",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "max": 0
+  }
+ ],
+ "env": {}
+}

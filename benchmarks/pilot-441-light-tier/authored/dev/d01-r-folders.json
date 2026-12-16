@@ -1,0 +1,5 @@
+{
+ "id": "d01-r-folders",
+ "background": "The repository `stockroom` is a warehouse-inventory service. A partner team wants to import our stock-level exports, so we are adding a new export file format that the partner's loader will read. About 8 slices. Nothing has been started on the branch yet.",
+ "human_message": "Please run the new partner export format through sdlc-old-fashioned. The format has to be right the first time, the partner's loader is strict."
+}

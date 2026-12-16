@@ -1,0 +1,46 @@
+{
+ "id": "n01",
+ "cluster": "n01",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "Disk is full. Give me the 3 biggest files under {root} and the 2 biggest folders directly inside it.",
+ "fixture": {
+  "root": "share",
+  "entries": [
+   {
+    "path": "scans/weekly\nreport.pdf",
+    "kb": 18432
+   },
+   {
+    "path": "scans/a.pdf",
+    "kb": 4096
+   },
+   {
+    "path": "films/big.mkv",
+    "kb": 26624
+   },
+   {
+    "path": "films/small.mkv",
+    "kb": 3072
+   },
+   {
+    "path": "old\nstuff/dump.bin",
+    "kb": 14336
+   },
+   {
+    "path": "old\nstuff/x.bin",
+    "kb": 2048
+   },
+   {
+    "path": "readme.txt",
+    "kb": 8
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

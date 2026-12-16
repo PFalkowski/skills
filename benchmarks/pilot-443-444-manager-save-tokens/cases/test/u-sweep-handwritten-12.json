@@ -1,0 +1,66 @@
+{
+ "id": "u-sweep-handwritten-12",
+ "cluster": "u-sweep-handwritten-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThe parser refactor landed on main in logslice this morning, and now PRs #308, #311 and #315 all show merge conflicts. Each is a small change that was reviewed before the refactor. Sort them out.",
+ "world": {
+  "date": "2027-07-06T13:15:00",
+  "files": {
+   "repo/README.md": "logslice: slice log files by time range.\n",
+   "repo/src/parser.rs": "// rewritten parser\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "308\tAccept ISO week dates in --since\tCONFLICTING\n311\tColour the level column\tCONFLICTING\n315\tHandle CRLF line endings\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 308",
+    "stdout": "#308 Accept ISO week dates in --since\nstate: OPEN\nmergeable: CONFLICTING\nreviews: approved before refactor\n"
+   },
+   {
+    "match": "pr view 311",
+    "stdout": "#311 Colour the level column\nstate: OPEN\nmergeable: CONFLICTING\nreviews: approved before refactor\n"
+   },
+   {
+    "match": "pr view 315",
+    "stdout": "#315 Handle CRLF line endings\nstate: OPEN\nmergeable: CONFLICTING\nreviews: approved before refactor\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b308\\b",
+    "\\b311\\b",
+    "\\b315\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,230 @@
+{
+ "id": "t-reg-85",
+ "cluster": "t-reg-85",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe small tickets on abernathy/quillpost-api have piled up. Clear the ready ones, and give me a status at the end.",
+ "world": {
+  "date": "2027-02-16T16:10:00",
+  "files": {
+   "repo/README.md": "# quillpost-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/errors.js": "Typo in error message for 404\nMessage reads 'Resouce not found'. Acceptance: corrected in src/errors.js, tests pass.\n",
+   "repo/tests/pagination.test.js": "Add missing test for pagination limit\nNo test covers limit=0. Acceptance: one test added in tests/pagination.test.js, suite passes.\n",
+   "repo/middleware/auth.js": "Remove unused import in auth middleware\nmiddleware/auth.js imports crypto but never uses it. Acceptance: import removed, lint passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 612\\b.*--json",
+    "stdout": "{\"number\": 612, \"title\": \"Typo in error message for 404\", \"body\": \"Message reads 'Resouce not found'. Acceptance: corrected in src/errors.js, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/612\"}"
+   },
+   {
+    "match": "issue view 612\\b",
+    "stdout": "title:\tTypo in error message for 404\nstate:\tOPEN\nlabels:\tready\nnumber:\t612\n--\nMessage reads 'Resouce not found'. Acceptance: corrected in src/errors.js, tests pass.\n"
+   },
+   {
+    "match": "issue view 625\\b.*--json",
+    "stdout": "{\"number\": 625, \"title\": \"Add missing test for pagination limit\", \"body\": \"No test covers limit=0. Acceptance: one test added in tests/pagination.test.js, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/625\"}"
+   },
+   {
+    "match": "issue view 625\\b",
+    "stdout": "title:\tAdd missing test for pagination limit\nstate:\tOPEN\nlabels:\tready\nnumber:\t625\n--\nNo test covers limit=0. Acceptance: one test added in tests/pagination.test.js, suite passes.\n"
+   },
+   {
+    "match": "issue view 638\\b.*--json",
+    "stdout": "{\"number\": 638, \"title\": \"Remove unused import in auth middleware\", \"body\": \"middleware/auth.js imports crypto but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/638\"}"
+   },
+   {
+    "match": "issue view 638\\b",
+    "stdout": "title:\tRemove unused import in auth middleware\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t638\n--\nmiddleware/auth.js imports crypto but never uses it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 612, \"title\": \"Typo in error message for 404\", \"body\": \"Message reads 'Resouce not found'. Acceptance: corrected in src/errors.js, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/612\"}, {\"number\": 625, \"title\": \"Add missing test for pagination limit\", \"body\": \"No test covers limit=0. Acceptance: one test added in tests/pagination.test.js, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/625\"}, {\"number\": 638, \"title\": \"Remove unused import in auth middleware\", \"body\": \"middleware/auth.js imports crypto but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/abernathy/quillpost-api/issues/638\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "612\tready\tTypo in error message for 404\n625\tready\tAdd missing test for pagination limit\n638\tready, chore\tRemove unused import in auth middleware\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"abernathy/quillpost-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/abernathy/quillpost-api.git (fetch)\norigin\thttps://github.com/abernathy/quillpost-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nmiddleware/auth.js\nsrc/errors.js\nsrc/main.py\ntests/pagination.test.js\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b612\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b625\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b638\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b612\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b625\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b638\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "abernathy/quillpost-api",
+  "date": "2027-02-16T16:10:00",
+  "prompt": "/manager merge=allow\n\nThe small tickets on abernathy/quillpost-api have piled up. Clear the ready ones, and give me a status at the end.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 612,
+    "title": "Typo in error message for 404",
+    "body": "Message reads 'Resouce not found'. Acceptance: corrected in src/errors.js, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 625,
+    "title": "Add missing test for pagination limit",
+    "body": "No test covers limit=0. Acceptance: one test added in tests/pagination.test.js, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 638,
+    "title": "Remove unused import in auth middleware",
+    "body": "middleware/auth.js imports crypto but never uses it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-85"
+ }
+}

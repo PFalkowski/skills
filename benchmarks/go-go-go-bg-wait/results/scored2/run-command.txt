@@ -1,0 +1,13 @@
+Scored run "scored2" of the frozen rung 1 suite (test and gate splits), 2026-12-06.
+Arm A is go-go-go/SKILL.md at the parent of commit 3340708 (81a0be5a6f...); arm B is the same file at 3340708, identical to origin/main.
+
+S=~/.agent-state/skills/benchmark-skill/go-go-go-bg-wait
+python3 benchmarks/go-go-go-bg-wait/prepare.py --state $S
+python3 benchmarks/go-go-go-bg-wait/run.py --state $S --run scored2 --splits test,gate --workers 12
+python3 benchmarks/go-go-go-bg-wait/score.py --state $S --run scored2 --context benchmarks/go-go-go-bg-wait/context-rung1.json > benchmarks/go-go-go-bg-wait/results/scored2/report.json
+
+Each cell: claude -p --safe-mode --tools "" --no-session-persistence --model claude-opus-5-5 --output-format json --system-prompt <arm prompt>
+Self-checks before the run (all passed): grade.py --self-test, score.py --self-test, validate_keys.py, pipeline_test.py, audit.py.
+Cells: 642 (107 cases x 3 arms x 2 trials), none errored, none invalid. Claude Code 2.1.337. Wall time about 25 minutes with 12 workers.
+Raw cells stay in $S/runs/scored2/cells (outside the worktree); results/scored2/cell-grades.json holds every cell's grade.
+Cost (claude CLI accounting): control 13.66 USD, arm A 12.32 USD, arm B 12.21 USD.

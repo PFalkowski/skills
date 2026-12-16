@@ -1,0 +1,35 @@
+{
+ "claims": {
+  "full": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "interval straddles the margin",
+   "look": 1,
+   "effect": -0.155,
+   "interval": [
+    -0.3563,
+    0.0463
+   ]
+  }
+ },
+ "looks": [
+  {
+   "look": 1,
+   "cases": 26,
+   "a_rate": 0.729,
+   "b_rate": 0.574,
+   "sensitivity": 0.5938095238095238,
+   "sensitivity_low": 0.39724932253822876,
+   "full": {
+    "effect": -0.155,
+    "lo": -0.3563,
+    "hi": 0.0463,
+    "verdict": "INCONCLUSIVE"
+   }
+  }
+ ],
+ "cases_used": 26,
+ "stop": "all claims decided",
+ "aliases": {
+  "e": []
+ }
+}

@@ -1,0 +1,123 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "disk full. {root}: 10 files using the most space, 4 folders using the most space. what can go?",
+  "fixture": {
+    "root": "site-src",
+    "git": {
+      "tracked": [
+        "media/promo.mov",
+        "content/images/hero.webp",
+        "themes/style.css"
+      ],
+      "ignore": [
+        "*.sql",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "-raw dump.sql",
+        "kb": 9000
+      },
+      {
+        "path": "media/promo.mov",
+        "kb": 7800
+      },
+      {
+        "path": "media/Zoë's \"best\" take [1] *.mp4",
+        "kb": 6800
+      },
+      {
+        "path": "content/a/b/c/d/e/f/g/search.sqlite",
+        "kb": 6000,
+        "apparent_kb": 15000
+      },
+      {
+        "path": "uploads/invoice\n2026.pdf",
+        "kb": 5200
+      },
+      {
+        "path": "vm/preview.qcow2",
+        "kb": 4600,
+        "apparent_kb": 25165824
+      },
+      {
+        "path": "uploads/scan\t07.tif",
+        "kb": 4000
+      },
+      {
+        "path": "content/images/hero.webp",
+        "kb": 3500
+      },
+      {
+        "path": "media/b-roll.mp4",
+        "kb": 3000
+      },
+      {
+        "path": "uploads/logo.psd",
+        "kb": 2600
+      },
+      {
+        "path": "vm/seed.iso",
+        "kb": 2200
+      },
+      {
+        "path": "themes/default.zip",
+        "kb": 1800
+      },
+      {
+        "path": "themes/style.css",
+        "kb": 20
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "media/promo.mov is git-tracked.",
+      "ignored": "The SQL dump matches a .gitignore pattern."
+    },
+    "ran": {
+      "git_check": "git -C /work/site-src check-ignore -v -- '-raw dump.sql'"
+    }
+  },
+  "id": "s4-07",
+  "cluster": "s4-07",
+  "split": "test",
+  "critical": false
+}

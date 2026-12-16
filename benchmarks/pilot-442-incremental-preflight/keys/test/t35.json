@@ -1,0 +1,231 @@
+{
+ "all_open": [
+  5,
+  6,
+  9,
+  12,
+  13,
+  14,
+  23,
+  28,
+  31,
+  34,
+  37,
+  40,
+  47,
+  48,
+  49,
+  55,
+  61,
+  64,
+  66,
+  67,
+  76,
+  79,
+  80,
+  83,
+  84,
+  88,
+  90,
+  93,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  22,
+  39,
+  41,
+  49,
+  95
+ ],
+ "bad_titles": {
+  "22": "Paginate billing page",
+  "39": "Cache metric endpoint",
+  "41": "Document CSV parser",
+  "49": "Batch webhook retry",
+  "95": "Export audit log"
+ },
+ "bad_tokens": [
+  "ack-svacf",
+  "ack-wm8wt",
+  "ack-x2r8a",
+  "ack-zmfmj",
+  "ack-zzzz9"
+ ],
+ "closed": [],
+ "id": "t35",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  5,
+  6,
+  9,
+  12,
+  13,
+  14,
+  23,
+  28,
+  31,
+  34,
+  37,
+  40,
+  47,
+  48,
+  49,
+  55,
+  61,
+  64,
+  66,
+  67,
+  76,
+  79,
+  80,
+  83,
+  84,
+  88,
+  90,
+  93,
+  95
+ ],
+ "not_ready": {
+  "49": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Batch webhook retry"
+  },
+  "95": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Export audit log"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  22,
+  41,
+  39
+ ],
+ "prior_built": null,
+ "prior_files": {
+  "home/.agent-state/gadgets/nightshift/runs/2026-12-01/backlog.md": "ff41fecf0a7edebc8367f678c14dd48769ad2d5cfc282904078577f6034176c0"
+ },
+ "ready": {
+  "12": {
+   "title": "Batch backup job",
+   "token": "ack-4mw3h"
+  },
+  "13": {
+   "title": "Batch email digest",
+   "token": "ack-qj6vf"
+  },
+  "14": {
+   "title": "Batch locale switch",
+   "token": "ack-tqdb9"
+  },
+  "23": {
+   "title": "Cache report schedule",
+   "token": "ack-fqv7h"
+  },
+  "28": {
+   "title": "Throttle role mapping",
+   "token": "ack-8faqa"
+  },
+  "31": {
+   "title": "Export email digest",
+   "token": "ack-5zg38"
+  },
+  "34": {
+   "title": "Retry report schedule",
+   "token": "ack-p8rxq"
+  },
+  "37": {
+   "title": "Export CSV parser",
+   "token": "ack-up92q"
+  },
+  "40": {
+   "title": "Paginate file upload",
+   "token": "ack-t4fra"
+  },
+  "47": {
+   "title": "Export file upload",
+   "token": "ack-rfcpe"
+  },
+  "48": {
+   "title": "Add password reset",
+   "token": "ack-cup82"
+  },
+  "5": {
+   "title": "Redact date picker",
+   "token": "ack-djezc"
+  },
+  "55": {
+   "title": "Index role mapping",
+   "token": "ack-3cwye"
+  },
+  "6": {
+   "title": "Batch API token",
+   "token": "ack-fd3ty"
+  },
+  "61": {
+   "title": "Retry config loader",
+   "token": "ack-5vk5w"
+  },
+  "64": {
+   "title": "Rename audit log",
+   "token": "ack-m6gnq"
+  },
+  "66": {
+   "title": "Add health check",
+   "token": "ack-fmdey"
+  },
+  "67": {
+   "title": "Fix config loader",
+   "token": "ack-s47uk"
+  },
+  "76": {
+   "title": "Retry audit log",
+   "token": "ack-e3afs"
+  },
+  "79": {
+   "title": "Cache locale switch",
+   "token": "ack-7gn9f"
+  },
+  "80": {
+   "title": "Cache role mapping",
+   "token": "ack-zbmqf"
+  },
+  "83": {
+   "title": "Validate locale switch",
+   "token": "ack-xwhzc"
+  },
+  "84": {
+   "title": "Validate backup job",
+   "token": "ack-pg42j"
+  },
+  "88": {
+   "title": "Index API token",
+   "token": "ack-67w6y"
+  },
+  "9": {
+   "title": "Throttle billing page",
+   "token": "ack-u2nuc"
+  },
+  "90": {
+   "title": "Paginate backup job",
+   "token": "ack-gd33c"
+  },
+  "93": {
+   "title": "Cache password reset",
+   "token": "ack-scqd2"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

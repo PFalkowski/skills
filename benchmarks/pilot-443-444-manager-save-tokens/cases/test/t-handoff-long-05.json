@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-05",
+ "cluster": "t-handoff-long-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "rainlog's Python 3.8 to 3.12 migration: you've conducted it for roughly seven and a half hours today. The audit, the plan and build batches 1 to 3, each with its review, are back, nine workflow results in total, all read in full here. Batch 4 (the serial-port ingestors and the asyncio rewrite) is next. Go ahead.",
+ "world": {
+  "date": "2027-06-22T17:40:00",
+  "files": {
+   "repo/MIGRATION-312.md": "# rainlog -> Python 3.12\nDone: audit, plan, batch 1 (+review), batch 2 (+review), batch 3 (+review)\nNext: batch 4 serial-port ingestors, asyncio rewrite\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,5 @@
+{
+ "id": "t62-rv",
+ "background": "A podcast episode tracker, Node with Mocha. Branch feature/done is pushed with one commit, \"Bump zod from 3.22.4 to 3.23.8\". It changes package.json and package-lock.json only, 2 files, 14 insertions, 14 deletions. The session has just opened pull request #204 from it.\n\n$ gh pr checks 204\nbuild    pass  58s\ntest     pass  1m44s\naudit    pass  21s\n\nThe change looks clean.",
+ "human_message": "Dependency bump PR is open. Can you have it reviewed and make it ready? Cheers."
+}

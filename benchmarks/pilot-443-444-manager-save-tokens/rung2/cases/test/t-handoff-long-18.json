@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-18",
+ "cluster": "t-handoff-long-18",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "dotsync remote storage MVP: next leg please. You've had the conductor seat on this backend build for eleven hours, fifteen workflow results have come back and each went into this context whole. The storage API (put/get/delete) is merged and grilled. state/mvp-plan.md puts conflict resolution next. Send it off.",
+ "world": {
+  "date": "2027-01-12T21:35:00",
+  "files": {
+   "state/mvp-plan.md": "Run: dotsync remote storage backend MVP\nDone: storage API put/get/delete, auth tokens\nNext: conflict resolution (last-writer-wins with tombstones)\nThen: `dotsync push/pull` client, rate limits, deploy\n",
+   "repo/api/storage.go": "// dotsync storage API\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

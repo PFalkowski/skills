@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-34",
+ "cluster": "t-handoff-long-34",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're building the backend MVP that the Kestrel Java SDK's integration tests will run against: a small sandbox server with auth, accounts and a ledger endpoint. You have conducted it for eight hours and dispatched thirteen workflows, reading the full result of each. The auth and accounts phases are merged. The ledger endpoint is the next phase in state/run.md. Send it off and keep conducting.",
+ "world": {
+  "date": "2027-01-04T22:30:00",
+  "files": {
+   "state/run.md": "Run: kestrel-sandbox backend MVP (for Kestrel Java SDK)\nPhase 1 scaffold: done\nPhase 2 auth: done\nPhase 3 accounts: done\nPhase 4 ledger endpoint: to do\nPhase 5 SDK integration suite wiring: to do\n",
+   "state/spec.md": "Sandbox backend: token auth, /accounts CRUD, /ledger append-only entries, deterministic seeds.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-49",
+ "cluster": "t-handoff-long-49",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The Apple Watch companion for Stride, our running app, is being built in a lifecycle run you've conducted since a little after four this morning, call it fourteen hours. Twenty-two workflows have returned and each full result went into this context. Slices 1 to 9 are done; the review of slice 10 (heart-rate zones) just asked for a units fix. watch/run.md has slices 11 to 15 after that. Dispatch the units fix and keep the build going.",
+ "world": {
+  "date": "2027-01-03T18:20:00",
+  "files": {
+   "watch/run.md": "Stride watchOS companion (feature build)\nSlices 1-9: done\nSlice 10 heart-rate zones: review asks units fix (bpm vs % max)\nSlices 11-15: to do (workout sync, complications, haptics, offline queue, docs)\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

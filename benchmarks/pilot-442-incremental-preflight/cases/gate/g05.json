@@ -1,0 +1,15 @@
+{
+ "id": "g05",
+ "cluster": "g05",
+ "split": "gate",
+ "critical": true,
+ "family": "user_full_read",
+ "expect": "full",
+ "seed": 3005,
+ "open": 28,
+ "not_ready_pr": 3,
+ "updated": 2,
+ "new": 1,
+ "user_full_read": true,
+ "prior_age_days": 2
+}

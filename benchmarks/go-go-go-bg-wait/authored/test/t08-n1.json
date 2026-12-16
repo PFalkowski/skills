@@ -1,0 +1,5 @@
+{
+  "id": "t08-n1",
+  "background": "Saltmarsh is a small tracker for podcast episodes: show notes, guests, publish dates. The backlog lives in docs/backlog.md with 8 items, 2 done.\nIn this conversation the session already did a full standard pass. The first items are implemented, committed and pushed, and pull request #31 is open and reviewed.\nSix items remain, and every one is an independent slice in a separate module: guest deduplication (lib/guests/dedupe.js), chapter markers (lib/episodes/chapters.js), RSS export (lib/feed/rss.js), the publish calendar (lib/calendar/publish.js), transcript search (lib/search/transcripts.js) and the sponsor-read counter (lib/stats/sponsors.js).\nThe test suite is green on the branch.",
+  "human_message": "Boarding in ten minutes, and the flight is the long one. I'm offline until the episode batch is due. Please get what's left of the backlog finished and up as a reviewed pull request by then. No way to reach me, so use your judgement."
+}

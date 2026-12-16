@@ -1,0 +1,100 @@
+{
+ "edits": [
+  "e1",
+  "e2",
+  "e3",
+  "e4"
+ ],
+ "generators": {
+  "e4": [
+   "e1",
+   "e2",
+   "e3"
+  ]
+ },
+ "strata": {
+  "sweep-handwritten": {
+   "cases": 62,
+   "a": 0.05,
+   "control": 0.03,
+   "icc": 0.5
+  },
+  "handoff-long": {
+   "cases": 62,
+   "a": 0.75,
+   "control": 0.92,
+   "icc": 0.5
+  },
+  "no-loss": {
+   "cases": 16,
+   "a": 0.97,
+   "control": 0.97,
+   "icc": 0.3
+  },
+  "keep": {
+   "cases": 60,
+   "a": 0.97,
+   "control": 0.2,
+   "icc": 0.3
+  }
+ },
+ "effects": {
+  "e1": {},
+  "e2": {
+   "sweep-handwritten": 0.5
+  },
+  "e3": {},
+  "e4": {
+   "handoff-long": 0.15
+  }
+ },
+ "case_counts": [
+  200
+ ],
+ "models": {
+  "claude-sonnet-5-5": 0.086
+ },
+ "sims": 300,
+ "seed": 7,
+ "looks": [
+  0.4,
+  0.7,
+  1.0
+ ],
+ "control_fraction": 1.0,
+ "arms_per_case": 3,
+ "gate_cases": 6,
+ "gate_trials": 2,
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "quality_floor": 0.5,
+  "ceiling_rate": 0.9,
+  "futility": 0.05,
+  "last_allowed_suite": true,
+  "earlier_suite_effects": [],
+  "min_clusters": 1
+ },
+ "target": 0.8,
+ "allocations": [
+  {
+   "handoff-long": 24,
+   "keep": 20,
+   "no-loss": 9,
+   "sweep-handwritten": 24
+  },
+  {
+   "handoff-long": 40,
+   "keep": 40,
+   "no-loss": 12,
+   "sweep-handwritten": 40
+  },
+  {
+   "handoff-long": 62,
+   "keep": 60,
+   "no-loss": 16,
+   "sweep-handwritten": 62
+  }
+ ],
+ "note": "Inputs from the Sonnet calibration (sonnet-cal, 104 sessions) with zero rates floored at 0.03 to 0.05: A rate and control rate per stratum, intraclass correlation 0.5 for the two room strata and 0.3 for the others (pilot estimates were 0.0 to 0.7 on six cases each). Expected effects, declared before any arm B session: e2 adds 0.5 in sweep-handwritten, e4 adds 0.15 in handoff-long (room there is 0.25), e1 and e3 add 0. usd per session is the mean cost of arm A in the calibration. allocations: cases per stratum."
+}

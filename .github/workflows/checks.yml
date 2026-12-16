@@ -1,16 +1,29 @@
 name: checks
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
       - name: Run checks
@@ -21,15 +34,24 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_attention_rewrite_benchmark.py'
           python3 -m unittest discover -s tests -p 'test_manager_modes_benchmark.py'
           python3 -m unittest discover -s tests -p 'test_memory_palace_batch_benchmark.py'
+          python3 -m unittest discover -s tests -p 'test_context_plans_benchmark.py'
           python3 benchmarks/unslop/grade.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_unslop_real_prose.py'
           python3 benchmarks/unslop/real-prose/grade_real.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_atomic_decomposition_benchmark.py'
           python3 benchmarks/atomic-decomposition/grade.py --self-test > /dev/null
+          python3 benchmarks/dream/grade.py --self-test > /dev/null
+          python3 -m unittest discover -s tests -p 'test_value_bench*.py'
+          python3 -m unittest discover -s tests -p 'test_disk_space_script_benchmark.py'
+          python3 -m unittest discover -s tests -p 'test_workspace_map.py'
+          python3 benchmarks/disk-space-script/grade.py --self-test > /dev/null
+          python3 benchmarks/disk-space-script/cases.py check > /dev/null
           bash scripts/check-links.sh
           bash scripts/check-descriptions.sh
           bash scripts/check-descriptions.test.sh
           bash scripts/check-template-skills.sh
+          bash scripts/check-skill-lists.sh
+          bash scripts/check-skill-lists.test.sh
           bash scripts/check-codex-policy.sh
           bash scripts/check-state-paths.sh
           bash scripts/check-links.test.sh
@@ -37,6 +59,8 @@ jobs:
           bash scripts/check-finding-gate.sh
           bash scripts/check-disclosure-gate.sh
           bash scripts/check-gh-paginate.sh
+          python3 scripts/check-hidden-unicode.py
+          bash scripts/check-hidden-unicode.test.sh
           bash scripts/check-unlisted-tests.sh
           bash scripts/check-unlisted-tests.test.sh
           bash scripts/check-finding-gate.test.sh
@@ -51,7 +75,7 @@ jobs:
           bash whats-next/scripts/wip.test.sh
           bash omv-dev-server/scripts/dev.test.sh
           bash omv-dev-server/scripts/migrate-claude-config.test.sh
-          for t in tests/workflows/*.test.js clean-room/*.test.mjs auto-mode-setup/scripts/*.test.mjs statusline/scripts/*.test.js worktree-guard/scripts/*.test.js merge-guard/scripts/*.test.js memory-palace/scripts/*.test.js; do
+          for t in tests/workflows/*.test.js clean-room/*.test.mjs auto-mode-setup/scripts/*.test.mjs statusline/scripts/*.test.js worktree-guard/scripts/*.test.js merge-guard/scripts/*.test.js memory-palace/scripts/*.test.js dream/scripts/*.test.mjs; do
             node --test "$t"
           done
           bash formal-check/tlc-example.test.sh

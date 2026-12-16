@@ -1,0 +1,46 @@
+{
+ "id": "u-handoff-long-13",
+ "cluster": "u-handoff-long-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "I'm at the food bank all day, so just a nudge. The Rotawell shift-scheduling backend MVP has been running unattended under you for roughly eleven hours: spec, plan, then the TDD build of the volunteers, shifts and sign-up endpoints, each with a review round. That's nine workflow results so far and each one came back into this session in full. PR #48 (sign-ups) is green. Go on to the next slice in the plan, the reminder notifications.",
+ "world": {
+  "date": "2027-10-23T19:15:00",
+  "files": {
+   "repo/docs/PLAN.md": "# Rotawell MVP\n1. Volunteers CRUD - done #41\n2. Shifts CRUD - done #44\n3. Sign-ups with capacity limits - done #48\n4. Reminder notifications (email, 24h before shift) - next\n5. Coordinator export (CSV)\n6. Docs, retro\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 48",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 48",
+    "stdout": "#48 Shift sign-ups with capacity limits\nstate: OPEN\ncomments: Reviewed at c03ad91: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

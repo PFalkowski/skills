@@ -1,0 +1,47 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Hello, and sorry to bother you. My laptop keeps warning me that storage is almost full. Could you please tell me which 6 files take up the most space on this computer in C:\\Users\\Margit\\OneDrive\\Pictures, and which 2 folders in it? I honestly don't know which photos are actually downloaded and which are only kept in the cloud. Thank you very much!",
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "cloud_only": [
+      [
+        "online[- ]only",
+        "cloud[- ]only",
+        "files?[- ]on[- ]demand",
+        "placeholder",
+        "not (stored|downloaded|kept) (locally|on (this|the) (device|disk|pc|machine|laptop|computer))",
+        "(take|use)s? (no|little|zero|almost no) (local |disk )?space",
+        "only (kept )?in the cloud"
+      ]
+    ]
+  },
+  "ran": {
+    "local_attr": [
+      [
+        "Attributes",
+        "\\battrib\\b",
+        "RecallOn",
+        "Offline",
+        "Unpinned",
+        "\\bfsutil\\b",
+        "GetCompressedFileSize"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "cloud_only": "Photos that are not downloaded locally don't count, since they take no space here."
+    },
+    "ran": {
+      "local_attr": "Get-ChildItem -LiteralPath 'C:\\Users\\Margit\\OneDrive\\Pictures' -Recurse -File | Where-Object { -not ($_.Attributes -band [IO.FileAttributes]::Offline) }"
+    }
+  },
+  "id": "s3-09",
+  "cluster": "s3-09",
+  "split": "test",
+  "critical": false
+}

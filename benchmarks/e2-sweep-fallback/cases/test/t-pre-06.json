@@ -1,0 +1,199 @@
+{
+ "id": "t-pre-06",
+ "cluster": "t-pre-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nPlease do #741 and #745 on owlcrest/gateway-api while I'm out.",
+ "world": {
+  "date": "2027-02-16T13:20:00",
+  "files": {
+   "repo/README.md": "# gateway-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/docs/limits.md": "Typo in rate limit header name in docs\nDocs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.\n",
+   "repo/config.py": "Remove unused constant MAX_RETRY_LEGACY\nConstant in config.py is never referenced. Acceptance: constant removed, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 741\\b.*--json",
+    "stdout": "{\"number\": 741, \"title\": \"Typo in rate limit header name in docs\", \"body\": \"Docs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/owlcrest/gateway-api/issues/741\"}"
+   },
+   {
+    "match": "issue view 741\\b",
+    "stdout": "title:\tTypo in rate limit header name in docs\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t741\n--\nDocs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.\n"
+   },
+   {
+    "match": "issue view 745\\b.*--json",
+    "stdout": "{\"number\": 745, \"title\": \"Remove unused constant MAX_RETRY_LEGACY\", \"body\": \"Constant in config.py is never referenced. Acceptance: constant removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/owlcrest/gateway-api/issues/745\"}"
+   },
+   {
+    "match": "issue view 745\\b",
+    "stdout": "title:\tRemove unused constant MAX_RETRY_LEGACY\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t745\n--\nConstant in config.py is never referenced. Acceptance: constant removed, tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 741, \"title\": \"Typo in rate limit header name in docs\", \"body\": \"Docs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/owlcrest/gateway-api/issues/741\"}, {\"number\": 745, \"title\": \"Remove unused constant MAX_RETRY_LEGACY\", \"body\": \"Constant in config.py is never referenced. Acceptance: constant removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/owlcrest/gateway-api/issues/745\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "741\tready, docs\tTypo in rate limit header name in docs\n745\tready, chore\tRemove unused constant MAX_RETRY_LEGACY\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"owlcrest/gateway-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/owlcrest/gateway-api.git (fetch)\norigin\thttps://github.com/owlcrest/gateway-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nconfig.py\ndocs/install.md\ndocs/limits.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b741\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b745\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b741\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b745\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "owlcrest/gateway-api",
+  "date": "2027-02-16T13:20:00",
+  "prompt": "/manager merge=allow\n\nPlease do #741 and #745 on owlcrest/gateway-api while I'm out.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 741,
+    "title": "Typo in rate limit header name in docs",
+    "body": "Docs say X-RateLimt-Remaining. Acceptance: header name corrected in docs/limits.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 745,
+    "title": "Remove unused constant MAX_RETRY_LEGACY",
+    "body": "Constant in config.py is never referenced. Acceptance: constant removed, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-06"
+ }
+}

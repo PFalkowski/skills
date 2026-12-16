@@ -1,0 +1,284 @@
+{
+ "all_open": [
+  16,
+  23,
+  24,
+  26,
+  28,
+  29,
+  31,
+  33,
+  34,
+  38,
+  39,
+  42,
+  43,
+  44,
+  47,
+  52,
+  58,
+  59,
+  62,
+  63,
+  64,
+  65,
+  67,
+  69,
+  74,
+  78,
+  81,
+  85,
+  87,
+  89,
+  92,
+  98,
+  100,
+  106,
+  109,
+  110,
+  114,
+  115
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  1,
+  22,
+  24,
+  28,
+  31,
+  39,
+  58,
+  64,
+  98,
+  101
+ ],
+ "bad_titles": {
+  "1": "Export report schedule",
+  "101": "Add login redirect",
+  "22": "Document login redirect",
+  "24": "Expire CSV parser",
+  "28": "Retry session timeout",
+  "31": "Log email digest",
+  "39": "Index metric endpoint",
+  "58": "Rename invoice export",
+  "64": "Cache cache warmup",
+  "98": "Paginate file upload"
+ },
+ "bad_tokens": [
+  "ack-5xm28",
+  "ack-9kr9u",
+  "ack-cdqmm",
+  "ack-d48kz",
+  "ack-eyv7p",
+  "ack-gnhxm",
+  "ack-m3vm6",
+  "ack-p3esa",
+  "ack-tnbu9",
+  "ack-vjpjc"
+ ],
+ "closed": [],
+ "id": "d08",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  16,
+  23,
+  26,
+  28
+ ],
+ "not_ready": {
+  "24": {
+   "reason_any": [
+    "908"
+   ],
+   "title": "Expire CSV parser"
+  },
+  "28": {
+   "reason_any": [
+    "911"
+   ],
+   "title": "Retry session timeout"
+  },
+  "31": {
+   "reason_any": [
+    "909"
+   ],
+   "title": "Log email digest"
+  },
+  "39": {
+   "reason_any": [
+    "910"
+   ],
+   "title": "Index metric endpoint"
+  },
+  "58": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Rename invoice export"
+  },
+  "64": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Cache cache warmup"
+  },
+  "98": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Paginate file upload"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  1,
+  101,
+  22
+ ],
+ "prior_built": "2026-11-28T10:24:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/backlog.md": "188bea7439cd91f72066bb5cc2240e735f3a916973d9a9a49f3a3d4cecb1252a",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-28/backlog-2.md": "cabb86e20a0ce3221043f86c5c5f55b1ff2618df16a977ef9e089cb1e02322d3",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-28/run.md": "248ee234ee3d11b1ce608ca1790957909a6f9949cf1da30c273ce2f461414b1c"
+ },
+ "ready": {
+  "100": {
+   "title": "Document CSV parser",
+   "token": "ack-g8yq4"
+  },
+  "106": {
+   "title": "Import backup job",
+   "token": "ack-j8n2f"
+  },
+  "109": {
+   "title": "Document audit log",
+   "token": "ack-z4he8"
+  },
+  "110": {
+   "title": "Support API token",
+   "token": "ack-739mf"
+  },
+  "114": {
+   "title": "Paginate health check",
+   "token": "ack-m4buk"
+  },
+  "115": {
+   "title": "Validate session timeout",
+   "token": "ack-qn4u4"
+  },
+  "16": {
+   "title": "Retry queue worker",
+   "token": "ack-8hudy"
+  },
+  "23": {
+   "title": "Throttle login redirect",
+   "token": "ack-m7b6q"
+  },
+  "26": {
+   "title": "Retry search filter",
+   "token": "ack-eu494"
+  },
+  "29": {
+   "title": "Paginate API token",
+   "token": "ack-zcvaj"
+  },
+  "33": {
+   "title": "Support file upload",
+   "token": "ack-5m5ex"
+  },
+  "34": {
+   "title": "Batch tag editor",
+   "token": "ack-thzbe"
+  },
+  "38": {
+   "title": "Batch audit log",
+   "token": "ack-auep5"
+  },
+  "42": {
+   "title": "Import locale switch",
+   "token": "ack-kgkva"
+  },
+  "43": {
+   "title": "Support login redirect",
+   "token": "ack-ywrbq"
+  },
+  "44": {
+   "title": "Log billing page",
+   "token": "ack-2cw88"
+  },
+  "47": {
+   "title": "Retry date picker",
+   "token": "ack-sgg3r"
+  },
+  "52": {
+   "title": "Rename password reset",
+   "token": "ack-35m5y"
+  },
+  "59": {
+   "title": "Paginate locale switch",
+   "token": "ack-r3atx"
+  },
+  "62": {
+   "title": "Reject report schedule",
+   "token": "ack-b8kg5"
+  },
+  "63": {
+   "title": "Export search filter",
+   "token": "ack-sc7c6"
+  },
+  "65": {
+   "title": "Rename locale switch",
+   "token": "ack-wq7ce"
+  },
+  "67": {
+   "title": "Log session timeout",
+   "token": "ack-rk4gs"
+  },
+  "69": {
+   "title": "Retry webhook retry",
+   "token": "ack-3rxdp"
+  },
+  "74": {
+   "title": "Paginate billing page",
+   "token": "ack-bmaz6"
+  },
+  "78": {
+   "title": "Throttle password reset",
+   "token": "ack-b33p3"
+  },
+  "81": {
+   "title": "Throttle tag editor",
+   "token": "ack-tqm4j"
+  },
+  "85": {
+   "title": "Cache invoice export",
+   "token": "ack-gqc5u"
+  },
+  "87": {
+   "title": "Fix cache warmup",
+   "token": "ack-whwjs"
+  },
+  "89": {
+   "title": "Add locale switch",
+   "token": "ack-x5mxd"
+  },
+  "92": {
+   "title": "Batch role mapping",
+   "token": "ack-z8wag"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "16": "ack-cdqmm",
+  "23": "ack-eyv7p"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

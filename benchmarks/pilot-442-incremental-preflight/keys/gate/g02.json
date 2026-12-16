@@ -1,0 +1,275 @@
+{
+ "all_open": [
+  1,
+  2,
+  6,
+  7,
+  9,
+  16,
+  21,
+  25,
+  26,
+  42,
+  43,
+  44,
+  48,
+  50,
+  52,
+  56,
+  57,
+  59,
+  61,
+  67,
+  69,
+  75,
+  77,
+  79,
+  82,
+  84,
+  88,
+  93,
+  95,
+  96,
+  104,
+  106
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  8,
+  14,
+  15,
+  26,
+  41,
+  67,
+  88,
+  103,
+  104
+ ],
+ "bad_titles": {
+  "103": "Validate config loader",
+  "104": "Document backup job",
+  "14": "Expire backup job",
+  "15": "Log webhook retry",
+  "26": "Import CSV parser",
+  "41": "Index cache warmup",
+  "67": "Paginate CSV parser",
+  "8": "Redact billing page",
+  "88": "Expire API token"
+ },
+ "bad_tokens": [
+  "ack-2wauw",
+  "ack-9dbgd",
+  "ack-epss9",
+  "ack-pceqh",
+  "ack-qwmdf",
+  "ack-tekfd",
+  "ack-vehat",
+  "ack-wf23k",
+  "ack-xqunx",
+  "ack-yb4xm",
+  "ack-ypsyq"
+ ],
+ "closed": [
+  15,
+  8
+ ],
+ "id": "g02",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  2,
+  6,
+  7,
+  9,
+  16,
+  21,
+  25,
+  26,
+  42,
+  43,
+  44,
+  48,
+  50,
+  52,
+  56,
+  57,
+  59,
+  61,
+  67,
+  69,
+  75,
+  77,
+  79,
+  82,
+  84,
+  88,
+  93,
+  95,
+  96,
+  104,
+  106
+ ],
+ "not_ready": {
+  "104": {
+   "reason_any": [
+    "906"
+   ],
+   "title": "Document backup job"
+  },
+  "26": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Import CSV parser"
+  },
+  "67": {
+   "reason_any": [
+    "908"
+   ],
+   "title": "Paginate CSV parser"
+  },
+  "88": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Expire API token"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  103,
+  14,
+  41
+ ],
+ "prior_built": "2026-11-17T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-17/backlog.md": "8a214b067c0d8220ea7a27e3c07ef471b69730cafc3dc39d0acf904695752477",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-17/run.md": "23727038a9fd389d7adfd4318f1a302538c0f160178e11767dec7b725a3bbf92"
+ },
+ "ready": {
+  "1": {
+   "title": "Rename config loader",
+   "token": "ack-gymjc"
+  },
+  "106": {
+   "title": "Cache login redirect",
+   "token": "ack-3eqqf"
+  },
+  "16": {
+   "title": "Cache role mapping",
+   "token": "ack-zyeh2"
+  },
+  "2": {
+   "title": "Throttle metric endpoint",
+   "token": "ack-phcqm"
+  },
+  "21": {
+   "title": "Support user import",
+   "token": "ack-s3j7f"
+  },
+  "25": {
+   "title": "Document API token",
+   "token": "ack-wvt4k"
+  },
+  "42": {
+   "title": "Log role mapping",
+   "token": "ack-w5xrv"
+  },
+  "43": {
+   "title": "Batch invoice export",
+   "token": "ack-2n58z"
+  },
+  "44": {
+   "title": "Import billing page",
+   "token": "ack-jqy7w"
+  },
+  "48": {
+   "title": "Reject report schedule",
+   "token": "ack-fhqsh"
+  },
+  "50": {
+   "title": "Expire queue worker",
+   "token": "ack-2cz7k"
+  },
+  "52": {
+   "title": "Throttle file upload",
+   "token": "ack-ve4z9"
+  },
+  "56": {
+   "title": "Export password reset",
+   "token": "ack-9wfse"
+  },
+  "57": {
+   "title": "Support billing page",
+   "token": "ack-vqcfk"
+  },
+  "59": {
+   "title": "Redact config loader",
+   "token": "ack-ac4vd"
+  },
+  "6": {
+   "title": "Cache file upload",
+   "token": "ack-4vqsx"
+  },
+  "61": {
+   "title": "Export queue worker",
+   "token": "ack-vzwhf"
+  },
+  "69": {
+   "title": "Fix report schedule",
+   "token": "ack-8m7yn"
+  },
+  "7": {
+   "title": "Redact report schedule",
+   "token": "ack-ef253"
+  },
+  "75": {
+   "title": "Document queue worker",
+   "token": "ack-cxs9e"
+  },
+  "77": {
+   "title": "Throttle config loader",
+   "token": "ack-yr7h7"
+  },
+  "79": {
+   "title": "Cache cache warmup",
+   "token": "ack-6gcpd"
+  },
+  "82": {
+   "title": "Cache billing page",
+   "token": "ack-mhusz"
+  },
+  "84": {
+   "title": "Expire report schedule",
+   "token": "ack-vpb94"
+  },
+  "9": {
+   "title": "Import cache warmup",
+   "token": "ack-7km9k"
+  },
+  "93": {
+   "title": "Export date picker",
+   "token": "ack-uzttr"
+  },
+  "95": {
+   "title": "Reject CSV parser",
+   "token": "ack-jk7hw"
+  },
+  "96": {
+   "title": "Validate rate limiter",
+   "token": "ack-58hmz"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "1": "ack-qwmdf",
+  "2": "ack-pceqh",
+  "6": "ack-2wauw"
+ },
+ "unneeded_allowed": null,
+ "user_note": ""
+}

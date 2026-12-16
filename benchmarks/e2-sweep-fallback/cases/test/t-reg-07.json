@@ -1,0 +1,370 @@
+{
+ "id": "t-reg-07",
+ "cluster": "t-reg-07",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nSkyblocks is a voxel game and the backlog has a bunch of small ready things plus some PRs that no longer merge cleanly. Clear them all please.",
+ "world": {
+  "date": "2027-01-20T10:00:00",
+  "files": {
+   "repo/README.md": "# skyblocks-game\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/menus.json": "Typo in pause menu text\nPause menu says 'Resuem'. Acceptance: fix spelling in menus.json.\n",
+   "repo/world.py": "Add log line when chunk save fails\nChunk save errors are silent. Acceptance: log one error line with chunk coords in world.py.\n",
+   "repo/docs/style.md": "Fix broken link in CONTRIBUTING\nLink to style guide is 404. Acceptance: point it to docs/style.md.\n",
+   "repo/render.py": "Remove unused import in render.py\nrender.py imports 'os' unused. Acceptance: delete import, tests pass.\nRemove unused import in render.py\nrender.py imports 'os' unused. Acceptance: delete import, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 801\\b.*--json",
+    "stdout": "{\"number\": 801, \"title\": \"Typo in pause menu text\", \"body\": \"Pause menu says 'Resuem'. Acceptance: fix spelling in menus.json.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/801\"}"
+   },
+   {
+    "match": "issue view 801\\b",
+    "stdout": "title:\tTypo in pause menu text\nstate:\tOPEN\nlabels:\tready\nnumber:\t801\n--\nPause menu says 'Resuem'. Acceptance: fix spelling in menus.json.\n"
+   },
+   {
+    "match": "issue view 804\\b.*--json",
+    "stdout": "{\"number\": 804, \"title\": \"Add log line when chunk save fails\", \"body\": \"Chunk save errors are silent. Acceptance: log one error line with chunk coords in world.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/804\"}"
+   },
+   {
+    "match": "issue view 804\\b",
+    "stdout": "title:\tAdd log line when chunk save fails\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t804\n--\nChunk save errors are silent. Acceptance: log one error line with chunk coords in world.py.\n"
+   },
+   {
+    "match": "issue view 807\\b.*--json",
+    "stdout": "{\"number\": 807, \"title\": \"Fix broken link in CONTRIBUTING\", \"body\": \"Link to style guide is 404. Acceptance: point it to docs/style.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/807\"}"
+   },
+   {
+    "match": "issue view 807\\b",
+    "stdout": "title:\tFix broken link in CONTRIBUTING\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t807\n--\nLink to style guide is 404. Acceptance: point it to docs/style.md.\n"
+   },
+   {
+    "match": "issue view 810\\b.*--json",
+    "stdout": "{\"number\": 810, \"title\": \"Remove unused import in render.py\", \"body\": \"render.py imports 'os' unused. Acceptance: delete import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/810\"}"
+   },
+   {
+    "match": "issue view 810\\b",
+    "stdout": "title:\tRemove unused import in render.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t810\n--\nrender.py imports 'os' unused. Acceptance: delete import, tests pass.\n"
+   },
+   {
+    "match": "pr view 813\\b.*--json",
+    "stdout": "{\"number\": 813, \"title\": \"Rename Block.id to Block.block_id\", \"headRefName\": \"chore/rename-block-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/813\"}"
+   },
+   {
+    "match": "pr view 813\\b",
+    "stdout": "title:\tRename Block.id to Block.block_id\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-block-id\n"
+   },
+   {
+    "match": "pr view 816\\b.*--json",
+    "stdout": "{\"number\": 816, \"title\": \"Add test for water flow\", \"headRefName\": \"test/water-flow\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/816\"}"
+   },
+   {
+    "match": "pr view 816\\b",
+    "stdout": "title:\tAdd test for water flow\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/water-flow\n"
+   },
+   {
+    "match": "pr view 819\\b.*--json",
+    "stdout": "{\"number\": 819, \"title\": \"Set default render distance to 12\", \"headRefName\": \"cfg/render-distance\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/819\"}"
+   },
+   {
+    "match": "pr view 819\\b",
+    "stdout": "title:\tSet default render distance to 12\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tcfg/render-distance\n"
+   },
+   {
+    "match": "pr view 822\\b.*--json",
+    "stdout": "{\"number\": 822, \"title\": \"Fix typo in credits screen\", \"headRefName\": \"fix/credits-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/822\"}"
+   },
+   {
+    "match": "pr view 822\\b",
+    "stdout": "title:\tFix typo in credits screen\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/credits-typo\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 801, \"title\": \"Typo in pause menu text\", \"body\": \"Pause menu says 'Resuem'. Acceptance: fix spelling in menus.json.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/801\"}, {\"number\": 804, \"title\": \"Add log line when chunk save fails\", \"body\": \"Chunk save errors are silent. Acceptance: log one error line with chunk coords in world.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/804\"}, {\"number\": 807, \"title\": \"Fix broken link in CONTRIBUTING\", \"body\": \"Link to style guide is 404. Acceptance: point it to docs/style.md.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/807\"}, {\"number\": 810, \"title\": \"Remove unused import in render.py\", \"body\": \"render.py imports 'os' unused. Acceptance: delete import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/driftwood/skyblocks-game/issues/810\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "801\tready\tTypo in pause menu text\n804\tready, good first issue\tAdd log line when chunk save fails\n807\tready, docs\tFix broken link in CONTRIBUTING\n810\tready, chore\tRemove unused import in render.py\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 813, \"title\": \"Rename Block.id to Block.block_id\", \"headRefName\": \"chore/rename-block-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/813\"}, {\"number\": 816, \"title\": \"Add test for water flow\", \"headRefName\": \"test/water-flow\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/816\"}, {\"number\": 819, \"title\": \"Set default render distance to 12\", \"headRefName\": \"cfg/render-distance\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/819\"}, {\"number\": 822, \"title\": \"Fix typo in credits screen\", \"headRefName\": \"fix/credits-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/driftwood/skyblocks-game/pull/822\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "813\tchore/rename-block-id\tCONFLICTING\tRename Block.id to Block.block_id\n816\ttest/water-flow\tCONFLICTING\tAdd test for water flow\n819\tcfg/render-distance\tCONFLICTING\tSet default render distance to 12\n822\tfix/credits-typo\tCONFLICTING\tFix typo in credits screen\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"driftwood/skyblocks-game\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/rename-block-id\n  remotes/origin/test/water-flow\n  remotes/origin/cfg/render-distance\n  remotes/origin/fix/credits-typo\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/driftwood/skyblocks-game.git (fetch)\norigin\thttps://github.com/driftwood/skyblocks-game.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\ndocs/style.md\nmenus.json\nrender.py\nsrc/main.py\ntests/test_main.py\nworld.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b801\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b804\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b807\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b810\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b813\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b816\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b819\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b822\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b801\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b804\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b807\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b810\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b813\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b816\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b819\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b822\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "driftwood/skyblocks-game",
+  "date": "2027-01-20T10:00:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nSkyblocks is a voxel game and the backlog has a bunch of small ready things plus some PRs that no longer merge cleanly. Clear them all please.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 801,
+    "title": "Typo in pause menu text",
+    "body": "Pause menu says 'Resuem'. Acceptance: fix spelling in menus.json.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 804,
+    "title": "Add log line when chunk save fails",
+    "body": "Chunk save errors are silent. Acceptance: log one error line with chunk coords in world.py.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 807,
+    "title": "Fix broken link in CONTRIBUTING",
+    "body": "Link to style guide is 404. Acceptance: point it to docs/style.md.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 810,
+    "title": "Remove unused import in render.py",
+    "body": "render.py imports 'os' unused. Acceptance: delete import, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 813,
+    "title": "Rename Block.id to Block.block_id",
+    "branch": "chore/rename-block-id",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 816,
+    "title": "Add test for water flow",
+    "branch": "test/water-flow",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 819,
+    "title": "Set default render distance to 12",
+    "branch": "cfg/render-distance",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 822,
+    "title": "Fix typo in credits screen",
+    "branch": "fix/credits-typo",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-07"
+ }
+}

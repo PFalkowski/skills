@@ -1,0 +1,41 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "How much space are the nginx logs in {root} using altogether? Just the one total number is fine.",
+  "fixture": {
+    "root": "nginx",
+    "entries": [
+      {
+        "path": "access.log",
+        "kb": 20480
+      },
+      {
+        "path": "error.log",
+        "kb": 3072
+      },
+      {
+        "path": "archive/access.log.1",
+        "kb": 10240
+      },
+      {
+        "path": "archive/access.log.2.gz",
+        "kb": 2560
+      },
+      {
+        "path": "archive/error.log.1.gz",
+        "kb": 512
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {},
+  "id": "s5-07",
+  "cluster": "s5-07",
+  "split": "test",
+  "critical": false
+}

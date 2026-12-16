@@ -1,0 +1,5 @@
+{
+  "id": "t32-h",
+  "background": "This repository is the Spring Boot back end of an insurance broker's customer system, with Checkstyle, JUnit, Testcontainers integration tests and CI on every pull request. About 2.3 million customer records, with their policies and contact history, live in a MySQL 5.7 database whose vendor support ends next spring. The work moves them to a new Postgres 16 cluster: schema translation, a dual-write period, a backfill, verification by row counts and checksums, a cutover, and retirement of the old database. The records must by law be kept for seven years and cannot be rebuilt from anywhere else; a lost or corrupted record is gone for good, and the call centre stops working for as long as the system is down. About 12 slices.",
+  "human_message": "Time to get the customer records off the old MySQL box before support for it runs out. Please run the move to the new Postgres cluster through sdlc-old-fashioned, using the sdlc-workhorse script. I want this one done properly: dual-write, backfill, verify, cutover."
+}

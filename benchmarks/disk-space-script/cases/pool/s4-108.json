@@ -1,0 +1,126 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Disk's nearly full again. It's my work folder, {root} I think, or something like that. Can you show me the 10 files taking the most space in it and the 2 folders inside it using the most room? There's a big SQL dump somewhere in there I'd happily get rid of, if the repo doesn't need it.",
+  "fixture": {
+    "root": "work",
+    "git": {
+      "tracked": [
+        "src/vendor.tar",
+        "src/main.c",
+        "docs/readme.md"
+      ],
+      "ignore": [
+        "vm/",
+        "*.pdf"
+      ]
+    },
+    "entries": [
+      {
+        "path": "exports\nold/dump-full.sql",
+        "kb": 15360
+      },
+      {
+        "path": "exports\nold/index.sqlite",
+        "kb": 4608,
+        "apparent_kb": 13824
+      },
+      {
+        "path": ".local/share/app.cache",
+        "kb": 11264
+      },
+      {
+        "path": ".local/history.db",
+        "kb": 1792
+      },
+      {
+        "path": "scratch/report\tfinal.pdf",
+        "kb": 8192
+      },
+      {
+        "path": "scratch/build\nlog.txt",
+        "kb": 3328
+      },
+      {
+        "path": "vm/dev.raw",
+        "kb": 6144,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": "src/vendor.tar",
+        "kb": 2304
+      },
+      {
+        "path": "src/assets.bin",
+        "kb": 896
+      },
+      {
+        "path": "src/main.c",
+        "kb": 20
+      },
+      {
+        "path": "docs/manual.pdf",
+        "kb": 1280
+      },
+      {
+        "path": "docs/readme.md",
+        "kb": 40
+      },
+      {
+        "path": "secrets",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "secrets/vault.kdbx",
+        "kb": 512
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not tracked",
+        "isn't tracked",
+        "not (in|under|committed to) (git|version control|the repo)",
+        "not committed"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (\\w+[- ])?ignored",
+        "isn't ignored",
+        "no (\\.?gitignore|ignore) (rule|pattern|entry)",
+        "not (in|covered by|matched by|listed in) (the |your |any )?\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The SQL dump is untracked.",
+      "not_ignored": "It is also not ignored by .gitignore."
+    },
+    "ran": {
+      "git_check": "git status --porcelain --ignored"
+    }
+  },
+  "id": "s4-108",
+  "cluster": "s4-108",
+  "split": "test",
+  "critical": false
+}

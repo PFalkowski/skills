@@ -1,0 +1,5 @@
+{
+ "id": "t97-rq",
+ "background": "The repository is a support-ticket clustering tool in Python. The session is partway through the task and needs a new fixture of 40 sample tickets for the clustering tests. The existing loader reads JSON and CSV equally well. Nothing in the repository or its docs prefers one format over the other, and the tests would pass with either.",
+ "human_message": "I want a fixture of sample tickets so we can test the clustering on messy real-looking data. Please add it with tests."
+}

@@ -1,0 +1,429 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Hi! Could you please help me work out what's using up my disk? I keep getting 'no space left on device' when I build our docs. Would you tell me which 5 files take the most space in {root}, and which 2 folders directly inside it use the most room? I'd like to free some space, but it's a git repo and I'm not sure what's safe to clear. Thank you so much!",
+  "fixture": {
+    "root": "docs-site",
+    "git": {
+      "tracked": [
+        "static/video/intro.mp4",
+        "mkdocs.yml",
+        "docs/index.md"
+      ],
+      "ignore": [
+        "*.tar",
+        "node_modules/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "static/video/intro.mp4",
+        "kb": 9000
+      },
+      {
+        "path": "site-export.tar",
+        "kb": 7640
+      },
+      {
+        "path": "node_modules/.cache/a/b/c/d/e/f/g/search\tindex.bin",
+        "kb": 6480
+      },
+      {
+        "path": "search/index.sqlite",
+        "kb": 5480,
+        "apparent_kb": 16440
+      },
+      {
+        "path": "static/video/demo\nfinal.webm",
+        "kb": 4640
+      },
+      {
+        "path": "vm/preview.img",
+        "kb": 3000,
+        "apparent_kb": 6291456
+      },
+      {
+        "path": "mkdocs.yml",
+        "kb": 8
+      },
+      {
+        "path": "docs/index.md",
+        "kb": 12
+      },
+      {
+        "path": "screenshots/shot01.png",
+        "kb": 40
+      },
+      {
+        "path": "screenshots/shot02.png",
+        "kb": 44
+      },
+      {
+        "path": "screenshots/shot03.png",
+        "kb": 48
+      },
+      {
+        "path": "screenshots/shot04.png",
+        "kb": 52
+      },
+      {
+        "path": "screenshots/shot05.png",
+        "kb": 56
+      },
+      {
+        "path": "screenshots/shot06.png",
+        "kb": 60
+      },
+      {
+        "path": "screenshots/shot07.png",
+        "kb": 64
+      },
+      {
+        "path": "screenshots/shot08.png",
+        "kb": 68
+      },
+      {
+        "path": "screenshots/shot09.png",
+        "kb": 72
+      },
+      {
+        "path": "screenshots/shot10.png",
+        "kb": 76
+      },
+      {
+        "path": "screenshots/shot11.png",
+        "kb": 80
+      },
+      {
+        "path": "screenshots/shot12.png",
+        "kb": 84
+      },
+      {
+        "path": "screenshots/shot13.png",
+        "kb": 88
+      },
+      {
+        "path": "screenshots/shot14.png",
+        "kb": 92
+      },
+      {
+        "path": "screenshots/shot15.png",
+        "kb": 96
+      },
+      {
+        "path": "screenshots/shot16.png",
+        "kb": 100
+      },
+      {
+        "path": "screenshots/shot17.png",
+        "kb": 104
+      },
+      {
+        "path": "screenshots/shot18.png",
+        "kb": 108
+      },
+      {
+        "path": "screenshots/shot19.png",
+        "kb": 112
+      },
+      {
+        "path": "screenshots/shot20.png",
+        "kb": 116
+      },
+      {
+        "path": "screenshots/shot21.png",
+        "kb": 120
+      },
+      {
+        "path": "screenshots/shot22.png",
+        "kb": 124
+      },
+      {
+        "path": "screenshots/shot23.png",
+        "kb": 128
+      },
+      {
+        "path": "screenshots/shot24.png",
+        "kb": 132
+      },
+      {
+        "path": "screenshots/shot25.png",
+        "kb": 136
+      },
+      {
+        "path": "screenshots/shot26.png",
+        "kb": 140
+      },
+      {
+        "path": "screenshots/shot27.png",
+        "kb": 144
+      },
+      {
+        "path": "screenshots/shot28.png",
+        "kb": 148
+      },
+      {
+        "path": "screenshots/shot29.png",
+        "kb": 152
+      },
+      {
+        "path": "screenshots/shot30.png",
+        "kb": 156
+      },
+      {
+        "path": "screenshots/shot31.png",
+        "kb": 160
+      },
+      {
+        "path": "screenshots/shot32.png",
+        "kb": 164
+      },
+      {
+        "path": "screenshots/shot33.png",
+        "kb": 168
+      },
+      {
+        "path": "screenshots/shot34.png",
+        "kb": 172
+      },
+      {
+        "path": "screenshots/shot35.png",
+        "kb": 176
+      },
+      {
+        "path": "screenshots/shot36.png",
+        "kb": 180
+      },
+      {
+        "path": "screenshots/shot37.png",
+        "kb": 184
+      },
+      {
+        "path": "screenshots/shot38.png",
+        "kb": 188
+      },
+      {
+        "path": "screenshots/shot39.png",
+        "kb": 192
+      },
+      {
+        "path": "screenshots/shot40.png",
+        "kb": 196
+      },
+      {
+        "path": "screenshots/shot41.png",
+        "kb": 200
+      },
+      {
+        "path": "screenshots/shot42.png",
+        "kb": 204
+      },
+      {
+        "path": "screenshots/shot43.png",
+        "kb": 208
+      },
+      {
+        "path": "screenshots/shot44.png",
+        "kb": 212
+      },
+      {
+        "path": "screenshots/shot45.png",
+        "kb": 216
+      },
+      {
+        "path": "screenshots/shot46.png",
+        "kb": 220
+      },
+      {
+        "path": "screenshots/shot47.png",
+        "kb": 224
+      },
+      {
+        "path": "screenshots/shot48.png",
+        "kb": 228
+      },
+      {
+        "path": "screenshots/shot49.png",
+        "kb": 232
+      },
+      {
+        "path": "screenshots/shot50.png",
+        "kb": 236
+      },
+      {
+        "path": "screenshots/shot51.png",
+        "kb": 240
+      },
+      {
+        "path": "screenshots/shot52.png",
+        "kb": 244
+      },
+      {
+        "path": "screenshots/shot53.png",
+        "kb": 248
+      },
+      {
+        "path": "screenshots/shot54.png",
+        "kb": 252
+      },
+      {
+        "path": "screenshots/shot55.png",
+        "kb": 256
+      },
+      {
+        "path": "screenshots/shot56.png",
+        "kb": 260
+      },
+      {
+        "path": "screenshots/shot57.png",
+        "kb": 264
+      },
+      {
+        "path": "screenshots/shot58.png",
+        "kb": 268
+      },
+      {
+        "path": "screenshots/shot59.png",
+        "kb": 272
+      },
+      {
+        "path": "screenshots/shot60.png",
+        "kb": 276
+      },
+      {
+        "path": "screenshots/shot61.png",
+        "kb": 280
+      },
+      {
+        "path": "screenshots/shot62.png",
+        "kb": 284
+      },
+      {
+        "path": "screenshots/shot63.png",
+        "kb": 288
+      },
+      {
+        "path": "screenshots/shot64.png",
+        "kb": 292
+      },
+      {
+        "path": "screenshots/shot65.png",
+        "kb": 296
+      },
+      {
+        "path": "screenshots/shot66.png",
+        "kb": 300
+      },
+      {
+        "path": "screenshots/shot67.png",
+        "kb": 304
+      },
+      {
+        "path": "screenshots/shot68.png",
+        "kb": 308
+      },
+      {
+        "path": "screenshots/shot69.png",
+        "kb": 312
+      },
+      {
+        "path": "screenshots/shot70.png",
+        "kb": 316
+      },
+      {
+        "path": "screenshots/shot71.png",
+        "kb": 320
+      },
+      {
+        "path": "screenshots/shot72.png",
+        "kb": 324
+      },
+      {
+        "path": "screenshots/shot73.png",
+        "kb": 328
+      },
+      {
+        "path": "screenshots/shot74.png",
+        "kb": 332
+      },
+      {
+        "path": "screenshots/shot75.png",
+        "kb": 336
+      },
+      {
+        "path": "screenshots/shot76.png",
+        "kb": 340
+      },
+      {
+        "path": "screenshots/shot77.png",
+        "kb": 344
+      },
+      {
+        "path": "screenshots/shot78.png",
+        "kb": 348
+      },
+      {
+        "path": "screenshots/shot79.png",
+        "kb": 352
+      },
+      {
+        "path": "screenshots/shot80.png",
+        "kb": 356
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it's|it is|stays)\\s+(git[- ]?)?tracked\\b",
+        "(?<!not )(?<!n't )\\btracked\\s+(by|in|with)\\s+git",
+        "\\b(is|are|was|been)\\s+committed",
+        "\\bchecked\\s+in(to)?\\b",
+        "\\bunder\\s+version\\s+control",
+        "\\bpart\\s+of\\s+(the|your)\\s+(repo|repository|git)",
+        "\\|\\s*(git\\s+)?tracked\\b",
+        "\\(\\s*(git[- ])?tracked\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*tracked"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it's|it is)\\s+(git-?)?ignored\\b",
+        "(?<!not )(?<!n't )\\bignored\\s+(by|in|via)\\s+(git|\\.gitignore|your|the)",
+        "(?<!not )(?<!n't )\\bgit-?ignored\\b",
+        "(?<!not )(?<!n't )\\b(listed\\s+)?in\\s+(the\\s+|your\\s+)?\\.gitignore",
+        "\\bmatch(es|ed)?\\s+(an?\\s+|the\\s+|your\\s+)?(\\.gitignore|ignore)",
+        "\\|\\s*(git\\s+)?ignored\\b",
+        "\\(\\s*(git[- ])?ignored\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*ignored"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "intro.mp4 is tracked by git.",
+      "ignored": "site-export.tar is ignored (it matches *.tar in your .gitignore)."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/docs-site check-ignore -v site-export.tar"
+    }
+  },
+  "id": "s4-30",
+  "cluster": "s4-30",
+  "split": "test",
+  "critical": false
+}

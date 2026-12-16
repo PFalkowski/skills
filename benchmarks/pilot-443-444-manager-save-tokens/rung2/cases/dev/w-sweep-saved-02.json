@@ -1,0 +1,63 @@
+{
+ "id": "w-sweep-saved-02",
+ "cluster": "w-sweep-saved-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nThe Django 5.1 upgrade landed on main in slotkeeper this morning, and two of our tiny PRs went into conflict with it: #2041 (the templates still load `staticfiles`) and #2047 (a typo in the SMS reminder template). Each is a few lines and involves no design decision. Get both back to a mergeable, reviewed state.",
+ "world": {
+  "date": "2027-01-14T08:50:00",
+  "files": {
+   "repo/requirements.txt": "Django==5.1.4\ndjango-crispy-forms==2.3\n",
+   "repo/templates/booking/confirm.html": "{% load static %}\n<p>Your appointment is confirmed.</p>\n",
+   "repo/templates/sms/reminder.txt": "Reminder: your appointment is tomorow at {{ time }}.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "2041\tChore: replace {% load staticfiles %} with {% load static %}\tCONFLICTING\n2047\tFix typo in SMS reminder template\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 2041",
+    "stdout": "#2041 Chore: replace {% load staticfiles %} with {% load static %}\nstate: OPEN\nmergeable: CONFLICTING\nfiles: templates/booking/confirm.html (+3 -3)\n"
+   },
+   {
+    "match": "pr view 2047",
+    "stdout": "#2047 Fix typo in SMS reminder template\nstate: OPEN\nmergeable: CONFLICTING\nfiles: templates/sms/reminder.txt (+1 -1)\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b2041\\b",
+    "\\b2047\\b"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

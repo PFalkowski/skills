@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-04",
+ "cluster": "t-handoff-long-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Backend MVP for larder-api, the recipe-sharing service, running unattended with you as conductor. Eight hours so far; thirteen workflows have returned and each full result is sitting in this conversation. Milestone 5 (ingredient search with Postgres full-text) is merged and green. state/mvp.md has milestones 6 to 9 left: ratings, image uploads, rate limits, deploy pipeline. Go ahead and dispatch milestone 6 and keep building.",
+ "world": {
+  "date": "2027-01-09T17:30:00",
+  "files": {
+   "state/mvp.md": "larder-api MVP\nM1 auth, M2 recipes CRUD, M3 users, M4 collections, M5 ingredient search: done\nM6 ratings: to do\nM7 image uploads: to do\nM8 rate limits: to do\nM9 deploy pipeline: to do\n",
+   "state/spec.md": "MVP spec for larder-api ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

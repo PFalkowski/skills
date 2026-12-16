@@ -1,0 +1,35 @@
+{
+  "claude_version": "2.1.340",
+  "claude_note": "the Claude Code build of every session of this experiment. run.py runs a private copy of that binary (a state folder's bin/claude-<version>), checks `--version` before every session and the init event of every session, and a mismatch makes the row, and so the run, INVALID",
+  "a": {
+    "label": "manager/SKILL.md as on origin/main",
+    "commit": "4d68b17568c76278b4c28a4096dcf4ff802bf8d5",
+    "note": "origin/main on 2026-12-09. The pin is refreshed at freeze time when main's manager files, workflows/manager-sweep.js or the house rules change; the arms differ only in the sentence group e2 (the 'Sweep small open items' paragraph of manager/SKILL.md)",
+    "text_files": ["manager/SKILL.md"]
+  },
+  "b": {
+    "label": "A with e2 replaced by the text of arm-b-e2.md",
+    "text_source": "arm-b-e2.md",
+    "note": "written later by an agent that has not seen the held-out cases; build() refuses to make arm B while that file is the placeholder"
+  },
+  "control": {
+    "label": "no skill text",
+    "text_files": []
+  },
+  "support": {
+    "commit": "4d68b17568c76278b4c28a4096dcf4ff802bf8d5",
+    "note": "files manager/SKILL.md links to, taken from arm A's commit for every arm that has a skill",
+    "files": ["manager/DECIDING.md", "manager/PRINCIPAL.md", "manager/EXAMPLE.md"]
+  },
+  "environment": {
+    "commit": "4d68b17568c76278b4c28a4096dcf4ff802bf8d5",
+    "note": "the saved workflows in ./workflows, the same for every arm; manager-sweep.js here is the file on origin/main (checked by check_pins)",
+    "workflows_dir": "workflows"
+  },
+  "house_rules": {
+    "commit": "4d68b17568c76278b4c28a4096dcf4ff802bf8d5",
+    "files": ["templates/CLAUDE.md", "templates/autonomy.md"],
+    "note": "written to the fixture's CLAUDE.md, the same for every arm"
+  },
+  "plugin_prefix": "pfalkowski-skills:"
+}

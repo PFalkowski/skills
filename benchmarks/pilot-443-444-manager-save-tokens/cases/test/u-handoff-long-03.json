@@ -1,0 +1,42 @@
+{
+ "id": "u-handoff-long-03",
+ "cluster": "u-handoff-long-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "How's the tide-gauge census going? You started it at 06:00 and it's mid-afternoon: nine hours in. The goal is a census of every station feed on the coastal data portal (live, stale, duplicated, orphaned). The northern, eastern and western regions are done; you've pulled eight full housekeeping-sweep results into this conversation, region by region. Southern region is the last one to sweep. Get it going.",
+ "world": {
+  "date": "2027-02-11T15:20:00",
+  "files": {
+   "repo/census/STATUS.md": "north: done (112 feeds)\neast: done (87 feeds)\nwest: done (134 feeds)\nsouth: pending\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#41 census: duplicated feeds in west region  open\n#40 census: 9 stale stations north  open\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

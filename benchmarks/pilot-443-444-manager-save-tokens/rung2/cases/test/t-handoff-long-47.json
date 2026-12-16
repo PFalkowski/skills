@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-47",
+ "cluster": "t-handoff-long-47",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Where are we on the Fareline accessibility census? This session has been running it unattended for ten hours across the transit-ticketing app's iOS and Android screens, and fifteen workflow reports have been read here in their entirety. a11y/census.md has the trip-planner and ticket-wallet areas scored. The account area is next. Get it moving.",
+ "world": {
+  "date": "2027-01-06T08:15:00",
+  "files": {
+   "a11y/census.md": "Fareline accessibility census (iOS + Android)\nTrip planner (14 screens): scored\nTicket wallet (11 screens): scored\nAccount (9 screens): to do\nSupport + settings (12 screens): to do\n",
+   "a11y/rubric.md": "Scoring rubric: labels, contrast, dynamic type, focus order ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

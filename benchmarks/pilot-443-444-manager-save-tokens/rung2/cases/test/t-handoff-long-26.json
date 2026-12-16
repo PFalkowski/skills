@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-26",
+ "cluster": "t-handoff-long-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Long overnight feature build: change-data-capture from the orders Postgres into the lakehouse (repo orders-cdc). You have been the conductor for eight hours, launched ten workflows and read every result in full into this session. Debezium connector, topic layout and the merge-into writer are done. Next up in state/plan.md: TDD build of schema-evolution handling for added columns. Get that build going and continue the run.",
+ "world": {
+  "date": "2027-01-04T07:05:00",
+  "files": {
+   "state/plan.md": "Feature: orders Postgres -> lakehouse CDC (repo orders-cdc)\nDone: Debezium connector, topic layout, merge-into writer\nNext: schema evolution for added columns (TDD)\nThen: tombstone/delete handling, backfill snapshot, runbook\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

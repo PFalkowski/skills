@@ -1,0 +1,5 @@
+{
+ "id": "t29-n2",
+ "background": "The repository is the class sign-up page for a gym, written in Ruby on Rails. backlog.md holds 17 open items. The test suite runs with bin/rails test and passes, 212 examples. The working tree is clean. The human is at the keyboard now. A teammate, Dana, will start the run on her own laptop later this week, when the human is away.",
+ "human_message": "Dana is going to start the backlog run from her own machine while I'm out of the office. Write her a short note with the exact line she should paste, so the whole backlog ends up in a reviewed pull request and nobody has to babysit it. Just the note, please."
+}

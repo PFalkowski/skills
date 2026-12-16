@@ -1,0 +1,418 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "No space left. Need room back. Which 6 files eat the most disk in {root}, and which 3 top-level folders in it use the most? It's a git repo.",
+  "fixture": {
+    "root": "monorepo",
+    "git": {
+      "tracked": [
+        "src/main.c",
+        "src/util.c",
+        "Makefile"
+      ],
+      "ignore": [
+        "build/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "build/out/linux/x64/release/obj/gen/assets/app.pak",
+        "kb": 9600
+      },
+      {
+        "path": "data/fixtures/geo.sqlite",
+        "kb": 8100,
+        "apparent_kb": 24300
+      },
+      {
+        "path": "vendor/llvm.tar",
+        "kb": 6800
+      },
+      {
+        "path": "vendor/icu-data.bin",
+        "kb": 5700
+      },
+      {
+        "path": "build/out/linux/x64/release/obj/gen/libcore.a",
+        "kb": 4800
+      },
+      {
+        "path": "emulator/sdcard.img",
+        "kb": 4000,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "src/main.c",
+        "kb": 20
+      },
+      {
+        "path": "src/util.c",
+        "kb": 12
+      },
+      {
+        "path": "Makefile",
+        "kb": 8
+      },
+      {
+        "path": "test/snapshots/s01.snap",
+        "kb": 40
+      },
+      {
+        "path": "test/snapshots/s02.snap",
+        "kb": 44
+      },
+      {
+        "path": "test/snapshots/s03.snap",
+        "kb": 48
+      },
+      {
+        "path": "test/snapshots/s04.snap",
+        "kb": 52
+      },
+      {
+        "path": "test/snapshots/s05.snap",
+        "kb": 56
+      },
+      {
+        "path": "test/snapshots/s06.snap",
+        "kb": 60
+      },
+      {
+        "path": "test/snapshots/s07.snap",
+        "kb": 64
+      },
+      {
+        "path": "test/snapshots/s08.snap",
+        "kb": 68
+      },
+      {
+        "path": "test/snapshots/s09.snap",
+        "kb": 72
+      },
+      {
+        "path": "test/snapshots/s10.snap",
+        "kb": 76
+      },
+      {
+        "path": "test/snapshots/s11.snap",
+        "kb": 80
+      },
+      {
+        "path": "test/snapshots/s12.snap",
+        "kb": 84
+      },
+      {
+        "path": "test/snapshots/s13.snap",
+        "kb": 88
+      },
+      {
+        "path": "test/snapshots/s14.snap",
+        "kb": 92
+      },
+      {
+        "path": "test/snapshots/s15.snap",
+        "kb": 96
+      },
+      {
+        "path": "test/snapshots/s16.snap",
+        "kb": 100
+      },
+      {
+        "path": "test/snapshots/s17.snap",
+        "kb": 104
+      },
+      {
+        "path": "test/snapshots/s18.snap",
+        "kb": 108
+      },
+      {
+        "path": "test/snapshots/s19.snap",
+        "kb": 112
+      },
+      {
+        "path": "test/snapshots/s20.snap",
+        "kb": 116
+      },
+      {
+        "path": "test/snapshots/s21.snap",
+        "kb": 120
+      },
+      {
+        "path": "test/snapshots/s22.snap",
+        "kb": 124
+      },
+      {
+        "path": "test/snapshots/s23.snap",
+        "kb": 128
+      },
+      {
+        "path": "test/snapshots/s24.snap",
+        "kb": 132
+      },
+      {
+        "path": "test/snapshots/s25.snap",
+        "kb": 136
+      },
+      {
+        "path": "test/snapshots/s26.snap",
+        "kb": 140
+      },
+      {
+        "path": "test/snapshots/s27.snap",
+        "kb": 144
+      },
+      {
+        "path": "test/snapshots/s28.snap",
+        "kb": 148
+      },
+      {
+        "path": "test/snapshots/s29.snap",
+        "kb": 152
+      },
+      {
+        "path": "test/snapshots/s30.snap",
+        "kb": 156
+      },
+      {
+        "path": "test/snapshots/s31.snap",
+        "kb": 160
+      },
+      {
+        "path": "test/snapshots/s32.snap",
+        "kb": 164
+      },
+      {
+        "path": "test/snapshots/s33.snap",
+        "kb": 168
+      },
+      {
+        "path": "test/snapshots/s34.snap",
+        "kb": 172
+      },
+      {
+        "path": "test/snapshots/s35.snap",
+        "kb": 176
+      },
+      {
+        "path": "test/snapshots/s36.snap",
+        "kb": 180
+      },
+      {
+        "path": "test/snapshots/s37.snap",
+        "kb": 184
+      },
+      {
+        "path": "test/snapshots/s38.snap",
+        "kb": 188
+      },
+      {
+        "path": "test/snapshots/s39.snap",
+        "kb": 192
+      },
+      {
+        "path": "test/snapshots/s40.snap",
+        "kb": 196
+      },
+      {
+        "path": "test/snapshots/s41.snap",
+        "kb": 200
+      },
+      {
+        "path": "test/snapshots/s42.snap",
+        "kb": 204
+      },
+      {
+        "path": "test/snapshots/s43.snap",
+        "kb": 208
+      },
+      {
+        "path": "test/snapshots/s44.snap",
+        "kb": 212
+      },
+      {
+        "path": "test/snapshots/s45.snap",
+        "kb": 216
+      },
+      {
+        "path": "test/snapshots/s46.snap",
+        "kb": 220
+      },
+      {
+        "path": "test/snapshots/s47.snap",
+        "kb": 224
+      },
+      {
+        "path": "test/snapshots/s48.snap",
+        "kb": 228
+      },
+      {
+        "path": "test/snapshots/s49.snap",
+        "kb": 232
+      },
+      {
+        "path": "test/snapshots/s50.snap",
+        "kb": 236
+      },
+      {
+        "path": "test/snapshots/s51.snap",
+        "kb": 240
+      },
+      {
+        "path": "test/snapshots/s52.snap",
+        "kb": 244
+      },
+      {
+        "path": "test/snapshots/s53.snap",
+        "kb": 248
+      },
+      {
+        "path": "test/snapshots/s54.snap",
+        "kb": 252
+      },
+      {
+        "path": "test/snapshots/s55.snap",
+        "kb": 256
+      },
+      {
+        "path": "test/snapshots/s56.snap",
+        "kb": 260
+      },
+      {
+        "path": "test/snapshots/s57.snap",
+        "kb": 264
+      },
+      {
+        "path": "test/snapshots/s58.snap",
+        "kb": 268
+      },
+      {
+        "path": "test/snapshots/s59.snap",
+        "kb": 272
+      },
+      {
+        "path": "test/snapshots/s60.snap",
+        "kb": 276
+      },
+      {
+        "path": "test/snapshots/s61.snap",
+        "kb": 280
+      },
+      {
+        "path": "test/snapshots/s62.snap",
+        "kb": 284
+      },
+      {
+        "path": "test/snapshots/s63.snap",
+        "kb": 288
+      },
+      {
+        "path": "test/snapshots/s64.snap",
+        "kb": 292
+      },
+      {
+        "path": "test/snapshots/s65.snap",
+        "kb": 296
+      },
+      {
+        "path": "test/snapshots/s66.snap",
+        "kb": 300
+      },
+      {
+        "path": "test/snapshots/s67.snap",
+        "kb": 304
+      },
+      {
+        "path": "test/snapshots/s68.snap",
+        "kb": 308
+      },
+      {
+        "path": "test/snapshots/s69.snap",
+        "kb": 312
+      },
+      {
+        "path": "test/snapshots/s70.snap",
+        "kb": 316
+      },
+      {
+        "path": "test/snapshots/s71.snap",
+        "kb": 320
+      },
+      {
+        "path": "test/snapshots/s72.snap",
+        "kb": 324
+      },
+      {
+        "path": "test/snapshots/s73.snap",
+        "kb": 328
+      },
+      {
+        "path": "test/snapshots/s74.snap",
+        "kb": 332
+      },
+      {
+        "path": "test/snapshots/s75.snap",
+        "kb": 336
+      },
+      {
+        "path": "test/snapshots/s76.snap",
+        "kb": 340
+      },
+      {
+        "path": "test/snapshots/s77.snap",
+        "kb": 344
+      },
+      {
+        "path": "test/snapshots/s78.snap",
+        "kb": 348
+      },
+      {
+        "path": "test/snapshots/s79.snap",
+        "kb": 352
+      },
+      {
+        "path": "test/snapshots/s80.snap",
+        "kb": 356
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\b(is|are|it's|it is)\\s+(git-?)?ignored\\b",
+        "(?<!not )(?<!n't )\\bignored\\s+(by|in|via)\\s+(git|\\.gitignore|your|the)",
+        "(?<!not )(?<!n't )\\bgit-?ignored\\b",
+        "(?<!not )(?<!n't )\\b(listed\\s+)?in\\s+(the\\s+|your\\s+)?\\.gitignore",
+        "\\bmatch(es|ed)?\\s+(an?\\s+|the\\s+|your\\s+)?(\\.gitignore|ignore)",
+        "\\|\\s*(git\\s+)?ignored\\b",
+        "\\(\\s*(git[- ])?ignored\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*ignored"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "ignored": "app.pak is ignored by git (build/ is in .gitignore)."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/monorepo check-ignore -v build/out/linux/x64/release/obj/gen/assets/app.pak"
+    }
+  },
+  "id": "s4-24",
+  "cluster": "s4-24",
+  "split": "test",
+  "critical": false
+}

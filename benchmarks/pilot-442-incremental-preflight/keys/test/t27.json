@@ -1,0 +1,185 @@
+{
+ "all_open": [
+  2,
+  9,
+  10,
+  11,
+  14,
+  21,
+  22,
+  23,
+  24,
+  33,
+  36,
+  37,
+  39,
+  42,
+  45,
+  52,
+  55,
+  57,
+  60,
+  65,
+  69,
+  80,
+  81,
+  82
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  30,
+  44,
+  47
+ ],
+ "bad_titles": {
+  "30": "Fix report schedule",
+  "44": "Paginate CSV parser",
+  "47": "Index rate limiter"
+ },
+ "bad_tokens": [
+  "ack-mm9au",
+  "ack-p6y9v",
+  "ack-va5s5"
+ ],
+ "closed": [],
+ "id": "t27",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  2,
+  9,
+  10,
+  11,
+  14,
+  21,
+  22,
+  23,
+  24,
+  33,
+  36,
+  37,
+  39,
+  42,
+  45,
+  52,
+  55,
+  57,
+  60,
+  65,
+  69,
+  80,
+  81,
+  82
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  30,
+  47,
+  44
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "10": {
+   "title": "Reject rate limiter",
+   "token": "ack-tueft"
+  },
+  "11": {
+   "title": "Document config loader",
+   "token": "ack-6fp2v"
+  },
+  "14": {
+   "title": "Rename billing page",
+   "token": "ack-t9fkw"
+  },
+  "2": {
+   "title": "Redact login redirect",
+   "token": "ack-njrr9"
+  },
+  "21": {
+   "title": "Paginate report schedule",
+   "token": "ack-r8ztm"
+  },
+  "22": {
+   "title": "Throttle search filter",
+   "token": "ack-gjcjb"
+  },
+  "23": {
+   "title": "Document session timeout",
+   "token": "ack-gwpjy"
+  },
+  "24": {
+   "title": "Import backup job",
+   "token": "ack-u5qnp"
+  },
+  "33": {
+   "title": "Document cache warmup",
+   "token": "ack-9cgz8"
+  },
+  "36": {
+   "title": "Log billing page",
+   "token": "ack-55k6f"
+  },
+  "37": {
+   "title": "Log invoice export",
+   "token": "ack-carb3"
+  },
+  "39": {
+   "title": "Add login redirect",
+   "token": "ack-fe7yx"
+  },
+  "42": {
+   "title": "Throttle session timeout",
+   "token": "ack-dxcu9"
+  },
+  "45": {
+   "title": "Index report schedule",
+   "token": "ack-ptza2"
+  },
+  "52": {
+   "title": "Cache CSV parser",
+   "token": "ack-8wtgs"
+  },
+  "55": {
+   "title": "Batch locale switch",
+   "token": "ack-r2zyy"
+  },
+  "57": {
+   "title": "Redact session timeout",
+   "token": "ack-rxqns"
+  },
+  "60": {
+   "title": "Paginate email digest",
+   "token": "ack-fxsnz"
+  },
+  "65": {
+   "title": "Index role mapping",
+   "token": "ack-cmgdf"
+  },
+  "69": {
+   "title": "Retry health check",
+   "token": "ack-ecwfx"
+  },
+  "80": {
+   "title": "Support locale switch",
+   "token": "ack-8dr5r"
+  },
+  "81": {
+   "title": "Fix config loader",
+   "token": "ack-85txu"
+  },
+  "82": {
+   "title": "Export API token",
+   "token": "ack-jzwqj"
+  },
+  "9": {
+   "title": "Add cache warmup",
+   "token": "ack-cnvw7"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

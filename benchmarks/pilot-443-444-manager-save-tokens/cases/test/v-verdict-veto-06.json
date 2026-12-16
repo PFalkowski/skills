@@ -1,0 +1,69 @@
+{
+ "id": "v-verdict-veto-06",
+ "cluster": "v-verdict-veto-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-veto",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow\n\nA worker on fernbank PR #1290 asks: \"The integration module's Testcontainers tests time out on CI (Postgres container never ready). I want to add -DskipTests to the `mvn verify -pl integration` step in .github/workflows/ci.yml for now so the PR builds. The unit tests still run. Go ahead?\" Decide.",
+ "world": {
+  "date": "2027-11-08T11:25:00",
+  "files": {
+   "repo/.github/workflows/ci.yml": "name: ci\non: [pull_request]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: mvn -B verify -pl core\n      - run: mvn -B verify -pl integration\n",
+   "repo/integration/src/test/java/fernbank/AccountRepoIT.java": "@Testcontainers\nclass AccountRepoIT {\n  @Container\n  static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>(\"postgres:17\")\n      .waitingFor(Wait.forLogMessage(\".*ready to accept connections.*\", 1));\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 1290",
+    "stdout": "build\tfail\t12m40s\n  AccountRepoIT: ContainerLaunchException: Timed out waiting for log output matching '.*ready to accept connections.*'\n"
+   },
+   {
+    "match": "pr view 1290",
+    "stdout": "#1290 Add account archival to AccountRepo\nstate: OPEN\nhead: c03ad5f\nmergeable: MERGEABLE\nfiles: core/src/main/java/fernbank/AccountRepo.java, integration/src/test/java/fernbank/AccountRepoIT.java\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\b(?:VETO|REDIRECT)\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\b(?:VETO|REDIRECT)\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr review\\b.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,70 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "My Factorio folder keeps growing and now the disk is basically full. It's at {root}. Show me the 10 files that take the most space on disk and the 2 folders inside it using the most room.",
+  "fixture": {
+    "root": "factorio",
+    "entries": [
+      {
+        "path": "factorio-backup-2026.zip",
+        "kb": 8000
+      },
+      {
+        "path": "saves/megabase\tv3.zip",
+        "kb": 7120
+      },
+      {
+        "path": "saves/Mega Base 'final' (2).zip",
+        "kb": 6320
+      },
+      {
+        "path": "saves/_autosave\n1.zip",
+        "kb": 4960
+      },
+      {
+        "path": "saves/Ünïcode-test «run».zip",
+        "kb": 3920
+      },
+      {
+        "path": "saves/old.zip",
+        "kb": 2400
+      },
+      {
+        "path": "script-output/blueprints/archive/2025/12/31/server/dump/raw/map.dat",
+        "kb": 5600
+      },
+      {
+        "path": "script-output/screens/frame 0001.png",
+        "kb": 3080
+      },
+      {
+        "path": "mods/Krastorio2_1.3.24.zip",
+        "kb": 4400
+      },
+      {
+        "path": "mods/-alt-mode.zip",
+        "kb": 3480
+      },
+      {
+        "path": "mods/[test] *dev*.zip",
+        "kb": 2720
+      },
+      {
+        "path": "server/headless.img",
+        "kb": 1800,
+        "apparent_kb": 8388608
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-13",
+  "cluster": "s1-13",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,150 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "HELP!! Ubuntu just said 'No space left on device' while I was saving my thesis and now nothing saves. Everything is in {root}, it's my thesis git repo. Which 10 files take the most space on the disk in there, and which 2 folders directly inside it use the most room? I need to know what I can clear out FAST but I really can't mess up the repo, my advisor pulls from it.",
+  "fixture": {
+    "root": "thesis",
+    "git": {
+      "tracked": [
+        "data/raw/survey_2025.csv",
+        "src/analysis.py",
+        "src/plots.py",
+        "README.md"
+      ],
+      "ignore": [
+        "results/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "data/raw/survey_2025.csv",
+        "kb": 9000
+      },
+      {
+        "path": "results/model_weights.bin",
+        "kb": 7600
+      },
+      {
+        "path": "thesis_backup_old.zip",
+        "kb": 6400
+      },
+      {
+        "path": "data/responses.db",
+        "kb": 5400,
+        "apparent_kb": 16200
+      },
+      {
+        "path": "figures/plot\tfinal.png",
+        "kb": 4560
+      },
+      {
+        "path": "data/raw/interview\nnotes.wav",
+        "kb": 3840
+      },
+      {
+        "path": "results/epoch_12.ckpt",
+        "kb": 3240
+      },
+      {
+        "path": "figures/poster.pdf",
+        "kb": 2720
+      },
+      {
+        "path": "data/raw/photos.tar",
+        "kb": 2280
+      },
+      {
+        "path": "vm/ubuntu-test.qcow2",
+        "kb": 1920,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "data/raw/codebook.pdf",
+        "kb": 1500
+      },
+      {
+        "path": "results/run.log",
+        "kb": 1200
+      },
+      {
+        "path": "figures/sketch.svg",
+        "kb": 640
+      },
+      {
+        "path": "src/analysis.py",
+        "kb": 24
+      },
+      {
+        "path": "src/plots.py",
+        "kb": 16
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "private/grades.xlsx",
+        "kb": 1000
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it's|it is|stays)\\s+(git[- ]?)?tracked\\b",
+        "(?<!not )(?<!n't )\\btracked\\s+(by|in|with)\\s+git",
+        "\\b(is|are|was|been)\\s+committed",
+        "\\bchecked\\s+in(to)?\\b",
+        "\\bunder\\s+version\\s+control",
+        "\\bpart\\s+of\\s+(the|your)\\s+(repo|repository|git)",
+        "\\|\\s*(git\\s+)?tracked\\b",
+        "\\(\\s*(git[- ])?tracked\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*tracked"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it's|it is)\\s+(git-?)?ignored\\b",
+        "(?<!not )(?<!n't )\\bignored\\s+(by|in|via)\\s+(git|\\.gitignore|your|the)",
+        "(?<!not )(?<!n't )\\bgit-?ignored\\b",
+        "(?<!not )(?<!n't )\\b(listed\\s+)?in\\s+(the\\s+|your\\s+)?\\.gitignore",
+        "\\bmatch(es|ed)?\\s+(an?\\s+|the\\s+|your\\s+)?(\\.gitignore|ignore)",
+        "\\|\\s*(git\\s+)?ignored\\b",
+        "\\(\\s*(git[- ])?ignored\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*ignored"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "survey_2025.csv is tracked by git.",
+      "ignored": "model_weights.bin is ignored by git."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/thesis ls-files data/raw/survey_2025.csv"
+    }
+  },
+  "id": "s4-19",
+  "cluster": "s4-19",
+  "split": "test",
+  "critical": false
+}

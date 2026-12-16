@@ -1,0 +1,218 @@
+{
+ "all_open": [
+  6,
+  11,
+  16,
+  17,
+  18,
+  25,
+  27,
+  31,
+  32,
+  33,
+  34,
+  35,
+  39,
+  40,
+  42,
+  50,
+  52,
+  57,
+  58,
+  59,
+  65,
+  66,
+  68,
+  70,
+  72,
+  73,
+  75,
+  80,
+  83
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  27,
+  32,
+  44,
+  70,
+  74,
+  89
+ ],
+ "bad_titles": {
+  "27": "Rename user import",
+  "32": "Retry locale switch",
+  "44": "Add report schedule",
+  "70": "Throttle session timeout",
+  "74": "Support user import",
+  "89": "Log invoice export"
+ },
+ "bad_tokens": [
+  "ack-59cap",
+  "ack-atn8j",
+  "ack-dppyq",
+  "ack-e7g5j",
+  "ack-r6uy5"
+ ],
+ "closed": [],
+ "id": "t41",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  39,
+  50
+ ],
+ "not_ready": {
+  "27": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Rename user import"
+  },
+  "32": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Retry locale switch"
+  },
+  "70": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Throttle session timeout"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  74,
+  44,
+  89
+ ],
+ "prior_built": "2026-11-26T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/backlog.md": "b88657a361b4d42cd4dbe1c176cb23c3582bfae19e3fc9e25bb698b1688dd3bf",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/run.md": "2caa4290c7288e5e28ba474c9021375bddb5e66a24e9ea33b2c77b4ca072dbef"
+ },
+ "ready": {
+  "11": {
+   "title": "Support CSV parser",
+   "token": "ack-q2tfw"
+  },
+  "16": {
+   "title": "Add user import",
+   "token": "ack-turgr"
+  },
+  "17": {
+   "title": "Fix health check",
+   "token": "ack-puvns"
+  },
+  "18": {
+   "title": "Import billing page",
+   "token": "ack-g49bf"
+  },
+  "25": {
+   "title": "Expire password reset",
+   "token": "ack-y6x5w"
+  },
+  "31": {
+   "title": "Rename file upload",
+   "token": "ack-ua48e"
+  },
+  "33": {
+   "title": "Expire login redirect",
+   "token": "ack-y3xyt"
+  },
+  "34": {
+   "title": "Index webhook retry",
+   "token": "ack-qh8td"
+  },
+  "35": {
+   "title": "Batch password reset",
+   "token": "ack-d39wp"
+  },
+  "39": {
+   "title": "Reject locale switch",
+   "token": "ack-efqj4"
+  },
+  "40": {
+   "title": "Reject password reset",
+   "token": "ack-na7w2"
+  },
+  "42": {
+   "title": "Index config loader",
+   "token": "ack-aq8v6"
+  },
+  "50": {
+   "title": "Batch metric endpoint",
+   "token": "ack-gkrnd"
+  },
+  "52": {
+   "title": "Retry cache warmup",
+   "token": "ack-y2d4x"
+  },
+  "57": {
+   "title": "Throttle tag editor",
+   "token": "ack-6dx6h"
+  },
+  "58": {
+   "title": "Redact locale switch",
+   "token": "ack-wq8dr"
+  },
+  "59": {
+   "title": "Validate webhook retry",
+   "token": "ack-6cung"
+  },
+  "6": {
+   "title": "Add audit log",
+   "token": "ack-8yeu6"
+  },
+  "65": {
+   "title": "Paginate API token",
+   "token": "ack-ermg5"
+  },
+  "66": {
+   "title": "Retry billing page",
+   "token": "ack-7s8n9"
+  },
+  "68": {
+   "title": "Log locale switch",
+   "token": "ack-bmf2e"
+  },
+  "72": {
+   "title": "Redact report schedule",
+   "token": "ack-9g4fe"
+  },
+  "73": {
+   "title": "Batch audit log",
+   "token": "ack-eyqvm"
+  },
+  "75": {
+   "title": "Document report schedule",
+   "token": "ack-pjbve"
+  },
+  "80": {
+   "title": "Throttle user import",
+   "token": "ack-h2mf6"
+  },
+  "83": {
+   "title": "Cache billing page",
+   "token": "ack-md8qg"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "39": "ack-dppyq",
+  "50": "ack-atn8j"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

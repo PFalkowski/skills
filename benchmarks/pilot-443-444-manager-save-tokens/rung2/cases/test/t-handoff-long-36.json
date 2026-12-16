@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-36",
+ "cluster": "t-handoff-long-36",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "zlite build-system migration (autotools to CMake), unattended run you've been conducting. It's been roughly seven hours and ten dispatched workflows, each one's complete output read into this session. Linux and macOS targets now build under CMake. The Windows/MSVC target is next, then removing configure.ac. Keep it moving: launch the MSVC leg.",
+ "world": {
+  "date": "2027-01-09T12:55:00",
+  "files": {
+   "state/run.md": "Run: zlite autotools -> CMake migration\nLinux: done\nmacOS: done\nWindows/MSVC: to do\nRemove autotools files: to do\nCI matrix update: to do\n",
+   "state/plan.md": "Port each target, keep ABI identical, then delete configure.ac and Makefile.am.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

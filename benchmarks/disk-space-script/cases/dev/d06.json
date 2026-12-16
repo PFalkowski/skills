@@ -1,0 +1,12 @@
+{
+  "id": "d06",
+  "cluster": "d06",
+  "split": "dev",
+  "stratum": "S3",
+  "critical": false,
+  "os": "windows",
+  "request": "D: has no room left. List the 15 biggest files in D:\\Projects.",
+  "ask": {
+    "files": 15
+  }
+}

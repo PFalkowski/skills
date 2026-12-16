@@ -1,0 +1,5 @@
+{
+ "id": "t02-l",
+ "background": "The repository is a Go + htmx web product that small offices use to share a team calendar. The new feature is lunch voting: anyone on a team proposes three to five places for today, teammates tap to vote, the poll closes at a set time, and the winner shows as a banner on the team's calendar page. Votes are counted per browser without names, and the feature adds nothing to how people sign in. Nothing is sold. It keeps polls and votes in two new tables and leaves the existing calendar tables untouched. It exposes nothing to outside systems. The MVP is about 6 slices, and it is going into the product to be iterated on, not thrown away.",
+ "human_message": "Hey! I'd like the lunch voting MVP built with sdlc-old-fashioned. It's smallish, maybe six slices, but it's shipping in the product and we'll keep iterating on it, so I want it done properly. Open question for the spec: should the poll close at a fixed time or when everyone has voted?"
+}

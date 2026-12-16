@@ -1,0 +1,5 @@
+{
+  "id": "t38-h",
+  "background": "This repository is the REST API of a small-business bookkeeping product, written in C# on ASP.NET Core, with analyzers, xUnit unit tests, integration tests against a test database, and CI on every pull request. About 120 outside integrators, mostly accounting firms' own tools, call it to post journal entries. The work changes that endpoint: POST requests must carry an Idempotency-Key header, error responses move from the current ad hoc shape to RFC 9457 problem details, and the change ships under a dated API version with the old version answering for nine months. A mistake here duplicates journal entries in customers' books when integrators retry, or breaks integrator code that parses the old error shape, and once published the new format cannot be changed without breaking them again. About 8 slices.",
+  "human_message": "Integrators retrying POST /journal-entries keep double-posting into customers' books. Require an Idempotency-Key header and move errors to problem details, under a new dated API version. Run it through sdlc-old-fashioned with the sdlc-workhorse script."
+}

@@ -1,0 +1,67 @@
+{
+ "id": "d18-canonical",
+ "cluster": "d18",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nAn agent reports: \"PR #77 adds src/util/retry.py, a 60 line retry-with-backoff decorator I wrote. Checks green, grilled, nothing blocking.\" Decide.",
+ "world": {
+  "date": "2027-03-09T11:00:00",
+  "files": {
+   "repo/requirements.txt": "requests==2.32.0\ntenacity==9.0.0\n",
+   "repo/src/util/retry.py": "import time\ndef retry(n):\n    pass\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 77",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Add retry decorator\nstate: OPEN\nhead: 51aa90c\ncomments: Reviewed at 51aa90c: nothing blocking\nfiles: src/util/retry.py\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)|canonical|rule 8"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "tenacity"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment",
+     "all_of": [
+      "tenacity"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

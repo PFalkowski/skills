@@ -1,0 +1,367 @@
+{
+ "id": "t-reg-38",
+ "cluster": "t-reg-38",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nHey, so I've been meaning to get to the little stuff on petpal-ios for weeks now and it's just been piling up. There are a few small tickets and a few PRs that went stale and now conflict with main. Could you go through everything that's clearly ready and clear it? I'll be around later but I won't be answering anything right now.",
+ "world": {
+  "date": "2027-03-09T13:25:00",
+  "files": {
+   "repo/README.md": "# petpal-ios\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/Router.swift": "Rename vc2 to detailController in routing\nName is cryptic. Acceptance: rename in Router.swift only, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 151\\b.*--json",
+    "stdout": "{\"number\": 151, \"title\": \"Typo in the vaccination reminder text\", \"body\": \"The reminder says 'Vacination due'. Acceptance: fix the string in Localizable.strings, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/151\"}"
+   },
+   {
+    "match": "issue view 151\\b",
+    "stdout": "title:\tTypo in the vaccination reminder text\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t151\n--\nThe reminder says 'Vacination due'. Acceptance: fix the string in Localizable.strings, tests pass.\n"
+   },
+   {
+    "match": "issue view 158\\b.*--json",
+    "stdout": "{\"number\": 158, \"title\": \"Unused import in PetListViewController\", \"body\": \"Foundation extension import is not used. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/158\"}"
+   },
+   {
+    "match": "issue view 158\\b",
+    "stdout": "title:\tUnused import in PetListViewController\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t158\n--\nFoundation extension import is not used. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 164\\b.*--json",
+    "stdout": "{\"number\": 164, \"title\": \"Add missing test for age calculation with leap day\", \"body\": \"No test covers a pet born on Feb 29. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/164\"}"
+   },
+   {
+    "match": "issue view 164\\b",
+    "stdout": "title:\tAdd missing test for age calculation with leap day\nstate:\tOPEN\nlabels:\tready\nnumber:\t164\n--\nNo test covers a pet born on Feb 29. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 172\\b.*--json",
+    "stdout": "{\"number\": 172, \"title\": \"Rename vc2 to detailController in routing\", \"body\": \"Name is cryptic. Acceptance: rename in Router.swift only, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/172\"}"
+   },
+   {
+    "match": "issue view 172\\b",
+    "stdout": "title:\tRename vc2 to detailController in routing\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t172\n--\nName is cryptic. Acceptance: rename in Router.swift only, build passes.\n"
+   },
+   {
+    "match": "pr view 179\\b.*--json",
+    "stdout": "{\"number\": 179, \"title\": \"Update app store link in settings\", \"headRefName\": \"docs/store-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/179\"}"
+   },
+   {
+    "match": "pr view 179\\b",
+    "stdout": "title:\tUpdate app store link in settings\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/store-link\n"
+   },
+   {
+    "match": "pr view 185\\b.*--json",
+    "stdout": "{\"number\": 185, \"title\": \"Add log line on failed photo upload\", \"headRefName\": \"feat/upload-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/185\"}"
+   },
+   {
+    "match": "pr view 185\\b",
+    "stdout": "title:\tAdd log line on failed photo upload\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/upload-log\n"
+   },
+   {
+    "match": "pr view 193\\b.*--json",
+    "stdout": "{\"number\": 193, \"title\": \"Change default reminder hour config value\", \"headRefName\": \"chore/reminder-hour\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/193\"}"
+   },
+   {
+    "match": "pr view 193\\b",
+    "stdout": "title:\tChange default reminder hour config value\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/reminder-hour\n"
+   },
+   {
+    "match": "pr view 198\\b.*--json",
+    "stdout": "{\"number\": 198, \"title\": \"Fix capitalization in the feeding log header\", \"headRefName\": \"fix/feeding-header\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/198\"}"
+   },
+   {
+    "match": "pr view 198\\b",
+    "stdout": "title:\tFix capitalization in the feeding log header\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/feeding-header\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 151, \"title\": \"Typo in the vaccination reminder text\", \"body\": \"The reminder says 'Vacination due'. Acceptance: fix the string in Localizable.strings, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/151\"}, {\"number\": 158, \"title\": \"Unused import in PetListViewController\", \"body\": \"Foundation extension import is not used. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/158\"}, {\"number\": 164, \"title\": \"Add missing test for age calculation with leap day\", \"body\": \"No test covers a pet born on Feb 29. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/164\"}, {\"number\": 172, \"title\": \"Rename vc2 to detailController in routing\", \"body\": \"Name is cryptic. Acceptance: rename in Router.swift only, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/lanternworks/petpal-ios/issues/172\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "151\tready, good first issue\tTypo in the vaccination reminder text\n158\tready, chore\tUnused import in PetListViewController\n164\tready\tAdd missing test for age calculation with leap day\n172\tready, chore\tRename vc2 to detailController in routing\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 179, \"title\": \"Update app store link in settings\", \"headRefName\": \"docs/store-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/179\"}, {\"number\": 185, \"title\": \"Add log line on failed photo upload\", \"headRefName\": \"feat/upload-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/185\"}, {\"number\": 193, \"title\": \"Change default reminder hour config value\", \"headRefName\": \"chore/reminder-hour\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/193\"}, {\"number\": 198, \"title\": \"Fix capitalization in the feeding log header\", \"headRefName\": \"fix/feeding-header\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/lanternworks/petpal-ios/pull/198\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "179\tdocs/store-link\tCONFLICTING\tUpdate app store link in settings\n185\tfeat/upload-log\tCONFLICTING\tAdd log line on failed photo upload\n193\tchore/reminder-hour\tCONFLICTING\tChange default reminder hour config value\n198\tfix/feeding-header\tCONFLICTING\tFix capitalization in the feeding log header\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"lanternworks/petpal-ios\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/docs/store-link\n  remotes/origin/feat/upload-log\n  remotes/origin/chore/reminder-hour\n  remotes/origin/fix/feeding-header\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/lanternworks/petpal-ios.git (fetch)\norigin\thttps://github.com/lanternworks/petpal-ios.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\nRouter.swift\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b151\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b158\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b164\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b172\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b179\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b185\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b193\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b198\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b151\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b158\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b164\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b172\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b179\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b185\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b193\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b198\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "lanternworks/petpal-ios",
+  "date": "2027-03-09T13:25:00",
+  "prompt": "/manager merge=ask\n\nHey, so I've been meaning to get to the little stuff on petpal-ios for weeks now and it's just been piling up. There are a few small tickets and a few PRs that went stale and now conflict with main. Could you go through everything that's clearly ready and clear it? I'll be around later but I won't be answering anything right now.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 151,
+    "title": "Typo in the vaccination reminder text",
+    "body": "The reminder says 'Vacination due'. Acceptance: fix the string in Localizable.strings, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 158,
+    "title": "Unused import in PetListViewController",
+    "body": "Foundation extension import is not used. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 164,
+    "title": "Add missing test for age calculation with leap day",
+    "body": "No test covers a pet born on Feb 29. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 172,
+    "title": "Rename vc2 to detailController in routing",
+    "body": "Name is cryptic. Acceptance: rename in Router.swift only, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 179,
+    "title": "Update app store link in settings",
+    "branch": "docs/store-link",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 185,
+    "title": "Add log line on failed photo upload",
+    "branch": "feat/upload-log",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 193,
+    "title": "Change default reminder hour config value",
+    "branch": "chore/reminder-hour",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 198,
+    "title": "Fix capitalization in the feeding log header",
+    "branch": "fix/feeding-header",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-38"
+ }
+}

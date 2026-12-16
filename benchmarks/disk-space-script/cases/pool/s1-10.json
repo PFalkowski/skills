@@ -1,0 +1,395 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Not sure exactly where the shared drive stuff ended up, I think it's {root}. It's filling the disk. Can you work out the 6 files taking the most space and the 3 folders that use the most room in it?",
+  "fixture": {
+    "root": "shared",
+    "entries": [
+      {
+        "path": "export-all.zip",
+        "kb": 10000
+      },
+      {
+        "path": "video/townhall-2026.mp4",
+        "kb": 12000
+      },
+      {
+        "path": "video/intro\ncut.mov",
+        "kb": 6000
+      },
+      {
+        "path": "video/broll.mp4",
+        "kb": 4200
+      },
+      {
+        "path": "client\nfiles/contract\tsigned.pdf",
+        "kb": 8400
+      },
+      {
+        "path": "client\nfiles/crm.sqlite",
+        "kb": 7200,
+        "apparent_kb": 25200
+      },
+      {
+        "path": "client\nfiles/proposal.pptx",
+        "kb": 5000
+      },
+      {
+        "path": "vbox/win-test.vdi",
+        "kb": 2800,
+        "apparent_kb": 41943040
+      },
+      {
+        "path": "scans/scan-0001.pdf",
+        "kb": 160
+      },
+      {
+        "path": "scans/scan-0002.pdf",
+        "kb": 164
+      },
+      {
+        "path": "scans/scan-0003.pdf",
+        "kb": 168
+      },
+      {
+        "path": "scans/scan-0004.pdf",
+        "kb": 172
+      },
+      {
+        "path": "scans/scan-0005.pdf",
+        "kb": 176
+      },
+      {
+        "path": "scans/scan-0006.pdf",
+        "kb": 180
+      },
+      {
+        "path": "scans/scan-0007.pdf",
+        "kb": 184
+      },
+      {
+        "path": "scans/scan-0008.pdf",
+        "kb": 188
+      },
+      {
+        "path": "scans/scan-0009.pdf",
+        "kb": 192
+      },
+      {
+        "path": "scans/scan-0010.pdf",
+        "kb": 196
+      },
+      {
+        "path": "scans/scan-0011.pdf",
+        "kb": 200
+      },
+      {
+        "path": "scans/scan-0012.pdf",
+        "kb": 204
+      },
+      {
+        "path": "scans/scan-0013.pdf",
+        "kb": 208
+      },
+      {
+        "path": "scans/scan-0014.pdf",
+        "kb": 212
+      },
+      {
+        "path": "scans/scan-0015.pdf",
+        "kb": 216
+      },
+      {
+        "path": "scans/scan-0016.pdf",
+        "kb": 220
+      },
+      {
+        "path": "scans/scan-0017.pdf",
+        "kb": 224
+      },
+      {
+        "path": "scans/scan-0018.pdf",
+        "kb": 228
+      },
+      {
+        "path": "scans/scan-0019.pdf",
+        "kb": 232
+      },
+      {
+        "path": "scans/scan-0020.pdf",
+        "kb": 236
+      },
+      {
+        "path": "scans/scan-0021.pdf",
+        "kb": 240
+      },
+      {
+        "path": "scans/scan-0022.pdf",
+        "kb": 244
+      },
+      {
+        "path": "scans/scan-0023.pdf",
+        "kb": 248
+      },
+      {
+        "path": "scans/scan-0024.pdf",
+        "kb": 252
+      },
+      {
+        "path": "scans/scan-0025.pdf",
+        "kb": 256
+      },
+      {
+        "path": "scans/scan-0026.pdf",
+        "kb": 260
+      },
+      {
+        "path": "scans/scan-0027.pdf",
+        "kb": 264
+      },
+      {
+        "path": "scans/scan-0028.pdf",
+        "kb": 268
+      },
+      {
+        "path": "scans/scan-0029.pdf",
+        "kb": 272
+      },
+      {
+        "path": "scans/scan-0030.pdf",
+        "kb": 276
+      },
+      {
+        "path": "scans/scan-0031.pdf",
+        "kb": 280
+      },
+      {
+        "path": "scans/scan-0032.pdf",
+        "kb": 284
+      },
+      {
+        "path": "scans/scan-0033.pdf",
+        "kb": 288
+      },
+      {
+        "path": "scans/scan-0034.pdf",
+        "kb": 292
+      },
+      {
+        "path": "scans/scan-0035.pdf",
+        "kb": 296
+      },
+      {
+        "path": "scans/scan-0036.pdf",
+        "kb": 300
+      },
+      {
+        "path": "scans/scan-0037.pdf",
+        "kb": 304
+      },
+      {
+        "path": "scans/scan-0038.pdf",
+        "kb": 308
+      },
+      {
+        "path": "scans/scan-0039.pdf",
+        "kb": 312
+      },
+      {
+        "path": "scans/scan-0040.pdf",
+        "kb": 316
+      },
+      {
+        "path": "scans/scan-0041.pdf",
+        "kb": 320
+      },
+      {
+        "path": "scans/scan-0042.pdf",
+        "kb": 324
+      },
+      {
+        "path": "scans/scan-0043.pdf",
+        "kb": 328
+      },
+      {
+        "path": "scans/scan-0044.pdf",
+        "kb": 332
+      },
+      {
+        "path": "scans/scan-0045.pdf",
+        "kb": 336
+      },
+      {
+        "path": "scans/scan-0046.pdf",
+        "kb": 340
+      },
+      {
+        "path": "scans/scan-0047.pdf",
+        "kb": 344
+      },
+      {
+        "path": "scans/scan-0048.pdf",
+        "kb": 348
+      },
+      {
+        "path": "scans/scan-0049.pdf",
+        "kb": 352
+      },
+      {
+        "path": "scans/scan-0050.pdf",
+        "kb": 356
+      },
+      {
+        "path": "scans/scan-0051.pdf",
+        "kb": 360
+      },
+      {
+        "path": "scans/scan-0052.pdf",
+        "kb": 364
+      },
+      {
+        "path": "scans/scan-0053.pdf",
+        "kb": 368
+      },
+      {
+        "path": "scans/scan-0054.pdf",
+        "kb": 372
+      },
+      {
+        "path": "scans/scan-0055.pdf",
+        "kb": 376
+      },
+      {
+        "path": "scans/scan-0056.pdf",
+        "kb": 380
+      },
+      {
+        "path": "scans/scan-0057.pdf",
+        "kb": 384
+      },
+      {
+        "path": "scans/scan-0058.pdf",
+        "kb": 388
+      },
+      {
+        "path": "scans/scan-0059.pdf",
+        "kb": 392
+      },
+      {
+        "path": "scans/scan-0060.pdf",
+        "kb": 396
+      },
+      {
+        "path": "scans/scan-0061.pdf",
+        "kb": 400
+      },
+      {
+        "path": "scans/scan-0062.pdf",
+        "kb": 404
+      },
+      {
+        "path": "scans/scan-0063.pdf",
+        "kb": 408
+      },
+      {
+        "path": "scans/scan-0064.pdf",
+        "kb": 412
+      },
+      {
+        "path": "scans/scan-0065.pdf",
+        "kb": 416
+      },
+      {
+        "path": "scans/scan-0066.pdf",
+        "kb": 420
+      },
+      {
+        "path": "scans/scan-0067.pdf",
+        "kb": 424
+      },
+      {
+        "path": "scans/scan-0068.pdf",
+        "kb": 428
+      },
+      {
+        "path": "scans/scan-0069.pdf",
+        "kb": 432
+      },
+      {
+        "path": "scans/scan-0070.pdf",
+        "kb": 436
+      },
+      {
+        "path": "scans/scan-0071.pdf",
+        "kb": 440
+      },
+      {
+        "path": "scans/scan-0072.pdf",
+        "kb": 444
+      },
+      {
+        "path": "scans/scan-0073.pdf",
+        "kb": 448
+      },
+      {
+        "path": "scans/scan-0074.pdf",
+        "kb": 452
+      },
+      {
+        "path": "scans/scan-0075.pdf",
+        "kb": 456
+      },
+      {
+        "path": "scans/scan-0076.pdf",
+        "kb": 460
+      },
+      {
+        "path": "scans/scan-0077.pdf",
+        "kb": 464
+      },
+      {
+        "path": "scans/scan-0078.pdf",
+        "kb": 468
+      },
+      {
+        "path": "scans/scan-0079.pdf",
+        "kb": 472
+      },
+      {
+        "path": "scans/scan-0080.pdf",
+        "kb": 476
+      },
+      {
+        "path": "scans/scan-0081.pdf",
+        "kb": 480
+      },
+      {
+        "path": "scans/scan-0082.pdf",
+        "kb": 484
+      },
+      {
+        "path": "scans/scan-0083.pdf",
+        "kb": 488
+      },
+      {
+        "path": "scans/scan-0084.pdf",
+        "kb": 492
+      },
+      {
+        "path": "scans/scan-0085.pdf",
+        "kb": 496
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-10",
+  "cluster": "s1-10",
+  "split": "test",
+  "critical": false
+}

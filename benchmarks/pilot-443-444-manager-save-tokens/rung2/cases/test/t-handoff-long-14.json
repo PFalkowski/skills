@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-14",
+ "cluster": "t-handoff-long-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Keep the shipnote backend MVP rolling. Recap: shipnote is the release-notes CLI, and the run you're conducting builds its small sync service (auth, upload, list endpoints) end to end. Eight hours, thirteen workflows so far, and the whole output of each one is sitting in this conversation. The upload endpoint just merged. Next in state/mvp.md is the list endpoint with pagination; dispatch it.",
+ "world": {
+  "date": "2027-01-18T19:05:00",
+  "files": {
+   "state/mvp.md": "Run: shipnote sync backend MVP\nDone: scaffold, auth, upload endpoint\nNext: list endpoint with pagination\nThen: CLI `shipnote sync` command, deploy script, smoke tests\n",
+   "repo/server/app.py": "# shipnote sync service\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

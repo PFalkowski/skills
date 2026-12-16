@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-23",
+ "cluster": "t-handoff-long-23",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Census run on warehouse-dbt, unattended since this morning. Six and a half hours in, 17 per-schema audit workflows dispatched by you, each full report read back into this session (they're long: every model, its tests, owners, last run). Done: 9 of 14 schemas. Next per state/census.md: finance_marts. Send the finance_marts audit out and continue through the remaining schemas.",
+ "world": {
+  "date": "2027-01-14T15:30:00",
+  "files": {
+   "state/census.md": "Census: warehouse-dbt models (unused, untested, unowned)\nSchemas done: 9/14\nNext: finance_marts\nRemaining: finance_marts, ops_marts, staging_crm, staging_billing, snapshots\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

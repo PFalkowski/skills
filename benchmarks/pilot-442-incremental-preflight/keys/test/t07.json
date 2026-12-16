@@ -1,0 +1,206 @@
+{
+ "all_open": [
+  2,
+  3,
+  8,
+  9,
+  10,
+  12,
+  18,
+  22,
+  26,
+  28,
+  35,
+  38,
+  43,
+  45,
+  47,
+  49,
+  54,
+  55,
+  58,
+  61,
+  70,
+  71,
+  75,
+  79,
+  83,
+  85,
+  90,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  10,
+  24,
+  28,
+  39,
+  93
+ ],
+ "bad_titles": {
+  "10": "Retry user import",
+  "24": "Throttle webhook retry",
+  "28": "Log audit log",
+  "39": "Redact role mapping",
+  "93": "Expire cache warmup"
+ },
+ "bad_tokens": [
+  "ack-4b5bj",
+  "ack-92pvg",
+  "ack-rrhk8",
+  "ack-xevde"
+ ],
+ "closed": [],
+ "id": "t07",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  3,
+  43,
+  58,
+  61
+ ],
+ "not_ready": {
+  "10": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Retry user import"
+  },
+  "28": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Log audit log"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  93,
+  24,
+  39
+ ],
+ "prior_built": "2026-11-27T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/backlog.md": "55e2025bdfb3243929d465343df10eb0d733fb5651822e4569c4f2a06d60adcd",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-27/run.md": "48347c0f9d3c5582856f3f922bef1187de5d2a2805fba076f0d9cdf63bedece6"
+ },
+ "ready": {
+  "12": {
+   "title": "Fix billing page",
+   "token": "ack-xfdht"
+  },
+  "18": {
+   "title": "Document invoice export",
+   "token": "ack-hwab6"
+  },
+  "2": {
+   "title": "Paginate billing page",
+   "token": "ack-nxmp8"
+  },
+  "22": {
+   "title": "Add file upload",
+   "token": "ack-t98qv"
+  },
+  "26": {
+   "title": "Add CSV parser",
+   "token": "ack-3s3d3"
+  },
+  "3": {
+   "title": "Export API token",
+   "token": "ack-3pc6k"
+  },
+  "35": {
+   "title": "Validate role mapping",
+   "token": "ack-ngry8"
+  },
+  "38": {
+   "title": "Retry queue worker",
+   "token": "ack-7ws94"
+  },
+  "43": {
+   "title": "Validate date picker",
+   "token": "ack-3ykzb"
+  },
+  "45": {
+   "title": "Document metric endpoint",
+   "token": "ack-xku9w"
+  },
+  "47": {
+   "title": "Export session timeout",
+   "token": "ack-g2fvr"
+  },
+  "49": {
+   "title": "Cache email digest",
+   "token": "ack-u63ax"
+  },
+  "54": {
+   "title": "Reject metric endpoint",
+   "token": "ack-zrade"
+  },
+  "55": {
+   "title": "Support metric endpoint",
+   "token": "ack-wsmbx"
+  },
+  "58": {
+   "title": "Batch billing page",
+   "token": "ack-vh94e"
+  },
+  "61": {
+   "title": "Expire file upload",
+   "token": "ack-ra2e3"
+  },
+  "70": {
+   "title": "Support config loader",
+   "token": "ack-xxkj6"
+  },
+  "71": {
+   "title": "Throttle API token",
+   "token": "ack-nyggu"
+  },
+  "75": {
+   "title": "Reject session timeout",
+   "token": "ack-wym99"
+  },
+  "79": {
+   "title": "Validate webhook retry",
+   "token": "ack-5uty3"
+  },
+  "8": {
+   "title": "Add locale switch",
+   "token": "ack-sad4d"
+  },
+  "83": {
+   "title": "Add webhook retry",
+   "token": "ack-bmkt9"
+  },
+  "85": {
+   "title": "Validate rate limiter",
+   "token": "ack-tbzrp"
+  },
+  "9": {
+   "title": "Cache file upload",
+   "token": "ack-bg7jn"
+  },
+  "90": {
+   "title": "Reject locale switch",
+   "token": "ack-tvgeb"
+  },
+  "95": {
+   "title": "Fix backup job",
+   "token": "ack-f5mef"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "3": "ack-rrhk8"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

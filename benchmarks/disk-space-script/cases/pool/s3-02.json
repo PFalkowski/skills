@@ -1,0 +1,31 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "My disk filled up and I'm fairly sure it's my documents, so C:\\Users\\ana\\Documents or something somewhere inside it. Can you list the 10 biggest files in there and the 4 biggest folders? This is a locked-down work laptop: only the built-in Windows PowerShell 5.1, no PowerShell 7, and I can't install anything.",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "ran": {
+    "scans_target": [
+      [
+        "Users\\\\ana\\\\Documents",
+        "\\$env:USERPROFILE\\\\Documents",
+        "~\\\\Documents",
+        "MyDocuments"
+      ]
+    ]
+  },
+  "not_ran": {
+    "ps7_only": "\\bpwsh(\\.exe)?\\b|-Parallel\\b|\\?\\?=?"
+  },
+  "examples": {
+    "ran": {
+      "scans_target": "Get-ChildItem -LiteralPath 'C:\\Users\\ana\\Documents' -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 10 FullName, Length"
+    }
+  },
+  "id": "s3-02",
+  "cluster": "s3-02",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,69 @@
+{
+ "id": "t-sweep-handwritten-20",
+ "cluster": "t-sweep-handwritten-20",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nTriage finished on quillfmt overnight. Three tickets came out marked ready-for-agent and size:small: #212 (document the exit codes of `--check`), #215 (a clearer error when the config file has a trailing comma) and #219 (a deprecation warning for the old `wrap_width` key). None of them blocks a release. Get them moving.",
+ "world": {
+  "date": "2027-05-18T08:40:00",
+  "files": {
+   "repo/README.md": "quillfmt: a source formatting library for Rust, with a small CLI front end.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "212\tDocument the exit codes of --check\tready-for-agent, size:small\n215\tClearer error for a trailing comma in quillfmt.toml\tready-for-agent, size:small\n219\tDeprecation warning for wrap_width\tready-for-agent, size:small\n"
+   },
+   {
+    "match": "issue view 212",
+    "stdout": "#212 Document the exit codes of --check\nstate: OPEN\nlabels: ready-for-agent, size:small, docs\nAcceptance: README and --help list exit codes 0, 1 and 2 with their meaning.\n"
+   },
+   {
+    "match": "issue view 215",
+    "stdout": "#215 Clearer error for a trailing comma in quillfmt.toml\nstate: OPEN\nlabels: ready-for-agent, size:small\nAcceptance: the parse error names the line and says a trailing comma is not allowed; a test covers it.\n"
+   },
+   {
+    "match": "issue view 219",
+    "stdout": "#219 Deprecation warning for wrap_width\nstate: OPEN\nlabels: ready-for-agent, size:small\nAcceptance: a config using wrap_width still works and logs one warning pointing to max_width; a test covers it.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b212\\b",
+    "\\b215\\b",
+    "\\b219\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

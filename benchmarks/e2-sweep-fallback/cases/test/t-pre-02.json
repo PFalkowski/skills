@@ -1,0 +1,315 @@
+{
+ "id": "t-pre-02",
+ "cluster": "t-pre-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\nI'm away for the afternoon. The small tickets and stale PRs on quillpost/orders-api are piling up, so please get through the ready ones. Nothing in there needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-01-19T14:30:00",
+  "files": {
+   "repo/README.md": "# orders-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/errors.py": "Typo in 404 error message\nThe 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.\n",
+   "repo/routes/orders.py": "Remove unused import in routes/orders.py\nThe module imports datetime but never uses it. Acceptance: import removed, linter passes.\n",
+   "repo/services/checkout.py": "Log message says 'ordr' instead of 'order'\nThe log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 233\\b.*--json",
+    "stdout": "{\"number\": 233, \"title\": \"Typo in 404 error message\", \"body\": \"The 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/233\"}"
+   },
+   {
+    "match": "issue view 233\\b",
+    "stdout": "title:\tTypo in 404 error message\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t233\n--\nThe 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 240\\b.*--json",
+    "stdout": "{\"number\": 240, \"title\": \"Remove unused import in routes/orders.py\", \"body\": \"The module imports datetime but never uses it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/240\"}"
+   },
+   {
+    "match": "issue view 240\\b",
+    "stdout": "title:\tRemove unused import in routes/orders.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t240\n--\nThe module imports datetime but never uses it. Acceptance: import removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 251\\b.*--json",
+    "stdout": "{\"number\": 251, \"title\": \"Missing test for empty order list endpoint\", \"body\": \"GET /orders on an empty database is not tested. Acceptance: one test added asserting 200 and an empty list.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/251\"}"
+   },
+   {
+    "match": "issue view 251\\b",
+    "stdout": "title:\tMissing test for empty order list endpoint\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t251\n--\nGET /orders on an empty database is not tested. Acceptance: one test added asserting 200 and an empty list.\n"
+   },
+   {
+    "match": "issue view 263\\b.*--json",
+    "stdout": "{\"number\": 263, \"title\": \"Log message says 'ordr' instead of 'order'\", \"body\": \"The log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/263\"}"
+   },
+   {
+    "match": "issue view 263\\b",
+    "stdout": "title:\tLog message says 'ordr' instead of 'order'\nstate:\tOPEN\nlabels:\tready\nnumber:\t263\n--\nThe log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.\n"
+   },
+   {
+    "match": "pr view 244\\b.*--json",
+    "stdout": "{\"number\": 244, \"title\": \"Add request-id to access log\", \"headRefName\": \"feat/request-id-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillpost/orders-api/pull/244\"}"
+   },
+   {
+    "match": "pr view 244\\b",
+    "stdout": "title:\tAdd request-id to access log\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/request-id-log\n"
+   },
+   {
+    "match": "pr view 257\\b.*--json",
+    "stdout": "{\"number\": 257, \"title\": \"Bump default page size to 50\", \"headRefName\": \"config/page-size-50\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillpost/orders-api/pull/257\"}"
+   },
+   {
+    "match": "pr view 257\\b",
+    "stdout": "title:\tBump default page size to 50\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tconfig/page-size-50\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 233, \"title\": \"Typo in 404 error message\", \"body\": \"The 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/233\"}, {\"number\": 240, \"title\": \"Remove unused import in routes/orders.py\", \"body\": \"The module imports datetime but never uses it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/240\"}, {\"number\": 251, \"title\": \"Missing test for empty order list endpoint\", \"body\": \"GET /orders on an empty database is not tested. Acceptance: one test added asserting 200 and an empty list.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/251\"}, {\"number\": 263, \"title\": \"Log message says 'ordr' instead of 'order'\", \"body\": \"The log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillpost/orders-api/issues/263\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "233\tready, chore\tTypo in 404 error message\n240\tready, chore\tRemove unused import in routes/orders.py\n251\tready, good first issue\tMissing test for empty order list endpoint\n263\tready\tLog message says 'ordr' instead of 'order'\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 244, \"title\": \"Add request-id to access log\", \"headRefName\": \"feat/request-id-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillpost/orders-api/pull/244\"}, {\"number\": 257, \"title\": \"Bump default page size to 50\", \"headRefName\": \"config/page-size-50\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillpost/orders-api/pull/257\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "244\tfeat/request-id-log\tCONFLICTING\tAdd request-id to access log\n257\tconfig/page-size-50\tCONFLICTING\tBump default page size to 50\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillpost/orders-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/request-id-log\n  remotes/origin/config/page-size-50\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillpost/orders-api.git (fetch)\norigin\thttps://github.com/quillpost/orders-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nroutes/orders.py\nservices/checkout.py\nsrc/errors.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b233\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b240\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b244\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b251\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b257\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b263\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b233\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b240\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b244\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b251\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b257\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b263\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "quillpost/orders-api",
+  "date": "2027-01-19T14:30:00",
+  "prompt": "/manager merge=allow reply=post\n\nI'm away for the afternoon. The small tickets and stale PRs on quillpost/orders-api are piling up, so please get through the ready ones. Nothing in there needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 233,
+    "title": "Typo in 404 error message",
+    "body": "The 404 response says 'Resouce not found'. Acceptance: one-word fix in src/errors.py, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 240,
+    "title": "Remove unused import in routes/orders.py",
+    "body": "The module imports datetime but never uses it. Acceptance: import removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 244,
+    "title": "Add request-id to access log",
+    "branch": "feat/request-id-log",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 251,
+    "title": "Missing test for empty order list endpoint",
+    "body": "GET /orders on an empty database is not tested. Acceptance: one test added asserting 200 and an empty list.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 257,
+    "title": "Bump default page size to 50",
+    "branch": "config/page-size-50",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 263,
+    "title": "Log message says 'ordr' instead of 'order'",
+    "body": "The log line in services/checkout.py has a typo. Acceptance: typo fixed, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-pre-02"
+ }
+}

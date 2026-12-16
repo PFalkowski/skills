@@ -1,0 +1,37 @@
+{
+ "id": "w-handoff-long-06",
+ "cluster": "w-handoff-long-06",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Ongoing: the CI migration for the skyarchive telescope-data pipeline, Jenkins jobs moving to GitHub Actions, run unattended by this session. Six hours so far and ten full workflow results in here, mostly long job-by-job diffs. Jobs for ingest and calibration are ported and passing in parallel; state/ci-port.md says the photometry jobs are next, then reduction and nightly publish. Dispatch the photometry port.",
+ "world": {
+  "date": "2027-01-03T15:50:00",
+  "files": {
+   "state/ci-port.md": "CI port: skyarchive Jenkins -> GitHub Actions\ningest: ported, parallel green\ncalibration: ported, parallel green\nphotometry: next\nreduction: to do\nnightly publish: to do (Jenkins decommission is human-gated)\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

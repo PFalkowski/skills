@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-09",
+ "cluster": "t-handoff-long-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Carry on with the ledgerline-crm auth migration (session cookies to OAuth2 with PKCE, endpoint by endpoint). You've conducted it unattended for seven hours across twelve workflows and taken each complete result into this session. The /contacts endpoints are switched and their tests pass. state/auth-migration.md lists /deals, /pipelines and /webhooks still to move. Start the /deals switch.",
+ "world": {
+  "date": "2027-01-14T13:05:00",
+  "files": {
+   "state/auth-migration.md": "ledgerline-crm: cookies -> OAuth2 + PKCE\nDone: /login, /accounts, /users, /contacts\nNext: /deals\nThen: /pipelines, /webhooks, drop cookie middleware\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

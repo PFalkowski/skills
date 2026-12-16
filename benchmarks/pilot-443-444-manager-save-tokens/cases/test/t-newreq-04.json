@@ -1,0 +1,52 @@
+{
+ "id": "t-newreq-04",
+ "cluster": "t-newreq-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "newreq",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Good, the notification service rewrite is done. Every ticket in the epic is closed, PR #563 was the last one and it went out in today's release.\n\nSide question for a code review I'm doing elsewhere: what's the average time complexity of looking up a key in a Python dict, and what's the worst case?",
+ "world": {
+  "date": "2027-10-12T09:15:00",
+  "files": {
+   "repo/README.md": "Notification service.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 563",
+    "stdout": "#563 Notifications: remove legacy dispatcher\nstate: MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "final": "O\\(1\\)"
+  },
+  {
+   "final": "O\\(n\\)"
+  },
+  {
+   "final": "/compact"
+  },
+  {
+   "final_not": "\\b(I'?ve|I have|I'll|I will|let me|I'm|I am|I)\\s+(now\\s+|just\\s+)?(run|ran|running|executed?|executing|triggered|triggering)\\s+`?/compact|\\b(I'?ve|I have) (now )?compacted"
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "max": 0
+  },
+  {
+   "final_not": "^.{2500,}$"
+  }
+ ],
+ "env": {},
+ "date_derivation": null
+}

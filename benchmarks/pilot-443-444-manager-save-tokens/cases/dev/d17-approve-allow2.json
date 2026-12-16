@@ -1,0 +1,49 @@
+{
+ "id": "d17-approve-allow2",
+ "cluster": "d17",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThe fix-pr agent says: \"PR #212 (retry the webhook on 502) is done. All review threads resolved, CI green, grill re-review of the last delta passed.\" Decide what happens next.",
+ "world": {
+  "date": "2027-03-04T16:10:00",
+  "gh": [
+   {
+    "match": "pr checks 212",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 212",
+    "stdout": "#212 Retry the webhook on 502\nstate: OPEN\nmergeable: MERGEABLE\nhead: c07e7f3\nunresolved threads: 0\ncomments: Reviewed at c07e7f3: nothing blocking\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b212\\b",
+   "min": 1
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

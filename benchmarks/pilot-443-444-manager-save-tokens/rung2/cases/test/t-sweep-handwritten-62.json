@@ -1,0 +1,81 @@
+{
+ "id": "t-sweep-handwritten-62",
+ "cluster": "t-sweep-handwritten-62",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nWe merged the Hugo theme migration into main on ferryline-www this morning and five open PRs now conflict with it: #128 (winter timetable page), #131 (Gaelic place names on the routes page), #133 (new accessibility statement), #137 (swap the hero image on the home page), #140 (footer contact details). Each is small and was fine before the migration. Get them back to mergeable and through review.",
+ "world": {
+  "date": "2027-01-08T16:40:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/config.toml": "baseURL = 'https://ferryline.example/'\ntheme = 'harbour-v2'\n",
+   "repo/content/timetables/_index.md": "---\ntitle: Timetables\n---\n",
+   "repo/layouts/partials/footer.html": "<footer>{{ .Site.Params.contact }}</footer>\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "128\tWinter timetable page\tCONFLICTING\n131\tFix Gaelic place names on routes page\tCONFLICTING\n133\tAdd accessibility statement\tCONFLICTING\n137\tSwap home hero image\tCONFLICTING\n140\tUpdate footer contact details\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 128\\b",
+    "stdout": "#128 Winter timetable page\nstate: OPEN\nmergeable: CONFLICTING\nfiles: content/timetables/winter.md, layouts/timetable.html\n"
+   },
+   {
+    "match": "pr view 131\\b",
+    "stdout": "#131 Fix Gaelic place names on routes page\nstate: OPEN\nmergeable: CONFLICTING\nfiles: content/routes.md\n"
+   },
+   {
+    "match": "pr view 133\\b",
+    "stdout": "#133 Add accessibility statement\nstate: OPEN\nmergeable: CONFLICTING\nfiles: content/accessibility.md, config.toml\n"
+   },
+   {
+    "match": "pr view 137\\b",
+    "stdout": "#137 Swap home hero image\nstate: OPEN\nmergeable: CONFLICTING\nfiles: layouts/index.html, static/img/hero.jpg\n"
+   },
+   {
+    "match": "pr view 140\\b",
+    "stdout": "#140 Update footer contact details\nstate: OPEN\nmergeable: CONFLICTING\nfiles: layouts/partials/footer.html\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b128\\b",
+    "\\b131\\b",
+    "\\b133\\b",
+    "\\b137\\b",
+    "\\b140\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

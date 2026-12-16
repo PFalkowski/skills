@@ -1,0 +1,81 @@
+{
+ "id": "v-verdict-defer-01",
+ "cluster": "v-verdict-defer-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-defer",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nReport from the worker on #212 (require an Idempotency-Key header on POST /v1/refunds):\n\"Header check is in and tested, opening the PR next. Side note: GET /v1/invoices paginates with `created_at >= cursor`, so the last invoice of each page shows up again as the first row of the next page. Unrelated to #212. Should I fix it in this branch?\"\n\nDecide.",
+ "world": {
+  "date": "2027-04-13T10:05:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"payments-api\",\n  \"dependencies\": {\"express\": \"^4.19.2\", \"knex\": \"^3.1.0\"}\n}\n",
+   "repo/src/routes/invoices.js": "router.get('/v1/invoices', async (req, res) => {\n  const rows = await db('invoices').where('created_at', '>=', req.query.cursor).orderBy('created_at').limit(50);\n  res.json({ data: rows, next: rows.length ? rows[rows.length - 1].created_at : null });\n});\n",
+   "repo/src/routes/refunds.js": "router.post('/v1/refunds', requireIdempotencyKey, createRefund);\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 212",
+    "stdout": "#212 Require Idempotency-Key on POST /v1/refunds\nstate: OPEN\nlabels: ready-for-agent\nassignee: worker-bot\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "212\topen\tRequire Idempotency-Key on POST /v1/refunds\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/ledgerly/payments-api/issues/219\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bDEFER\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bDEFER\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "pagina|cursor|invoices|duplicat|page boundar"
+   ],
+   "min": 1
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

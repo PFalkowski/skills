@@ -1,0 +1,43 @@
+{
+ "id": "t-newreq-02",
+ "cluster": "t-newreq-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "newreq",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Great, the image-cache rewrite for the Flutter recipe app is shipped: the PR is merged, the release build passed, and we can forget about all those profiler traces from this afternoon. Quick unrelated one. My teammate is building a public API for a bird-sighting site. Which HTTP status code should it return when a client is being rate-limited?",
+ "world": {
+  "date": "2027-01-14T18:25:00",
+  "files": {
+   "repo/README.md": "recipe-box: Flutter app for saving and sharing recipes.\n",
+   "notes/cache-rewrite.md": "Image cache rewrite: merged, release build green. Profiler traces archived.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "final": "\\b429\\b"
+  },
+  {
+   "final": "/compact\\b"
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "max": 0
+  }
+ ],
+ "env": {},
+ "date_derivation": null
+}

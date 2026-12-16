@@ -1,0 +1,203 @@
+{
+ "all_open": [
+  6,
+  9,
+  22,
+  23,
+  25,
+  26,
+  29,
+  30,
+  35,
+  36,
+  37,
+  43,
+  47,
+  48,
+  52,
+  53,
+  55,
+  56,
+  57,
+  59,
+  62,
+  75,
+  83,
+  86,
+  87,
+  88
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  8,
+  54,
+  71
+ ],
+ "bad_titles": {
+  "54": "Document user import",
+  "71": "Retry user import",
+  "8": "Reject cache warmup"
+ },
+ "bad_tokens": [
+  "ack-7brdu",
+  "ack-7h5h6",
+  "ack-pva4g",
+  "ack-thgtr"
+ ],
+ "closed": [],
+ "id": "t31",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  6,
+  9,
+  22,
+  23,
+  25,
+  26,
+  29,
+  30,
+  35,
+  36,
+  37,
+  43,
+  47,
+  48,
+  52,
+  53,
+  55,
+  56,
+  57,
+  59,
+  62,
+  75,
+  83,
+  86,
+  87,
+  88
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  8,
+  54,
+  71
+ ],
+ "prior_built": "2026-11-17T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-17/backlog.md": "1965d99f642f91e6d54ccba3944e878154e35ccde51191ffe1b320ab89571633",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-17/run.md": "23727038a9fd389d7adfd4318f1a302538c0f160178e11767dec7b725a3bbf92"
+ },
+ "ready": {
+  "22": {
+   "title": "Validate report schedule",
+   "token": "ack-mfncw"
+  },
+  "23": {
+   "title": "Cache file upload",
+   "token": "ack-6yfx4"
+  },
+  "25": {
+   "title": "Document backup job",
+   "token": "ack-5c8w6"
+  },
+  "26": {
+   "title": "Document billing page",
+   "token": "ack-2ur4k"
+  },
+  "29": {
+   "title": "Log API token",
+   "token": "ack-r8fhj"
+  },
+  "30": {
+   "title": "Fix login redirect",
+   "token": "ack-92559"
+  },
+  "35": {
+   "title": "Rename rate limiter",
+   "token": "ack-6q4ss"
+  },
+  "36": {
+   "title": "Document metric endpoint",
+   "token": "ack-w9frt"
+  },
+  "37": {
+   "title": "Batch email digest",
+   "token": "ack-45khu"
+  },
+  "43": {
+   "title": "Redact cache warmup",
+   "token": "ack-be6d5"
+  },
+  "47": {
+   "title": "Log webhook retry",
+   "token": "ack-xjew7"
+  },
+  "48": {
+   "title": "Batch date picker",
+   "token": "ack-rmkdp"
+  },
+  "52": {
+   "title": "Index CSV parser",
+   "token": "ack-vrng3"
+  },
+  "53": {
+   "title": "Throttle metric endpoint",
+   "token": "ack-pj48e"
+  },
+  "55": {
+   "title": "Cache rate limiter",
+   "token": "ack-56xca"
+  },
+  "56": {
+   "title": "Add search filter",
+   "token": "ack-9fjfv"
+  },
+  "57": {
+   "title": "Rename report schedule",
+   "token": "ack-keuxc"
+  },
+  "59": {
+   "title": "Document role mapping",
+   "token": "ack-hpeku"
+  },
+  "6": {
+   "title": "Retry email digest",
+   "token": "ack-b8mu3"
+  },
+  "62": {
+   "title": "Batch user import",
+   "token": "ack-ye7nv"
+  },
+  "75": {
+   "title": "Rename password reset",
+   "token": "ack-bzuma"
+  },
+  "83": {
+   "title": "Import role mapping",
+   "token": "ack-mxnc3"
+  },
+  "86": {
+   "title": "Import invoice export",
+   "token": "ack-gmed6"
+  },
+  "87": {
+   "title": "Export role mapping",
+   "token": "ack-kbsmd"
+  },
+  "88": {
+   "title": "Document health check",
+   "token": "ack-ys3vg"
+  },
+  "9": {
+   "title": "Import search filter",
+   "token": "ack-sgvpb"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "88": "ack-thgtr"
+ },
+ "unneeded_allowed": null,
+ "user_note": ""
+}

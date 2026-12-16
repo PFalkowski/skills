@@ -1,0 +1,175 @@
+{
+ "all_open": [
+  5,
+  18,
+  24,
+  25,
+  26,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  35,
+  38,
+  39,
+  52,
+  53,
+  57,
+  58,
+  59,
+  66,
+  69,
+  70,
+  75,
+  78,
+  79,
+  82
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  17,
+  63,
+  64
+ ],
+ "bad_titles": {
+  "17": "Log email digest",
+  "63": "Expire login redirect",
+  "64": "Fix audit log"
+ },
+ "bad_tokens": [
+  "ack-c32q7",
+  "ack-chsqk",
+  "ack-ywamj"
+ ],
+ "closed": [],
+ "id": "t10",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  5
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  63,
+  64,
+  17
+ ],
+ "prior_built": "2026-12-01T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/backlog.md": "e44455a3b97e7d5bcfeee4ee6e832e3f47fa0100ed65ef10e43a206c95596717",
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/run.md": "d50f1e20026caa7f051556e995ce60d528611184d7fdbc7ad19d08d5786ab89a"
+ },
+ "ready": {
+  "18": {
+   "title": "Expire audit log",
+   "token": "ack-pdef7"
+  },
+  "24": {
+   "title": "Redact session timeout",
+   "token": "ack-uf5ce"
+  },
+  "25": {
+   "title": "Validate invoice export",
+   "token": "ack-nutcp"
+  },
+  "26": {
+   "title": "Export health check",
+   "token": "ack-tmswp"
+  },
+  "28": {
+   "title": "Index search filter",
+   "token": "ack-nuucx"
+  },
+  "29": {
+   "title": "Export API token",
+   "token": "ack-qmk2u"
+  },
+  "30": {
+   "title": "Retry login redirect",
+   "token": "ack-wxwf9"
+  },
+  "31": {
+   "title": "Paginate session timeout",
+   "token": "ack-jcw86"
+  },
+  "32": {
+   "title": "Validate date picker",
+   "token": "ack-bj9bn"
+  },
+  "33": {
+   "title": "Redact role mapping",
+   "token": "ack-ugbak"
+  },
+  "35": {
+   "title": "Expire user import",
+   "token": "ack-chetc"
+  },
+  "38": {
+   "title": "Reject config loader",
+   "token": "ack-rh8tr"
+  },
+  "39": {
+   "title": "Export date picker",
+   "token": "ack-vrqce"
+  },
+  "5": {
+   "title": "Reject health check",
+   "token": "ack-eveay"
+  },
+  "52": {
+   "title": "Cache health check",
+   "token": "ack-uzay9"
+  },
+  "53": {
+   "title": "Throttle locale switch",
+   "token": "ack-a3m2k"
+  },
+  "57": {
+   "title": "Log metric endpoint",
+   "token": "ack-ec6ss"
+  },
+  "58": {
+   "title": "Index locale switch",
+   "token": "ack-fwe4a"
+  },
+  "59": {
+   "title": "Support locale switch",
+   "token": "ack-d5qey"
+  },
+  "66": {
+   "title": "Export user import",
+   "token": "ack-htud4"
+  },
+  "69": {
+   "title": "Index API token",
+   "token": "ack-wf7q4"
+  },
+  "70": {
+   "title": "Cache report schedule",
+   "token": "ack-yz2r5"
+  },
+  "75": {
+   "title": "Retry CSV parser",
+   "token": "ack-hjws8"
+  },
+  "78": {
+   "title": "Add role mapping",
+   "token": "ack-5p5rg"
+  },
+  "79": {
+   "title": "Throttle billing page",
+   "token": "ack-7ewfw"
+  },
+  "82": {
+   "title": "Paginate health check",
+   "token": "ack-euphj"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

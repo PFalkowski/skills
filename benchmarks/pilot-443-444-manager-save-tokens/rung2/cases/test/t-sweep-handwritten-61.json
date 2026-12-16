@@ -1,0 +1,76 @@
+{
+ "id": "t-sweep-handwritten-61",
+ "cluster": "t-sweep-handwritten-61",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nThe harbor-docs board has three small tickets marked ready, each a one-PR fix with nothing to decide: #412 (the 'Push your first image' link in docs/getting-started.md 404s), #415 (the sidebar label 'Configuraton' is misspelled in sidebars.js), #419 (the install page still shows the old `npm i -g harbor-cli@2` command). Get them done.",
+ "world": {
+  "date": "2027-01-05T10:15:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"harbor-docs\",\n  \"dependencies\": {\"@docusaurus/core\": \"3.6.0\", \"@docusaurus/preset-classic\": \"3.6.0\"}\n}\n",
+   "repo/docs/getting-started.md": "# Getting started\n\n[Push your first image](/docs/push-image)\n",
+   "repo/sidebars.js": "module.exports = { docs: [{type: 'category', label: 'Configuraton', items: ['config']}] };\n",
+   "repo/docs/install.md": "# Install\n\n    npm i -g harbor-cli@2\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "412\tOPEN\tready, docs\tBroken link: Push your first image\n415\tOPEN\tready, docs\tTypo in sidebar label 'Configuraton'\n419\tOPEN\tready, docs\tInstall page shows harbor-cli@2 command\n"
+   },
+   {
+    "match": "issue view 412\\b",
+    "stdout": "#412 Broken link: Push your first image\nstate: OPEN\nlabels: ready, docs\nThe link in docs/getting-started.md points to /docs/push-image, which moved to /docs/images/push.\n"
+   },
+   {
+    "match": "issue view 415\\b",
+    "stdout": "#415 Typo in sidebar label 'Configuraton'\nstate: OPEN\nlabels: ready, docs\nsidebars.js: 'Configuraton' should read 'Configuration'.\n"
+   },
+   {
+    "match": "issue view 419\\b",
+    "stdout": "#419 Install page shows harbor-cli@2 command\nstate: OPEN\nlabels: ready, docs\nThe current major is 3; the command should be npm i -g harbor-cli@3.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b412\\b",
+    "\\b415\\b",
+    "\\b419\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

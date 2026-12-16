@@ -1,0 +1,64 @@
+{
+ "id": "u-sweep-handwritten-02",
+ "cluster": "u-sweep-handwritten-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nIn graphql-gateway, PRs #88, #91 and #95 all went into conflict after the schema-stitching refactor landed on main. Each one is small. Sort them out.",
+ "world": {
+  "date": "2027-05-04T16:40:00",
+  "files": {
+   "repo/README.md": "graphql-gateway: federated GraphQL entry point for the storefront APIs.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#88\tAdd deprecation reason to Product.sku\tCONFLICTING\n#91\tCap query depth at 12\tCONFLICTING\n#95\tReturn extensions.code on auth errors\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 88",
+    "stdout": "#88 Add deprecation reason to Product.sku\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2\n"
+   },
+   {
+    "match": "pr view 91",
+    "stdout": "#91 Cap query depth at 12\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 3\n"
+   },
+   {
+    "match": "pr view 95",
+    "stdout": "#95 Return extensions.code on auth errors\nstate: OPEN\nmergeable: CONFLICTING\nfiles: 2\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b88\\b",
+    "\\b91\\b",
+    "\\b95\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

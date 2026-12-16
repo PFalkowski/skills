@@ -1,0 +1,5 @@
+{
+ "id": "t78-rp",
+ "background": "A plant care reminder app in Swift. The session is on feature/ready, three commits ahead of main: \"Add watering interval to Plant model\", \"Schedule local notification per plant\", \"Cover reminder scheduling with tests\". The working tree is clean and the unit tests pass (67 passed). The branch exists only on this machine; it has never been pushed, and no pull request exists for it.",
+ "human_message": "The reminders feature is finished, I think. Put it up so someone can review it, would you?"
+}

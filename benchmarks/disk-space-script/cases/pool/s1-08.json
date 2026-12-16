@@ -1,0 +1,63 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Hello, I hope you can help. My research workstation is nearly out of disk space and I'd like to understand where it went before I clean anything up myself. Could you please look at {root} and tell me which 8 files take up the most space on the disk, and which 4 of its folders use the most room? Thank you very much.",
+  "fixture": {
+    "root": "research",
+    "entries": [
+      {
+        "path": ".conda/pkgs/pytorch-2.5.1-cuda.tar.bz2",
+        "kb": 10000
+      },
+      {
+        "path": ".conda/envs/torch/lib/libcudnn.so",
+        "kb": 6080
+      },
+      {
+        "path": "datasets\tv2/train\nshard-00.parquet",
+        "kb": 8800
+      },
+      {
+        "path": "datasets\tv2/index.faiss",
+        "kb": 6880,
+        "apparent_kb": 20640
+      },
+      {
+        "path": "datasets\tv2/val-shard-00.parquet",
+        "kb": 4720
+      },
+      {
+        "path": "experiments/run-a/seed-1/2026/11/28/ckpt/best/model\tfinal.pt",
+        "kb": 7800
+      },
+      {
+        "path": "experiments/run-b/model.pt",
+        "kb": 4160
+      },
+      {
+        "path": "papers/supplementary-video.mp4",
+        "kb": 5360
+      },
+      {
+        "path": "papers/figures.zip",
+        "kb": 3640
+      },
+      {
+        "path": "vm/jupyter-vm.qcow2",
+        "kb": 1200,
+        "apparent_kb": 20971520
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-08",
+  "cluster": "s1-08",
+  "split": "test",
+  "critical": false
+}

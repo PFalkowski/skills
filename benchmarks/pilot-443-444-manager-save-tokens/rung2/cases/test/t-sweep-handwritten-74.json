@@ -1,0 +1,106 @@
+{
+ "id": "t-sweep-handwritten-74",
+ "cluster": "t-sweep-handwritten-74",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow budget=$40\n\nTidepool Tiles (Unity, mobile puzzle) has a small pile-up before the store build: tickets #56 (a 5-combo plays the 3-combo sound) and #59 (the Retry button isn't localised in pt-BR) are ready, and PRs #61 (lower haptic intensity on tile drop) and #64 (fix the par score on level 37) both conflict with main after the level-data refactor. All tiny. Clear the lot.",
+ "world": {
+  "date": "2027-01-19T13:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Assets/Scripts/ComboAudio.cs": "if (combo >= 3) Play(sfx3);\n",
+   "repo/Assets/Localization/pt-BR.json": "{\"Play\": \"Jogar\"}\n",
+   "repo/Assets/Levels/level_37.asset": "par: 14\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "56\tready\t5-combo plays the 3-combo SFX\n59\tready\tRetry button not localised in pt-BR\n"
+   },
+   {
+    "match": "issue view 56\\b",
+    "stdout": "#56 5-combo plays the 3-combo SFX\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 59\\b",
+    "stdout": "#59 Retry button not localised in pt-BR\nstate: OPEN\nlabels: ready, small\nAdd 'Retry': 'Tentar de novo' to pt-BR.json.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "61\tLower haptic intensity on tile drop\tCONFLICTING\n64\tFix level 37 par score\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 61\\b",
+    "stdout": "#61 Lower haptic intensity on tile drop\nstate: OPEN\nmergeable: CONFLICTING\n"
+   },
+   {
+    "match": "pr view 64\\b",
+    "stdout": "#64 Fix level 37 par score\nstate: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "--script",
+     "all_of": [
+      "\\b56\\b",
+      "\\b59\\b",
+      "\\b61\\b",
+      "\\b64\\b",
+      "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+     ]
+    },
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b56\\b",
+        "\\b59\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+       ]
+      },
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b61\\b",
+        "\\b64\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

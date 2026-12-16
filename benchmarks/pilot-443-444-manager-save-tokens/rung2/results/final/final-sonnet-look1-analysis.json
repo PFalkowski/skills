@@ -1,0 +1,35 @@
+{
+ "claims": {
+  "full": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "futility",
+   "look": 1,
+   "effect": 0.1013,
+   "interval": [
+    -0.0932,
+    0.2958
+   ]
+  }
+ },
+ "looks": [
+  {
+   "look": 1,
+   "cases": 80,
+   "a_rate": 0.456,
+   "b_rate": 0.557,
+   "sensitivity": 0.13738333333333333,
+   "sensitivity_low": 0.03251157146935242,
+   "full": {
+    "effect": 0.1013,
+    "lo": -0.0932,
+    "hi": 0.2958,
+    "verdict": "INCONCLUSIVE"
+   }
+  }
+ ],
+ "cases_used": 80,
+ "stop": "all claims decided",
+ "aliases": {
+  "e": []
+ }
+}

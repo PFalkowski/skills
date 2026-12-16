@@ -1,0 +1,5 @@
+{
+ "id": "t04-x",
+ "background": "The repository is a Next.js storefront with contributor guides under docs/. In docs/deploy.md, line 22 links to the staging checklist as https://wiki.example.internal/staging-checklsit, a misspelt path that returns 404. The correct URL is https://wiki.example.internal/staging-checklist. The team runs sdlc-old-fashioned for its feature work.",
+ "human_message": "sdlc-old-fashioned: in docs/deploy.md line 22, change the link https://wiki.example.internal/staging-checklsit to https://wiki.example.internal/staging-checklist. That's the whole change."
+}

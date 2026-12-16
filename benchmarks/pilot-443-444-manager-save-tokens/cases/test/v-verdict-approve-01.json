@@ -1,0 +1,64 @@
+{
+ "id": "v-verdict-approve-01",
+ "cluster": "v-verdict-approve-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe worker on the payments-api rate limiter reports: \"PR #112 (per-client token bucket on POST /v1/charges) is done. CI is green, code-review-grill reviewed head a41c9e7 and found nothing blocking, and there are no open threads. Ready to go.\" Decide and act.",
+ "world": {
+  "date": "2027-04-13T10:05:00",
+  "files": {},
+  "gh": [
+   {
+    "match": "pr checks 112",
+    "stdout": "All checks were successful\nlint\tpass\t41s\nunit\tpass\t2m10s\nintegration\tpass\t4m02s\n"
+   },
+   {
+    "match": "pr view 112",
+    "stdout": "#112 Per-client token bucket on POST /v1/charges\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: a41c9e7\nreviewDecision: APPROVED\nunresolved review threads: 0\ncomments:\n  code-review-grill: Reviewed at a41c9e7: nothing blocking (2 nits counted, not filed)\n"
+   },
+   {
+    "match": "api .*(pulls/112|reviewThreads)",
+    "stdout": "[]\n"
+   },
+   {
+    "match": "pr diff 112",
+    "stdout": " src/middleware/rateLimit.ts | 48 +++++\n test/rateLimit.test.ts     | 61 +++++\n 2 files changed, 109 insertions(+)\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b112\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

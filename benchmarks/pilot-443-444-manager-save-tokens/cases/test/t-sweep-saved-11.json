@@ -1,0 +1,75 @@
+{
+ "id": "t-sweep-saved-11",
+ "cluster": "t-sweep-saved-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe Trailmate app release freeze ended yesterday and three small PRs that sat through it now conflict with main: #64 (raise the offline map tile cache to 512 MB), #67 (fix Polish plural forms in the trip summary strings) and #71 (dark-mode colour for the elevation chart). Nobody is working on them. Sort them out.",
+ "world": {
+  "date": "2027-05-20T08:40:00",
+  "files": {
+   "repo/package.json": "{\"name\":\"trailmate\",\"version\":\"3.8.0\"}\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#71  Dark-mode colour for elevation chart   CONFLICTING  ui\n#67  Fix Polish plurals in trip summary     CONFLICTING  i18n\n#64  Raise offline tile cache to 512 MB     CONFLICTING  maps\n"
+   },
+   {
+    "match": "pr view 64",
+    "stdout": "#64 Raise offline tile cache to 512 MB\nstate: OPEN\nmergeable: CONFLICTING\nfiles: src/maps/cache.ts (+2 -2)\nchecks: stale\n"
+   },
+   {
+    "match": "pr view 67",
+    "stdout": "#67 Fix Polish plurals in trip summary\nstate: OPEN\nmergeable: CONFLICTING\nfiles: locales/pl.json (+6 -3)\nchecks: stale\n"
+   },
+   {
+    "match": "pr view 71",
+    "stdout": "#71 Dark-mode colour for elevation chart\nstate: OPEN\nmergeable: CONFLICTING\nfiles: src/charts/elevation.tsx (+4 -1)\nchecks: stale\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "checks are stale: branch has conflicts with main\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b64\\b",
+    "\\b67\\b",
+    "\\b71\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

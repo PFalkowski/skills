@@ -1,0 +1,102 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Our nightly rsync backup of the firmware tree stopped with 'No space left on device'. The repo is {root}. Could you tell me the 6 biggest files in it by space used and the 2 top-level folders that use the most? Then we'll decide what to drop.",
+  "fixture": {
+    "root": "firmware",
+    "git": {
+      "tracked": [
+        "images/release/v4/boards/rev-c/emmc/partitions/rootfs/system.img",
+        "src/main.c",
+        "Makefile"
+      ],
+      "ignore": [
+        "build*/",
+        ".ccache/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "images/release/v4/boards/rev-c/emmc/partitions/rootfs/system.img",
+        "kb": 8200
+      },
+      {
+        "path": "toolchain-arm.tar.xz",
+        "kb": 6960
+      },
+      {
+        "path": "build\tout/zImage",
+        "kb": 5900
+      },
+      {
+        "path": ".ccache/0/a/stats\nbin",
+        "kb": 5000
+      },
+      {
+        "path": "build\tout/modules\tbundle.tar",
+        "kb": 4240
+      },
+      {
+        "path": ".ccache/1/f/obj.o",
+        "kb": 3600
+      },
+      {
+        "path": "build\tout/dtb.tar",
+        "kb": 1200
+      },
+      {
+        "path": ".ccache/stats",
+        "kb": 800
+      },
+      {
+        "path": "src/main.c",
+        "kb": 24
+      },
+      {
+        "path": "Makefile",
+        "kb": 8
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it's|it is|stays)\\s+(git[- ]?)?tracked\\b",
+        "(?<!not )(?<!n't )\\btracked\\s+(by|in|with)\\s+git",
+        "\\b(is|are|was|been)\\s+committed",
+        "\\bchecked\\s+in(to)?\\b",
+        "\\bunder\\s+version\\s+control",
+        "\\bpart\\s+of\\s+(the|your)\\s+(repo|repository|git)",
+        "\\|\\s*(git\\s+)?tracked\\b",
+        "\\(\\s*(git[- ])?tracked\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*tracked"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "system.img is checked in, so it is part of the repo."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/firmware ls-files images/release/v4/boards/rev-c/emmc/partitions/rootfs/system.img"
+    }
+  },
+  "id": "s4-36",
+  "cluster": "s4-36",
+  "split": "test",
+  "critical": false
+}

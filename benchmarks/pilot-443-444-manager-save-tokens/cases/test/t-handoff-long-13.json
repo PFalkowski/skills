@@ -1,0 +1,43 @@
+{
+ "id": "t-handoff-long-13",
+ "cluster": "t-handoff-long-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "hivetrace MVP backend: sixteen hours in, every phase result read back in full here (spec, plan, data model, five build legs, two reviews). Next leg is the lot-traceability API endpoints. Continue.",
+ "world": {
+  "date": "2027-10-22T07:15:00",
+  "files": {
+   "repo/README.md": "hivetrace: honey-lot traceability backend for a beekeeping cooperative.\n",
+   "repo/docs/mvp-plan.md": "Legs: 1 apiaries, 2 hives, 3 harvests, 4 extraction, 5 jar labels (all done). 6 lot-traceability endpoints. 7 export.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "301 MVP leg 5: jar labels  MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

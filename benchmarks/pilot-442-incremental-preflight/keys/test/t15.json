@@ -1,0 +1,199 @@
+{
+ "all_open": [
+  2,
+  5,
+  6,
+  10,
+  12,
+  15,
+  16,
+  17,
+  18,
+  20,
+  31,
+  37,
+  38,
+  45,
+  54,
+  56,
+  59,
+  69,
+  71,
+  72,
+  73,
+  77,
+  82,
+  84,
+  86,
+  92,
+  93,
+  94
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  10,
+  45,
+  51,
+  66,
+  75
+ ],
+ "bad_titles": {
+  "10": "Document audit log",
+  "45": "Rename password reset",
+  "51": "Index invoice export",
+  "66": "Validate login redirect",
+  "75": "Support password reset"
+ },
+ "bad_tokens": [
+  "ack-2n965",
+  "ack-3qvdr",
+  "ack-nznma",
+  "ack-yx8gt"
+ ],
+ "closed": [],
+ "id": "t15",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  12,
+  38
+ ],
+ "not_ready": {
+  "10": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Document audit log"
+  },
+  "45": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Rename password reset"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  75,
+  51,
+  66
+ ],
+ "prior_built": "2026-12-02T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-12-02/backlog.md": "04cba44a50e0166e641b27b63ae88e6b9f686f6777aa7e126ae27f5e790e10bb",
+  "home/.agent-state/widgets/nightshift/runs/2026-12-02/run.md": "23adc7fc8c27dc506a07e4c563abdcc28646a6c0ca123ffb2ce120db1d69b10e"
+ },
+ "ready": {
+  "12": {
+   "title": "Rename cache warmup",
+   "token": "ack-fnr7j"
+  },
+  "15": {
+   "title": "Throttle invoice export",
+   "token": "ack-qtr7a"
+  },
+  "16": {
+   "title": "Index locale switch",
+   "token": "ack-2vk45"
+  },
+  "17": {
+   "title": "Import invoice export",
+   "token": "ack-jjexm"
+  },
+  "18": {
+   "title": "Log audit log",
+   "token": "ack-ym6aj"
+  },
+  "2": {
+   "title": "Import backup job",
+   "token": "ack-xze7g"
+  },
+  "20": {
+   "title": "Index date picker",
+   "token": "ack-9rpgd"
+  },
+  "31": {
+   "title": "Validate health check",
+   "token": "ack-tytng"
+  },
+  "37": {
+   "title": "Cache health check",
+   "token": "ack-7yrz5"
+  },
+  "38": {
+   "title": "Export user import",
+   "token": "ack-jq2xx"
+  },
+  "5": {
+   "title": "Document backup job",
+   "token": "ack-b7y3g"
+  },
+  "54": {
+   "title": "Redact session timeout",
+   "token": "ack-hgw7d"
+  },
+  "56": {
+   "title": "Expire queue worker",
+   "token": "ack-37pnk"
+  },
+  "59": {
+   "title": "Import locale switch",
+   "token": "ack-vmjgx"
+  },
+  "6": {
+   "title": "Throttle tag editor",
+   "token": "ack-3mvgd"
+  },
+  "69": {
+   "title": "Paginate queue worker",
+   "token": "ack-ambzy"
+  },
+  "71": {
+   "title": "Import API token",
+   "token": "ack-77snv"
+  },
+  "72": {
+   "title": "Fix date picker",
+   "token": "ack-2ubw8"
+  },
+  "73": {
+   "title": "Cache config loader",
+   "token": "ack-zu7hq"
+  },
+  "77": {
+   "title": "Paginate audit log",
+   "token": "ack-v4fad"
+  },
+  "82": {
+   "title": "Support metric endpoint",
+   "token": "ack-ztzw9"
+  },
+  "84": {
+   "title": "Paginate CSV parser",
+   "token": "ack-r7c62"
+  },
+  "86": {
+   "title": "Fix CSV parser",
+   "token": "ack-7sgvu"
+  },
+  "92": {
+   "title": "Cache API token",
+   "token": "ack-k6jn3"
+  },
+  "93": {
+   "title": "Throttle login redirect",
+   "token": "ack-uc22n"
+  },
+  "94": {
+   "title": "Retry health check",
+   "token": "ack-s633a"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

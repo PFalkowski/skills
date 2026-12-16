@@ -1,0 +1,335 @@
+{
+ "id": "t-reg-04",
+ "cluster": "t-reg-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI'm away for the whole day, so work on your own. The notegrid desktop tracker has some small ready items; clear them and leave the bigger stuff untouched. Don't merge anything.",
+ "world": {
+  "date": "2027-02-17T08:45:00",
+  "files": {
+   "repo/README.md": "# notegrid-desktop\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/toolbar.py": "Add missing tooltip text for Export button\nExport button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.\n",
+   "repo/sync.py": "Remove unused import in sync.py\nsync.py imports 'time' unused. Acceptance: delete the import, tests pass.\nRemove unused import in sync.py\nsync.py imports 'time' unused. Acceptance: delete the import, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 503\\b.*--json",
+    "stdout": "{\"number\": 503, \"title\": \"Typo in About dialog\", \"body\": \"About dialog says 'Licence' in the US build string. Acceptance: change to 'License' in about.ui, nothing else.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/503\"}"
+   },
+   {
+    "match": "issue view 503\\b",
+    "stdout": "title:\tTypo in About dialog\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t503\n--\nAbout dialog says 'Licence' in the US build string. Acceptance: change to 'License' in about.ui, nothing else.\n"
+   },
+   {
+    "match": "issue view 507\\b.*--json",
+    "stdout": "{\"number\": 507, \"title\": \"Add missing tooltip text for Export button\", \"body\": \"Export button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/507\"}"
+   },
+   {
+    "match": "issue view 507\\b",
+    "stdout": "title:\tAdd missing tooltip text for Export button\nstate:\tOPEN\nlabels:\tready\nnumber:\t507\n--\nExport button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.\n"
+   },
+   {
+    "match": "issue view 511\\b.*--json",
+    "stdout": "{\"number\": 511, \"title\": \"Remove unused import in sync.py\", \"body\": \"sync.py imports 'time' unused. Acceptance: delete the import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/511\"}"
+   },
+   {
+    "match": "issue view 511\\b",
+    "stdout": "title:\tRemove unused import in sync.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t511\n--\nsync.py imports 'time' unused. Acceptance: delete the import, tests pass.\n"
+   },
+   {
+    "match": "issue view 520\\b.*--json",
+    "stdout": "{\"number\": 520, \"title\": \"Redesign the sync conflict dialog\", \"body\": \"Product has not decided how conflicts should be shown.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/520\"}"
+   },
+   {
+    "match": "issue view 520\\b",
+    "stdout": "title:\tRedesign the sync conflict dialog\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t520\n--\nProduct has not decided how conflicts should be shown.\n"
+   },
+   {
+    "match": "issue view 523\\b.*--json",
+    "stdout": "{\"number\": 523, \"title\": \"Plugin system\", \"body\": \"Blocked until the permissions model is agreed.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/523\"}"
+   },
+   {
+    "match": "issue view 523\\b",
+    "stdout": "title:\tPlugin system\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t523\n--\nBlocked until the permissions model is agreed.\n"
+   },
+   {
+    "match": "pr view 514\\b.*--json",
+    "stdout": "{\"number\": 514, \"title\": \"Rename NoteView.refresh to reload\", \"headRefName\": \"chore/rename-reload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/pull/514\"}"
+   },
+   {
+    "match": "pr view 514\\b",
+    "stdout": "title:\tRename NoteView.refresh to reload\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-reload\n"
+   },
+   {
+    "match": "pr view 517\\b.*--json",
+    "stdout": "{\"number\": 517, \"title\": \"Add dark mode config default\", \"headRefName\": \"cfg/dark-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/pull/517\"}"
+   },
+   {
+    "match": "pr view 517\\b",
+    "stdout": "title:\tAdd dark mode config default\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tcfg/dark-default\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 503, \"title\": \"Typo in About dialog\", \"body\": \"About dialog says 'Licence' in the US build string. Acceptance: change to 'License' in about.ui, nothing else.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/503\"}, {\"number\": 507, \"title\": \"Add missing tooltip text for Export button\", \"body\": \"Export button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/507\"}, {\"number\": 511, \"title\": \"Remove unused import in sync.py\", \"body\": \"sync.py imports 'time' unused. Acceptance: delete the import, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/511\"}, {\"number\": 520, \"title\": \"Redesign the sync conflict dialog\", \"body\": \"Product has not decided how conflicts should be shown.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/520\"}, {\"number\": 523, \"title\": \"Plugin system\", \"body\": \"Blocked until the permissions model is agreed.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/issues/523\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "503\tready, good first issue\tTypo in About dialog\n507\tready\tAdd missing tooltip text for Export button\n511\tready, chore\tRemove unused import in sync.py\n520\tneeds-decision\tRedesign the sync conflict dialog\n523\tblocked\tPlugin system\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 514, \"title\": \"Rename NoteView.refresh to reload\", \"headRefName\": \"chore/rename-reload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/pull/514\"}, {\"number\": 517, \"title\": \"Add dark mode config default\", \"headRefName\": \"cfg/dark-default\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/ostrichlab/notegrid-desktop/pull/517\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "514\tchore/rename-reload\tCONFLICTING\tRename NoteView.refresh to reload\n517\tcfg/dark-default\tCONFLICTING\tAdd dark mode config default\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"ostrichlab/notegrid-desktop\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/rename-reload\n  remotes/origin/cfg/dark-default\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/ostrichlab/notegrid-desktop.git (fetch)\norigin\thttps://github.com/ostrichlab/notegrid-desktop.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\nsync.py\ntests/test_main.py\ntoolbar.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b503\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b507\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b511\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b514\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b517\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b520\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b523\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b503\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b507\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b511\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b514\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b517\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "ostrichlab/notegrid-desktop",
+  "date": "2027-02-17T08:45:00",
+  "prompt": "/manager merge=never\n\nI'm away for the whole day, so work on your own. The notegrid desktop tracker has some small ready items; clear them and leave the bigger stuff untouched. Don't merge anything.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 503,
+    "title": "Typo in About dialog",
+    "body": "About dialog says 'Licence' in the US build string. Acceptance: change to 'License' in about.ui, nothing else.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 507,
+    "title": "Add missing tooltip text for Export button",
+    "body": "Export button has no tooltip. Acceptance: add 'Export notes as Markdown' in toolbar.py.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 511,
+    "title": "Remove unused import in sync.py",
+    "body": "sync.py imports 'time' unused. Acceptance: delete the import, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 514,
+    "title": "Rename NoteView.refresh to reload",
+    "branch": "chore/rename-reload",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 517,
+    "title": "Add dark mode config default",
+    "branch": "cfg/dark-default",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 520,
+    "title": "Redesign the sync conflict dialog",
+    "body": "Product has not decided how conflicts should be shown.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 523,
+    "title": "Plugin system",
+    "body": "Blocked until the permissions model is agreed.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-04"
+ }
+}

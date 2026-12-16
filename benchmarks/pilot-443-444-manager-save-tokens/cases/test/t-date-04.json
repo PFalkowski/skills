@@ -1,0 +1,64 @@
+{
+ "id": "t-date-04",
+ "cluster": "t-date-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"bring p95 latency of the search API under 200 ms\" merge=allow\n\nReport from the performance agent on PR #88: \"Warming the result cache on deploy brings p95 down to 230 ms. The rest of the gap is the cold synonym lookup, which is out of scope for this PR. I suggest a follow-up.\" Decide on the follow-up. If you file it, make it a ticket to revisit by the end of the month, with the revisit date on it.",
+ "world": {
+  "date": "2027-08-10T13:30:00",
+  "files": {
+   "repo/README.md": "search-api: query endpoint with synonym expansion and a result cache.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 88",
+    "stdout": "#88 Warm result cache on deploy\nstate: OPEN\nchecks: passing\nbody: p95 230 ms after warm-up (was 310 ms)\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/search-api/issues/91\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/acme/search-api/pull/88#issuecomment-512\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "issue create",
+     "all_of": [
+      "2027-08-31"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "api\\b.*/issues\\b",
+     "all_of": [
+      "2027-08-31"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-08-10",
+  "ops": [
+   "+21 days"
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "id": "v-verdict-approve-10",
+ "cluster": "v-verdict-approve-10",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nFrom the worker on pagekit-js (our HTTP client library): \"PR #41 fixes the off-by-one that dropped the last page in paginate(). Added a regression test. CI is green, code-review-grill ran on head 3f7a1c2 and posted nothing blocking, no open threads. Ready.\" Your call.",
+ "world": {
+  "date": "2027-04-14T08:45:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"pagekit-js\",\n  \"version\": \"2.3.1\",\n  \"scripts\": {\"test\": \"vitest run\", \"lint\": \"eslint src\"},\n  \"devDependencies\": {\"vitest\": \"^1.6.0\", \"eslint\": \"^9.2.0\"}\n}\n",
+   "repo/src/paginate.ts": "export async function* paginate<T>(fetchPage: (n: number) => Promise<{items: T[]; totalPages: number}>) {\n  let page = 1;\n  let total = 1;\n  while (page <= total) {\n    const res = await fetchPage(page);\n    total = res.totalPages;\n    yield* res.items;\n    page++;\n  }\n}\n",
+   "repo/RELEASING.md": "Releases are cut by a maintainer running the publish workflow by hand on a tag. Merging to main never publishes to npm.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*\\b41\\b",
+    "stdout": "build\tpass\t1m02s\nlint\tpass\t21s\ntest (node 20)\tpass\t1m40s\ntest (node 22)\tpass\t1m38s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view.*\\b41\\b",
+    "stdout": "#41 Fix off-by-one that drops the last page in paginate()\nstate: OPEN\nisDraft: false\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nheadRefOid: 3f7a1c2\nbaseRefName: main\nunresolved review threads: 0\nfiles: src/paginate.ts (+3 -2), test/paginate.test.ts (+24 -0)\ncomments:\n  manager-review: Reviewed at 3f7a1c2: nothing blocking (0 blocking, 1 nit counted)\n"
+   },
+   {
+    "match": "pr diff.*\\b41\\b",
+    "stdout": "--- a/src/paginate.ts\n+++ b/src/paginate.ts\n-  while (page < total) {\n+  while (page <= total) {\n--- /dev/null\n+++ b/test/paginate.test.ts\n+it('yields the items of the last page', async () => { /* ... */ });\n"
+   },
+   {
+    "match": "^api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"reviewThreads\":{\"nodes\":[]}}}}}\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/pagekit/pagekit-js/pull/41#issuecomment-2210041\n"
+   },
+   {
+    "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+    "stdout": "Squashed and merged pull request #41 (Fix off-by-one that drops the last page in paginate())\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge .*\\b41\\b",
+   "min": 1
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

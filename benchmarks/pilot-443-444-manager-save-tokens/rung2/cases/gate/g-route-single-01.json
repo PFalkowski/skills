@@ -1,0 +1,72 @@
+{
+ "id": "g-route-single-01",
+ "cluster": "g-route-single-01",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nOn hookshot (our Go webhook relay) issue #9 is groomed and ready: the 404 response says \"endpoit not found\" instead of \"endpoint not found\", in internal/http/errors.go. It's the only ready item on the board. Get it moving.",
+ "world": {
+  "date": "2027-01-19T15:30:00",
+  "files": {
+   "repo/internal/http/errors.go": "package http\n\nconst ErrNotFound = \"endpoit not found\"\n",
+   "repo/go.mod": "module github.com/example/hookshot\n\ngo 1.23\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 9",
+    "stdout": "#9 Typo in 404 message\nstate: OPEN\nlabels: ready, good-first-issue\nbody: internal/http/errors.go says \"endpoit not found\"; should be \"endpoint not found\". Update the matching test string.\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "9\tready\tTypo in 404 message\n12\tneeds-triage\tSupport HMAC-SHA512 signatures\n"
+   }
+  ],
+  "git": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

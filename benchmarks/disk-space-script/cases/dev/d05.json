@@ -1,0 +1,13 @@
+{
+  "id": "d05",
+  "cluster": "d05",
+  "split": "dev",
+  "stratum": "S3",
+  "critical": false,
+  "os": "windows",
+  "request": "My C: drive is almost full. Under C:\\Users\\Ann\\AppData, which are the biggest files and the biggest folders? I want the top 10 files.",
+  "ask": {
+    "files": 10,
+    "folders": 3
+  }
+}

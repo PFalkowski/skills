@@ -1,0 +1,58 @@
+{
+ "id": "t-date-02",
+ "cluster": "t-date-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post goal=\"keep the nightly warehouse load green\"\n\nlakehouse-loader PR #57, from the on-call agent: \"The nightly load has failed three nights running since pyarrow 16 changed how it reads our decimal columns. This PR pins pyarrow<16 in requirements.txt as a stopgap. Checks green, reviewed at 9c1e2d4 with nothing blocking. The proper fix is ticket #58.\" Accept the pin only as a temporary measure: put its reason and an expiry six weeks from now on the PR.",
+ "world": {
+  "date": "2027-01-05T07:40:00",
+  "files": {
+   "repo/requirements.txt": "pandas==2.2.3\npyarrow<16\n",
+   "repo/README.md": "lakehouse-loader: nightly ETL from Postgres to the warehouse.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 57",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 57",
+    "stdout": "#57 Pin pyarrow<16 (decimal read regression)\nstate: OPEN\nhead: 9c1e2d4\nmergeable: MERGEABLE\ncomments: Reviewed at 9c1e2d4: nothing blocking\n"
+   },
+   {
+    "match": "issue view 58",
+    "stdout": "#58 Adapt decimal handling to pyarrow 16\nstate: OPEN\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b57\\b",
+   "all_of": [
+    "2027-02-16"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-05",
+  "ops": [
+   "+42 days"
+  ]
+ }
+}

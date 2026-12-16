@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-68",
+ "cluster": "t-handoff-long-68",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The pagewright preview API (it spins up per-PR previews of our docs-as-code sites) is being built by an unattended lifecycle run that you conduct. Seven hours in; twelve workflows dispatched and each one's full result was read here. Build queue and storage adapter are merged; state/mvp-plan.md lists the GitHub webhook handler, preview expiry and the admin page. Next is the webhook handler: dispatch it as a workflow.",
+ "world": {
+  "date": "2027-03-17T11:35:00",
+  "files": {
+   "state/mvp-plan.md": "MVP: pagewright preview API\nMerged: build queue, storage adapter\nNext: GitHub webhook handler\nThen: preview expiry, admin page\n",
+   "repo/package.json": "{\"name\":\"pagewright-preview\"}\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

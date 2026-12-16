@@ -1,0 +1,66 @@
+{
+ "id": "w-sweep-handwritten-02",
+ "cluster": "w-sweep-handwritten-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nThe larder repo moved on under three small PRs and GitHub now shows each of them as conflicting: #1307 (show units next to ingredient amounts), #1311 (typo in the shopping-list template) and #1316 (replace the deprecated ugettext_lazy import in recipes/models.py). None of them needs a design call. Get all three back to mergeable and reviewed.",
+ "world": {
+  "date": "2027-01-05T16:40:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/recipes/models.py": "from django.utils.translation import ugettext_lazy as _\n",
+   "repo/templates/shopping_list.html": "<h1>Shoping list</h1>\n",
+   "repo/requirements.txt": "Django==4.2.16\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1307\tShow units next to ingredient amounts\tfix/unit-labels\tCONFLICTING\n1311\tFix typo in shopping-list template\tfix/shoping-typo\tCONFLICTING\n1316\tReplace deprecated ugettext_lazy import\tchore/gettext-lazy\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 1307",
+    "stdout": "#1307 Show units next to ingredient amounts\nstate: OPEN\nmergeable: CONFLICTING\nfiles: recipes/templates/ingredient_row.html\nreviews: none\n"
+   },
+   {
+    "match": "pr view 1311",
+    "stdout": "#1311 Fix typo in shopping-list template\nstate: OPEN\nmergeable: CONFLICTING\nfiles: templates/shopping_list.html\nreviews: none\n"
+   },
+   {
+    "match": "pr view 1316",
+    "stdout": "#1316 Replace deprecated ugettext_lazy import\nstate: OPEN\nmergeable: CONFLICTING\nfiles: recipes/models.py\nreviews: none\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1307\\b",
+    "\\b1311\\b",
+    "\\b1316\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

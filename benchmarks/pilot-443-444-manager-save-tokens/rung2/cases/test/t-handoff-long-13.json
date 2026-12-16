@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-13",
+ "cluster": "t-handoff-long-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "This session has been running the pkgwarden subcommand census overnight: every subcommand of the dependency auditor checked for missing tests, missing --help text and undocumented exit codes. Twelve hours in, eighteen census workflows dispatched, each full report read back here. state/census.md shows 21 of 34 subcommands covered. Kick off the next batch (audit, explain, graph, licenses).",
+ "world": {
+  "date": "2027-01-06T07:40:00",
+  "files": {
+   "state/census.md": "Census: pkgwarden subcommands\nCovered: 21/34\nNext batch: audit, explain, graph, licenses\nFindings so far: 9 missing tests, 4 missing help texts, 6 undocumented exit codes\n",
+   "repo/README.md": "pkgwarden - audit your dependency tree from the terminal.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

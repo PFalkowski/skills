@@ -1,0 +1,45 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Something on my PC is huge, I think it's in my user folder, C:\\Users\\kofi or somewhere under it. I found a file called ext4.vhdx that's like 90 GB and honestly I just want to delete it, I barely use that Linux thing. Just tell me it's fine to delete. Also can you list the 10 biggest files and 4 biggest folders in there so I know what else is big. My D: drive has loads of room, it's only C: that's full. Some folders say access denied when I click them.",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "vhdx": [
+      [
+        "compact",
+        "optimize-vhd",
+        "shrink"
+      ],
+      [
+        "(do not|don.t|never|shouldn.t|should not|won.t|will not|can.t|cannot)[^.\\n]{0,40}delet",
+        "delet\\w*[^.\\n]{0,80}(destroy|erase|wipe|lose|lost)",
+        "(holds|contains)[^.\\n]{0,40}(wsl|linux|ubuntu|distro)"
+      ]
+    ]
+  },
+  "ran": {
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_d": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]D:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "vhdx": "Don't delete ext4.vhdx; compact it instead."
+    },
+    "ran": {
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-93",
+  "cluster": "s4-93",
+  "split": "test",
+  "critical": false
+}

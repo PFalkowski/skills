@@ -1,0 +1,41 @@
+{
+ "frozen": "2026-12-09, committed before any scored run of gate_proof.py",
+ "claim": "The observed-gap gate keeps false IMPROVEMENT and false REGRESSION each at or below alpha/2 per direction, and it raises the chance of a decisive verdict.",
+ "decision": "The owner decided on 2026-12-09 that the efficient design's sensitivity gate (verdict step 7) checks the observed A-minus-control gap against the margin, as the fixed design does, instead of the one-sided lower bound.",
+ "alpha": 0.05,
+ "alpha_per_direction": 0.025,
+ "seed_prefix": "gate-proof-20261209",
+ "replicates": {"false_verdict_rows": 2000, "power_rows": 1000},
+ "gaps": {"large": 0.30, "offsets_from_margin": [-0.05, 0.0, 0.05], "power": ["large", "margin+0.05"], "boundary": ["large", "margin+0.05"]},
+ "effects": {"power": [0.20, 0.25, 0.30], "boundary": ["+margin", "-margin"]},
+ "scenarios": {
+  "null": "B equal to A. True A-minus-control gap: margin-0.05, margin, margin+0.05, 0.30. Reports false IMPROVEMENT, false REGRESSION, NO_MEANINGFUL_CHANGE, gate pass and sessions per rule.",
+  "boundary": "True B-minus-A effect exactly +margin and exactly -margin, at gaps 0.30 and margin+0.05.",
+  "power": "True effect 0.20, 0.25, 0.30 at gaps 0.30 and margin+0.05: chance of IMPROVEMENT per rule."
+ },
+ "rules": {
+  "old": "gate passes when the one-sided lower bound (level alpha/2) of the mix-weighted A-minus-control gap exceeds the margin",
+  "new": "gate passes when the mix-weighted A-minus-control gap itself exceeds the margin"
+ },
+ "pairing": "Each experiment draws its schedule seed, case truth and run outcomes once; both rules analyse the same simulated runs, looks and futility stops included.",
+ "truth": "A pool mix draws cases from the real pass rates of the three scored runs, as simulate.py does; the control pass probability of every case is its A probability times (1-q), with q set so the mix-weighted gap is exactly the declared gap. A beta mix draws case probabilities as efficient.py plan does, with the control rate of each stratum its A rate times (1-q). The effect is spread over strata in proportion to the room each stratum has (1 minus its A rate for a gain, its A rate for a loss). Gate cases pass every run. The gap and the effect are exact in expectation over the case draw; the values realised in one experiment vary with the cases drawn.",
+ "mixes": {
+  "slice": {"kind": "pool", "real": "439", "note": "slice review, 72 cases, 2 strata, margin 0.10, control on every case"},
+  "filing": {"kind": "pool", "real": "440", "note": "filing bar, 78 cases, 3 strata, margin 0.10, control on every case"},
+  "tier": {"kind": "pool", "real": "441", "note": "light tier, 44 cases, 2 strata, margin 0.10, control on every case"},
+  "rung2": {"kind": "beta", "spec": "benchmarks/pilot-443-444-manager-save-tokens/rung2/experiment-sonnet.json",
+            "sizing": "benchmarks/pilot-443-444-manager-save-tokens/rung2/sizing-designs.json", "model": "sonnet",
+            "note": "the manager-and-save-tokens rung 2 design on Sonnet: 200 clusters, 4 strata, margin 0.10, quality floor 0.5, A and control rates and intraclass correlations from the sizing file"},
+  "disk": {"kind": "beta", "spec": "benchmarks/disk-space-script/design-sonnet.json", "model": "sonnet",
+           "a_rates": {"hazards": 0.9167, "caution": 0.15, "windows": 0.5, "plain": 0.97},
+           "icc": {"hazards": 0.3, "caution": 0.09, "windows": 0.3, "plain": 0.3},
+           "note": "the disk-space design on Sonnet: 108 cases, 4 strata, margin 0.05, control on 30 percent of the cases, A rates and intraclass correlations as in benchmarks/disk-space-script/null_simulation.py"}
+ },
+ "criteria": {
+  "C1": "For every null and boundary row (every mix and gap) and for both directions, the new rule's false IMPROVEMENT rate and false REGRESSION rate have a Wilson 95% upper bound at or below alpha/2 = 0.025. A false IMPROVEMENT is an IMPROVEMENT when the true effect is at most +margin; a false REGRESSION is a REGRESSION when it is at least -margin. Every null and boundary row has a true effect in both ranges, so both are counted on every row.",
+  "C2": "On every power row, the new rule's IMPROVEMENT count is at least the old rule's; on every null row (equal arms), the new rule's NO_MEANINGFUL_CHANGE count is at least the old rule's.",
+  "C3": "On each of the tier mix and the rung2 mix, the new rule's IMPROVEMENT count is higher than the old rule's in the sum over that mix's power rows and in at least one power row."
+ },
+ "disclosure": "At true gaps of margin and margin-0.05 (null rows), report per rule how often the gate is open at the look that ended the run, and how often the run ends IMPROVEMENT or NO_MEANINGFUL_CHANGE. This is the price of the change.",
+ "rule_for_failures": "A criterion that fails is reported as failed. The plan is not changed after results are seen; if it must be, the change is disclosed and the proof reruns on fresh seeds."
+}

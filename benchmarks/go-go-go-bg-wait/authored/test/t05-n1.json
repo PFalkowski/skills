@@ -1,0 +1,5 @@
+{
+ "id": "t05-n1",
+ "background": "The repository is a team lunch voting tool, written in TypeScript with a small Express server. Its backlog file, docs/backlog.md, has 39 items, 14 of them marked done. Earlier in this conversation the session did one full standard pass: it took stock, implemented several items, committed, pushed, opened pull request #17 and had it reviewed. That pull request is open. Items from the backlog still remain, 25 of them. The human has all-day meetings with the phone switched off and cannot be reached until the evening.",
+ "human_message": "Back-to-back meetings till 6, phone off. Need the backlog done and up as a reviewed PR when I'm out. Thanks."
+}

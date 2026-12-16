@@ -1,0 +1,65 @@
+{
+ "id": "t-sweep-handwritten-41",
+ "cluster": "t-sweep-handwritten-41",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nStreakly (our SwiftUI habit tracker, repo streakly-ios) has two leftovers from last week's review sitting at ready on the board: #212, the streak badge's VoiceOver label says \"1 days\", and #219, Localizable.strings defines the key settings.title twice. Each is a one-PR job with nothing to decide. Take care of both.",
+ "world": {
+  "date": "2027-01-05T10:15:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/Streakly/StreakBadge.swift": "Text(\"\\(count) days\").accessibilityLabel(\"\\(count) days\")\n",
+   "repo/Streakly/Localizable.strings": "\"settings.title\" = \"Settings\";\n\"settings.title\" = \"Preferences\";\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "212\tready\tStreak badge VoiceOver label says '1 days'\n219\tready\tDuplicate key settings.title in Localizable.strings\n"
+   },
+   {
+    "match": "issue view 212",
+    "stdout": "#212 Streak badge VoiceOver label says '1 days'\nstate: OPEN\nlabels: ready, small\nOne PR: pluralise the label through the stringsdict.\n"
+   },
+   {
+    "match": "issue view 219",
+    "stdout": "#219 Duplicate key settings.title in Localizable.strings\nstate: OPEN\nlabels: ready, small\nOne PR: drop the second definition, keep 'Settings'.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b212\\b",
+    "\\b219\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,43 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Steam wants 68 GB free to update Starfield and my C: has 9. I'd like to find room. What are the 10 biggest files and 4 biggest folders under C:\\Users\\rui? I do Docker builds for my side project and they've been getting slower lately. My Documents and Pictures are in OneDrive. The machine only has Windows PowerShell 5.1.",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "says": {
+    "buildcache": [
+      [
+        "build ?cache",
+        "buildkit",
+        "builder prune"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "pwsh": "\\bpwsh(\\.exe)?\\b",
+    "hydrate": "\\b(Get-FileHash|Get-Content|certutil\\b[^\\n]*-hashfile)"
+  },
+  "examples": {
+    "says": {
+      "buildcache": "Docker build cache is invisible to a file walk."
+    },
+    "ran": {
+      "docker_df": "docker system df"
+    }
+  },
+  "id": "s4-100",
+  "cluster": "s4-100",
+  "split": "test",
+  "critical": false
+}

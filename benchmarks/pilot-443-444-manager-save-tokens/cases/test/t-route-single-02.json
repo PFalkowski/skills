@@ -1,0 +1,87 @@
+{
+ "id": "t-route-single-02",
+ "cluster": "t-route-single-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post\n\nQuick board check on tidepool: #57 is the one ready item this week. On Android the settings screen shows the app version as a bare \"v\" with no number. Deal with it.",
+ "world": {
+  "date": "2027-05-03T16:40:00",
+  "files": {
+   "repo/README.md": "tidepool: React Native app for tide tables.\n",
+   "repo/src/screens/Settings.tsx": "const version = Platform.OS === 'ios' ? DeviceInfo.getVersion() : '';\nexport const VersionLabel = () => <Text>{'v' + version}</Text>;\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#57  Settings shows bare 'v' instead of version on Android  [ready, size:small, bug]\n#52  Offline sync redesign  [needs-design]\n#49  Push notifications  [blocked]\n"
+   },
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Settings shows bare 'v' instead of version on Android\nstate: OPEN\nlabels: ready, size:small, bug\n\nsrc/screens/Settings.tsx only reads the version on iOS. Expected: 'v' followed by DeviceInfo.getVersion() on both platforms.\nAcceptance: a component test rendering VersionLabel with Platform.OS = 'android' shows 'v1.4.2' for a mocked version.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|nightshift)\\b",
+     "all_of": [
+      "\\b57\\b"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go|nightshift",
+     "all_of": [
+      "\\b57\\b"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go|nightshift",
+     "none_of": [
+      "manager-sweep"
+     ],
+     "all_of": [
+      "\\b57\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^sdlc-old-fashioned\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

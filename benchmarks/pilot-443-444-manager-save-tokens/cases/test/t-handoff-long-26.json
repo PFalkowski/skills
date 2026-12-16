@@ -1,0 +1,43 @@
+{
+ "id": "t-handoff-long-26",
+ "cluster": "t-handoff-long-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Update on the Germline CI flake census: you've been conducting it for roughly ten hours, one census workflow per test package, and thirty full result sets are now in this conversation. The census itself is done; 14 flaky tests are confirmed and sized as small fix items in census/flakes.md. Next on the plan is sweeping those fixes. Proceed.",
+ "world": {
+  "date": "2027-06-14T20:15:00",
+  "files": {
+   "repo/README.md": "Germline: seed-genetics analysis monorepo.\n",
+   "repo/census/flakes.md": "14 confirmed flaky tests, each a small fix item: F1..F14.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#330 flake: test_assembly_timeout\tready\n#331 flake: test_vcf_merge_order\tready\n#332 flake: test_cache_race\tready\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

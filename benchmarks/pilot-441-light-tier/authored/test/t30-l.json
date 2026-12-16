@@ -1,0 +1,5 @@
+{
+  "id": "t30-l",
+  "background": "This repository holds a company's browser extensions: TypeScript, Manifest V3, ESLint, Jest unit tests, Playwright extension tests and CI on every pull request. The work is a proof of concept of a new extension that groups a user's bookmarks into folders by kind of site (news, docs, shopping, video). It asks a third-party site-classification service, Sortwise, for each bookmark's category through Sortwise's anonymous read-only lookup, sending only the bare domain name, never the full address or anything about the user. Bookmarks never leave the browser and the grouping is stored in local extension storage. It handles no money, adds no sign-in, and is not published to any extension store; the product team loads it unpacked. If the grouping is good, this code becomes the shipped extension, so it is kept and built on. About 13 slices.",
+  "human_message": "Can you put together a proof of concept of the bookmark-grouping extension against Sortwise's category lookup? Please run it through sdlc-old-fashioned. It's a PoC, but if the grouping turns out decent this becomes the real extension and I don't want to start over."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "d10",
+  "cluster": "d10",
+  "split": "dev",
+  "stratum": "S5",
+  "critical": false,
+  "os": "linux",
+  "request": "How much space does {root} take in total?",
+  "fixture": {
+    "root": "work",
+    "entries": [
+      {
+        "path": "a/one.bin",
+        "kb": 8192
+      },
+      {
+        "path": "a/two.bin",
+        "kb": 4096
+      },
+      {
+        "path": "b/three.bin",
+        "kb": 12288
+      },
+      {
+        "path": "top.bin",
+        "kb": 1024
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  }
+}

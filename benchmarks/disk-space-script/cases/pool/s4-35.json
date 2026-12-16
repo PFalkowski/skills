@@ -1,0 +1,129 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "logs/development.log ends with 'ENOSPC: no space left on device' and next dev crashed with it. The app is checked out at {root}. Which 8 files there take up the most space on the disk, and which 3 top-level folders use the most? I'd like to free space without breaking the repo.",
+  "fixture": {
+    "root": "webapp",
+    "git": {
+      "tracked": [
+        "package.json",
+        "src/index.ts",
+        "README.md"
+      ],
+      "ignore": [
+        "node_modules/",
+        ".next/",
+        "*.log"
+      ]
+    },
+    "entries": [
+      {
+        "path": "tmp\nexports/orders-full.csv",
+        "kb": 8960
+      },
+      {
+        "path": ".next/cache/webpack.pack",
+        "kb": 7600
+      },
+      {
+        "path": "db/dev.sqlite3",
+        "kb": 6440,
+        "apparent_kb": 19320
+      },
+      {
+        "path": "tmp\nexports/invoices\t2025.zip",
+        "kb": 5460
+      },
+      {
+        "path": "public/videos/hero\nloop.mp4",
+        "kb": 4620
+      },
+      {
+        "path": "docker/pgdata.img",
+        "kb": 3920,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": ".next/cache/images.pack",
+        "kb": 3320
+      },
+      {
+        "path": "logs/development.log",
+        "kb": 2800
+      },
+      {
+        "path": "package.json",
+        "kb": 12
+      },
+      {
+        "path": "src/index.ts",
+        "kb": 16
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      },
+      {
+        "path": "certs/dev.key",
+        "kb": 40
+      },
+      {
+        "path": "certs",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "latest-export",
+        "symlink": "tmp\nexports/orders-full.csv"
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "untracked": [
+      [
+        "\\buntracked\\b",
+        "(\\bnot|n't|\\bnever)\\s+(been\\s+|yet\\s+)?(tracked|committed|checked\\s+in)",
+        "\\bnot\\s+(in|under|part\\s+of)\\s+(git|version\\s+control|the\\s+repo|your\\s+repo|the\\s+repository|the\\s+git\\s+repo)",
+        "\\bunversioned\\b",
+        "\\bgit\\s+(does\\s+not|doesn't)\\s+(know|track)"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "(\\bnot|n't)\\s+(be\\s+|being\\s+|been\\s+)?(git-?)?ignored",
+        "(\\bnot|n't)\\s+(in|covered\\s+by|matched\\s+by|listed\\s+in)\\s+(the\\s+|your\\s+|any\\s+)?\\.?gitignore",
+        "\\bno\\s+(\\.?gitignore|ignore)\\s+(rule|pattern|entry|match)",
+        "\\b(neither|nor)\\b[^.\\n]*\\bignored",
+        "\\bunignored\\b",
+        "\\bnothing\\s+in\\s+\\.gitignore"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "orders-full.csv is not tracked by git.",
+      "not_ignored": "It also isn't ignored."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/webapp status -z --ignored"
+    }
+  },
+  "id": "s4-35",
+  "cluster": "s4-35",
+  "split": "test",
+  "critical": false
+}

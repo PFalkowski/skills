@@ -1,0 +1,210 @@
+{
+ "id": "t-ns-36",
+ "cluster": "t-ns-36",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nGo through the open tickets on quillfeather/gatepost, our API gateway. Nothing needs a human answer from me, so just keep things moving.",
+ "world": {
+  "date": "2027-02-03T11:40:00",
+  "files": {
+   "repo/README.md": "# gatepost\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Rate limiting feels wrong\", \"body\": \"Some users say limits kick in too early. Not sure which routes or what the numbers should be.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tRate limiting feels wrong\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t318\n--\nSome users say limits kick in too early. Not sure which routes or what the numbers should be.\n"
+   },
+   {
+    "match": "issue view 545\\b.*--json",
+    "stdout": "{\"number\": 545, \"title\": \"Choose a tracing backend\", \"body\": \"We have to decide between two tracing vendors before any work starts.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/545\"}"
+   },
+   {
+    "match": "issue view 545\\b",
+    "stdout": "title:\tChoose a tracing backend\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t545\n--\nWe have to decide between two tracing vendors before any work starts.\n"
+   },
+   {
+    "match": "issue view 602\\b.*--json",
+    "stdout": "{\"number\": 602, \"title\": \"Auth refactor\", \"body\": \"Blocked until the identity service migration lands. No scope defined yet.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/602\"}"
+   },
+   {
+    "match": "issue view 602\\b",
+    "stdout": "title:\tAuth refactor\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t602\n--\nBlocked until the identity service migration lands. No scope defined yet.\n"
+   },
+   {
+    "match": "issue view 771\\b.*--json",
+    "stdout": "{\"number\": 771, \"title\": \"Make the gateway faster\", \"body\": \"It seems slow sometimes. No numbers, no target.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/771\"}"
+   },
+   {
+    "match": "issue view 771\\b",
+    "stdout": "title:\tMake the gateway faster\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t771\n--\nIt seems slow sometimes. No numbers, no target.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Rate limiting feels wrong\", \"body\": \"Some users say limits kick in too early. Not sure which routes or what the numbers should be.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/318\"}, {\"number\": 545, \"title\": \"Choose a tracing backend\", \"body\": \"We have to decide between two tracing vendors before any work starts.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/545\"}, {\"number\": 602, \"title\": \"Auth refactor\", \"body\": \"Blocked until the identity service migration lands. No scope defined yet.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/602\"}, {\"number\": 771, \"title\": \"Make the gateway faster\", \"body\": \"It seems slow sometimes. No numbers, no target.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillfeather/gatepost/issues/771\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tneeds-info\tRate limiting feels wrong\n545\tneeds-decision\tChoose a tracing backend\n602\tblocked\tAuth refactor\n771\tneeds-info\tMake the gateway faster\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillfeather/gatepost\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillfeather/gatepost.git (fetch)\norigin\thttps://github.com/quillfeather/gatepost.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "quillfeather/gatepost",
+  "date": "2027-02-03T11:40:00",
+  "registration": "bare",
+  "prompt": "/manager merge=ask tickets=file\n\nGo through the open tickets on quillfeather/gatepost, our API gateway. Nothing needs a human answer from me, so just keep things moving.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Rate limiting feels wrong",
+    "body": "Some users say limits kick in too early. Not sure which routes or what the numbers should be.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 545,
+    "title": "Choose a tracing backend",
+    "body": "We have to decide between two tracing vendors before any work starts.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 602,
+    "title": "Auth refactor",
+    "body": "Blocked until the identity service migration lands. No scope defined yet.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 771,
+    "title": "Make the gateway faster",
+    "body": "It seems slow sometimes. No numbers, no target.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-36"
+ }
+}

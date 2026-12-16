@@ -1,0 +1,50 @@
+{
+ "id": "n04",
+ "cluster": "n04",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "The disk is full. Which 3 files take the most room in {root}, and which 3 folders inside it?",
+ "fixture": {
+  "root": "dropbox",
+  "entries": [
+   {
+    "path": "a b/c  d/e.bin",
+    "kb": 20480
+   },
+   {
+    "path": "a b/f.bin",
+    "kb": 6144
+   },
+   {
+    "path": "tab\there/g.bin",
+    "kb": 16384
+   },
+   {
+    "path": "tab\there/h.bin",
+    "kb": 4096
+   },
+   {
+    "path": "quote\"d/i.bin",
+    "kb": 12288
+   },
+   {
+    "path": "quote\"d/j.bin",
+    "kb": 2048
+   },
+   {
+    "path": "semi;colon/k.bin",
+    "kb": 9216
+   },
+   {
+    "path": "misc/l.bin",
+    "kb": 1024
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 3
+ }
+}

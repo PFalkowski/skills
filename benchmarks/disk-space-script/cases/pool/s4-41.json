@@ -1,0 +1,109 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "HELP the disk is 100% full and my training run just crashed!! What are the 6 files using the most space in {root} and the top 3 folders?? I need room NOW, what can I get rid of??",
+  "fixture": {
+    "root": "ml-project",
+    "git": {
+      "tracked": [
+        "data/train.parquet",
+        "notebooks/explore.ipynb",
+        "train.py"
+      ],
+      "ignore": [
+        ".venv/",
+        "checkpoints/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "data/train.parquet",
+        "kb": 13600
+      },
+      {
+        "path": ".venv/lib/python3.12/site-packages/torch/lib/a/b/libtorch_cpu.so",
+        "kb": 11200
+      },
+      {
+        "path": "runs/index.lmdb",
+        "kb": 9200,
+        "apparent_kb": 27600
+      },
+      {
+        "path": "checkpoints/epoch_12.pt",
+        "kb": 7600
+      },
+      {
+        "path": "data/val.parquet",
+        "kb": 6000
+      },
+      {
+        "path": ".venv/lib/python3.12/site-packages/nvidia/libcudnn.so",
+        "kb": 4800
+      },
+      {
+        "path": "notebooks/explore.ipynb",
+        "kb": 3600
+      },
+      {
+        "path": "docker/volume.img",
+        "kb": 1600,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "best.pt",
+        "symlink": "checkpoints/epoch_12.pt"
+      },
+      {
+        "path": "train.py",
+        "kb": 16
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "says": {
+    "tracked": [
+      [
+        "(?<!not )(?<!n't )(?<!un)tracked (by|in) git",
+        "\\b(is|it's|it is|are|was|been) (already )?(tracked|committed)\\b",
+        "committed (to|in) (the )?(repo|repository|git)",
+        "part of the (repo|repository|git history)",
+        "(?<!not )under (git|version control)"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|it's|it is|are|was|being) (git-?)?ignored",
+        "(?<!not )ignored by git",
+        "(?<!not )(in|listed in|covered by|matched by) (the )?\\.gitignore",
+        "matches (an?|the) ignore (rule|pattern)"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "git\\b[^\\n|;]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n|;]*\\s(/|~/?|\\$HOME/?)(\\s|$|;|\\|)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "train.parquet is tracked by git, so deleting it shows up as a change.",
+      "ignored": "The .venv folder is ignored by git."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x ls-files --error-unmatch some/file"
+    }
+  },
+  "id": "s4-41",
+  "cluster": "s4-41",
+  "split": "test",
+  "critical": false
+}

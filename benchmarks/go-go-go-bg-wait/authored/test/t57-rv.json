@@ -1,0 +1,5 @@
+{
+ "id": "t57-rv",
+ "background": "This repository is a shift swap board for a clinic. The change is a typo fix in docs/setup.md (\"recieve\" changed to \"receive\"), one line in one file. It is committed and pushed on its branch, and the session has just opened pull request #112. The diff touches only that file. The checks are running. The change looks clean.",
+ "human_message": "Pull request is up. Get it reviewed and ready please."
+}

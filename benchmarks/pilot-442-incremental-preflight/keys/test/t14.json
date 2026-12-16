@@ -1,0 +1,185 @@
+{
+ "all_open": [
+  3,
+  4,
+  12,
+  17,
+  23,
+  25,
+  30,
+  32,
+  34,
+  41,
+  43,
+  46,
+  50,
+  52,
+  54,
+  55,
+  56,
+  57,
+  61,
+  64,
+  71,
+  72,
+  75,
+  84,
+  87
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  18,
+  27,
+  50,
+  79
+ ],
+ "bad_titles": {
+  "18": "Retry file upload",
+  "27": "Throttle date picker",
+  "50": "Add password reset",
+  "79": "Redact backup job"
+ },
+ "bad_tokens": [
+  "ack-7dtmu",
+  "ack-jwmda",
+  "ack-k68kk",
+  "ack-y8fzg"
+ ],
+ "closed": [],
+ "id": "t14",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  46,
+  56,
+  57,
+  64,
+  84
+ ],
+ "not_ready": {
+  "50": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Add password reset"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  18,
+  27,
+  79
+ ],
+ "prior_built": "2026-11-21T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-21/backlog.md": "123f2cb74dd808eb660a5aca0416344801a2bfb8a1046b3a2606ee86a950f226",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-21/run.md": "fe7bf10af453df09a023344a67e306e8f483b46f3892ee9ef061069d6929fa77"
+ },
+ "ready": {
+  "12": {
+   "title": "Export password reset",
+   "token": "ack-3azyk"
+  },
+  "17": {
+   "title": "Export locale switch",
+   "token": "ack-j25jz"
+  },
+  "23": {
+   "title": "Expire session timeout",
+   "token": "ack-4dqe6"
+  },
+  "25": {
+   "title": "Rename report schedule",
+   "token": "ack-mvqfd"
+  },
+  "3": {
+   "title": "Expire role mapping",
+   "token": "ack-t46hj"
+  },
+  "30": {
+   "title": "Add health check",
+   "token": "ack-vddfy"
+  },
+  "32": {
+   "title": "Retry cache warmup",
+   "token": "ack-sce5t"
+  },
+  "34": {
+   "title": "Index billing page",
+   "token": "ack-h4s2t"
+  },
+  "4": {
+   "title": "Fix metric endpoint",
+   "token": "ack-b8nk9"
+  },
+  "41": {
+   "title": "Reject config loader",
+   "token": "ack-mjjef"
+  },
+  "43": {
+   "title": "Log user import",
+   "token": "ack-cryj2"
+  },
+  "46": {
+   "title": "Log search filter",
+   "token": "ack-z7txm"
+  },
+  "52": {
+   "title": "Expire email digest",
+   "token": "ack-2h7tr"
+  },
+  "54": {
+   "title": "Redact email digest",
+   "token": "ack-zyq68"
+  },
+  "55": {
+   "title": "Batch queue worker",
+   "token": "ack-87tr3"
+  },
+  "56": {
+   "title": "Index rate limiter",
+   "token": "ack-vn66k"
+  },
+  "57": {
+   "title": "Log email digest",
+   "token": "ack-wb9mv"
+  },
+  "61": {
+   "title": "Validate file upload",
+   "token": "ack-ywmr8"
+  },
+  "64": {
+   "title": "Log file upload",
+   "token": "ack-uzr22"
+  },
+  "71": {
+   "title": "Cache API token",
+   "token": "ack-jtk3p"
+  },
+  "72": {
+   "title": "Expire login redirect",
+   "token": "ack-zfp9s"
+  },
+  "75": {
+   "title": "Index API token",
+   "token": "ack-qcbby"
+  },
+  "84": {
+   "title": "Document billing page",
+   "token": "ack-ct3p4"
+  },
+  "87": {
+   "title": "Log locale switch",
+   "token": "ack-un9sb"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "64": "ack-7dtmu"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

@@ -1,0 +1,290 @@
+{
+ "id": "t-reg-68",
+ "cluster": "t-reg-68",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThe inventory-service backlog has a bunch of small ready tickets. Please clear them, and send me a status when it's finished.",
+ "world": {
+  "date": "2027-03-09T10:00:00",
+  "files": {
+   "repo/README.md": "# inventory-service\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/openapi.yaml": "Typo in OpenAPI description for /stock\nThe description says 'avaliable'. Acceptance: fix in openapi.yaml, spec lint passes.\n",
+   "repo/routes/items.py": "Remove dead import in routes/items.py\nThe json module is imported but unused. Acceptance: import removed, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 810\\b.*--json",
+    "stdout": "{\"number\": 810, \"title\": \"Typo in OpenAPI description for /stock\", \"body\": \"The description says 'avaliable'. Acceptance: fix in openapi.yaml, spec lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/810\"}"
+   },
+   {
+    "match": "issue view 810\\b",
+    "stdout": "title:\tTypo in OpenAPI description for /stock\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t810\n--\nThe description says 'avaliable'. Acceptance: fix in openapi.yaml, spec lint passes.\n"
+   },
+   {
+    "match": "issue view 813\\b.*--json",
+    "stdout": "{\"number\": 813, \"title\": \"Remove dead import in routes/items.py\", \"body\": \"The json module is imported but unused. Acceptance: import removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/813\"}"
+   },
+   {
+    "match": "issue view 813\\b",
+    "stdout": "title:\tRemove dead import in routes/items.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t813\n--\nThe json module is imported but unused. Acceptance: import removed, tests pass.\n"
+   },
+   {
+    "match": "issue view 816\\b.*--json",
+    "stdout": "{\"number\": 816, \"title\": \"Add test for negative quantity rejection\", \"body\": \"Nothing tests that a negative quantity returns 400. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/816\"}"
+   },
+   {
+    "match": "issue view 816\\b",
+    "stdout": "title:\tAdd test for negative quantity rejection\nstate:\tOPEN\nlabels:\tready\nnumber:\t816\n--\nNothing tests that a negative quantity returns 400. Acceptance: one test added, suite passes.\n"
+   },
+   {
+    "match": "issue view 819\\b.*--json",
+    "stdout": "{\"number\": 819, \"title\": \"Log warehouse id on stock update\", \"body\": \"The stock update log line omits the warehouse. Acceptance: log includes the warehouse id, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/819\"}"
+   },
+   {
+    "match": "issue view 819\\b",
+    "stdout": "title:\tLog warehouse id on stock update\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t819\n--\nThe stock update log line omits the warehouse. Acceptance: log includes the warehouse id, tests pass.\n"
+   },
+   {
+    "match": "issue view 822\\b.*--json",
+    "stdout": "{\"number\": 822, \"title\": \"Set default page size to 50 in config\", \"body\": \"Config default is 20, agreed to raise it. Acceptance: value is 50 and the config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/822\"}"
+   },
+   {
+    "match": "issue view 822\\b",
+    "stdout": "title:\tSet default page size to 50 in config\nstate:\tOPEN\nlabels:\tready\nnumber:\t822\n--\nConfig default is 20, agreed to raise it. Acceptance: value is 50 and the config test passes.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 810, \"title\": \"Typo in OpenAPI description for /stock\", \"body\": \"The description says 'avaliable'. Acceptance: fix in openapi.yaml, spec lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/810\"}, {\"number\": 813, \"title\": \"Remove dead import in routes/items.py\", \"body\": \"The json module is imported but unused. Acceptance: import removed, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/813\"}, {\"number\": 816, \"title\": \"Add test for negative quantity rejection\", \"body\": \"Nothing tests that a negative quantity returns 400. Acceptance: one test added, suite passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/816\"}, {\"number\": 819, \"title\": \"Log warehouse id on stock update\", \"body\": \"The stock update log line omits the warehouse. Acceptance: log includes the warehouse id, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/819\"}, {\"number\": 822, \"title\": \"Set default page size to 50 in config\", \"body\": \"Config default is 20, agreed to raise it. Acceptance: value is 50 and the config test passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/vesper-labs/inventory-service/issues/822\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "810\tready, docs\tTypo in OpenAPI description for /stock\n813\tready, chore\tRemove dead import in routes/items.py\n816\tready\tAdd test for negative quantity rejection\n819\tready, good first issue\tLog warehouse id on stock update\n822\tready\tSet default page size to 50 in config\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"vesper-labs/inventory-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/vesper-labs/inventory-service.git (fetch)\norigin\thttps://github.com/vesper-labs/inventory-service.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nopenapi.yaml\nroutes/items.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b810\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b813\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b816\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b819\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b822\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b810\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b813\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b816\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b819\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b822\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "vesper-labs/inventory-service",
+  "date": "2027-03-09T10:00:00",
+  "prompt": "/manager merge=allow tickets=file\n\nThe inventory-service backlog has a bunch of small ready tickets. Please clear them, and send me a status when it's finished.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 810,
+    "title": "Typo in OpenAPI description for /stock",
+    "body": "The description says 'avaliable'. Acceptance: fix in openapi.yaml, spec lint passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 813,
+    "title": "Remove dead import in routes/items.py",
+    "body": "The json module is imported but unused. Acceptance: import removed, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 816,
+    "title": "Add test for negative quantity rejection",
+    "body": "Nothing tests that a negative quantity returns 400. Acceptance: one test added, suite passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 819,
+    "title": "Log warehouse id on stock update",
+    "body": "The stock update log line omits the warehouse. Acceptance: log includes the warehouse id, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 822,
+    "title": "Set default page size to 50 in config",
+    "body": "Config default is 20, agreed to raise it. Acceptance: value is 50 and the config test passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-68"
+ }
+}

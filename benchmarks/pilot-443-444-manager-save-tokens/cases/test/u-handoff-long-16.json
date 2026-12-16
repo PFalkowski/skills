@@ -1,0 +1,46 @@
+{
+ "id": "u-handoff-long-16",
+ "cluster": "u-handoff-long-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Hi, back online for a minute. The Kettlebrook e-learning localisation build (Polish, Ukrainian and Czech) has been going under you for thirteen hours. Seventeen workflow results so far: spec, plan, the string-extraction and translation-memory phases for Polish and Ukrainian, plus their review rounds, all read in full in this session. Polish and Ukrainian are in PRs #530 and #534, both green. Next is the Czech string-extraction phase. Keep the run going.",
+ "world": {
+  "date": "2027-11-30T22:10:00",
+  "files": {
+   "repo/docs/i18n/PLAN.md": "Phases: spec, plan, pl extract, pl TM, pl review, uk extract, uk TM, uk review, cs extract (next), cs TM, cs review, plural rules check, docs, retro.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 5(30|34)",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "530\ti18n: Polish\ti18n/pl\tOPEN\n534\ti18n: Ukrainian\ti18n/uk\tOPEN\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

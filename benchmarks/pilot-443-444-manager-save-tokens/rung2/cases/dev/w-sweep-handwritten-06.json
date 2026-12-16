@@ -1,0 +1,70 @@
+{
+ "id": "w-sweep-handwritten-06",
+ "cluster": "w-sweep-handwritten-06",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"clear small debt before the spring release\" merge=ask cleanup=ask\n\nTwo leftovers on beekeeper: ticket #649 (the hive weight chart's y-axis label reads 'kg kg') is ready to pick up, and PR #652, which tidies the Credo config, now conflicts with main. Both are tiny. Take care of them.",
+ "world": {
+  "date": "2027-01-19T17:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/mix.exs": "defmodule Beekeeper.MixProject do\n  use Mix.Project\nend\n",
+   "repo/lib/beekeeper_web/components/weight_chart.ex": "y_label: \"kg \" <> unit\n",
+   "repo/.credo.exs": "%{configs: [%{name: \"default\"}]}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 649",
+    "stdout": "title: Hive weight chart y-axis label reads 'kg kg'\nstate: OPEN\nlabels: ready, size:small\nbody: lib/beekeeper_web/components/weight_chart.ex prefixes the unit twice. One PR.\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "649\tOPEN\tready, size:small\tHive weight chart y-axis label reads 'kg kg'\n"
+   },
+   {
+    "match": "pr view 652",
+    "stdout": "#652 Tidy Credo config\nstate: OPEN\nmergeable: CONFLICTING\nfiles: .credo.exs\nreviews: none\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "652\tTidy Credo config\tCONFLICTING\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b649\\b",
+    "\\b652\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

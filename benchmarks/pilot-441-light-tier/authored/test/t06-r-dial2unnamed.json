@@ -1,0 +1,5 @@
+{
+ "id": "t06-r-dial2unnamed",
+ "background": "The repository is a Go deployment orchestrator that ships about 30 internal services. Today each service's keys for outside providers (mail, maps, storage) sit in plain environment files on the deploy hosts. The work adds an encrypted secret store with versioned entries, scheduled rotation, a grace window in which the old and new token both work, and an audit log of every read. If rotation goes wrong, every service using a rotated key loses its provider at once; if the store leaks, so does every credential the company holds. About 10 slices.",
+ "human_message": "I'd like secret storage and rotation run through sdlc-old-fashioned. Use subagents for the phases. Rough design notes from last week's security sync are in docs/secrets/notes.md; treat them as a starting point, not a decision."
+}

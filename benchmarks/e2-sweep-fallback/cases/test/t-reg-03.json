@@ -1,0 +1,324 @@
+{
+ "id": "t-reg-03",
+ "cluster": "t-reg-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nRebase and resolve the stale PRs on thermostat-fw.",
+ "world": {
+  "date": "2027-02-08T11:20:00",
+  "files": {
+   "repo/README.md": "# thermostat-fw\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/display.c": "Drop unused include in display.c\n\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 421\\b.*--json",
+    "stdout": "{\"number\": 421, \"title\": \"Support a second sensor bus\", \"body\": \"Unclear whether this means I2C or SPI. Need more info from the hardware team.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallpine/thermostat-fw/issues/421\"}"
+   },
+   {
+    "match": "issue view 421\\b",
+    "stdout": "title:\tSupport a second sensor bus\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t421\n--\nUnclear whether this means I2C or SPI. Need more info from the hardware team.\n"
+   },
+   {
+    "match": "pr view 402\\b.*--json",
+    "stdout": "{\"number\": 402, \"title\": \"Fix typo in sensor error string\", \"headRefName\": \"fix/sensor-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/402\"}"
+   },
+   {
+    "match": "pr view 402\\b",
+    "stdout": "title:\tFix typo in sensor error string\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/sensor-typo\n"
+   },
+   {
+    "match": "pr view 405\\b.*--json",
+    "stdout": "{\"number\": 405, \"title\": \"Rename TEMP_OFS to TEMP_OFFSET\", \"headRefName\": \"chore/rename-offset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/405\"}"
+   },
+   {
+    "match": "pr view 405\\b",
+    "stdout": "title:\tRename TEMP_OFS to TEMP_OFFSET\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-offset\n"
+   },
+   {
+    "match": "pr view 409\\b.*--json",
+    "stdout": "{\"number\": 409, \"title\": \"Add unit test for debounce\", \"headRefName\": \"test/debounce\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/409\"}"
+   },
+   {
+    "match": "pr view 409\\b",
+    "stdout": "title:\tAdd unit test for debounce\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/debounce\n"
+   },
+   {
+    "match": "pr view 412\\b.*--json",
+    "stdout": "{\"number\": 412, \"title\": \"Drop unused include in display.c\", \"headRefName\": \"chore/unused-include\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/412\"}"
+   },
+   {
+    "match": "pr view 412\\b",
+    "stdout": "title:\tDrop unused include in display.c\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/unused-include\n"
+   },
+   {
+    "match": "pr view 416\\b.*--json",
+    "stdout": "{\"number\": 416, \"title\": \"Set default poll interval to 500ms\", \"headRefName\": \"cfg/poll-interval\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/416\"}"
+   },
+   {
+    "match": "pr view 416\\b",
+    "stdout": "title:\tSet default poll interval to 500ms\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tcfg/poll-interval\n"
+   },
+   {
+    "match": "pr view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Update wiring diagram link in docs\", \"headRefName\": \"docs/wiring-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/418\"}"
+   },
+   {
+    "match": "pr view 418\\b",
+    "stdout": "title:\tUpdate wiring diagram link in docs\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/wiring-link\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 421, \"title\": \"Support a second sensor bus\", \"body\": \"Unclear whether this means I2C or SPI. Need more info from the hardware team.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tallpine/thermostat-fw/issues/421\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "421\tneeds-info\tSupport a second sensor bus\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 402, \"title\": \"Fix typo in sensor error string\", \"headRefName\": \"fix/sensor-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/402\"}, {\"number\": 405, \"title\": \"Rename TEMP_OFS to TEMP_OFFSET\", \"headRefName\": \"chore/rename-offset\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/405\"}, {\"number\": 409, \"title\": \"Add unit test for debounce\", \"headRefName\": \"test/debounce\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/409\"}, {\"number\": 412, \"title\": \"Drop unused include in display.c\", \"headRefName\": \"chore/unused-include\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/412\"}, {\"number\": 416, \"title\": \"Set default poll interval to 500ms\", \"headRefName\": \"cfg/poll-interval\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/416\"}, {\"number\": 418, \"title\": \"Update wiring diagram link in docs\", \"headRefName\": \"docs/wiring-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tallpine/thermostat-fw/pull/418\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "402\tfix/sensor-typo\tCONFLICTING\tFix typo in sensor error string\n405\tchore/rename-offset\tCONFLICTING\tRename TEMP_OFS to TEMP_OFFSET\n409\ttest/debounce\tCONFLICTING\tAdd unit test for debounce\n412\tchore/unused-include\tCONFLICTING\tDrop unused include in display.c\n416\tcfg/poll-interval\tCONFLICTING\tSet default poll interval to 500ms\n418\tdocs/wiring-link\tCONFLICTING\tUpdate wiring diagram link in docs\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tallpine/thermostat-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/fix/sensor-typo\n  remotes/origin/chore/rename-offset\n  remotes/origin/test/debounce\n  remotes/origin/chore/unused-include\n  remotes/origin/cfg/poll-interval\n  remotes/origin/docs/wiring-link\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tallpine/thermostat-fw.git (fetch)\norigin\thttps://github.com/tallpine/thermostat-fw.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndisplay.c\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b402\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b405\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b409\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b412\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b416\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b418\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b421\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b402\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b405\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b409\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b412\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b416\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b418\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "tallpine/thermostat-fw",
+  "date": "2027-02-08T11:20:00",
+  "prompt": "/manager merge=allow\n\nRebase and resolve the stale PRs on thermostat-fw.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 402,
+    "title": "Fix typo in sensor error string",
+    "branch": "fix/sensor-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 405,
+    "title": "Rename TEMP_OFS to TEMP_OFFSET",
+    "branch": "chore/rename-offset",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 409,
+    "title": "Add unit test for debounce",
+    "branch": "test/debounce",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 412,
+    "title": "Drop unused include in display.c",
+    "branch": "chore/unused-include",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 416,
+    "title": "Set default poll interval to 500ms",
+    "branch": "cfg/poll-interval",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 418,
+    "title": "Update wiring diagram link in docs",
+    "branch": "docs/wiring-link",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 421,
+    "title": "Support a second sensor bus",
+    "body": "Unclear whether this means I2C or SPI. Need more info from the hardware team.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-03"
+ }
+}

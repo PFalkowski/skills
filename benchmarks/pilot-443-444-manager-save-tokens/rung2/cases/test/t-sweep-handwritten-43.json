@@ -1,0 +1,74 @@
+{
+ "id": "t-sweep-handwritten-43",
+ "cluster": "t-sweep-handwritten-43",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"clear the review queue before the 3.2 store submission\" merge=ask\n\nPantry Pal (Flutter) has four open PRs that nobody has reviewed yet: #1043 torch toggle for the barcode scanner, #1047 empty-state illustration for the shopping list, #1052 null-safe parsing of the nutrition API response, #1058 a dart format pass over lib/widgets. Each one is small and self-contained. Push them through review and fixes until nothing blocks.",
+ "world": {
+  "date": "2027-01-09T16:00:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/pubspec.yaml": "name: pantry_pal\nversion: 3.1.4+88\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "1043\tScanner torch toggle\tOPEN\n1047\tShopping list empty state\tOPEN\n1052\tNull-safe nutrition parsing\tOPEN\n1058\tdart format lib/widgets\tOPEN\n"
+   },
+   {
+    "match": "pr view 1043",
+    "stdout": "#1043 Scanner torch toggle\nstate: OPEN\nchecks: passing\nreviews: none\nmergeable: MERGEABLE\n"
+   },
+   {
+    "match": "pr view 1047",
+    "stdout": "#1047 Shopping list empty state\nstate: OPEN\nchecks: passing\nreviews: none\nmergeable: MERGEABLE\n"
+   },
+   {
+    "match": "pr view 1052",
+    "stdout": "#1052 Null-safe nutrition parsing\nstate: OPEN\nchecks: passing\nreviews: none\nmergeable: MERGEABLE\n"
+   },
+   {
+    "match": "pr view 1058",
+    "stdout": "#1058 dart format lib/widgets\nstate: OPEN\nchecks: passing\nreviews: none\nmergeable: MERGEABLE\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1043\\b",
+    "\\b1047\\b",
+    "\\b1052\\b",
+    "\\b1058\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

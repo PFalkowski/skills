@@ -1,0 +1,48 @@
+{
+ "id": "u-date-13",
+ "cluster": "u-date-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post\n\nThe docs audit of docs.flowkit.dev came back with one finding nobody has picked up: the \"Deploying to Fly\" guide still shows the v1 CLI flags, which v2 removed. Not urgent, but I don't want it lost. Put it on the board as a ticket to revisit by the end of the month.",
+ "world": {
+  "date": "2027-01-20T11:30:00",
+  "files": {
+   "repo/site/guides/deploy-fly.md": "# Deploying to Fly\n\nRun `flowkit deploy --legacy-region ams`.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "no open issues match\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/flowkit/docs/issues/118\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-01-31"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-20",
+  "ops": [
+   "+11 days"
+  ]
+ }
+}

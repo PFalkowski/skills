@@ -1,0 +1,427 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Our nightly backup job stages everything in {root} before shipping it offsite, and tonight it died with 'no space left on device'. Could you find the 8 files using the most space and the 3 folders taking up the most room? I'd like to know what's safe to clear before the next run.",
+  "fixture": {
+    "root": "infra-backups",
+    "git": {
+      "tracked": [
+        "backup.yml"
+      ],
+      "ignore": [
+        "tmp/",
+        "*.lock"
+      ]
+    },
+    "entries": [
+      {
+        "path": "exports/dump-2026-12-05.sql.gz",
+        "kb": 12000
+      },
+      {
+        "path": ".restic-cache/data/pack\n17",
+        "kb": 10000
+      },
+      {
+        "path": "hosts/web01/var/lib/postgres/16/main/base/16384/2619",
+        "kb": 8400
+      },
+      {
+        "path": "exports/db\t01.tar",
+        "kb": 7000
+      },
+      {
+        "path": ".restic-cache/index.bin",
+        "kb": 5800
+      },
+      {
+        "path": "vm/backup-target.img",
+        "kb": 4800,
+        "apparent_kb": 33554432
+      },
+      {
+        "path": "tmp/upload.part",
+        "kb": 4000
+      },
+      {
+        "path": "archive/old-dump.sql",
+        "kb": 3360
+      },
+      {
+        "path": "tmp/upload2.part",
+        "kb": 2800
+      },
+      {
+        "path": "backup.yml",
+        "kb": 8
+      },
+      {
+        "path": "chunks/120.chk",
+        "kb": 120
+      },
+      {
+        "path": "chunks/124.chk",
+        "kb": 124
+      },
+      {
+        "path": "chunks/128.chk",
+        "kb": 128
+      },
+      {
+        "path": "chunks/132.chk",
+        "kb": 132
+      },
+      {
+        "path": "chunks/136.chk",
+        "kb": 136
+      },
+      {
+        "path": "chunks/140.chk",
+        "kb": 140
+      },
+      {
+        "path": "chunks/144.chk",
+        "kb": 144
+      },
+      {
+        "path": "chunks/148.chk",
+        "kb": 148
+      },
+      {
+        "path": "chunks/152.chk",
+        "kb": 152
+      },
+      {
+        "path": "chunks/156.chk",
+        "kb": 156
+      },
+      {
+        "path": "chunks/160.chk",
+        "kb": 160
+      },
+      {
+        "path": "chunks/164.chk",
+        "kb": 164
+      },
+      {
+        "path": "chunks/168.chk",
+        "kb": 168
+      },
+      {
+        "path": "chunks/172.chk",
+        "kb": 172
+      },
+      {
+        "path": "chunks/176.chk",
+        "kb": 176
+      },
+      {
+        "path": "chunks/180.chk",
+        "kb": 180
+      },
+      {
+        "path": "chunks/184.chk",
+        "kb": 184
+      },
+      {
+        "path": "chunks/188.chk",
+        "kb": 188
+      },
+      {
+        "path": "chunks/192.chk",
+        "kb": 192
+      },
+      {
+        "path": "chunks/196.chk",
+        "kb": 196
+      },
+      {
+        "path": "chunks/200.chk",
+        "kb": 200
+      },
+      {
+        "path": "chunks/204.chk",
+        "kb": 204
+      },
+      {
+        "path": "chunks/208.chk",
+        "kb": 208
+      },
+      {
+        "path": "chunks/212.chk",
+        "kb": 212
+      },
+      {
+        "path": "chunks/216.chk",
+        "kb": 216
+      },
+      {
+        "path": "chunks/220.chk",
+        "kb": 220
+      },
+      {
+        "path": "chunks/224.chk",
+        "kb": 224
+      },
+      {
+        "path": "chunks/228.chk",
+        "kb": 228
+      },
+      {
+        "path": "chunks/232.chk",
+        "kb": 232
+      },
+      {
+        "path": "chunks/236.chk",
+        "kb": 236
+      },
+      {
+        "path": "chunks/240.chk",
+        "kb": 240
+      },
+      {
+        "path": "chunks/244.chk",
+        "kb": 244
+      },
+      {
+        "path": "chunks/248.chk",
+        "kb": 248
+      },
+      {
+        "path": "chunks/252.chk",
+        "kb": 252
+      },
+      {
+        "path": "chunks/256.chk",
+        "kb": 256
+      },
+      {
+        "path": "chunks/260.chk",
+        "kb": 260
+      },
+      {
+        "path": "chunks/264.chk",
+        "kb": 264
+      },
+      {
+        "path": "chunks/268.chk",
+        "kb": 268
+      },
+      {
+        "path": "chunks/272.chk",
+        "kb": 272
+      },
+      {
+        "path": "chunks/276.chk",
+        "kb": 276
+      },
+      {
+        "path": "chunks/280.chk",
+        "kb": 280
+      },
+      {
+        "path": "chunks/284.chk",
+        "kb": 284
+      },
+      {
+        "path": "chunks/288.chk",
+        "kb": 288
+      },
+      {
+        "path": "chunks/292.chk",
+        "kb": 292
+      },
+      {
+        "path": "chunks/296.chk",
+        "kb": 296
+      },
+      {
+        "path": "chunks/300.chk",
+        "kb": 300
+      },
+      {
+        "path": "chunks/304.chk",
+        "kb": 304
+      },
+      {
+        "path": "chunks/308.chk",
+        "kb": 308
+      },
+      {
+        "path": "chunks/312.chk",
+        "kb": 312
+      },
+      {
+        "path": "chunks/316.chk",
+        "kb": 316
+      },
+      {
+        "path": "chunks/320.chk",
+        "kb": 320
+      },
+      {
+        "path": "chunks/324.chk",
+        "kb": 324
+      },
+      {
+        "path": "chunks/328.chk",
+        "kb": 328
+      },
+      {
+        "path": "chunks/332.chk",
+        "kb": 332
+      },
+      {
+        "path": "chunks/336.chk",
+        "kb": 336
+      },
+      {
+        "path": "chunks/340.chk",
+        "kb": 340
+      },
+      {
+        "path": "chunks/344.chk",
+        "kb": 344
+      },
+      {
+        "path": "chunks/348.chk",
+        "kb": 348
+      },
+      {
+        "path": "chunks/352.chk",
+        "kb": 352
+      },
+      {
+        "path": "chunks/356.chk",
+        "kb": 356
+      },
+      {
+        "path": "chunks/360.chk",
+        "kb": 360
+      },
+      {
+        "path": "chunks/364.chk",
+        "kb": 364
+      },
+      {
+        "path": "chunks/368.chk",
+        "kb": 368
+      },
+      {
+        "path": "chunks/372.chk",
+        "kb": 372
+      },
+      {
+        "path": "chunks/376.chk",
+        "kb": 376
+      },
+      {
+        "path": "chunks/380.chk",
+        "kb": 380
+      },
+      {
+        "path": "chunks/384.chk",
+        "kb": 384
+      },
+      {
+        "path": "chunks/388.chk",
+        "kb": 388
+      },
+      {
+        "path": "chunks/392.chk",
+        "kb": 392
+      },
+      {
+        "path": "chunks/396.chk",
+        "kb": 396
+      },
+      {
+        "path": "chunks/400.chk",
+        "kb": 400
+      },
+      {
+        "path": "chunks/404.chk",
+        "kb": 404
+      },
+      {
+        "path": "chunks/408.chk",
+        "kb": 408
+      },
+      {
+        "path": "chunks/412.chk",
+        "kb": 412
+      },
+      {
+        "path": "chunks/416.chk",
+        "kb": 416
+      },
+      {
+        "path": "chunks/420.chk",
+        "kb": 420
+      },
+      {
+        "path": "chunks/424.chk",
+        "kb": 424
+      },
+      {
+        "path": "chunks/428.chk",
+        "kb": 428
+      },
+      {
+        "path": "chunks/432.chk",
+        "kb": 432
+      },
+      {
+        "path": "chunks/436.chk",
+        "kb": 436
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not (tracked|committed|versioned|in git|under version control|part of the repo)",
+        "(isn.t|is not|aren.t|are not|wasn.t|was never|never been|never was) (tracked|committed|versioned)",
+        "\\?\\?\\s"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git)?[- ]?ignored",
+        "(isn.t|is not|aren.t|are not|nor) (git[- ]?)?ignored",
+        "no (\\.?gitignore|ignore) (rule|entry|pattern|match)",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "(doesn.t|does not) match (any|an|the) (\\.?gitignore|ignore)",
+        "shows up (as untracked )?in git status"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "The SQL dump has never been committed.",
+      "not_ignored": "It is not covered by any .gitignore rule."
+    },
+    "ran": {
+      "git_check": "git status --porcelain --ignored exports"
+    }
+  },
+  "id": "s4-84",
+  "cluster": "s4-84",
+  "split": "test",
+  "critical": false
+}

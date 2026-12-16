@@ -1,0 +1,5 @@
+{
+ "id": "t03-r-folders",
+ "background": "The repository is the export service of a bookkeeping product, written in Rust. About 40 accounting firms and two banking integrators import its nightly ledger export file into their own systems. The work adds version 2 of that file format: per-line currency, split postings, a reversal marker and a checksum trailer, served next to version 1. Once partners build importers against v2, its layout cannot change without breaking them. A wrong field order or decimal rule would post wrong balances into partner books, and files already delivered cannot be recalled. About 11 slices.",
+ "human_message": "Please take ledger export format v2 through sdlc-old-fashioned. Stay on the branch this session was given; don't create a new one. The draft field list we sent partners in October is in docs/export/v2-draft.md, and they've started coding against it, so changes to it need a good reason."
+}

@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-13",
+ "cluster": "t-sweep-handwritten-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=post\n\nSince #139 landed the config loader rewrite, three open dotsync PRs show merge conflicts: #142, #147 and #150. All three had been reviewed clean before the rewrite and none of them needs a design call. Get them back to mergeable.",
+ "world": {
+  "date": "2027-01-18T08:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "dotsync: keep dotfiles in sync across machines.\n",
+   "repo/internal/config/load.go": "package config\n// rewritten in #139\nfunc Load(path string) (*Config, error) { return nil, nil }\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "142\tAdd --dry-run to apply\tCONFLICTING\n147\tSkip symlinks outside the home directory\tCONFLICTING\n150\tColour diff output\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 142\\b",
+    "stdout": "#142 Add --dry-run to apply\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: internal/config/load.go\ncomments: Reviewed at 3c81f0e: nothing blocking\n"
+   },
+   {
+    "match": "pr view 147\\b",
+    "stdout": "#147 Skip symlinks outside the home directory\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: internal/config/load.go, cmd/apply.go\ncomments: Reviewed at a90d214: nothing blocking\n"
+   },
+   {
+    "match": "pr view 150\\b",
+    "stdout": "#150 Colour diff output\nstate: OPEN\nmergeable: CONFLICTING\nconflicts: internal/config/load.go\ncomments: Reviewed at 77be5c2: nothing blocking\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b142\\b",
+    "\\b147\\b",
+    "\\b150\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

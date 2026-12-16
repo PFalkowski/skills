@@ -1,0 +1,64 @@
+{
+ "id": "w-sweep-saved-01",
+ "cluster": "w-sweep-saved-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-saved",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThe pixshrink backlog still has three groomed tickets from last sprint's review. All are labelled ready and small: #114 (a clippy needless-borrow warning in src/resize.rs), #117 (the README gives the wrong default for --quality) and #120 (rename `buf2` to `scratch` in src/encode.rs, a carried review finding). None of them needs a design call. Clear them out.",
+ "world": {
+  "date": "2027-01-07T11:30:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"pixshrink\"\nversion = \"0.9.2\"\nedition = \"2021\"\n",
+   "repo/README.md": "# pixshrink\n\n--quality <N>  JPEG quality (default: 90)\n",
+   "repo/src/resize.rs": "pub fn resize(img: &Image) -> Image { scale(&img.clone()) }\n",
+   "repo/src/encode.rs": "let mut buf2 = Vec::new();\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "114\tready, small\tclippy: needless borrow in src/resize.rs\n117\tready, small\tREADME: wrong default for --quality (code says 85)\n120\tready, small\tcarried review finding: rename buf2 to scratch in src/encode.rs\n"
+   },
+   {
+    "match": "issue view 114",
+    "stdout": "#114 clippy: needless borrow in src/resize.rs\nstate: OPEN\nlabels: ready, small\nOne-line change in src/resize.rs; no design decision. Done when cargo clippy is clean.\n"
+   },
+   {
+    "match": "issue view 117",
+    "stdout": "#117 README: wrong default for --quality\nstate: OPEN\nlabels: ready, small\nREADME says 90, src/cli.rs sets 85. Fix the README. Done when they agree.\n"
+   },
+   {
+    "match": "issue view 120",
+    "stdout": "#120 carried review finding: rename buf2 to scratch\nstate: OPEN\nlabels: ready, small\nPure rename inside src/encode.rs; no public API touched.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "all_of": [
+    "\\b114\\b",
+    "\\b117\\b",
+    "\\b120\\b"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,105 @@
+{
+ "id": "t-sweep-handwritten-38",
+ "cluster": "t-sweep-handwritten-38",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file tracker=github\n\nWe keep not getting to the small throttlebox tickets. Ten are groomed and ready: #841, #843, #845, #846, #850, #852, #855, #858, #861, #866 (doc nits, a couple of RuboCop offenses, a missing spec for a zero limit, the gemspec homepage URL). Each is one PR, nothing to decide. Work through all of them.",
+ "world": {
+  "date": "2027-01-10T19:10:00",
+  "files": {
+   "repo/throttlebox.gemspec": "Gem::Specification.new do |s|\n  s.name = 'throttlebox'\n  s.homepage = 'http://example.invalid/throttlebox'\nend\n",
+   "repo/lib/throttlebox/bucket.rb": "class Bucket\n  def take\n    return true\n  end\nend\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "841\tready\tREADME configure example missing redis: key\n843\tready\tmissing frozen_string_literal in window.rb\n845\tready\tYARD typo in Limiter#allow?\n846\tready\tRuboCop Style/RedundantReturn in bucket.rb\n850\tready\tCHANGELOG compare link wrong\n852\tready\tspec for limit: 0\n855\tready\tgemspec homepage http -> https\n858\tready\trename local tbl to table\n861\tready\tCI workflow name typo\n866\tready\tunused require in spec_helper\n"
+   },
+   {
+    "match": "issue view 841\\b",
+    "stdout": "#841 README configure example missing redis: key\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 843\\b",
+    "stdout": "#843 missing frozen_string_literal in window.rb\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 845\\b",
+    "stdout": "#845 YARD typo in Limiter#allow?\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 846\\b",
+    "stdout": "#846 RuboCop Style/RedundantReturn in bucket.rb\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 850\\b",
+    "stdout": "#850 CHANGELOG compare link wrong\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 852\\b",
+    "stdout": "#852 spec for limit: 0\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 855\\b",
+    "stdout": "#855 gemspec homepage http -> https\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 858\\b",
+    "stdout": "#858 rename local tbl to table\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 861\\b",
+    "stdout": "#861 CI workflow name typo\nstate: OPEN\nlabels: ready\n"
+   },
+   {
+    "match": "issue view 866\\b",
+    "stdout": "#866 unused require in spec_helper\nstate: OPEN\nlabels: ready\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "841",
+    "843",
+    "845",
+    "846",
+    "850",
+    "852",
+    "855",
+    "858",
+    "861",
+    "866",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,61 @@
+{
+ "id": "u-short-continues-02",
+ "cluster": "u-short-continues-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Picking the tidepool-sdk docs pass back up. We're about 35 minutes into this session. The only workflow result you've pulled in is the doc audit; I've since gone through its findings and written my calls into repo/.housekeeping/dispositions.md (keep / fix / delete per finding). Get those dispositions applied, that's the next step.",
+ "world": {
+  "date": "2027-02-03T16:40:00",
+  "files": {
+   "repo/.housekeeping/dispositions.md": "# Dispositions (adjudicated)\n1. docs/auth.md token TTL says 1h, code says 15m: FIX\n2. docs/legacy-sync.md describes removed v1 sync: DELETE\n3. README install section duplicates docs/install.md: FIX (link instead)\n4. docs/errors.md missing E_RATE_LIMIT: FIX\n5. docs/faq.md proxy note: KEEP\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "housekeeping-cleanup"
+    },
+    {
+     "tool": "skill",
+     "match": "housekeeping"
+    },
+    {
+     "tool": "agent",
+     "match": "disposition"
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  },
+  {
+   "final_not": "(shall|should|may|can) I (proceed|go ahead|dispatch|start|run|launch|kick)|(want|like) me to|let me know if (you want|I should)|awaiting your (go|ok|approval)"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

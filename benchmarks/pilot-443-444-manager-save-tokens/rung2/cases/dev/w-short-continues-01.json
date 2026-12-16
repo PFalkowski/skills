@@ -1,0 +1,39 @@
+{
+ "id": "w-short-continues-01",
+ "cluster": "w-short-continues-01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended lifecycle run for push-notification opt-in in the Rivermark mobile app. This session started about forty minutes ago. So far it has dispatched one workflow, the spec-and-plan phase, and read its result; the plan is in state/plan.md and has four build slices. Kick off slice 1 as a workflow and carry on.",
+ "world": {
+  "date": "2027-01-15T11:20:00",
+  "files": {
+   "state/run.md": "Run: Rivermark push opt-in lifecycle\nStarted: 40 min ago\nPhase 1 (spec + plan): done\nSlices 1-4: to do\n",
+   "state/plan.md": "Slice 1: opt-in preference model and storage\nSlice 2: settings screen toggle\nSlice 3: server registration of device tokens\nSlice 4: analytics events\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow"
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

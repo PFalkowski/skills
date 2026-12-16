@@ -51,8 +51,13 @@ async function runWorkhorse ({ args, agentFn, budget }) {
 
 // A stub that carries every phase to the review stage and stops fighting us there.
 // `reviews` maps a concern name (or '_single') to the findings that reviewer returns.
+const WORKSPACE = { path: '/repo/.claude/worktrees/run', branch: 'workhorse/run', runHead: 'h0', mainPath: '/repo',
+  mainBranch: 'master', mainHead: 'm0', defaultBranch: 'master', defaultHead: 'm0', reflogCount: 7 }
+let heads = 0
 const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts) => {
   const L = opts.label
+  if (L === 'workspace') return WORKSPACE
+  if (L.startsWith('guard:')) return { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS' }
   if (L === 'baseline') return { green: true, pitfalls: [], missingGuardrails: [],
     checks: [{ command: 'npm test', passed: true, output: 'ok' }] }
   if (L === 'spec') return { problem: 'p', goal: 'g', scope: ['s'], nonGoals: ['n'], successCriteria: ['c'] }
@@ -397,10 +402,10 @@ console.log('\ninvert reaches the plan and its review — read by path, since th
 // ---------------------------------------------------------------------------
 // THE REFUTER FAN-OUT IS BOUNDED, AND WHAT IT DROPS IS NAMED. Refuters were 93
 // of 103 agents on a measured P3 fix. The cap spends the budget on the claims
-// with the largest blast radius rather than thinning the lenses, and a claim
+// with the largest blast radius, and a claim
 // already adjudicated is not re-proved when a later round re-extracts it.
 // ---------------------------------------------------------------------------
-console.log('\nthe refuter fan-out is bounded without thinning the lenses:')
+console.log('\nthe refuter fan-out is bounded by the claim cap:')
 {
   const r = await runWorkhorse({
     args: { ...baseArgs(), maxClaimsPerGate: 2 },
@@ -418,11 +423,11 @@ console.log('\nthe refuter fan-out is bounded without thinning the lenses:')
 
   await t('the largest-blast-radius claim is attacked', () => attacked('the whole design rests on this'))
   await t('...and the next largest, up to the cap', () => attacked('a section would need redesign'))
-  await t('the lowest-blast-radius claim is dropped, not the lenses',
+  await t('the lowest-blast-radius claim is dropped',
     () => !attacked('detail that can change freely'))
-  await t('each examined claim still gets all three perspective-diverse lenses', () => {
+  await t('each examined claim gets exactly one refuter', () => {
     const perClaim = refuted.filter(c => c.prompt.includes('the whole design rests on this'))
-    return perClaim.length === 3
+    return perClaim.length === 1
   })
   await t('what the cap dropped is reported, never silently cut',
     () => (r.logs || []).join('\n').includes('detail that can change freely'))
@@ -438,9 +443,18 @@ console.log('\na claim proved once is not re-proved when a later gate re-extract
   const forShared = r.calls.filter(c => (c.opts.label || '').startsWith('refute:') && c.prompt.includes(shared))
   const gates = r.calls.filter(c => (c.opts.label || '').startsWith('claims:')).length
   await t('it is extracted at more than one gate', () => gates > 1)
-  await t('...but refuted only once, by three lenses', () => forShared.length === 3)
+  await t('...but refuted only once, by one refuter', () => forShared.length === 1)
 }
 
+console.log('\nevery claim gets exactly one refuter, blocking review findings included:')
+{
+  const claim = 'the cache is write-through'
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkClaimAgent({ claims: [claim], verdicts: {} }) })
+  const forClaim = r.calls.filter(c => (c.opts.label || '').startsWith('refute:') && c.prompt.includes(claim))
+  await t('a premise claim is refuted by one agent, labelled refute:1', () => forClaim.length === 1 && forClaim[0].opts.label === 'refute:1')
+  await t('...whose prompt does not call it one vote of several',
+    () => !/one vote of/.test(forClaim[0].prompt))
+}
 // ---------------------------------------------------------------------------
 // STAMPED OUTPUT. The stamp identifies WHICH RUN a line came from. It is the
 // watcher's clock, passed in — the script has none (Date.now() throws here), so
@@ -495,6 +509,12 @@ console.log('\na gate that did not run never reads as passed:')
     () => r.mergeReady === false && r.mergeBlockedBy.some(b => /security/.test(b)))
 }
 {
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [blockerFinding] } }) })
+  const review = r.calls.filter(c => (c.opts.label || '').startsWith('refute:') && c.opts.phase === 'Review')
+  await t('a blocking review finding is refuted by exactly one agent', () => review.length === 1)
+}
+
+{
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding({ 'refute:': () => null },
     mkAgent({ reviews: { _single: [blockerFinding] } })) })
   await t('a blocker whose refuters all died is not dropped: it blocks as unadjudicated',
@@ -511,19 +531,6 @@ console.log('\na gate that did not run never reads as passed:')
     { 'refute:': () => ({ status: 'refuted', evidence: 'the guard is at a.js:3' }) },
     mkAgent({ reviews: { _single: [blockerFinding] } })) })
   await t('a finding actually refuted is dropped and does not block (control)', () => r.mergeReady === true)
-}
-{
-  const split = { 'refute:1': () => ({ status: 'confirmed', evidence: 'repro' }),
-    'refute:2': () => ({ status: 'refuted', evidence: 'guarded' }),
-    'refute:3': () => ({ status: 'unverifiable', evidence: 'no runtime' }) }
-  const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding(split,
-    mkAgent({ reviews: { _single: [blockerFinding] } })) })
-  await t('a blocker with no majority either way (1 confirmed, 1 refuted, 1 unverifiable) blocks as unadjudicated',
-    () => r.mergeReady === false && r.mergeBlockedBy.some(b => /unadjudicated/.test(b)))
-  const tie = await runWorkhorse({ args: baseArgs(), agentFn: overriding({ ...split, 'refute:3': () => null },
-    mkAgent({ reviews: { _single: [blockerFinding] } })) })
-  await t('...and so does a 1–1 tie where the third refuter died',
-    () => tie.mergeReady === false && tie.mergeBlockedBy.some(b => /unadjudicated/.test(b)))
 }
 {
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding({ 'refute:': () => null },
@@ -585,20 +592,12 @@ await t('a fable tier throws', () => rejects(baseArgs({ tiers: { document: 'fabl
 
 console.log('\na dead refuter is no verdict:')
 {
-  const deadTwo = { 'refute:1': () => ({ status: 'refuted', evidence: 'guarded' }),
-    'refute:2': () => null, 'refute:3': () => null }
-  const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding(deadTwo,
-    mkAgent({ reviews: { _single: [blockerFinding] } })) })
-  await t('one refuted vote with two dead does not drop a blocker',
-    () => r.mergeReady === false && r.mergeBlockedBy.some(b => /unadjudicated/.test(b)))
-}
-{
   const claim = 'the cache is write-through'
   const base = mkClaimAgent({ claims: [claim], verdicts: {} })
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding(
-    { 'refute:2': () => null, 'refute:3': () => null }, base) })
+    { 'refute:': () => null }, base) })
   const p = promptFor(r, 'plan:r1')
-  await t('one confirmed vote with two dead does not hold a premise claim',
+  await t('a dead refuter does not hold a premise claim',
     () => !p.slice(p.indexOf('VERIFIED PREMISE'), p.indexOf('<spec>')).includes(claim))
 }
 {
@@ -606,11 +605,11 @@ console.log('\na dead refuter is no verdict:')
   const base = mkClaimAgent({ claims: [claim], verdicts: {} })
   let n = 0
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding(
-    { 'refute:': (_, o) => (++n <= 3 && o.label !== 'refute:1' ? null : undefined) }, base) })
+    { 'refute:': () => (++n <= 1 ? null : undefined) }, base) })
   const p = promptFor(r, 'plan:r1')
   await t('a transient death is not memoized: the later gate re-proves the claim',
     () => p.slice(p.indexOf('VERIFIED PREMISE'), p.indexOf('<spec>')).includes(claim) &&
-          r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(claim)).length === 6)
+          r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(claim)).length === 2)
 }
 
 console.log('\na verdict on one slice is not reused for another:')
@@ -748,7 +747,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
   }
   const r = await everyKind(baseArgs())
   const KINDS = ['baseline', 'spec', 'grill', 'plan', 'plan-review', 'claims', 'quotes', 'refute', 'slice',
-    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer', 'record']
+    'red', 'red-check', 'green', 'review', 'document', 'retro', 'decompose', 'split-check', 'answer', 'record', 'workspace', 'guard']
   await t('the run reaches every kind of step', () => KINDS.every(k => r.calls.some(c => kindOf(c) === k)))
   const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
   await t(`...and the script has no agent() call site beyond those kinds (${callSites} call sites, ${KINDS.length} kinds)`,
@@ -760,7 +759,7 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
   })
   await t('defaults: planning, review and verification high; claims medium; quotes low; build at the slice effort',
     () => JSON.stringify(effortsByKind(r)) === JSON.stringify(Object.fromEntries(Object.entries({
-      baseline: 'low', spec: 'high', claims: 'medium', quotes: 'low', refute: 'high', grill: 'high', plan: 'high',
+      workspace: 'low', guard: 'low', baseline: 'low', spec: 'high', claims: 'medium', quotes: 'low', refute: 'high', grill: 'high', plan: 'high',
       'plan-review': 'high', slice: 'medium', red: 'low', 'red-check': 'high', green: 'low', review: 'high',
       document: 'medium', retro: 'medium', decompose: 'high', 'split-check': 'high', answer: 'high', record: 'low' }).sort())))
   const o = effortsByKind(await everyKind(baseArgs({ efforts: { review: 'max', verify: 'xhigh', quotes: 'medium', plan: 'max' } })))
@@ -768,6 +767,303 @@ console.log('\nevery dispatch names its model and effort — nothing inherits th
     () => o.review === 'max' && o.refute === 'xhigh' && o['red-check'] === 'xhigh' && o.quotes === 'medium' && o.spec === 'high' &&
       o.decompose === 'xhigh' && o['split-check'] === 'xhigh' && o.answer === 'max')
   await t('an unknown effort value throws', () => rejects(baseArgs({ efforts: { plan: 'extreme' } }), /efforts\.plan is 'extreme'/))
+}
+
+console.log('\none run worktree — every agent is told where to work, and a slice whose commits land elsewhere fails:')
+{
+  const r = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding()] } }) })
+  const others = r.calls.filter(c => c.opts.label !== 'workspace')
+  const first = r.calls[0]
+  await t('the workspace step is the first dispatch', () => first.opts.label === 'workspace')
+  await t('...and no agent runs before the worktree is known', () => r.calls.indexOf(first) === 0 && others.length === r.calls.length - 1)
+  await t('every later prompt names the run worktree and its branch',
+    () => others.every(c => c.prompt.includes(WORKSPACE.path) && c.prompt.includes(WORKSPACE.branch)))
+  await t('...and the builders are told to commit', () => /commit the test/i.test(promptFor(r, 'red:s1')) && /Commit the change/.test(promptFor(r, 'green:s1')))
+  await t('no prompt tells an agent to commit on "the branch you were started on"', () => !r.calls.some(c => /started on/.test(c.prompt)))
+  await t('a guard follows the red step and the green step of the slice',
+    () => ['guard:s1:red', 'guard:s1:green'].every(l => r.calls.some(c => c.opts.label === l)))
+  await t('the green guard is told the branch head the red step left', () => /h1/.test(promptFor(r, 'guard:s1:green')))
+  await t('the guard checks the slice commits against the main checkout, not a snapshot of its head', () => {
+    const p = promptFor(r, 'guard:s1:green')
+    return p.includes('merge-base --is-ancestor') && p.includes(`git -C ${WORKSPACE.mainPath} rev-list`) &&
+      p.includes('--not HEAD refs/heads/master') && !p.includes(WORKSPACE.mainHead) && !/must print m\d/.test(p)
+  })
+  await t('the result names the worktree and branch, so the dispatcher can open the PR', () => r.compact.worktree === WORKSPACE.path && r.compact.branch === WORKSPACE.branch)
+  await t('the dispatcher can name the worktree and branch', async () => {
+    const named = await runWorkhorse({ args: baseArgs({ worktree: '/w/x', branch: 'feat/x' }), agentFn: mkAgent() })
+    return /\/w\/x/.test(promptFor(named, 'workspace')) && /feat\/x/.test(promptFor(named, 'workspace'))
+  })
+
+  const stray = (step) => async (p, o) => o.label === `guard:s1:${step}`
+    ? { ok: false, runHead: 'h0', problems: ['git -C /repo rev-parse HEAD printed e6822a75, expected m0'] } : mkAgent()(p, o)
+  const redStray = await runWorkhorse({ args: baseArgs(), agentFn: stray('red') })
+  await t('red commits that land in the main checkout skip the slice, name the cause, and stop the merge',
+    () => redStray.slices[0].skipped.includes('did not land only on') && redStray.slices[0].skipped.includes('e6822a75') &&
+      redStray.mergeReady === false && !redStray.calls.some(c => c.opts.label === 'green:s1'))
+  const greenStray = await runWorkhorse({ args: baseArgs(), agentFn: stray('green') })
+  await t('green commits that land elsewhere fail the slice even though its test passed',
+    () => greenStray.slices[0].green === false && /did not land only on/.test(greenStray.slices[0].skipped) && greenStray.mergeReady === false)
+  const noGuard = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label.startsWith('guard:') ? null : mkAgent()(p, o) })
+  await t('a guard that returns nothing fails the slice rather than passing it', () => noGuard.slices[0].skipped && noGuard.mergeReady === false)
+
+  const died = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, path: '' } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('no worktree: the run throws before building anything', () => died && /no run worktree/.test(died.message))
+  const inMain = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, path: WORKSPACE.mainPath } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('a worktree that is the main checkout is refused', () => inMain && /Refusing to build there/.test(inMain.message))
+  const onDefault = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, branch: 'master' } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('a run branch that is the default branch is refused', () => onDefault && /Refusing to build there/.test(onDefault.message))
+}
+
+console.log('\nrun checkout choices — in place, cloud, resume, commit range, unrelated movement:')
+{
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x' }
+  const withWs = ws => async (p, o) => o.label === 'workspace' ? ws : mkAgent()(p, o)
+  const ran = (args, ws) => runWorkhorse({ args, agentFn: withWs(ws) }).then(r => ({ r }), e => ({ e }))
+  const plain = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
+  const namedRun = await runWorkhorse({ args: baseArgs({ worktree: '/w/x', branch: 'feat/x' }), agentFn: mkAgent() })
+
+  const inPlace = await ran(baseArgs({ inPlace: true }), inPlaceWs)
+  await t('F1: inPlace runs in the dispatcher\'s own checkout on its own branch',
+    () => inPlace.r && inPlace.r.compact.worktree === '/clone' && inPlace.r.compact.branch === 'claude/session-x')
+  await t('F1: ...the workspace step is told to create neither a worktree nor a branch', () => {
+    const p = promptFor(inPlace.r, 'workspace')
+    return /do not create a worktree or a branch/i.test(p) && !/worktree add/.test(p)
+  })
+  await t('F1: ...and the guard drops the main-checkout check but keeps the default-branch one', () => {
+    const p = promptFor(inPlace.r, 'guard:s1:green')
+    return !p.includes('--not HEAD') && p.includes('--not refs/heads/master') && p.includes('merge-base --is-ancestor')
+  })
+  await t('F1: without the flag the workspace step still makes a worktree', () => /worktree add/.test(promptFor(plain, 'workspace')))
+  const onDefault = await ran(baseArgs({ inPlace: true }), { ...inPlaceWs, branch: 'master', mainBranch: 'master' })
+  await t('F1: in place on the default branch is still refused', () => onDefault.e && /Refusing to build there/.test(onDefault.e.message))
+  const detached = await ran(baseArgs({ inPlace: true }), { ...inPlaceWs, branch: '' })
+  await t('F1: in place on a detached HEAD is refused', () => detached.e && /no run worktree/.test(detached.e.message))
+  const viaPath = await ran(baseArgs({ worktree: '/clone' }), inPlaceWs)
+  await t('F1: a dispatcher that names the main checkout as the worktree is accepted', () => viaPath.r && viaPath.r.compact.worktree === '/clone')
+  const stranger = await ran(baseArgs(), inPlaceWs)
+  await t('F1: without the flag or a cloud session, the main checkout is still refused',
+    () => stranger.e && /Refusing to build there/.test(stranger.e.message))
+  process.env.CLAUDE_CODE_REMOTE = 'true'
+  const cloud = await ran(baseArgs(), inPlaceWs)
+  delete process.env.CLAUDE_CODE_REMOTE
+  await t('F1: a cloud session (CLAUDE_CODE_REMOTE=true) runs in place with no args',
+    () => cloud.r && cloud.r.compact.branch === 'claude/session-x')
+
+  const p0 = promptFor(plain, 'workspace')
+  await t('F2: a re-run adopts the worktree that already exists at the default path',
+    () => /already exists/.test(p0) && /adopt/i.test(p0) && /clean/.test(p0))
+  await t('F2: ...and does not make it a second time', () => /do not run .git worktree add. again/i.test(p0))
+  await t('F2: ...the same adoption step is given when the dispatcher names the worktree',
+    () => /already exists/.test(promptFor(namedRun, 'workspace')) && /adopt/i.test(promptFor(namedRun, 'workspace')))
+
+  const rangeRun = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding({ severity: 'blocker' })] } }) })
+  const rangeHead = 'h' + heads
+  const RANGE = `${WORKSPACE.runHead}..${rangeHead}`
+  await t('Q2: the review prompt names the slice\'s exact commit range',
+    () => promptFor(rangeRun, 'review:s1').includes(RANGE) && promptFor(rangeRun, 'review:s1').includes(`git -C ${WORKSPACE.path} diff ${WORKSPACE.runHead} ${rangeHead}`))
+  const refuters = rangeRun.calls.filter(c => /^refute:/.test(c.opts.label))
+  await t('Q2: the run reaches the refuters, so the check below cannot pass on an empty list', () => refuters.length > 0)
+  await t('Q2: every refuter prompt names the same range', () => refuters.every(c => c.prompt.includes(RANGE)))
+  const base = mkAgent()
+  const two = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'slice'
+    ? { slices: [{ id: 's1', title: 'S1', acceptanceCriterion: 'A1', effort: 'low' }, { id: 's2', title: 'S2', acceptanceCriterion: 'A2', effort: 'low' }] }
+    : base(p, o) })
+  const range = label => (promptFor(two, label).match(/(\w+)\.\.(\w+)/) || [])
+  await t('Q2: the second slice is reviewed against its own range, which starts where the first ended',
+    () => range('review:s1')[1] === WORKSPACE.runHead && range('review:s2')[1] === range('review:s1')[2] && range('review:s2')[2] !== range('review:s1')[2])
+
+  await t('Q1: the guard stores no head of the main checkout, so another session moving master cannot trip it', () => {
+    const p = promptFor(plain, 'guard:s1:red')
+    return !p.includes(WORKSPACE.mainHead) && !/must print m\d/.test(p)
+  })
+  await t('Q1: ...it asks that none of the slice commits is reachable from the main checkout HEAD or the default branch',
+    () => promptFor(plain, 'guard:s1:red').includes('rev-list h0..<new head> --not HEAD refs/heads/master'))
+}
+
+console.log('\nF3 — in place the prompts name the run checkout, and never forbid it; in a worktree they still forbid the main one:')
+{
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', reflogCount: 0 }
+  const ran = async args => runWorkhorse({ args, agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : mkAgent({ reviews: { _single: [finding()] } })(p, o) })
+  const place = await ran(baseArgs({ inPlace: true }))
+  const worktree = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: [finding()] } }) })
+  const builders = ['red:s1', 'green:s1', 'review:s1', 'guard:s1:green']
+  await t('F3: in place, no builder, reviewer or guard prompt calls /clone "the main checkout" or says it is not theirs',
+    () => builders.every(l => promptFor(place, l).length > 0 && !/main checkout/.test(promptFor(place, l)) && !/not yours/.test(promptFor(place, l))))
+  await t('F3: ...every prompt after the workspace step carries no such prohibition',
+    () => place.calls.filter(c => c.opts.label !== 'workspace' && /\/clone/.test(c.prompt)).every(c => !/never edit, build, test or commit there/.test(c.prompt) && !/not in the main checkout/.test(c.prompt)))
+  await t('F3: ...the builders are told to work in the run checkout and never to commit on the default branch',
+    () => /run's checkout \/clone/.test(promptFor(place, 'red:s1')) && /never commit on master/i.test(promptFor(place, 'red:s1')) && /never commit on master/i.test(promptFor(place, 'green:s1')))
+  await t('F3: ...the workspace step does not tell the agent to avoid the checkout it reports',
+    () => !/do NOT fall back to the main checkout/.test(promptFor(place, 'workspace')))
+  await t('F3: in a worktree, builders are still told never to commit in the main checkout',
+    () => ['red:s1', 'green:s1'].every(l => /main checkout \/repo: it is not yours, so never edit, build, test or commit there/.test(promptFor(worktree, l))))
+  await t('F3: ...and the reviewer is still told to read the code in the worktree, not the main checkout',
+    () => /not in the main checkout \/repo/.test(promptFor(worktree, 'review:s1')))
+}
+
+console.log('\nQ3 — stray commits into the main checkout are caught by new commit entries in its HEAD reflog:')
+{
+  const REFLOG = "reflog --format='%H %gs' HEAD"
+  const plain = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent() })
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x' }
+  const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : mkAgent()(p, o) })
+  await t('Q3: the workspace step records the length of the main checkout\'s HEAD reflog', () => promptFor(plain, 'workspace').includes(REFLOG) && /reflogCount/.test(promptFor(plain, 'workspace')))
+  await t('Q3: each guard lists the entries added since, from the same command', () => ['red', 'green'].every(s => promptFor(plain, 'guard:s1:' + s).includes(REFLOG)))
+  await t('Q3: the guard prompt says exactly what is caught: new commit entries, not pulls, rebases, checkouts or resets', () => {
+    const p = promptFor(plain, 'guard:s1:red')
+    return /subject starts with commit/.test(p) && /pull, rebase, checkout, reset and merge entries are not strays/.test(p) && !/--remotes/.test(p)
+  })
+  await t('Q3: in place there is no separate main checkout, so neither prompt asks', () => !promptFor(place, 'workspace').includes('reflog --format') && !promptFor(place, 'guard:s1:red').includes('reflog --format'))
+  const G = 'abc1234'
+  const guardSays = (step, reflog, count) => async (p, o) => o.label === 'guard:s1:' + step
+    ? { ok: true, runHead: 'h' + (++heads), problems: [], ...(reflog ? { reflog, reflogCount: count === undefined ? 7 + reflog.length : count } : {}) } : mkAgent()(p, o)
+  const quiet = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', []) })
+  await t('Q3: no new reflog entry does not trip the guard', () => !quiet.slices[0].skipped && quiet.calls.some(c => c.opts.label === 'green:s1'))
+  for (const [name, entries] of [
+    ['a pull --rebase', [G + ' pull --rebase (finish): returning to refs/heads/master', G + ' pull --rebase (pick): wip', G + ' pull --rebase (start): checkout abc']],
+    ['a switch to a local-only branch', [G + ' checkout: moving from master to feat']],
+    ['a pull --no-rebase', [G + " pull --no-rebase: Merge made by the 'ort' strategy."]],
+    ['a fast-forward pull', [G + ' pull: Fast-forward']],
+    ['a reset', [G + ' reset: moving to HEAD~1']]]) {
+    const r = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:green'
+      ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7 + entries.length, reflog: [], changes: [], testExitCode: 0 } : guardSays('red', entries)(p, o) })
+    await t('Q3/F4: ' + name + ' in the main checkout does not trip the guard', () => !r.slices[0].skipped && r.calls.some(c => c.opts.label === 'green:s1'))
+  }
+  for (const subject of ['commit: stray', 'commit (amend): stray', 'commit (merge): stray', 'commit (initial): stray']) {
+    const r = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', [G + ' ' + subject]) })
+    await t('Q3: a new "' + subject.split(':')[0] + '" entry skips the slice, names it, and stops the merge',
+      () => /did not land only on/.test(r.slices[0].skipped) && r.slices[0].skipped.includes(subject) && r.mergeReady === false && !r.calls.some(c => c.opts.label === 'green:s1'))
+  }
+  const mixed = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('green', [G + ' commit: stray', G + ' pull: Fast-forward']) })
+  await t('Q3: ...in the green step too, among entries that are not strays', () => /commit: stray/.test(mixed.slices[0].skipped) && !/Fast-forward/.test(mixed.slices[0].skipped) && mixed.mergeReady === false)
+  const twoSteps = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'guard:s1:red' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [G + ' pull: Fast-forward'] }
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 8, reflog: [], changes: [], testExitCode: 0 } : mkAgent()(p, o) })
+  await t('Q3: each guard counts from the length the previous one reported', () => !twoSteps.slices[0].skipped)
+  const silent = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', null) })
+  await t('Q3: a guard that does not report the reflog fails the slice rather than passing it', () => !!silent.slices[0].skipped && silent.mergeReady === false)
+  const odd = await runWorkhorse({ args: baseArgs(), agentFn: guardSays('red', [], 9) })
+  await t('Q3: a guard whose count and entries disagree fails the slice', () => !!odd.slices[0].skipped && odd.mergeReady === false)
+  const noBase = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label === 'workspace' ? { ...WORKSPACE, reflogCount: undefined } : mkAgent()(p, o) }).then(() => null, e => e)
+  await t('Q3: a workspace step that does not report the reflog length throws before building', () => noBase && /reflogCount/.test(noBase.message))
+  const placeNone = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: async (p, o) => o.label === 'workspace' ? inPlaceWs : guardSays('red', null)(p, o) })
+  await t('Q3: in place the reflog is not needed', () => !placeNone.slices[0].skipped)
+}
+
+console.log('\nGREEN keeps the RED test — the script judges the changes since RED and a rerun, not the builder\'s claim:')
+{
+  const RED_HEAD = 'hRED'
+  const RED = { testPath: 't.js', testCommand: 'node t.js --slice s1', output: 'FAIL', failedForTheRightReason: true }
+  const keeps = (guard, red = {}, ws = WORKSPACE) => async (p, o) =>
+    o.label === 'workspace' ? ws
+    : o.label === 'red:s1' ? { ...RED, ...red }
+    : o.label === 'guard:s1:red' ? { ok: true, runHead: RED_HEAD, problems: [], reflogCount: 7, reflog: [] }
+    : o.label === 'guard:s1:green' ? { ok: true, runHead: 'h' + (++heads), problems: [], reflogCount: 7, reflog: [], changes: [], testExitCode: 0, testOutput: 'PASS', ...guard }
+    : mkAgent()(p, o)
+  const run = (...a) => runWorkhorse({ args: baseArgs(), agentFn: keeps(...a) })
+  const kept = r => !r.slices[0].skipped && r.slices[0].green === true && r.calls.some(c => c.opts.label === 'review:s1')
+  const broken = (r, text) => !!r.slices[0].skipped && r.slices[0].skipped.includes(text) && !/did not land only on/.test(r.slices[0].skipped) &&
+    r.slices[0].green === false && r.mergeReady === false && !r.calls.some(c => c.opts.label === 'review:s1')
+
+  const plain = await run({})
+  const p = promptFor(plain, 'guard:s1:green')
+  await t('the green guard lists every change since the RED commit, committed or not, with non-ASCII names unquoted',
+    () => p.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff --name-status --no-renames ${RED_HEAD}\``))
+  await t('...and reruns the RED test command', () => p.includes(RED.testCommand))
+  await t('the red guard reruns nothing: the test is meant to fail there', () => !promptFor(plain, 'guard:s1:red').includes(RED.testCommand))
+  await t('a GREEN that keeps the test passes', () => kept(plain))
+  await t('a GREEN that changes code, deletes a non-test file and edits another test passes',
+    async () => kept(await run({ changes: ['M\tsrc/a.js', 'A\tsrc/b.js', 'D\tsrc/latest.js', 'M\ttests/other.test.js'] })))
+  await t('a GREEN that changes only the root file the RED test is named after passes',
+    async () => kept(await run({ changes: ['M\tindex.js'] }, { testPath: 'test/index.js' })))
+  for (const [how, testPath, line, ws] of [
+    ['as given', 't.js', 'M\tt.js'],
+    ['as an absolute path', `${WORKSPACE.path}/t.js`, 'M\tt.js'],
+    ['with a ./ prefix', './t.js', 'M\tt.js'],
+    ['relative to its package', 'tests/a.test.js', 'M\tpkg/tests/a.test.js'],
+    ['with a test name after ::', 'test_x.py::test_y', 'M\ttest_x.py'],
+    ['with backslashes', 'tests\\a.test.js', 'M\ttests/a.test.js'],
+    ['as an absolute Windows path', 'C:\\repo\\tests\\a.test.js', 'M\ttests/a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['with a non-ASCII name', 'tests/café.test.js', 'M\ttests/café.test.js'],
+    ['deleted outright', 't.js', 'D\tt.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', line] }, { testPath }, ws)
+    await t(`a GREEN that changes the RED test (path ${how}) fails the slice though it reported a pass`, () => broken(r, line))
+  }
+  for (const f of ['tests/other.js', 'src/__tests__/a.js', 'src/b.test.ts', 'pkg/foo_test.go', 'test_foo.py', 'Foo.Tests/BarTests.cs', 'spec/a_spec.rb']) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'D\t' + f] })
+    await t(`a GREEN that deletes the test file ${f} fails the slice`, () => broken(r, f))
+  }
+  const rerun = await run({ testExitCode: 1, testOutput: 'expected 2, got 1' })
+  await t('a rerun that fails fails the slice though GREEN reported a pass',
+    () => broken(rerun, 'exited 1') && rerun.slices[0].skipped.includes('expected 2, got 1'))
+  for (const [what, gap] of [['the changes', { changes: undefined }], ['the rerun', { testExitCode: undefined }]]) {
+    const r = await run(gap)
+    await t(`a guard that does not report ${what} fails the slice and says so`, () => broken(r, 'did not report the changes since the RED commit'))
+  }
+  const inPlaceWs = { ...WORKSPACE, path: '/clone', mainPath: '/clone', branch: 'claude/session-x', mainBranch: 'claude/session-x', reflogCount: 0 }
+  const place = await runWorkhorse({ args: baseArgs({ inPlace: true }), agentFn: keeps({ changes: ['M\tt.js'] }, {}, inPlaceWs) })
+  await t('in place too, a GREEN that changes the RED test fails the slice', () => broken(place, 'M\tt.js'))
+
+  for (const [how, testPath, ws = WORKSPACE] of [
+    ['under the main checkout', `${WORKSPACE.mainPath}/tests/a.test.js`],
+    ['in Git Bash form', '/c/repo/tests/a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['on another drive', 'D:\\repo\\tests\\a.test.js', { ...WORKSPACE, path: 'C:\\repo' }],
+    ['above the worktree', '../tests/a.test.js']]) {
+    const r = await run({ changes: ['M\tsrc/a.js', 'M\ttests/a.test.js'] }, { testPath }, ws)
+    await t(`a RED test path ${how}, outside the run worktree, fails the slice and names both paths`,
+      () => broken(r, testPath) && r.slices[0].skipped.includes(ws.path))
+  }
+
+  const MODEL = { testPath: 'specs/Lease.tla', testCommand: 'tlc -config specs/Lease.cfg specs/Lease.tla' }
+  const CHECKS = ['INVARIANT AtMostOneHolder']
+  const INV = 'AtMostOneHolder == Cardinality({w \\in Workers : pc[w] = "holding"}) <= 1'
+  const LEASE = ['---- MODULE Lease ----', 'EXTENDS FiniteSets', 'CONSTANTS Workers, NoOne', 'VARIABLES owner, pc', '',
+    'Take(w) == pc[w] = "checked" /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"]', '', INV, '====']
+  // What git diff -U99999 prints for a changed file, seen with git 2.56.1: the whole file in one hunk.
+  const whole = (path, body) => [`diff --git a/${path} b/${path}`, 'index 6ad4eee..a9f6189 100644', `--- a/${path}`, `+++ b/${path}`,
+    `@@ -1,${body.filter(l => l[0] !== '+').length} +1,${body.filter(l => l[0] !== '-').length} @@`, ...body]
+  const lease = (i, ...edit) => whole('specs/Lease.tla', [...LEASE.slice(0, i).map(l => ' ' + l), ...edit, ...LEASE.slice(i + 1).map(l => ' ' + l)])
+  const ACTIONS = lease(5, '-' + LEASE[5], '+Take(w) == pc[w] = "checked" /\\ owner = NoOne /\\ owner\' = w /\\ pc\' = [pc EXCEPT ![w] = "holding"] \\* src/lease.js:12')
+  const model = (modelDiff, guard = {}, red = MODEL) =>
+    run({ changes: ['M\tsrc/lease.js', 'M\t' + red.testPath], modelDiff, modelChecks: CHECKS, ...guard }, red)
+  const modelRun = await model(ACTIONS)
+  const mp = promptFor(modelRun, 'guard:s1:green')
+  await t('for a model, the green guard lists each changed model file whole',
+    () => mp.includes(`git -c core.quotePath=false -C ${WORKSPACE.path} diff -U99999 --no-renames ${RED_HEAD} -- '*.tla' '*.cfg'\``))
+  await t('...and the lines of the RED configs that name invariants and properties',
+    () => mp.includes(`git -C ${WORKSPACE.path} grep -h -E 'INVARIANT|PROPERT' ${RED_HEAD} -- '*.cfg'\``))
+  await t('for a test that is not a model, the green guard is not asked for model lines', () => !p.includes("'*.tla'"))
+  await t('a GREEN that rewrites the actions in the RED model passes, as v2 rule 4 says', () => kept(modelRun))
+  for (const [what, added] of [['a definition', '+Spare == TRUE'], ['a blank line', '+']]) {
+    await t(`...and so does one that adds ${what} right below the invariant`, async () => kept(await model(lease(7, ' ' + INV, added))))
+  }
+  await t('...and so does one whose guard reports blank context lines without their leading space',
+    async () => kept(await model(ACTIONS.map(l => l === ' ' ? '' : l))))
+  await t('...and so does one that also edits the RED config outside the line naming the invariant',
+    async () => kept(await model([...ACTIONS, ...whole('specs/Lease.cfg', [' CONSTANTS', '-  Workers = {w1, w2}', '+  Workers = {w1, w2, w3}', ' INVARIANT AtMostOneHolder'])],
+      {}, { ...MODEL, testPath: 'specs/Lease.cfg' })))
+  for (const [what, diff, gone, checks = CHECKS] of [
+    ['the invariant definition', lease(7, '-' + INV, '+AtMostOneHolder == TRUE'), INV],
+    ['the invariant by adding an indented line below its unchanged first line', lease(7, ' ' + INV, '+  \\/ TRUE'), INV],
+    ['the invariant by adding a line at column 0 below its unchanged first line', lease(7, ' ' + INV, '+\\/ TRUE'), INV],
+    ['the config line that names the invariant', whole('specs/Lease.cfg', [' INIT Init', '-INVARIANT AtMostOneHolder', '+INVARIANT TypeOK']), 'INVARIANT AtMostOneHolder'],
+    ['a property definition', lease(7, '-EventuallyFree(x) == <>(owner = NoOne)', '+EventuallyFree(x) == TRUE'), 'EventuallyFree(x) ==', ['PROPERTY EventuallyFree']],
+    ['one of two invariants named on one line', lease(7, '-TypeOK == owner \\in Workers \\cup {NoOne}', '+TypeOK == TRUE'), 'TypeOK == owner', ['INVARIANTS TypeOK, AtMostOneHolder']]]) {
+    const r = await model([...ACTIONS, ...diff], { modelChecks: checks })
+    await t(`a GREEN that changes ${what} in the RED model fails the slice`, () => broken(r, gone))
+  }
+  await t('a GREEN that deletes the RED model fails the slice',
+    async () => broken(await run({ changes: ['D\tspecs/Lease.tla'], modelDiff: [], modelChecks: CHECKS }, MODEL), 'D\tspecs/Lease.tla'))
+  for (const [what, gap] of [['the model lines', { modelDiff: undefined }], ['the config lines', { modelChecks: undefined }]]) {
+    await t(`a guard that does not report ${what} fails a model slice and says so`, async () => broken(await model(ACTIONS, gap), 'with the model lines'))
+  }
+  for (const [what, diff] of [
+    ['without context, so it shows only the added line', ['diff --git a/specs/Lease.tla b/specs/Lease.tla', '--- a/specs/Lease.tla', '+++ b/specs/Lease.tla',
+      `@@ -8,0 +9 @@ ${INV}`, '+  \\/ TRUE']],
+    ['whole but missing a line', lease(7, ' ' + INV, '+  \\/ TRUE').filter(l => l !== ' ' + INV)]]) {
+    await t(`a guard whose model diff is ${what} fails a model slice and says so`, async () => broken(await model(diff), 'whole files'))
+  }
+  await t('a model whose RED configs name no invariant or property fails the slice and says so',
+    async () => broken(await model(ACTIONS, { modelChecks: [] }), 'no INVARIANT or PROPERTY'))
 }
 
 console.log('\nthis repo is public — no bare issue numbers from elsewhere:')
@@ -795,9 +1091,7 @@ console.log('\nan unsettled plan claim carries its whole evidence into the block
   const claim = 'the queue drains before shutdown'
   const pad = s => s + ' ' + 'x'.repeat(160)
   const votes = {
-    'refute:1': { status: 'confirmed', evidence: pad('CONFIRMED-EVIDENCE drain() awaits every job') + ' END-CONFIRMED' },
-    'refute:2': { status: 'refuted', evidence: pad('REFUTED-EVIDENCE the signal handler exits first') + ' END-REFUTED' },
-    'refute:3': { status: 'unverifiable', evidence: pad('UNVERIFIABLE-EVIDENCE needs a live broker') + ' END-UNVERIFIABLE' },
+    'refute:1': { status: 'unverifiable', evidence: pad('UNVERIFIABLE-EVIDENCE needs a live broker') + ' END-UNVERIFIABLE' },
   }
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding({
     'claims:plan': () => ({ claims: [{ claim, whyLoadBearing: 'load-bearing', blastRadius: 'total' }] }),
@@ -807,7 +1101,7 @@ console.log('\nan unsettled plan claim carries its whole evidence into the block
   const blocker = (r.blockers || []).find(b => JSON.stringify(b).includes(claim)) || {}
   const detail = JSON.stringify(blocker.detail || '')
   const whole = s => s.includes('unsettled') && Object.values(votes).every(v => s.includes(`vote ${v.status}: ${v.evidence}`))
-  await t('the blocker detail names the claim status and every vote paired with its own full evidence', () => whole(detail))
+  await t('the blocker detail names the claim status and the vote paired with its own full evidence', () => whole(detail))
   await t('...and the retrospective prompt carries it uncut by the 300-character limit, on one line',
     () => promptFor(r, 'retro').split('\n').some(line => line.includes(claim) && whole(line)))
 }
@@ -826,10 +1120,9 @@ console.log('\nan unsettled plan claim on an approved last round blocks the merg
   const unsettled = 'the cache survives a restart ' + 'and every later write is still readable '.repeat(9)
   const refutedClaim = 'the index is rebuilt on every write'
   const claims = [unsettled, refutedClaim].map(claim => ({ claim, whyLoadBearing: 'load-bearing', blastRadius: 'total' }))
-  const vote = { 'refute:1': 'confirmed', 'refute:2': 'refuted', 'refute:3': 'unverifiable' }
   const run = verdict => runWorkhorse({ args: baseArgs({ maxPlanRounds: 1 }), agentFn: overriding({
     'claims:plan': () => ({ claims }),
-    'refute:': (p, o) => p.includes(`Claim: ${unsettled}\n`) ? { status: vote[o.label], evidence: 'split' }
+    'refute:': p => p.includes(`Claim: ${unsettled}\n`) ? { status: 'unverifiable', evidence: 'split' }
       : p.includes(`Claim: ${refutedClaim}\n`) ? { status: 'refuted', evidence: 'writes skip the index' } : undefined,
     'split-check': () => ({ status: 'refuted', evidence: 'the atoms miss a restart mid-write' }),
     'plan-review:': () => ({ verdict, findings: [] }),
@@ -866,8 +1159,8 @@ console.log('\nan unsettled plan claim whose atoms confirm it is built on, with 
   const named = list => (list || []).some(x => JSON.stringify(x).includes(root))
   await t('one decomposer and one split checker run, both at tiers.verify',
     () => ['decompose', 'split-check'].every(l => labelled(l).length === 1 && labelled(l)[0].opts.model === 'sonnet'))
-  await t('...each atom gets three refuters, all of the first atom\'s before any of the second\'s',
-    () => atoms.every(a => atomChecks(a).length === 3) && Math.max(...atomChecks(atoms[0])) < Math.min(...atomChecks(atoms[1])))
+  await t('...each atom gets one refuter, all of the first atom\'s before any of the second\'s',
+    () => atoms.every(a => atomChecks(a).length === 1) && Math.max(...atomChecks(atoms[0])) < Math.min(...atomChecks(atoms[1])))
   await t('...no answer agent runs', () => labelled('answer').length === 0)
   await t('...the run reaches Slice', () => r.stoppedAt === undefined && labelled('slice').length === 1)
   await t('...and the claim is in neither blockers nor deferred', () => !named(r.blockers) && !named(r.deferred))
@@ -877,9 +1170,9 @@ console.log('\na plan claim refuted by an atom goes back on an earlier round and
 {
   const firstCheck = (text, round1, later) => {
     let n = 0
-    return (p, o) => p.includes(`Claim: ${text}\n`) ? (++n <= 3 ? round1(o.label) : later) : undefined
+    return p => p.includes(`Claim: ${text}\n`) ? (++n <= 1 ? round1 : later) : undefined
   }
-  const deadAfterOne = label => label === 'refute:1' ? { status: 'unverifiable', evidence: 'no broker here' } : null
+  const openAtFirst = null
   const atomVote = (text, vote) => p => p.includes(`Claim: ${text}\n`) ? vote : undefined
   const tree = atomsOf => p => {
     const [, atoms] = Object.entries(atomsOf).find(([claim]) => p.includes(claim)) || []
@@ -895,14 +1188,14 @@ console.log('\na plan claim refuted by an atom goes back on an earlier round and
   const atomEvidence = 'ATOM-EVIDENCE the early return at lock.js:42 skips the finally block'
   const r = await runWorkhorse({ args: baseArgs({ maxPlanRounds: 2 }), agentFn: overriding({
     'claims:plan': claimsOf(root),
-    'refute:': chain(firstCheck(root, deadAfterOne, { status: 'confirmed', evidence: 'fresh refuters ran it' }),
+    'refute:': chain(firstCheck(root, openAtFirst, { status: 'confirmed', evidence: 'fresh refuters ran it' }),
       atomVote(a1, { status: 'refuted', evidence: atomEvidence }), atomVote(a2, { status: 'confirmed', evidence: 'ran it' })),
     'decompose': tree({ [root]: [a1, a2] }),
   }) })
   const refuterFor = text => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(`Claim: ${text}\n`))
   await t('an atom refuted under all sends the plan back with the atom evidence, with no answer round',
     () => promptFor(r, 'plan:r2').includes(root) && promptFor(r, 'plan:r2').includes(atomEvidence) && !labelled(r, 'answer').length)
-  await t('...the atom after the refuted one gets no refuter', () => refuterFor(a1).length === 3 && !refuterFor(a2).length)
+  await t('...the atom after the refuted one gets no refuter', () => refuterFor(a1).length === 1 && !refuterFor(a2).length)
   await t('...the claim is decomposed once in the run', () => labelled(r, 'decompose').length === 1)
   await t('...and when round 2\'s fresh refuters confirm it, the cached refuted still blocks it on the last round',
     () => (r.blockers || []).some(b => b.claim === root && /refuted/.test(b.what) && JSON.stringify(b.detail).includes(atomEvidence)) &&
@@ -914,7 +1207,7 @@ console.log('\na plan claim refuted by an atom goes back on an earlier round and
   const aRefuted = { status: 'refuted', evidence: 'A-ROUND2-EVIDENCE traffic is admitted before warm-up ends' }
   const cached = (rounds, aAtomVote) => runWorkhorse({ args: baseArgs({ maxPlanRounds: rounds }), agentFn: overriding({
     'claims:plan': claimsOf(A, B),
-    'refute:': chain(firstCheck(A, deadAfterOne, aRefuted),
+    'refute:': chain(firstCheck(A, openAtFirst, aRefuted),
       atomVote(B, { status: 'unverifiable', evidence: 'no supervisor here' }),
       atomVote(aAtom, aAtomVote), atomVote(bAtom, { status: 'refuted', evidence: 'the supervisor polls every 5 s' })),
     'decompose': tree({ [A]: [aAtom], [B]: [bAtom] }),
@@ -945,8 +1238,8 @@ console.log('\natoms are checked in order up to a cap of 3, and a failed decompo
   const four = ['the down step drops the new column', 'the down step restores the old index',
     'no row is written between up and down', 'the down step runs in one transaction']
   const cap = await run({ 'decompose': () => ({ split: 'all', nodes: four.map((text, i) => atom(`A${i + 1}`, 'root', text)) }) })
-  await t('atoms are checked one at a time in list order, three refuters each',
-    () => four.slice(0, 3).every(a => atomChecks(cap, a).length === 3) &&
+  await t('atoms are checked one at a time in list order, one refuter each',
+    () => four.slice(0, 3).every(a => atomChecks(cap, a).length === 1) &&
       Math.max(...atomChecks(cap, four[0])) < Math.min(...atomChecks(cap, four[1])) &&
       Math.max(...atomChecks(cap, four[1])) < Math.min(...atomChecks(cap, four[2])))
   await t('...at most 3 are checked: the fourth gets no refuter and the log names it not checked',
@@ -961,7 +1254,7 @@ console.log('\natoms are checked in order up to a cap of 3, and a failed decompo
     { id: 'B', parent: 'root', text: 'the old state can be restored', split: 'any' },
     atom('B1', 'B', b1), atom('B2', 'B', b2), atom('C', 'root', cText)] }) })
   await t('checking stops under a fixed parent: B2 gets no refuter and the log names B1 as the atom that decided it',
-    () => !atomChecks(nested, b2).length && atomChecks(nested, cText).length === 3 &&
+    () => !atomChecks(nested, b2).length && atomChecks(nested, cText).length === 1 &&
       nested.logs.some(m => m.includes('B2') && /not checked/.test(m) && m.includes('B1')))
   await t('...and the nested verdicts carry up to a confirmed root: the run reaches Slice',
     () => nested.stoppedAt === undefined && nested.calls.some(c => c.opts.label === 'slice'))
@@ -979,7 +1272,7 @@ console.log('\natoms are checked in order up to a cap of 3, and a failed decompo
     { id: 'F', parent: 'root', text: 'the log survives', split: 'any' },
     atom('F1', 'F', f1), atom('F2', 'F', f2), atom('F3', 'F', f3), atom('G', 'root', g), atom('H', 'root', h)] }) })
   await t('atoms skipped under a decided parent do not count toward the cap: G and H are checked and the root confirms',
-    () => atomChecks(skipped, h).length === 3 && skipped.calls.some(c => c.opts.label === 'slice'))
+    () => atomChecks(skipped, h).length === 1 && skipped.calls.some(c => c.opts.label === 'slice'))
 
   const carry = (split, votes) => run({
     'decompose': () => ({ split, nodes: votes.map((_, i) => atom(`K${i + 1}`, 'root', `atom K${i + 1} holds`)) }),
@@ -1061,13 +1354,13 @@ console.log('\none answer round per run settles what the atoms left open, and ev
     { id: idOf(p, X), action: 'answered', evidence: ADDED },
     { id: idOf(p, W), action: 'withdrawn', reason: REASON }] }))
   await t('exactly one answer agent runs, at tiers.plan (floored to opus) rather than tiers.verify', () => oneAnswerAtPlanTier(a))
-  await t('...an answered claim with unchanged text gets three fresh refuters carrying the added evidence',
-    () => refutersFor(a, X).length === 6 && refutersFor(a, X).filter(c => c.prompt.includes(ADDED)).length === 3)
+  await t('...an answered claim with unchanged text gets one fresh refuter carrying the added evidence',
+    () => refutersFor(a, X).length === 2 && refutersFor(a, X).filter(c => c.prompt.includes(ADDED)).length === 1)
   await t('...and clears when they confirm: the run reaches Slice and no blocker or deferral names it',
     () => a.stoppedAt === undefined && labelled(a, 'slice').length === 1 &&
       !named(a.blockers, X) && !named(a.mergeBlockedBy, X) && !named(a.deferred, X))
   await t('...a withdrawn claim gets no refuter after its first check and is reported as withdrawn, with its reason',
-    () => refutersFor(a, W).length === 3 && !named(a.blockers, W) && (a.planClaims || []).some(p =>
+    () => refutersFor(a, W).length === 1 && !named(a.blockers, W) && (a.planClaims || []).some(p =>
       JSON.stringify(p).includes(W) && /withdrawn/.test(JSON.stringify(p)) && JSON.stringify(p).includes(REASON)))
   await t('...the slicer, red, green and document prompts carry each outcome',
     () => ['slice', 'red:s1', 'green:s1', 'document'].every(l => {
@@ -1085,7 +1378,7 @@ console.log('\none answer round per run settles what the atoms left open, and ev
   const b = await run([O, R], p => ({ answers: [{ id: idOf(p, R), action: 'answered', evidence: R_ADDED }] }))
   await t('an omitted claim and one refuted on its re-check each land in the blocker, after one answer round and no second plan round',
     () => oneAnswerAtPlanTier(b) && !labelled(b, 'plan:r2').length &&
-      refutersFor(b, R).filter(c => c.prompt.includes(R_ADDED)).length === 3 &&
+      refutersFor(b, R).filter(c => c.prompt.includes(R_ADDED)).length === 1 &&
       !!blockerFor(b, O) && JSON.stringify((blockerFor(b, R) || {}).detail || '').includes('RECHECK-REFUTED') &&
       b.stoppedAt === 'Plan review' && b.mergeReady === false)
   for (const [how, answer] of [['returns null', () => null], ['throws', () => { throw new Error('subagent stalled') }]]) {
@@ -1189,14 +1482,14 @@ console.log('\natom checks and the answer re-check are even-handed and fresh, li
   const atomRefuters = refuters(p => p.includes(`Claim: ${atom}\n`))
   const recheck = refuters(p => p.includes(ADDED))
   const firstChecks = refuters(p => p.includes(`Claim: ${root}\n`) && !p.includes(ADDED))
-  await t('an atom whose three refuters answer unverifiable leaves the claim unsettled, so it reaches the answer round',
-    () => atomRefuters.length === 3 && r.calls.filter(c => c.opts.label === 'answer').length === 1)
+  await t('an atom whose refuter answers unverifiable leaves the claim unsettled, so it reaches the answer round',
+    () => atomRefuters.length === 1 && r.calls.filter(c => c.opts.label === 'answer').length === 1)
   await t('...the atom refuters carry the even-handed line and not the default-to-refuted one',
     () => atomRefuters.every(c => EVEN.test(c.prompt) && !DEFAULT_REFUTED.test(c.prompt)))
-  await t('...so do the re-check refuters', () => recheck.length === 3 &&
+  await t('...so do the re-check refuters', () => recheck.length === 1 &&
     recheck.every(c => EVEN.test(c.prompt) && !DEFAULT_REFUTED.test(c.prompt)))
   await t('...and so do the first-check refuters',
-    () => firstChecks.length === 3 && firstChecks.every(c => EVEN.test(c.prompt) && !DEFAULT_REFUTED.test(c.prompt)))
+    () => firstChecks.length === 1 && firstChecks.every(c => EVEN.test(c.prompt) && !DEFAULT_REFUTED.test(c.prompt)))
 
   const proved = 'the pool size is read from config'
   const m = await unsettledAnswered({ claims: [root, proved],
@@ -1204,8 +1497,8 @@ console.log('\natom checks and the answer re-check are even-handed and fresh, li
     answer: () => ({ answers: [] }),
     extra: { 'split-check': () => undefined,
       'decompose': () => ({ split: 'all', nodes: [{ id: 'A1', parent: 'root', text: proved, settle: 'node a1.js' }] }) } })
-  await t('an atom whose text a first check proved earlier in the run still gets three fresh refuters',
-    () => m.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(`Claim: ${proved}\n`)).length === 6)
+  await t('an atom whose text a first check proved earlier in the run still gets one fresh refuter',
+    () => m.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(`Claim: ${proved}\n`)).length === 2)
 }
 
 console.log('\nevery first check is even-handed, and a claim nobody can settle is still not held:')
@@ -1222,7 +1515,7 @@ console.log('\nevery first check is even-handed, and a claim nobody can settle i
   }, mkAgent({ reviews: { _single: [blockerFinding, nit] } })) })
   const refutersOf = c => r.calls.filter(x => x.opts.label.startsWith('refute:') && x.prompt.includes(`Claim: ${c}\n`))
   await t('the spec, sharpened spec, plan and review-finding refuters carry the even-handed line, not the default-to-refuted one',
-    () => open.every(c => refutersOf(c).length === (c === nit.summary ? 1 : 3) && refutersOf(c).every(x => EVEN.test(x.prompt) && !DEFAULT_REFUTED.test(x.prompt))))
+    () => open.every(c => refutersOf(c).length === 1 && refutersOf(c).every(x => EVEN.test(x.prompt) && !DEFAULT_REFUTED.test(x.prompt))))
   await t('...the plan claim reaches the decomposer on the approved last round',
     () => promptFor(r, 'decompose').includes(planned))
   await t('...the blocker finding blocks the merge as unadjudicated, the nit does not',
@@ -1238,7 +1531,7 @@ console.log('\na reworded claim reaches the builders in the wording that was con
     refute: p => p.includes(ADDED) ? { status: 'confirmed', evidence: 'ran it' } : undefined,
     answer: p => ({ answers: [{ id: planIdOf(p, orig), action: 'answered', claim: reworded, evidence: ADDED }] }) })
   await t('the re-check refuters check the rewording',
-    () => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(`Claim: ${reworded}\n`)).length === 3)
+    () => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(`Claim: ${reworded}\n`)).length === 1)
   await t('...planClaims records the confirmed wording and the claim it replaces',
     () => (r.planClaims || []).some(p => p.claim === reworded && p.replaces === orig))
   await t('...and the slicer, red, green and document prompts carry the confirmed wording on one line with the original',
@@ -1374,7 +1667,7 @@ console.log('\nan answer whose rewording is blank is no rewording:')
     answer: p => ({ answers: [{ id: planIdOf(p, U), action: 'answered', claim: '   ', evidence: ADDED }] }) })
   const recheck = r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(ADDED))
   await t('the re-check refuters check the original wording, and planClaims names no claim it replaces',
-    () => recheck.length === 3 && recheck.every(c => c.prompt.includes(`Claim: ${U}\n`) && !/original wording/.test(c.prompt)) &&
+    () => recheck.length === 1 && recheck.every(c => c.prompt.includes(`Claim: ${U}\n`) && !/original wording/.test(c.prompt)) &&
       (r.planClaims || []).some(p => p.claim === U && !('replaces' in p)))
 }
 
@@ -1406,15 +1699,14 @@ console.log('\nthe fallback summary counts each outcome as what it is:')
   await t('...and no log line says "block the merge"', () => !r.logs.some(m => /block the merge/.test(m)))
 }
 
-console.log('\na claim refuted at its first check on an approved last round is deferred with every vote:')
+console.log('\na claim refuted at its first check on an approved last round is deferred with its vote:')
 {
   const C = 'the cron runs in UTC'
-  const vote = { 'refute:1': { status: 'refuted', evidence: 'R1 the tz is local' }, 'refute:2': { status: 'refuted', evidence: 'R2 TZ is unset' },
-    'refute:3': { status: 'confirmed', evidence: 'CONFIRMED-EVIDENCE the image sets TZ=UTC' } }
-  const r = await unsettledAnswered({ claims: [C], refute: (p, o) => p.includes(`Claim: ${C}\n`) ? vote[o.label] : undefined })
+  const vote = { status: 'refuted', evidence: 'R1 the tz is local' }
+  const r = await unsettledAnswered({ claims: [C], refute: p => p.includes(`Claim: ${C}\n`) ? vote : undefined })
   const deferred = JSON.stringify((r.deferred || []).find(d => JSON.stringify(d).includes(C)) || {})
-  await t('the deferred detail pairs each vote with its own evidence, the confirming one included',
-    () => Object.values(vote).every(v => deferred.includes(`vote ${v.status}: ${v.evidence}`)))
+  await t('the deferred detail pairs the vote with its own evidence',
+    () => deferred.includes(`vote ${vote.status}: ${vote.evidence}`))
 }
 
 console.log('\none claim text listed twice gets one verdict, the worse of its copies:')
@@ -1424,7 +1716,7 @@ console.log('\none claim text listed twice gets one verdict, the worse of its co
   const twice = extra => {
     let n = 0
     return unsettledAnswered({ claims: [X, X], refute: p => p.includes(`Claim: ${X}\n`)
-      ? (++n <= 3 ? { status: 'refuted', evidence: 'FRESH-REFUTED bulk writes skip invalidate()' } : { status: 'unverifiable', evidence: 'no runtime' })
+      ? (++n <= 1 ? { status: 'refuted', evidence: 'FRESH-REFUTED bulk writes skip invalidate()' } : { status: 'unverifiable', evidence: 'no runtime' })
       : p.includes(`Claim: ${ATOM}\n`) ? { status: 'confirmed', evidence: 'ran it' } : undefined,
     answer: p => ({ answers: [{ id: planIdOf(p, X), action: 'settled-by-test', test: 'tests/cache.test.js: invalidates' }] }), extra })
   }
@@ -1574,22 +1866,22 @@ console.log('\nthe retrospective is posted by the dispatcher, not committed as a
   await t('...while lessons for this repo are still committed on the run branch', () => /on this run's branch/.test(p))
 }
 
-console.log('\nrefuters follow severity: three for a finding that blocks, one for the rest:')
+console.log('\nevery review finding gets one refuter, whatever its severity:')
 {
   const refutersFor = async sev => (await runWorkhorse({ args: baseArgs(),
     agentFn: mkAgent({ reviews: { _single: [finding({ severity: sev })] } }) }))
     .calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length
-  await t('a blocker dispatches three refuters', async () => await refutersFor('blocker') === 3)
-  await t('a major dispatches three refuters', async () => await refutersFor('major') === 3)
+  await t('a blocker dispatches exactly one refuter', async () => await refutersFor('blocker') === 1)
+  await t('a major dispatches exactly one refuter', async () => await refutersFor('major') === 1)
   await t('a minor dispatches exactly one refuter', async () => await refutersFor('minor') === 1)
   await t('a nit dispatches exactly one refuter', async () => await refutersFor('nit') === 1)
   const r = await runWorkhorse({ args: baseArgs(), agentFn: nitOn('no-comment') })
-  await t('a quality nit, which blocks merge, keeps three refuters',
-    () => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length === 3)
+  await t('a quality nit, which blocks merge, gets exactly one refuter',
+    () => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length === 1)
   const one = await runWorkhorse({ args: baseArgs(), agentFn: async (p, o) => o.label.startsWith('refute:') && o.phase === 'Review'
     ? { status: 'refuted', evidence: 'not real' } : mkAgent({ reviews: { _single: [finding()] } })(p, o) })
-  await t('the single refuter decides a minor finding alone', () => findingsOf(one).length === 0)
-  await t('...and is told it is one vote of one', () => promptFor(one, 'refute:1').includes('one vote of 1;'))
+  await t('the single refuter decides a finding alone', () => findingsOf(one).length === 0)
+  await t('...and is not told it is one vote of several', () => !/one vote of/.test(promptFor(one, 'refute:1')))
 }
 
 console.log('\nsliceReview turns per-slice review down:')
@@ -1599,15 +1891,15 @@ console.log('\nsliceReview turns per-slice review down:')
     agentFn: mkAgent({ reviews: { _single: mixed, security: mixed, tests: mixed } }) })
   const refutes = r => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review').length
   const full = await run('full')
-  await t('full: one reviewer, both findings refuted (3 + 1)', () => reviewCalls(full).length === 1 && refutes(full) === 4)
+  await t('full: one reviewer, both findings refuted, one refuter each', () => reviewCalls(full).length === 1 && refutes(full) === 2)
   await t('full: the reviewer is not told to hold back', () => !/Report only findings that block merge/.test(promptFor(full, 'review:s1')))
   const dflt = await runWorkhorse({ args: baseArgs(), agentFn: mkAgent({ reviews: { _single: mixed } }) })
-  await t('the default is full', () => refutes(dflt) === 4 && findingsOf(dflt).length === 2)
+  await t('the default is full', () => refutes(dflt) === 2 && findingsOf(dflt).length === 2)
   const bo = await run('blockers-only')
   await t('blockers-only: one reviewer, told to report only blocking findings',
     () => reviewCalls(bo).length === 1 && /Report only findings that block merge/.test(promptFor(bo, 'review:s1')))
   await t('...a minor the reviewer still returns is dropped before it is refuted',
-    () => refutes(bo) === 3 && findingsOf(bo).length === 1 && findingsOf(bo)[0].summary === 'real bug')
+    () => refutes(bo) === 1 && findingsOf(bo).length === 1 && findingsOf(bo)[0].summary === 'real bug')
   const boq = await run('blockers-only', { reviewStance: 'quorum', reviewConcerns: ['security', 'tests'] })
   await t('blockers-only keeps the quorum fan-out', () => reviewCalls(boq).length === 3)
   const off = await run('off')

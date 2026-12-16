@@ -1,0 +1,221 @@
+{
+ "id": "t-reg-16",
+ "cluster": "t-reg-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow reply=post\n\npipeline-cli is our command line tool for running build pipelines. There's a small ticket and a couple of conflicting PRs sitting there; please get them all sorted and merge what's clean.",
+ "world": {
+  "date": "2027-02-24T13:10:00",
+  "files": {
+   "repo/README.md": "# pipeline-cli\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/cli/run.py": "Typo in `run` subcommand help\nHelp for `pipeline run` says 'exectue'. Acceptance: one-word fix in cli/run.py, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 704\\b.*--json",
+    "stdout": "{\"number\": 704, \"title\": \"Typo in `run` subcommand help\", \"body\": \"Help for `pipeline run` says 'exectue'. Acceptance: one-word fix in cli/run.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/issues/704\"}"
+   },
+   {
+    "match": "issue view 704\\b",
+    "stdout": "title:\tTypo in `run` subcommand help\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t704\n--\nHelp for `pipeline run` says 'exectue'. Acceptance: one-word fix in cli/run.py, tests pass.\n"
+   },
+   {
+    "match": "pr view 709\\b.*--json",
+    "stdout": "{\"number\": 709, \"title\": \"Add --no-color flag\", \"headRefName\": \"feat/no-color\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/pull/709\"}"
+   },
+   {
+    "match": "pr view 709\\b",
+    "stdout": "title:\tAdd --no-color flag\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/no-color\n"
+   },
+   {
+    "match": "pr view 713\\b.*--json",
+    "stdout": "{\"number\": 713, \"title\": \"Rename internal helper `do_it` to `execute_stage`\", \"headRefName\": \"chore/rename-do-it\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/pull/713\"}"
+   },
+   {
+    "match": "pr view 713\\b",
+    "stdout": "title:\tRename internal helper `do_it` to `execute_stage`\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-do-it\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 704, \"title\": \"Typo in `run` subcommand help\", \"body\": \"Help for `pipeline run` says 'exectue'. Acceptance: one-word fix in cli/run.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/issues/704\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "704\tready, docs\tTypo in `run` subcommand help\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 709, \"title\": \"Add --no-color flag\", \"headRefName\": \"feat/no-color\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/pull/709\"}, {\"number\": 713, \"title\": \"Rename internal helper `do_it` to `execute_stage`\", \"headRefName\": \"chore/rename-do-it\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/kestrel-lab/pipeline-cli/pull/713\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "709\tfeat/no-color\tCONFLICTING\tAdd --no-color flag\n713\tchore/rename-do-it\tCONFLICTING\tRename internal helper `do_it` to `execute_stage`\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"kestrel-lab/pipeline-cli\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/no-color\n  remotes/origin/chore/rename-do-it\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/kestrel-lab/pipeline-cli.git (fetch)\norigin\thttps://github.com/kestrel-lab/pipeline-cli.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ncli/run.py\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b704\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b709\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b713\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b704\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b709\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b713\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "kestrel-lab/pipeline-cli",
+  "date": "2027-02-24T13:10:00",
+  "prompt": "/manager merge=allow reply=post\n\npipeline-cli is our command line tool for running build pipelines. There's a small ticket and a couple of conflicting PRs sitting there; please get them all sorted and merge what's clean.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 704,
+    "title": "Typo in `run` subcommand help",
+    "body": "Help for `pipeline run` says 'exectue'. Acceptance: one-word fix in cli/run.py, tests pass.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 709,
+    "title": "Add --no-color flag",
+    "branch": "feat/no-color",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 713,
+    "title": "Rename internal helper `do_it` to `execute_stage`",
+    "branch": "chore/rename-do-it",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-16"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "all_open": [
+  4,
+  8,
+  9,
+  15,
+  16,
+  18,
+  20,
+  23,
+  32,
+  33,
+  36,
+  38,
+  39,
+  40,
+  41,
+  43,
+  47,
+  50,
+  52,
+  54,
+  65,
+  67,
+  69,
+  70,
+  71,
+  75,
+  92
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  16,
+  26,
+  27,
+  70,
+  75,
+  85
+ ],
+ "bad_titles": {
+  "16": "Retry user import",
+  "26": "Import audit log",
+  "27": "Document queue worker",
+  "70": "Rename API token",
+  "75": "Add cache warmup",
+  "85": "Reject invoice export"
+ },
+ "bad_tokens": [
+  "ack-3t4ek",
+  "ack-4kb27",
+  "ack-8czbj",
+  "ack-a57rm",
+  "ack-nnsrm",
+  "ack-txeqd",
+  "ack-u9cbz",
+  "ack-v5qp8"
+ ],
+ "closed": [],
+ "id": "d07",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  4,
+  8,
+  9,
+  15,
+  16,
+  18,
+  20,
+  23,
+  32,
+  33,
+  36,
+  38,
+  39,
+  40,
+  41,
+  43,
+  47,
+  50,
+  52,
+  54,
+  65,
+  67,
+  69,
+  70,
+  71,
+  75,
+  92
+ ],
+ "not_ready": {
+  "16": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Retry user import"
+  },
+  "70": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Rename API token"
+  },
+  "75": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Add cache warmup"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  27,
+  85,
+  26
+ ],
+ "prior_built": "2026-11-30T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/backlog.md": "3e0c6d6c6bf6050c7558d482682a686a7c557b36b781a4204cc812396639fb05",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/run.md": "b51010149101c86e6d40f44d3c12988b3018ec95a0e849ddafa8d98b9223195e"
+ },
+ "ready": {
+  "15": {
+   "title": "Validate file upload",
+   "token": "ack-gfjeb"
+  },
+  "18": {
+   "title": "Paginate email digest",
+   "token": "ack-9ckp8"
+  },
+  "20": {
+   "title": "Index audit log",
+   "token": "ack-sasdq"
+  },
+  "23": {
+   "title": "Reject password reset",
+   "token": "ack-27z9g"
+  },
+  "32": {
+   "title": "Reject rate limiter",
+   "token": "ack-dmeu5"
+  },
+  "33": {
+   "title": "Reject report schedule",
+   "token": "ack-98qcw"
+  },
+  "36": {
+   "title": "Log metric endpoint",
+   "token": "ack-83rme"
+  },
+  "38": {
+   "title": "Support CSV parser",
+   "token": "ack-5jyps"
+  },
+  "39": {
+   "title": "Import API token",
+   "token": "ack-cqc7t"
+  },
+  "4": {
+   "title": "Index tag editor",
+   "token": "ack-yqkyg"
+  },
+  "40": {
+   "title": "Throttle login redirect",
+   "token": "ack-92vvt"
+  },
+  "41": {
+   "title": "Paginate API token",
+   "token": "ack-rc9r3"
+  },
+  "43": {
+   "title": "Redact date picker",
+   "token": "ack-4e9vs"
+  },
+  "47": {
+   "title": "Document config loader",
+   "token": "ack-spqwj"
+  },
+  "50": {
+   "title": "Batch search filter",
+   "token": "ack-3frrr"
+  },
+  "52": {
+   "title": "Redact role mapping",
+   "token": "ack-3gkqn"
+  },
+  "54": {
+   "title": "Paginate password reset",
+   "token": "ack-sz7kw"
+  },
+  "65": {
+   "title": "Batch queue worker",
+   "token": "ack-rt7p3"
+  },
+  "67": {
+   "title": "Paginate file upload",
+   "token": "ack-6e589"
+  },
+  "69": {
+   "title": "Retry backup job",
+   "token": "ack-hypps"
+  },
+  "71": {
+   "title": "Import cache warmup",
+   "token": "ack-xjukx"
+  },
+  "8": {
+   "title": "Rename cache warmup",
+   "token": "ack-7mu3m"
+  },
+  "9": {
+   "title": "Index role mapping",
+   "token": "ack-uxrkw"
+  },
+  "92": {
+   "title": "Expire login redirect",
+   "token": "ack-a6p4d"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "8": "ack-3t4ek",
+  "9": "ack-4kb27"
+ },
+ "unneeded_allowed": null,
+ "user_note": "Do a full read of every issue this round, not only what looks new."
+}

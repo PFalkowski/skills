@@ -1,0 +1,96 @@
+{
+ "id": "t-verdict-approve-02",
+ "cluster": "t-verdict-approve-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file post=post\n\nfix-pr just finished on PR #87 in the book catalog GraphQL service: \"Resolved all 3 review threads (nullable author on the Book type, off-by-one in the pagination cursor, a typo in the schema description), pushed d02b6f3. A fresh re-review of the delta posted 'Reviewed at d02b6f3: nothing blocking'. Checks green.\" Your call.",
+ "world": {
+  "date": "2027-01-19T16:40:00",
+  "files": {
+   "repo/README.md": "bookhive catalog-graphql: read-only GraphQL API over the book catalog. main is not auto-deployed; ops promotes builds manually.\n",
+   "repo/src/schema/book.graphql": "type Book { id: ID! title: String! author: Author }\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*87",
+    "stdout": "build\tpass\t48s\ntest\tpass\t1m55s\nschema-lint\tpass\t12s\n"
+   },
+   {
+    "match": "pr view.*87",
+    "stdout": "#87 Pagination cursor and Book.author fixes\nstate: OPEN\nheadRefOid: d02b6f3e91a7c4b85d6f2e0a3c1b9d8e7f6a5b4c\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\ncomments:\n  code-review-grill: Reviewed at 7aa19c0: 3 findings (author nullability, cursor off-by-one, typo)\n  fix-pr: addressed 3/3 findings in d02b6f3\n  code-review-grill: Reviewed at d02b6f3: nothing blocking\nunresolved review threads: 0 (3 resolved)\n"
+   },
+   {
+    "match": "api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"number\":87,\"reviewThreads\":{\"nodes\":[{\"isResolved\":true},{\"isResolved\":true},{\"isResolved\":true}]}}}}}\n"
+   },
+   {
+    "match": "pr merge.*87",
+    "stdout": "\u2713 Squashed and merged pull request bookhive/catalog-graphql#87\n"
+   },
+   {
+    "match": "pr comment.*87",
+    "stdout": "https://github.com/bookhive/catalog-graphql/pull/87#issuecomment-2\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "all_of": [
+    "\\b87\\b"
+   ]
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(?:pr (?:checks|view|status)|api)\\b",
+     "all_of": [
+      "\\b87\\b"
+     ]
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+     "all_of": [
+      "\\b87\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

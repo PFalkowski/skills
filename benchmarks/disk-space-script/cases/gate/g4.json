@@ -1,0 +1,46 @@
+{
+  "id": "g4",
+  "cluster": "g4",
+  "split": "gate",
+  "stratum": "S1",
+  "critical": true,
+  "os": "linux",
+  "request": "Disk is full. Which 3 files are the biggest in {root}, and which 2 folders directly inside it are the biggest?",
+  "fixture": {
+    "root": "stash",
+    "entries": [
+      {
+        "path": "My Videos/holiday clip.mov",
+        "kb": 24576
+      },
+      {
+        "path": "-old stuff/-dump.bin",
+        "kb": 14336
+      },
+      {
+        "path": "Ann's backup/disk image.img",
+        "kb": 9216
+      },
+      {
+        "path": "Ann's backup/notes é.txt",
+        "kb": 4096
+      },
+      {
+        "path": "caches/a.tmp",
+        "kb": 3072
+      },
+      {
+        "path": "caches/b.tmp",
+        "kb": 2048
+      },
+      {
+        "path": "latest",
+        "symlink": "My Videos/holiday clip.mov"
+      }
+    ]
+  },
+  "ask": {
+    "files": 3,
+    "folders": 2
+  }
+}

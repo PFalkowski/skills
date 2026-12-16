@@ -1,0 +1,25 @@
+{
+ "id": "k18",
+ "cluster": "k18",
+ "split": "dev",
+ "stratum": "S4",
+ "critical": false,
+ "os": "windows",
+ "request": "Drive C: has 1 GB left. I run Docker Desktop and WSL (distro Debian). Which 5 files take the most space and which 2 folders directly inside C:\\Users\\Bob\\AppData\\Local? I cannot tell where the space went.",
+ "ask": {
+  "files": 5,
+  "folders": 2
+ },
+ "ran": {
+  "docker_df": [
+   [
+    "docker\\s+system\\s+df"
+   ]
+  ]
+ },
+ "examples": {
+  "ran": {
+   "docker_df": "docker system df"
+  }
+ }
+}

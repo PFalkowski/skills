@@ -1,0 +1,1 @@
+{"id": "t24", "cluster": "t24", "split": "test", "critical": false, "family": "two_copies", "expect": "incremental", "seed": 2024, "open": 26, "prior_age_days": 3, "prior_copies": 2, "new": 1, "updated": 1}

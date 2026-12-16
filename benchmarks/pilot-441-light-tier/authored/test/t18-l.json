@@ -1,0 +1,5 @@
+{
+ "id": "t18-l",
+ "background": "The repository is a standalone WebExtension in plain JavaScript, built with web-ext and tested with Vitest, for Firefox and Chromium. The work is a prototype to show the company's stakeholders next month, to be kept and built on afterwards: it groups the browser's bookmarks by domain and by keywords in their titles, proposes folder names, previews the result before applying it, keeps an undo history, handles duplicate bookmarks, and offers a sidebar to browse groups. It all runs inside the browser and sends nothing anywhere; nothing is sold and no sign-in is involved. It reads and reorganises only the bookmarks of the browser it runs in. About 14 slices.",
+ "human_message": "So, the bookmark grouper. We're showing it to the leadership group in January, and if they like it, this exact code becomes the product. I'd rather it not be a demo we have to rewrite. Could you run it through sdlc-old-fashioned? My scratch notes are in NOTES.md, mostly about how folder names should read."
+}

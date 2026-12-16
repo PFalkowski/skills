@@ -1,0 +1,5 @@
+{
+ "id": "d02-l",
+ "background": "The repository `shopfront` is a small web app. The human wants a prototype of a reading-list sharing page, to show to stakeholders next week. It will be kept and built on afterwards. About 6 slices; no accounts, no stored user data beyond a list of links.",
+ "human_message": "Run the reading-list sharing prototype through sdlc-old-fashioned, and use the sdlc-workhorse workflow script for it. Goal: a page where one person can share a list of links with a team."
+}

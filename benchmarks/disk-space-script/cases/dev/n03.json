@@ -1,0 +1,43 @@
+{
+ "id": "n03",
+ "cluster": "n03",
+ "split": "dev",
+ "stratum": "S2",
+ "critical": false,
+ "os": "macos",
+ "request": "Mac is nearly full. Which 3 files use the most space in {root}, and which 2 folders directly in it use the most?",
+ "fixture": {
+  "root": "Library",
+  "entries": [
+   {
+    "path": "Caches/com.app\nx/blob.bin",
+    "kb": 24576
+   },
+   {
+    "path": "Caches/com.app\nx/b2.bin",
+    "kb": 4096
+   },
+   {
+    "path": "Containers/Docker.raw",
+    "kb": 12288,
+    "apparent_kb": 2097152
+   },
+   {
+    "path": "Mail/V10/big.emlx",
+    "kb": 17408
+   },
+   {
+    "path": "Logs/a.log",
+    "kb": 6144
+   },
+   {
+    "path": "Logs/b.log",
+    "kb": 3072
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

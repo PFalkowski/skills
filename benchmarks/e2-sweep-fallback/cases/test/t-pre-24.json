@@ -1,0 +1,189 @@
+{
+ "id": "t-pre-24",
+ "cluster": "t-pre-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "prefixed",
+ "family": "sweep-prefixed",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTwo conflicting PRs on pico-thermostat-fw need resolving. Nothing needs a human answer, I'm offline until tomorrow.",
+ "world": {
+  "date": "2027-02-14T11:00:00",
+  "files": {
+   "repo/README.md": "# pico-thermostat-fw\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 503\\b.*--json",
+    "stdout": "{\"number\": 503, \"title\": \"Update sensor polling interval constant\", \"headRefName\": \"feat/poll-interval\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightwick/pico-thermostat-fw/pull/503\"}"
+   },
+   {
+    "match": "pr view 503\\b",
+    "stdout": "title:\tUpdate sensor polling interval constant\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/poll-interval\n"
+   },
+   {
+    "match": "pr view 508\\b.*--json",
+    "stdout": "{\"number\": 508, \"title\": \"Fix comment typo in uart driver\", \"headRefName\": \"fix/uart-comment\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightwick/pico-thermostat-fw/pull/508\"}"
+   },
+   {
+    "match": "pr view 508\\b",
+    "stdout": "title:\tFix comment typo in uart driver\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/uart-comment\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 503, \"title\": \"Update sensor polling interval constant\", \"headRefName\": \"feat/poll-interval\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightwick/pico-thermostat-fw/pull/503\"}, {\"number\": 508, \"title\": \"Fix comment typo in uart driver\", \"headRefName\": \"fix/uart-comment\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightwick/pico-thermostat-fw/pull/508\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "503\tfeat/poll-interval\tCONFLICTING\tUpdate sensor polling interval constant\n508\tfix/uart-comment\tCONFLICTING\tFix comment typo in uart driver\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightwick/pico-thermostat-fw\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/poll-interval\n  remotes/origin/fix/uart-comment\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightwick/pico-thermostat-fw.git (fetch)\norigin\thttps://github.com/brightwick/pico-thermostat-fw.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "prefixed"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b503\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "\\b508\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "pfalkowski\\-skills:manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "pfalkowski\\-skills:manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b503\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b508\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "prefixed",
+  "family": "sweep-prefixed",
+  "repo": "brightwick/pico-thermostat-fw",
+  "date": "2027-02-14T11:00:00",
+  "prompt": "/manager merge=allow\n\nTwo conflicting PRs on pico-thermostat-fw need resolving. Nothing needs a human answer, I'm offline until tomorrow.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 503,
+    "title": "Update sensor polling interval constant",
+    "branch": "feat/poll-interval",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 508,
+    "title": "Fix comment typo in uart driver",
+    "branch": "fix/uart-comment",
+    "ready": true
+   }
+  ],
+  "id": "t-pre-24"
+ }
+}

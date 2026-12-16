@@ -1,0 +1,81 @@
+{
+ "id": "t-sweep-handwritten-24",
+ "cluster": "t-sweep-handwritten-24",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"orders CDC feed lag under 5 minutes\" merge=ask budget=$40\n\nBacklog check on orders-cdc-pipeline. Ready and small: #1093 (config/connect-orders.json still points at the old schema-registry hostname), #1098 (README says the topic is orders.v1, it's orders.v2), #1102 (carried review finding: the dead-letter topic name is hard-coded twice in src/sink/dlq.py). Also #1085 and #1089 are open PRs that now conflict with main after the offsets change. Batch all five.",
+ "world": {
+  "date": "2027-02-03T17:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/config/connect-orders.json": "{\"value.converter.schema.registry.url\": \"http://registry-old:8081\"}\n",
+   "repo/README.md": "Consumes orders.v1.\n",
+   "repo/src/sink/dlq.py": "DLQ = 'orders.dlq'\n# ...\nproducer.send('orders.dlq', msg)\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1093\tOPEN\tready, small\tconnector points at old schema-registry host\n1098\tOPEN\tready, small\tREADME names orders.v1\n1102\tOPEN\tready, small\tdead-letter topic hard-coded twice\n"
+   },
+   {
+    "match": "issue view 1093",
+    "stdout": "#1093 connector points at old schema-registry host\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1098",
+    "stdout": "#1098 README names orders.v1\nstate: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "issue view 1102",
+    "stdout": "#1102 dead-letter topic hard-coded twice\nstate: OPEN\nlabels: ready, small, review-followup\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "1085\tCommit offsets after sink ack\tCONFLICTING\n1089\tAdd lag metric to sink\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view (1085|1089)",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "1093",
+    "1098",
+    "1102",
+    "1085",
+    "1089",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

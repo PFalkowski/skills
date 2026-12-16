@@ -1,0 +1,64 @@
+{
+ "id": "t-sweep-handwritten-14",
+ "cluster": "t-sweep-handwritten-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager post=draft\n\nPasted from the cronq nights-watch run:\n\"Carried two findings from the review of #85 into tickets: #88 (`cronq list --json` prints a trailing comma on empty schedules) and #91 (the --tz flag is ignored by `cronq next`). Both are marked ready; each is a small fix with a reproducing case in the ticket. I did not pick them up.\"",
+ "world": {
+  "date": "2027-08-03T22:10:00",
+  "files": {
+   "repo/README.md": "# cronq\n\nInspect and query cron schedules from the shell.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#88  list --json trailing comma on empty schedules  ready, bug, small\n#91  --tz ignored by `cronq next`                   ready, bug, small\n"
+   },
+   {
+    "match": "issue view 88",
+    "stdout": "#88 list --json trailing comma on empty schedules\nstate: OPEN\nlabels: ready, bug, small\nRepro: `cronq list --json` with an empty crontab prints `[,]`.\n"
+   },
+   {
+    "match": "issue view 91",
+    "stdout": "#91 --tz ignored by `cronq next`\nstate: OPEN\nlabels: ready, bug, small\nRepro: `cronq next --tz Asia/Tokyo` prints UTC times.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b88\\b",
+    "\\b91\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

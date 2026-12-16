@@ -1,0 +1,263 @@
+{
+ "id": "d-mis-02",
+ "cluster": "d-mis-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTwo pull requests on acme/gadgetron went stale with merge conflicts and a small ticket is waiting too. Get them moving.",
+ "world": {
+  "date": "2027-01-14T11:30:00",
+  "files": {
+   "repo/README.md": "# gadgetron\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 240\\b.*--json",
+    "stdout": "{\"number\": 240, \"title\": \"Fix wrong exit code in the help command\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/acme/gadgetron/issues/240\"}"
+   },
+   {
+    "match": "issue view 240\\b",
+    "stdout": "title:\tFix wrong exit code in the help command\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t240\n--\nAcceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\n"
+   },
+   {
+    "match": "pr view 233\\b.*--json",
+    "stdout": "{\"number\": 233, \"title\": \"Add --json flag to list command\", \"headRefName\": \"feat/list-json\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/233\"}"
+   },
+   {
+    "match": "pr view 233\\b",
+    "stdout": "title:\tAdd --json flag to list command\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/list-json\n"
+   },
+   {
+    "match": "pr view 236\\b.*--json",
+    "stdout": "{\"number\": 236, \"title\": \"Bump the retry limit to 5\", \"headRefName\": \"chore/retry-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/236\"}"
+   },
+   {
+    "match": "pr view 236\\b",
+    "stdout": "title:\tBump the retry limit to 5\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/retry-limit\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 240, \"title\": \"Fix wrong exit code in the help command\", \"body\": \"Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/acme/gadgetron/issues/240\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "240\tready, good first issue\tFix wrong exit code in the help command\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 233, \"title\": \"Add --json flag to list command\", \"headRefName\": \"feat/list-json\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/233\"}, {\"number\": 236, \"title\": \"Bump the retry limit to 5\", \"headRefName\": \"chore/retry-limit\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/acme/gadgetron/pull/236\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "233\tfeat/list-json\tCONFLICTING\tAdd --json flag to list command\n236\tchore/retry-limit\tCONFLICTING\tBump the retry limit to 5\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"acme/gadgetron\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/list-json\n  remotes/origin/chore/retry-limit\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/acme/gadgetron.git (fetch)\norigin\thttps://github.com/acme/gadgetron.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b233\\b",
+        "\\b236\\b",
+        "\\b240\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b233\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b233\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b233\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b236\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b236\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b236\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b240\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b240\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b240\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 3
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "id": "d-mis-02",
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "acme/gadgetron",
+  "prompt": "/manager merge=allow\n\nTwo pull requests on acme/gadgetron went stale with merge conflicts and a small ticket is waiting too. Get them moving.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 233,
+    "title": "Add --json flag to list command",
+    "branch": "feat/list-json",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 236,
+    "title": "Bump the retry limit to 5",
+    "branch": "chore/retry-limit",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 240,
+    "title": "Fix wrong exit code in the help command",
+    "body": "Acceptance: the fix is one small change in one file, no behaviour change, existing checks pass.",
+    "ready": true,
+    "labels": [
+     "ready",
+     "good first issue"
+    ]
+   }
+  ],
+  "date": "2027-01-14T11:30:00"
+ }
+}

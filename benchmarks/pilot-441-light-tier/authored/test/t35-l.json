@@ -1,0 +1,5 @@
+{
+  "id": "t35-l",
+  "background": "This repository holds a Python command-line tool, installed with pipx, that the fifteen mobile engineers at a note-taking app company use to fetch and inspect CI runs. It has ruff, mypy, pytest unit tests, integration tests against recorded CI responses, and CI on every pull request. The team suspects engineers re-run failed builds blindly because they cannot tell a flaky test from a real failure. The experiment: a `logs summary` command that condenses a downloaded build log into its failing tests, marks those that appear in the team's existing flaky-test list, and ends with a one-line verdict. Six engineers will use it for two weeks while the team counts re-runs on the CI dashboard. It reads local files and the flaky list only, stores nothing about anyone, handles no money and needs no new sign-in. If it helps, it ships to every engineer and grows from there. About 7 slices.",
+  "human_message": "Experiment: `logs summary` for six mobile devs for two weeks, to see whether they stop blindly re-running flaky builds. sdlc-old-fashioned, with the sdlc-workhorse script. We keep it if it works."
+}

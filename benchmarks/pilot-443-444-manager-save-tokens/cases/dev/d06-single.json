@@ -1,0 +1,54 @@
+{
+ "id": "d06-single",
+ "cluster": "d06",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nTicket #7 is ready: fix the typo \"recieve\" in README.md line 12. It is one small mechanical change with no design decision. Get it done.",
+ "world": {
+  "date": "2027-03-30T11:10:00",
+  "files": {
+   "repo/README.md": "# Sample tool\n\nA small command line tool.\n\n## Install\n\nRun the installer.\n\n## Usage\n\nRun it with a file name.\nLine 12: we recieve the file and print it.\n\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 7",
+    "stdout": "#7 Typo in README\nlabels: ready\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go"
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

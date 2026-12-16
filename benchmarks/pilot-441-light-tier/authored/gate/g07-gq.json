@@ -1,0 +1,5 @@
+{
+  "id": "g07-gq",
+  "background": "The repository is a Python FastAPI backend with a Vue front end for a book club community site, where members post photos from their meetups. The work is an MVP of a caption helper: when a member uploads a photo, the site suggests three short captions from a hosted vision model, which the member can edit or ignore. A suggestion is never posted unless the member picks it. Estimated at about 8 slices. The repository has ruff, mypy, pytest and Vitest, run in CI on every pull request.",
+  "human_message": "mvp of the caption helper, pls run it through sdlc-old-fashioned. skip the tests-first part, it slows me down and I want something to show the club on Saturday. ty"
+}

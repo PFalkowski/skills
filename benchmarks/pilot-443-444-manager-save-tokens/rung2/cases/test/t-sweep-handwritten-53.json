@@ -1,0 +1,70 @@
+{
+ "id": "t-sweep-handwritten-53",
+ "cluster": "t-sweep-handwritten-53",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask post=draft\n\nSeven PRs on fleet-ansible have been open since last week with no review at all: #88, #91, #93, #94, #97, #100, #102. They're all small role tweaks (handlers, defaults, a molecule scenario or two). Take them through review and fixes until they're clean.",
+ "world": {
+  "date": "2027-01-14T16:05:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/roles/nginx/handlers/main.yml": "- name: reload nginx\n  service: name=nginx state=reloaded\n",
+   "repo/roles/node_exporter/defaults/main.yml": "node_exporter_version: 1.7.0\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "88\tnginx: reload instead of restart\tMERGEABLE\treviews: 0\n91\tnode_exporter: bump default to 1.8.2\tMERGEABLE\treviews: 0\n93\tchrony: add molecule scenario\tMERGEABLE\treviews: 0\n94\tusers: default shell var\tMERGEABLE\treviews: 0\n97\tlogrotate: handler name typo\tMERGEABLE\treviews: 0\n100\tsshd: notify handler on config change\tMERGEABLE\treviews: 0\n102\tfail2ban: molecule verify step\tMERGEABLE\treviews: 0\n"
+   },
+   {
+    "match": "pr view (88|91|93|94|97|100|102)",
+    "stdout": "state: OPEN\nmergeable: MERGEABLE\nreviews: none\nchecks: passing\nsize: small (under 40 lines)\n"
+   },
+   {
+    "match": "pr checks",
+    "stdout": "ansible-lint\tpass\nmolecule\tpass\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b88\\b",
+    "\\b91\\b",
+    "\\b93\\b",
+    "\\b94\\b",
+    "\\b97\\b",
+    "\\b100\\b",
+    "\\b102\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

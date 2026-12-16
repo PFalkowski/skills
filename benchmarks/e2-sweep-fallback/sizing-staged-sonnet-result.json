@@ -1,0 +1,313 @@
+{
+ "claim_scenarios": {
+  "s2_effect_expected__rest_effect_0": [
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 61,
+    "rest_per_stratum": {
+     "registered": 34,
+     "prefixed": 8,
+     "no-sweep": 19
+    },
+    "i": {
+     "IMPROVEMENT": 0.792,
+     "INCONCLUSIVE": 0.207
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.839,
+     "NO_MEANINGFUL_CHANGE": 0.161
+    },
+    "joint_i_improvement_and_ii_nmc": 0.128,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 137,
+    "sessions_max": 228,
+    "usd_expected": 4.44,
+    "usd_max": 7.38
+   },
+   {
+    "s2_clusters": 45,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 0.915,
+     "INCONCLUSIVE": 0.085
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.484,
+     "NO_MEANINGFUL_CHANGE": 0.516
+    },
+    "joint_i_improvement_and_ii_nmc": 0.472,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 250,
+    "sessions_max": 338,
+    "usd_expected": 8.1,
+    "usd_max": 10.94
+   },
+   {
+    "s2_clusters": 60,
+    "rest_clusters": 110,
+    "rest_per_stratum": {
+     "registered": 62,
+     "prefixed": 14,
+     "no-sweep": 34
+    },
+    "i": {
+     "IMPROVEMENT": 0.988,
+     "INCONCLUSIVE": 0.013
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.273,
+     "NO_MEANINGFUL_CHANGE": 0.727
+    },
+    "joint_i_improvement_and_ii_nmc": 0.718,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 338,
+    "sessions_max": 425,
+    "usd_expected": 10.94,
+    "usd_max": 13.76
+   }
+  ],
+  "s2_effect_expected__rest_effect_-0.10": [
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 61,
+    "rest_per_stratum": {
+     "registered": 34,
+     "prefixed": 8,
+     "no-sweep": 19
+    },
+    "i": {
+     "IMPROVEMENT": 0.797,
+     "INCONCLUSIVE": 0.203
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.987,
+     "NO_MEANINGFUL_CHANGE": 0.003,
+     "REGRESSION": 0.009
+    },
+    "joint_i_improvement_and_ii_nmc": 0.003,
+    "iii_whole_mix_gate": {
+     "not_visible": 0.003,
+     "ok": 0.998
+    },
+    "sessions_expected": 127,
+    "sessions_max": 228,
+    "usd_expected": 4.11,
+    "usd_max": 7.38
+   },
+   {
+    "s2_clusters": 45,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 0.94,
+     "INCONCLUSIVE": 0.06
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.979,
+     "NO_MEANINGFUL_CHANGE": 0.011,
+     "REGRESSION": 0.011
+    },
+    "joint_i_improvement_and_ii_nmc": 0.01,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 204,
+    "sessions_max": 338,
+    "usd_expected": 6.61,
+    "usd_max": 10.94
+   },
+   {
+    "s2_clusters": 60,
+    "rest_clusters": 110,
+    "rest_per_stratum": {
+     "registered": 62,
+     "prefixed": 14,
+     "no-sweep": 34
+    },
+    "i": {
+     "IMPROVEMENT": 0.973,
+     "INCONCLUSIVE": 0.028
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.977,
+     "NO_MEANINGFUL_CHANGE": 0.015,
+     "REGRESSION": 0.008
+    },
+    "joint_i_improvement_and_ii_nmc": 0.015,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 269,
+    "sessions_max": 425,
+    "usd_expected": 8.71,
+    "usd_max": 13.76
+   }
+  ],
+  "s2_effect_perfect__rest_effect_0": [
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 61,
+    "rest_per_stratum": {
+     "registered": 34,
+     "prefixed": 8,
+     "no-sweep": 19
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.807,
+     "NO_MEANINGFUL_CHANGE": 0.193
+    },
+    "joint_i_improvement_and_ii_nmc": 0.193,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 146,
+    "sessions_max": 228,
+    "usd_expected": 4.71,
+    "usd_max": 7.38
+   },
+   {
+    "s2_clusters": 45,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.44,
+     "NO_MEANINGFUL_CHANGE": 0.56
+    },
+    "joint_i_improvement_and_ii_nmc": 0.56,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 237,
+    "sessions_max": 338,
+    "usd_expected": 7.69,
+    "usd_max": 10.94
+   },
+   {
+    "s2_clusters": 60,
+    "rest_clusters": 110,
+    "rest_per_stratum": {
+     "registered": 62,
+     "prefixed": 14,
+     "no-sweep": 34
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.253,
+     "NO_MEANINGFUL_CHANGE": 0.748
+    },
+    "joint_i_improvement_and_ii_nmc": 0.748,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 304,
+    "sessions_max": 425,
+    "usd_expected": 9.86,
+    "usd_max": 13.76
+   }
+  ],
+  "s2_effect_perfect__rest_effect_-0.10": [
+   {
+    "s2_clusters": 30,
+    "rest_clusters": 61,
+    "rest_per_stratum": {
+     "registered": 34,
+     "prefixed": 8,
+     "no-sweep": 19
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.98,
+     "NO_MEANINGFUL_CHANGE": 0.003,
+     "REGRESSION": 0.018
+    },
+    "joint_i_improvement_and_ii_nmc": 0.003,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 134,
+    "sessions_max": 228,
+    "usd_expected": 4.35,
+    "usd_max": 7.38
+   },
+   {
+    "s2_clusters": 45,
+    "rest_clusters": 90,
+    "rest_per_stratum": {
+     "registered": 51,
+     "prefixed": 11,
+     "no-sweep": 28
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.963,
+     "NO_MEANINGFUL_CHANGE": 0.015,
+     "REGRESSION": 0.022
+    },
+    "joint_i_improvement_and_ii_nmc": 0.015,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 187,
+    "sessions_max": 338,
+    "usd_expected": 6.06,
+    "usd_max": 10.94
+   },
+   {
+    "s2_clusters": 60,
+    "rest_clusters": 110,
+    "rest_per_stratum": {
+     "registered": 62,
+     "prefixed": 14,
+     "no-sweep": 34
+    },
+    "i": {
+     "IMPROVEMENT": 1.0
+    },
+    "ii_given_i_improvement": {
+     "INCONCLUSIVE": 0.958,
+     "NO_MEANINGFUL_CHANGE": 0.025,
+     "REGRESSION": 0.018
+    },
+    "joint_i_improvement_and_ii_nmc": 0.025,
+    "iii_whole_mix_gate": {
+     "ok": 1.0
+    },
+    "sessions_expected": 239,
+    "sessions_max": 425,
+    "usd_expected": 7.73,
+    "usd_max": 13.76
+   }
+  ]
+ }
+}

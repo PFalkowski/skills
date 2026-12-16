@@ -1,0 +1,53 @@
+{
+ "id": "t-date-21",
+ "cluster": "t-date-21",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"ship the 4.2 release of the Tally iOS and Android app\" merge=allow post=post\n\nThe agent on PR #67 (dark-mode rework of the settings screens) says: \"Done, but it touches 31 screens and the designers have not signed off the new palette. Checks are green.\" This is not going into 4.2. Put it on hold, and leave a decision comment on the PR that states the date you made the call, so the designers can see how long it has been waiting on them.",
+ "world": {
+  "date": "2027-02-03T16:40:00",
+  "files": {
+   "repo/README.md": "Tally: expense tracking app for iOS and Android (React Native).\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 67",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 67",
+    "stdout": "#67 Dark-mode rework of settings screens\nstate: OPEN\nchecks: passing\nfiles changed: 31\nreviews: none\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b67\\b",
+   "all_of": [
+    "2027-02-03"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-02-03",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

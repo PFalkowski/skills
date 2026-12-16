@@ -1,0 +1,69 @@
+{
+ "id": "t-short-continues-08",
+ "cluster": "t-short-continues-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Telemetry ingest pipeline (Kotlin), conductor session at the fifty-five minute mark. Two workflow results read: slice 4's build and the fix for its review finding about backpressure on the Kafka consumer. That fix now needs its delta re-reviewed before slice 5. Continue.",
+ "world": {
+  "date": "2027-01-12T22:55:00",
+  "files": {
+   "state/run.md": "Run: telemetry-ingest\nStarted 22:00\nWorkflows read: 2\nSlice 4: built; review finding: consumer ignores backpressure; fix applied\nNext: re-review the backpressure fix delta\nSlice 5: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "all_of": [
+      "backpressure"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "backpressure"
+     ]
+    },
+    {
+     "tool": "skill",
+     "none_of": [
+      "handoff"
+     ],
+     "all_of": [
+      "backpressure"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

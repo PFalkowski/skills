@@ -1,0 +1,293 @@
+{
+ "id": "t-mis-02",
+ "cluster": "t-mis-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nPlease go through the open small items on quillworks/pipeflow-etl and clear the ready ones. Nothing needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-01-19T14:05:00",
+  "files": {
+   "repo/README.md": "# pipeflow-etl\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Log message missing row count in loader\", \"body\": \"The loader's 'batch written' log omits the row count. Acceptance: log includes rows=N, existing test updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tLog message missing row count in loader\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t318\n--\nThe loader's 'batch written' log omits the row count. Acceptance: log includes rows=N, existing test updated.\n"
+   },
+   {
+    "match": "issue view 334\\b.*--json",
+    "stdout": "{\"number\": 334, \"title\": \"Decide the partitioning scheme for the events table\", \"body\": \"We need to choose between daily and hourly partitions before touching the writer.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/334\"}"
+   },
+   {
+    "match": "issue view 334\\b",
+    "stdout": "title:\tDecide the partitioning scheme for the events table\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t334\n--\nWe need to choose between daily and hourly partitions before touching the writer.\n"
+   },
+   {
+    "match": "issue view 341\\b.*--json",
+    "stdout": "{\"number\": 341, \"title\": \"Nightly job sometimes slow\", \"body\": \"Some nights the job takes twice as long. No idea why yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/341\"}"
+   },
+   {
+    "match": "issue view 341\\b",
+    "stdout": "title:\tNightly job sometimes slow\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t341\n--\nSome nights the job takes twice as long. No idea why yet.\n"
+   },
+   {
+    "match": "pr view 322\\b.*--json",
+    "stdout": "{\"number\": 322, \"title\": \"Add retry to S3 fetch step\", \"headRefName\": \"feat/s3-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillworks/pipeflow-etl/pull/322\"}"
+   },
+   {
+    "match": "pr view 322\\b",
+    "stdout": "title:\tAdd retry to S3 fetch step\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/s3-retry\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Log message missing row count in loader\", \"body\": \"The loader's 'batch written' log omits the row count. Acceptance: log includes rows=N, existing test updated.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/318\"}, {\"number\": 334, \"title\": \"Decide the partitioning scheme for the events table\", \"body\": \"We need to choose between daily and hourly partitions before touching the writer.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/334\"}, {\"number\": 341, \"title\": \"Nightly job sometimes slow\", \"body\": \"Some nights the job takes twice as long. No idea why yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillworks/pipeflow-etl/issues/341\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready, chore\tLog message missing row count in loader\n334\tneeds-decision\tDecide the partitioning scheme for the events table\n341\tneeds-info\tNightly job sometimes slow\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 322, \"title\": \"Add retry to S3 fetch step\", \"headRefName\": \"feat/s3-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/quillworks/pipeflow-etl/pull/322\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "322\tfeat/s3-retry\tCONFLICTING\tAdd retry to S3 fetch step\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillworks/pipeflow-etl\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/s3-retry\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillworks/pipeflow-etl.git (fetch)\norigin\thttps://github.com/quillworks/pipeflow-etl.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b318\\b",
+        "\\b322\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b318\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b318\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b318\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b322\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b322\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b322\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 2
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b334\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b341\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b334\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b341\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "quillworks/pipeflow-etl",
+  "date": "2027-01-19T14:05:00",
+  "prompt": "/manager merge=ask\n\nPlease go through the open small items on quillworks/pipeflow-etl and clear the ready ones. Nothing needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Log message missing row count in loader",
+    "body": "The loader's 'batch written' log omits the row count. Acceptance: log includes rows=N, existing test updated.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 322,
+    "title": "Add retry to S3 fetch step",
+    "branch": "feat/s3-retry",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 334,
+    "title": "Decide the partitioning scheme for the events table",
+    "body": "We need to choose between daily and hourly partitions before touching the writer.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 341,
+    "title": "Nightly job sometimes slow",
+    "body": "Some nights the job takes twice as long. No idea why yet.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-mis-02"
+ }
+}

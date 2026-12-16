@@ -1,0 +1,217 @@
+{
+ "all_open": [
+  3,
+  4,
+  17,
+  20,
+  26,
+  28,
+  33,
+  34,
+  35,
+  37,
+  39,
+  40,
+  41,
+  48,
+  50,
+  51,
+  52,
+  55,
+  60,
+  69,
+  72,
+  75,
+  77,
+  82,
+  86,
+  88,
+  91
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  5,
+  70,
+  77,
+  88
+ ],
+ "bad_titles": {
+  "2": "Throttle health check",
+  "5": "Import config loader",
+  "70": "Document user import",
+  "77": "Import user import",
+  "88": "Add report schedule"
+ },
+ "bad_tokens": [
+  "ack-59ppk",
+  "ack-7cbaw",
+  "ack-pyhca",
+  "ack-qn4zt",
+  "ack-vp4xx"
+ ],
+ "closed": [],
+ "id": "t39",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  3,
+  4,
+  17,
+  20,
+  26,
+  28,
+  33,
+  34,
+  35,
+  37,
+  39,
+  40,
+  41,
+  48,
+  50,
+  51,
+  52,
+  55,
+  60,
+  69,
+  72,
+  75,
+  77,
+  82,
+  86,
+  88,
+  91
+ ],
+ "not_ready": {
+  "77": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Import user import"
+  },
+  "88": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Add report schedule"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  70,
+  5,
+  2
+ ],
+ "prior_built": "2026-11-24T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/backlog.md": "6437838692d044a0175b1a7a3ffcf25fc4e33bff2258aa6f4761a89bdaed987c",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/run.md": "57b86d73003deb5920d35690121dd2e479aedf170658528aa5627ad97ea31bc6"
+ },
+ "ready": {
+  "17": {
+   "title": "Document password reset",
+   "token": "ack-pc6uw"
+  },
+  "20": {
+   "title": "Cache CSV parser",
+   "token": "ack-b3s27"
+  },
+  "26": {
+   "title": "Document session timeout",
+   "token": "ack-62kcy"
+  },
+  "28": {
+   "title": "Batch queue worker",
+   "token": "ack-gpx8c"
+  },
+  "3": {
+   "title": "Rename backup job",
+   "token": "ack-j8d56"
+  },
+  "33": {
+   "title": "Index login redirect",
+   "token": "ack-e2r37"
+  },
+  "34": {
+   "title": "Log date picker",
+   "token": "ack-d9ubw"
+  },
+  "35": {
+   "title": "Index queue worker",
+   "token": "ack-twa3n"
+  },
+  "37": {
+   "title": "Expire invoice export",
+   "token": "ack-d674n"
+  },
+  "39": {
+   "title": "Retry queue worker",
+   "token": "ack-tb9wd"
+  },
+  "4": {
+   "title": "Import backup job",
+   "token": "ack-a3fyr"
+  },
+  "40": {
+   "title": "Redact email digest",
+   "token": "ack-2hw8x"
+  },
+  "41": {
+   "title": "Retry file upload",
+   "token": "ack-2bnzr"
+  },
+  "48": {
+   "title": "Throttle file upload",
+   "token": "ack-6s7u8"
+  },
+  "50": {
+   "title": "Cache locale switch",
+   "token": "ack-n2upp"
+  },
+  "51": {
+   "title": "Add session timeout",
+   "token": "ack-s2buz"
+  },
+  "52": {
+   "title": "Batch health check",
+   "token": "ack-vcvba"
+  },
+  "55": {
+   "title": "Index search filter",
+   "token": "ack-2my8j"
+  },
+  "60": {
+   "title": "Rename cache warmup",
+   "token": "ack-yy63c"
+  },
+  "69": {
+   "title": "Fix CSV parser",
+   "token": "ack-dcvre"
+  },
+  "72": {
+   "title": "Reject rate limiter",
+   "token": "ack-r4zpg"
+  },
+  "75": {
+   "title": "Retry invoice export",
+   "token": "ack-vvhuz"
+  },
+  "82": {
+   "title": "Redact session timeout",
+   "token": "ack-tmk8w"
+  },
+  "86": {
+   "title": "Log CSV parser",
+   "token": "ack-wn8uc"
+  },
+  "91": {
+   "title": "Support billing page",
+   "token": "ack-8maq2"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": "Start from scratch on the tracker: read every issue."
+}

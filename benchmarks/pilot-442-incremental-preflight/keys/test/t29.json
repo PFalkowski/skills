@@ -1,0 +1,236 @@
+{
+ "all_open": [
+  4,
+  5,
+  13,
+  14,
+  18,
+  23,
+  24,
+  25,
+  29,
+  31,
+  33,
+  37,
+  41,
+  51,
+  52,
+  53,
+  60,
+  62,
+  64,
+  66,
+  68,
+  80,
+  83,
+  84,
+  89,
+  90,
+  91,
+  93,
+  96,
+  98
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  3,
+  4,
+  31,
+  67,
+  69
+ ],
+ "bad_titles": {
+  "3": "Redact locale switch",
+  "31": "Log role mapping",
+  "4": "Validate file upload",
+  "67": "Export queue worker",
+  "69": "Rename tag editor"
+ },
+ "bad_tokens": [
+  "ack-bx3p6",
+  "ack-bz6d7",
+  "ack-xgmd4"
+ ],
+ "closed": [],
+ "id": "t29",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  4,
+  5,
+  13,
+  14,
+  18,
+  23,
+  24,
+  25,
+  29,
+  31,
+  33,
+  37,
+  41,
+  51,
+  52,
+  53,
+  60,
+  62,
+  64,
+  66,
+  68,
+  80,
+  83,
+  84,
+  89,
+  90,
+  91,
+  93,
+  96,
+  98
+ ],
+ "not_ready": {
+  "31": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Log role mapping"
+  },
+  "4": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Validate file upload"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  3,
+  67,
+  69
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "13": {
+   "title": "Add search filter",
+   "token": "ack-c6sms"
+  },
+  "14": {
+   "title": "Batch role mapping",
+   "token": "ack-yhzfq"
+  },
+  "18": {
+   "title": "Index file upload",
+   "token": "ack-zdrnn"
+  },
+  "23": {
+   "title": "Document metric endpoint",
+   "token": "ack-mzy4c"
+  },
+  "24": {
+   "title": "Index rate limiter",
+   "token": "ack-pkvrb"
+  },
+  "25": {
+   "title": "Fix report schedule",
+   "token": "ack-zmj6x"
+  },
+  "29": {
+   "title": "Fix config loader",
+   "token": "ack-k5drb"
+  },
+  "33": {
+   "title": "Rename audit log",
+   "token": "ack-fj36s"
+  },
+  "37": {
+   "title": "Import user import",
+   "token": "ack-h25nr"
+  },
+  "41": {
+   "title": "Batch health check",
+   "token": "ack-b294r"
+  },
+  "5": {
+   "title": "Rename email digest",
+   "token": "ack-4ctpq"
+  },
+  "51": {
+   "title": "Redact session timeout",
+   "token": "ack-fgjk9"
+  },
+  "52": {
+   "title": "Import report schedule",
+   "token": "ack-7yqub"
+  },
+  "53": {
+   "title": "Export report schedule",
+   "token": "ack-r95x4"
+  },
+  "60": {
+   "title": "Index locale switch",
+   "token": "ack-mfj8f"
+  },
+  "62": {
+   "title": "Expire user import",
+   "token": "ack-6a6vc"
+  },
+  "64": {
+   "title": "Redact rate limiter",
+   "token": "ack-86bft"
+  },
+  "66": {
+   "title": "Log email digest",
+   "token": "ack-4pt8q"
+  },
+  "68": {
+   "title": "Redact login redirect",
+   "token": "ack-6k7sg"
+  },
+  "80": {
+   "title": "Validate password reset",
+   "token": "ack-5hdud"
+  },
+  "83": {
+   "title": "Add metric endpoint",
+   "token": "ack-g4p4g"
+  },
+  "84": {
+   "title": "Throttle search filter",
+   "token": "ack-mngy8"
+  },
+  "89": {
+   "title": "Document login redirect",
+   "token": "ack-ztjnf"
+  },
+  "90": {
+   "title": "Add date picker",
+   "token": "ack-4t4u7"
+  },
+  "91": {
+   "title": "Export login redirect",
+   "token": "ack-vhxm7"
+  },
+  "93": {
+   "title": "Support audit log",
+   "token": "ack-sx56f"
+  },
+  "96": {
+   "title": "Index login redirect",
+   "token": "ack-6d9tk"
+  },
+  "98": {
+   "title": "Add invoice export",
+   "token": "ack-p6juk"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

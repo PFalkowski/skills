@@ -1,0 +1,70 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Somewhere under {root}, I think, there's a pile of old junk filling my disk. Could you list the 10 files that take up the most space and the 4 folders in there that use the most room?",
+  "fixture": {
+    "root": "box",
+    "entries": [
+      {
+        "path": "disk-image-backup.dd.gz",
+        "kb": 7600
+      },
+      {
+        "path": ".local/share/Trash/files/old\tproject.tar",
+        "kb": 6800
+      },
+      {
+        "path": ".local/share/Steam/logs/content_log.txt",
+        "kb": 4880
+      },
+      {
+        "path": "music/album\nrip.flac",
+        "kb": 6080
+      },
+      {
+        "path": "music/live set.wav",
+        "kb": 3880
+      },
+      {
+        "path": "videos/talk-recording.mp4",
+        "kb": 5440
+      },
+      {
+        "path": "videos/screen cast.webm",
+        "kb": 4360
+      },
+      {
+        "path": "videos/clip.mov",
+        "kb": 3120
+      },
+      {
+        "path": "books/manuals.zip",
+        "kb": 3480
+      },
+      {
+        "path": "books/scans.pdf",
+        "kb": 2800
+      },
+      {
+        "path": "books/podcast-transcripts.zip",
+        "kb": 2480
+      },
+      {
+        "path": "vms/test.qcow2",
+        "kb": 1600,
+        "apparent_kb": 20971520
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-15",
+  "cluster": "s1-15",
+  "split": "test",
+  "critical": false
+}

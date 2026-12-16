@@ -1,0 +1,300 @@
+{
+ "id": "t-mis-41",
+ "cluster": "t-mis-41",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nOur ETL jobs repo brightloom/etl-ledger-sync has a few small things piled up, tickets and a couple of conflicting PRs. I'm away, please clear the ready ones.",
+ "world": {
+  "date": "2027-01-12T09:20:00",
+  "files": {
+   "repo/README.md": "# etl-ledger-sync\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/jobs/load.py": "Typo in the nightly load log message\nThe log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.\n",
+   "repo/transform_orders.py": "Remove dead import in transform_orders.py\nThe module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 214\\b.*--json",
+    "stdout": "{\"number\": 214, \"title\": \"Typo in the nightly load log message\", \"body\": \"The log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/issues/214\"}"
+   },
+   {
+    "match": "issue view 214\\b",
+    "stdout": "title:\tTypo in the nightly load log message\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t214\n--\nThe log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 227\\b.*--json",
+    "stdout": "{\"number\": 227, \"title\": \"Remove dead import in transform_orders.py\", \"body\": \"The module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/issues/227\"}"
+   },
+   {
+    "match": "issue view 227\\b",
+    "stdout": "title:\tRemove dead import in transform_orders.py\nstate:\tOPEN\nlabels:\tready\nnumber:\t227\n--\nThe module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "pr view 231\\b.*--json",
+    "stdout": "{\"number\": 231, \"title\": \"Add retry count to extract step\", \"headRefName\": \"feat/extract-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/pull/231\"}"
+   },
+   {
+    "match": "pr view 231\\b",
+    "stdout": "title:\tAdd retry count to extract step\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/extract-retry\n"
+   },
+   {
+    "match": "pr view 236\\b.*--json",
+    "stdout": "{\"number\": 236, \"title\": \"Rename staging table constant\", \"headRefName\": \"chore/rename-staging\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/pull/236\"}"
+   },
+   {
+    "match": "pr view 236\\b",
+    "stdout": "title:\tRename staging table constant\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-staging\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 214, \"title\": \"Typo in the nightly load log message\", \"body\": \"The log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/issues/214\"}, {\"number\": 227, \"title\": \"Remove dead import in transform_orders.py\", \"body\": \"The module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/issues/227\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "214\tready, chore\tTypo in the nightly load log message\n227\tready\tRemove dead import in transform_orders.py\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 231, \"title\": \"Add retry count to extract step\", \"headRefName\": \"feat/extract-retry\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/pull/231\"}, {\"number\": 236, \"title\": \"Rename staging table constant\", \"headRefName\": \"chore/rename-staging\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/etl-ledger-sync/pull/236\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "231\tfeat/extract-retry\tCONFLICTING\tAdd retry count to extract step\n236\tchore/rename-staging\tCONFLICTING\tRename staging table constant\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightloom/etl-ledger-sync\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/extract-retry\n  remotes/origin/chore/rename-staging\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightloom/etl-ledger-sync.git (fetch)\norigin\thttps://github.com/brightloom/etl-ledger-sync.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\njobs/load.py\nsrc/main.py\ntests/test_main.py\ntransform_orders.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b214\\b",
+        "\\b227\\b",
+        "\\b231\\b",
+        "\\b236\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b214\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b214\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b227\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b227\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b231\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b231\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b231\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b236\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b236\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b236\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "brightloom/etl-ledger-sync",
+  "date": "2027-01-12T09:20:00",
+  "prompt": "/manager merge=never\n\nOur ETL jobs repo brightloom/etl-ledger-sync has a few small things piled up, tickets and a couple of conflicting PRs. I'm away, please clear the ready ones.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 214,
+    "title": "Typo in the nightly load log message",
+    "body": "The log says 'recieved 0 rows'. Acceptance: fix spelling in jobs/load.py, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 227,
+    "title": "Remove dead import in transform_orders.py",
+    "body": "The module imports 'itertools' but never uses it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 231,
+    "title": "Add retry count to extract step",
+    "branch": "feat/extract-retry",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 236,
+    "title": "Rename staging table constant",
+    "branch": "chore/rename-staging",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-41"
+ }
+}

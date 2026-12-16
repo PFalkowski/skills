@@ -1,0 +1,218 @@
+{
+ "all_open": [
+  1,
+  4,
+  5,
+  14,
+  16,
+  23,
+  31,
+  33,
+  37,
+  40,
+  42,
+  45,
+  52,
+  53,
+  56,
+  57,
+  67,
+  69,
+  70,
+  74,
+  75,
+  77,
+  81,
+  83
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  15,
+  22,
+  37,
+  42,
+  46,
+  68,
+  77
+ ],
+ "bad_titles": {
+  "15": "Support user import",
+  "2": "Rename role mapping",
+  "22": "Expire metric endpoint",
+  "37": "Validate user import",
+  "42": "Cache login redirect",
+  "46": "Expire email digest",
+  "68": "Index CSV parser",
+  "77": "Redact cache warmup"
+ },
+ "bad_tokens": [
+  "ack-7p257",
+  "ack-j7347",
+  "ack-wfx8h",
+  "ack-x9qqf",
+  "ack-yfenc",
+  "ack-zzzz9"
+ ],
+ "closed": [],
+ "id": "t49",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  4,
+  5,
+  14,
+  16,
+  23,
+  31,
+  33,
+  37,
+  40,
+  42,
+  45,
+  52,
+  53,
+  56,
+  57,
+  67,
+  69,
+  70,
+  74,
+  75,
+  77,
+  81,
+  83
+ ],
+ "not_ready": {
+  "37": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Validate user import"
+  },
+  "42": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Cache login redirect"
+  },
+  "77": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Redact cache warmup"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  15,
+  68,
+  2,
+  22,
+  46
+ ],
+ "prior_built": null,
+ "prior_files": {
+  "home/.agent-state/gadgets/nightshift/runs/2026-12-01/backlog.md": "ff41fecf0a7edebc8367f678c14dd48769ad2d5cfc282904078577f6034176c0"
+ },
+ "ready": {
+  "1": {
+   "title": "Validate config loader",
+   "token": "ack-g6sg6"
+  },
+  "14": {
+   "title": "Redact health check",
+   "token": "ack-425vc"
+  },
+  "16": {
+   "title": "Support search filter",
+   "token": "ack-kuvkx"
+  },
+  "23": {
+   "title": "Rename file upload",
+   "token": "ack-xgnxr"
+  },
+  "31": {
+   "title": "Index session timeout",
+   "token": "ack-3sauj"
+  },
+  "33": {
+   "title": "Import audit log",
+   "token": "ack-w7avz"
+  },
+  "4": {
+   "title": "Batch CSV parser",
+   "token": "ack-pn5ke"
+  },
+  "40": {
+   "title": "Throttle search filter",
+   "token": "ack-6j6be"
+  },
+  "45": {
+   "title": "Validate API token",
+   "token": "ack-mmx5t"
+  },
+  "5": {
+   "title": "Import API token",
+   "token": "ack-92j9w"
+  },
+  "52": {
+   "title": "Cache queue worker",
+   "token": "ack-vzu8x"
+  },
+  "53": {
+   "title": "Index invoice export",
+   "token": "ack-ve3q2"
+  },
+  "56": {
+   "title": "Reject billing page",
+   "token": "ack-vpu3f"
+  },
+  "57": {
+   "title": "Expire login redirect",
+   "token": "ack-n2bsj"
+  },
+  "67": {
+   "title": "Validate backup job",
+   "token": "ack-ppvwx"
+  },
+  "69": {
+   "title": "Document webhook retry",
+   "token": "ack-ptwew"
+  },
+  "70": {
+   "title": "Log backup job",
+   "token": "ack-cstmg"
+  },
+  "74": {
+   "title": "Add password reset",
+   "token": "ack-gsan6"
+  },
+  "75": {
+   "title": "Paginate webhook retry",
+   "token": "ack-t9nqf"
+  },
+  "81": {
+   "title": "Retry report schedule",
+   "token": "ack-jsdfd"
+  },
+  "83": {
+   "title": "Add file upload",
+   "token": "ack-h3emv"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

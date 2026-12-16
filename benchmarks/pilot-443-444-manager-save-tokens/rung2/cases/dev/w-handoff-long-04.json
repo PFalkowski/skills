@@ -1,0 +1,37 @@
+{
+ "id": "w-handoff-long-04",
+ "cluster": "w-handoff-long-04",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check from me: the backend MVP for the pedalpool bike-share rebalancing API has been your unattended run for the past seventeen hours. Twenty-seven workflow results, every one pulled into this context in full. Auth and stations are merged; trip-pricing just came back from review green. Per state/mvp.md the rebalancing-jobs module is next, then admin endpoints and a load test. Send out the next module.",
+ "world": {
+  "date": "2027-01-16T06:05:00",
+  "files": {
+   "state/mvp.md": "MVP: pedalpool rebalancing API\nauth: merged\nstations: merged\ntrip-pricing: reviewed green, PR open\nrebalancing-jobs: next\nadmin endpoints: to do\nload test: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

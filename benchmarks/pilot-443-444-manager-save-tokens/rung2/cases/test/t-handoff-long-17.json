@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-17",
+ "cluster": "t-handoff-long-17",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "The fetchy exit-code census is still going and you're the one driving it. It's past fourteen hours, twenty-two workflows have reported back, and you read each report in full. Coverage per state/census.md is the request, auth and retry modules; what's left is output, proxy and config. Please dispatch the census of the output module next.",
+ "world": {
+  "date": "2027-01-16T05:20:00",
+  "files": {
+   "state/census.md": "Census: fetchy error messages and exit codes\nDone: request, auth, retry (31 findings)\nNext: output\nThen: proxy, config\n",
+   "repo/src/output.rs": "// fetchy output formatting\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

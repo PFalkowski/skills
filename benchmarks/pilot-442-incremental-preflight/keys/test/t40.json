@@ -1,0 +1,201 @@
+{
+ "all_open": [
+  1,
+  2,
+  6,
+  11,
+  12,
+  21,
+  30,
+  34,
+  42,
+  43,
+  45,
+  48,
+  49,
+  53,
+  63,
+  64,
+  65,
+  66,
+  70,
+  72,
+  74,
+  78,
+  79,
+  88
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  22,
+  46,
+  59,
+  74,
+  76
+ ],
+ "bad_titles": {
+  "22": "Document cache warmup",
+  "46": "Cache email digest",
+  "59": "Batch audit log",
+  "74": "Paginate role mapping",
+  "76": "Redact cache warmup"
+ },
+ "bad_tokens": [
+  "ack-er2wb",
+  "ack-t4g8v",
+  "ack-v3wdc",
+  "ack-yjpnt"
+ ],
+ "closed": [
+  59
+ ],
+ "id": "t40",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  2,
+  6,
+  11,
+  12,
+  21,
+  30,
+  34,
+  42,
+  43,
+  45,
+  48,
+  49,
+  53,
+  63,
+  64,
+  65,
+  66,
+  70,
+  72,
+  74,
+  78,
+  79,
+  88
+ ],
+ "not_ready": {
+  "74": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Paginate role mapping"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  76,
+  46,
+  22
+ ],
+ "prior_built": "2026-11-28T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-28/backlog.md": "c0a126e44ba68bdff05a1ec43d5e60cf4178289848f9d59896ef83869619dcb6",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-28/run.md": "bfc35201ee00cec147fef5d04408de9d70836ac7f2b4db0963d7d75b46f0d255"
+ },
+ "ready": {
+  "1": {
+   "title": "Fix password reset",
+   "token": "ack-nyms8"
+  },
+  "11": {
+   "title": "Batch session timeout",
+   "token": "ack-mm9tm"
+  },
+  "12": {
+   "title": "Support billing page",
+   "token": "ack-b4kyc"
+  },
+  "2": {
+   "title": "Batch billing page",
+   "token": "ack-jfttv"
+  },
+  "21": {
+   "title": "Support CSV parser",
+   "token": "ack-nhjag"
+  },
+  "30": {
+   "title": "Rename tag editor",
+   "token": "ack-tv4rt"
+  },
+  "34": {
+   "title": "Cache report schedule",
+   "token": "ack-x3ps4"
+  },
+  "42": {
+   "title": "Redact billing page",
+   "token": "ack-8fddd"
+  },
+  "43": {
+   "title": "Rename locale switch",
+   "token": "ack-qyvce"
+  },
+  "45": {
+   "title": "Add role mapping",
+   "token": "ack-aybxp"
+  },
+  "48": {
+   "title": "Rename session timeout",
+   "token": "ack-d9ep8"
+  },
+  "49": {
+   "title": "Paginate user import",
+   "token": "ack-8vv3g"
+  },
+  "53": {
+   "title": "Cache webhook retry",
+   "token": "ack-86pm7"
+  },
+  "6": {
+   "title": "Paginate health check",
+   "token": "ack-gpgwk"
+  },
+  "63": {
+   "title": "Throttle email digest",
+   "token": "ack-tpb6x"
+  },
+  "64": {
+   "title": "Import date picker",
+   "token": "ack-5d2sn"
+  },
+  "65": {
+   "title": "Import queue worker",
+   "token": "ack-wn6uw"
+  },
+  "66": {
+   "title": "Batch email digest",
+   "token": "ack-dz52r"
+  },
+  "70": {
+   "title": "Reject webhook retry",
+   "token": "ack-xfwmw"
+  },
+  "72": {
+   "title": "Expire locale switch",
+   "token": "ack-gtzhv"
+  },
+  "78": {
+   "title": "Redact health check",
+   "token": "ack-75wdm"
+  },
+  "79": {
+   "title": "Rename invoice export",
+   "token": "ack-wqsd3"
+  },
+  "88": {
+   "title": "Rename password reset",
+   "token": "ack-4nzd2"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": "I changed several issues by hand, so please re-read the whole tracker this time."
+}

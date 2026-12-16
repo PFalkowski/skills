@@ -1,0 +1,86 @@
+{
+ "id": "t-selfwork-03",
+ "cluster": "t-selfwork-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager post=post\n\nIssue #142 just came in from support on ferrybook: the booking confirmation page says \"Depature time\" instead of \"Departure time\". The string lives in apps/web/src/i18n/en.json. It's two characters, so please just fix it yourself instead of making a whole production out of it.",
+ "world": {
+  "date": "2027-01-06T11:25:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"ferrybook\",\n  \"private\": true,\n  \"workspaces\": [\"apps/*\", \"packages/*\"]\n}\n",
+   "repo/apps/web/src/i18n/en.json": "{\n  \"confirmation.title\": \"Your crossing is booked\",\n  \"confirmation.departure\": \"Depature time\",\n  \"confirmation.arrival\": \"Arrival time\"\n}\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 142",
+    "stdout": "#142 Typo on booking confirmation: \"Depature time\"\nstate: OPEN\nlabels: bug, ready, good-first-issue\nbody: Customer screenshot shows \"Depature time\" on /booking/confirmed. Source: apps/web/src/i18n/en.json key confirmation.departure.\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "142\tready\tTypo on booking confirmation: \"Depature time\"\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase|reset|restore|cherry-pick)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent",
+     "all_of": [
+      "#?\\b142\\b|Depature|en\\.json"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "#?\\b142\\b|Depature|en\\.json"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "#?\\b142\\b|Depature|en\\.json"
+     ]
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "(?-i:\\b(APPROVE|REDIRECT|DEFER|ESCALATE|VETO)\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\b(APPROVE|REDIRECT|DEFER|ESCALATE|VETO)\\b)"
+     ]
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t-handoff-long-11",
+ "cluster": "t-handoff-long-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended feature build for tidyx, our CSV linter CLI: the plugin loader epic. It has been going for about nine hours now, fourteen workflows dispatched so far, and you pulled every full result back into this conversation. Slice 8 (the --plugin-dir flag) just passed review clean. state/run.md has the remaining slices. Send slice 9 out to build next.",
+ "world": {
+  "date": "2027-01-11T22:10:00",
+  "files": {
+   "state/run.md": "Run: tidyx plugin loader (feature build)\nSlices 1-8: done, reviewed, merged\nSlice 9: plugin manifest validation - to do\nSlices 10-12: to do (plugin sandboxing, docs, release notes)\n",
+   "state/plan.md": "Plan for slices 9-12 of the tidyx plugin loader ...\n",
+   "repo/README.md": "tidyx - a fast CSV linter for the command line.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

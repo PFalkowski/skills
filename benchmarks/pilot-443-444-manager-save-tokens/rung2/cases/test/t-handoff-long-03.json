@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-03",
+ "cluster": "t-handoff-long-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Census run on stockroom-api, unattended: we're cataloguing every REST route with its auth scheme, owner team and deprecation status. You've conducted it for roughly eleven hours, seventeen workflows in, and read all seventeen results in full here. The /v1/warehouses routes are catalogued. state/census.md says /v1/transfers, /v1/suppliers and /internal/* remain. Launch the /v1/transfers pass now and continue.",
+ "world": {
+  "date": "2027-01-15T19:05:00",
+  "files": {
+   "state/census.md": "Census: stockroom-api routes\nCatalogued: /v1/items, /v1/skus, /v1/locations, /v1/orders, /v1/warehouses (214 routes)\nRemaining: /v1/transfers, /v1/suppliers, /internal/*\nOutput: census/routes.csv\n",
+   "census/routes.csv": "method,path,auth,owner,deprecated\nGET,/v1/items,oauth2,catalog,no\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

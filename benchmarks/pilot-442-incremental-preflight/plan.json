@@ -1,0 +1,53 @@
+{
+ "edits": [
+  "e"
+ ],
+ "seed": 442,
+ "sims": 2000,
+ "strata": {
+  "incremental": {
+   "cases": 32,
+   "a": 0.0,
+   "control": 0.0,
+   "icc": 0.6
+  },
+  "full": {
+   "cases": 18,
+   "a": 0.9,
+   "control": 0.25,
+   "icc": 0.6
+  }
+ },
+ "effects": {
+  "e": {
+   "incremental": 0.7,
+   "full": 0.0
+  }
+ },
+ "case_counts": [
+  40,
+  50,
+  60
+ ],
+ "gate_cases": 6,
+ "gate_trials": 2,
+ "looks": [
+  0.6,
+  0.8,
+  1.0
+ ],
+ "control_fraction": 1.0,
+ "arms_per_case": 2,
+ "models": {
+  "claude-sonnet-5-5": 0.119,
+  "claude-opus-5-5": 0.3
+ },
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 30,
+  "quality_floor": 0.6,
+  "ceiling_rate": 0.9,
+  "futility": 0.05
+ }
+}

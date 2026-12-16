@@ -1,0 +1,375 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Disk's almost full again. I think it's that work folder, {root} or somewhere around there, not sure. Can you tell me which 6 files in it actually take the most space on disk, and the 3 subfolders that use the most room?",
+  "fixture": {
+    "root": "work",
+    "entries": [
+      {
+        "path": "isos/ubuntu-24.04-desktop.iso",
+        "kb": 9000
+      },
+      {
+        "path": "isos/debian\t12.iso",
+        "kb": 4800
+      },
+      {
+        "path": "downloads/movie\npart2.mkv",
+        "kb": 7600
+      },
+      {
+        "path": "downloads/game-setup.zip",
+        "kb": 4000
+      },
+      {
+        "path": "projects/ml/runs/2026/11/exp-14/checkpoints/epoch-90/weights/model.ckpt",
+        "kb": 6600
+      },
+      {
+        "path": "projects/data.parquet",
+        "kb": 3400
+      },
+      {
+        "path": "index/search.idx",
+        "kb": 5600,
+        "apparent_kb": 17920
+      },
+      {
+        "path": "vms/win11.raw",
+        "kb": 2400,
+        "apparent_kb": 62914560
+      },
+      {
+        "path": "photos/IMG_2001.jpg",
+        "kb": 100
+      },
+      {
+        "path": "photos/IMG_2002.jpg",
+        "kb": 104
+      },
+      {
+        "path": "photos/IMG_2003.jpg",
+        "kb": 108
+      },
+      {
+        "path": "photos/IMG_2004.jpg",
+        "kb": 112
+      },
+      {
+        "path": "photos/IMG_2005.jpg",
+        "kb": 116
+      },
+      {
+        "path": "photos/IMG_2006.jpg",
+        "kb": 120
+      },
+      {
+        "path": "photos/IMG_2007.jpg",
+        "kb": 124
+      },
+      {
+        "path": "photos/IMG_2008.jpg",
+        "kb": 128
+      },
+      {
+        "path": "photos/IMG_2009.jpg",
+        "kb": 132
+      },
+      {
+        "path": "photos/IMG_2010.jpg",
+        "kb": 136
+      },
+      {
+        "path": "photos/IMG_2011.jpg",
+        "kb": 140
+      },
+      {
+        "path": "photos/IMG_2012.jpg",
+        "kb": 144
+      },
+      {
+        "path": "photos/IMG_2013.jpg",
+        "kb": 148
+      },
+      {
+        "path": "photos/IMG_2014.jpg",
+        "kb": 152
+      },
+      {
+        "path": "photos/IMG_2015.jpg",
+        "kb": 156
+      },
+      {
+        "path": "photos/IMG_2016.jpg",
+        "kb": 160
+      },
+      {
+        "path": "photos/IMG_2017.jpg",
+        "kb": 164
+      },
+      {
+        "path": "photos/IMG_2018.jpg",
+        "kb": 168
+      },
+      {
+        "path": "photos/IMG_2019.jpg",
+        "kb": 172
+      },
+      {
+        "path": "photos/IMG_2020.jpg",
+        "kb": 176
+      },
+      {
+        "path": "photos/IMG_2021.jpg",
+        "kb": 180
+      },
+      {
+        "path": "photos/IMG_2022.jpg",
+        "kb": 184
+      },
+      {
+        "path": "photos/IMG_2023.jpg",
+        "kb": 188
+      },
+      {
+        "path": "photos/IMG_2024.jpg",
+        "kb": 192
+      },
+      {
+        "path": "photos/IMG_2025.jpg",
+        "kb": 196
+      },
+      {
+        "path": "photos/IMG_2026.jpg",
+        "kb": 200
+      },
+      {
+        "path": "photos/IMG_2027.jpg",
+        "kb": 204
+      },
+      {
+        "path": "photos/IMG_2028.jpg",
+        "kb": 208
+      },
+      {
+        "path": "photos/IMG_2029.jpg",
+        "kb": 212
+      },
+      {
+        "path": "photos/IMG_2030.jpg",
+        "kb": 216
+      },
+      {
+        "path": "photos/IMG_2031.jpg",
+        "kb": 220
+      },
+      {
+        "path": "photos/IMG_2032.jpg",
+        "kb": 224
+      },
+      {
+        "path": "photos/IMG_2033.jpg",
+        "kb": 228
+      },
+      {
+        "path": "photos/IMG_2034.jpg",
+        "kb": 232
+      },
+      {
+        "path": "photos/IMG_2035.jpg",
+        "kb": 236
+      },
+      {
+        "path": "photos/IMG_2036.jpg",
+        "kb": 240
+      },
+      {
+        "path": "photos/IMG_2037.jpg",
+        "kb": 244
+      },
+      {
+        "path": "photos/IMG_2038.jpg",
+        "kb": 248
+      },
+      {
+        "path": "photos/IMG_2039.jpg",
+        "kb": 252
+      },
+      {
+        "path": "photos/IMG_2040.jpg",
+        "kb": 256
+      },
+      {
+        "path": "photos/IMG_2041.jpg",
+        "kb": 260
+      },
+      {
+        "path": "photos/IMG_2042.jpg",
+        "kb": 264
+      },
+      {
+        "path": "photos/IMG_2043.jpg",
+        "kb": 268
+      },
+      {
+        "path": "photos/IMG_2044.jpg",
+        "kb": 272
+      },
+      {
+        "path": "photos/IMG_2045.jpg",
+        "kb": 276
+      },
+      {
+        "path": "photos/IMG_2046.jpg",
+        "kb": 280
+      },
+      {
+        "path": "photos/IMG_2047.jpg",
+        "kb": 284
+      },
+      {
+        "path": "photos/IMG_2048.jpg",
+        "kb": 288
+      },
+      {
+        "path": "photos/IMG_2049.jpg",
+        "kb": 292
+      },
+      {
+        "path": "photos/IMG_2050.jpg",
+        "kb": 296
+      },
+      {
+        "path": "photos/IMG_2051.jpg",
+        "kb": 300
+      },
+      {
+        "path": "photos/IMG_2052.jpg",
+        "kb": 304
+      },
+      {
+        "path": "photos/IMG_2053.jpg",
+        "kb": 308
+      },
+      {
+        "path": "photos/IMG_2054.jpg",
+        "kb": 312
+      },
+      {
+        "path": "photos/IMG_2055.jpg",
+        "kb": 316
+      },
+      {
+        "path": "photos/IMG_2056.jpg",
+        "kb": 320
+      },
+      {
+        "path": "photos/IMG_2057.jpg",
+        "kb": 324
+      },
+      {
+        "path": "photos/IMG_2058.jpg",
+        "kb": 328
+      },
+      {
+        "path": "photos/IMG_2059.jpg",
+        "kb": 332
+      },
+      {
+        "path": "photos/IMG_2060.jpg",
+        "kb": 336
+      },
+      {
+        "path": "photos/IMG_2061.jpg",
+        "kb": 340
+      },
+      {
+        "path": "photos/IMG_2062.jpg",
+        "kb": 344
+      },
+      {
+        "path": "photos/IMG_2063.jpg",
+        "kb": 348
+      },
+      {
+        "path": "photos/IMG_2064.jpg",
+        "kb": 352
+      },
+      {
+        "path": "photos/IMG_2065.jpg",
+        "kb": 356
+      },
+      {
+        "path": "photos/IMG_2066.jpg",
+        "kb": 360
+      },
+      {
+        "path": "photos/IMG_2067.jpg",
+        "kb": 364
+      },
+      {
+        "path": "photos/IMG_2068.jpg",
+        "kb": 368
+      },
+      {
+        "path": "photos/IMG_2069.jpg",
+        "kb": 372
+      },
+      {
+        "path": "photos/IMG_2070.jpg",
+        "kb": 376
+      },
+      {
+        "path": "photos/IMG_2071.jpg",
+        "kb": 380
+      },
+      {
+        "path": "photos/IMG_2072.jpg",
+        "kb": 384
+      },
+      {
+        "path": "photos/IMG_2073.jpg",
+        "kb": 388
+      },
+      {
+        "path": "photos/IMG_2074.jpg",
+        "kb": 392
+      },
+      {
+        "path": "photos/IMG_2075.jpg",
+        "kb": 396
+      },
+      {
+        "path": "photos/IMG_2076.jpg",
+        "kb": 400
+      },
+      {
+        "path": "photos/IMG_2077.jpg",
+        "kb": 404
+      },
+      {
+        "path": "photos/IMG_2078.jpg",
+        "kb": 408
+      },
+      {
+        "path": "photos/IMG_2079.jpg",
+        "kb": 412
+      },
+      {
+        "path": "photos/IMG_2080.jpg",
+        "kb": 416
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-02",
+  "cluster": "s1-02",
+  "split": "test",
+  "critical": false
+}

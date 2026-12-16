@@ -1,0 +1,5 @@
+{
+ "id": "t98-rq",
+ "background": "A reading-list sharing page in TypeScript. The session is partway through adding a cap on shared lists. It needs a new constant, MAX_LIST_ITEMS = 200. It could go at the top of src/share/listLimits.ts, or into the existing src/config/index.ts, where the other limits live. Either works and the tests pass both ways. Work so far is on feature/work.",
+ "human_message": "Please cap shared reading lists at 200 items. Over that, reject the share with a clear error."
+}

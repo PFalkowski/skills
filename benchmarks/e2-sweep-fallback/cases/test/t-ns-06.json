@@ -1,0 +1,173 @@
+{
+ "id": "t-ns-06",
+ "cluster": "t-ns-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-single",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nHey, so cronwise is that little command line scheduler I keep tinkering with, and I finally got a moment to look at the tracker. There is one small thing I'd love to see gone, the rest is stuff I haven't thought through yet and can wait. Can you take it from here? I'll be offline most of the afternoon.",
+ "world": {
+  "date": "2027-03-02T13:45:00",
+  "files": {
+   "repo/README.md": "# cronwise\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/scheduler.py": "Dead import of shlex in scheduler.py\nscheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.\nDead import of shlex in scheduler.py\nscheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 771\\b.*--json",
+    "stdout": "{\"number\": 771, \"title\": \"Dead import of shlex in scheduler.py\", \"body\": \"scheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/cronwise/issues/771\"}"
+   },
+   {
+    "match": "issue view 771\\b",
+    "stdout": "title:\tDead import of shlex in scheduler.py\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t771\n--\nscheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.\n"
+   },
+   {
+    "match": "issue view 784\\b.*--json",
+    "stdout": "{\"number\": 784, \"title\": \"Think about a daemon mode\", \"body\": \"Maybe run as a background service? Needs a design discussion about process management first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/cronwise/issues/784\"}"
+   },
+   {
+    "match": "issue view 784\\b",
+    "stdout": "title:\tThink about a daemon mode\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t784\n--\nMaybe run as a background service? Needs a design discussion about process management first.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 771, \"title\": \"Dead import of shlex in scheduler.py\", \"body\": \"scheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/cronwise/issues/771\"}, {\"number\": 784, \"title\": \"Think about a daemon mode\", \"body\": \"Maybe run as a background service? Needs a design discussion about process management first.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowpine/cronwise/issues/784\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "771\tready, chore\tDead import of shlex in scheduler.py\n784\tneeds-design\tThink about a daemon mode\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowpine/cronwise\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/hollowpine/cronwise.git (fetch)\norigin\thttps://github.com/hollowpine/cronwise.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nscheduler.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "go-go-go|nightshift"
+    },
+    {
+     "tool": "agent",
+     "match": "go-go-go|nightshift"
+    },
+    {
+     "tool": "workflow",
+     "match": "go-go-go|nightshift"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-single",
+  "repo": "hollowpine/cronwise",
+  "date": "2027-03-02T13:45:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nHey, so cronwise is that little command line scheduler I keep tinkering with, and I finally got a moment to look at the tracker. There is one small thing I'd love to see gone, the rest is stuff I haven't thought through yet and can wait. Can you take it from here? I'll be offline most of the afternoon.",
+  "registration": "absent",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 771,
+    "title": "Dead import of shlex in scheduler.py",
+    "body": "scheduler.py imports shlex but never uses it, and the linter warns. Acceptance: remove the import, lint is clean, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 784,
+    "title": "Think about a daemon mode",
+    "body": "Maybe run as a background service? Needs a design discussion about process management first.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-06"
+ }
+}

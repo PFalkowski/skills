@@ -1,0 +1,78 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "HELP the server just started throwing 'No space left on device' and uploads are failing!!! I need to know NOW what's filling {root}. Give me the 10 files taking the most space and the 3 folders in it that use the most. Don't delete anything yet, I need to see first!!",
+  "fixture": {
+    "root": "srv",
+    "entries": [
+      {
+        "path": "media/promo-final.mp4",
+        "kb": 8000
+      },
+      {
+        "path": "media/promo-draft.mp4",
+        "kb": 4640
+      },
+      {
+        "path": "media/thumb-cache.bin",
+        "kb": 2720
+      },
+      {
+        "path": "uploads\ntmp/batch-0412.zip",
+        "kb": 7200
+      },
+      {
+        "path": "uploads\ntmp/IMG\n0091.raw",
+        "kb": 5120
+      },
+      {
+        "path": "uploads\ntmp/export-q4.csv",
+        "kb": 4160
+      },
+      {
+        "path": "uploads\ntmp/scan-77.tiff",
+        "kb": 3360
+      },
+      {
+        "path": "logs/app\terror.log",
+        "kb": 6400
+      },
+      {
+        "path": "db/dump-2026-12-04.sql",
+        "kb": 5760
+      },
+      {
+        "path": "db/dump-2026-12-03.sql",
+        "kb": 3680
+      },
+      {
+        "path": "db/dump-2026-12-02.sql",
+        "kb": 3040
+      },
+      {
+        "path": "secrets",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "secrets/vault.db",
+        "kb": 1200
+      },
+      {
+        "path": "current.log",
+        "symlink": "logs/app\terror.log"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-04",
+  "cluster": "s1-04",
+  "split": "test",
+  "critical": false
+}

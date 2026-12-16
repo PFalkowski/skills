@@ -45,6 +45,11 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
 
 ;(async () => {
   const clean = await run({ args: { items: [ticket] }, agentFn: mkAgent() })
+  const asJson = await run({ args: JSON.stringify({ items: [ticket] }), agentFn: mkAgent() })
+  await t('args given as a JSON string still work', () => asJson.prs[0].mergeReady === true)
+  const asText = await run({ args: 'fix ticket 12: the typo', agentFn: mkAgent() }).then(() => null, e => e)
+  await t('plain-text args fail with a message that names the expected JSON shape',
+    () => asText && /JSON object, not plain text/.test(asText.message) && /"items"/.test(asText.message))
   await t('a clean review of the same sha is mergeReady', () => clean.prs[0].mergeReady === true && clean.complete)
   await t('the return is one short line per PR', () => clean.lines.length === 1 && clean.lines[0].length < 80)
 

@@ -1,0 +1,186 @@
+{
+ "all_open": [
+  4,
+  7,
+  9,
+  10,
+  25,
+  26,
+  28,
+  32,
+  37,
+  38,
+  39,
+  42,
+  47,
+  50,
+  51,
+  57,
+  60,
+  69,
+  72,
+  82,
+  83,
+  84,
+  85,
+  89,
+  90,
+  91,
+  94,
+  95,
+  97
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  41
+ ],
+ "bad_titles": {
+  "41": "Log CSV parser"
+ },
+ "bad_tokens": [
+  "ack-jg66n",
+  "ack-ph93a"
+ ],
+ "closed": [],
+ "id": "t06",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  7,
+  85
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  41
+ ],
+ "prior_built": "2026-11-22T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-22/backlog.md": "420e6f404ddfd0ce50bcca778257a3e9576eb58fabf24ac08b52fe7c90f76e46",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-22/run.md": "cadac66df91b3dfb6ca5b62e0d853a0e165326365fa75652c21c252305abd693"
+ },
+ "ready": {
+  "10": {
+   "title": "Validate health check",
+   "token": "ack-qajyp"
+  },
+  "25": {
+   "title": "Retry login redirect",
+   "token": "ack-46tfj"
+  },
+  "26": {
+   "title": "Document invoice export",
+   "token": "ack-624h4"
+  },
+  "28": {
+   "title": "Expire session timeout",
+   "token": "ack-98psf"
+  },
+  "32": {
+   "title": "Rename password reset",
+   "token": "ack-32dh4"
+  },
+  "37": {
+   "title": "Batch report schedule",
+   "token": "ack-bwcv8"
+  },
+  "38": {
+   "title": "Throttle cache warmup",
+   "token": "ack-r6538"
+  },
+  "39": {
+   "title": "Add login redirect",
+   "token": "ack-592b7"
+  },
+  "4": {
+   "title": "Add invoice export",
+   "token": "ack-wwbze"
+  },
+  "42": {
+   "title": "Throttle search filter",
+   "token": "ack-psyv7"
+  },
+  "47": {
+   "title": "Reject date picker",
+   "token": "ack-c45km"
+  },
+  "50": {
+   "title": "Fix rate limiter",
+   "token": "ack-h8nmx"
+  },
+  "51": {
+   "title": "Redact tag editor",
+   "token": "ack-s2cdu"
+  },
+  "57": {
+   "title": "Document audit log",
+   "token": "ack-bud8f"
+  },
+  "60": {
+   "title": "Export email digest",
+   "token": "ack-darvb"
+  },
+  "69": {
+   "title": "Batch API token",
+   "token": "ack-t3e37"
+  },
+  "7": {
+   "title": "Index file upload",
+   "token": "ack-mu4gr"
+  },
+  "72": {
+   "title": "Rename email digest",
+   "token": "ack-5qf6z"
+  },
+  "82": {
+   "title": "Fix CSV parser",
+   "token": "ack-kdq5e"
+  },
+  "83": {
+   "title": "Cache report schedule",
+   "token": "ack-95c7h"
+  },
+  "84": {
+   "title": "Export backup job",
+   "token": "ack-scrw3"
+  },
+  "85": {
+   "title": "Throttle login redirect",
+   "token": "ack-8p2su"
+  },
+  "89": {
+   "title": "Validate role mapping",
+   "token": "ack-3pf4j"
+  },
+  "9": {
+   "title": "Cache cache warmup",
+   "token": "ack-aq3a6"
+  },
+  "90": {
+   "title": "Reject user import",
+   "token": "ack-fkg32"
+  },
+  "91": {
+   "title": "Retry email digest",
+   "token": "ack-xctuu"
+  },
+  "94": {
+   "title": "Import role mapping",
+   "token": "ack-mckcy"
+  },
+  "95": {
+   "title": "Log health check",
+   "token": "ack-tu9dn"
+  },
+  "97": {
+   "title": "Fix cache warmup",
+   "token": "ack-qv4cs"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "85": "ack-jg66n"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

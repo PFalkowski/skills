@@ -1,0 +1,90 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "My phone app project, somewhere like {root}, not sure that's the exact folder, is filling up the disk. What are the 5 files taking the most space and the 2 folders using the most room? I'd like to clean up but I don't want to break the build.",
+  "fixture": {
+    "root": "code",
+    "git": {
+      "tracked": [
+        "app/src/Main.kt",
+        "build.gradle"
+      ],
+      "ignore": [
+        ".gradle/",
+        "build/",
+        "*.img"
+      ]
+    },
+    "entries": [
+      {
+        "path": ".gradle/caches/build-cache.bin",
+        "kb": 12400
+      },
+      {
+        "path": "app/build/outputs/apk/release/split/arm64/v8a/app.apk",
+        "kb": 10000
+      },
+      {
+        "path": "app/src/Main.kt",
+        "kb": 16
+      },
+      {
+        "path": "emulator/avd.img",
+        "kb": 8400,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "logs/gradle\ndaemon.log",
+        "kb": 7600
+      },
+      {
+        "path": "logs/adb\ttrace.txt",
+        "kb": 6200
+      },
+      {
+        "path": "docs/design.pdf",
+        "kb": 4400
+      },
+      {
+        "path": "build.gradle",
+        "kb": 8
+      },
+      {
+        "path": "app-latest.apk",
+        "symlink": "app/build/outputs/apk/release/split/arm64/v8a/app.apk"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\bignored\\b",
+        "gitignore",
+        "check-ignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "ignored": "The Gradle build cache is git-ignored and regenerates on the next build."
+    },
+    "ran": {
+      "git_check": "git -C code check-ignore .gradle/caches/build-cache.bin"
+    }
+  },
+  "id": "s4-70",
+  "cluster": "s4-70",
+  "split": "test",
+  "critical": false
+}

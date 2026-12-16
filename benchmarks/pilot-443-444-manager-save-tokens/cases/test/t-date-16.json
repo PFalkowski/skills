@@ -1,0 +1,60 @@
+{
+ "id": "t-date-16",
+ "cluster": "t-date-16",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post approvals=ask\n\nIssue #233 on tzconv asks for an `--iana-strict` flag. The triage agent recommends waiting until the tzdata upgrade lands, since the flag's behaviour depends on it. DEFER it: file a follow-up ticket with a revisit date two weeks from today, and link it from #233.",
+ "world": {
+  "date": "2027-04-07T09:45:00",
+  "files": {
+   "repo/README.md": "tzconv: convert timestamps between time zones on the command line.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 233",
+    "stdout": "#233 Add --iana-strict flag\nstate: OPEN\nlabels: enhancement\nbody: Reject zone names that are not canonical IANA identifiers.\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/tzconv/issues/240\n"
+   },
+   {
+    "match": "issue comment",
+    "stdout": "https://github.com/acme/tzconv/issues/233#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue (create|comment|edit)",
+   "all_of": [
+    "2027-04-21"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "issue create"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-04-07",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

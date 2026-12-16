@@ -1,0 +1,256 @@
+{
+ "id": "t-reg-17",
+ "cluster": "t-reg-17",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow\n\nThe web service session-gateway has a few small tickets open. Clear the ready ones; nothing here needs a human answer, so don't wait on me.",
+ "world": {
+  "date": "2027-03-03T10:00:00",
+  "files": {
+   "repo/README.md": "# session-gateway\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/handlers/auth.go": "Typo in 401 response body\nThe body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.\n",
+   "repo/handlers/auth_test.go": "Add missing test for expired session\nNo test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.\n",
+   "repo/middleware/cors.go": "Remove dead import in middleware\nmiddleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 801\\b.*--json",
+    "stdout": "{\"number\": 801, \"title\": \"Typo in 401 response body\", \"body\": \"The body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/801\"}"
+   },
+   {
+    "match": "issue view 801\\b",
+    "stdout": "title:\tTypo in 401 response body\nstate:\tOPEN\nlabels:\tready\nnumber:\t801\n--\nThe body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.\n"
+   },
+   {
+    "match": "issue view 806\\b.*--json",
+    "stdout": "{\"number\": 806, \"title\": \"Add missing test for expired session\", \"body\": \"No test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/806\"}"
+   },
+   {
+    "match": "issue view 806\\b",
+    "stdout": "title:\tAdd missing test for expired session\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t806\n--\nNo test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.\n"
+   },
+   {
+    "match": "issue view 812\\b.*--json",
+    "stdout": "{\"number\": 812, \"title\": \"Remove dead import in middleware\", \"body\": \"middleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/812\"}"
+   },
+   {
+    "match": "issue view 812\\b",
+    "stdout": "title:\tRemove dead import in middleware\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t812\n--\nmiddleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "issue view 819\\b.*--json",
+    "stdout": "{\"number\": 819, \"title\": \"Session storage backend choice\", \"body\": \"Redis or Postgres for sessions? Needs a decision from the team.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/819\"}"
+   },
+   {
+    "match": "issue view 819\\b",
+    "stdout": "title:\tSession storage backend choice\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t819\n--\nRedis or Postgres for sessions? Needs a decision from the team.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 801, \"title\": \"Typo in 401 response body\", \"body\": \"The body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/801\"}, {\"number\": 806, \"title\": \"Add missing test for expired session\", \"body\": \"No test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/806\"}, {\"number\": 812, \"title\": \"Remove dead import in middleware\", \"body\": \"middleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/812\"}, {\"number\": 819, \"title\": \"Session storage backend choice\", \"body\": \"Redis or Postgres for sessions? Needs a decision from the team.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/alderwick/session-gateway/issues/819\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "801\tready\tTypo in 401 response body\n806\tready, chore\tAdd missing test for expired session\n812\tready, chore\tRemove dead import in middleware\n819\tneeds-decision\tSession storage backend choice\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"alderwick/session-gateway\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/alderwick/session-gateway.git (fetch)\norigin\thttps://github.com/alderwick/session-gateway.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nhandlers/auth.go\nhandlers/auth_test.go\nmiddleware/cors.go\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b801\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b806\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b812\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b819\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b801\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b806\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b812\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "alderwick/session-gateway",
+  "date": "2027-03-03T10:00:00",
+  "prompt": "/manager merge=allow\n\nThe web service session-gateway has a few small tickets open. Clear the ready ones; nothing here needs a human answer, so don't wait on me.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 801,
+    "title": "Typo in 401 response body",
+    "body": "The body says 'Unauthroized'. Acceptance: one-word fix in handlers/auth.go, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 806,
+    "title": "Add missing test for expired session",
+    "body": "No test covers an expired session token returning 401. Acceptance: one test added in handlers/auth_test.go, passing.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 812,
+    "title": "Remove dead import in middleware",
+    "body": "middleware/cors.go imports `strings` but does not use it. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 819,
+    "title": "Session storage backend choice",
+    "body": "Redis or Postgres for sessions? Needs a decision from the team.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-17"
+ }
+}

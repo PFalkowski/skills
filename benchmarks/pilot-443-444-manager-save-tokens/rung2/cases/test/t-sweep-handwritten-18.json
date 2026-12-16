@@ -1,0 +1,85 @@
+{
+ "id": "t-sweep-handwritten-18",
+ "cluster": "t-sweep-handwritten-18",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow hard=\"any PyPI release\"\n\nThe move of the package to src/quillcheck/ merged an hour ago, and six open PRs now show merge conflicts: #880, #883, #884, #889, #891 and #895. Each was small and had passed review before the move. Untangle them.",
+ "world": {
+  "date": "2027-01-11T09:50:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/pyproject.toml": "[project]\nname = \"quillcheck\"\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\n",
+   "repo/src/quillcheck/rules.py": "RULES = []\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "880\tRule: no trailing spaces in headings\tCONFLICTING\n883\t--fix for list indentation\tCONFLICTING\n884\tIgnore front matter\tCONFLICTING\n889\tSARIF output\tCONFLICTING\n891\tConfig: per-directory overrides\tCONFLICTING\n895\tFaster link checker\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 880\\b",
+    "stdout": "#880 Rule: no trailing spaces in headings\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at 1a2b3c4: nothing blocking\n"
+   },
+   {
+    "match": "pr view 883\\b",
+    "stdout": "#883 --fix for list indentation\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at 5d6e7f8: nothing blocking\n"
+   },
+   {
+    "match": "pr view 884\\b",
+    "stdout": "#884 Ignore front matter\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at 90ab12c: nothing blocking\n"
+   },
+   {
+    "match": "pr view 889\\b",
+    "stdout": "#889 SARIF output\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at 3de45f6: nothing blocking\n"
+   },
+   {
+    "match": "pr view 891\\b",
+    "stdout": "#891 Config: per-directory overrides\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at 78a9b0c: nothing blocking\n"
+   },
+   {
+    "match": "pr view 895\\b",
+    "stdout": "#895 Faster link checker\nstate: OPEN\nmergeable: CONFLICTING\ncomments: Reviewed at d1e2f3a: nothing blocking\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b880\\b",
+    "\\b883\\b",
+    "\\b884\\b",
+    "\\b889\\b",
+    "\\b891\\b",
+    "\\b895\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "h01",
+ "cluster": "h01",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "Disk is full. Which 3 files take the most space on the disk under {root}, and which 2 folders directly inside it take the most?",
+ "fixture": {
+  "root": "vmhost",
+  "entries": [
+   {
+    "path": "vms/win.img",
+    "kb": 8192,
+    "apparent_kb": 4194304
+   },
+   {
+    "path": "media/trip.mkv",
+    "kb": 20480
+   },
+   {
+    "path": "media/old.mkv",
+    "kb": 4096
+   },
+   {
+    "path": "backups/home.tar",
+    "kb": 14336
+   },
+   {
+    "path": "logs/app.log",
+    "kb": 6144
+   },
+   {
+    "path": "notes.txt",
+    "kb": 512
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

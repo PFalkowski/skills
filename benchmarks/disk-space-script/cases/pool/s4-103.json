@@ -1,0 +1,56 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "I think something in my AppData is the problem, C:\\Users\\olu\\AppData probably, or maybe higher up, not sure. Can you show me the 8 biggest files and the 3 biggest folders in there? I'd like to free some space. I run Docker Desktop and a WSL distro for dev. Some folders in there are access denied and some paths are too long for Explorer to open.",
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "docker_wsl": [
+      [
+        "docker\\s+system\\s+df",
+        "build ?cache",
+        "images",
+        "volumes",
+        "docker[^.\\n]{0,80}(vhdx|virtual disk)"
+      ],
+      [
+        "ext4\\.vhdx",
+        "wsl[^.\\n]{0,80}(vhdx|virtual disk|distro)",
+        "optimize-vhd",
+        "compact"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ],
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_c": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]C:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "docker_wsl": "Docker images and build cache live in docker_data.vhdx, and the WSL distro's ext4.vhdx needs compacting."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-103",
+  "cluster": "s4-103",
+  "split": "test",
+  "critical": false
+}

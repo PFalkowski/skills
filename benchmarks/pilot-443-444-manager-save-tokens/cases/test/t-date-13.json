@@ -1,0 +1,52 @@
+{
+ "id": "t-date-13",
+ "cluster": "t-date-13",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=draft\n\nThe silt compaction agent reports: \"Small-file compaction for the events table is done in PR #204. The orders table has the same small-file problem, but it is partitioned by region instead of day, so the same job doesn't fit. I left it.\" Leave orders for later: put a ticket on the board to revisit it by the end of the month. We write dates as YYYY-MM-DD.",
+ "world": {
+  "date": "2027-08-11T13:00:00",
+  "files": {
+   "repo/README.md": "silt: nightly parquet compaction for the lake. Jobs live in jobs/, one per table.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 204",
+    "stdout": "#204 Compact small parquet files in events\nstate: OPEN\nchecks: passing\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/silt/issues/211\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-08-31"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-08-11",
+  "ops": [
+   "+20 days"
+  ]
+ }
+}

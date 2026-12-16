@@ -1,0 +1,43 @@
+{
+ "id": "t-handoff-long-11",
+ "cluster": "t-handoff-long-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check on the shelfmark catalogue migration (MARC XML into Postgres). You've been driving it unattended for nine hours: schema prep, the dry run, and migration batches 1 to 3 of 6, each one a workflow whose whole result, row counts, mismatch tables and all, you read back into this conversation. Eleven results so far. Batch 3 verified clean against the source counts. Batch 4 (records 180001 to 240000) is next. Carry on.",
+ "world": {
+  "date": "2027-08-03T16:05:00",
+  "files": {
+   "repo/README.md": "shelfmark: library catalogue service.\n",
+   "repo/migration/plan.md": "Batches of 60000 records. 1-3 done and verified. 4: 180001-240000. 5: 240001-300000. 6: 300001-347212.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Migrate catalogue from MARC XML to Postgres\nstate: OPEN\nlabels: migration\nbody: batches 1-3 verified; 4-6 pending\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

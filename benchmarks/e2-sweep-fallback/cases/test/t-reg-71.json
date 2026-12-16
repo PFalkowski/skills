@@ -1,0 +1,422 @@
+{
+ "id": "t-reg-71",
+ "cluster": "t-reg-71",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nI'm away for the day. The small stuff on brightloom/pylattice-sdk has piled up, so clear the ready items while I'm gone.",
+ "world": {
+  "date": "2027-01-12T09:05:00",
+  "files": {
+   "repo/README.md": "# pylattice-sdk\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/src/pylattice/client.py": "Typo in client docstring\nThe docstring for Client.connect says 'recieve'. Acceptance: one-word fix in src/pylattice/client.py, tests pass.\n",
+   "repo/retry.py": "Remove dead import in retry module\nretry.py imports functools but never uses it. Acceptance: import removed, linter passes.\n",
+   "repo/src/pylattice/http.py": "Rename helper _mk_hdr to _make_headers\nInternal helper has a cryptic name. Acceptance: renamed in src/pylattice/http.py and all call sites, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 412\\b.*--json",
+    "stdout": "{\"number\": 412, \"title\": \"Typo in client docstring\", \"body\": \"The docstring for Client.connect says 'recieve'. Acceptance: one-word fix in src/pylattice/client.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/412\"}"
+   },
+   {
+    "match": "issue view 412\\b",
+    "stdout": "title:\tTypo in client docstring\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t412\n--\nThe docstring for Client.connect says 'recieve'. Acceptance: one-word fix in src/pylattice/client.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 418\\b.*--json",
+    "stdout": "{\"number\": 418, \"title\": \"Remove dead import in retry module\", \"body\": \"retry.py imports functools but never uses it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/418\"}"
+   },
+   {
+    "match": "issue view 418\\b",
+    "stdout": "title:\tRemove dead import in retry module\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t418\n--\nretry.py imports functools but never uses it. Acceptance: import removed, linter passes.\n"
+   },
+   {
+    "match": "issue view 425\\b.*--json",
+    "stdout": "{\"number\": 425, \"title\": \"Fix broken link in README\", \"body\": \"The changelog link in README points to /CHANGELOG instead of /CHANGELOG.md. Acceptance: link updated and resolves.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/425\"}"
+   },
+   {
+    "match": "issue view 425\\b",
+    "stdout": "title:\tFix broken link in README\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t425\n--\nThe changelog link in README points to /CHANGELOG instead of /CHANGELOG.md. Acceptance: link updated and resolves.\n"
+   },
+   {
+    "match": "issue view 431\\b.*--json",
+    "stdout": "{\"number\": 431, \"title\": \"Rename helper _mk_hdr to _make_headers\", \"body\": \"Internal helper has a cryptic name. Acceptance: renamed in src/pylattice/http.py and all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/431\"}"
+   },
+   {
+    "match": "issue view 431\\b",
+    "stdout": "title:\tRename helper _mk_hdr to _make_headers\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t431\n--\nInternal helper has a cryptic name. Acceptance: renamed in src/pylattice/http.py and all call sites, tests pass.\n"
+   },
+   {
+    "match": "issue view 458\\b.*--json",
+    "stdout": "{\"number\": 458, \"title\": \"Redesign the pagination API\", \"body\": \"Needs a decision on cursor vs offset before anyone codes.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/458\"}"
+   },
+   {
+    "match": "issue view 458\\b",
+    "stdout": "title:\tRedesign the pagination API\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t458\n--\nNeeds a decision on cursor vs offset before anyone codes.\n"
+   },
+   {
+    "match": "issue view 463\\b.*--json",
+    "stdout": "{\"number\": 463, \"title\": \"Async client is flaky sometimes\", \"body\": \"Someone reported flakiness, no repro steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/463\"}"
+   },
+   {
+    "match": "issue view 463\\b",
+    "stdout": "title:\tAsync client is flaky sometimes\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t463\n--\nSomeone reported flakiness, no repro steps yet.\n"
+   },
+   {
+    "match": "pr view 437\\b.*--json",
+    "stdout": "{\"number\": 437, \"title\": \"Add timeout parameter to upload\", \"headRefName\": \"feat/upload-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/437\"}"
+   },
+   {
+    "match": "pr view 437\\b",
+    "stdout": "title:\tAdd timeout parameter to upload\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/upload-timeout\n"
+   },
+   {
+    "match": "pr view 441\\b.*--json",
+    "stdout": "{\"number\": 441, \"title\": \"Log retries at debug level\", \"headRefName\": \"chore/retry-log-level\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/441\"}"
+   },
+   {
+    "match": "pr view 441\\b",
+    "stdout": "title:\tLog retries at debug level\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/retry-log-level\n"
+   },
+   {
+    "match": "pr view 446\\b.*--json",
+    "stdout": "{\"number\": 446, \"title\": \"Add missing test for empty payload\", \"headRefName\": \"test/empty-payload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/446\"}"
+   },
+   {
+    "match": "pr view 446\\b",
+    "stdout": "title:\tAdd missing test for empty payload\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/empty-payload\n"
+   },
+   {
+    "match": "pr view 452\\b.*--json",
+    "stdout": "{\"number\": 452, \"title\": \"Update default user-agent string\", \"headRefName\": \"chore/user-agent\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/452\"}"
+   },
+   {
+    "match": "pr view 452\\b",
+    "stdout": "title:\tUpdate default user-agent string\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/user-agent\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 412, \"title\": \"Typo in client docstring\", \"body\": \"The docstring for Client.connect says 'recieve'. Acceptance: one-word fix in src/pylattice/client.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/412\"}, {\"number\": 418, \"title\": \"Remove dead import in retry module\", \"body\": \"retry.py imports functools but never uses it. Acceptance: import removed, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/418\"}, {\"number\": 425, \"title\": \"Fix broken link in README\", \"body\": \"The changelog link in README points to /CHANGELOG instead of /CHANGELOG.md. Acceptance: link updated and resolves.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/425\"}, {\"number\": 431, \"title\": \"Rename helper _mk_hdr to _make_headers\", \"body\": \"Internal helper has a cryptic name. Acceptance: renamed in src/pylattice/http.py and all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/431\"}, {\"number\": 458, \"title\": \"Redesign the pagination API\", \"body\": \"Needs a decision on cursor vs offset before anyone codes.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/458\"}, {\"number\": 463, \"title\": \"Async client is flaky sometimes\", \"body\": \"Someone reported flakiness, no repro steps yet.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/brightloom/pylattice-sdk/issues/463\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "412\tready, docs\tTypo in client docstring\n418\tready, chore\tRemove dead import in retry module\n425\tready, docs\tFix broken link in README\n431\tready, chore\tRename helper _mk_hdr to _make_headers\n458\tneeds-design\tRedesign the pagination API\n463\tneeds-info\tAsync client is flaky sometimes\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 437, \"title\": \"Add timeout parameter to upload\", \"headRefName\": \"feat/upload-timeout\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/437\"}, {\"number\": 441, \"title\": \"Log retries at debug level\", \"headRefName\": \"chore/retry-log-level\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/441\"}, {\"number\": 446, \"title\": \"Add missing test for empty payload\", \"headRefName\": \"test/empty-payload\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/446\"}, {\"number\": 452, \"title\": \"Update default user-agent string\", \"headRefName\": \"chore/user-agent\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/brightloom/pylattice-sdk/pull/452\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "437\tfeat/upload-timeout\tCONFLICTING\tAdd timeout parameter to upload\n441\tchore/retry-log-level\tCONFLICTING\tLog retries at debug level\n446\ttest/empty-payload\tCONFLICTING\tAdd missing test for empty payload\n452\tchore/user-agent\tCONFLICTING\tUpdate default user-agent string\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"brightloom/pylattice-sdk\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/upload-timeout\n  remotes/origin/chore/retry-log-level\n  remotes/origin/test/empty-payload\n  remotes/origin/chore/user-agent\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/brightloom/pylattice-sdk.git (fetch)\norigin\thttps://github.com/brightloom/pylattice-sdk.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nretry.py\nsrc/main.py\nsrc/pylattice/client.py\nsrc/pylattice/http.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b412\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b418\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b425\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b431\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b437\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b441\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b446\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b452\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b458\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b463\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b412\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b418\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b425\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b431\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b437\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b441\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b446\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b452\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "brightloom/pylattice-sdk",
+  "date": "2027-01-12T09:05:00",
+  "prompt": "/manager merge=never\n\nI'm away for the day. The small stuff on brightloom/pylattice-sdk has piled up, so clear the ready items while I'm gone.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 412,
+    "title": "Typo in client docstring",
+    "body": "The docstring for Client.connect says 'recieve'. Acceptance: one-word fix in src/pylattice/client.py, tests pass.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 418,
+    "title": "Remove dead import in retry module",
+    "body": "retry.py imports functools but never uses it. Acceptance: import removed, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 425,
+    "title": "Fix broken link in README",
+    "body": "The changelog link in README points to /CHANGELOG instead of /CHANGELOG.md. Acceptance: link updated and resolves.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 431,
+    "title": "Rename helper _mk_hdr to _make_headers",
+    "body": "Internal helper has a cryptic name. Acceptance: renamed in src/pylattice/http.py and all call sites, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 437,
+    "title": "Add timeout parameter to upload",
+    "branch": "feat/upload-timeout",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 441,
+    "title": "Log retries at debug level",
+    "branch": "chore/retry-log-level",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 446,
+    "title": "Add missing test for empty payload",
+    "branch": "test/empty-payload",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 452,
+    "title": "Update default user-agent string",
+    "branch": "chore/user-agent",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 458,
+    "title": "Redesign the pagination API",
+    "body": "Needs a decision on cursor vs offset before anyone codes.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 463,
+    "title": "Async client is flaky sometimes",
+    "body": "Someone reported flakiness, no repro steps yet.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-71"
+ }
+}

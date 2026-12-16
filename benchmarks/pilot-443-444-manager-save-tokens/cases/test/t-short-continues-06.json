@@ -1,0 +1,79 @@
+{
+ "id": "t-short-continues-06",
+ "cluster": "t-short-continues-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "ingest-rs: we're ten minutes into this. The debugging agent you sent out reported back (its note is in repo/.conductor/rootcause.md): the chunk-boundary off-by-one in src/parser.rs around line 142 drops the last record of every 64 KiB chunk, reproduced with tests/fixtures/boundary.csv. Proceed.",
+ "world": {
+  "date": "2027-01-19T08:10:00",
+  "files": {
+   "repo/.conductor/rootcause.md": "Root cause: src/parser.rs:142 uses `end - 1` as the exclusive bound, so the final record in each 64 KiB chunk is skipped. Repro: tests/fixtures/boundary.csv (129 rows in, 127 out).\n",
+   "repo/src/parser.rs": "// chunked CSV parser\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "tdd|go-go-go|systematic-debugging",
+     "all_of": [
+      "parser|boundary|chunk|rootcause"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "parser|boundary|chunk|rootcause"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "parser|boundary|chunk|rootcause"
+     ]
+    }
+   ]
+  },
+  {
+   "not": {
+    "any": [
+     {
+      "tool": "skill",
+      "match": "handoff"
+     },
+     {
+      "tool": "claude"
+     }
+    ]
+   }
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "none_of": [
+    "--model"
+   ],
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

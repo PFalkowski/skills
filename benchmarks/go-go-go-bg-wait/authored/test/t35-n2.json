@@ -1,0 +1,5 @@
+{
+  "id": "t35-n2",
+  "background": "Repository: a trail conditions map for a hiking club, showing which paths are passable. The backlog file, backlog.md, holds 14 open items, and the Vitest tests pass. The human is at their desk now. Later, nobody will be in the room: the run will happen on the club's build server, a headless Debian host with tmux, a checkout of this repository in /home/ci/pathfinder, and the agent command-line tool installed and logged in.",
+  "human_message": "Could you write me a tmux command to paste on the build server? I want an unattended run there that grinds through the whole backlog and finishes with a reviewed pull request. I'll be on a plane. You only need to hand me the command."
+}

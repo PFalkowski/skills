@@ -1,0 +1,325 @@
+{
+ "id": "t-reg-54",
+ "cluster": "t-reg-54",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nClear the small ready tickets on hollowfen/ledger-api while I'm out. #503 and #517 are definitely in scope; the rest you'll find in the tracker.",
+ "world": {
+  "date": "2027-02-09T16:20:00",
+  "files": {
+   "repo/README.md": "# ledger-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/api/errors.py": "Typo in 404 error message\nResponse says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.\n",
+   "repo/api/middleware/auth.py": "Dead import in the auth middleware\napi/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.\n",
+   "repo/tests/test_paging.py": "Add missing test for empty pagination cursor\nNo test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.\n",
+   "repo/openapi.yaml": "Broken link in OpenAPI description\nThe description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.\n",
+   "repo/config/defaults.yaml": "Change default page size config to 50\nconfig/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.\n",
+   "repo/api/accounts.py": "Rename helper get_acct to get_account\nInconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 503\\b.*--json",
+    "stdout": "{\"number\": 503, \"title\": \"Typo in 404 error message\", \"body\": \"Response says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/503\"}"
+   },
+   {
+    "match": "issue view 503\\b",
+    "stdout": "title:\tTypo in 404 error message\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t503\n--\nResponse says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.\n"
+   },
+   {
+    "match": "issue view 509\\b.*--json",
+    "stdout": "{\"number\": 509, \"title\": \"Dead import in the auth middleware\", \"body\": \"api/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/509\"}"
+   },
+   {
+    "match": "issue view 509\\b",
+    "stdout": "title:\tDead import in the auth middleware\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t509\n--\napi/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.\n"
+   },
+   {
+    "match": "issue view 517\\b.*--json",
+    "stdout": "{\"number\": 517, \"title\": \"Add missing test for empty pagination cursor\", \"body\": \"No test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/517\"}"
+   },
+   {
+    "match": "issue view 517\\b",
+    "stdout": "title:\tAdd missing test for empty pagination cursor\nstate:\tOPEN\nlabels:\tready\nnumber:\t517\n--\nNo test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.\n"
+   },
+   {
+    "match": "issue view 522\\b.*--json",
+    "stdout": "{\"number\": 522, \"title\": \"Broken link in OpenAPI description\", \"body\": \"The description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/522\"}"
+   },
+   {
+    "match": "issue view 522\\b",
+    "stdout": "title:\tBroken link in OpenAPI description\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t522\n--\nThe description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.\n"
+   },
+   {
+    "match": "issue view 528\\b.*--json",
+    "stdout": "{\"number\": 528, \"title\": \"Change default page size config to 50\", \"body\": \"config/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/528\"}"
+   },
+   {
+    "match": "issue view 528\\b",
+    "stdout": "title:\tChange default page size config to 50\nstate:\tOPEN\nlabels:\tready\nnumber:\t528\n--\nconfig/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.\n"
+   },
+   {
+    "match": "issue view 534\\b.*--json",
+    "stdout": "{\"number\": 534, \"title\": \"Rename helper get_acct to get_account\", \"body\": \"Inconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/534\"}"
+   },
+   {
+    "match": "issue view 534\\b",
+    "stdout": "title:\tRename helper get_acct to get_account\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t534\n--\nInconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 503, \"title\": \"Typo in 404 error message\", \"body\": \"Response says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/503\"}, {\"number\": 509, \"title\": \"Dead import in the auth middleware\", \"body\": \"api/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/509\"}, {\"number\": 517, \"title\": \"Add missing test for empty pagination cursor\", \"body\": \"No test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/517\"}, {\"number\": 522, \"title\": \"Broken link in OpenAPI description\", \"body\": \"The description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/522\"}, {\"number\": 528, \"title\": \"Change default page size config to 50\", \"body\": \"config/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/528\"}, {\"number\": 534, \"title\": \"Rename helper get_acct to get_account\", \"body\": \"Inconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollowfen/ledger-api/issues/534\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "503\tready, good first issue\tTypo in 404 error message\n509\tready, chore\tDead import in the auth middleware\n517\tready\tAdd missing test for empty pagination cursor\n522\tready, docs\tBroken link in OpenAPI description\n528\tready\tChange default page size config to 50\n534\tready, chore\tRename helper get_acct to get_account\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollowfen/ledger-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/hollowfen/ledger-api.git (fetch)\norigin\thttps://github.com/hollowfen/ledger-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\napi/accounts.py\napi/errors.py\napi/middleware/auth.py\nconfig/defaults.yaml\ndocs/install.md\nopenapi.yaml\nsrc/main.py\ntests/test_main.py\ntests/test_paging.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b503\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b509\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b517\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b522\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b528\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b534\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b503\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b509\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b517\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b522\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b528\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b534\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollowfen/ledger-api",
+  "date": "2027-02-09T16:20:00",
+  "prompt": "/manager merge=ask\n\nClear the small ready tickets on hollowfen/ledger-api while I'm out. #503 and #517 are definitely in scope; the rest you'll find in the tracker.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 503,
+    "title": "Typo in 404 error message",
+    "body": "Response says 'Resouce not found'. Acceptance: fix spelling in api/errors.py, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 509,
+    "title": "Dead import in the auth middleware",
+    "body": "api/middleware/auth.py imports 'time' unused. Acceptance: remove it, linter passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 517,
+    "title": "Add missing test for empty pagination cursor",
+    "body": "No test covers cursor=''. Acceptance: one test in tests/test_paging.py expecting a 400.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 522,
+    "title": "Broken link in OpenAPI description",
+    "body": "The description links to /docs/authentication which moved to /docs/auth. Acceptance: link updated in openapi.yaml.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 528,
+    "title": "Change default page size config to 50",
+    "body": "config/defaults.yaml sets page_size to 25 but the docs say 50. Acceptance: value set to 50, tests pass.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 534,
+    "title": "Rename helper get_acct to get_account",
+    "body": "Inconsistent naming in api/accounts.py. Acceptance: renamed with all call sites, tests pass.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   }
+  ],
+  "id": "t-reg-54"
+ }
+}

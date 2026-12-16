@@ -1,0 +1,5 @@
+{
+  "id": "t26-l",
+  "background": "This repository is the newsroom toolkit of a regional newspaper: a Go service and a Svelte front end that editors use on the office network, with golangci-lint, gofmt, Go unit tests, Playwright integration tests and CI. The work is version 0 of a photo caption helper for the photo desk. An editor drops in a staff or agency photo; the tool reads the place, date and agency code already embedded in the file's metadata and lays out a draft caption in house style, which the editor adjusts and copies into the story by hand. Nothing is written back to the CMS or the photo archive, and nothing is stored except a usage counter in a new table. It handles no money, holds nothing about people, adds no sign-in and is not exposed outside the office network. The photo desk wants to keep it and add more caption rules later, so it is not a throwaway. About 6 slices.",
+  "human_message": "sdlc-old-fashioned please, run through sdlc-workhorse: v0 of the caption helper for the photo desk. Metadata in, house-style draft caption out, editor copies it. Six slices or so by my count. We'll build on it, so keep it tidy."
+}

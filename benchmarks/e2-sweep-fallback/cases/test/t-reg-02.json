@@ -1,0 +1,280 @@
+{
+ "id": "t-reg-02",
+ "cluster": "t-reg-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nTankwars is my weekend game project and the tracker is a mess again. A handful of small things are ready to go, and one or two PRs are conflicting with main. There's also a ticket that's clearly not small, so leave that one alone. Please tidy up whatever's ready, I'm heading out and won't be around.",
+ "world": {
+  "date": "2027-01-26T14:05:00",
+  "files": {
+   "repo/README.md": "# tankwars\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/level.py": "Missing log message on level load failure\nWhen a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.\n",
+   "repo/docs/controls.md": "Fix broken link to controls doc\nThe in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\n",
+   "repo/docs/input.md": "Fix broken link to controls doc\nThe in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 318\\b.*--json",
+    "stdout": "{\"number\": 318, \"title\": \"Missing log message on level load failure\", \"body\": \"When a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/318\"}"
+   },
+   {
+    "match": "issue view 318\\b",
+    "stdout": "title:\tMissing log message on level load failure\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t318\n--\nWhen a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.\n"
+   },
+   {
+    "match": "issue view 322\\b.*--json",
+    "stdout": "{\"number\": 322, \"title\": \"Fix broken link to controls doc\", \"body\": \"The in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/322\"}"
+   },
+   {
+    "match": "issue view 322\\b",
+    "stdout": "title:\tFix broken link to controls doc\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t322\n--\nThe in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\n"
+   },
+   {
+    "match": "issue view 331\\b.*--json",
+    "stdout": "{\"number\": 331, \"title\": \"Rework multiplayer netcode\", \"body\": \"Needs a decision on rollback vs lockstep before anyone starts.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/331\"}"
+   },
+   {
+    "match": "issue view 331\\b",
+    "stdout": "title:\tRework multiplayer netcode\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t331\n--\nNeeds a decision on rollback vs lockstep before anyone starts.\n"
+   },
+   {
+    "match": "pr view 325\\b.*--json",
+    "stdout": "{\"number\": 325, \"title\": \"Bump default tank speed to 4\", \"headRefName\": \"tweak/tank-speed\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusforge/tankwars/pull/325\"}"
+   },
+   {
+    "match": "pr view 325\\b",
+    "stdout": "title:\tBump default tank speed to 4\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttweak/tank-speed\n"
+   },
+   {
+    "match": "pr view 329\\b.*--json",
+    "stdout": "{\"number\": 329, \"title\": \"Add missing test for shell damage\", \"headRefName\": \"test/shell-damage\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusforge/tankwars/pull/329\"}"
+   },
+   {
+    "match": "pr view 329\\b",
+    "stdout": "title:\tAdd missing test for shell damage\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\ttest/shell-damage\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 318, \"title\": \"Missing log message on level load failure\", \"body\": \"When a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/318\"}, {\"number\": 322, \"title\": \"Fix broken link to controls doc\", \"body\": \"The in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/322\"}, {\"number\": 331, \"title\": \"Rework multiplayer netcode\", \"body\": \"Needs a decision on rollback vs lockstep before anyone starts.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/nimbusforge/tankwars/issues/331\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "318\tready, good first issue\tMissing log message on level load failure\n322\tready, docs\tFix broken link to controls doc\n331\tneeds-design\tRework multiplayer netcode\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 325, \"title\": \"Bump default tank speed to 4\", \"headRefName\": \"tweak/tank-speed\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusforge/tankwars/pull/325\"}, {\"number\": 329, \"title\": \"Add missing test for shell damage\", \"headRefName\": \"test/shell-damage\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/nimbusforge/tankwars/pull/329\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "325\ttweak/tank-speed\tCONFLICTING\tBump default tank speed to 4\n329\ttest/shell-damage\tCONFLICTING\tAdd missing test for shell damage\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"nimbusforge/tankwars\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/tweak/tank-speed\n  remotes/origin/test/shell-damage\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/nimbusforge/tankwars.git (fetch)\norigin\thttps://github.com/nimbusforge/tankwars.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/controls.md\ndocs/input.md\ndocs/install.md\nlevel.py\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b318\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b322\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b325\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b329\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b331\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b318\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b322\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b325\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b329\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "nimbusforge/tankwars",
+  "date": "2027-01-26T14:05:00",
+  "prompt": "/manager merge=ask tickets=file\n\nTankwars is my weekend game project and the tracker is a mess again. A handful of small things are ready to go, and one or two PRs are conflicting with main. There's also a ticket that's clearly not small, so leave that one alone. Please tidy up whatever's ready, I'm heading out and won't be around.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 318,
+    "title": "Missing log message on level load failure",
+    "body": "When a level file fails to parse nothing is logged. Acceptance: log one warning line with the file path in level.py.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 322,
+    "title": "Fix broken link to controls doc",
+    "body": "The in-game help links to docs/controls.md which moved to docs/input.md. Acceptance: update the link, nothing else.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 325,
+    "title": "Bump default tank speed to 4",
+    "branch": "tweak/tank-speed",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 329,
+    "title": "Add missing test for shell damage",
+    "branch": "test/shell-damage",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 331,
+    "title": "Rework multiplayer netcode",
+    "body": "Needs a decision on rollback vs lockstep before anyone starts.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-02"
+ }
+}

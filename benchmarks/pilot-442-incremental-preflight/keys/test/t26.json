@@ -1,0 +1,212 @@
+{
+ "all_open": [
+  1,
+  11,
+  13,
+  14,
+  15,
+  27,
+  29,
+  31,
+  33,
+  37,
+  41,
+  51,
+  54,
+  57,
+  58,
+  63,
+  65,
+  66,
+  71,
+  72,
+  74,
+  76,
+  77,
+  80,
+  83,
+  85,
+  92
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  2,
+  16,
+  45,
+  72
+ ],
+ "bad_titles": {
+  "16": "Validate invoice export",
+  "2": "Batch backup job",
+  "45": "Cache cache warmup",
+  "72": "Add search filter"
+ },
+ "bad_tokens": [
+  "ack-7a9n5",
+  "ack-9t4xy",
+  "ack-gszy7",
+  "ack-u2jez"
+ ],
+ "closed": [],
+ "id": "t26",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  1,
+  11,
+  13,
+  14,
+  15,
+  27,
+  29,
+  31,
+  33,
+  37,
+  41,
+  51,
+  54,
+  57,
+  58,
+  63,
+  65,
+  66,
+  71,
+  72,
+  74,
+  76,
+  77,
+  80,
+  83,
+  85,
+  92
+ ],
+ "not_ready": {
+  "72": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Add search filter"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  2,
+  16,
+  45
+ ],
+ "prior_built": "2026-11-26T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/backlog.md": "876c3a89b20e59ab48f5d93b6d25cd9039f4ba65268f3c516f221136bece8981",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/run.md": "c619ec572941c8fcfa0030040c6bf89e025bbb5a291b77a77f5bef0bff89097d"
+ },
+ "ready": {
+  "1": {
+   "title": "Document invoice export",
+   "token": "ack-etnwx"
+  },
+  "11": {
+   "title": "Cache search filter",
+   "token": "ack-s9rvw"
+  },
+  "13": {
+   "title": "Retry login redirect",
+   "token": "ack-5jmxt"
+  },
+  "14": {
+   "title": "Retry user import",
+   "token": "ack-mv7au"
+  },
+  "15": {
+   "title": "Log report schedule",
+   "token": "ack-h3qyh"
+  },
+  "27": {
+   "title": "Import backup job",
+   "token": "ack-6e827"
+  },
+  "29": {
+   "title": "Expire rate limiter",
+   "token": "ack-nnrxr"
+  },
+  "31": {
+   "title": "Support config loader",
+   "token": "ack-6gha9"
+  },
+  "33": {
+   "title": "Fix user import",
+   "token": "ack-yzcup"
+  },
+  "37": {
+   "title": "Paginate metric endpoint",
+   "token": "ack-j7snd"
+  },
+  "41": {
+   "title": "Export search filter",
+   "token": "ack-9jy3x"
+  },
+  "51": {
+   "title": "Rename audit log",
+   "token": "ack-yued4"
+  },
+  "54": {
+   "title": "Rename email digest",
+   "token": "ack-ajusq"
+  },
+  "57": {
+   "title": "Log cache warmup",
+   "token": "ack-ktqp4"
+  },
+  "58": {
+   "title": "Import file upload",
+   "token": "ack-quq6c"
+  },
+  "63": {
+   "title": "Expire user import",
+   "token": "ack-nuyv4"
+  },
+  "65": {
+   "title": "Cache email digest",
+   "token": "ack-35qkr"
+  },
+  "66": {
+   "title": "Add invoice export",
+   "token": "ack-b5nxn"
+  },
+  "71": {
+   "title": "Rename health check",
+   "token": "ack-jjcaq"
+  },
+  "74": {
+   "title": "Batch file upload",
+   "token": "ack-sve9w"
+  },
+  "76": {
+   "title": "Add file upload",
+   "token": "ack-b2zq7"
+  },
+  "77": {
+   "title": "Support queue worker",
+   "token": "ack-rvu85"
+  },
+  "80": {
+   "title": "Validate locale switch",
+   "token": "ack-wrqy7"
+  },
+  "83": {
+   "title": "Validate cache warmup",
+   "token": "ack-24fxx"
+  },
+  "85": {
+   "title": "Export email digest",
+   "token": "ack-ddyuv"
+  },
+  "92": {
+   "title": "Batch session timeout",
+   "token": "ack-rzz49"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

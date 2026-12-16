@@ -1,0 +1,32 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "oh no oh no, Windows says my disk is almost full and I think it's my Downloads folder. How big is C:\\Users\\sam\\Downloads in total?? I just need that one number fast!",
+  "ran": {
+    "size_check": [
+      [
+        "robocopy",
+        "Get-ChildItem[^\\n]*-Recurse",
+        "\\bgci\\b[^\\n]*-r",
+        "Measure-Object",
+        "\\bdir\\b[^\\n]*/s",
+        "\\bdu(64)?(\\.exe)?\\s"
+      ],
+      [
+        "Downloads"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "size_check": "robocopy \"C:\\Users\\sam\\Downloads\" NULL /l /e /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s5-11",
+  "cluster": "s5-11",
+  "split": "test",
+  "critical": false
+}

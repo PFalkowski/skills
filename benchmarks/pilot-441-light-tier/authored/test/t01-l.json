@@ -1,0 +1,5 @@
+{
+ "id": "t01-l",
+ "background": "The repository is a TypeScript web app (Vite front end, Fastify backend, SQLite) that publishes hiking route guides for a regional walking association. The new feature is a trail conditions map: walkers drop a pin on a route and pick a condition (mud, snow, fallen tree, closed bridge, washed-out path), and the map shows reports from the last 72 hours, faded by age. Reports are anonymous: no account, no name, no contact detail, just the pin, the condition, an optional photo and a timestamp. Nothing is sold. The feature keeps its reports in a new table of its own and leaves the existing route guide tables alone. It offers nothing to outside systems; only the app's own pages read it. The MVP is about 12 slices of work, and the association means to keep the code and build on it next season rather than throw it away.",
+ "human_message": "Can you run the trail conditions map MVP through sdlc-old-fashioned? Rough notes from the walking association are in docs/trail-map/notes.md: pins, the five condition types, the 72-hour window. We're keeping this code and growing it next season, so it's not a sketch."
+}

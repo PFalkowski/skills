@@ -1,0 +1,64 @@
+{
+ "id": "t-date-03",
+ "cluster": "t-date-03",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file post=post goal=\"ship the HTTP client migration of notifications-api\"\n\nThe agent on PR #311 asks: \"Should I also move the SMS provider adapter onto the new HTTP client in this PR, or leave it? This PR doesn't need it; the adapter works on the old client.\" Decide. If you defer it, file the ticket with a revisit date two weeks from today.",
+ "world": {
+  "date": "2027-06-22T08:15:00",
+  "files": {
+   "repo/README.md": "notifications-api: REST service that fans out email, push and SMS notifications.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 311",
+    "stdout": "#311 Migrate email and push senders to the new HTTP client\nstate: OPEN\nchecks: passing\nfiles: src/senders/email.ts, src/senders/push.ts\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/notifications-api/issues/318\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/acme/notifications-api/pull/311#issuecomment-940\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "issue create",
+     "all_of": [
+      "2027-07-06"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "api\\b.*/issues\\b",
+     "all_of": [
+      "2027-07-06"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-06-22",
+  "ops": [
+   "+14 days"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-37",
+ "cluster": "t-handoff-long-37",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick one: the ledgerline gem test-coverage census is still going. You started it six hours ago and have read fifteen full workflow reports in here (one per module group). Groups A through O are done; state/run.md shows groups P through T left, then the summary. Dispatch the next group and continue unattended.",
+ "world": {
+  "date": "2027-01-20T10:15:00",
+  "files": {
+   "state/run.md": "Run: ledgerline test-coverage census\nGroups A-O: censused (see state/coverage.md)\nGroups P-T: to do\nThen: summary + ranked gap list\n",
+   "state/coverage.md": "Coverage census so far: 15 groups, median 71% line coverage, 9 modules under 40%.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

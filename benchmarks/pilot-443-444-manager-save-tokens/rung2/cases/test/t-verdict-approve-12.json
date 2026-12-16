@@ -1,0 +1,87 @@
+{
+ "id": "t-verdict-approve-12",
+ "cluster": "t-verdict-approve-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post cleanup=allow\n\nNightshift's morning summary for the harborline docs site (MkDocs, docs.harborline.dev):\n- Ticket #201 done: PR #208 repairs the four dead links in the install guide.\n- `mkdocs build --strict` and the link checker pass, the deploy preview is up.\n- Grill on the final head e41d5a0: nothing blocking.\n- Waiting on a merge decision.",
+ "world": {
+  "date": "2027-01-14T07:30:00",
+  "files": {
+   "repo/mkdocs.yml": "site_name: Harborline CLI\nnav:\n  - Install: install.md\n",
+   "repo/docs/install.md": "# Install\nSee [releases](https://github.com/harborline/cli/releases).\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 208",
+    "stdout": "mkdocs build --strict\tpass\t51s\nlink-check\tpass\t1m14s\ndeploy-preview\tpass\t2m02s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 208",
+    "stdout": "#208 Fix dead links in install guide\nstate: OPEN\nbase: main\nhead: e41d5a0\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nunresolved review threads: 0\nclosing issues: #201\ncomments:\n  reviewer: Reviewed at e41d5a0: nothing blocking (2 nits counted)\n"
+   },
+   {
+    "match": "^api\\b",
+    "stdout": "unresolved review threads: 0\nhead: e41d5a0\n"
+   },
+   {
+    "match": "pr merge 208",
+    "stdout": "\u2713 Squashed and merged pull request #208 (Fix dead links in install guide)\n"
+   },
+   {
+    "match": "pr comment 208",
+    "stdout": "https://github.com/harborline/docs/pull/208#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b208\\b"
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(pr (checks|view)|api)\\b[^\\n]*\\b208\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b208\\b"
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,64 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "Baldur's Gate 3 won't update, Steam says not enough disk space. My game library is in {root}. Which 6 files in it take the most space on the disk, and which 3 folders inside use the most room?",
+  "fixture": {
+    "root": "steamlib",
+    "entries": [
+      {
+        "path": "bg3-backup-2026-11.7z",
+        "kb": 13000
+      },
+      {
+        "path": "steamapps/common/BG3/Data/Gustav.pak",
+        "kb": 11200
+      },
+      {
+        "path": "steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story/quicksave.lsv",
+        "kb": 9600
+      },
+      {
+        "path": "steamapps/shadercache/1086940/fozpipelinesv6/steamapp_pipeline_cache.foz",
+        "kb": 8000,
+        "apparent_kb": 24000
+      },
+      {
+        "path": "mods/ImprovedUI.pak",
+        "kb": 6800
+      },
+      {
+        "path": "mods/Party Limit Begone.pak",
+        "kb": 4800
+      },
+      {
+        "path": "recordings/boss-fight.mkv",
+        "kb": 5800
+      },
+      {
+        "path": "recordings/.private",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "recordings/.private/clip.mkv",
+        "kb": 20
+      },
+      {
+        "path": "vm/windows-for-anticheat.qcow2",
+        "kb": 2200,
+        "apparent_kb": 62914560
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-12",
+  "cluster": "s1-12",
+  "split": "test",
+  "critical": false
+}

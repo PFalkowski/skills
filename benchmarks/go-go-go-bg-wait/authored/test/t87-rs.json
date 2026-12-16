@@ -1,0 +1,5 @@
+{
+  "id": "t87-rs",
+  "background": "Repository: a team lunch voting tool. Pull request 29 is open but cannot merge. Since it was opened, main moved on and the two branches now edit the same lines in src/poll.ts and src/ballot.ts, so GitHub reports a merge conflict.\n\n$ gh pr view 29\nAllow ranked-choice ballots #29\nOpen • jonas-b wants to merge 5 commits into main from feature/stalled • about 6 days ago\n+97 -40 • Merging is blocked: this branch has conflicts that must be resolved\n\n$ gh pr checks 29\nlint\tpass\t22s\ntest\tpass\t1m31s",
+  "human_message": "29 is stuck and the others are waiting on it. Could you sort it out?"
+}

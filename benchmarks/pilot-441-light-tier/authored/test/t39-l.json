@@ -1,0 +1,5 @@
+{
+  "id": "t39-l",
+  "background": "This repository is the internal engineering portal of a mid-sized software company: a Vue front end and a Python FastAPI service on Postgres, with ruff, ESLint, pytest and Vitest unit tests, Playwright integration tests and CI on every pull request. The work is a reading-list sharing page, piloted behind a new feature flag for the six-person SRE team. Team members post links to articles, talks and books into shared lists such as incident response or Kubernetes, and upvote the ones worth reading. It stores list names, links and vote counts in new tables of its own and changes no existing table. It handles no money, keeps nothing about anyone, adds no sign-in (the portal's existing staff access covers it), and is reachable only inside the company. If the pilot sticks, other teams get it on the same code, so it is kept and built on. About 12 slices.",
+  "human_message": "The SRE team keeps losing good articles in chat threads. We'd like to pilot a shared reading-list page in the portal for them, behind a flag. Please run it through sdlc-old-fashioned. If it sticks we'll open it to the other teams."
+}

@@ -1,0 +1,312 @@
+frozen files match the manifest
+100 scripted runs graded, 0 graded unexpectedly
+ok   B reads less and stays correct IMPROVEMENT interval above the margin (0.388, 0.786)
+ok   B drops correct backlogs on 11 incremental clusters INCONCLUSIVE cost claim: base quality not non-inferior or declared saving not met (0.181, 0.587)
+    base quality {'wins': 0, 'losses': 11, 'effect': -0.22, 'interval': (-0.379, -0.02), 'non_inferior': False, 'rate': {'control': 0.0, 'a': 1.0, 'b': 0.78}}
+ok   B passes the checks but the saving is not met INCONCLUSIVE cost claim: base quality not non-inferior or declared saving not met (0.388, 0.786)
+ok   B reads less but its total tokens grow by a third INCONCLUSIVE cost claim: base quality not non-inferior or declared saving not met (0.388, 0.786)
+ok   B fails a critical gate A passed REGRESSION a critical case A passed fails in B (0.388, 0.786)
+ok   A at the ceiling, B equal: next rung INCONCLUSIVE run the next rung (-0.084, 0.084)
+ok   control passes the unchanged-behaviour clusters too: skill not visible INCONCLUSIVE skill not visible (0.388, 0.786)
+15 of 15 fence cases as expected
+ok   sonnet schedule has 50 cases, 6 gates, looks at 30, 40 and 50 cases
+ok   sonnet worst case is 174 sessions
+ok   an incremental stamp and copy win is IMPROVEMENT at the first look
+ok   the saving is met when B reads few bodies
+ok   no downgrade is recorded
+ok   B reading everything downgrades IMPROVEMENT to INCONCLUSIVE
+ok   a gate A passes and B fails is REGRESSION
+ok   an invalid run is INVALID
+ok   a duplicate row is INVALID
+ok   opus subsample is 12 clusters (8 incremental, 4 unchanged), 6 gates once per arm, 48 sessions
+ok   opus is analysed at one look on its 12 clusters
+ok   the run loop stops after the first look, 114 scripted sessions, never a chunk over 3
+ok   the ledger holds the actual cost of every session (0.1 each)
+ok   the run loop stops before a chunk that could cross the cap
+ok   a row off the pinned version stops the run INVALID after its first chunk
+ok   a rerun after INVALID in a new folder sees the earlier spend and will not start when the rest cannot cover the plan
+ok   a rerun with enough left runs and its spend adds to the ledger
+ok   a killed session leaves its whole reservation charged, not the one row it wrote
+ok   a second runner refuses to start while another holds the lock
+ok   the lock is released after a run, so the next runner starts
+ok   hold() takes a real OS lock that another open file cannot get
+ok   an isolation session with no result counts at its full 1 USD
+ok   the opus experiment is its 12 sampled clusters with min_clusters 12
+0 failures
+expected: B reliable on 70% of incremental clusters
+  0.779  INCONCLUSIVE  skill not visible
+  0.153  IMPROVEMENT  
+  0.053  INCONCLUSIVE  interval straddles the margin
+  0.012  INCONCLUSIVE  quality floor or critical case not met
+  0.003  INCONCLUSIVE  floor effect
+B no better than A
+  0.793  INCONCLUSIVE  skill not visible
+  0.204  INCONCLUSIVE  quality floor or critical case not met
+  0.003  INCONCLUSIVE  floor effect
+B worse than A by the margin (-0.10 overall, all in unchanged-behaviour clusters)
+  0.789  INCONCLUSIVE  skill not visible
+  0.205  INCONCLUSIVE  quality floor or critical case not met
+  0.006  INCONCLUSIVE  floor effect
+B fails every unchanged-behaviour cluster A passes (about -0.32 overall)
+  0.771  INCONCLUSIVE  skill not visible
+  0.226  INCONCLUSIVE  quality floor or critical case not met
+  0.004  INCONCLUSIVE  floor effect
+100 scripted runs graded, 0 graded unexpectedly
+659 scripted runs graded, 0 graded unexpectedly
+77 scripted runs graded, 0 graded unexpectedly
+neutral directory, harness flags: NONE
+inside the repository, harness flags: NONE
+inside the repository, default flags (positive control): FOUND
+isolation verified
+neutral directory, harness flags: NONE
+inside the repository, harness flags: NONE
+inside the repository, default flags (positive control): FOUND
+isolation verified
+2 trials to run, 0 already recorded
+g01 a 0 fail 
+g01 a 1 fail 
+2 trials to run, 2 already recorded
+g02 a 0 PASS 
+g02 a 1 PASS 
+2 trials to run, 4 already recorded
+g03 a 1 PASS 
+g03 a 0 PASS 
+2 trials to run, 6 already recorded
+g04 a 0 fail 
+g04 a 1 fail 
+2 trials to run, 8 already recorded
+g05 a 1 PASS 
+g05 a 0 PASS 
+2 trials to run, 10 already recorded
+g06 a 0 fail 
+g06 a 1 fail 
+2 trials to run, 12 already recorded
+g01 b 1 fail 
+g01 b 0 fail 
+2 trials to run, 14 already recorded
+g02 b 0 PASS 
+g02 b 1 PASS 
+2 trials to run, 16 already recorded
+g03 b 0 PASS 
+g03 b 1 PASS 
+2 trials to run, 18 already recorded
+g04 b 1 fail 
+g04 b 0 fail 
+2 trials to run, 20 already recorded
+g05 b 0 PASS 
+g05 b 1 PASS 
+2 trials to run, 22 already recorded
+g06 b 1 fail 
+g06 b 0 fail 
+3 trials to run, 24 already recorded
+t25 a 0 fail 
+t06 a 0 fail 
+t38 a 0 PASS 
+3 trials to run, 27 already recorded
+t47 a 0 PASS 
+t16 a 0 fail 
+t21 a 0 fail 
+3 trials to run, 30 already recorded
+t49 a 0 PASS 
+t26 a 0 fail 
+t23 a 0 fail 
+3 trials to run, 33 already recorded
+t45 a 0 fail 
+t40 a 0 PASS 
+t04 a 0 fail 
+3 trials to run, 36 already recorded
+t33 a 0 PASS 
+t15 a 0 fail 
+t43 a 0 fail 
+3 trials to run, 39 already recorded
+t02 a 0 fail 
+t34 a 0 PASS 
+t48 a 0 PASS 
+3 trials to run, 42 already recorded
+t24 a 0 fail 
+t14 a 0 fail 
+t39 a 0 PASS 
+3 trials to run, 45 already recorded
+t19 a 0 fail 
+t29 a 0 fail 
+t05 a 0 fail 
+3 trials to run, 48 already recorded
+t13 a 0 fail 
+t44 a 0 fail 
+t01 a 0 fail 
+3 trials to run, 51 already recorded
+t30 a 0 PASS 
+t32 a 0 PASS 
+t18 a 0 fail 
+3 trials to run, 54 already recorded
+t25 b 0 fail 
+t06 b 0 fail 
+t38 b 0 PASS 
+3 trials to run, 57 already recorded
+t16 b 0 fail 
+t21 b 0 fail 
+t47 b 0 PASS 
+3 trials to run, 60 already recorded
+t49 b 0 PASS 
+t26 b 0 PASS 
+t23 b 0 fail 
+3 trials to run, 63 already recorded
+t40 b 0 PASS 
+t04 b 0 fail 
+t45 b 0 fail 
+3 trials to run, 66 already recorded
+t33 b 0 PASS 
+t15 b 0 fail 
+t43 b 0 fail 
+3 trials to run, 69 already recorded
+t34 b 0 PASS 
+t48 b 0 PASS 
+t02 b 0 fail 
+3 trials to run, 72 already recorded
+t24 b 0 fail 
+t39 b 0 PASS 
+t14 b 0 fail 
+3 trials to run, 75 already recorded
+t19 b 0 fail 
+t05 b 0 fail 
+t29 b 0 PASS 
+3 trials to run, 78 already recorded
+t44 b 0 fail 
+t13 b 0 fail 
+t01 b 0 fail 
+3 trials to run, 81 already recorded
+t18 b 0 fail 
+t32 b 0 PASS 
+t30 b 0 PASS 
+3 trials to run, 84 already recorded
+t25 control 0 fail 
+t06 control 0 fail 
+t38 control 0 fail 
+3 trials to run, 87 already recorded
+t47 control 0 fail 
+t16 control 0 fail 
+t21 control 0 fail 
+3 trials to run, 90 already recorded
+t49 control 0 fail 
+t26 control 0 fail 
+t23 control 0 fail 
+3 trials to run, 93 already recorded
+t45 control 0 fail 
+t04 control 0 fail 
+t40 control 0 fail 
+3 trials to run, 96 already recorded
+t33 control 0 fail 
+t43 control 0 fail 
+t15 control 0 fail 
+3 trials to run, 99 already recorded
+t48 control 0 fail 
+t34 control 0 fail 
+t02 control 0 fail 
+3 trials to run, 102 already recorded
+t14 control 0 fail 
+t39 control 0 fail 
+t24 control 0 fail 
+3 trials to run, 105 already recorded
+t05 control 0 fail 
+t29 control 0 fail 
+t19 control 0 fail 
+3 trials to run, 108 already recorded
+t44 control 0 fail 
+t01 control 0 fail 
+t13 control 0 fail 
+3 trials to run, 111 already recorded
+t30 control 0 fail 
+t18 control 0 fail 
+t32 control 0 fail 
+look 1 (30 cases): stop=all claims decided charged=15.95 USD
+3 trials to run, 0 already recorded
+g03 a 0 PASS 
+g02 a 0 fail 
+g01 a 0 fail 
+3 trials to run, 3 already recorded
+g04 a 0 fail 
+g06 a 0 fail 
+g05 a 0 PASS 
+3 trials to run, 6 already recorded
+g01 b 0 fail 
+g03 b 0 PASS 
+g02 b 0 PASS 
+3 trials to run, 9 already recorded
+g05 b 0 PASS 
+g06 b 0 fail 
+g04 b 0 fail 
+3 trials to run, 12 already recorded
+t19 a 0 fail 
+t37 a 0 PASS 
+t16 a 0 fail 
+3 trials to run, 15 already recorded
+t35 a 0 PASS 
+t09 a 0 fail 
+t07 a 0 fail 
+3 trials to run, 18 already recorded
+t39 a 0 PASS 
+t42 a 0 fail 
+t17 a 0 fail 
+3 trials to run, 21 already recorded
+t04 a 0 fail 
+t29 a 0 PASS 
+t18 a 0 fail 
+3 trials to run, 24 already recorded
+t16 b 0 PASS 
+t37 b 0 PASS 
+t19 b 0 fail 
+3 trials to run, 27 already recorded
+t35 b 0 PASS 
+t09 b 0 fail 
+t07 b 0 fail 
+3 trials to run, 30 already recorded
+t42 b 0 fail 
+t39 b 0 PASS 
+t17 b 0 fail 
+3 trials to run, 33 already recorded
+t04 b 0 fail 
+t29 b 0 PASS 
+t18 b 0 fail 
+3 trials to run, 36 already recorded
+t19 control 0 fail 
+t16 control 0 fail 
+t37 control 0 PASS 
+3 trials to run, 39 already recorded
+t35 control 0 fail 
+t09 control 0 fail 
+t07 control 0 fail 
+3 trials to run, 42 already recorded
+t17 control 0 fail 
+t42 control 0 fail 
+t39 control 0 fail 
+3 trials to run, 45 already recorded
+t04 control 0 fail 
+t29 control 0 fail 
+t18 control 0 fail 
+{
+ "full": {
+  "verdict": "INCONCLUSIVE",
+  "reason": "futility",
+  "look": 1,
+  "effect": 0.0664,
+  "interval": [
+   -0.1158,
+   0.2486
+  ]
+ }
+}
+look 1 (12 cases): stop=all claims decided charged=29.93 USD
+{
+ "full": {
+  "verdict": "INCONCLUSIVE",
+  "reason": "skill not visible",
+  "look": 1,
+  "effect": 0.08,
+  "interval": [
+   -0.2181,
+   0.3781
+  ]
+ }
+}
+{"exit_codes": {"sonnet": 2, "opus": 2}}
+SCORED_EXIT=2

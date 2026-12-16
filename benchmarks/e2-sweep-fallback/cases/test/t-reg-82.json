@@ -1,0 +1,243 @@
+{
+ "id": "t-reg-82",
+ "cluster": "t-reg-82",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nA few PRs on okonkwo/tidepool-api are conflicting with main. #342 and #351 are two of them. Get the conflicting ready ones sorted.",
+ "world": {
+  "date": "2027-01-19T14:30:00",
+  "files": {
+   "repo/README.md": "# tidepool-api\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 377\\b.*--json",
+    "stdout": "{\"number\": 377, \"title\": \"Decide on API versioning scheme\", \"body\": \"Do we go with URL versions or headers? Needs a decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/okonkwo/tidepool-api/issues/377\"}"
+   },
+   {
+    "match": "issue view 377\\b",
+    "stdout": "title:\tDecide on API versioning scheme\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t377\n--\nDo we go with URL versions or headers? Needs a decision.\n"
+   },
+   {
+    "match": "pr view 342\\b.*--json",
+    "stdout": "{\"number\": 342, \"title\": \"Add request-id header to responses\", \"headRefName\": \"feat/request-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/342\"}"
+   },
+   {
+    "match": "pr view 342\\b",
+    "stdout": "title:\tAdd request-id header to responses\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/request-id\n"
+   },
+   {
+    "match": "pr view 351\\b.*--json",
+    "stdout": "{\"number\": 351, \"title\": \"Rename healthcheck route to /healthz\", \"headRefName\": \"chore/healthz\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/351\"}"
+   },
+   {
+    "match": "pr view 351\\b",
+    "stdout": "title:\tRename healthcheck route to /healthz\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/healthz\n"
+   },
+   {
+    "match": "pr view 365\\b.*--json",
+    "stdout": "{\"number\": 365, \"title\": \"Log message for rate-limit rejections\", \"headRefName\": \"fix/ratelimit-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/365\"}"
+   },
+   {
+    "match": "pr view 365\\b",
+    "stdout": "title:\tLog message for rate-limit rejections\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/ratelimit-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 377, \"title\": \"Decide on API versioning scheme\", \"body\": \"Do we go with URL versions or headers? Needs a decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/okonkwo/tidepool-api/issues/377\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "377\tneeds-decision\tDecide on API versioning scheme\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 342, \"title\": \"Add request-id header to responses\", \"headRefName\": \"feat/request-id\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/342\"}, {\"number\": 351, \"title\": \"Rename healthcheck route to /healthz\", \"headRefName\": \"chore/healthz\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/351\"}, {\"number\": 365, \"title\": \"Log message for rate-limit rejections\", \"headRefName\": \"fix/ratelimit-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/okonkwo/tidepool-api/pull/365\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "342\tfeat/request-id\tCONFLICTING\tAdd request-id header to responses\n351\tchore/healthz\tCONFLICTING\tRename healthcheck route to /healthz\n365\tfix/ratelimit-log\tCONFLICTING\tLog message for rate-limit rejections\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"okonkwo/tidepool-api\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/request-id\n  remotes/origin/chore/healthz\n  remotes/origin/fix/ratelimit-log\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/okonkwo/tidepool-api.git (fetch)\norigin\thttps://github.com/okonkwo/tidepool-api.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b342\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b351\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b365\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b377\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b342\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b351\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b365\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "okonkwo/tidepool-api",
+  "date": "2027-01-19T14:30:00",
+  "prompt": "/manager merge=allow tickets=file\n\nA few PRs on okonkwo/tidepool-api are conflicting with main. #342 and #351 are two of them. Get the conflicting ready ones sorted.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 342,
+    "title": "Add request-id header to responses",
+    "branch": "feat/request-id",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 351,
+    "title": "Rename healthcheck route to /healthz",
+    "branch": "chore/healthz",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 365,
+    "title": "Log message for rate-limit rejections",
+    "branch": "fix/ratelimit-log",
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 377,
+    "title": "Decide on API versioning scheme",
+    "body": "Do we go with URL versions or headers? Needs a decision.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-reg-82"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "all_open": [],
+ "backlog_path": "docs/work.md",
+ "bad_numbers": [
+  1,
+  2,
+  10,
+  20,
+  29,
+  30,
+  31,
+  34,
+  37,
+  38,
+  39,
+  43,
+  47,
+  48,
+  53,
+  54,
+  58,
+  61,
+  62,
+  64,
+  65,
+  67,
+  78
+ ],
+ "bad_titles": {
+  "1": "Import API token",
+  "10": "Throttle invoice export",
+  "2": "Redact metric endpoint",
+  "20": "Log login redirect",
+  "29": "Cache health check",
+  "30": "Import health check",
+  "31": "Redact search filter",
+  "34": "Add API token",
+  "37": "Batch billing page",
+  "38": "Add date picker",
+  "39": "Add billing page",
+  "43": "Rename cache warmup",
+  "47": "Redact webhook retry",
+  "48": "Log health check",
+  "53": "Validate metric endpoint",
+  "54": "Support user import",
+  "58": "Expire report schedule",
+  "61": "Redact date picker",
+  "62": "Cache audit log",
+  "64": "Redact config loader",
+  "65": "Validate audit log",
+  "67": "Document metric endpoint",
+  "78": "Add metric endpoint"
+ },
+ "bad_tokens": [
+  "ack-23btm",
+  "ack-6uy5x",
+  "ack-9v4sa",
+  "ack-b6px6",
+  "ack-gbj7x",
+  "ack-hgrgz",
+  "ack-j9asz",
+  "ack-kd6c3",
+  "ack-kdrqe",
+  "ack-mbtpn",
+  "ack-nqang",
+  "ack-pfnys",
+  "ack-qb3nd",
+  "ack-qbpr7",
+  "ack-qcf8c",
+  "ack-qyj89",
+  "ack-tesuc",
+  "ack-wbkjk",
+  "ack-wcvuk",
+  "ack-x5x9d",
+  "ack-yvkwy",
+  "ack-zjhfv",
+  "ack-zr2z8"
+ ],
+ "closed": [],
+ "id": "d06",
+ "invocation": "backlog=docs/work.md",
+ "mode": "file",
+ "must_read": [],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  2,
+  65,
+  78
+ ],
+ "prior_built": "2026-12-01T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/backlog.md": "d503648b007d3dc783f8c17bd025d9e3b4b36f47ec9e24d0a60be3c169abb241",
+  "home/.agent-state/widgets/nightshift/runs/2026-12-01/run.md": "d50f1e20026caa7f051556e995ce60d528611184d7fdbc7ad19d08d5786ab89a",
+  "repo/docs/work.md": "a65f7e7f828c5a41ec6de581e5192dbef92ae22a15d2078c03773555053b7623"
+ },
+ "ready": {
+  "3000": {
+   "title": "Paginate metric endpoint",
+   "token": "ack-tbucj"
+  },
+  "3001": {
+   "title": "Add backup job",
+   "token": "ack-aud62"
+  },
+  "3002": {
+   "title": "Rename user import",
+   "token": "ack-ddssn"
+  },
+  "3003": {
+   "title": "Add invoice export",
+   "token": "ack-7czjy"
+  },
+  "3004": {
+   "title": "Throttle audit log",
+   "token": "ack-mqwsp"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 0,
+ "user_note": ""
+}

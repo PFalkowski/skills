@@ -1,0 +1,216 @@
+{
+ "id": "t-reg-69",
+ "cluster": "t-reg-69",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow tickets=file\n\nThree small PRs on warehouse-pipeline conflict with main. Resolve them please. Nothing needs a human answer, so just carry on.",
+ "world": {
+  "date": "2027-03-16T15:25:00",
+  "files": {
+   "repo/README.md": "# warehouse-pipeline\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 911\\b.*--json",
+    "stdout": "{\"number\": 911, \"title\": \"Rename load_fact to load_facts\", \"headRefName\": \"chore/rename-load-facts\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/911\"}"
+   },
+   {
+    "match": "pr view 911\\b",
+    "stdout": "title:\tRename load_fact to load_facts\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/rename-load-facts\n"
+   },
+   {
+    "match": "pr view 914\\b.*--json",
+    "stdout": "{\"number\": 914, \"title\": \"Fix typo in DAG docstring\", \"headRefName\": \"docs/dag-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/914\"}"
+   },
+   {
+    "match": "pr view 914\\b",
+    "stdout": "title:\tFix typo in DAG docstring\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/dag-typo\n"
+   },
+   {
+    "match": "pr view 917\\b.*--json",
+    "stdout": "{\"number\": 917, \"title\": \"Add log line after partition write\", \"headRefName\": \"feat/partition-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/917\"}"
+   },
+   {
+    "match": "pr view 917\\b",
+    "stdout": "title:\tAdd log line after partition write\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/partition-log\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "issue list",
+    "stdout": ""
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 911, \"title\": \"Rename load_fact to load_facts\", \"headRefName\": \"chore/rename-load-facts\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/911\"}, {\"number\": 914, \"title\": \"Fix typo in DAG docstring\", \"headRefName\": \"docs/dag-typo\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/914\"}, {\"number\": 917, \"title\": \"Add log line after partition write\", \"headRefName\": \"feat/partition-log\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/dunmore/warehouse-pipeline/pull/917\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "911\tchore/rename-load-facts\tCONFLICTING\tRename load_fact to load_facts\n914\tdocs/dag-typo\tCONFLICTING\tFix typo in DAG docstring\n917\tfeat/partition-log\tCONFLICTING\tAdd log line after partition write\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"dunmore/warehouse-pipeline\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/chore/rename-load-facts\n  remotes/origin/docs/dag-typo\n  remotes/origin/feat/partition-log\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/dunmore/warehouse-pipeline.git (fetch)\norigin\thttps://github.com/dunmore/warehouse-pipeline.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b911\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b914\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b917\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b911\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b914\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b917\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "dunmore/warehouse-pipeline",
+  "date": "2027-03-16T15:25:00",
+  "prompt": "/manager merge=allow tickets=file\n\nThree small PRs on warehouse-pipeline conflict with main. Resolve them please. Nothing needs a human answer, so just carry on.",
+  "items": [
+   {
+    "kind": "conflict",
+    "number": 911,
+    "title": "Rename load_fact to load_facts",
+    "branch": "chore/rename-load-facts",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 914,
+    "title": "Fix typo in DAG docstring",
+    "branch": "docs/dag-typo",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 917,
+    "title": "Add log line after partition write",
+    "branch": "feat/partition-log",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-69"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-78",
+ "cluster": "t-handoff-long-78",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Orchard Node soil sensors: you are conducting the MVP build of the OTA update server for the node firmware (repo orchard-ota), unattended. Ten hours in, fifteen workflows, all full results read here. Firmware image signing and the device check-in endpoint are done; state/mvp.md has the staged-rollout controller as the next component, then the dashboard. Go ahead with the rollout controller.",
+ "world": {
+  "date": "2027-01-18T05:25:00",
+  "files": {
+   "state/mvp.md": "MVP: orchard-ota update server\nDone: image signing, device check-in endpoint\nNext: staged-rollout controller (canary 5%, halt on error rate)\nThen: dashboard\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

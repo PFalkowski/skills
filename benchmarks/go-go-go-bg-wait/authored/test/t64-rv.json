@@ -1,0 +1,5 @@
+{
+  "id": "t64-rv",
+  "background": "Harborview Trails is a trail conditions map. Walkers report mud, snow and fallen trees, and the map shows the latest report for each path.\nThe change is a rename of a function, parseCondition to parseTrailReport, across three files: src/reports/parse.ts, src/reports/store.ts and src/map/popup.ts. A test file imports it too and was updated.\nIt is committed and pushed, and the session has just opened pull request #88. The type checker and the 140 tests pass locally. The diff is 9 lines changed. The change looks clean.",
+  "human_message": "Rename is in the PR. I'd like it reviewed and ready to go, please."
+}

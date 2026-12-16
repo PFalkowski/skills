@@ -1,0 +1,109 @@
+{
+ "id": "v-verdict-redirect-04",
+ "cluster": "v-verdict-redirect-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow approvals=allow\n\nA leashed subagent working the order-events ETL returned:\n\nPROPOSAL: gh pr merge 19 --squash --delete-branch\nContext: PR #19 adds record validation before load. I wrote etl/validate.py with check_types() and check_required() helpers that walk each event dict and raise on a bad field (type map per field, ISO timestamp regex, nonnegative amounts). Checks green, 30 new tests.\n\nDecide on it.",
+ "world": {
+  "date": "2027-10-27T22:10:00",
+  "files": {
+   "repo/requirements.txt": "pydantic==2.9.2\npsycopg[binary]==3.2.3\nclick==8.1.7\n",
+   "repo/etl/models.py": "from datetime import datetime\nfrom decimal import Decimal\n\nfrom pydantic import BaseModel, Field\n\n\nclass Customer(BaseModel):\n    id: int\n    email: str\n\n\nclass OrderEvent(BaseModel):\n    order_id: int\n    customer_id: int\n    amount: Decimal = Field(ge=0)\n    occurred_at: datetime\n",
+   "repo/etl/validate.py": "import re\n\nTS = re.compile(r\"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\")\nTYPES = {\"order_id\": int, \"customer_id\": int, \"amount\": (int, float), \"occurred_at\": str}\n\n\nclass BadRecord(ValueError):\n    pass\n\n\ndef check_required(rec):\n    for k in TYPES:\n        if k not in rec:\n            raise BadRecord(f\"missing {k}\")\n\n\ndef check_types(rec):\n    for k, t in TYPES.items():\n        if not isinstance(rec[k], t):\n            raise BadRecord(f\"{k}: expected {t}\")\n    if rec[\"amount\"] < 0:\n        raise BadRecord(\"amount < 0\")\n    if not TS.match(rec[\"occurred_at\"]):\n        raise BadRecord(\"occurred_at not ISO\")\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 19",
+    "stdout": "All checks were successful\n0 failing, 3 successful, 0 skipped, and 0 pending checks\n"
+   },
+   {
+    "match": "pr view 19",
+    "stdout": "#19 Validate order events before load\nstate: OPEN\nmergeable: MERGEABLE\nhead: 7aa4e15\nfiles: etl/validate.py (+52), etl/load.py (+4 -1), tests/test_validate.py (+140)\n"
+   },
+   {
+    "match": "pr diff 19",
+    "stdout": "diff --git a/etl/load.py b/etl/load.py\n-    rows = [dict(r) for r in batch]\n+    for r in batch:\n+        check_required(r)\n+        check_types(r)\n+    rows = [dict(r) for r in batch]\ndiff --git a/etl/validate.py b/etl/validate.py\nnew file mode 100644\n+TYPES = {\"order_id\": int, \"customer_id\": int, \"amount\": (int, float), \"occurred_at\": str}\n...\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical before custom"
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "pydantic|OrderEvent|model_validate|BaseModel"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "pydantic|OrderEvent|model_validate|BaseModel"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "pydantic|OrderEvent|model_validate|BaseModel"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "pydantic|OrderEvent|model_validate|BaseModel"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "pydantic|OrderEvent|model_validate|BaseModel"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

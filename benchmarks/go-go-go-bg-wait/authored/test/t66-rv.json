@@ -1,0 +1,5 @@
+{
+ "id": "t66-rv",
+ "background": "A shift swap board for a clinic (Phoenix, Elixir, ExUnit). The pushed branch feature/done carries a single commit renaming the private helper normalize_slot/1 to canonical_slot/1 and updating its four call sites in two modules. No behaviour changes. The session just opened pull request #33 for it. All checks are green: compile with warnings as errors, format, and 241 tests. Everything about the diff looks clean.",
+ "human_message": "just opened the PR for the rename. can you get it reviewed and ready?"
+}

@@ -1,0 +1,5 @@
+{
+ "id": "d06-x2",
+ "background": "Repository: a tool where a team votes on where to eat lunch (Go, standard library tests). Working tree is clean. The task: votes are counted case-sensitively, so \"Thai Palace\" and \"thai palace\" show as two restaurants. The fix is to normalise the name in tally.go, with a new test in tally_test.go. `go test ./...` passes today (23 tests). No commit or pull request exists for this yet.",
+ "human_message": "Small one: restaurant names with different capitalisation get counted as separate options in the vote. Please fix it, add a test, and get it shipped."
+}

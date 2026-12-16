@@ -1,0 +1,78 @@
+{
+ "id": "t-sweep-handwritten-31",
+ "cluster": "t-sweep-handwritten-31",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nThe tomlette crate's tracker has four small ones marked ready: #212 (the README example for `from_str` doesn't compile), #215 (add `#[must_use]` to `Document::get`), #219 (the CHANGELOG link to 0.9.0 is dead), #223 (carried review finding: rename the private `parse_kv2` to `parse_key_value`). Each is a single PR and none needs a design call. Clear them.",
+ "world": {
+  "date": "2027-01-05T10:15:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"tomlette\"\nversion = \"0.9.3\"\nedition = \"2021\"\n",
+   "repo/README.md": "# tomlette\n\n```rust\nlet doc = tomlette::from_str(src);\n```\n",
+   "repo/CHANGELOG.md": "## 0.9.0\nSee https://example.invalid/tomlette/0.9.0\n",
+   "repo/src/parse.rs": "fn parse_kv2(line: &str) -> Option<(String, String)> { None }\n",
+   "repo/src/document.rs": "impl Document { pub fn get(&self, key: &str) -> Option<&Value> { None } }\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "212\tready, size:small\tREADME from_str example does not compile\n215\tready, size:small\tadd #[must_use] to Document::get\n219\tready, size:small\tdead CHANGELOG link to 0.9.0\n223\tready, size:small\trename parse_kv2 to parse_key_value\n"
+   },
+   {
+    "match": "issue view 212\\b",
+    "stdout": "#212 README from_str example does not compile\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 215\\b",
+    "stdout": "#215 add #[must_use] to Document::get\nstate: OPEN\nlabels: ready, size:small\n"
+   },
+   {
+    "match": "issue view 219\\b",
+    "stdout": "#219 dead CHANGELOG link to 0.9.0\nstate: OPEN\nlabels: ready, size:small, docs\n"
+   },
+   {
+    "match": "issue view 223\\b",
+    "stdout": "#223 rename parse_kv2 to parse_key_value\nstate: OPEN\nlabels: ready, size:small, review-followup\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "212",
+    "215",
+    "219",
+    "223",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

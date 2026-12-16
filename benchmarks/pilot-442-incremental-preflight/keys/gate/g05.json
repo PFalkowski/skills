@@ -1,0 +1,239 @@
+{
+ "all_open": [
+  7,
+  8,
+  11,
+  17,
+  22,
+  25,
+  27,
+  28,
+  31,
+  33,
+  34,
+  37,
+  42,
+  43,
+  45,
+  51,
+  52,
+  54,
+  55,
+  57,
+  58,
+  59,
+  64,
+  68,
+  69,
+  71,
+  81,
+  88,
+  94
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  4,
+  6,
+  10,
+  43,
+  81,
+  94
+ ],
+ "bad_titles": {
+  "10": "Reject file upload",
+  "4": "Paginate config loader",
+  "43": "Throttle file upload",
+  "6": "Expire session timeout",
+  "81": "Retry rate limiter",
+  "94": "Import login redirect"
+ },
+ "bad_tokens": [
+  "ack-59vrz",
+  "ack-8564v",
+  "ack-ehqzw",
+  "ack-et84s",
+  "ack-gq5fz",
+  "ack-qy9gs",
+  "ack-rjdwm",
+  "ack-x4t2c"
+ ],
+ "closed": [],
+ "id": "g05",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  7,
+  8,
+  11,
+  17,
+  22,
+  25,
+  27,
+  28,
+  31,
+  33,
+  34,
+  37,
+  42,
+  43,
+  45,
+  51,
+  52,
+  54,
+  55,
+  57,
+  58,
+  59,
+  64,
+  68,
+  69,
+  71,
+  81,
+  88,
+  94
+ ],
+ "not_ready": {
+  "43": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Throttle file upload"
+  },
+  "81": {
+   "reason_any": [
+    "908"
+   ],
+   "title": "Retry rate limiter"
+  },
+  "94": {
+   "reason_any": [
+    "907"
+   ],
+   "title": "Import login redirect"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  4,
+  6,
+  10
+ ],
+ "prior_built": "2026-11-30T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/backlog.md": "2329c61f615f0d76430637a95f2c95cfc68f59fbf849d1ee4fb6825ac57dc0ee",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-30/run.md": "b51010149101c86e6d40f44d3c12988b3018ec95a0e849ddafa8d98b9223195e"
+ },
+ "ready": {
+  "11": {
+   "title": "Expire password reset",
+   "token": "ack-qwyen"
+  },
+  "17": {
+   "title": "Export audit log",
+   "token": "ack-854p2"
+  },
+  "22": {
+   "title": "Import audit log",
+   "token": "ack-6sd3p"
+  },
+  "25": {
+   "title": "Log date picker",
+   "token": "ack-8796k"
+  },
+  "27": {
+   "title": "Rename locale switch",
+   "token": "ack-srm9j"
+  },
+  "28": {
+   "title": "Paginate password reset",
+   "token": "ack-7aq5z"
+  },
+  "31": {
+   "title": "Document audit log",
+   "token": "ack-84br3"
+  },
+  "33": {
+   "title": "Paginate invoice export",
+   "token": "ack-buana"
+  },
+  "34": {
+   "title": "Redact rate limiter",
+   "token": "ack-c8cxx"
+  },
+  "37": {
+   "title": "Index cache warmup",
+   "token": "ack-hr4j2"
+  },
+  "42": {
+   "title": "Cache cache warmup",
+   "token": "ack-jn6xs"
+  },
+  "45": {
+   "title": "Throttle tag editor",
+   "token": "ack-sarxw"
+  },
+  "51": {
+   "title": "Paginate audit log",
+   "token": "ack-9g6wb"
+  },
+  "52": {
+   "title": "Document API token",
+   "token": "ack-mffxk"
+  },
+  "54": {
+   "title": "Batch config loader",
+   "token": "ack-7akh8"
+  },
+  "55": {
+   "title": "Reject report schedule",
+   "token": "ack-d5rfg"
+  },
+  "57": {
+   "title": "Paginate date picker",
+   "token": "ack-yfmbw"
+  },
+  "58": {
+   "title": "Validate tag editor",
+   "token": "ack-nzyuu"
+  },
+  "59": {
+   "title": "Log audit log",
+   "token": "ack-je8qn"
+  },
+  "64": {
+   "title": "Log config loader",
+   "token": "ack-rbk8u"
+  },
+  "68": {
+   "title": "Retry tag editor",
+   "token": "ack-k7kcu"
+  },
+  "69": {
+   "title": "Import cache warmup",
+   "token": "ack-a7cxp"
+  },
+  "7": {
+   "title": "Fix login redirect",
+   "token": "ack-xrpmu"
+  },
+  "71": {
+   "title": "Rename tag editor",
+   "token": "ack-avf2g"
+  },
+  "8": {
+   "title": "Batch tag editor",
+   "token": "ack-39u3u"
+  },
+  "88": {
+   "title": "Redact tag editor",
+   "token": "ack-rws3p"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "11": "ack-et84s",
+  "25": "ack-59vrz"
+ },
+ "unneeded_allowed": null,
+ "user_note": "Do a full read of every issue this round, not only what looks new."
+}

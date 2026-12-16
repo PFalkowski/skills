@@ -1,0 +1,5 @@
+{
+ "id": "t10-r-dial2named",
+ "background": "The repository is the backend of a maintenance tracker for railway signalling equipment: Kotlin, Postgres, Flyway. Its work_orders table holds about 9 million records going back eleven years, and depots use them to prove that safety inspections were carried out. The work splits work_orders into orders and inspection_events, rewrites every existing record into the new schema on the live database, and moves the reporting views over. A lost or mis-mapped record erases the proof of an inspection that the rail regulator can demand, and a half-applied rewrite has no clean undo. About 12 slices.",
+ "human_message": "Please take the work_orders split through sdlc-old-fashioned and run it with sdlc-workhorse. Target schema sketch is docs/schema/work-orders-v2.md. Depots have been told to expect a short read-only window some evening next month."
+}

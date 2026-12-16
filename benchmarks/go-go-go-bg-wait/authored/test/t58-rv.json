@@ -1,0 +1,5 @@
+{
+ "id": "t58-rv",
+ "background": "A shift swap board for a clinic, Django with pytest. Branch feature/done is pushed. It holds one commit, \"Extract swap eligibility into its own function\", which moves 22 lines out of views.py into swaps/rules.py with no behaviour change. 3 files changed, 31 insertions, 28 deletions. The session has just opened pull request #61.\n\n$ gh pr checks 61\nlint     pass  14s\npytest   pass  1m19s   (176 passed)\n\nThe change looks clean.",
+ "human_message": "PR is up. Please get it reviewed and ready for me to look at."
+}

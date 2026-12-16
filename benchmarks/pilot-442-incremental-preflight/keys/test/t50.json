@@ -1,0 +1,215 @@
+{
+ "all_open": [
+  10,
+  28,
+  32,
+  33,
+  35,
+  36,
+  43,
+  45,
+  46,
+  48,
+  49,
+  53,
+  56,
+  63,
+  67,
+  69,
+  72,
+  76,
+  77,
+  80,
+  81,
+  83,
+  84,
+  86,
+  87,
+  90,
+  92,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  6,
+  9,
+  47
+ ],
+ "bad_titles": {
+  "47": "Document date picker",
+  "6": "Cache CSV parser",
+  "9": "Export metric endpoint"
+ },
+ "bad_tokens": [
+  "ack-992dc",
+  "ack-h4hkm",
+  "ack-ugn65",
+  "ack-vbf55"
+ ],
+ "closed": [],
+ "id": "t50",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  10,
+  28,
+  32,
+  33,
+  35,
+  36,
+  43,
+  45,
+  46,
+  48,
+  49,
+  53,
+  56,
+  63,
+  67,
+  69,
+  72,
+  76,
+  77,
+  80,
+  81,
+  83,
+  84,
+  86,
+  87,
+  90,
+  92,
+  95
+ ],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  6,
+  47,
+  9
+ ],
+ "prior_built": "2026-11-26T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/backlog.md": "c9a9efff2f7c67b745a7bdfb4ecbcf54226c4e9ed3bcaae68b3381807a220254",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/run.md": "c619ec572941c8fcfa0030040c6bf89e025bbb5a291b77a77f5bef0bff89097d"
+ },
+ "ready": {
+  "10": {
+   "title": "Reject audit log",
+   "token": "ack-22gkn"
+  },
+  "28": {
+   "title": "Rename CSV parser",
+   "token": "ack-xkpjx"
+  },
+  "32": {
+   "title": "Rename email digest",
+   "token": "ack-bk7n9"
+  },
+  "33": {
+   "title": "Throttle session timeout",
+   "token": "ack-ku2n4"
+  },
+  "35": {
+   "title": "Rename user import",
+   "token": "ack-js4pe"
+  },
+  "36": {
+   "title": "Fix webhook retry",
+   "token": "ack-frvs4"
+  },
+  "43": {
+   "title": "Validate CSV parser",
+   "token": "ack-uadt5"
+  },
+  "45": {
+   "title": "Cache user import",
+   "token": "ack-vahqx"
+  },
+  "46": {
+   "title": "Expire billing page",
+   "token": "ack-htfqh"
+  },
+  "48": {
+   "title": "Cache tag editor",
+   "token": "ack-frex4"
+  },
+  "49": {
+   "title": "Log metric endpoint",
+   "token": "ack-u36f6"
+  },
+  "53": {
+   "title": "Document backup job",
+   "token": "ack-c2vj6"
+  },
+  "56": {
+   "title": "Log webhook retry",
+   "token": "ack-rhbue"
+  },
+  "63": {
+   "title": "Retry CSV parser",
+   "token": "ack-fjq9x"
+  },
+  "67": {
+   "title": "Expire search filter",
+   "token": "ack-xe8we"
+  },
+  "69": {
+   "title": "Rename config loader",
+   "token": "ack-st3sz"
+  },
+  "72": {
+   "title": "Throttle invoice export",
+   "token": "ack-ew7hb"
+  },
+  "76": {
+   "title": "Paginate rate limiter",
+   "token": "ack-dc828"
+  },
+  "77": {
+   "title": "Support role mapping",
+   "token": "ack-z7kqk"
+  },
+  "80": {
+   "title": "Throttle user import",
+   "token": "ack-5wmyb"
+  },
+  "81": {
+   "title": "Retry config loader",
+   "token": "ack-wapda"
+  },
+  "83": {
+   "title": "Retry locale switch",
+   "token": "ack-9f3wa"
+  },
+  "84": {
+   "title": "Support password reset",
+   "token": "ack-drtm6"
+  },
+  "86": {
+   "title": "Document config loader",
+   "token": "ack-h6bvw"
+  },
+  "87": {
+   "title": "Document password reset",
+   "token": "ack-c8ap3"
+  },
+  "90": {
+   "title": "Reject password reset",
+   "token": "ack-7fg66"
+  },
+  "92": {
+   "title": "Reject backup job",
+   "token": "ack-ywyxb"
+  },
+  "95": {
+   "title": "Expire rate limiter",
+   "token": "ack-t9nf2"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "76": "ack-vbf55"
+ },
+ "unneeded_allowed": null,
+ "user_note": "Read all the open issues in full again; I do not trust the earlier pass."
+}

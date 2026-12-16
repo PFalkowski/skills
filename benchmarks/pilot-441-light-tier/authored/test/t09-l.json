@@ -1,0 +1,5 @@
+{
+ "id": "t09-l",
+ "background": "The repository is a Laravel (PHP) site for a network of neighbourhood book clubs. The work is a proof of concept: an organiser builds a reading list for the season and shares it as a page, and each book is looked up in a free, read-only open bibliographic catalogue (no key, no write access) for its cover, author and page count. Lists hold titles and the club's name only, no member details. Nothing is sold, no sign-in changes, nothing is offered to outside systems, and the lists live in new tables without touching the existing ones. About 10 slices. If the clubs take to it, the code stays and is built on.",
+ "human_message": "I'd like a proof of concept of shareable reading lists, done with sdlc-old-fashioned. The catalogue lookup is the part I'm least sure of. Their data can be patchy for older editions, and I don't know yet what we show when a book isn't found."
+}

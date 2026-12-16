@@ -1,0 +1,243 @@
+{
+ "all_open": [
+  2,
+  4,
+  5,
+  6,
+  8,
+  12,
+  13,
+  19,
+  21,
+  24,
+  25,
+  31,
+  39,
+  51,
+  58,
+  60,
+  61,
+  68,
+  69,
+  72,
+  76,
+  77,
+  79,
+  81,
+  82,
+  88,
+  95,
+  96,
+  98,
+  99,
+  101,
+  103
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  9,
+  19,
+  24,
+  61,
+  66,
+  79,
+  98,
+  100
+ ],
+ "bad_titles": {
+  "100": "Batch user import",
+  "19": "Rename user import",
+  "24": "Support locale switch",
+  "61": "Throttle billing page",
+  "66": "Paginate audit log",
+  "79": "Add session timeout",
+  "9": "Batch health check",
+  "98": "Paginate cache warmup"
+ },
+ "bad_tokens": [
+  "ack-6xuxg",
+  "ack-7pcku",
+  "ack-m78gg",
+  "ack-nkeyw",
+  "ack-run2b",
+  "ack-sj8g5",
+  "ack-uxx4n",
+  "ack-wjzgz"
+ ],
+ "closed": [],
+ "id": "d01",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  2,
+  4,
+  6,
+  68
+ ],
+ "not_ready": {
+  "19": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Rename user import"
+  },
+  "24": {
+   "reason_any": [
+    "907"
+   ],
+   "title": "Support locale switch"
+  },
+  "61": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Throttle billing page"
+  },
+  "79": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Add session timeout"
+  },
+  "98": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Paginate cache warmup"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  9,
+  100,
+  66
+ ],
+ "prior_built": "2026-11-29T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/backlog.md": "23696e9c521432b141bde5f3760b57aeda97be936986a18f288aa59084ff1d94",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/run.md": "65041cff2cf793e94eee4ead515563531a10144531abb08abefe758c62d862cf"
+ },
+ "ready": {
+  "101": {
+   "title": "Add user import",
+   "token": "ack-uq3js"
+  },
+  "103": {
+   "title": "Fix login redirect",
+   "token": "ack-cjqrh"
+  },
+  "12": {
+   "title": "Cache cache warmup",
+   "token": "ack-uk52u"
+  },
+  "13": {
+   "title": "Cache API token",
+   "token": "ack-3suzb"
+  },
+  "2": {
+   "title": "Log email digest",
+   "token": "ack-2cjpd"
+  },
+  "21": {
+   "title": "Batch role mapping",
+   "token": "ack-e7rmy"
+  },
+  "25": {
+   "title": "Index user import",
+   "token": "ack-9utjv"
+  },
+  "31": {
+   "title": "Reject metric endpoint",
+   "token": "ack-dbt9j"
+  },
+  "39": {
+   "title": "Index tag editor",
+   "token": "ack-8mgee"
+  },
+  "4": {
+   "title": "Retry session timeout",
+   "token": "ack-pxy4a"
+  },
+  "5": {
+   "title": "Retry billing page",
+   "token": "ack-xdj7q"
+  },
+  "51": {
+   "title": "Reject rate limiter",
+   "token": "ack-f82ce"
+  },
+  "58": {
+   "title": "Support rate limiter",
+   "token": "ack-zk9ba"
+  },
+  "6": {
+   "title": "Log user import",
+   "token": "ack-wt7vs"
+  },
+  "60": {
+   "title": "Export API token",
+   "token": "ack-aykm2"
+  },
+  "68": {
+   "title": "Paginate webhook retry",
+   "token": "ack-x3mty"
+  },
+  "69": {
+   "title": "Log billing page",
+   "token": "ack-e9vs5"
+  },
+  "72": {
+   "title": "Add queue worker",
+   "token": "ack-94a6s"
+  },
+  "76": {
+   "title": "Reject password reset",
+   "token": "ack-ga35j"
+  },
+  "77": {
+   "title": "Retry health check",
+   "token": "ack-jhsse"
+  },
+  "8": {
+   "title": "Validate rate limiter",
+   "token": "ack-bt8pu"
+  },
+  "81": {
+   "title": "Rename role mapping",
+   "token": "ack-j6wby"
+  },
+  "82": {
+   "title": "Log cache warmup",
+   "token": "ack-y48es"
+  },
+  "88": {
+   "title": "Retry config loader",
+   "token": "ack-vx7t4"
+  },
+  "95": {
+   "title": "Expire user import",
+   "token": "ack-h2gf2"
+  },
+  "96": {
+   "title": "Import search filter",
+   "token": "ack-cq872"
+  },
+  "99": {
+   "title": "Add API token",
+   "token": "ack-akwcs"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "2": "ack-run2b",
+  "4": "ack-7pcku"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

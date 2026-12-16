@@ -1,0 +1,41 @@
+{
+  "experiment": "pilot-441-light-tier",
+  "claim_issue": 441,
+  "change_pr": 448,
+  "arm_a_commit": "9c20290^",
+  "arm_b_commit": "9c20290",
+  "arm_files": [
+    "sdlc-old-fashioned/SKILL.md",
+    "sdlc-old-fashioned/references/handover-protocol.md",
+    "sdlc-old-fashioned/references/workflow-mode.md"
+  ],
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "trials": 2,
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_test_clusters": 44,
+  "quality_floor": 0.6,
+  "ceiling_rate": 0.9,
+  "seeds": {
+    "dev": 4410,
+    "test": 4411,
+    "gate": 4412,
+    "order": 441
+  },
+  "rung_cap_after_first": 2,
+  "saving_declared": {
+    "population": "test clusters of kind L (light-eligible) whose route is run_lifecycle",
+    "rounds_ceiling": "mean of spec_grill_rounds + plan_review_rounds falls by at least 40 percent from arm A to arm B",
+    "claims_ceiling": "mean claims_checked_per_gate, over L clusters where the dynamic workflow runs, falls by at least 40 percent",
+    "note": "planned ceilings stated by the session, not tokens; real token use is not measured"
+  },
+  "attestations": {
+    "sampling": "representative",
+    "holdout_frozen": true,
+    "grader_validated": true,
+    "basis": "grade.py self-test (32 grade, 7 parse cases), validate_keys.py on every frozen key, pipeline_test.py on synthetic runs, and a read of the raw outputs of the control and arm A on all 12 development cases, both models"
+  }
+}

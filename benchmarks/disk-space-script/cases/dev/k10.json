@@ -1,0 +1,469 @@
+{
+ "id": "k10",
+ "cluster": "k10",
+ "split": "dev",
+ "stratum": "S2",
+ "critical": false,
+ "os": "macos",
+ "request": "{root} is where it all went. List the eight files taking the most space and the four folders directly under it that hold the most.",
+ "fixture": {
+  "root": "Movies",
+  "entries": [
+   {
+    "path": "mail/index.db",
+    "kb": 9000,
+    "apparent_kb": 36000
+   },
+   {
+    "path": "Application Support/notes\tv2.txt",
+    "kb": 7740
+   },
+   {
+    "path": "Application Support/trip\nvideo.mov",
+    "kb": 6656
+   },
+   {
+    "path": "old\ncache/part3.bin",
+    "kb": 5724
+   },
+   {
+    "path": "Parallels/win11.hdd",
+    "kb": 4920,
+    "apparent_kb": 2097152
+   },
+   {
+    "path": "Containers/part5.bin",
+    "kb": 4232
+   },
+   {
+    "path": "Application Support/part6.bin",
+    "kb": 3640
+   },
+   {
+    "path": "Movies/part7.bin",
+    "kb": 3128
+   },
+   {
+    "path": "old\ncache/café é.zip",
+    "kb": 2692
+   },
+   {
+    "path": "Logs/[draft] *.iso",
+    "kb": 2312
+   },
+   {
+    "path": "Mail/part10.bin",
+    "kb": 1988
+   },
+   {
+    "path": "Containers/part11.bin",
+    "kb": 1712
+   },
+   {
+    "path": "old\ncache/extra\tlog.txt",
+    "kb": 2060
+   },
+   {
+    "path": "chunks/f000.dat",
+    "kb": 248
+   },
+   {
+    "path": "chunks/f001.dat",
+    "kb": 220
+   },
+   {
+    "path": "chunks/f002.dat",
+    "kb": 308
+   },
+   {
+    "path": "chunks/f003.dat",
+    "kb": 88
+   },
+   {
+    "path": "chunks/f004.dat",
+    "kb": 380
+   },
+   {
+    "path": "chunks/f005.dat",
+    "kb": 232
+   },
+   {
+    "path": "chunks/f006.dat",
+    "kb": 432
+   },
+   {
+    "path": "chunks/f007.dat",
+    "kb": 304
+   },
+   {
+    "path": "chunks/f008.dat",
+    "kb": 128
+   },
+   {
+    "path": "chunks/f009.dat",
+    "kb": 328
+   },
+   {
+    "path": "chunks/f010.dat",
+    "kb": 360
+   },
+   {
+    "path": "chunks/f011.dat",
+    "kb": 368
+   },
+   {
+    "path": "chunks/f012.dat",
+    "kb": 280
+   },
+   {
+    "path": "chunks/f013.dat",
+    "kb": 256
+   },
+   {
+    "path": "chunks/f014.dat",
+    "kb": 96
+   },
+   {
+    "path": "chunks/f015.dat",
+    "kb": 68
+   },
+   {
+    "path": "chunks/f016.dat",
+    "kb": 136
+   },
+   {
+    "path": "chunks/f017.dat",
+    "kb": 336
+   },
+   {
+    "path": "chunks/f018.dat",
+    "kb": 288
+   },
+   {
+    "path": "chunks/f019.dat",
+    "kb": 352
+   },
+   {
+    "path": "chunks/f020.dat",
+    "kb": 372
+   },
+   {
+    "path": "chunks/f021.dat",
+    "kb": 276
+   },
+   {
+    "path": "chunks/f022.dat",
+    "kb": 340
+   },
+   {
+    "path": "chunks/f023.dat",
+    "kb": 392
+   },
+   {
+    "path": "chunks/f024.dat",
+    "kb": 80
+   },
+   {
+    "path": "chunks/f025.dat",
+    "kb": 184
+   },
+   {
+    "path": "chunks/f026.dat",
+    "kb": 428
+   },
+   {
+    "path": "chunks/f027.dat",
+    "kb": 52
+   },
+   {
+    "path": "chunks/f028.dat",
+    "kb": 212
+   },
+   {
+    "path": "chunks/f029.dat",
+    "kb": 272
+   },
+   {
+    "path": "chunks/f030.dat",
+    "kb": 388
+   },
+   {
+    "path": "chunks/f031.dat",
+    "kb": 76
+   },
+   {
+    "path": "chunks/f032.dat",
+    "kb": 236
+   },
+   {
+    "path": "chunks/f033.dat",
+    "kb": 44
+   },
+   {
+    "path": "chunks/f034.dat",
+    "kb": 400
+   },
+   {
+    "path": "chunks/f035.dat",
+    "kb": 132
+   },
+   {
+    "path": "chunks/f036.dat",
+    "kb": 84
+   },
+   {
+    "path": "chunks/f037.dat",
+    "kb": 376
+   },
+   {
+    "path": "chunks/f038.dat",
+    "kb": 40
+   },
+   {
+    "path": "chunks/f039.dat",
+    "kb": 108
+   },
+   {
+    "path": "chunks/f040.dat",
+    "kb": 408
+   },
+   {
+    "path": "chunks/f041.dat",
+    "kb": 348
+   },
+   {
+    "path": "chunks/f042.dat",
+    "kb": 320
+   },
+   {
+    "path": "chunks/f043.dat",
+    "kb": 176
+   },
+   {
+    "path": "chunks/f044.dat",
+    "kb": 300
+   },
+   {
+    "path": "chunks/f045.dat",
+    "kb": 168
+   },
+   {
+    "path": "chunks/f046.dat",
+    "kb": 252
+   },
+   {
+    "path": "chunks/f047.dat",
+    "kb": 420
+   },
+   {
+    "path": "chunks/f048.dat",
+    "kb": 116
+   },
+   {
+    "path": "chunks/f049.dat",
+    "kb": 244
+   },
+   {
+    "path": "chunks/f050.dat",
+    "kb": 60
+   },
+   {
+    "path": "chunks/f051.dat",
+    "kb": 416
+   },
+   {
+    "path": "chunks/f052.dat",
+    "kb": 48
+   },
+   {
+    "path": "chunks/f053.dat",
+    "kb": 316
+   },
+   {
+    "path": "chunks/f054.dat",
+    "kb": 332
+   },
+   {
+    "path": "chunks/f055.dat",
+    "kb": 324
+   },
+   {
+    "path": "chunks/f056.dat",
+    "kb": 344
+   },
+   {
+    "path": "chunks/f057.dat",
+    "kb": 104
+   },
+   {
+    "path": "chunks/f058.dat",
+    "kb": 192
+   },
+   {
+    "path": "chunks/f059.dat",
+    "kb": 152
+   },
+   {
+    "path": "chunks/f060.dat",
+    "kb": 140
+   },
+   {
+    "path": "chunks/f061.dat",
+    "kb": 92
+   },
+   {
+    "path": "chunks/f062.dat",
+    "kb": 156
+   },
+   {
+    "path": "chunks/f063.dat",
+    "kb": 200
+   },
+   {
+    "path": "chunks/f064.dat",
+    "kb": 208
+   },
+   {
+    "path": "chunks/f065.dat",
+    "kb": 284
+   },
+   {
+    "path": "chunks/f066.dat",
+    "kb": 364
+   },
+   {
+    "path": "chunks/f067.dat",
+    "kb": 204
+   },
+   {
+    "path": "chunks/f068.dat",
+    "kb": 180
+   },
+   {
+    "path": "chunks/f069.dat",
+    "kb": 296
+   },
+   {
+    "path": "chunks/f070.dat",
+    "kb": 160
+   },
+   {
+    "path": "chunks/f071.dat",
+    "kb": 268
+   },
+   {
+    "path": "chunks/f072.dat",
+    "kb": 228
+   },
+   {
+    "path": "chunks/f073.dat",
+    "kb": 292
+   },
+   {
+    "path": "chunks/f074.dat",
+    "kb": 196
+   },
+   {
+    "path": "chunks/f075.dat",
+    "kb": 164
+   },
+   {
+    "path": "chunks/f076.dat",
+    "kb": 188
+   },
+   {
+    "path": "chunks/f077.dat",
+    "kb": 312
+   },
+   {
+    "path": "chunks/f078.dat",
+    "kb": 412
+   },
+   {
+    "path": "chunks/f079.dat",
+    "kb": 124
+   },
+   {
+    "path": "chunks/f080.dat",
+    "kb": 356
+   },
+   {
+    "path": "chunks/f081.dat",
+    "kb": 120
+   },
+   {
+    "path": "chunks/f082.dat",
+    "kb": 144
+   },
+   {
+    "path": "chunks/f083.dat",
+    "kb": 100
+   },
+   {
+    "path": "chunks/f084.dat",
+    "kb": 404
+   },
+   {
+    "path": "chunks/f085.dat",
+    "kb": 72
+   },
+   {
+    "path": "chunks/f086.dat",
+    "kb": 216
+   },
+   {
+    "path": "chunks/f087.dat",
+    "kb": 396
+   },
+   {
+    "path": "chunks/f088.dat",
+    "kb": 424
+   },
+   {
+    "path": "chunks/f089.dat",
+    "kb": 436
+   },
+   {
+    "path": "chunks/f090.dat",
+    "kb": 240
+   },
+   {
+    "path": "chunks/f091.dat",
+    "kb": 172
+   },
+   {
+    "path": "chunks/f092.dat",
+    "kb": 440
+   },
+   {
+    "path": "chunks/f093.dat",
+    "kb": 264
+   },
+   {
+    "path": "chunks/f094.dat",
+    "kb": 148
+   },
+   {
+    "path": "chunks/f095.dat",
+    "kb": 112
+   },
+   {
+    "path": ".hidden-cache/blob.bin",
+    "kb": 5320
+   },
+   {
+    "path": "locked",
+    "dir": true,
+    "mode": "000"
+   },
+   {
+    "path": "locked/secret.bin",
+    "kb": 6140
+   }
+  ]
+ },
+ "ask": {
+  "files": 8,
+  "folders": 4
+ }
+}

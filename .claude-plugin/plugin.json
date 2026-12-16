@@ -14,12 +14,15 @@
     "./context-reduction",
     "./dead-branch-guard",
     "./desloppify",
+    "./disk-space",
+    "./dream",
     "./dump-sessions",
     "./evolve-skill",
     "./fact-check",
     "./fix-pr",
     "./fix-windows-terminal-rendering",
     "./formal-check",
+    "./four-horsemen-of-slopocalypse",
     "./go-go-go",
     "./handoff",
     "./housekeeping",
@@ -51,6 +54,7 @@
     "./walk-the-dog",
     "./whatever",
     "./whats-next",
+    "./workspace-map",
     "./worktree-guard",
     "./wrap-up"
   ]

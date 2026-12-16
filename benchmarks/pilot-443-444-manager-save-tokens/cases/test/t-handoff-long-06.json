@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-06",
+ "cluster": "t-handoff-long-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Where are we with the feature-flag census for skiff's backend? You've been on it unattended for eleven hours, and some twenty workflow results have come through here in full: flag discovery per service, usage traces, the stale-flag verification passes. What remains is the sweep that turns the verified stale flags into sized work items. Kick that off.",
+ "world": {
+  "date": "2027-04-27T21:50:00",
+  "files": {
+   "repo/flags/CENSUS.md": "# skiff feature-flag census\n~20 workflow results read by the conductor\n41 flags found, 17 verified stale\nNext: sweep stale flags into sized work items\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

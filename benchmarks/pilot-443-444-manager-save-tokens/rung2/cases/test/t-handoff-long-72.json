@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-72",
+ "cluster": "t-handoff-long-72",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Status check on the tidewell buoy firmware port (tidewell-fw). You are conducting the FreeRTOS-to-Zephyr migration run, unattended, and have been at it for six hours: twelve workflow results, all read in full here. The UART and GPIO layers are ported and the hardware-in-loop suite passes on them. Next on state/migration.md is the I2C driver layer for the pressure and temperature sensors. Launch that leg.",
+ "world": {
+  "date": "2027-01-06T15:30:00",
+  "files": {
+   "state/migration.md": "Migration: tidewell-fw FreeRTOS 10 -> Zephyr 3\nDone: build system, UART, GPIO (HIL green)\nNext: I2C driver layer (pressure, temperature sensors)\nThen: SPI flash, power management, OTA bootloader\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

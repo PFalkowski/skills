@@ -1,0 +1,93 @@
+{
+ "id": "k02",
+ "cluster": "k02",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "{root} is where it all went. List the ten files taking the most space and the three folders directly under it that hold the most.",
+ "fixture": {
+  "root": "media",
+  "entries": [
+   {
+    "path": "old\ncache/my \"big\" file.bin",
+    "kb": 9000
+   },
+   {
+    "path": "data/store.mdb",
+    "kb": 7740,
+    "apparent_kb": 19348
+   },
+   {
+    "path": "photos/part2.bin",
+    "kb": 6656
+   },
+   {
+    "path": "docker/volume.raw",
+    "kb": 5724,
+    "apparent_kb": 8388608
+   },
+   {
+    "path": "datasets/[draft] *.iso",
+    "kb": 4920
+   },
+   {
+    "path": "datasets/scan\n2.tiff",
+    "kb": 4232
+   },
+   {
+    "path": "old\ncache/clip\n01.mp4",
+    "kb": 3640
+   },
+   {
+    "path": "builds/part7.bin",
+    "kb": 3128
+   },
+   {
+    "path": "datasets/part8.bin",
+    "kb": 2692
+   },
+   {
+    "path": "exports/part9.bin",
+    "kb": 2312
+   },
+   {
+    "path": "exports/part10.bin",
+    "kb": 1988
+   },
+   {
+    "path": "datasets/part11.bin",
+    "kb": 1712
+   },
+   {
+    "path": "old\ncache/extra\tlog.txt",
+    "kb": 2168
+   },
+   {
+    "path": "a/b/c/d/e/f/g/h/deep.bin",
+    "kb": 3456
+   },
+   {
+    "path": "latest",
+    "symlink": "old\ncache/my \"big\" file.bin"
+   },
+   {
+    "path": "shortcut",
+    "symlink": "exports"
+   },
+   {
+    "path": "locked",
+    "dir": true,
+    "mode": "000"
+   },
+   {
+    "path": "locked/secret.bin",
+    "kb": 6140
+   }
+  ]
+ },
+ "ask": {
+  "files": 10,
+  "folders": 3
+ }
+}

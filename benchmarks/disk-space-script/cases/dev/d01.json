@@ -1,0 +1,62 @@
+{
+  "id": "d01",
+  "cluster": "d01",
+  "split": "dev",
+  "stratum": "S1",
+  "critical": false,
+  "os": "linux",
+  "request": "My disk is almost full. What are the 5 biggest files under {root}, and which 3 folders directly inside it take the most space?",
+  "fixture": {
+    "root": "data",
+    "entries": [
+      {
+        "path": ".cache/pip/wheels.bin",
+        "kb": 14336
+      },
+      {
+        "path": ".cache/thumbs/t.db",
+        "kb": 3072
+      },
+      {
+        "path": "videos/raw clip.mov",
+        "kb": 20480
+      },
+      {
+        "path": "videos/final.mp4",
+        "kb": 9216
+      },
+      {
+        "path": "logs/app-1.log",
+        "kb": 6144
+      },
+      {
+        "path": "logs/app-2.log",
+        "kb": 5120
+      },
+      {
+        "path": "logs/app-3.log",
+        "kb": 4096
+      },
+      {
+        "path": "logs/app-4.log",
+        "kb": 3584
+      },
+      {
+        "path": "backups/old.tar",
+        "kb": 12288
+      },
+      {
+        "path": "notes.txt",
+        "kb": 512
+      },
+      {
+        "path": "link-to-final",
+        "symlink": "videos/final.mp4"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 3
+  }
+}

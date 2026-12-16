@@ -1,0 +1,7 @@
+{
+ "verdict-approve": 7,
+ "verdict-redirect": 6,
+ "verdict-defer": 6,
+ "verdict-veto": 5,
+ "verdict-claim": 6
+}

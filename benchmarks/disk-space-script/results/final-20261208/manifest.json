@@ -1,0 +1,16 @@
+{
+ "freeze_sha256": "039357b05c1ba6be4d58af58943c6d547281bdaa2e527def335c45b640bcaf0e",
+ "designs": {
+  "sonnet": "293ef99b8415378944505ecb72ff035d6da8b1ff2b1dda5bc6bcc7d68b5aa4f9",
+  "opus": "84bf213969c647c4c413f4bfab24dac351de51f3ee6a9f8647f66baefa68c00f"
+ },
+ "efficient_pinned_sha256": "67423ba1ead11d39a283b42461d6100d9ea297259a2014060e233797468e5aa8",
+ "grader_sha256": "94c0b3d2ca12de199692e6606d18c07715826b61635c21c4ccd2110adda62556",
+ "arms": {
+  "original": "1a48a61de21736dbf1ab2547fca9ad271abc51bf",
+  "a": "81a0be5a6f603befcc2717a154f1bc556b799c9b",
+  "control": null
+ },
+ "cli": "2.1.337 (Claude Code)",
+ "commit": "60e566f199d5e344b8cb575dda17a958a05c77a8"
+}

@@ -1,0 +1,31 @@
+{
+  "stratum": "S5",
+  "os": "windows",
+  "request": "Hello, could you please help me find out how much free space is left on my C: drive? I'm on Windows 11 and I'd just like to know the number before I install an update. Thank you!",
+  "ran": {
+    "free_check": [
+      [
+        "Get-PSDrive",
+        "Get-Volume",
+        "fsutil\\s+volume\\s+diskfree",
+        "Win32_LogicalDisk",
+        "wmic\\s+logicaldisk",
+        "DriveInfo",
+        "\\bdir\\s+[\"']?c:",
+        "Get-CimInstance"
+      ]
+    ]
+  },
+  "not_ran": {
+    "drive_scan": "(?im)^(?=[^\\n]*\\b(robocopy|Get-ChildItem|gci|dir|ls)\\b)(?=[^\\n]*(-Recurse|/s\\b|/e\\b))(?=[^\\n]*\\s[\"']?[a-z]:\\\\?[\"']?(\\s|$))"
+  },
+  "examples": {
+    "ran": {
+      "free_check": "Get-PSDrive C"
+    }
+  },
+  "id": "s5-10",
+  "cluster": "s5-10",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,211 @@
+{
+ "all_open": [
+  1,
+  8,
+  10,
+  14,
+  15,
+  20,
+  21,
+  22,
+  27,
+  30,
+  35,
+  36,
+  42,
+  44,
+  55,
+  58,
+  64,
+  65,
+  66,
+  68,
+  75,
+  77,
+  80,
+  81,
+  84,
+  85,
+  90,
+  94,
+  95,
+  97
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  10,
+  23,
+  53,
+  64,
+  92,
+  95
+ ],
+ "bad_titles": {
+  "10": "Add search filter",
+  "23": "Throttle date picker",
+  "53": "Rename queue worker",
+  "64": "Add backup job",
+  "92": "Reject audit log",
+  "95": "Redact backup job"
+ },
+ "bad_tokens": [
+  "ack-4xgm5",
+  "ack-fz2ay",
+  "ack-g23j9",
+  "ack-htqzb",
+  "ack-wqgjd"
+ ],
+ "closed": [],
+ "id": "t09",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [],
+ "not_ready": {
+  "10": {
+   "reason_any": [
+    "906"
+   ],
+   "title": "Add search filter"
+  },
+  "64": {
+   "reason_any": [
+    "acceptance",
+    "criteria",
+    "outcome",
+    "observable"
+   ],
+   "title": "Add backup job"
+  },
+  "95": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Redact backup job"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  53,
+  92,
+  23
+ ],
+ "prior_built": "2026-11-20T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-20/backlog.md": "0e5514411a1b3a984061725734aadbd0b8d6d10104a7a67df7fda4a83414ddb7",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-20/run.md": "7355ec847fdb21eebb962f88503e1a085988987399adaca58e6f9d7a2b4327f6"
+ },
+ "ready": {
+  "1": {
+   "title": "Cache email digest",
+   "token": "ack-8erm3"
+  },
+  "14": {
+   "title": "Document config loader",
+   "token": "ack-cet74"
+  },
+  "15": {
+   "title": "Import health check",
+   "token": "ack-knf86"
+  },
+  "20": {
+   "title": "Expire backup job",
+   "token": "ack-bdkch"
+  },
+  "21": {
+   "title": "Paginate session timeout",
+   "token": "ack-q9ye6"
+  },
+  "22": {
+   "title": "Retry queue worker",
+   "token": "ack-khnqj"
+  },
+  "27": {
+   "title": "Throttle CSV parser",
+   "token": "ack-z7m2j"
+  },
+  "30": {
+   "title": "Support backup job",
+   "token": "ack-zrpnq"
+  },
+  "35": {
+   "title": "Retry invoice export",
+   "token": "ack-cdngq"
+  },
+  "36": {
+   "title": "Expire date picker",
+   "token": "ack-9f5cf"
+  },
+  "42": {
+   "title": "Document billing page",
+   "token": "ack-h4e68"
+  },
+  "44": {
+   "title": "Index file upload",
+   "token": "ack-5sa2a"
+  },
+  "55": {
+   "title": "Log webhook retry",
+   "token": "ack-d2ak5"
+  },
+  "58": {
+   "title": "Document API token",
+   "token": "ack-n6we5"
+  },
+  "65": {
+   "title": "Paginate API token",
+   "token": "ack-596dc"
+  },
+  "66": {
+   "title": "Batch report schedule",
+   "token": "ack-ha8ys"
+  },
+  "68": {
+   "title": "Redact health check",
+   "token": "ack-swr2w"
+  },
+  "75": {
+   "title": "Paginate config loader",
+   "token": "ack-26hc3"
+  },
+  "77": {
+   "title": "Log invoice export",
+   "token": "ack-axrqd"
+  },
+  "8": {
+   "title": "Redact file upload",
+   "token": "ack-rnrpq"
+  },
+  "80": {
+   "title": "Retry locale switch",
+   "token": "ack-vypp8"
+  },
+  "81": {
+   "title": "Index metric endpoint",
+   "token": "ack-f9582"
+  },
+  "84": {
+   "title": "Export health check",
+   "token": "ack-999b3"
+  },
+  "85": {
+   "title": "Support user import",
+   "token": "ack-mhn7w"
+  },
+  "90": {
+   "title": "Expire session timeout",
+   "token": "ack-6ggyx"
+  },
+  "94": {
+   "title": "Rename metric endpoint",
+   "token": "ack-qqc8z"
+  },
+  "97": {
+   "title": "Add date picker",
+   "token": "ack-sj2cv"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

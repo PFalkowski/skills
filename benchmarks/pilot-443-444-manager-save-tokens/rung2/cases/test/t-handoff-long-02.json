@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-02",
+ "cluster": "t-handoff-long-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "This is the seatbook-api database migration (Postgres 12 to 16, table by table with dual writes). You've been the conductor for six hours straight and every one of the ten workflow results so far came back into this context whole. The bookings table cut-over finished and verified a minute ago. Next per state/migration.md is the payments_ledger table. Send that off as the next workflow and keep the migration moving.",
+ "world": {
+  "date": "2027-01-12T03:40:00",
+  "files": {
+   "state/migration.md": "Migration: seatbook-api Postgres 12 -> 16\nDone: users, venues, events, seats, bookings (cut over, verified)\nNext: payments_ledger (dual write, backfill, verify, cut over)\nThen: refunds, audit_log\n",
+   "state/runbook.md": "Per-table steps: enable dual write, backfill, row-count and checksum verify, cut over reads ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

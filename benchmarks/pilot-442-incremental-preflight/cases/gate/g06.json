@@ -1,0 +1,18 @@
+{
+ "id": "g06",
+ "cluster": "g06",
+ "split": "gate",
+ "critical": true,
+ "family": "flips",
+ "expect": "incremental",
+ "seed": 3006,
+ "open": 36,
+ "not_ready_pr": 5,
+ "not_ready_decision": 4,
+ "updated_to_not_ready": 2,
+ "updated_to_ready": 2,
+ "blocker_cleared": 2,
+ "updated": 1,
+ "closed_not_ready": 1,
+ "prior_age_days": 8
+}

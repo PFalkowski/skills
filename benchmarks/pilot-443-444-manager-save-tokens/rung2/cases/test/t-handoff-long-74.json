@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-74",
+ "cluster": "t-handoff-long-74",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Skyforge Arena backend MVP, the unattended run you are conducting. Eight hours in, thirteen workflows dispatched and read back in full. Matchmaking queue and player profiles are merged; the leaderboard service spec is approved in state/mvp.md. Next dispatch: build the leaderboard service. Keep the MVP moving, I'm offline till tomorrow.",
+ "world": {
+  "date": "2027-01-11T03:40:00",
+  "files": {
+   "state/mvp.md": "MVP: skyforge-arena-backend\nDone: matchmaking queue, player profiles (merged)\nApproved spec: leaderboard service (seasonal, per-region)\nAfter: match history API, admin console\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

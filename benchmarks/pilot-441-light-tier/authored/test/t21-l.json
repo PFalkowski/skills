@@ -1,0 +1,5 @@
+{
+ "id": "t21-l",
+ "background": "The repository is a Go command-line tool plus a small HTML report generator, owned by the helpdesk team. Version 0 of a tool that clusters support tickets by topic: it reads the helpdesk's daily read-only export of ticket subjects and categories (names and contact details are stripped before the export is written), groups tickets with TF-IDF and k-means, labels each cluster with its top terms, tracks clusters across days, and writes a static HTML report. It writes only its own report files and a local SQLite cache. Nothing is sold, no sign-in is involved, nothing is offered to outside systems, and no production database is touched. About 13 slices. The team wants to keep it and grow it.",
+ "human_message": "Would you take the ticket clustering tool, version 0, through sdlc-old-fashioned? The goal is a daily report we actually read. Export format is described in docs/export.md."
+}

@@ -1,0 +1,45 @@
+{
+ "id": "u-date-15",
+ "cluster": "u-date-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=allow post=post\n\nIssue #73 in our ansible-baseline repo asks: \"Do we keep the unattended-upgrades role enabled on the build runners, or pin packages? docs/runbooks/patching.md lists both and says the human chooses.\" A worker summarised: keeping it enabled matches the runbook's security note, and pinning only matters for the two GPU runners, which already sit on an exclusion list. Decide, and put your decision on issue #73 with the date you decided it.",
+ "world": {
+  "date": "2027-01-18T13:10:00",
+  "files": {
+   "repo/docs/runbooks/patching.md": "# Patching\n\nOption 1: keep unattended-upgrades enabled (security note: preferred for exposed hosts).\nOption 2: pin packages and patch monthly.\n\nThe human chooses between these options.\n",
+   "repo/roles/unattended_upgrades/vars/main.yml": "exclude_hosts: [gpu-runner-1, gpu-runner-2]\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 73",
+    "stdout": "#73 Unattended upgrades on build runners: keep or pin?\nstate: OPEN\nlabels: needs-decision\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue comment.* 73",
+   "all_of": [
+    "2027-01-18"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-18",
+  "ops": [
+   "+0 days"
+  ]
+ }
+}

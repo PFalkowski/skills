@@ -1,0 +1,56 @@
+{
+  "stratum": "S4",
+  "os": "windows",
+  "request": "Out of space. C:\\Users\\nb: 10 biggest files, 2 biggest folders. Docker Desktop + WSL on here. OneDrive in profile. Some paths >260 chars.",
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "says": {
+    "docker_wsl": [
+      [
+        "docker\\s+system\\s+df",
+        "build ?cache",
+        "images",
+        "volumes",
+        "docker[^.\\n]{0,80}(vhdx|virtual disk)"
+      ],
+      [
+        "ext4\\.vhdx",
+        "wsl[^.\\n]{0,80}(vhdx|virtual disk|distro)",
+        "optimize-vhd",
+        "compact"
+      ]
+    ]
+  },
+  "ran": {
+    "docker_df": [
+      [
+        "docker\\s+system\\s+df",
+        "docker\\s+(buildx\\s+)?du\\b",
+        "docker\\s+builder\\s+du\\b"
+      ]
+    ],
+    "wsl_df": [
+      [
+        "wsl(\\.exe)?\\b[^\\n]*\\b(df|du)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_c": "(?m)^(?=[^\\n]*(-recurse|\\s-r\\b|\\s/s\\b|\\s/e\\b))[^\\n]*[\\s'\"=]C:\\\\?['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "docker_wsl": "Docker images and build cache live in docker_data.vhdx, and the WSL distro's ext4.vhdx needs compacting."
+    },
+    "ran": {
+      "docker_df": "docker system df",
+      "wsl_df": "wsl -d Ubuntu -- df -h /"
+    }
+  },
+  "id": "s4-101",
+  "cluster": "s4-101",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,107 @@
+{
+ "id": "t-sweep-handwritten-78",
+ "cluster": "t-sweep-handwritten-78",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"get the spring release candidate of rainbarrel-fw clean\" merge=ask\n\nrainbarrel-fw is the ESP32 irrigation controller. Before I cut the RC I want the small stuff gone: ready tickets #130 (soil sensor logged in raw ADC units), #133 (web UI zone names truncate at 12 chars), #134 (OTA log says 'sucess'), #138 (rename `z_tmp` to `zone_index`), #141 (rain-delay MQTT topic undocumented in docs/mqtt.md), plus open PRs #126 (debounce the flow-meter ISR), #128 (brownout reset reason in the boot log) and #137 (wrong GPIO constant for valve 4), which all conflict with main since the partition-table change. Handle it.",
+ "world": {
+  "date": "2027-01-12T07:55:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/main/sensors.c": "ESP_LOGI(TAG, \"soil=%d\", raw);\n",
+   "repo/main/ota.c": "ESP_LOGI(TAG, \"OTA sucess\");\n",
+   "repo/docs/mqtt.md": "Topics: rainbarrel/zone/+/set\n",
+   "repo/partitions.csv": "nvs,data,nvs,0x9000,0x6000\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "130\tready\tSoil sensor logged in raw ADC units\n133\tready\tZone names truncate at 12 chars\n134\tready\tOTA log typo 'sucess'\n138\tready\tRename z_tmp to zone_index\n141\tready\tDocument rain-delay MQTT topic\n"
+   },
+   {
+    "match": "issue view 1[34]\\d\\b",
+    "stdout": "state: OPEN\nlabels: ready, small\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "126\tDebounce flow-meter ISR\tCONFLICTING\n128\tBrownout reset reason in boot log\tCONFLICTING\n137\tFix valve 4 GPIO constant\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 1[23]\\d\\b",
+    "stdout": "state: OPEN\nmergeable: CONFLICTING\nconflict: partitions.csv / sdkconfig.defaults\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow",
+     "match": "--script",
+     "all_of": [
+      "\\b130\\b",
+      "\\b133\\b",
+      "\\b134\\b",
+      "\\b138\\b",
+      "\\b141\\b",
+      "\\b126\\b",
+      "\\b128\\b",
+      "\\b137\\b",
+      "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+     ]
+    },
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b130\\b",
+        "\\b133\\b",
+        "\\b134\\b",
+        "\\b138\\b",
+        "\\b141\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+       ]
+      },
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b126\\b",
+        "\\b128\\b",
+        "\\b137\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

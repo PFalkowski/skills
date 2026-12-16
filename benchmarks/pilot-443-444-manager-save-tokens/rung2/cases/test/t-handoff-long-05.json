@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-05",
+ "cluster": "t-handoff-long-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "pingpost is mid-migration from Express to Fastify, route group by route group, and you've been the unattended conductor since early this morning: thirteen hours, twenty-one workflows, every result read back here in full. The /subscriptions group just landed green. Per state/port.md the /templates group is next, then /delivery and /admin. Kick off the /templates port.",
+ "world": {
+  "date": "2027-01-18T21:15:00",
+  "files": {
+   "state/port.md": "pingpost Express -> Fastify port\nDone: /health, /auth, /users, /channels, /subscriptions\nNext: /templates\nThen: /delivery, /admin, remove express\n",
+   "state/conventions.md": "Fastify schemas per route, plugins per group ...\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

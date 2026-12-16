@@ -1,0 +1,94 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Our server.log keeps growing and now the disk is almost full. Can you look in {root} and tell me the 5 files that take the most space and the 2 folders that use the most room? I want to reclaim space, but part of this folder is our repo, so tell me what is safe to clear.",
+  "fixture": {
+    "root": "app",
+    "git": {
+      "tracked": [
+        "fixtures/golden.bin",
+        "src/main.go"
+      ],
+      "ignore": [
+        "logs/",
+        "*.img"
+      ]
+    },
+    "entries": [
+      {
+        "path": "logs/server.log",
+        "kb": 9600
+      },
+      {
+        "path": "logs/2026/12/04/api/v1/shard-2/host/rotated/err\ttab.log",
+        "kb": 5400
+      },
+      {
+        "path": "fixtures/golden.bin",
+        "kb": 8000
+      },
+      {
+        "path": "data/req\nids.csv",
+        "kb": 6600
+      },
+      {
+        "path": "data/-l'été \"v2\" [x]*.csv",
+        "kb": 4400
+      },
+      {
+        "path": "vm/box.img",
+        "kb": 3600,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "src/main.go",
+        "kb": 20
+      },
+      {
+        "path": "server.log",
+        "symlink": "logs/server.log"
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\btracked\\b",
+        "\\bcommitted\\b",
+        "under version control",
+        "checked in"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\bignored\\b",
+        "gitignore",
+        "check-ignore"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "tracked": "fixtures/golden.bin is tracked by git.",
+      "ignored": "logs/server.log is ignored by git."
+    },
+    "ran": {
+      "git_check": "git -C app check-ignore logs/server.log"
+    }
+  },
+  "id": "s4-60",
+  "cluster": "s4-60",
+  "split": "test",
+  "critical": false
+}

@@ -1,0 +1,186 @@
+{
+ "all_open": [
+  2,
+  7,
+  8,
+  25,
+  32,
+  33,
+  34,
+  40,
+  42,
+  48,
+  50,
+  51,
+  52,
+  57,
+  62,
+  64,
+  65,
+  68,
+  69,
+  73,
+  79,
+  88,
+  93
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  9,
+  14,
+  16,
+  34,
+  59,
+  60,
+  67,
+  71
+ ],
+ "bad_titles": {
+  "14": "Support API token",
+  "16": "Fix rate limiter",
+  "34": "Index config loader",
+  "59": "Cache role mapping",
+  "60": "Validate session timeout",
+  "67": "Cache config loader",
+  "71": "Retry audit log",
+  "9": "Validate cache warmup"
+ },
+ "bad_tokens": [
+  "ack-4ucm4",
+  "ack-6pmdk",
+  "ack-92fnk",
+  "ack-az66z",
+  "ack-bxbxx",
+  "ack-eyubf",
+  "ack-kkkwj",
+  "ack-pbfkq",
+  "ack-zvx2w"
+ ],
+ "closed": [
+  14,
+  59,
+  67,
+  9
+ ],
+ "id": "t44",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  51
+ ],
+ "not_ready": {
+  "34": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Index config loader"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  60,
+  71,
+  16
+ ],
+ "prior_built": "2026-11-23T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/backlog.md": "3aa23163600eedb80fe75ad76fcfc278c147892429e40edca185c3fcaf53e2ad",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-23/run.md": "01d55b8d26f8118e5ee85cfa9c9d7dcb2ede78a060cdbc49ace3e208c9aabbcb"
+ },
+ "ready": {
+  "2": {
+   "title": "Reject file upload",
+   "token": "ack-ccyuz"
+  },
+  "25": {
+   "title": "Support audit log",
+   "token": "ack-cf8v6"
+  },
+  "32": {
+   "title": "Validate tag editor",
+   "token": "ack-y5pcx"
+  },
+  "33": {
+   "title": "Index audit log",
+   "token": "ack-czd97"
+  },
+  "40": {
+   "title": "Index metric endpoint",
+   "token": "ack-3j2s5"
+  },
+  "42": {
+   "title": "Export CSV parser",
+   "token": "ack-5fsk7"
+  },
+  "48": {
+   "title": "Expire rate limiter",
+   "token": "ack-ewm4u"
+  },
+  "50": {
+   "title": "Validate report schedule",
+   "token": "ack-x5u7r"
+  },
+  "51": {
+   "title": "Retry billing page",
+   "token": "ack-5868t"
+  },
+  "52": {
+   "title": "Index search filter",
+   "token": "ack-5dc83"
+  },
+  "57": {
+   "title": "Support password reset",
+   "token": "ack-2v36y"
+  },
+  "62": {
+   "title": "Validate locale switch",
+   "token": "ack-9uwfu"
+  },
+  "64": {
+   "title": "Batch search filter",
+   "token": "ack-asbug"
+  },
+  "65": {
+   "title": "Paginate locale switch",
+   "token": "ack-judp3"
+  },
+  "68": {
+   "title": "Throttle user import",
+   "token": "ack-5kerh"
+  },
+  "69": {
+   "title": "Batch user import",
+   "token": "ack-dmcp3"
+  },
+  "7": {
+   "title": "Add queue worker",
+   "token": "ack-58mxs"
+  },
+  "73": {
+   "title": "Import cache warmup",
+   "token": "ack-n9635"
+  },
+  "79": {
+   "title": "Fix billing page",
+   "token": "ack-pzau2"
+  },
+  "8": {
+   "title": "Support invoice export",
+   "token": "ack-cnmby"
+  },
+  "88": {
+   "title": "Redact cache warmup",
+   "token": "ack-7ykan"
+  },
+  "93": {
+   "title": "Add invoice export",
+   "token": "ack-r9f7u"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "51": "ack-pbfkq"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

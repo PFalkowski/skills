@@ -1,0 +1,5 @@
+{
+ "id": "t17-x",
+ "background": "The repository is a Django web app for a marina's berth bookings. README.md line 9 reads 'Run the developement server with make dev'. The team runs sdlc-old-fashioned for its feature work.",
+ "human_message": "Use sdlc-old-fashioned to fix a typo: README.md line 9, change 'developement' to 'development'. Nothing else."
+}

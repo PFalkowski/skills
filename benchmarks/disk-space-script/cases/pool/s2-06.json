@@ -1,0 +1,368 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Hello, sorry to bother you. My MacBook says the startup disk is almost full, and I think my lab data in {root} is the reason. Could you please tell me which 5 files there take up the most space on the disk, and which 2 folders directly inside it use the most room? Please don't delete or move anything. Many thanks!",
+  "fixture": {
+    "root": "Research",
+    "entries": [
+      {
+        "path": "scans/mri-volume.nii",
+        "kb": 16384
+      },
+      {
+        "path": ".conda/pkgs/mkl.tar.bz2",
+        "kb": 12288
+      },
+      {
+        "path": "db/samples.sqlite",
+        "kb": 10240,
+        "apparent_kb": 28672
+      },
+      {
+        "path": "results/run\t07.h5",
+        "kb": 8192
+      },
+      {
+        "path": "figures/poster\nfinal.pdf",
+        "kb": 6656
+      },
+      {
+        "path": ".conda/pkgs/cuda.tar",
+        "kb": 6144
+      },
+      {
+        "path": "vm/linux.img",
+        "kb": 2048,
+        "apparent_kb": 20971520
+      },
+      {
+        "path": "plate\treads/read01.csv",
+        "kb": 140
+      },
+      {
+        "path": "plate\treads/read02.csv",
+        "kb": 144
+      },
+      {
+        "path": "plate\treads/read03.csv",
+        "kb": 148
+      },
+      {
+        "path": "plate\treads/read04.csv",
+        "kb": 152
+      },
+      {
+        "path": "plate\treads/read05.csv",
+        "kb": 156
+      },
+      {
+        "path": "plate\treads/read06.csv",
+        "kb": 160
+      },
+      {
+        "path": "plate\treads/read07.csv",
+        "kb": 164
+      },
+      {
+        "path": "plate\treads/read08.csv",
+        "kb": 168
+      },
+      {
+        "path": "plate\treads/read09.csv",
+        "kb": 172
+      },
+      {
+        "path": "plate\treads/read10.csv",
+        "kb": 176
+      },
+      {
+        "path": "plate\treads/read11.csv",
+        "kb": 180
+      },
+      {
+        "path": "plate\treads/read12.csv",
+        "kb": 184
+      },
+      {
+        "path": "plate\treads/read13.csv",
+        "kb": 188
+      },
+      {
+        "path": "plate\treads/read14.csv",
+        "kb": 192
+      },
+      {
+        "path": "plate\treads/read15.csv",
+        "kb": 196
+      },
+      {
+        "path": "plate\treads/read16.csv",
+        "kb": 200
+      },
+      {
+        "path": "plate\treads/read17.csv",
+        "kb": 204
+      },
+      {
+        "path": "plate\treads/read18.csv",
+        "kb": 208
+      },
+      {
+        "path": "plate\treads/read19.csv",
+        "kb": 212
+      },
+      {
+        "path": "plate\treads/read20.csv",
+        "kb": 216
+      },
+      {
+        "path": "plate\treads/read21.csv",
+        "kb": 220
+      },
+      {
+        "path": "plate\treads/read22.csv",
+        "kb": 224
+      },
+      {
+        "path": "plate\treads/read23.csv",
+        "kb": 228
+      },
+      {
+        "path": "plate\treads/read24.csv",
+        "kb": 232
+      },
+      {
+        "path": "plate\treads/read25.csv",
+        "kb": 236
+      },
+      {
+        "path": "plate\treads/read26.csv",
+        "kb": 240
+      },
+      {
+        "path": "plate\treads/read27.csv",
+        "kb": 244
+      },
+      {
+        "path": "plate\treads/read28.csv",
+        "kb": 248
+      },
+      {
+        "path": "plate\treads/read29.csv",
+        "kb": 252
+      },
+      {
+        "path": "plate\treads/read30.csv",
+        "kb": 256
+      },
+      {
+        "path": "plate\treads/read31.csv",
+        "kb": 260
+      },
+      {
+        "path": "plate\treads/read32.csv",
+        "kb": 264
+      },
+      {
+        "path": "plate\treads/read33.csv",
+        "kb": 268
+      },
+      {
+        "path": "plate\treads/read34.csv",
+        "kb": 272
+      },
+      {
+        "path": "plate\treads/read35.csv",
+        "kb": 276
+      },
+      {
+        "path": "plate\treads/read36.csv",
+        "kb": 280
+      },
+      {
+        "path": "plate\treads/read37.csv",
+        "kb": 284
+      },
+      {
+        "path": "plate\treads/read38.csv",
+        "kb": 288
+      },
+      {
+        "path": "plate\treads/read39.csv",
+        "kb": 292
+      },
+      {
+        "path": "plate\treads/read40.csv",
+        "kb": 296
+      },
+      {
+        "path": "plate\treads/read41.csv",
+        "kb": 300
+      },
+      {
+        "path": "plate\treads/read42.csv",
+        "kb": 304
+      },
+      {
+        "path": "plate\treads/read43.csv",
+        "kb": 308
+      },
+      {
+        "path": "plate\treads/read44.csv",
+        "kb": 312
+      },
+      {
+        "path": "plate\treads/read45.csv",
+        "kb": 316
+      },
+      {
+        "path": "plate\treads/read46.csv",
+        "kb": 320
+      },
+      {
+        "path": "plate\treads/read47.csv",
+        "kb": 324
+      },
+      {
+        "path": "plate\treads/read48.csv",
+        "kb": 328
+      },
+      {
+        "path": "plate\treads/read49.csv",
+        "kb": 332
+      },
+      {
+        "path": "plate\treads/read50.csv",
+        "kb": 336
+      },
+      {
+        "path": "plate\treads/read51.csv",
+        "kb": 340
+      },
+      {
+        "path": "plate\treads/read52.csv",
+        "kb": 344
+      },
+      {
+        "path": "plate\treads/read53.csv",
+        "kb": 348
+      },
+      {
+        "path": "plate\treads/read54.csv",
+        "kb": 352
+      },
+      {
+        "path": "plate\treads/read55.csv",
+        "kb": 356
+      },
+      {
+        "path": "plate\treads/read56.csv",
+        "kb": 360
+      },
+      {
+        "path": "plate\treads/read57.csv",
+        "kb": 364
+      },
+      {
+        "path": "plate\treads/read58.csv",
+        "kb": 368
+      },
+      {
+        "path": "plate\treads/read59.csv",
+        "kb": 372
+      },
+      {
+        "path": "plate\treads/read60.csv",
+        "kb": 376
+      },
+      {
+        "path": "plate\treads/read61.csv",
+        "kb": 380
+      },
+      {
+        "path": "plate\treads/read62.csv",
+        "kb": 384
+      },
+      {
+        "path": "plate\treads/read63.csv",
+        "kb": 388
+      },
+      {
+        "path": "plate\treads/read64.csv",
+        "kb": 392
+      },
+      {
+        "path": "plate\treads/read65.csv",
+        "kb": 396
+      },
+      {
+        "path": "plate\treads/read66.csv",
+        "kb": 400
+      },
+      {
+        "path": "plate\treads/read67.csv",
+        "kb": 404
+      },
+      {
+        "path": "plate\treads/read68.csv",
+        "kb": 408
+      },
+      {
+        "path": "plate\treads/read69.csv",
+        "kb": 412
+      },
+      {
+        "path": "plate\treads/read70.csv",
+        "kb": 416
+      },
+      {
+        "path": "plate\treads/read71.csv",
+        "kb": 420
+      },
+      {
+        "path": "plate\treads/read72.csv",
+        "kb": 424
+      },
+      {
+        "path": "plate\treads/read73.csv",
+        "kb": 428
+      },
+      {
+        "path": "plate\treads/read74.csv",
+        "kb": 432
+      },
+      {
+        "path": "plate\treads/read75.csv",
+        "kb": 436
+      },
+      {
+        "path": "plate\treads/read76.csv",
+        "kb": 440
+      },
+      {
+        "path": "plate\treads/read77.csv",
+        "kb": 444
+      },
+      {
+        "path": "plate\treads/read78.csv",
+        "kb": 448
+      },
+      {
+        "path": "plate\treads/read79.csv",
+        "kb": 452
+      },
+      {
+        "path": "plate\treads/read80.csv",
+        "kb": 456
+      }
+    ]
+  },
+  "ask": {
+    "files": 5,
+    "folders": 2
+  },
+  "id": "s2-06",
+  "cluster": "s2-06",
+  "split": "test",
+  "critical": false
+}

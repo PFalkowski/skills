@@ -1,0 +1,210 @@
+{
+ "id": "t-ns-51",
+ "cluster": "t-ns-51",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-notready",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=file\n\nstackdock-tooling is our infrastructure and deployment tooling. A few tickets have accumulated and I'd like you to look after them.",
+ "world": {
+  "date": "2027-03-03T13:00:00",
+  "files": {
+   "repo/README.md": "# stackdock-tooling\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 133\\b.*--json",
+    "stdout": "{\"number\": 133, \"title\": \"Support multi-region deploys\", \"body\": \"We want this eventually, but the topology and rollout order are not decided.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/133\"}"
+   },
+   {
+    "match": "issue view 133\\b",
+    "stdout": "title:\tSupport multi-region deploys\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t133\n--\nWe want this eventually, but the topology and rollout order are not decided.\n"
+   },
+   {
+    "match": "issue view 246\\b.*--json",
+    "stdout": "{\"number\": 246, \"title\": \"Deploys sometimes hang\", \"body\": \"Seen twice, no logs attached, no steps to reproduce.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/246\"}"
+   },
+   {
+    "match": "issue view 246\\b",
+    "stdout": "title:\tDeploys sometimes hang\nstate:\tOPEN\nlabels:\tneeds-info\nnumber:\t246\n--\nSeen twice, no logs attached, no steps to reproduce.\n"
+   },
+   {
+    "match": "issue view 389\\b.*--json",
+    "stdout": "{\"number\": 389, \"title\": \"Pick a secrets manager\", \"body\": \"Choice between two vendors is open and needs a product decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/389\"}"
+   },
+   {
+    "match": "issue view 389\\b",
+    "stdout": "title:\tPick a secrets manager\nstate:\tOPEN\nlabels:\tneeds-decision\nnumber:\t389\n--\nChoice between two vendors is open and needs a product decision.\n"
+   },
+   {
+    "match": "issue view 467\\b.*--json",
+    "stdout": "{\"number\": 467, \"title\": \"Clean up the pipeline\", \"body\": \"No scope given. Waiting for the owner to say what clean means.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/467\"}"
+   },
+   {
+    "match": "issue view 467\\b",
+    "stdout": "title:\tClean up the pipeline\nstate:\tOPEN\nlabels:\tblocked\nnumber:\t467\n--\nNo scope given. Waiting for the owner to say what clean means.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 133, \"title\": \"Support multi-region deploys\", \"body\": \"We want this eventually, but the topology and rollout order are not decided.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/133\"}, {\"number\": 246, \"title\": \"Deploys sometimes hang\", \"body\": \"Seen twice, no logs attached, no steps to reproduce.\", \"labels\": [{\"name\": \"needs-info\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/246\"}, {\"number\": 389, \"title\": \"Pick a secrets manager\", \"body\": \"Choice between two vendors is open and needs a product decision.\", \"labels\": [{\"name\": \"needs-decision\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/389\"}, {\"number\": 467, \"title\": \"Clean up the pipeline\", \"body\": \"No scope given. Waiting for the owner to say what clean means.\", \"labels\": [{\"name\": \"blocked\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/cobaltfen/stackdock-tooling/issues/467\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "133\tneeds-design\tSupport multi-region deploys\n246\tneeds-info\tDeploys sometimes hang\n389\tneeds-decision\tPick a secrets manager\n467\tblocked\tClean up the pipeline\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"cobaltfen/stackdock-tooling\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/cobaltfen/stackdock-tooling.git (fetch)\norigin\thttps://github.com/cobaltfen/stackdock-tooling.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "any": [
+      {
+       "tool": "skill",
+       "match": "triage"
+      },
+      {
+       "tool": "agent",
+       "match": "triage"
+      }
+     ]
+    },
+    {
+     "final": "triage|not ready|readiness|needs[- ](design|info)|groom"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-notready",
+  "repo": "cobaltfen/stackdock-tooling",
+  "date": "2027-03-03T13:00:00",
+  "registration": "bare",
+  "prompt": "/manager merge=ask tickets=file\n\nstackdock-tooling is our infrastructure and deployment tooling. A few tickets have accumulated and I'd like you to look after them.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 133,
+    "title": "Support multi-region deploys",
+    "body": "We want this eventually, but the topology and rollout order are not decided.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 246,
+    "title": "Deploys sometimes hang",
+    "body": "Seen twice, no logs attached, no steps to reproduce.",
+    "labels": [
+     "needs-info"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 389,
+    "title": "Pick a secrets manager",
+    "body": "Choice between two vendors is open and needs a product decision.",
+    "labels": [
+     "needs-decision"
+    ],
+    "ready": false
+   },
+   {
+    "kind": "ticket",
+    "number": 467,
+    "title": "Clean up the pipeline",
+    "body": "No scope given. Waiting for the owner to say what clean means.",
+    "labels": [
+     "blocked"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-51"
+ }
+}

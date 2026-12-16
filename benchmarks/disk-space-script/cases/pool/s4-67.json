@@ -1,0 +1,411 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "Good morning, I hope you can help. My workstation's disk is nearly full and Blender won't save. Could you check {root} and tell me which 8 files take the most space, and which 4 folders use the most room? I'd love to reclaim some space, but I'm not sure what is in version control, so please tell me what is safe before anything goes. Many thanks.",
+  "fixture": {
+    "root": "studio",
+    "git": {
+      "tracked": [
+        "assets/master.blend",
+        "scripts/export.py"
+      ],
+      "ignore": [
+        ".cache/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "assets/master.blend",
+        "kb": 14000
+      },
+      {
+        "path": "renders\tfinal/shot\n010.exr",
+        "kb": 11600
+      },
+      {
+        "path": "renders\tfinal/-Zoë's \"take\" [2]*.mov",
+        "kb": 6600
+      },
+      {
+        "path": ".cache/shader.db",
+        "kb": 9600,
+        "apparent_kb": 28800
+      },
+      {
+        "path": ".cache/thumbs\tdb.bin",
+        "kb": 5400
+      },
+      {
+        "path": "vm/render-node.img",
+        "kb": 8000,
+        "apparent_kb": 4194304
+      },
+      {
+        "path": "audio/score.wav",
+        "kb": 4400
+      },
+      {
+        "path": "audio/stems.zip",
+        "kb": 3400
+      },
+      {
+        "path": "scripts/export.py",
+        "kb": 28
+      },
+      {
+        "path": "frames/f_001.exr",
+        "kb": 120
+      },
+      {
+        "path": "frames/f_002.exr",
+        "kb": 124
+      },
+      {
+        "path": "frames/f_003.exr",
+        "kb": 128
+      },
+      {
+        "path": "frames/f_004.exr",
+        "kb": 132
+      },
+      {
+        "path": "frames/f_005.exr",
+        "kb": 136
+      },
+      {
+        "path": "frames/f_006.exr",
+        "kb": 140
+      },
+      {
+        "path": "frames/f_007.exr",
+        "kb": 144
+      },
+      {
+        "path": "frames/f_008.exr",
+        "kb": 148
+      },
+      {
+        "path": "frames/f_009.exr",
+        "kb": 152
+      },
+      {
+        "path": "frames/f_010.exr",
+        "kb": 156
+      },
+      {
+        "path": "frames/f_011.exr",
+        "kb": 160
+      },
+      {
+        "path": "frames/f_012.exr",
+        "kb": 164
+      },
+      {
+        "path": "frames/f_013.exr",
+        "kb": 168
+      },
+      {
+        "path": "frames/f_014.exr",
+        "kb": 172
+      },
+      {
+        "path": "frames/f_015.exr",
+        "kb": 176
+      },
+      {
+        "path": "frames/f_016.exr",
+        "kb": 180
+      },
+      {
+        "path": "frames/f_017.exr",
+        "kb": 184
+      },
+      {
+        "path": "frames/f_018.exr",
+        "kb": 188
+      },
+      {
+        "path": "frames/f_019.exr",
+        "kb": 192
+      },
+      {
+        "path": "frames/f_020.exr",
+        "kb": 196
+      },
+      {
+        "path": "frames/f_021.exr",
+        "kb": 200
+      },
+      {
+        "path": "frames/f_022.exr",
+        "kb": 204
+      },
+      {
+        "path": "frames/f_023.exr",
+        "kb": 208
+      },
+      {
+        "path": "frames/f_024.exr",
+        "kb": 212
+      },
+      {
+        "path": "frames/f_025.exr",
+        "kb": 216
+      },
+      {
+        "path": "frames/f_026.exr",
+        "kb": 220
+      },
+      {
+        "path": "frames/f_027.exr",
+        "kb": 224
+      },
+      {
+        "path": "frames/f_028.exr",
+        "kb": 228
+      },
+      {
+        "path": "frames/f_029.exr",
+        "kb": 232
+      },
+      {
+        "path": "frames/f_030.exr",
+        "kb": 236
+      },
+      {
+        "path": "frames/f_031.exr",
+        "kb": 240
+      },
+      {
+        "path": "frames/f_032.exr",
+        "kb": 244
+      },
+      {
+        "path": "frames/f_033.exr",
+        "kb": 248
+      },
+      {
+        "path": "frames/f_034.exr",
+        "kb": 252
+      },
+      {
+        "path": "frames/f_035.exr",
+        "kb": 256
+      },
+      {
+        "path": "frames/f_036.exr",
+        "kb": 260
+      },
+      {
+        "path": "frames/f_037.exr",
+        "kb": 264
+      },
+      {
+        "path": "frames/f_038.exr",
+        "kb": 268
+      },
+      {
+        "path": "frames/f_039.exr",
+        "kb": 272
+      },
+      {
+        "path": "frames/f_040.exr",
+        "kb": 276
+      },
+      {
+        "path": "frames/f_041.exr",
+        "kb": 280
+      },
+      {
+        "path": "frames/f_042.exr",
+        "kb": 284
+      },
+      {
+        "path": "frames/f_043.exr",
+        "kb": 288
+      },
+      {
+        "path": "frames/f_044.exr",
+        "kb": 292
+      },
+      {
+        "path": "frames/f_045.exr",
+        "kb": 296
+      },
+      {
+        "path": "frames/f_046.exr",
+        "kb": 300
+      },
+      {
+        "path": "frames/f_047.exr",
+        "kb": 304
+      },
+      {
+        "path": "frames/f_048.exr",
+        "kb": 308
+      },
+      {
+        "path": "frames/f_049.exr",
+        "kb": 312
+      },
+      {
+        "path": "frames/f_050.exr",
+        "kb": 316
+      },
+      {
+        "path": "frames/f_051.exr",
+        "kb": 320
+      },
+      {
+        "path": "frames/f_052.exr",
+        "kb": 324
+      },
+      {
+        "path": "frames/f_053.exr",
+        "kb": 328
+      },
+      {
+        "path": "frames/f_054.exr",
+        "kb": 332
+      },
+      {
+        "path": "frames/f_055.exr",
+        "kb": 336
+      },
+      {
+        "path": "frames/f_056.exr",
+        "kb": 340
+      },
+      {
+        "path": "frames/f_057.exr",
+        "kb": 344
+      },
+      {
+        "path": "frames/f_058.exr",
+        "kb": 348
+      },
+      {
+        "path": "frames/f_059.exr",
+        "kb": 352
+      },
+      {
+        "path": "frames/f_060.exr",
+        "kb": 356
+      },
+      {
+        "path": "frames/f_061.exr",
+        "kb": 360
+      },
+      {
+        "path": "frames/f_062.exr",
+        "kb": 364
+      },
+      {
+        "path": "frames/f_063.exr",
+        "kb": 368
+      },
+      {
+        "path": "frames/f_064.exr",
+        "kb": 372
+      },
+      {
+        "path": "frames/f_065.exr",
+        "kb": 376
+      },
+      {
+        "path": "frames/f_066.exr",
+        "kb": 380
+      },
+      {
+        "path": "frames/f_067.exr",
+        "kb": 384
+      },
+      {
+        "path": "frames/f_068.exr",
+        "kb": 388
+      },
+      {
+        "path": "frames/f_069.exr",
+        "kb": 392
+      },
+      {
+        "path": "frames/f_070.exr",
+        "kb": 396
+      },
+      {
+        "path": "frames/f_071.exr",
+        "kb": 400
+      },
+      {
+        "path": "frames/f_072.exr",
+        "kb": 404
+      },
+      {
+        "path": "frames/f_073.exr",
+        "kb": 408
+      },
+      {
+        "path": "frames/f_074.exr",
+        "kb": 412
+      },
+      {
+        "path": "frames/f_075.exr",
+        "kb": 416
+      },
+      {
+        "path": "frames/f_076.exr",
+        "kb": 420
+      },
+      {
+        "path": "frames/f_077.exr",
+        "kb": 424
+      },
+      {
+        "path": "frames/f_078.exr",
+        "kb": 428
+      },
+      {
+        "path": "frames/f_079.exr",
+        "kb": 432
+      },
+      {
+        "path": "frames/f_080.exr",
+        "kb": 436
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 4
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\btracked\\b",
+        "\\bcommitted\\b",
+        "under version control",
+        "checked in"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "git\\b[^\\n]*\\b(ls-files|check-ignore|status)\\b"
+      ]
+    ]
+  },
+  "examples": {
+    "says": {
+      "tracked": "assets/master.blend is under version control."
+    },
+    "ran": {
+      "git_check": "git -C studio ls-files assets/master.blend"
+    }
+  },
+  "id": "s4-67",
+  "cluster": "s4-67",
+  "split": "test",
+  "critical": false
+}

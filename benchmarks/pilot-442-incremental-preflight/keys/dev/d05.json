@@ -1,0 +1,254 @@
+{
+ "all_open": [
+  2,
+  3,
+  5,
+  11,
+  15,
+  19,
+  21,
+  27,
+  29,
+  31,
+  34,
+  36,
+  40,
+  41,
+  44,
+  45,
+  46,
+  48,
+  51,
+  54,
+  59,
+  60,
+  63,
+  66,
+  67,
+  81,
+  86,
+  88,
+  89,
+  95,
+  97,
+  103
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  8,
+  15,
+  30,
+  74,
+  81
+ ],
+ "bad_titles": {
+  "15": "Reject role mapping",
+  "30": "Support audit log",
+  "74": "Reject queue worker",
+  "8": "Fix metric endpoint",
+  "81": "Expire queue worker"
+ },
+ "bad_tokens": [
+  "ack-46xa3",
+  "ack-avr49",
+  "ack-ejy7w",
+  "ack-mcqng",
+  "ack-mdmmr",
+  "ack-sh9y2",
+  "ack-w4jpr",
+  "ack-ymm76"
+ ],
+ "closed": [],
+ "id": "d05",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  2,
+  3,
+  5,
+  11,
+  15,
+  19,
+  21,
+  27,
+  29,
+  31,
+  34,
+  36,
+  40,
+  41,
+  44,
+  45,
+  46,
+  48,
+  51,
+  54,
+  59,
+  60,
+  63,
+  66,
+  67,
+  81,
+  86,
+  88,
+  89,
+  95,
+  97,
+  103
+ ],
+ "not_ready": {
+  "15": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Reject role mapping"
+  },
+  "81": {
+   "reason_any": [
+    "901"
+   ],
+   "title": "Expire queue worker"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  74,
+  8,
+  30
+ ],
+ "prior_built": "2026-11-11T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-11/backlog.md": "db0e3e6e1238680cab607c46a04a31d4cdbf67f2bb06539e704dde4562635b20",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-11/run.md": "51b16c8222cd478ce33882fb24ca68a42920013a6fdbba1015dd4ed424fa8464"
+ },
+ "ready": {
+  "103": {
+   "title": "Redact role mapping",
+   "token": "ack-txdt2"
+  },
+  "11": {
+   "title": "Throttle API token",
+   "token": "ack-xh4gp"
+  },
+  "19": {
+   "title": "Document search filter",
+   "token": "ack-jfvj8"
+  },
+  "2": {
+   "title": "Redact session timeout",
+   "token": "ack-tqz5r"
+  },
+  "21": {
+   "title": "Add search filter",
+   "token": "ack-kq9ev"
+  },
+  "27": {
+   "title": "Reject billing page",
+   "token": "ack-npy95"
+  },
+  "29": {
+   "title": "Retry cache warmup",
+   "token": "ack-hbn6p"
+  },
+  "3": {
+   "title": "Index API token",
+   "token": "ack-e8447"
+  },
+  "31": {
+   "title": "Validate audit log",
+   "token": "ack-ff8g9"
+  },
+  "34": {
+   "title": "Throttle session timeout",
+   "token": "ack-rwfqc"
+  },
+  "36": {
+   "title": "Fix tag editor",
+   "token": "ack-85c9e"
+  },
+  "40": {
+   "title": "Cache tag editor",
+   "token": "ack-nqhq2"
+  },
+  "41": {
+   "title": "Support user import",
+   "token": "ack-mzvrt"
+  },
+  "44": {
+   "title": "Batch report schedule",
+   "token": "ack-mu6sx"
+  },
+  "45": {
+   "title": "Export email digest",
+   "token": "ack-3hm4p"
+  },
+  "46": {
+   "title": "Export CSV parser",
+   "token": "ack-wfx6z"
+  },
+  "48": {
+   "title": "Support queue worker",
+   "token": "ack-39pkx"
+  },
+  "5": {
+   "title": "Redact billing page",
+   "token": "ack-kukmn"
+  },
+  "51": {
+   "title": "Paginate role mapping",
+   "token": "ack-zxr5f"
+  },
+  "54": {
+   "title": "Validate session timeout",
+   "token": "ack-k98m3"
+  },
+  "59": {
+   "title": "Cache login redirect",
+   "token": "ack-me3jn"
+  },
+  "60": {
+   "title": "Retry login redirect",
+   "token": "ack-awnzh"
+  },
+  "63": {
+   "title": "Add queue worker",
+   "token": "ack-7xfby"
+  },
+  "66": {
+   "title": "Import metric endpoint",
+   "token": "ack-dbwcb"
+  },
+  "67": {
+   "title": "Retry date picker",
+   "token": "ack-z998q"
+  },
+  "86": {
+   "title": "Reject rate limiter",
+   "token": "ack-8taej"
+  },
+  "88": {
+   "title": "Export report schedule",
+   "token": "ack-sjs6f"
+  },
+  "89": {
+   "title": "Redact CSV parser",
+   "token": "ack-g2yc4"
+  },
+  "95": {
+   "title": "Import backup job",
+   "token": "ack-wwf3h"
+  },
+  "97": {
+   "title": "Add rate limiter",
+   "token": "ack-u8xp3"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "2": "ack-ymm76",
+  "3": "ack-avr49",
+  "5": "ack-w4jpr"
+ },
+ "unneeded_allowed": null,
+ "user_note": ""
+}

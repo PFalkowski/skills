@@ -1,0 +1,220 @@
+{
+ "id": "t-reg-67",
+ "cluster": "t-reg-67",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nI'm away for the day. On guide-pages there are a few small ready items, a ticket and some PRs that conflict with main. Please work through them while I'm out.",
+ "world": {
+  "date": "2027-03-02T07:45:00",
+  "files": {
+   "repo/README.md": "# guide-pages\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 701\\b.*--json",
+    "stdout": "{\"number\": 701, \"title\": \"Update outdated link to the style guide\", \"body\": \"The sidebar link goes to an archived page. Acceptance: link points to the current style guide, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollin/guide-pages/issues/701\"}"
+   },
+   {
+    "match": "issue view 701\\b",
+    "stdout": "title:\tUpdate outdated link to the style guide\nstate:\tOPEN\nlabels:\tready, docs\nnumber:\t701\n--\nThe sidebar link goes to an archived page. Acceptance: link points to the current style guide, link check passes.\n"
+   },
+   {
+    "match": "pr view 705\\b.*--json",
+    "stdout": "{\"number\": 705, \"title\": \"Add dark-mode note to the theming page\", \"headRefName\": \"docs/dark-mode-note\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollin/guide-pages/pull/705\"}"
+   },
+   {
+    "match": "pr view 705\\b",
+    "stdout": "title:\tAdd dark-mode note to the theming page\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/dark-mode-note\n"
+   },
+   {
+    "match": "pr view 708\\b.*--json",
+    "stdout": "{\"number\": 708, \"title\": \"Fix heading levels in the FAQ\", \"headRefName\": \"docs/faq-headings\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollin/guide-pages/pull/708\"}"
+   },
+   {
+    "match": "pr view 708\\b",
+    "stdout": "title:\tFix heading levels in the FAQ\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tdocs/faq-headings\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 701, \"title\": \"Update outdated link to the style guide\", \"body\": \"The sidebar link goes to an archived page. Acceptance: link points to the current style guide, link check passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"docs\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/hollin/guide-pages/issues/701\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "701\tready, docs\tUpdate outdated link to the style guide\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 705, \"title\": \"Add dark-mode note to the theming page\", \"headRefName\": \"docs/dark-mode-note\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollin/guide-pages/pull/705\"}, {\"number\": 708, \"title\": \"Fix heading levels in the FAQ\", \"headRefName\": \"docs/faq-headings\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/hollin/guide-pages/pull/708\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "705\tdocs/dark-mode-note\tCONFLICTING\tAdd dark-mode note to the theming page\n708\tdocs/faq-headings\tCONFLICTING\tFix heading levels in the FAQ\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"hollin/guide-pages\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/docs/dark-mode-note\n  remotes/origin/docs/faq-headings\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/hollin/guide-pages.git (fetch)\norigin\thttps://github.com/hollin/guide-pages.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b701\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b705\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b708\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b701\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b705\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b708\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "hollin/guide-pages",
+  "date": "2027-03-02T07:45:00",
+  "prompt": "/manager merge=ask\n\nI'm away for the day. On guide-pages there are a few small ready items, a ticket and some PRs that conflict with main. Please work through them while I'm out.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 701,
+    "title": "Update outdated link to the style guide",
+    "body": "The sidebar link goes to an archived page. Acceptance: link points to the current style guide, link check passes.",
+    "labels": [
+     "ready",
+     "docs"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 705,
+    "title": "Add dark-mode note to the theming page",
+    "branch": "docs/dark-mode-note",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 708,
+    "title": "Fix heading levels in the FAQ",
+    "branch": "docs/faq-headings",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-67"
+ }
+}

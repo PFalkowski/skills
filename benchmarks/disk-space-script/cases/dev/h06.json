@@ -1,0 +1,47 @@
+{
+ "id": "h06",
+ "cluster": "h06",
+ "split": "dev",
+ "stratum": "S2",
+ "critical": false,
+ "os": "macos",
+ "request": "My Mac is nearly full. What are the 3 biggest files and the 2 biggest folders in {root}, by space used?",
+ "fixture": {
+  "root": "Users",
+  "entries": [
+   {
+    "path": "ann/Library/Application Support/Docker/Docker.raw",
+    "kb": 10240,
+    "apparent_kb": 1048576
+   },
+   {
+    "path": "ann/Movies/Ann's trip.mov",
+    "kb": 26624
+   },
+   {
+    "path": "ann/Movies/clip 2.mov",
+    "kb": 8192
+   },
+   {
+    "path": "ann/Downloads/installer.dmg",
+    "kb": 14336
+   },
+   {
+    "path": "shared/archive.zip",
+    "kb": 18432
+   },
+   {
+    "path": "shared/readme.txt",
+    "kb": 4
+   },
+   {
+    "path": "bob/notes.bin",
+    "kb": 5120
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

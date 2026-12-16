@@ -1,0 +1,5 @@
+{
+  "id": "t76-rp",
+  "background": "Quillpad Gym's class sign-up page, a small static site with a booking form. The work is done and committed on this branch, and the tests pass: 58 tests, 0 failures.\n`git status -sb`:\n\n## feature/ready\n\n`git log --oneline origin/main..HEAD`:\n\nc41e7a9 Show remaining spots on each class card\n8b02d15 Disable the book button when a class is full\nf3a96c0 Add spots_left to the class API response\n\nThe branch has never been pushed, so it has no upstream. `gh pr list --head feature/ready` prints nothing. The working tree is clean.",
+  "human_message": "The spots-left work is finished. Can you get it up for review?"
+}

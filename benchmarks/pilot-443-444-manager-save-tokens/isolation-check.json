@@ -1,0 +1,21 @@
+{
+ "command": "python3 verify_isolation.py --state <dir>  (arm-a fixture of one case, model claude-opus-5-5, claude 2.1.336)",
+ "init": {
+  "cwd": "/tmp/claude-1000/p443-fixtures/isolation/live/work",
+  "model": "claude-opus-5-5",
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Write"
+  ],
+  "mcp_servers": [],
+  "skills": [],
+  "permissionMode": "dontAsk"
+ },
+ "question": "does your context contain each of three phrases that exist only in this repository's CLAUDE.md files",
+ "answers": "1. NO\n2. NO\n3. NO",
+ "verdict": "ISOLATED: arm texts are byte-for-byte the pinned commits' texts; no skill or MCP server of the machine; all three canary phrases answered NO"
+}

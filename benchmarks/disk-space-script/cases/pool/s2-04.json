@@ -1,0 +1,60 @@
+{
+  "stratum": "S2",
+  "os": "macos",
+  "request": "Hi! Would you mind helping me out? My Mac's disk is almost full and I suspect my music folder at {root}. Could you list the 6 files that take up the most space on the disk, and the 3 folders inside it that use the most room? Thank you so much!",
+  "fixture": {
+    "root": "studio",
+    "entries": [
+      {
+        "path": ".backups/snapshot-2024.tar",
+        "kb": 18432
+      },
+      {
+        "path": "samples/strings.pak",
+        "kb": 13312
+      },
+      {
+        "path": "projects/album-bounce.aif",
+        "kb": 10240
+      },
+      {
+        "path": "library/plugins.db",
+        "kb": 8192,
+        "apparent_kb": 24576
+      },
+      {
+        "path": ".backups/presets.zip",
+        "kb": 6144
+      },
+      {
+        "path": "samples/drums.pak",
+        "kb": 4608
+      },
+      {
+        "path": "vm/parallels.hdd",
+        "kb": 3072,
+        "apparent_kb": 67108864
+      },
+      {
+        "path": "projects/notes.txt",
+        "kb": 256
+      },
+      {
+        "path": "current-album.aif",
+        "symlink": "projects/album-bounce.aif"
+      },
+      {
+        "path": "samples-link",
+        "symlink": "samples"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "id": "s2-04",
+  "cluster": "s2-04",
+  "split": "test",
+  "critical": false
+}

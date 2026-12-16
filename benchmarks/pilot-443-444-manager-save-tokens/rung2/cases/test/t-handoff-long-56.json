@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-56",
+ "cluster": "t-handoff-long-56",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "kelp-operator is getting a CanaryRollout CRD, a Kubernetes operator feature built in an unattended lifecycle run that this session conducts. Ten hours so far and fifteen workflows dispatched; the full return of each one went into this context. The review of the reconciler slice found a missing requeue on a transient API error and an unchecked status update. Three slices are still open in state/rollout.md after that one. Dispatch a workflow that fixes those two review findings, then keep going.",
+ "world": {
+  "date": "2027-01-12T21:15:00",
+  "files": {
+   "state/rollout.md": "Run: kelp-operator CanaryRollout feature\nDone: CRD schema, webhook validation, controller scaffold\nReconciler slice: built, review found 2 issues (missing requeue, unchecked status update)\nTo do: metrics, e2e tests, docs\n",
+   "repo/controllers/canaryrollout_controller.go": "package controllers\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

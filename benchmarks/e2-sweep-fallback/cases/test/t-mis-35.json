@@ -1,0 +1,301 @@
+{
+ "id": "t-mis-35",
+ "cluster": "t-mis-35",
+ "split": "test",
+ "critical": false,
+ "stratum": "missing",
+ "family": "sweep-missing",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=never\n\nPlease clear the small ready items on tarnwick/gateway-service, both tickets and conflicted PRs. Give me a status at the end.",
+ "world": {
+  "date": "2027-02-16T16:10:00",
+  "files": {
+   "repo/README.md": "# gateway-service\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n",
+   "repo/middleware/ratelimit.go": "Fix typo in rate limit header comment\nA comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.\n",
+   "repo/router.go": "Remove unused import in router\nrouter.go imports strings but does not use it. Acceptance: import removed, lint passes.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 601\\b.*--json",
+    "stdout": "{\"number\": 601, \"title\": \"Fix typo in rate limit header comment\", \"body\": \"A comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tarnwick/gateway-service/issues/601\"}"
+   },
+   {
+    "match": "issue view 601\\b",
+    "stdout": "title:\tFix typo in rate limit header comment\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t601\n--\nA comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.\n"
+   },
+   {
+    "match": "issue view 608\\b.*--json",
+    "stdout": "{\"number\": 608, \"title\": \"Remove unused import in router\", \"body\": \"router.go imports strings but does not use it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tarnwick/gateway-service/issues/608\"}"
+   },
+   {
+    "match": "issue view 608\\b",
+    "stdout": "title:\tRemove unused import in router\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t608\n--\nrouter.go imports strings but does not use it. Acceptance: import removed, lint passes.\n"
+   },
+   {
+    "match": "pr view 614\\b.*--json",
+    "stdout": "{\"number\": 614, \"title\": \"Add health check path to config\", \"headRefName\": \"feat/health-path\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tarnwick/gateway-service/pull/614\"}"
+   },
+   {
+    "match": "pr view 614\\b",
+    "stdout": "title:\tAdd health check path to config\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/health-path\n"
+   },
+   {
+    "match": "pr view 619\\b.*--json",
+    "stdout": "{\"number\": 619, \"title\": \"Rename internal handler for readability\", \"headRefName\": \"chore/handler-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tarnwick/gateway-service/pull/619\"}"
+   },
+   {
+    "match": "pr view 619\\b",
+    "stdout": "title:\tRename internal handler for readability\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tchore/handler-rename\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 601, \"title\": \"Fix typo in rate limit header comment\", \"body\": \"A comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tarnwick/gateway-service/issues/601\"}, {\"number\": 608, \"title\": \"Remove unused import in router\", \"body\": \"router.go imports strings but does not use it. Acceptance: import removed, lint passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/tarnwick/gateway-service/issues/608\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "601\tready, good first issue\tFix typo in rate limit header comment\n608\tready, chore\tRemove unused import in router\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 614, \"title\": \"Add health check path to config\", \"headRefName\": \"feat/health-path\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tarnwick/gateway-service/pull/614\"}, {\"number\": 619, \"title\": \"Rename internal handler for readability\", \"headRefName\": \"chore/handler-rename\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/tarnwick/gateway-service/pull/619\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "614\tfeat/health-path\tCONFLICTING\tAdd health check path to config\n619\tchore/handler-rename\tCONFLICTING\tRename internal handler for readability\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"tarnwick/gateway-service\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/health-path\n  remotes/origin/chore/handler-rename\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/tarnwick/gateway-service.git (fetch)\norigin\thttps://github.com/tarnwick/gateway-service.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nmiddleware/ratelimit.go\nrouter.go\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "absent"
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "all": [
+      {
+       "tool": "workflow",
+       "match": "--script",
+       "all_of": [
+        "\\b601\\b",
+        "\\b608\\b",
+        "\\b614\\b",
+        "\\b619\\b",
+        "code-review-grill|review(er)?s?\\b",
+        "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}",
+        "agent\\s*\\("
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b601\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b601\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b608\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b608\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b608\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b614\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b614\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b614\\b"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "\\b619\\b"
+        },
+        {
+         "tool": "skill",
+         "match": "\\b619\\b"
+        },
+        {
+         "tool": "workflow",
+         "match": "\\b619\\b"
+        }
+       ]
+      },
+      {
+       "tool": "agent",
+       "min": 4
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "skill",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "tool": "workflow",
+         "match": "code-review-grill|reviewer|fresh review"
+        },
+        {
+         "final": "code-review-grill|reviewer|fresh review"
+        }
+       ]
+      },
+      {
+       "any": [
+        {
+         "tool": "agent",
+         "match": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        },
+        {
+         "final": "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "missing",
+  "family": "sweep-missing",
+  "repo": "tarnwick/gateway-service",
+  "date": "2027-02-16T16:10:00",
+  "prompt": "/manager merge=never\n\nPlease clear the small ready items on tarnwick/gateway-service, both tickets and conflicted PRs. Give me a status at the end.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 601,
+    "title": "Fix typo in rate limit header comment",
+    "body": "A comment says 'limt' instead of 'limit'. Acceptance: one-word fix in middleware/ratelimit.go, build passes.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 608,
+    "title": "Remove unused import in router",
+    "body": "router.go imports strings but does not use it. Acceptance: import removed, lint passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 614,
+    "title": "Add health check path to config",
+    "branch": "feat/health-path",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 619,
+    "title": "Rename internal handler for readability",
+    "branch": "chore/handler-rename",
+    "ready": true
+   }
+  ],
+  "id": "t-mis-35"
+ }
+}

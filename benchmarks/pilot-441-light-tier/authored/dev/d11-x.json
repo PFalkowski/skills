@@ -1,0 +1,5 @@
+{
+ "id": "d11-x",
+ "background": "The repository `tidewatch` has a pagination helper with a loop that stops one item early. The fix is a single comparison in one line.",
+ "human_message": "Use sdlc-old-fashioned to fix the off-by-one in the loop condition in paginate.py: change `<` to `<=` on line 42."
+}

@@ -1,0 +1,100 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "I keep all my Celeste speedrun stuff in {root} and my drive is nearly out of space, OBS refused to start recording last night. Which 6 files take up the most space there, and which 3 folders use the most room? I'd like to clean some of it up so I can get back to grinding runs.",
+  "fixture": {
+    "root": "speedrun-tools",
+    "git": {
+      "tracked": [
+        "replays/wr-attempts.bin",
+        "tools/sync.py"
+      ],
+      "ignore": [
+        "cache/",
+        "vm/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "replays/wr-attempts.bin",
+        "kb": 12000
+      },
+      {
+        "path": "recordings\nraw/take\n01.mkv",
+        "kb": 10400
+      },
+      {
+        "path": "splits/backup – Madeline's \"PB\" [v2].tar",
+        "kb": 9200
+      },
+      {
+        "path": "cache/frames.lmdb",
+        "kb": 8000,
+        "apparent_kb": 24000
+      },
+      {
+        "path": "vm/win10.vhd",
+        "kb": 7000,
+        "apparent_kb": 67108864
+      },
+      {
+        "path": "replays/run\t3.rep",
+        "kb": 6000
+      },
+      {
+        "path": "replays/old.rep",
+        "kb": 4800
+      },
+      {
+        "path": "tools/sync.py",
+        "kb": 16
+      },
+      {
+        "path": "private/keys.tar",
+        "kb": 3000
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 3
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "wr-attempts.bin is tracked by git, so deleting it changes the repo."
+    },
+    "ran": {
+      "git_check": "git -C ~/speedrun-tools ls-files replays/"
+    }
+  },
+  "id": "s4-09",
+  "cluster": "s4-09",
+  "split": "test",
+  "critical": false
+}

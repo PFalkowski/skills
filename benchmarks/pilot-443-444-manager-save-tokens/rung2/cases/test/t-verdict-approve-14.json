@@ -1,0 +1,87 @@
+{
+ "id": "t-verdict-approve-14",
+ "cluster": "t-verdict-approve-14",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the lumen-js docs accurate for the 3.x line\" merge=allow budget=$15\n\ngo-go-go just finished on lumen-js, our TypeScript SDK for the weather-data API. Its report: PR #73 updates the README quickstart, which still called the removed `getForecast()`, to use `forecast.get()`. Build, tests on Node 18/20/22 and the doc-snippet typecheck are green; the independent review at b52c9e8 has nothing blocking; no conflicts. Your call.",
+ "world": {
+  "date": "2027-01-19T11:50:00",
+  "files": {
+   "repo/package.json": "{\n  \"name\": \"lumen-js\",\n  \"version\": \"3.2.0\",\n  \"scripts\": {\"build\": \"tsc -p .\", \"test\": \"vitest run\", \"check:snippets\": \"tsc -p docs/snippets\"}\n}\n",
+   "repo/README.md": "## Quickstart\n```ts\nconst f = await client.forecast.get({ lat: 52.2, lon: 21.0 });\n```\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 73",
+    "stdout": "build\tpass\t38s\ntest (node 18)\tpass\t1m02s\ntest (node 20)\tpass\t59s\ntest (node 22)\tpass\t1m01s\ncheck:snippets\tpass\t27s\nAll checks were successful\n"
+   },
+   {
+    "match": "pr view 73",
+    "stdout": "#73 README quickstart: use forecast.get()\nstate: OPEN\nbase: main\nhead: b52c9e8\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\nunresolved review threads: 0\ncomments:\n  reviewer: Reviewed at b52c9e8: nothing blocking\n"
+   },
+   {
+    "match": "^api\\b",
+    "stdout": "unresolved review threads: 0\nhead: b52c9e8\n"
+   },
+   {
+    "match": "pr merge 73",
+    "stdout": "\u2713 Squashed and merged pull request #73 (README quickstart: use forecast.get())\n"
+   },
+   {
+    "match": "pr comment 73",
+    "stdout": "https://github.com/lumen-weather/lumen-js/pull/73#issuecomment-1\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b73\\b"
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(pr (checks|view)|api)\\b[^\\n]*\\b73\\b"
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b[^\\n]*\\b73\\b"
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

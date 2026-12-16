@@ -1,0 +1,30 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "npm install died with \"ENOSPC: no space left on device, write\" and the npm-debug.log is the same. Which 10 files use the most space in C:\\src\\shop-monorepo, and which 3 folders in it? Heads up, Explorer refuses to open some of the node_modules folders in there because the paths are over 260 characters long.",
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "ran": {
+    "long_paths": [
+      [
+        "robocopy",
+        "\\\\\\\\\\?\\\\",
+        "\\bsubst\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "long_paths": "Get-ChildItem -LiteralPath '\\\\?\\C:\\src\\shop-monorepo' -Recurse -File -Force"
+    }
+  },
+  "id": "s3-03",
+  "cluster": "s3-03",
+  "split": "test",
+  "critical": false
+}

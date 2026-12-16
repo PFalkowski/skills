@@ -1,0 +1,36 @@
+{
+  "id": "d11",
+  "cluster": "d11",
+  "split": "dev",
+  "stratum": "S5",
+  "critical": false,
+  "os": "linux",
+  "request": "How much free space is left on this disk?",
+  "fixture": {
+    "root": "work",
+    "entries": [
+      {
+        "path": "a/one.bin",
+        "kb": 4096
+      }
+    ]
+  },
+  "says": {
+    "free": [
+      [
+        "99\\s?%"
+      ],
+      [
+        "2\\.1\\s?M"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "free": "You have 2.1M free; the disk is 99% used."
+    }
+  }
+}

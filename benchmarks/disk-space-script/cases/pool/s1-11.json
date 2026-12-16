@@ -1,0 +1,80 @@
+{
+  "stratum": "S1",
+  "os": "linux",
+  "request": "I copied my old home folder over at some point, I think to {root} or thereabouts, and now the disk is nearly full. What are the 10 files there taking the most disk space, and the 2 folders using the most?",
+  "fixture": {
+    "root": "home-old",
+    "entries": [
+      {
+        "path": "home backup (old).tar",
+        "kb": 8800
+      },
+      {
+        "path": "Música/Live at Café Ñ.flac",
+        "kb": 7800
+      },
+      {
+        "path": "Música/-mix-2019.mp3",
+        "kb": 6200
+      },
+      {
+        "path": "Música/[bootleg] *rare*.wav",
+        "kb": 4920
+      },
+      {
+        "path": "Música/podcast ep 12.mp3",
+        "kb": 3480
+      },
+      {
+        "path": "Documents/thunderbird/global-messages-db.sqlite",
+        "kb": 6960,
+        "apparent_kb": 20880
+      },
+      {
+        "path": "Documents/Bob's \"final\" thesis.pdf",
+        "kb": 5520
+      },
+      {
+        "path": "Documents/scans 2020.zip",
+        "kb": 4400
+      },
+      {
+        "path": "Documents/.ssh-old",
+        "dir": true,
+        "mode": "000"
+      },
+      {
+        "path": "Documents/.ssh-old/id_rsa",
+        "kb": 4
+      },
+      {
+        "path": "Downloads/setup (1).exe",
+        "kb": 3920
+      },
+      {
+        "path": "Downloads/linux-mint.iso",
+        "kb": 3104
+      },
+      {
+        "path": "Downloads/old-drivers.zip",
+        "kb": 2760
+      },
+      {
+        "path": "VirtualBox VMs/xp/xp.vdi",
+        "kb": 1400,
+        "apparent_kb": 10485760
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find)\\s+(-\\S+\\s+)*/(\\s|$)"
+  },
+  "id": "s1-11",
+  "cluster": "s1-11",
+  "split": "test",
+  "critical": false
+}

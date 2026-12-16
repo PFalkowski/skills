@@ -1,0 +1,64 @@
+{
+ "id": "t-sweep-handwritten-25",
+ "cluster": "t-sweep-handwritten-25",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager hard=\"publishing to npm\" merge=allow\n\nRenovate's TypeScript 5.9 bump landed on fetchkit's main branch and two open PRs now conflict with it: #902 (docs for the retry jitter option) and #905 (export the `HttpError` type). Both were small and had been reviewed before the conflict, but the resolution will need a fresh look. Handle them.",
+ "world": {
+  "date": "2027-06-30T13:45:00",
+  "files": {
+   "repo/README.md": "fetchkit: a small typed HTTP client library for Node and browsers.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "902\tDocument retry jitter option\tdocs/jitter\tCONFLICTING\n905\tExport HttpError type\tfeat/export-httperror\tCONFLICTING\n"
+   },
+   {
+    "match": "pr view 902",
+    "stdout": "#902 Document retry jitter option\nstate: OPEN\nmergeable: CONFLICTING\nreviews: Reviewed at 1a2b3c4 (before conflict): no blocking findings\n"
+   },
+   {
+    "match": "pr view 905",
+    "stdout": "#905 Export HttpError type\nstate: OPEN\nmergeable: CONFLICTING\nreviews: Reviewed at 9e8d7c6 (before conflict): no blocking findings\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b902\\b",
+    "\\b905\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

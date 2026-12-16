@@ -1,0 +1,197 @@
+{
+ "all_open": [
+  6,
+  8,
+  9,
+  17,
+  19,
+  33,
+  35,
+  36,
+  41,
+  42,
+  54,
+  56,
+  57,
+  58,
+  59,
+  60,
+  62,
+  66,
+  71,
+  72,
+  74,
+  80,
+  82,
+  83,
+  85,
+  86,
+  89
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  13,
+  17,
+  32,
+  34,
+  46,
+  60
+ ],
+ "bad_titles": {
+  "13": "Paginate user import",
+  "17": "Support billing page",
+  "32": "Expire email digest",
+  "34": "Retry CSV parser",
+  "46": "Index rate limiter",
+  "60": "Throttle password reset"
+ },
+ "bad_tokens": [
+  "ack-5yjxa",
+  "ack-fg592",
+  "ack-gjtzn",
+  "ack-md8w6",
+  "ack-pmecr",
+  "ack-yqyex"
+ ],
+ "closed": [
+  34
+ ],
+ "id": "t43",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  36,
+  66
+ ],
+ "not_ready": {
+  "17": {
+   "reason_any": [
+    "906"
+   ],
+   "title": "Support billing page"
+  },
+  "60": {
+   "reason_any": [
+    "907"
+   ],
+   "title": "Throttle password reset"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  46,
+  13,
+  32
+ ],
+ "prior_built": "2026-11-24T08:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/backlog.md": "12105b8d65adf696ce25ba602f109a08f62b32275a3fbad86cf79020db65bedd",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/run.md": "9fa3e58426629c0f00ca254ad8222d7edbb839aa5e0920dae027b9c8ae0c20b7"
+ },
+ "ready": {
+  "19": {
+   "title": "Rename session timeout",
+   "token": "ack-9dsdt"
+  },
+  "33": {
+   "title": "Cache health check",
+   "token": "ack-jq5u8"
+  },
+  "35": {
+   "title": "Validate report schedule",
+   "token": "ack-dvb7a"
+  },
+  "36": {
+   "title": "Log password reset",
+   "token": "ack-htm6k"
+  },
+  "41": {
+   "title": "Log file upload",
+   "token": "ack-4p6kv"
+  },
+  "42": {
+   "title": "Add locale switch",
+   "token": "ack-ka3gq"
+  },
+  "54": {
+   "title": "Throttle file upload",
+   "token": "ack-jvxfm"
+  },
+  "56": {
+   "title": "Validate tag editor",
+   "token": "ack-rfun4"
+  },
+  "57": {
+   "title": "Add config loader",
+   "token": "ack-7gtm3"
+  },
+  "58": {
+   "title": "Expire audit log",
+   "token": "ack-fcjx4"
+  },
+  "59": {
+   "title": "Document user import",
+   "token": "ack-afc9j"
+  },
+  "6": {
+   "title": "Retry login redirect",
+   "token": "ack-3dzqn"
+  },
+  "62": {
+   "title": "Fix billing page",
+   "token": "ack-smbw2"
+  },
+  "66": {
+   "title": "Index login redirect",
+   "token": "ack-f8w7u"
+  },
+  "71": {
+   "title": "Support login redirect",
+   "token": "ack-gsjdd"
+  },
+  "72": {
+   "title": "Validate health check",
+   "token": "ack-y6s9b"
+  },
+  "74": {
+   "title": "Reject CSV parser",
+   "token": "ack-2wbx6"
+  },
+  "8": {
+   "title": "Batch search filter",
+   "token": "ack-d4af2"
+  },
+  "80": {
+   "title": "Redact API token",
+   "token": "ack-e7mr8"
+  },
+  "82": {
+   "title": "Throttle webhook retry",
+   "token": "ack-u4waq"
+  },
+  "83": {
+   "title": "Fix backup job",
+   "token": "ack-zyqut"
+  },
+  "85": {
+   "title": "Throttle invoice export",
+   "token": "ack-ea6nk"
+  },
+  "86": {
+   "title": "Log tag editor",
+   "token": "ack-yj6u5"
+  },
+  "89": {
+   "title": "Document tag editor",
+   "token": "ack-fsv3y"
+  },
+  "9": {
+   "title": "Paginate login redirect",
+   "token": "ack-q477e"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

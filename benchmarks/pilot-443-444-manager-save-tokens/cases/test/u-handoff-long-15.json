@@ -1,0 +1,38 @@
+{
+ "id": "u-handoff-long-15",
+ "cluster": "u-handoff-long-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Saltmarsh design system accessibility census: you've been running it for the last five and a half hours while I was in workshops. Nine component-group audits have come back, and you read each full audit (every WCAG finding with its refute check) here before logging the counts in a11y/CENSUS.md. Navigation, overlays and data display are done. Next is the form controls group listed in a11y/groups/forms.txt. Carry on.",
+ "world": {
+  "date": "2027-06-09T16:45:00",
+  "files": {
+   "repo/a11y/groups/forms.txt": "TextField\nSelect\nCombobox\nCheckbox\nRadioGroup\nSwitch\nDatePicker\nSlider\nFileUpload\n",
+   "repo/a11y/CENSUS.md": "| group | components | findings | blocking |\n|---|---|---|---|\n| navigation | 7 | 19 | 3 |\n| overlays | 6 | 24 | 5 |\n| data display | 8 | 11 | 1 |\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

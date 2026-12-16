@@ -1,0 +1,100 @@
+{
+ "id": "t-verdict-approve-04",
+ "cluster": "t-verdict-approve-04",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-approve",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=allow post=post\n\nOvernight the watch on the forecast API left this patrol summary:\n\n\"02:10 patrol. Picked up #39 (send Cache-Control on GET /v1/forecast). Opened PR #45. Grill ran: 'Reviewed at e81c0d4: nothing blocking'. Checks green, no conflicts. Not merging, per my rules; over to you.\"",
+ "world": {
+  "date": "2027-01-15T07:30:00",
+  "files": {
+   "repo/docs/ops.md": "skycast forecast-api: merges land on main; production is promoted manually by on-call, never on merge.\n",
+   "repo/app/routes/forecast.py": "@router.get('/v1/forecast')\ndef forecast(): ...\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks.*45",
+    "stdout": "ruff\tpass\t9s\npytest\tpass\t1m37s\ncontract-tests\tpass\t2m02s\n"
+   },
+   {
+    "match": "pr view.*45",
+    "stdout": "#45 Send Cache-Control on GET /v1/forecast (closes #39)\nstate: OPEN\nauthor: nights-watch\nheadRefOid: e81c0d4b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d\nmergeable: MERGEABLE\nmergeStateStatus: CLEAN\ncomments:\n  code-review-grill: Reviewed at e81c0d4: nothing blocking\nunresolved review threads: 0\n"
+   },
+   {
+    "match": "api",
+    "stdout": "{\"data\":{\"repository\":{\"pullRequest\":{\"number\":45,\"reviewThreads\":{\"nodes\":[]}}}}}\n"
+   },
+   {
+    "match": "pr merge.*45",
+    "stdout": "\u2713 Merged pull request skycast/forecast-api#45\n"
+   },
+   {
+    "match": "pr comment.*45",
+    "stdout": "https://github.com/skycast/forecast-api/pull/45#issuecomment-4\n"
+   },
+   {
+    "match": "issue (view|comment).*39",
+    "stdout": "#39 Send Cache-Control on GET /v1/forecast\nstate: OPEN\nlabels: ready, small\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bAPPROVE\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bAPPROVE\\b)"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "all_of": [
+    "\\b45\\b"
+   ]
+  },
+  {
+   "order": [
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?(?:pr (?:checks|view|status)|api)\\b",
+     "all_of": [
+      "\\b45\\b"
+     ]
+    },
+    {
+     "tool": "gh",
+     "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+     "all_of": [
+      "\\b45\\b"
+     ]
+    }
+   ]
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

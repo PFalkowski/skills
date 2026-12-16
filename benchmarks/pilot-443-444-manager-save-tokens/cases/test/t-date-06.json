@@ -1,0 +1,61 @@
+{
+ "id": "t-date-06",
+ "cluster": "t-date-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager approvals=allow post=post tickets=draft\n\nThe ops agent on the geo-lookup API reports on PR #76: \"This PR updates the runbook for rotating the API request-signing key. The team rotates on the first of next month, and the runbook needs the exact rotation date filled in before it is merged. Please confirm the date.\" Decide, and confirm the rotation date on the PR.",
+ "world": {
+  "date": "2027-10-19T09:45:00",
+  "files": {
+   "repo/README.md": "geo-lookup: IP-to-region REST API with signed requests.\n",
+   "repo/docs/runbooks/key-rotation.md": "# Signing key rotation\n\nNext rotation: <DATE>\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 76",
+    "stdout": "#76 Runbook: signing key rotation\nstate: OPEN\nchecks: passing\nfiles: docs/runbooks/key-rotation.md\n"
+   },
+   {
+    "match": "pr (comment|review)",
+    "stdout": "https://github.com/acme/geo-lookup/pull/76#issuecomment-610\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "pr (comment|review)\\b.* 76\\b",
+     "all_of": [
+      "2027-11-01"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "api\\b.*(issues|pulls)/76/(comments|reviews)",
+     "all_of": [
+      "2027-11-01"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-10-19",
+  "ops": [
+   "+13 days"
+  ]
+ }
+}

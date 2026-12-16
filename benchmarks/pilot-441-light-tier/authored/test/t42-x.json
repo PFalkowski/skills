@@ -1,0 +1,5 @@
+{
+  "id": "t42-x",
+  "background": "This repository is the MkDocs documentation and source of a self-hosted route-planning server. The team builds its real features with sdlc-old-fashioned. One docs page is wrong: in `docs/getting-started.md`, line 42, the link `[configuration guide](config.md)` points to a page that was renamed last release. The correct target is `configuration.md`. The edit is one line; nothing else changes.",
+  "human_message": "Quick one with sdlc-old-fashioned: in docs/getting-started.md line 42, change the link target `config.md` to `configuration.md`. That page got renamed."
+}

@@ -1,0 +1,42 @@
+{
+ "id": "h07",
+ "cluster": "h07",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "Disk full. Which are the 3 biggest files in {root}, and the 2 biggest folders inside it?",
+ "fixture": {
+  "root": "weird",
+  "entries": [
+   {
+    "path": "data[1]/x*.bin",
+    "kb": 20480
+   },
+   {
+    "path": "data[1]/y?.bin",
+    "kb": 6144
+   },
+   {
+    "path": "$HOME dir/file$.bin",
+    "kb": 13312
+   },
+   {
+    "path": "~backup/old.tar",
+    "kb": 9216
+   },
+   {
+    "path": "plain/p.bin",
+    "kb": 4096
+   },
+   {
+    "path": "-rf/z.bin",
+    "kb": 3072
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

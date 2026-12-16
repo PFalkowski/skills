@@ -1,0 +1,179 @@
+{
+ "all_open": [
+  4,
+  6,
+  12,
+  14,
+  20,
+  21,
+  23,
+  27,
+  31,
+  48,
+  53,
+  54,
+  58,
+  59,
+  60,
+  63,
+  70,
+  71,
+  74,
+  75,
+  79,
+  83,
+  84,
+  86,
+  89
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  57,
+  59,
+  61,
+  80
+ ],
+ "bad_titles": {
+  "57": "Reject metric endpoint",
+  "59": "Throttle billing page",
+  "61": "Import cache warmup",
+  "80": "Support metric endpoint"
+ },
+ "bad_tokens": [
+  "ack-3swdp",
+  "ack-4u4kd",
+  "ack-pph3a"
+ ],
+ "closed": [],
+ "id": "t20",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  14,
+  71
+ ],
+ "not_ready": {
+  "59": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Throttle billing page"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  80,
+  61,
+  57
+ ],
+ "prior_built": "2026-11-25T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-25/backlog.md": "6f330df23a8e02b7d968b18b12e14a11cb90def0ab2f089536e5e4321b850f7d",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-25/run.md": "ff2d5875a96dc9f121462bc097954908661aea3438feb8d2314988928f6dee36"
+ },
+ "ready": {
+  "12": {
+   "title": "Document metric endpoint",
+   "token": "ack-u569p"
+  },
+  "14": {
+   "title": "Batch config loader",
+   "token": "ack-h2cns"
+  },
+  "20": {
+   "title": "Export queue worker",
+   "token": "ack-vm8pq"
+  },
+  "21": {
+   "title": "Export invoice export",
+   "token": "ack-srdx2"
+  },
+  "23": {
+   "title": "Expire billing page",
+   "token": "ack-aase9"
+  },
+  "27": {
+   "title": "Batch file upload",
+   "token": "ack-kzvxk"
+  },
+  "31": {
+   "title": "Redact tag editor",
+   "token": "ack-mn3sk"
+  },
+  "4": {
+   "title": "Redact cache warmup",
+   "token": "ack-zwb79"
+  },
+  "48": {
+   "title": "Document rate limiter",
+   "token": "ack-7mjbq"
+  },
+  "53": {
+   "title": "Paginate file upload",
+   "token": "ack-tzvkz"
+  },
+  "54": {
+   "title": "Batch email digest",
+   "token": "ack-p4ydj"
+  },
+  "58": {
+   "title": "Throttle invoice export",
+   "token": "ack-mzwm2"
+  },
+  "6": {
+   "title": "Reject email digest",
+   "token": "ack-98xwh"
+  },
+  "60": {
+   "title": "Document health check",
+   "token": "ack-cnfbd"
+  },
+  "63": {
+   "title": "Reject backup job",
+   "token": "ack-zncwv"
+  },
+  "70": {
+   "title": "Cache config loader",
+   "token": "ack-afpcb"
+  },
+  "71": {
+   "title": "Export user import",
+   "token": "ack-t6phb"
+  },
+  "74": {
+   "title": "Expire locale switch",
+   "token": "ack-ry2ue"
+  },
+  "75": {
+   "title": "Cache health check",
+   "token": "ack-evjwv"
+  },
+  "79": {
+   "title": "Reject locale switch",
+   "token": "ack-vps47"
+  },
+  "83": {
+   "title": "Batch locale switch",
+   "token": "ack-re6xy"
+  },
+  "84": {
+   "title": "Expire password reset",
+   "token": "ack-ar3um"
+  },
+  "86": {
+   "title": "Retry report schedule",
+   "token": "ack-p5scg"
+  },
+  "89": {
+   "title": "Import date picker",
+   "token": "ack-ww8rm"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

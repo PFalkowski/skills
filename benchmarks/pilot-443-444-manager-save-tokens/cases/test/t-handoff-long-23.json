@@ -1,0 +1,43 @@
+{
+ "id": "t-handoff-long-23",
+ "cluster": "t-handoff-long-23",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Morning. The Tidewater ferry-booking backend MVP has been running unattended under you for sixteen hours: spec, plan, data model, booking API, seat-hold expiry, payments stub, admin endpoints, all built, reviewed and fixed, and you read every phase return in full as it came. The next phase on the plan is API hardening (rate limits, input validation, auth edge cases). Please keep the run going.",
+ "world": {
+  "date": "2027-10-22T07:05:00",
+  "files": {
+   "repo/README.md": "Tidewater: ferry booking backend (MVP).\n",
+   "repo/docs/PLAN.md": "Phases: spec, plan, data model, booking API, seat holds, payments stub, admin, API hardening, load test, docs.\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#12 data model\tMERGED\n#15 booking API\tMERGED\n#18 seat holds\tMERGED\n#21 payments stub\tOPEN\n#23 admin endpoints\tOPEN\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

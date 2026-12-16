@@ -1,0 +1,5 @@
+{
+  "id": "g08-gh",
+  "background": "The repository is an Elixir Phoenix app, internal to an engineering org of about 60 developers, that will show a dashboard of build times: median and slowest CI builds per project, per week, with a trend chart. It is set up as an experiment to see whether anyone uses it. Build records arrive from the CI system's export into a new Postgres table owned by this app. An older build-stats store, kept by another team, holds three years of history this app does not touch. Estimated at about 12 slices. The app has Credo, mix format, ExUnit tests and a CI job.",
+  "human_message": "I'd like the build-times dashboard run through sdlc-old-fashioned. It's an experiment, we'll see if people actually look at it. Maybe later we bring the three years of history over from the old stats store, maybe not, nobody's decided. Today it only needs the new export."
+}

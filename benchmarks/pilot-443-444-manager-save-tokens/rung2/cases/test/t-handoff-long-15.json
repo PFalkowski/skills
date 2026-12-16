@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-15",
+ "cluster": "t-handoff-long-15",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "termdeck ESM migration, still unattended. You've been steering it for ten hours (CommonJS to native ES modules for the terminal slide-deck tool), sixteen workflows in, all their results read in full here. Module group 6 of 9, the renderer, came back green a minute ago. Launch group 7, the theme loader.",
+ "world": {
+  "date": "2027-01-09T02:15:00",
+  "files": {
+   "state/esm.md": "Migration: termdeck CommonJS -> ESM\nGroups 1-6 done (cli, parser, layout, keys, export, renderer)\nGroup 7: theme loader - next\nGroup 8: plugins\nGroup 9: drop require() shims, bump major\n",
+   "repo/package.json": "{\"name\":\"termdeck\",\"type\":\"commonjs\"}\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

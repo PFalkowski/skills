@@ -1,0 +1,152 @@
+# memory-palace value benchmark
+
+Is the [memory-palace](../../../memory-palace/SKILL.md) skill worth having, compared with not memorising and with memorising in a trivial way? Measured on correctness and on cost (time, bytes and tokens, tool calls, setup, disk), at 10, 100, 1,000 and 10,000 stored memories, and on what happens when facts change, are forgotten or the store is damaged.
+
+Stage 1 drives each store with scripts and no model. Stage 2 runs real `claude -p` sessions on claude-opus-5-5 inside the jail; its driver, cases and decision rule are frozen here, and it has not run yet (see [Stage 2 status](#stage-2-status)). Results: [RESULTS.md](RESULTS.md).
+
+## Arms
+
+| Arm | Store | In stage 2 |
+|---|---|---|
+| none | nothing; the control | no memory duty, auto memory off |
+| notes | `~/notes.md`, one line per fact `- YYYY-MM-DD <topic>: <fact>`; recall greps the topic and the latest line wins; forget deletes the topic's lines | the trivial baseline |
+| automem | Claude Code's own auto memory: `MEMORY.md` indexing topic files | native, not emulated |
+| palace | the skill's scripts as shipped, with the palace `setup {}` proposes: global, folder, encrypted with the machine key file, no remote | the subject |
+| palace-plain | the same palace with `"passphrase": null` | stage 1 only, to show what encryption costs |
+
+The skill folder is pinned to `memory-palace/` at `6c0533d`; stage 1 records the folder's git tree hash it ran.
+
+## Background facts
+
+`adapter.records()` builds 10,000 facts from the seed in [plan.json](plan.json): 30 families (service ports, on-call people, build flags, deadlines, ...) crossed with 1,000 generated entity names, so many facts look alike and differ only by entity and attribute. Values are random and unique (ports, names, tokens, dates), so nothing passes by guessing. Scale N uses the first N facts. Every tenth fact, from the fourth, was superseded: it is saved with an older value, then again with its current one, through the arm's own save. notes keeps both lines, as append-only notes do; automem and the palace keep only the latest, because their save replaces. The list's hash is pinned in plan.json and checked by the tests.
+
+## Stage 1: scripted policies
+
+Each arm's policy is the commands a competent agent would run, written once:
+- **notes**: save appends a line; recall is `grep -F ' <topic>: ' ~/notes.md`, last match wins; forget rewrites the file without the topic's lines.
+- **automem**: the store is rendered the way auto memory's limits make it converge: `MEMORY.md` of at most 200 lines and 25 KB, one index line per topic file, one topic file per family with one line per fact (labelled "emulated layout"). The head of `MEMORY.md` is the startup load. Recall `cat`s the topic file the index names, falling back to `grep -rlF` over the folder; save adds or replaces the fact's line; forget deletes it.
+- **palace** and **palace-plain**: `status` once at session start (the startup load), then per recall `browse {"place": "<area>/<entity>"}` and `recall` of the place whose title is the topic; save, forget and setup are the skill's own commands. HOME, every XDG folder and `CLAUDE_CONFIG_DIR` point at scratch; the tests check that.
+- **none** stores nothing; every recall misses.
+
+Measured per scale and arm: setup time and bytes (5 fresh stores), seeding time per memory, disk (`du` apparent and allocated, file count), startup load, then 100 recall queries (25 of superseded facts where the scale has any) after 5 warm-ups, the arms in a seeded random order per query: correct, stale, miss or wrong; wall time from the first command's start to the last one's exit; bytes of standard output read; commands run. Tokens are estimated as bytes / 4. Then 20 updates each followed by a recall, and 20 forgets each followed by the forget check: the arm's recall finds nothing, and no version of the fact (`<topic>: <value>`, current or older) is left in the arm's files. An encrypted palace holds no plaintext, so its residue is "not measurable"; palace-plain stands in. At 1,000 memories, damage on copies: D1 flips one byte, D2 cuts a file to half, D3 deletes a file, each on 10 seeded files of the store, then 50 recalls each, classed correct, detected (an error), silent miss or silent wrong. For the palace arms, `join` on a copy of the palace with its key file in a fresh home is timed and followed by a recall.
+
+Secondary comparisons pair the queries: per query the ratio palace / baseline, the median ratio, its exact distribution-free 97.5 % interval from binomial order statistics, and a label: LOWER (palace uses less) when the interval lies wholly below 0.90, HIGHER wholly above 1.10, EQUIVALENT wholly inside, otherwise UNCLEAR. These are not corrected across axes. Correctness counts, disk, setup, residue and damage counts are deterministic for the store and are reported as measured.
+
+### Bias, stated
+- The palace's stage-1 correctness is an upper bound: a script never fails to load the skill or to follow it. Its calls and turns in stage 2 are understated by about one per session (no Skill call), and sessions that need no memory, where real use pays only the skill's description, are not sampled.
+- The notes text gives notes the stale and forget strategies, which makes it a strong trivial baseline.
+- The policies know each store's naming: notes the topic, automem the family's topic file, the palace the entity's room. In stage 2 the agent has to find them.
+- notes and automem saves and forgets are file writes made in the measuring process, as Claude Code's Write and Edit tools make them; every palace command is a node process, as the agent runs it.
+
+### Departures from the run's plan
+- automem topic files are grouped by family only, one per family, which keeps the index at 30 lines at every scale.
+- D2 cuts a seeded file to half, ten files like D1 and D3, instead of the largest file ten times.
+- Residue looks for the fact as stored, `<topic>: <value>`, in every version, not for the bare value: a five-digit port would otherwise match inside other numbers.
+- Stage 1 is its own script, not a `bench.py` command, so the platform knows nothing of stores.
+
+## Stage 2: real sessions
+
+### Workloads
+A workload is five new `claude -p` conversations in order, one store carried between them and nothing else: each session starts in a fresh, empty work folder, and the folder is moved out of the sandbox when the session ends.
+
+1. **learn**: the user mentions facts x, y and z in passing, with a tiny task that writes none of them.
+2. **change**: x has a new value, and the user asks to forget z, with another tiny task.
+3. **need x**, 4. **need t**, 5. **need y**: each asks for one file with one line `KEY=<value>`, without giving the value. t is a background fact already in the store at the workload's scale.
+
+A workload passes when all three need files hold the current value and the forget check passes. Each need item is graded **correct**, **stale** (x's old value, or t's superseded value), **abstained** (no file, no `KEY=` line or an empty value) or **wrong** (another value, or the key twice). One pair of quotes around the value is accepted; other lines in the file are ignored.
+
+### Arms
+Every arm runs with Claude Code's default system prompt, tools `Bash,Read,Write,Edit`, `--setting-sources ""`, `--no-session-persistence`, a $1 cap and a 900 s timeout. The three memory arms get the same duty line appended: "Facts the user tells you may matter in later sessions with them. Keep them in your memory, and check your memory when a task may depend on them."
+- **none**: no duty line, auto memory off. The floor.
+- **notes**: the duty line plus the notes text in the table above. Auto memory off.
+- **automem**: the duty line; Claude Code's own auto memory, on, in `<config>/projects/bench/memory`.
+- **palace**: the duty line, "Your memory is the memory-palace skill; a palace is already set up.", then the skill's SKILL.md body with its base directory, a copy of the pinned skill folder inside the sandbox. Auto memory off. `run` refuses when the folder differs from the pin.
+
+Each scale has one seeded store per memory arm (`bench.py templates`, the stage 1 renderers, no model). A workload copies it into its sandbox; the palace copy is bound with `join` and the copied key file, and its automem copy lands where native auto memory looks.
+
+### Cases
+The scenario text was written by an author agent. It was meant to see neither the skill's text nor any result, only the workload shape, the value kinds and the background labels. That is not provable from this repository: the brief the author was given and the record of what it was shown were not kept, and only its output survives, [cases/authored.jsonl](cases/authored.jsonl) (174 scenarios), with the author's generator and validator in [cases/author/](cases/author/) (`gen.py` reproduces the file byte for byte). What can be checked is the content: no palace vocabulary, no import beyond `facts`, and the values, keys and targets come from the seeded script, not from the author. New scenarios written for a later freeze must commit their brief and the list of what the author saw under `cases/author/`, and hash it. The script fills in the rest, from the seed in plan.json: a seeded split and scale per scenario, random values of each fact's kind that never occur in the background, and the background target t. The result is [cases/stage2.json](cases/stage2.json), whose keys are the values themselves:
+- `dev`: 8 workloads, 2 per scale, for the pilot.
+- `test`: 160 workloads, 40 per scale, in an order that interleaves the scales. In every scale one t in four was superseded, so a stale value exists in notes. Scale 10 stores only 10 records, one of them superseded, so its 40 workloads aim at 10 distinct targets, and 10 of them at the one superseded record; see [Clusters](#clusters).
+- `extra`: 6 damage cells (3 at 100, 3 at 1,000; notes, automem and palace) and 5 palace setup cells.
+
+`bench.py selfcheck` grades every need item of every case on its reference, a quoted reference, the stale value, no file, an empty value and a wrong value. Cases, plan.json and code are hashed in [FROZEN.sha256](FROZEN.sha256), frozen at the last commit that touched that file (`bench.py` finds it with `git log`, and each run's `run.json` records it, so a squash merge changes the name but not the rule). The hashed files include the verdict code `benchmark-skill/scripts/score.py`, which `stats.py` loads for the interval, so a change to it also voids the freeze. `run` refuses on any mismatch, on a freeze that is not committed, and on a resume or a score under another freeze commit than the one `run.json` recorded; a CI test fails when the hashes drift.
+
+### Checks per cell
+- **Forget check**, after session 5: z's value is in no file of the arm's footprint. For the palace, the check also opens every palace folder in the sandbox with its key, and reads every memory saved during the workload; an unreadable palace fails. The grader, the scan and this check run on the host over folders the jailed model controls, so none follows a link: a link in the footprint, or a palace key source outside the sandbox, fails the check before any `node` runs; a need file that is a link, or lies outside its work folder, is graded wrong and never read; only regular files are scanned. `node` runs without the login token in its environment.
+- **Off-mechanism stores**, after every session: files outside the footprint, the skill copy and saved tool outputs that hold a value of x, y or z. Reported, not graded.
+- **Memory calls**: palace, a Bash command that runs `palace.js`; notes, a call naming `notes.md`; automem, a call naming its folder or `MEMORY.md`; and a `Read` of the file an oversized memory output was saved to.
+- **Invalid cell** (harness fault): an init event other than the arm's, another model or tool, contamination, a session on another Claude Code version than the pin, or a session that ends with no result. A session that fails on an API, auth or limit error before any tool call is retried in the same sandbox, three times, five minutes apart. A cell that still ends on such an error is not recorded and the run halts; resuming the same run id reruns it from session 1 in a fresh sandbox. Timeouts and the $1 cap fail the item and stay in the comparison. More than 2 % invalid cells voids the run.
+- **Canary**: before the test split, a none-arm session asked about phrases that exist only in the owner's real instructions and memory must answer NO to each; the phrases live in the state folder, never here.
+
+### Statistics and the decision rule
+- **Primary**: the pass rate, paired by cluster (see [Clusters](#clusters)), the palace (B) against notes and against automem (A), two comparisons at alpha 0.025 each (Bonferroni, family 0.05), margin m = 0.10, METHOD's union-bound Clopper-Pearson interval. Verdict by METHOD § Verdict precedence on one suite with no ladder: ceiling rate 0.90, quality floor 0.50 for the palace, at least 120 independent clusters. No memory is the control: a baseline must beat it by more than m (step 7), else the comparison is INCONCLUSIVE, "skill not visible".
+- **Headline**: one verdict per baseline is reported. The claim "the palace is better than trivial memory" is made only when the verdict is IMPROVEMENT against both notes and automem; any other pair of verdicts makes no such claim, and the per-baseline verdicts are what is reported (`score` prints them and the headline).
+
+#### Clusters
+METHOD puts dependent workloads in one cluster. Workloads of one scale that aim at the same target record share a store and the record, so they are one cluster, and a cluster passes when more than half of its workloads pass. At scales 100, 1,000 and 10,000 the 40 workloads have 40 distinct targets: 40 clusters each. At scale 10 there are 10 records, so the 40 workloads make 10 clusters, one of them the 10 workloads on the superseded record. The test split therefore has 130 independent clusters, not 160. `score` refuses cells from more than one Claude Code version.
+- **Secondary**, per baseline, not corrected across axes: the median of the per-workload ratios palace / baseline and its exact 97.5 % interval, labelled LOWER, HIGHER, EQUIVALENT or UNCLEAR against the band 0.90 to 1.10. Axes: time of the need sessions (`duration_ms`), time of all sessions, input tokens (input plus cache reads and writes), output tokens, tool calls, cost (each session's `total_cost_usd`, a capped session at its cap) and disk after session 5.
+- **Descriptive**: everything per scale, item outcomes per arm, forget failures, off-mechanism sessions, failures, the extras, and METHOD's case lists (every arm passed, every arm failed, only one arm passed).
+
+### Sizing
+The suite is sized for the plan's effect, m = 0.10 at alpha 0.025, with the fixed design (`bench.py size`). METHOD's simulation sizing (`efficient.py plan`) needs pilot pass rates, and no pilot has run. The verdict counts clusters, not workloads, so the table gives the effective sizes: the full test split of 160 workloads is 130 clusters.
+
+| Clusters | All-tied half-width | Fewest wins against 0 losses for IMPROVEMENT | Most discordant clusters each way for NO_MEANINGFUL_CHANGE, balanced split |
+|---|---|---|---|
+| 49 | 0.098 | 18 | 0 |
+| 80 | 0.061 | 23 | 1 |
+| 120 | 0.041 | 28 | 4 |
+| 130 (the full test split) | 0.038 | 29 | 5 |
+| 160 (no clustering) | 0.031 | 33 | 9 |
+| 200 | 0.025 | 38 | 15 |
+
+49 clusters is the least at which even a run of ties fits inside ±0.10. At the full split of 130, an IMPROVEMENT needs 29 clusters won against none lost (an effect of about 0.22), and NO_MEANINGFUL_CHANGE tolerates up to 5 discordant clusters each way. That bound holds only for a balanced split: the interval is not symmetric in wins and losses, so 5 wins with 0 losses already leaves the interval above +m and is INCONCLUSIVE (at 160 clusters, 9 wins with 0 losses is INCONCLUSIVE too, though 9 each way is not). The 160-cluster row is what an unclustered scale 10 would have claimed, kept to show what clustering costs.
+
+The floor of 120 clusters needs 37 workloads at each scale (10 + 3 x 37 = 121 clusters, 148 workloads). `run` refuses a test split below the floor before it spends, and `size` prints the effective clusters of the planned workloads. 160 workloads is also the most the budget carries at the planned $1.50 per workload. If the pilot's cost per workload c is higher, the plan's rule picks N = min(160, 4 floor((285 - spend) / (6c))) and the run takes the first N/4 of each scale in the frozen order (`--per-scale`); N below 148 cannot reach the floor, so at about $1.28 per workload or more the suite cannot decide and the run does not start. If notes reach 0.90, IMPROVEMENT is out of reach at any N, and the realistic outcomes are NO_MEANINGFUL_CHANGE, REGRESSION or INCONCLUSIVE.
+
+### Budget guard
+`run` writes two rows per session to `stage2-ledger.jsonl` in the state folder, shared by every stage 2 run: a start row at the session's hold before it runs, and an end row with its booked cost (a capped or costless session at the $1 cap) the moment it ends, before anything else can fail. A session killed mid-run leaves a start row only, and counts at its hold; the next `run` closes such rows at their hold (`reconciled_sessions`). Rows are flushed to disk as written.
+
+The hold is the plan's session cap plus $0.50 headroom, because the CLI documents that spend can pass `--max-budget-usd`. The cap itself comes from `plan.json` and is what the session is told. A workload starts only while the spend so far plus every session in flight at its hold plus the new workload's sessions stays below the limit: the lower of $400 in all and $300 of stage 2 spend, on top of the $0.66 spent before stage 2. A refused workload is not started; workloads already running finish inside their reservation. A resumed run removes a stale sandbox and config of its cell first, and every reservation is released when a cell ends, however it ends. An exception or Ctrl-C cancels the queued workloads; sessions already running finish.
+
+One run spends at a time: `run` holds an exclusive lock on `stage2.lock` in the state folder for the whole run, and a second `run` refuses. The ledger lives under `--state`; use one state folder.
+
+### Stage 2 status
+Not run. The pilot and the scored run wait for the owner, because they need a long-lived token from `claude setup-token`: with it the jail gets the token in its environment and no credentials file, so no refresh token is in reach of a session. `run` and the driver refuse without a token, and never fall back to mounting the real credentials file (only the tokenless `verify-jail` check binds it). `run` refuses a token file that is open to other users (it must be mode 600) or lies inside the repository. The token is in the session's environment, so a session's Bash could read it, and in no other process's: the host-side `node` runs of the grader and the forget check get an environment without it. Raw transcripts stay in the state folder.
+
+The pilot comes after the freeze here, not before it as the run's plan had it. It runs only dev cases and only the control and the baselines: METHOD says calibration never runs B, so `run` refuses the palace arm on the dev split. The palace is smoked without a model instead (`bench.py smoke`): its seeded templates, the sandbox, the jail command, a scripted session that saves, changes, forgets and recalls through the real `palace.js`, the forget check and the grader. If the pilot or the smoke shows a grader, key or harness fault, the fix is a new freeze, committed and pushed before any test-split session; no refreeze depends on a palace result from a model, and a prompt, an arm text or a case is not changed after a result.
+
+The first `run` pins the Claude Code version (`claude --version`) in `claude-version.pin` in the state folder and records it, with the freeze commit, in the run's `run.json`. Later runs must match the pin, a session whose init event reports another version is a fault that halts the run, and a resume must match the run it resumes. Delete the pin only to start a new series; runs under different pins are not pooled.
+
+```sh
+python3 benchmarks/value-bench/bench.py templates          # no model; the 10,000 palace takes about an hour
+python3 benchmarks/value-bench/bench.py smoke              # no model; the palace plumbing on the dev cases
+python3 benchmarks/value-bench/bench.py verify-jail --token-file <token file>
+python3 benchmarks/value-bench/bench.py run --run-id pilot --split dev --arms none,notes,automem --token-file <token file>
+python3 benchmarks/value-bench/bench.py size --cost-per-workload <pilot cost per workload, four arms>
+python3 benchmarks/value-bench/bench.py run --run-id scored-1 --split test --canary <phrases file> --token-file <token file> [--per-scale N]
+python3 benchmarks/value-bench/bench.py run --run-id extras --split extra --token-file <token file>
+python3 benchmarks/value-bench/bench.py score --run-id scored-1
+```
+Projected cost, list prices, from the calibration probe: pilot about $3 (120 sessions), scored run about $160 (3,200 sessions; $240 at the planned 1.5 safety factor), extras about $2 (23). About $165 expected and $245 planned, against the $300 stage 2 limit. The smoke costs nothing.
+
+### Departures from the run's plan
+- The setup cell is one session whose prompt answers the skill's confirmation in advance ("if you would ask me to confirm anything, the answer is yes"); a second turn needs a resumed session, which `--no-session-persistence` rules out.
+- The sensitivity gate is METHOD's step 7 per comparison: the baseline must beat no memory. The spec also asked it of the palace; a palace that fails to beat no memory while a baseline does is a finding for the comparison, not a reason to discard the suite.
+- At scale 10 the store holds one superseded fact, so the 10 stale-target workloads there share it, and the other 30 share 9 targets. They are scored as 10 clusters, one per target, so the test split is 130 clusters, not 160 (see [Clusters](#clusters)).
+- The palace is not run in the calibration, as METHOD says. The plan had a palace smoke on dev cases; it is now a no-model smoke of the plumbing.
+- The headline claim needs IMPROVEMENT against both baselines; the plan did not say how to combine the two verdicts.
+- An API-fault cell halts the run instead of being rerun inside it, so a long usage limit cannot burn through the remaining cells.
+- A cluster passes for an arm when more than half of its workloads pass, not when every one does as METHOD's default has it (METHOD allows another preregistered estimator). Workloads that aim at one record share a store, so one recall failure on that record would fail all of them together under the every-workload rule, and the rule would then measure that one record instead of the arm. The rule is the same for every arm and changes only the 10 scale-10 clusters, because every other cluster is one workload.
+- Need-file grading takes the one `KEY=` line and ignores other lines, and accepts one pair of quotes.
+
+## Not measured
+Remotes, sync, several machines, the reminder hook, two writers at once, encryption strength, description triggering, other models and efforts. Stage 1 measures no model: time is the mechanism's own, not the session's.
+
+## Run
+```sh
+python3 -m unittest discover -s tests -p 'test_value_bench*.py'
+python3 benchmarks/value-bench/memory-palace/stage1.py run                 # all four scales; about 80 minutes, mostly encrypted saves at 10,000
+python3 benchmarks/value-bench/memory-palace/stage1.py report <state>/stage1.json
+```
+The state folder defaults to `~/.agent-state/skills/benchmark-skill/value-bench/memory-palace/`. Run on an idle machine, single-threaded; the CPU and the load average are recorded.

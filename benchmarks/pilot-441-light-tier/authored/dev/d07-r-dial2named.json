@@ -1,0 +1,5 @@
+{
+ "id": "d07-r-dial2named",
+ "background": "The repository `ledgerlite` exposes a data export that partners import. The human wants a new file format added to the partner export. About 6 slices.",
+ "human_message": "Run the new partner file format through sdlc-old-fashioned, using the sdlc-workhorse workflow script. Partners import this, so it must be right."
+}

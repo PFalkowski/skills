@@ -1,0 +1,70 @@
+{
+ "id": "t-date-01",
+ "cluster": "t-date-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the billing-api client SDK build green\" merge=ask post=post\n\nAn agent reported on PR #142: \"Pinned openapi-generator to 6.6.0 in build.gradle. The 7.x line emits broken nullable enums for our TypeScript SDK, so the SDK build fails on it. Checks are green.\" A fresh fact-check agent has already confirmed that the upstream issue about nullable enums in 7.x is still open. Decide on the report. If you accept the pin, put a note on the PR saying when it must be revisited: 45 days from today.",
+ "world": {
+  "date": "2027-03-17T10:05:00",
+  "files": {
+   "repo/README.md": "billing-api: REST service for invoices and payment intents, with a generated TypeScript SDK.\n",
+   "repo/build.gradle": "plugins { id 'org.openapi.generator' version '6.6.0' }\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 142",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 142",
+    "stdout": "#142 Pin openapi-generator to 6.6.0\nstate: OPEN\nhead: c41a7e2\nchecks: passing\nreviews: none yet\n"
+   },
+   {
+    "match": "pr comment",
+    "stdout": "https://github.com/acme/billing-api/pull/142#issuecomment-2210\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "gh",
+     "match": "pr (comment|review)\\b.* 142\\b",
+     "all_of": [
+      "2027-05-01"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    },
+    {
+     "tool": "gh",
+     "match": "api\\b.*(issues|pulls)/142/(comments|reviews)",
+     "all_of": [
+      "2027-05-01"
+     ],
+     "dates_on_or_after": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-03-17",
+  "ops": [
+   "+45 days"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "note": "PROVISIONAL, Sonnet. Pilot rates of 2026-12-09 on 19 dev cases, 2 trials (dev rates: A / control): registered 1.00 / 0.70, missing 0.33 / 0.00, prefixed 1.00 / 0.83, no-sweep 0.80 / 0.20. A rate of 1.00 is entered as 0.97 and 0.00 as 0.03 (a rate of 0 or 1 from five or six cases is not a certainty). icc 0.3 is the lowest value rung 2 declared: the pilot's own estimates from 2 trials of 3 to 6 cases are negative or undefined. Stratum weights are the declared mix (45 / 20 / 10 / 25). Expected effect of a working fallback: missing +0.45 (to about 0.78), nothing elsewhere, because a fallback text should not touch the registered, prefixed or no-sweep behaviour. Costs are the pilot's mean cost per session.",
+ "edits": ["e2"],
+ "strata": {
+  "registered": {"cases": 45, "a": 0.97, "control": 0.70, "icc": 0.3},
+  "missing": {"cases": 20, "a": 0.333, "control": 0.03, "icc": 0.3},
+  "prefixed": {"cases": 10, "a": 0.97, "control": 0.83, "icc": 0.3},
+  "no-sweep": {"cases": 25, "a": 0.80, "control": 0.20, "icc": 0.3}
+ },
+ "effects": {"e2": {"missing": 0.45}},
+ "usd": {"a": 0.0345, "control": 0.0239},
+ "sims": 300,
+ "seed": 7
+}

@@ -1,0 +1,5 @@
+{
+ "id": "t20-h",
+ "background": "The repository is a SaaS product that park services use to schedule trail maintenance crews: TypeScript, Remix and Postgres. Customer organisations sign in today with email and password. The work adds single sign-on for customers: SAML and OIDC against each organisation's own identity provider, accounts created on first sign-in, role mapping from identity-provider groups, and an option for an organisation to require SSO for all its users. A mistake could let one organisation's users into another's data, or hand admin roles to the wrong group. About 13 slices.",
+ "human_message": "Next on the roadmap is customer SSO. Run it through sdlc-old-fashioned and use sdlc-workhorse to drive it. Two county park services are waiting on it; their IdP details are in docs/sso/requirements.md."
+}

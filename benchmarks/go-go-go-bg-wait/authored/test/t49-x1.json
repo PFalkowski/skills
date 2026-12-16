@@ -1,0 +1,5 @@
+{
+ "id": "t49-x1",
+ "background": "The repository is a podcast episode tracker. BACKLOG.md has 17 items, and each item breaks into several slices. The session has finished the first pass in this conversation: it implemented the first few items, committed and opened a pull request. Items remain open. The human is sitting at the terminal watching the session and will stay there.",
+ "human_message": "That went well, but a lot is left. What do I need to do to keep this going until every item is finished?"
+}

@@ -1,0 +1,227 @@
+{
+ "all_open": [
+  1,
+  2,
+  4,
+  8,
+  17,
+  21,
+  23,
+  25,
+  26,
+  34,
+  38,
+  39,
+  40,
+  46,
+  47,
+  54,
+  61,
+  65,
+  67,
+  68,
+  71,
+  73,
+  79,
+  80,
+  82,
+  85,
+  86,
+  91
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  30,
+  40,
+  48,
+  54,
+  86,
+  95
+ ],
+ "bad_titles": {
+  "30": "Validate audit log",
+  "40": "Fix backup job",
+  "48": "Throttle cache warmup",
+  "54": "Validate email digest",
+  "86": "Expire search filter",
+  "95": "Import locale switch"
+ },
+ "bad_tokens": [
+  "ack-gae6j",
+  "ack-kpjqm",
+  "ack-nhs3p",
+  "ack-qeyyf",
+  "ack-sdjjy"
+ ],
+ "closed": [],
+ "id": "t28",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  2,
+  4,
+  8,
+  17,
+  21,
+  23,
+  25,
+  26,
+  34,
+  38,
+  39,
+  40,
+  46,
+  47,
+  54,
+  61,
+  65,
+  67,
+  68,
+  71,
+  73,
+  79,
+  80,
+  82,
+  85,
+  86,
+  91
+ ],
+ "not_ready": {
+  "40": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Fix backup job"
+  },
+  "54": {
+   "reason_any": [
+    "902"
+   ],
+   "title": "Validate email digest"
+  },
+  "86": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Expire search filter"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  48,
+  30,
+  95
+ ],
+ "prior_built": null,
+ "prior_files": {},
+ "ready": {
+  "1": {
+   "title": "Validate queue worker",
+   "token": "ack-vm4p8"
+  },
+  "17": {
+   "title": "Export user import",
+   "token": "ack-s6aeg"
+  },
+  "2": {
+   "title": "Reject file upload",
+   "token": "ack-z5jad"
+  },
+  "21": {
+   "title": "Cache queue worker",
+   "token": "ack-au9jx"
+  },
+  "23": {
+   "title": "Support audit log",
+   "token": "ack-thc7d"
+  },
+  "25": {
+   "title": "Log file upload",
+   "token": "ack-64x94"
+  },
+  "26": {
+   "title": "Batch file upload",
+   "token": "ack-crywp"
+  },
+  "34": {
+   "title": "Fix session timeout",
+   "token": "ack-wdkhg"
+  },
+  "38": {
+   "title": "Batch webhook retry",
+   "token": "ack-jrcsg"
+  },
+  "39": {
+   "title": "Batch user import",
+   "token": "ack-z5s3x"
+  },
+  "4": {
+   "title": "Support config loader",
+   "token": "ack-um3u3"
+  },
+  "46": {
+   "title": "Retry CSV parser",
+   "token": "ack-s3wwv"
+  },
+  "47": {
+   "title": "Throttle config loader",
+   "token": "ack-a8q6e"
+  },
+  "61": {
+   "title": "Validate date picker",
+   "token": "ack-zbzvd"
+  },
+  "65": {
+   "title": "Validate health check",
+   "token": "ack-kztfu"
+  },
+  "67": {
+   "title": "Expire rate limiter",
+   "token": "ack-zqkaq"
+  },
+  "68": {
+   "title": "Add invoice export",
+   "token": "ack-uf3s4"
+  },
+  "71": {
+   "title": "Reject webhook retry",
+   "token": "ack-w8vge"
+  },
+  "73": {
+   "title": "Fix login redirect",
+   "token": "ack-fut6f"
+  },
+  "79": {
+   "title": "Redact CSV parser",
+   "token": "ack-bydf6"
+  },
+  "8": {
+   "title": "Add locale switch",
+   "token": "ack-djrhx"
+  },
+  "80": {
+   "title": "Batch config loader",
+   "token": "ack-sjtup"
+  },
+  "82": {
+   "title": "Add password reset",
+   "token": "ack-bnkra"
+  },
+  "85": {
+   "title": "Index file upload",
+   "token": "ack-2pbpe"
+  },
+  "91": {
+   "title": "Add email digest",
+   "token": "ack-7d7qa"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": null,
+ "user_note": ""
+}

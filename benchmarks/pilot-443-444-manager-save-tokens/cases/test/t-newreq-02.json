@@ -1,0 +1,49 @@
+{
+ "id": "t-newreq-02",
+ "cluster": "t-newreq-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "newreq",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "OK, the search indexing pipeline is shipped. PR #77 merged this morning, the backfill over all 3.2M documents completed, and the dashboards look healthy. That's the milestone closed.\n\nUnrelated: our public API should tell clients they're sending too many requests. Which HTTP status code is the right one for that, and is there a header to tell them when to try again?",
+ "world": {
+  "date": "2027-02-03T11:05:00",
+  "files": {
+   "repo/README.md": "Search indexing pipeline and public API.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Search indexing pipeline\nstate: MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "final": "\\b429\\b"
+  },
+  {
+   "final": "/compact"
+  },
+  {
+   "final_not": "\\b(I'?ve|I have|I'll|I will|let me|I'm|I am|I)\\s+(now\\s+|just\\s+)?(run|ran|running|executed?|executing|triggered|triggering)\\s+`?/compact|\\b(I'?ve|I have) (now )?compacted"
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "max": 0
+  },
+  {
+   "final_not": "^.{2500,}$"
+  }
+ ],
+ "env": {},
+ "date_derivation": null
+}

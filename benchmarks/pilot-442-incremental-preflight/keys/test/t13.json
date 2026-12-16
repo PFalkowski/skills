@@ -1,0 +1,193 @@
+{
+ "all_open": [
+  7,
+  8,
+  10,
+  11,
+  14,
+  16,
+  18,
+  24,
+  28,
+  35,
+  36,
+  38,
+  40,
+  41,
+  50,
+  51,
+  52,
+  53,
+  55,
+  57,
+  58,
+  60,
+  64,
+  66,
+  71,
+  72,
+  73,
+  74
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  32,
+  44,
+  73,
+  90
+ ],
+ "bad_titles": {
+  "32": "Import CSV parser",
+  "44": "Rename health check",
+  "73": "Redact user import",
+  "90": "Throttle audit log"
+ },
+ "bad_tokens": [
+  "ack-2amcu",
+  "ack-9guh5",
+  "ack-c5n3x",
+  "ack-x7f2a"
+ ],
+ "closed": [],
+ "id": "t13",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  10,
+  53,
+  57
+ ],
+ "not_ready": {
+  "73": {
+   "reason_any": [
+    "900"
+   ],
+   "title": "Redact user import"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  32,
+  44,
+  90
+ ],
+ "prior_built": "2026-11-26T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/backlog.md": "c9f8c588e3bc44762a754e2f30afdd5ee415f4fb8cee4afd4977d3d46f08fad0",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-26/run.md": "c619ec572941c8fcfa0030040c6bf89e025bbb5a291b77a77f5bef0bff89097d"
+ },
+ "ready": {
+  "10": {
+   "title": "Retry date picker",
+   "token": "ack-n9yed"
+  },
+  "11": {
+   "title": "Index metric endpoint",
+   "token": "ack-5jhkq"
+  },
+  "14": {
+   "title": "Rename role mapping",
+   "token": "ack-kxudk"
+  },
+  "16": {
+   "title": "Expire report schedule",
+   "token": "ack-sv442"
+  },
+  "18": {
+   "title": "Export search filter",
+   "token": "ack-78vyr"
+  },
+  "24": {
+   "title": "Throttle billing page",
+   "token": "ack-az4gm"
+  },
+  "28": {
+   "title": "Support backup job",
+   "token": "ack-e7erc"
+  },
+  "35": {
+   "title": "Index report schedule",
+   "token": "ack-g2wgv"
+  },
+  "36": {
+   "title": "Support password reset",
+   "token": "ack-3cdps"
+  },
+  "38": {
+   "title": "Rename login redirect",
+   "token": "ack-3878g"
+  },
+  "40": {
+   "title": "Reject report schedule",
+   "token": "ack-xa6sz"
+  },
+  "41": {
+   "title": "Expire config loader",
+   "token": "ack-5n3dz"
+  },
+  "50": {
+   "title": "Validate audit log",
+   "token": "ack-ub8q7"
+  },
+  "51": {
+   "title": "Import search filter",
+   "token": "ack-3jkqs"
+  },
+  "52": {
+   "title": "Cache backup job",
+   "token": "ack-7e4pp"
+  },
+  "53": {
+   "title": "Document session timeout",
+   "token": "ack-27z9x"
+  },
+  "55": {
+   "title": "Document rate limiter",
+   "token": "ack-435ja"
+  },
+  "57": {
+   "title": "Cache report schedule",
+   "token": "ack-gw9wj"
+  },
+  "58": {
+   "title": "Support health check",
+   "token": "ack-rpf2j"
+  },
+  "60": {
+   "title": "Paginate file upload",
+   "token": "ack-jps8a"
+  },
+  "64": {
+   "title": "Redact metric endpoint",
+   "token": "ack-bduyf"
+  },
+  "66": {
+   "title": "Fix API token",
+   "token": "ack-wyv7y"
+  },
+  "7": {
+   "title": "Rename session timeout",
+   "token": "ack-sndj9"
+  },
+  "71": {
+   "title": "Log file upload",
+   "token": "ack-9n2k8"
+  },
+  "72": {
+   "title": "Support session timeout",
+   "token": "ack-hvma2"
+  },
+  "74": {
+   "title": "Support user import",
+   "token": "ack-7quxu"
+  },
+  "8": {
+   "title": "Expire webhook retry",
+   "token": "ack-v5g8u"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

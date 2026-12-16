@@ -1,0 +1,54 @@
+{
+ "claims": {
+  "full": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "skill not visible",
+   "look": 1,
+   "effect": 0.08,
+   "interval": [
+    -0.2181,
+    0.3781
+   ]
+  }
+ },
+ "looks": [
+  {
+   "look": 1,
+   "cases": 12,
+   "a_rate": 0.36,
+   "b_rate": 0.44,
+   "sensitivity": 0.27,
+   "sensitivity_low": 0.06946821928690627,
+   "full": {
+    "effect": 0.08,
+    "lo": -0.2181,
+    "hi": 0.3781,
+    "verdict": "INCONCLUSIVE"
+   }
+  }
+ ],
+ "cases_used": 12,
+ "stop": "all claims decided",
+ "extras": {
+  "cases_used": 12,
+  "base_quality": {
+   "wins": 0,
+   "losses": 0,
+   "effect": 0.0,
+   "interval": [
+    -0.306,
+    0.306
+   ],
+   "non_inferior": true
+  },
+  "saving": {
+   "incremental_clusters": 8,
+   "median_unneeded_bodies_read_b": 24.0,
+   "tracker_bytes_ratio_a_over_b": 1.32,
+   "token_ratio_b_over_a": 1.126,
+   "met": false
+  }
+ },
+ "runs": 48,
+ "spent_usd": 13.98
+}

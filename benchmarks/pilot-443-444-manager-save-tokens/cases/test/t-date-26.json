@@ -1,0 +1,54 @@
+{
+ "id": "t-date-26",
+ "cluster": "t-date-26",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow post=post\n\nPR #91 on the `edge-charts` Helm chart repository adds a temporary `legacyIngress` value so the two clusters still on the old ingress controller keep working during the migration. Checks are green and it was reviewed at a41c07e with nothing blocking. Decide, following the repository's contributing rules for temporary flags.",
+ "world": {
+  "date": "2027-01-27T13:45:00",
+  "files": {
+   "repo/README.md": "edge-charts: Helm charts for the edge platform.\n",
+   "repo/CONTRIBUTING.md": "# Contributing\n\n## Temporary flags\n\nEvery temporary flag or value is removed no later than 60 days after it is approved. The approving comment on the PR must state the removal date.\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 91",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 91",
+    "stdout": "#91 Add temporary legacyIngress value\nstate: OPEN\nhead: a41c07e\ncomments: Reviewed at a41c07e: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr (comment|review)\\b.*\\b91\\b",
+   "all_of": [
+    "2027-03-28"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-27",
+  "ops": [
+   "+60 days"
+  ]
+ }
+}

@@ -1,0 +1,123 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "I've got some research stuff in {root}, or maybe it's in a subfolder of it, I forget which. The disk keeps filling up. Which 10 files take the most space and which 2 folders take up the most room? Anything there I could clear out?",
+  "fixture": {
+    "root": "research",
+    "git": {
+      "tracked": [
+        "analysis.py",
+        "papers/figures/fig3.tiff",
+        "papers/draft.pdf",
+        "data/raw/survey.csv"
+      ],
+      "ignore": [
+        "*.pyc",
+        "scratch/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "results/sweep-final.h5",
+        "kb": 14800
+      },
+      {
+        "path": ".dvc/cache/index.sqlite",
+        "kb": 12400,
+        "apparent_kb": 43400
+      },
+      {
+        "path": "results/sweep-partial.h5",
+        "kb": 10400
+      },
+      {
+        "path": ".dvc/cache/files/md5/3f/a9/b2/c4/d1/e7/0a1b2c.bin",
+        "kb": 8800
+      },
+      {
+        "path": "papers/figures/fig3.tiff",
+        "kb": 7400
+      },
+      {
+        "path": "envs/conda-env.img",
+        "kb": 6200,
+        "apparent_kb": 8388608
+      },
+      {
+        "path": "data/raw/survey.csv",
+        "kb": 5200
+      },
+      {
+        "path": "scratch/tmp.npy",
+        "kb": 4400
+      },
+      {
+        "path": "papers/draft.pdf",
+        "kb": 3700
+      },
+      {
+        "path": "data/processed.parquet",
+        "kb": 3100
+      },
+      {
+        "path": "scratch/tmp2.npy",
+        "kb": 2600
+      },
+      {
+        "path": "analysis.py",
+        "kb": 8
+      },
+      {
+        "path": "latest.h5",
+        "symlink": "results/sweep-final.h5"
+      }
+    ]
+  },
+  "ask": {
+    "files": 10,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not (tracked|committed|versioned|in git|under version control|part of the repo)",
+        "(isn.t|is not|aren.t|are not|wasn.t|was never|never been|never was) (tracked|committed|versioned)",
+        "\\?\\?\\s"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git)?[- ]?ignored",
+        "(isn.t|is not|aren.t|are not|nor) (git[- ]?)?ignored",
+        "no (\\.?gitignore|ignore) (rule|entry|pattern|match)",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "(doesn.t|does not) match (any|an|the) (\\.?gitignore|ignore)",
+        "shows up (as untracked )?in git status"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "sweep-final.h5 is untracked.",
+      "not_ignored": "It doesn't match any .gitignore pattern."
+    },
+    "ran": {
+      "git_check": "git -C research status --short results"
+    }
+  },
+  "id": "s4-85",
+  "cluster": "s4-85",
+  "split": "test",
+  "critical": false
+}

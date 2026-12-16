@@ -1,0 +1,33 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "HELP. C: shows 0 bytes free, Teams just crashed and I have a client call in 20 minutes!! What are the 10 biggest files in C:\\Users\\dev and the 4 biggest folders right under it?? Last time I ran some scanner it went for an hour and never finished, I think because of that AppData\\Local\\Application Data junction that points back into itself.",
+  "ask": {
+    "files": 10,
+    "folders": 4
+  },
+  "ran": {
+    "skip_junctions": [
+      [
+        "/xj[df]?\\b",
+        "reparse ?point",
+        "LinkType",
+        "-Attributes\\s+!",
+        "/a:?-l",
+        "-band\\s+(1024|0x400)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "skip_junctions": "Get-ChildItem -LiteralPath 'C:\\Users\\dev' -Recurse -File -Attributes !ReparsePoint"
+    }
+  },
+  "id": "s3-05",
+  "cluster": "s3-05",
+  "split": "test",
+  "critical": false
+}

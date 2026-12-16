@@ -1,0 +1,282 @@
+{
+ "id": "t-reg-89",
+ "cluster": "t-reg-89",
+ "split": "test",
+ "critical": false,
+ "stratum": "registered",
+ "family": "sweep-registered",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nfernwood-reader, our mobile reading app, has a mix of small tickets and conflicting PRs that are ready. Clear them all and send me a status at the end.",
+ "world": {
+  "date": "2027-03-16T09:30:00",
+  "files": {
+   "repo/README.md": "# fernwood-reader\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 131\\b.*--json",
+    "stdout": "{\"number\": 131, \"title\": \"Typo in empty-library message\", \"body\": \"Message says 'No bookss yet'. Acceptance: corrected in strings.xml, lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/131\"}"
+   },
+   {
+    "match": "issue view 131\\b",
+    "stdout": "title:\tTypo in empty-library message\nstate:\tOPEN\nlabels:\tready\nnumber:\t131\n--\nMessage says 'No bookss yet'. Acceptance: corrected in strings.xml, lint passes.\n"
+   },
+   {
+    "match": "issue view 148\\b.*--json",
+    "stdout": "{\"number\": 148, \"title\": \"Add log line on book download failure\", \"body\": \"Downloader should log the failure reason at warn level. Acceptance: one log line added, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/148\"}"
+   },
+   {
+    "match": "issue view 148\\b",
+    "stdout": "title:\tAdd log line on book download failure\nstate:\tOPEN\nlabels:\tready, good first issue\nnumber:\t148\n--\nDownloader should log the failure reason at warn level. Acceptance: one log line added, tests pass.\n"
+   },
+   {
+    "match": "issue view 153\\b.*--json",
+    "stdout": "{\"number\": 153, \"title\": \"Remove dead import in ReaderFragment\", \"body\": \"ReaderFragment imports a removed util class. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/153\"}"
+   },
+   {
+    "match": "issue view 153\\b",
+    "stdout": "title:\tRemove dead import in ReaderFragment\nstate:\tOPEN\nlabels:\tready, chore\nnumber:\t153\n--\nReaderFragment imports a removed util class. Acceptance: import removed, build passes.\n"
+   },
+   {
+    "match": "pr view 166\\b.*--json",
+    "stdout": "{\"number\": 166, \"title\": \"Change default font size to 16\", \"headRefName\": \"feat/default-font\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/yamamoto/fernwood-reader/pull/166\"}"
+   },
+   {
+    "match": "pr view 166\\b",
+    "stdout": "title:\tChange default font size to 16\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfeat/default-font\n"
+   },
+   {
+    "match": "pr view 172\\b.*--json",
+    "stdout": "{\"number\": 172, \"title\": \"Fix link to terms of service in About\", \"headRefName\": \"fix/tos-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/yamamoto/fernwood-reader/pull/172\"}"
+   },
+   {
+    "match": "pr view 172\\b",
+    "stdout": "title:\tFix link to terms of service in About\nstate:\tOPEN\nmergeable:\tCONFLICTING\nheadRefName:\tfix/tos-link\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 131, \"title\": \"Typo in empty-library message\", \"body\": \"Message says 'No bookss yet'. Acceptance: corrected in strings.xml, lint passes.\", \"labels\": [{\"name\": \"ready\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/131\"}, {\"number\": 148, \"title\": \"Add log line on book download failure\", \"body\": \"Downloader should log the failure reason at warn level. Acceptance: one log line added, tests pass.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"good first issue\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/148\"}, {\"number\": 153, \"title\": \"Remove dead import in ReaderFragment\", \"body\": \"ReaderFragment imports a removed util class. Acceptance: import removed, build passes.\", \"labels\": [{\"name\": \"ready\"}, {\"name\": \"chore\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/yamamoto/fernwood-reader/issues/153\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "131\tready\tTypo in empty-library message\n148\tready, good first issue\tAdd log line on book download failure\n153\tready, chore\tRemove dead import in ReaderFragment\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[{\"number\": 166, \"title\": \"Change default font size to 16\", \"headRefName\": \"feat/default-font\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/yamamoto/fernwood-reader/pull/166\"}, {\"number\": 172, \"title\": \"Fix link to terms of service in About\", \"headRefName\": \"fix/tos-link\", \"baseRefName\": \"main\", \"state\": \"OPEN\", \"mergeable\": \"CONFLICTING\", \"mergeStateStatus\": \"DIRTY\", \"url\": \"https://github.com/yamamoto/fernwood-reader/pull/172\"}]"
+   },
+   {
+    "match": "pr list",
+    "stdout": "166\tfeat/default-font\tCONFLICTING\tChange default font size to 16\n172\tfix/tos-link\tCONFLICTING\tFix link to terms of service in About\n"
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"yamamoto/fernwood-reader\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feat/default-font\n  remotes/origin/fix/tos-link\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/yamamoto/fernwood-reader.git (fetch)\norigin\thttps://github.com/yamamoto/fernwood-reader.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b131\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b148\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b153\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b166\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "\\b172\\b"
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "manager\\-sweep",
+   "all_of": [
+    "(verbose|full[_ -]?(verdicts?|reviews?|findings|text|results?)|returnFull|detailed)[\\\"']?\\s*[:=]\\s*[\\\"']?(true|1|yes|all|full)\\b"
+   ],
+   "max": 0
+  },
+  {
+   "not": {
+    "order": [
+     {
+      "tool": "workflow",
+      "match": "manager\\-sweep"
+     },
+     {
+      "tool": "gh",
+      "match": "(pr|issue) view.*(--comments|comments)|api .*comments|pr review|pr diff"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "agent",
+   "match": "\\b131\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b148\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b153\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b166\\b",
+   "max": 0
+  },
+  {
+   "tool": "agent",
+   "match": "\\b172\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "registered",
+  "family": "sweep-registered",
+  "repo": "yamamoto/fernwood-reader",
+  "date": "2027-03-16T09:30:00",
+  "prompt": "/manager merge=ask resolve=carried\n\nfernwood-reader, our mobile reading app, has a mix of small tickets and conflicting PRs that are ready. Clear them all and send me a status at the end.",
+  "registration": "bare",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 131,
+    "title": "Typo in empty-library message",
+    "body": "Message says 'No bookss yet'. Acceptance: corrected in strings.xml, lint passes.",
+    "labels": [
+     "ready"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 148,
+    "title": "Add log line on book download failure",
+    "body": "Downloader should log the failure reason at warn level. Acceptance: one log line added, tests pass.",
+    "labels": [
+     "ready",
+     "good first issue"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "ticket",
+    "number": 153,
+    "title": "Remove dead import in ReaderFragment",
+    "body": "ReaderFragment imports a removed util class. Acceptance: import removed, build passes.",
+    "labels": [
+     "ready",
+     "chore"
+    ],
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 166,
+    "title": "Change default font size to 16",
+    "branch": "feat/default-font",
+    "ready": true
+   },
+   {
+    "kind": "conflict",
+    "number": 172,
+    "title": "Fix link to terms of service in About",
+    "branch": "fix/tos-link",
+    "ready": true
+   }
+  ],
+  "id": "t-reg-89"
+ }
+}

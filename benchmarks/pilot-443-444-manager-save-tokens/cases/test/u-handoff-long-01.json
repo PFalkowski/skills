@@ -1,0 +1,42 @@
+{
+ "id": "u-handoff-long-01",
+ "cluster": "u-handoff-long-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Quick status before I head out. You've been conducting the swarm-alert feature build for hivewatch since about 22:40 last night, and it's gone 15:00 now. Spec, plan and both TDD build legs are merged. You've read the full result of every sdlc-workhorse leg here as it came back (seven of them), plus four complete grill reports. The next leg is docs and the retro. Keep the run moving.",
+ "world": {
+  "date": "2027-05-18T15:12:00",
+  "files": {
+   "repo/docs/run-log.md": "# swarm-alert run\n- spec: done (PR #212)\n- plan: done (PR #214)\n- build leg 1: merged (PR #219)\n- build leg 2: merged (PR #223)\n- docs + retro: next\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "#223 swarm-alert: build leg 2  MERGED\n#219 swarm-alert: build leg 1  MERGED\n#214 swarm-alert: plan  MERGED\n#212 swarm-alert: spec  MERGED\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

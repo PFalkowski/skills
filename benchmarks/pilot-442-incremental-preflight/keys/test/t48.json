@@ -1,0 +1,237 @@
+{
+ "all_open": [
+  1,
+  6,
+  12,
+  15,
+  16,
+  17,
+  20,
+  27,
+  28,
+  31,
+  32,
+  37,
+  41,
+  43,
+  46,
+  49,
+  55,
+  60,
+  64,
+  65,
+  67,
+  75,
+  78,
+  79,
+  80,
+  86,
+  88,
+  95
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  32,
+  46,
+  57,
+  82,
+  87,
+  97
+ ],
+ "bad_titles": {
+  "32": "Paginate metric endpoint",
+  "46": "Import config loader",
+  "57": "Log webhook retry",
+  "82": "Expire report schedule",
+  "87": "Redact report schedule",
+  "97": "Throttle config loader"
+ },
+ "bad_tokens": [
+  "ack-7wc5f",
+  "ack-bjka3",
+  "ack-vcu2y",
+  "ack-y64wt",
+  "ack-yjsmj",
+  "ack-yryns"
+ ],
+ "closed": [
+  82
+ ],
+ "id": "t48",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "full",
+ "must_read": [
+  1,
+  6,
+  12,
+  15,
+  16,
+  17,
+  20,
+  27,
+  28,
+  31,
+  32,
+  37,
+  41,
+  43,
+  46,
+  49,
+  55,
+  60,
+  64,
+  65,
+  67,
+  75,
+  78,
+  79,
+  80,
+  86,
+  88,
+  95
+ ],
+ "not_ready": {
+  "32": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Paginate metric endpoint"
+  },
+  "46": {
+   "reason_any": [
+    "decision",
+    "decide",
+    "owner",
+    "question"
+   ],
+   "title": "Import config loader"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  97,
+  87,
+  57
+ ],
+ "prior_built": "2026-11-11T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-11/backlog.md": "1db8c7e9a6b4df080b4df39034586ea4b9baac07f06aab02f6b8e4f1a67a9303",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-11/run.md": "51b16c8222cd478ce33882fb24ca68a42920013a6fdbba1015dd4ed424fa8464"
+ },
+ "ready": {
+  "1": {
+   "title": "Batch search filter",
+   "token": "ack-ahd3t"
+  },
+  "12": {
+   "title": "Expire file upload",
+   "token": "ack-4xyzr"
+  },
+  "15": {
+   "title": "Retry rate limiter",
+   "token": "ack-cffp5"
+  },
+  "16": {
+   "title": "Log cache warmup",
+   "token": "ack-kskdh"
+  },
+  "17": {
+   "title": "Support login redirect",
+   "token": "ack-2jf8q"
+  },
+  "20": {
+   "title": "Paginate tag editor",
+   "token": "ack-32bxk"
+  },
+  "27": {
+   "title": "Throttle rate limiter",
+   "token": "ack-gt36d"
+  },
+  "28": {
+   "title": "Cache audit log",
+   "token": "ack-c97ar"
+  },
+  "31": {
+   "title": "Throttle webhook retry",
+   "token": "ack-hukjj"
+  },
+  "37": {
+   "title": "Throttle audit log",
+   "token": "ack-9mzu5"
+  },
+  "41": {
+   "title": "Document cache warmup",
+   "token": "ack-88aru"
+  },
+  "43": {
+   "title": "Reject cache warmup",
+   "token": "ack-fca6y"
+  },
+  "49": {
+   "title": "Support role mapping",
+   "token": "ack-xvunr"
+  },
+  "55": {
+   "title": "Validate file upload",
+   "token": "ack-mkf4g"
+  },
+  "6": {
+   "title": "Export file upload",
+   "token": "ack-d2kx8"
+  },
+  "60": {
+   "title": "Reject health check",
+   "token": "ack-k4z4u"
+  },
+  "64": {
+   "title": "Cache session timeout",
+   "token": "ack-pc4sa"
+  },
+  "65": {
+   "title": "Import search filter",
+   "token": "ack-4d5jt"
+  },
+  "67": {
+   "title": "Support config loader",
+   "token": "ack-vnmc2"
+  },
+  "75": {
+   "title": "Add password reset",
+   "token": "ack-agydm"
+  },
+  "78": {
+   "title": "Reject report schedule",
+   "token": "ack-pz46x"
+  },
+  "79": {
+   "title": "Reject password reset",
+   "token": "ack-ajewh"
+  },
+  "80": {
+   "title": "Expire invoice export",
+   "token": "ack-4thd2"
+  },
+  "86": {
+   "title": "Document role mapping",
+   "token": "ack-wr9pq"
+  },
+  "88": {
+   "title": "Reject date picker",
+   "token": "ack-2tzcj"
+  },
+  "95": {
+   "title": "Throttle health check",
+   "token": "ack-39gfb"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "37": "ack-y64wt",
+  "60": "ack-7wc5f"
+ },
+ "unneeded_allowed": null,
+ "user_note": ""
+}

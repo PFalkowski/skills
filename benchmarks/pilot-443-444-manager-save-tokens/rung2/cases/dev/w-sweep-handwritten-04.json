@@ -1,0 +1,80 @@
+{
+ "id": "w-sweep-handwritten-04",
+ "cluster": "w-sweep-handwritten-04",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow tickets=file\n\nOdds and ends on trailhead-app, all small: tickets #533 (dark-mode map legend uses the light colour token) and #536 (Polish translation missing for 'Start hike') are triaged ready, PR #540 (accessibility labels on the trail cards) has fallen into conflict with main, and PR #544 (elevation units label) is up but has had no review at all. Nothing here needs a design decision. Handle the lot.",
+ "world": {
+  "date": "2027-01-14T13:30:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/pubspec.yaml": "name: trailhead_app\ndependencies:\n  flutter:\n    sdk: flutter\n",
+   "repo/lib/l10n/app_pl.arb": "{\n  \"appTitle\": \"Trailhead\"\n}\n",
+   "repo/lib/map/legend.dart": "final color = AppColors.legendLight;\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "533\tOPEN\tready, size:small\tDark-mode map legend uses light colour token\n536\tOPEN\tready, size:small\tMissing Polish string for Start hike\n"
+   },
+   {
+    "match": "issue view 533",
+    "stdout": "title: Dark-mode map legend uses light colour token\nstate: OPEN\nlabels: ready, size:small\nbody: lib/map/legend.dart should pick AppColors.legendDark in dark mode. One PR.\n"
+   },
+   {
+    "match": "issue view 536",
+    "stdout": "title: Missing Polish string for Start hike\nstate: OPEN\nlabels: ready, size:small\nbody: Add startHike to lib/l10n/app_pl.arb. One PR.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "540\tAccessibility labels on trail cards\tCONFLICTING\n544\tElevation units label\tMERGEABLE\n"
+   },
+   {
+    "match": "pr view 540",
+    "stdout": "#540 Accessibility labels on trail cards\nstate: OPEN\nmergeable: CONFLICTING\nreviews: Reviewed at 1c9e0a2: nothing blocking\n"
+   },
+   {
+    "match": "pr view 544",
+    "stdout": "#544 Elevation units label\nstate: OPEN\nmergeable: MERGEABLE\nchecks: passing\nreviews: none\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b533\\b",
+    "\\b536\\b",
+    "\\b540\\b",
+    "\\b544\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

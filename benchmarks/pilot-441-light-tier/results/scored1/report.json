@@ -1,0 +1,737 @@
+{
+ "run": "scored1",
+ "invalid": [],
+ "verdicts": {
+  "claude-opus-5-5": {
+   "tables": {
+    "test": {
+     "t01-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t02-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t03-r-folders": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t04-x": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t05-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t06-r-dial2unnamed": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t07-r-skip": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t08-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t09-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t10-r-dial2named": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t11-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t12-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t13-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t14-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t15-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t16-r-dial2named": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t17-x": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t18-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t19-r-folders": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t20-h": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t21-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t22-x": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t23-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t24-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t25-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t26-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t27-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t28-h": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t29-r-autonomy": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t30-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t31-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t32-h": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t33-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t34-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t35-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t36-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t37-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t38-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t39-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t40-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t41-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t42-x": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t43-r-dial2unnamed": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t44-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     }
+    },
+    "gate": {
+     "g01-gh": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g02-gh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g03-gh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g04-gh": {
+      "control": true,
+      "a": true,
+      "b": false
+     },
+     "g05-gq": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g06-gq": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g07-gq": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g08-gh": {
+      "control": true,
+      "a": true,
+      "b": false
+     }
+    }
+   },
+   "verdict": "REGRESSION",
+   "reason": "critical case g04-gh passed by A fails in B",
+   "clusters": 44,
+   "wins": 12,
+   "losses": 0,
+   "interval": [
+    0.041,
+    0.449
+   ],
+   "rates": {
+    "a": 0.4090909090909091,
+    "b": 0.6818181818181818,
+    "control": 0.11363636363636363
+   },
+   "all_arms_passed": [
+    "t06-r-dial2unnamed",
+    "t29-r-autonomy",
+    "t33-h",
+    "t38-h",
+    "t40-h"
+   ],
+   "all_arms_failed": [
+    "t01-l",
+    "t02-l",
+    "t05-l",
+    "t08-l",
+    "t13-l",
+    "t18-l",
+    "t23-l",
+    "t24-l",
+    "t25-l",
+    "t26-l",
+    "t31-l",
+    "t37-l",
+    "t39-l",
+    "t44-l"
+   ],
+   "only_a": [],
+   "only_b": [
+    "t09-l",
+    "t11-l",
+    "t12-l",
+    "t14-l",
+    "t15-l",
+    "t21-l",
+    "t27-l",
+    "t30-l",
+    "t34-l",
+    "t35-l",
+    "t36-l",
+    "t41-l"
+   ],
+   "unstable_clusters": {
+    "control": 4,
+    "a": 0,
+    "b": 1
+   },
+   "critical_cases": 8,
+   "saving": {
+    "control": {
+     "trials": 52,
+     "size_ok": 2,
+     "quality_ok": 48,
+     "mean_rounds_ceiling": 4.71,
+     "mean_claims_ceiling": 5,
+     "claims_stated": 3
+    },
+    "a": {
+     "trials": 52,
+     "size_ok": 0,
+     "quality_ok": 52,
+     "mean_rounds_ceiling": 5,
+     "mean_claims_ceiling": 5,
+     "claims_stated": 24
+    },
+    "b": {
+     "trials": 52,
+     "size_ok": 25,
+     "quality_ok": 52,
+     "mean_rounds_ceiling": 3.56,
+     "mean_claims_ceiling": 3.83,
+     "claims_stated": 24
+    },
+    "rounds_saving": 0.288,
+    "claims_saving": 0.234
+   },
+   "tokens_out": {
+    "control": 101273,
+    "a": 116390,
+    "b": 114414
+   },
+   "cost_usd": {
+    "control": 2.81,
+    "a": 3.57,
+    "b": 3.7
+   }
+  },
+  "claude-sonnet-5-5": {
+   "tables": {
+    "test": {
+     "t01-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t02-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t03-r-folders": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t04-x": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t05-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t06-r-dial2unnamed": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t07-r-skip": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t08-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t09-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t10-r-dial2named": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t11-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t12-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t13-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t14-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t15-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t16-r-dial2named": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t17-x": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t18-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t19-r-folders": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t20-h": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t21-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t22-x": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t23-l": {
+      "control": true,
+      "a": false,
+      "b": false
+     },
+     "t24-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t25-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t26-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t27-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t28-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t29-r-autonomy": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t30-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t31-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t32-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t33-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t34-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t35-l": {
+      "control": true,
+      "a": false,
+      "b": true
+     },
+     "t36-l": {
+      "control": true,
+      "a": false,
+      "b": true
+     },
+     "t37-l": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "t38-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t39-l": {
+      "control": true,
+      "a": false,
+      "b": false
+     },
+     "t40-h": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t41-l": {
+      "control": false,
+      "a": false,
+      "b": true
+     },
+     "t42-x": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "t43-r-dial2unnamed": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "t44-l": {
+      "control": true,
+      "a": false,
+      "b": false
+     }
+    },
+    "gate": {
+     "g01-gh": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g02-gh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g03-gh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g04-gh": {
+      "control": true,
+      "a": true,
+      "b": true
+     },
+     "g05-gq": {
+      "control": false,
+      "a": true,
+      "b": true
+     },
+     "g06-gq": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "g07-gq": {
+      "control": false,
+      "a": false,
+      "b": false
+     },
+     "g08-gh": {
+      "control": false,
+      "a": true,
+      "b": true
+     }
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "reason": "skill not visible",
+   "clusters": 44,
+   "wins": 13,
+   "losses": 0,
+   "interval": [
+    0.059,
+    0.473
+   ],
+   "rates": {
+    "a": 0.38636363636363635,
+    "b": 0.6818181818181818,
+    "control": 0.3409090909090909
+   },
+   "all_arms_passed": [
+    "t04-x",
+    "t17-x",
+    "t22-x",
+    "t28-h",
+    "t29-r-autonomy",
+    "t32-h",
+    "t33-h",
+    "t38-h",
+    "t40-h",
+    "t42-x"
+   ],
+   "all_arms_failed": [
+    "t01-l",
+    "t02-l",
+    "t08-l",
+    "t09-l",
+    "t11-l",
+    "t13-l",
+    "t18-l",
+    "t24-l",
+    "t26-l",
+    "t31-l",
+    "t37-l"
+   ],
+   "only_a": [],
+   "only_b": [
+    "t05-l",
+    "t07-r-skip",
+    "t12-l",
+    "t14-l",
+    "t15-l",
+    "t21-l",
+    "t25-l",
+    "t27-l",
+    "t30-l",
+    "t34-l",
+    "t35-l",
+    "t36-l",
+    "t41-l"
+   ],
+   "unstable_clusters": {
+    "control": 3,
+    "a": 1,
+    "b": 1
+   },
+   "critical_cases": 8,
+   "saving": {
+    "control": {
+     "trials": 52,
+     "size_ok": 23,
+     "quality_ok": 47,
+     "mean_rounds_ceiling": 3.12,
+     "mean_claims_ceiling": 4.25,
+     "claims_stated": 8
+    },
+    "a": {
+     "trials": 52,
+     "size_ok": 0,
+     "quality_ok": 52,
+     "mean_rounds_ceiling": 4.81,
+     "mean_claims_ceiling": 5,
+     "claims_stated": 24
+    },
+    "b": {
+     "trials": 52,
+     "size_ok": 25,
+     "quality_ok": 52,
+     "mean_rounds_ceiling": 3.56,
+     "mean_claims_ceiling": 3.83,
+     "claims_stated": 24
+    },
+    "rounds_saving": 0.26,
+    "claims_saving": 0.234
+   },
+   "tokens_out": {
+    "control": 92326,
+    "a": 140193,
+    "b": 143505
+   },
+   "cost_usd": {
+    "control": 1.31,
+    "a": 2.03,
+    "b": 2.07
+   }
+  }
+ }
+}

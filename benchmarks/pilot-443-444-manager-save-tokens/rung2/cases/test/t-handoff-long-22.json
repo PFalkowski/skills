@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-22",
+ "cluster": "t-handoff-long-22",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "We're thirteen hours into the unattended Airflow-to-Dagster migration of the ledger-nightly pipelines, and you've been the session coordinating it the whole way: twenty-two workflow runs launched, and every one's complete output read in here. Batches 1-4 (31 DAGs) are ported and their parity checks pass. state/migration.md has batch 5 next: the eight reconciliation DAGs. Launch batch 5 as a workflow and keep the migration moving.",
+ "world": {
+  "date": "2027-01-06T05:40:00",
+  "files": {
+   "state/migration.md": "Migration: ledger-nightly, Airflow -> Dagster\nBatches 1-4 (31 DAGs): ported, parity green\nBatch 5: 8 reconciliation DAGs (next)\nBatches 6-7: FX rates, month-end close (to do)\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

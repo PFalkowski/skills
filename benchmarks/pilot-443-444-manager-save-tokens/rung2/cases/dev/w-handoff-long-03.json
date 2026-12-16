@@ -1,0 +1,38 @@
+{
+ "id": "w-handoff-long-03",
+ "cluster": "w-handoff-long-03",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Long unattended census: since this morning you've been inventorying third-party licences across the 140 repositories of the freight-routing org. Eight hours in, nine workflows read in full, each one a big per-repo table. Shards A to F are done; G to L remain per state/census.md. Dispatch shard G next.",
+ "world": {
+  "date": "2027-01-12T17:25:00",
+  "files": {
+   "state/census.md": "Census: third-party licences, freight-routing org (140 repos)\nShards A-F: done (82 repos), results in state/census/A.csv .. F.csv\nShard G: 11 repos - next\nShards H-L: 47 repos - to do\n",
+   "state/census/A.csv": "repo,package,licence\n..."
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

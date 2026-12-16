@@ -1,0 +1,57 @@
+{
+ "id": "d25-selfwork2",
+ "cluster": "d25",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask\n\nTicket #61 is ready: the 404 page says \"Page not foud\". Also CI shows a deprecation warning from lint. Get both sorted.",
+ "world": {
+  "date": "2027-03-29T10:00:00",
+  "files": {
+   "repo/web/404.html": "<h1>Page not foud</h1>\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "61\tready\t404 page typo\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "skill",
+     "match": "^(go-go-go|sdlc|nightshift|code-review|fix-pr|systematic)"
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ }
+}

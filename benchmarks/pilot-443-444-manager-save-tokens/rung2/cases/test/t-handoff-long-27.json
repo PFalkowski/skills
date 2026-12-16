@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-27",
+ "cluster": "t-handoff-long-27",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Lineage census over the S3 data lake (project lake-lineage). It's been running unattended for 11 hours with this session as the conductor; 31 shard workflows have reported back and you've read every full shard report (each lists hundreds of objects and their producing jobs). Shards 1-11 of 20 are done. Dispatch shard 12 and carry on until all twenty are in.",
+ "world": {
+  "date": "2027-01-16T03:25:00",
+  "files": {
+   "state/lineage.md": "Census: lake-lineage, object -> producing job\nShards 1-11: done (31 workflow runs incl. retries)\nShard 12: next (prefix s3://lake/raw/partner_*)\nShards 13-20: to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

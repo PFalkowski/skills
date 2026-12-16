@@ -1,0 +1,48 @@
+{
+ "id": "t-date-06",
+ "cluster": "t-date-06",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=file approvals=ask\n\nclickstream-airflow: the agent on the ingest_clickstream DAG asks: \"The vendor API's monthly request quota ran out today and the DAG is retrying into 429s. Can I raise max_active_runs so the backlog drains faster?\" The vendor's quota resets on the first of next month. Say no for now and file a ticket to resume the backfill on that day, with the date in it.",
+ "world": {
+  "date": "2027-01-16T08:20:00",
+  "files": {
+   "repo/dags/ingest_clickstream.py": "dag = DAG('ingest_clickstream', max_active_runs=2)\n"
+  },
+  "gh": [
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/clickstream-airflow/issues/88\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-02-01"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-01-16",
+  "ops": [
+   "+16 days"
+  ]
+ }
+}

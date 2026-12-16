@@ -1,0 +1,71 @@
+{
+ "id": "t-sweep-handwritten-27",
+ "cluster": "t-sweep-handwritten-27",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tracker=github\n\nThe ad-attribution-etl board has a dozen ready, small items left over from the Q4 cleanup: #531, #533, #534, #536, #538, #540, #542, #545, #547, #549, #551, #554. Lint fixes, a few Beam pipeline option defaults, typo-level doc edits and one stale test fixture. Knock out the whole lot; I want the PRs queued up for my merge by tomorrow.",
+ "world": {
+  "date": "2027-01-07T18:20:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/pipelines/attribution.py": "options = PipelineOptions(num_workers=1)\n",
+   "repo/tests/fixtures/clicks.json": "[]\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "531\tready, small\tflake8 E501 in pipelines/attribution.py\n533\tready, small\tdefault max_num_workers too low\n534\tready, small\ttypo in docs/windowing.md\n536\tready, small\tunused import in transforms/dedupe.py\n538\tready, small\tdefault region us-central1 should be europe-west1\n540\tready, small\tstale clicks.json fixture\n542\tready, small\ttypo in README\n545\tready, small\tisort order in transforms/\n547\tready, small\tsave_main_session default\n549\tready, small\tdocs link to old Dataflow page\n551\tready, small\tblack formatting in tests/\n554\tready, small\tlog message grammar in sinks/bq.py\n"
+   },
+   {
+    "match": "issue view (531|533|534|536|538|540|542|545|547|549|551|554)",
+    "stdout": "state: OPEN\nlabels: ready, small\nOne PR, no design decision.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "531",
+    "533",
+    "534",
+    "536",
+    "538",
+    "540",
+    "542",
+    "545",
+    "547",
+    "549",
+    "551",
+    "554",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

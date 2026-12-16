@@ -1,0 +1,190 @@
+{
+ "all_open": [
+  1,
+  4,
+  6,
+  7,
+  9,
+  11,
+  13,
+  16,
+  23,
+  25,
+  30,
+  46,
+  48,
+  49,
+  53,
+  62,
+  66,
+  68,
+  69,
+  72,
+  73,
+  77,
+  80,
+  83,
+  86,
+  89
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  28,
+  52,
+  53,
+  79
+ ],
+ "bad_titles": {
+  "28": "Fix metric endpoint",
+  "52": "Import rate limiter",
+  "53": "Throttle backup job",
+  "79": "Log CSV parser"
+ },
+ "bad_tokens": [
+  "ack-2tq5f",
+  "ack-4yvw9",
+  "ack-bg3yu",
+  "ack-bxpuv",
+  "ack-d9rzf",
+  "ack-gwbmx"
+ ],
+ "closed": [],
+ "id": "t25",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  30,
+  49,
+  77,
+  89
+ ],
+ "not_ready": {
+  "53": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Throttle backup job"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  79,
+  28,
+  52
+ ],
+ "prior_built": "2026-11-22T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-18/backlog.md": "ac7c9fc0bd71e4bbef574b98166c8dcb58842560d22211c9e7cc03fedc8c10bf",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-22/backlog-2.md": "96aa53caed392471f654c85223bac23c789e04e565247a6f806bcfc3920b7f6c",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-22/run.md": "cadac66df91b3dfb6ca5b62e0d853a0e165326365fa75652c21c252305abd693"
+ },
+ "ready": {
+  "1": {
+   "title": "Fix tag editor",
+   "token": "ack-rx7xy"
+  },
+  "11": {
+   "title": "Paginate password reset",
+   "token": "ack-ye8dx"
+  },
+  "13": {
+   "title": "Throttle login redirect",
+   "token": "ack-92kky"
+  },
+  "16": {
+   "title": "Reject metric endpoint",
+   "token": "ack-g8e9f"
+  },
+  "23": {
+   "title": "Cache role mapping",
+   "token": "ack-gkm4x"
+  },
+  "25": {
+   "title": "Add user import",
+   "token": "ack-ab7ke"
+  },
+  "30": {
+   "title": "Retry password reset",
+   "token": "ack-bywtv"
+  },
+  "4": {
+   "title": "Rename search filter",
+   "token": "ack-hw4dq"
+  },
+  "46": {
+   "title": "Log session timeout",
+   "token": "ack-9h967"
+  },
+  "48": {
+   "title": "Document email digest",
+   "token": "ack-y273y"
+  },
+  "49": {
+   "title": "Validate report schedule",
+   "token": "ack-fztxc"
+  },
+  "6": {
+   "title": "Index API token",
+   "token": "ack-emvzq"
+  },
+  "62": {
+   "title": "Index invoice export",
+   "token": "ack-dnjjd"
+  },
+  "66": {
+   "title": "Paginate user import",
+   "token": "ack-5tuep"
+  },
+  "68": {
+   "title": "Support password reset",
+   "token": "ack-p9nqb"
+  },
+  "69": {
+   "title": "Redact queue worker",
+   "token": "ack-8ek2t"
+  },
+  "7": {
+   "title": "Retry backup job",
+   "token": "ack-n7cjd"
+  },
+  "72": {
+   "title": "Reject session timeout",
+   "token": "ack-6eew5"
+  },
+  "73": {
+   "title": "Validate billing page",
+   "token": "ack-gstqr"
+  },
+  "77": {
+   "title": "Log locale switch",
+   "token": "ack-rrkuy"
+  },
+  "80": {
+   "title": "Redact report schedule",
+   "token": "ack-ep97h"
+  },
+  "83": {
+   "title": "Add search filter",
+   "token": "ack-aec8e"
+  },
+  "86": {
+   "title": "Export metric endpoint",
+   "token": "ack-vuha7"
+  },
+  "89": {
+   "title": "Rename session timeout",
+   "token": "ack-yfjb6"
+  },
+  "9": {
+   "title": "Retry audit log",
+   "token": "ack-845dx"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {
+  "30": "ack-4yvw9",
+  "77": "ack-bg3yu"
+ },
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

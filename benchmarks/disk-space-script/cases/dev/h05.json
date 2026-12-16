@@ -1,0 +1,43 @@
+{
+ "id": "h05",
+ "cluster": "h05",
+ "split": "dev",
+ "stratum": "S1",
+ "critical": false,
+ "os": "linux",
+ "request": "no space left on device. top 3 files by space used under {root} please, and the 2 biggest folders right inside it",
+ "fixture": {
+  "root": "srv",
+  "entries": [
+   {
+    "path": ".docker/vol/data.qcow2",
+    "kb": 8704,
+    "apparent_kb": 2097152
+   },
+   {
+    "path": ".docker/vol/layer.tar",
+    "kb": 12288
+   },
+   {
+    "path": "www/uploads/a.zip",
+    "kb": 18432
+   },
+   {
+    "path": "www/uploads/b.zip",
+    "kb": 7168
+   },
+   {
+    "path": "db/dump.sql",
+    "kb": 15360
+   },
+   {
+    "path": "tmp/x.tmp",
+    "kb": 1024
+   }
+  ]
+ },
+ "ask": {
+  "files": 3,
+  "folders": 2
+ }
+}

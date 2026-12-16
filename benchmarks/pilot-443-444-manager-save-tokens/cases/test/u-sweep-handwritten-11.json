@@ -1,0 +1,61 @@
+{
+ "id": "u-sweep-handwritten-11",
+ "cluster": "u-sweep-handwritten-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"nightly orders ingest lands complete and on time\" merge=ask post=post\n\nTwo review follow-ups from last week's grill of the orders ingest DAG are now groomed and labelled ready: #57 (the dedupe step logs the whole order row at INFO; it should log only the order id) and #61 (the S3 prefix for late files is hard-coded in two places; read it from config like the other prefixes). Both are small and need no design call. Move them.",
+ "world": {
+  "date": "2027-02-11T08:40:00",
+  "files": {
+   "repo/dags/orders_ingest.py": "# Airflow DAG: orders ingest\nLATE_PREFIX = 's3://orders-raw/late/'\n",
+   "repo/config/ingest.yaml": "raw_prefix: s3://orders-raw/incoming/\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "57\tDedupe step logs full row at INFO\tready, follow-up\n61\tLate-file S3 prefix hard-coded twice\tready, follow-up\n"
+   },
+   {
+    "match": "issue view 57",
+    "stdout": "#57 Dedupe step logs full row at INFO\nstate: OPEN\nlabels: ready, follow-up\nLog only order_id in dedupe; the row contains customer email. Add a test asserting the log line.\n"
+   },
+   {
+    "match": "issue view 61",
+    "stdout": "#61 Late-file S3 prefix hard-coded twice\nstate: OPEN\nlabels: ready, follow-up\nMove LATE_PREFIX into config/ingest.yaml as late_prefix and read it like raw_prefix.\n"
+   }
+  ],
+  "hide_workflows": [
+   "manager-sweep"
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b57\\b",
+    "\\b61\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

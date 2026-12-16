@@ -1,0 +1,178 @@
+{
+ "all_open": [
+  5,
+  10,
+  11,
+  13,
+  18,
+  20,
+  26,
+  27,
+  31,
+  32,
+  33,
+  35,
+  38,
+  41,
+  42,
+  45,
+  58,
+  61,
+  63,
+  64,
+  71,
+  78,
+  82,
+  88,
+  89,
+  93
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  17,
+  22,
+  39,
+  55
+ ],
+ "bad_titles": {
+  "17": "Rename date picker",
+  "22": "Import report schedule",
+  "39": "Index billing page",
+  "55": "Import audit log"
+ },
+ "bad_tokens": [
+  "ack-b9wt9",
+  "ack-c59eq",
+  "ack-ntwv3",
+  "ack-sq83k"
+ ],
+ "closed": [
+  39
+ ],
+ "id": "t16",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [],
+ "not_ready": {},
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  17,
+  22,
+  55
+ ],
+ "prior_built": "2026-11-29T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/backlog.md": "5aaa8aa9b58786e54d9f845c94efb4791b54fe242939030704f956b09b511956",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-29/run.md": "fdfde399e80f2c5f5b7d332660549b27c60a8509e5e83821ff760b35adaba89a"
+ },
+ "ready": {
+  "10": {
+   "title": "Import tag editor",
+   "token": "ack-qpsz9"
+  },
+  "11": {
+   "title": "Reject API token",
+   "token": "ack-rpcph"
+  },
+  "13": {
+   "title": "Throttle user import",
+   "token": "ack-eerbs"
+  },
+  "18": {
+   "title": "Support invoice export",
+   "token": "ack-wxcbc"
+  },
+  "20": {
+   "title": "Cache rate limiter",
+   "token": "ack-h4jfv"
+  },
+  "26": {
+   "title": "Add login redirect",
+   "token": "ack-4yum5"
+  },
+  "27": {
+   "title": "Document API token",
+   "token": "ack-gxp7g"
+  },
+  "31": {
+   "title": "Index email digest",
+   "token": "ack-6fr22"
+  },
+  "32": {
+   "title": "Reject metric endpoint",
+   "token": "ack-mtmbb"
+  },
+  "33": {
+   "title": "Cache health check",
+   "token": "ack-ahxpx"
+  },
+  "35": {
+   "title": "Redact search filter",
+   "token": "ack-aa9rs"
+  },
+  "38": {
+   "title": "Throttle rate limiter",
+   "token": "ack-umvw7"
+  },
+  "41": {
+   "title": "Import CSV parser",
+   "token": "ack-22n8y"
+  },
+  "42": {
+   "title": "Index user import",
+   "token": "ack-t3fh2"
+  },
+  "45": {
+   "title": "Fix file upload",
+   "token": "ack-n5nqz"
+  },
+  "5": {
+   "title": "Index config loader",
+   "token": "ack-jafnv"
+  },
+  "58": {
+   "title": "Export webhook retry",
+   "token": "ack-2sajx"
+  },
+  "61": {
+   "title": "Reject password reset",
+   "token": "ack-daxzh"
+  },
+  "63": {
+   "title": "Redact invoice export",
+   "token": "ack-7htzd"
+  },
+  "64": {
+   "title": "Import email digest",
+   "token": "ack-4v4yh"
+  },
+  "71": {
+   "title": "Support metric endpoint",
+   "token": "ack-j8fzw"
+  },
+  "78": {
+   "title": "Document role mapping",
+   "token": "ack-rra74"
+  },
+  "82": {
+   "title": "Batch locale switch",
+   "token": "ack-vx4hk"
+  },
+  "88": {
+   "title": "Document CSV parser",
+   "token": "ack-33n5f"
+  },
+  "89": {
+   "title": "Rename billing page",
+   "token": "ack-tb58c"
+  },
+  "93": {
+   "title": "Expire role mapping",
+   "token": "ack-zpvbv"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

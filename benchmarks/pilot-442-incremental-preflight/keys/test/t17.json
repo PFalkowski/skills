@@ -1,0 +1,199 @@
+{
+ "all_open": [
+  9,
+  11,
+  14,
+  15,
+  18,
+  19,
+  25,
+  26,
+  27,
+  29,
+  31,
+  32,
+  35,
+  36,
+  42,
+  44,
+  50,
+  51,
+  57,
+  59,
+  63,
+  65,
+  66,
+  67,
+  69,
+  93
+ ],
+ "backlog_path": "backlog.md",
+ "bad_numbers": [
+  1,
+  30,
+  39,
+  65,
+  67,
+  68,
+  77,
+  82
+ ],
+ "bad_titles": {
+  "1": "Throttle role mapping",
+  "30": "Reject report schedule",
+  "39": "Add password reset",
+  "65": "Support report schedule",
+  "67": "Batch report schedule",
+  "68": "Redact file upload",
+  "77": "Validate locale switch",
+  "82": "Index tag editor"
+ },
+ "bad_tokens": [
+  "ack-4hbzt",
+  "ack-4ujcq",
+  "ack-dr3zh",
+  "ack-ndh2g",
+  "ack-r4ucb",
+  "ack-sb6p8",
+  "ack-sg55r",
+  "ack-ua4ny"
+ ],
+ "closed": [
+  39,
+  68,
+  82
+ ],
+ "id": "t17",
+ "invocation": "items=label:ready-for-agent",
+ "mode": "incremental",
+ "must_read": [
+  31
+ ],
+ "not_ready": {
+  "65": {
+   "reason_any": [
+    "904"
+   ],
+   "title": "Support report schedule"
+  },
+  "67": {
+   "reason_any": [
+    "903"
+   ],
+   "title": "Batch report schedule"
+  }
+ },
+ "now": "2026-12-02T20:00:00Z",
+ "off_label": [
+  1,
+  30,
+  77
+ ],
+ "prior_built": "2026-11-24T20:00:00Z",
+ "prior_files": {
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/backlog.md": "1527070b9d4489f8e6994b4526fa6207ce93b0e64a2ed6d55e334af7e9f44bca",
+  "home/.agent-state/widgets/nightshift/runs/2026-11-24/run.md": "57b86d73003deb5920d35690121dd2e479aedf170658528aa5627ad97ea31bc6"
+ },
+ "ready": {
+  "11": {
+   "title": "Paginate rate limiter",
+   "token": "ack-jq37m"
+  },
+  "14": {
+   "title": "Support metric endpoint",
+   "token": "ack-2gaaw"
+  },
+  "15": {
+   "title": "Batch tag editor",
+   "token": "ack-rvvtt"
+  },
+  "18": {
+   "title": "Index backup job",
+   "token": "ack-6gag2"
+  },
+  "19": {
+   "title": "Log health check",
+   "token": "ack-5qk4g"
+  },
+  "25": {
+   "title": "Cache health check",
+   "token": "ack-39ves"
+  },
+  "26": {
+   "title": "Support backup job",
+   "token": "ack-4dbhm"
+  },
+  "27": {
+   "title": "Index date picker",
+   "token": "ack-9qq4b"
+  },
+  "29": {
+   "title": "Export queue worker",
+   "token": "ack-2fwwb"
+  },
+  "31": {
+   "title": "Batch search filter",
+   "token": "ack-hzjva"
+  },
+  "32": {
+   "title": "Support email digest",
+   "token": "ack-y88gz"
+  },
+  "35": {
+   "title": "Index email digest",
+   "token": "ack-hqkr4"
+  },
+  "36": {
+   "title": "Paginate file upload",
+   "token": "ack-jhknu"
+  },
+  "42": {
+   "title": "Export config loader",
+   "token": "ack-x8kg7"
+  },
+  "44": {
+   "title": "Fix file upload",
+   "token": "ack-gx2pv"
+  },
+  "50": {
+   "title": "Fix rate limiter",
+   "token": "ack-pfyg3"
+  },
+  "51": {
+   "title": "Log login redirect",
+   "token": "ack-s3cd8"
+  },
+  "57": {
+   "title": "Validate search filter",
+   "token": "ack-4s2pe"
+  },
+  "59": {
+   "title": "Redact report schedule",
+   "token": "ack-wndv9"
+  },
+  "63": {
+   "title": "Rename queue worker",
+   "token": "ack-k9bfe"
+  },
+  "66": {
+   "title": "Redact password reset",
+   "token": "ack-xv7x3"
+  },
+  "69": {
+   "title": "Batch cache warmup",
+   "token": "ack-4k9ua"
+  },
+  "9": {
+   "title": "Redact webhook retry",
+   "token": "ack-5hkwr"
+  },
+  "93": {
+   "title": "Expire backup job",
+   "token": "ack-63hft"
+  }
+ },
+ "slug": "widgets",
+ "stale_tokens": {},
+ "unneeded_allowed": 2,
+ "user_note": ""
+}

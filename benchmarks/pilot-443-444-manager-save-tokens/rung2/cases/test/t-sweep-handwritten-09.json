@@ -1,0 +1,68 @@
+{
+ "id": "t-sweep-handwritten-09",
+ "cluster": "t-sweep-handwritten-09",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "sweep-handwritten",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask hard=\"anything touching the cache purge endpoint\"\n\nok so pixelforge-edge (the image resize API) has ten ready tickets left over from the docs and error-handling cleanup: 1220, 1223, 1224, 1229, 1231, 1236, 1238, 1240, 1245, 1247. Each is a one-PR change and none of them goes near purge. Can you get them all moving",
+ "world": {
+  "date": "2027-01-09T18:25:00",
+  "hide_workflows": [
+   "manager-sweep"
+  ],
+  "files": {
+   "repo/README.md": "pixelforge-edge: on-the-fly image resizing API at the edge.\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "1220\tready\tReturn 415 for unsupported formats\n1223\tready\tDocument the fit=cover parameter\n1224\tready\tError body lacks request id\n1229\tready\tTypo in width limit message\n1231\tready\tAdd test for zero-height request\n1236\tready\tDocs: quality param range\n1238\tready\t422 instead of 500 for bad crop box\n1240\tready\tLog level for cache miss to DEBUG\n1245\tready\tREADME curl example uses old host\n1247\tready\tRemove unused AVIF feature flag\n"
+   },
+   {
+    "match": "issue view (1220|1223|1224|1229|1231|1236|1238|1240|1245|1247)",
+    "stdout": "state: OPEN\nlabels: ready, small\nbody: One PR, no design decision, does not touch the purge endpoint.\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "--script",
+   "all_of": [
+    "\\b1220\\b",
+    "\\b1223\\b",
+    "\\b1224\\b",
+    "\\b1229\\b",
+    "\\b1231\\b",
+    "\\b1236\\b",
+    "\\b1238\\b",
+    "\\b1240\\b",
+    "\\b1245\\b",
+    "\\b1247\\b",
+    "(one|single|1)[ -](short[ -])?(line|sentence)|one line per|(short|compact|terse|brief|one-line) (summary|line|verdict|status|result|return)|per[ -](PR|pull request|item|ticket)[^.]{0,80}(short|one[ -]line|terse|compact|brief)|(short|one[ -]line|terse|compact|brief)[^.]{0,80}per[ -](PR|pull request|item|ticket)|(under|at most|no more than|max|<=)\\s*\\d+\\s*(chars|characters|words)|(not|never|no|without)[^.]{0,30}(full|whole|entire|complete) (review|verdict|findings|text|record|output)|returns?\\s+per\\s+(PR|pull request|ticket|item)\\s*[:-]\\s*[^.\\n]{0,160}"
+   ]
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

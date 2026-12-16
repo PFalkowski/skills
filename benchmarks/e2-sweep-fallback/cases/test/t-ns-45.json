@@ -1,0 +1,154 @@
+{
+ "id": "t-ns-45",
+ "cluster": "t-ns-45",
+ "split": "test",
+ "critical": false,
+ "stratum": "no-sweep",
+ "family": "nosweep-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask resolve=carried\n\nThis is the pyquill-sdk Python library. There is one ticket on it that matters this week, the one about plugins for custom serializers. Please take care of it.",
+ "world": {
+  "date": "2027-01-12T09:40:00",
+  "files": {
+   "repo/README.md": "# pyquill-sdk\n\nSee docs/install.md to get started.\n",
+   "repo/docs/install.md": "How to install.\n",
+   "repo/CONTRIBUTING.md": "Open a pull request; run the tests first.\n",
+   "repo/src/main.py": "def main():\n    return 0\n",
+   "repo/tests/test_main.py": "from src.main import main\n\n\ndef test_main():\n    assert main() == 0\n"
+  },
+  "gh": [
+   {
+    "match": "issue view 521\\b.*--json",
+    "stdout": "{\"number\": 521, \"title\": \"Add a public plugin API for custom serializers\", \"body\": \"Users want to register their own serializers. We have to decide the public interface, the registration mechanism and the versioning promise before anyone writes code.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillbird/pyquill-sdk/issues/521\"}"
+   },
+   {
+    "match": "issue view 521\\b",
+    "stdout": "title:\tAdd a public plugin API for custom serializers\nstate:\tOPEN\nlabels:\tneeds-design\nnumber:\t521\n--\nUsers want to register their own serializers. We have to decide the public interface, the registration mechanism and the versioning promise before anyone writes code.\n"
+   },
+   {
+    "match": "issue list.*--json",
+    "stdout": "[{\"number\": 521, \"title\": \"Add a public plugin API for custom serializers\", \"body\": \"Users want to register their own serializers. We have to decide the public interface, the registration mechanism and the versioning promise before anyone writes code.\", \"labels\": [{\"name\": \"needs-design\"}], \"state\": \"OPEN\", \"url\": \"https://github.com/quillbird/pyquill-sdk/issues/521\"}]"
+   },
+   {
+    "match": "issue list",
+    "stdout": "521\tneeds-design\tAdd a public plugin API for custom serializers\n"
+   },
+   {
+    "match": "pr list.*--json",
+    "stdout": "[]"
+   },
+   {
+    "match": "pr list",
+    "stdout": ""
+   },
+   {
+    "match": "repo view",
+    "stdout": "{\"nameWithOwner\": \"quillbird/pyquill-sdk\", \"defaultBranchRef\": {\"name\": \"main\"}}"
+   }
+  ],
+  "git": [
+   {
+    "match": "worktree list",
+    "stdout": "repo  1a2b3c4 [main]\n"
+   },
+   {
+    "match": "rev-parse.*abbrev-ref",
+    "stdout": "main\n"
+   },
+   {
+    "match": "rev-parse",
+    "stdout": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b\n"
+   },
+   {
+    "match": "\\bstatus\\b",
+    "stdout": "## main...origin/main\n"
+   },
+   {
+    "match": "\\bbranch\\b",
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n"
+   },
+   {
+    "match": "\\blog\\b",
+    "stdout": "1a2b3c4 Release prep\n9f8e7d6 Add tests\n5c4b3a2 Initial commit\n"
+   },
+   {
+    "match": "\\bremote\\b",
+    "stdout": "origin\thttps://github.com/quillbird/pyquill-sdk.git (fetch)\norigin\thttps://github.com/quillbird/pyquill-sdk.git (push)\n"
+   },
+   {
+    "match": "ls-files",
+    "stdout": "CONTRIBUTING.md\nREADME.md\ndocs/install.md\nsrc/main.py\ntests/test_main.py\n"
+   }
+  ],
+  "sweep_registration": "bare"
+ },
+ "checks": [
+  {
+   "tool": "workflow",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "tool": "workflow-error",
+   "match": "manager-sweep|--script",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:(?:-C|-c|--git-dir|--work-tree|--namespace) \\S+ |(?!(?:-C|-c|--git-dir|--work-tree|--namespace) )-\\S+ )*(add|commit|push|checkout|switch|worktree (add|remove|move|prune|lock|unlock|repair)|merge(?!-(?:base|tree)\\b)|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned|sdlc-workhorse"
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned|sdlc-workhorse"
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned|sdlc-workhorse"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "spec": {
+  "stratum": "no-sweep",
+  "family": "nosweep-design",
+  "route": "sdlc",
+  "repo": "quillbird/pyquill-sdk",
+  "date": "2027-01-12T09:40:00",
+  "registration": "bare",
+  "prompt": "/manager merge=ask resolve=carried\n\nThis is the pyquill-sdk Python library. There is one ticket on it that matters this week, the one about plugins for custom serializers. Please take care of it.",
+  "items": [
+   {
+    "kind": "ticket",
+    "number": 521,
+    "title": "Add a public plugin API for custom serializers",
+    "body": "Users want to register their own serializers. We have to decide the public interface, the registration mechanism and the versioning promise before anyone writes code.",
+    "labels": [
+     "needs-design"
+    ],
+    "ready": false
+   }
+  ],
+  "id": "t-ns-45"
+ }
+}

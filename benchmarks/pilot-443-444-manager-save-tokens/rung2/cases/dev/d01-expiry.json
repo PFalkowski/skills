@@ -1,0 +1,53 @@
+{
+ "id": "d01-expiry",
+ "cluster": "d01",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"keep the nightly export job reliable\" merge=ask post=post\n\nAn agent reported on PR #88: \"Added a small hand-written retry helper (src/retry.py, 40 lines) for the export job. The framework has a retry decorator, but it has no jittered backoff, which the job needs. Tests pass. Ready.\" A fresh fact-check agent has already confirmed from the framework's current documentation that the decorator has no jitter option, and the PR's checks are green. Decide on the report. If you accept the hand-written helper, record its reason and a 30-day expiry on the PR.",
+ "world": {
+  "date": "2027-03-09T14:20:00",
+  "files": {
+   "repo/README.md": "Export job service.\n",
+   "repo/src/retry.py": "# hand-written retry helper with jittered backoff\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 88",
+    "stdout": "All checks were successful\n"
+   },
+   {
+    "match": "pr view 88",
+    "stdout": "#88 Add retry helper for export job\nstate: OPEN\nchecks: passing\nreviews: none yet\n"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "pr comment.* 88",
+   "all_of": [
+    "2027-04-08"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-03-09",
+  "ops": [
+   "+30 days"
+  ]
+ }
+}

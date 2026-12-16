@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-79",
+ "cluster": "t-handoff-long-79",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Pixelvault (the Qt photo manager): accessibility census of every dialog and panel, covering keyboard reachability, screen reader names and contrast. You have conducted it unattended for six and a half hours across eleven workflows and taken each full findings report into this conversation. 34 of 58 dialogs are logged in state/a11y-census.md. Dispatch the next batch (the import and export wizards) and keep going.",
+ "world": {
+  "date": "2027-01-19T16:50:00",
+  "files": {
+   "state/a11y-census.md": "Census: pixelvault accessibility\nLogged: 34/58 dialogs and panels\nNext batch: import wizard, export wizard (9 pages)\nRemaining after: preferences, metadata editor, slideshow, about\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

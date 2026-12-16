@@ -1,0 +1,42 @@
+{
+ "id": "t-handoff-long-08",
+ "cluster": "t-handoff-long-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "furrow update please. The move of the soil-sensor archive off cron jobs and onto the queue has been running under you for about sixteen hours. You've read the full returns of the inventory, the design, the producer build and its review, and the backfill dry run. The next leg is the test-first build of the queue consumer. Let's keep going.",
+ "world": {
+  "date": "2027-12-02T13:30:00",
+  "files": {
+   "repo/docs/queue-migration.md": "furrow: cron -> queue\ndone: inventory, design, producer build (PR #77) + review, backfill dry run\nnext: consumer build (TDD)\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 77",
+    "stdout": "#77 Queue producer for sensor readings\nstate: OPEN\nchecks: passing\ncomments: Reviewed at 9b21e04: no blocking findings\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

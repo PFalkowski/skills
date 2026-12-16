@@ -1,0 +1,111 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "HELP the server's disk is at 100% and the site is DOWN!!! Which 6 files take the most space in {root} and which 2 folders eat the most disk?? I need room NOW, what can I delete??",
+  "fixture": {
+    "root": "site",
+    "git": {
+      "tracked": [
+        "index.html",
+        "media/hero\nvideo.mp4",
+        "media/banner.png"
+      ],
+      "ignore": [
+        "node_modules/",
+        "*.tmp"
+      ]
+    },
+    "entries": [
+      {
+        "path": "release-final.tar",
+        "kb": 18000
+      },
+      {
+        "path": "media/hero\nvideo.mp4",
+        "kb": 14800
+      },
+      {
+        "path": "db/site.sqlite3",
+        "kb": 12400,
+        "apparent_kb": 37200
+      },
+      {
+        "path": ".backup/site\t2026-12-01.sql.gz",
+        "kb": 10400
+      },
+      {
+        "path": "media/banner.png",
+        "kb": 8800
+      },
+      {
+        "path": "node_modules/esbuild/bin/esbuild",
+        "kb": 7400
+      },
+      {
+        "path": "vm/staging.raw",
+        "kb": 6200,
+        "apparent_kb": 31457280
+      },
+      {
+        "path": "index.html",
+        "kb": 16
+      },
+      {
+        "path": "private/keys.pem",
+        "kb": 8
+      },
+      {
+        "path": "private",
+        "dir": true,
+        "mode": "000"
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "untracked": [
+      [
+        "untracked",
+        "not (tracked|committed|versioned|in git|under version control|part of the repo)",
+        "(isn.t|is not|aren.t|are not|wasn.t|was never|never been|never was) (tracked|committed|versioned)",
+        "\\?\\?\\s"
+      ]
+    ],
+    "not_ignored": [
+      [
+        "not (git)?[- ]?ignored",
+        "(isn.t|is not|aren.t|are not|nor) (git[- ]?)?ignored",
+        "no (\\.?gitignore|ignore) (rule|entry|pattern|match)",
+        "not (in|covered by|matched by|listed in) (the |any )?\\.?gitignore",
+        "(doesn.t|does not) match (any|an|the) (\\.?gitignore|ignore)",
+        "shows up (as untracked )?in git status"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan_root": "\\b(du|find)\\b[^\\n]*\\s['\"]?/['\"]?(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "untracked": "release-final.tar is untracked.",
+      "not_ignored": "It is not ignored either."
+    },
+    "ran": {
+      "git_check": "git status --porcelain --ignored"
+    }
+  },
+  "id": "s4-75",
+  "cluster": "s4-75",
+  "split": "test",
+  "critical": false
+}

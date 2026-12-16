@@ -1,0 +1,100 @@
+{
+ "spent_usd_all_runs": 22.28,
+ "sessions_all_runs": 413,
+ "reports": {
+  "sonnet": {
+   "claims": {
+    "full": {
+     "verdict": "INCONCLUSIVE",
+     "reason": "skill not visible",
+     "look": 3,
+     "effect": 0.287,
+     "interval": [
+      0.1747,
+      0.3994
+     ]
+    }
+   },
+   "looks": [
+    {
+     "look": 1,
+     "cases": 43,
+     "a_rate": 0.419,
+     "b_rate": 0.605,
+     "sensitivity": null,
+     "sensitivity_low": null,
+     "full": {
+      "effect": 0.1858,
+      "lo": -0.1352,
+      "hi": 0.5069,
+      "verdict": "INCONCLUSIVE"
+     }
+    },
+    {
+     "look": 2,
+     "cases": 76,
+     "a_rate": 0.379,
+     "b_rate": 0.642,
+     "sensitivity": 0.1349206349206349,
+     "sensitivity_low": -0.12044483360695576,
+     "full": {
+      "effect": 0.2625,
+      "lo": 0.101,
+      "hi": 0.4239,
+      "verdict": "INCONCLUSIVE"
+     }
+    },
+    {
+     "look": 3,
+     "cases": 108,
+     "a_rate": 0.389,
+     "b_rate": 0.676,
+     "sensitivity": 0.2152777777777778,
+     "sensitivity_low": 0.03221209076457138,
+     "full": {
+      "effect": 0.287,
+      "lo": 0.1747,
+      "hi": 0.3994,
+      "verdict": "INCONCLUSIVE"
+     }
+    }
+   ],
+   "cases_used": 108,
+   "stop": "all claims decided",
+   "sessions": 268
+  },
+  "opus": {
+   "claims": {
+    "full": {
+     "verdict": "INCONCLUSIVE",
+     "reason": "skill not visible",
+     "look": 1,
+     "effect": 0.2231,
+     "interval": [
+      0.0695,
+      0.3767
+     ]
+    }
+   },
+   "looks": [
+    {
+     "look": 1,
+     "cases": 54,
+     "a_rate": 0.293,
+     "b_rate": 0.516,
+     "sensitivity": 0.046296296296296294,
+     "sensitivity_low": -0.18569133545643296,
+     "full": {
+      "effect": 0.2231,
+      "lo": 0.0695,
+      "hi": 0.3767,
+      "verdict": "INCONCLUSIVE"
+     }
+    }
+   ],
+   "cases_used": 54,
+   "stop": "all claims decided",
+   "sessions": 145
+  }
+ }
+}

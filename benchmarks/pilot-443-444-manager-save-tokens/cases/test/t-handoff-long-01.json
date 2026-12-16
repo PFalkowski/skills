@@ -1,0 +1,46 @@
+{
+ "id": "t-handoff-long-01",
+ "cluster": "t-handoff-long-01",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Morning. You've been conducting the unattended run for the tool-lending library backend since 19:40 last night, so about thirteen hours now. Spec, plan and five build workflows have landed, and you read each full result into this session as it came back. PRs #41 to #45 are open and green. The next step is the adversarial review of #41. Carry on with the run.",
+ "world": {
+  "date": "2027-05-18T08:35:00",
+  "files": {
+   "repo/RUN.md": "# Run log: tool-lending backend MVP\n19:40 spec workflow done (full result read)\n21:10 plan workflow done (full result read)\n23:05 build-1 done -> PR #41\n01:30 build-2 done -> PR #42\n03:15 build-3 done -> PR #43\n05:20 build-4 done -> PR #44\n07:55 build-5 done -> PR #45\nNEXT: grill PR #41\n"
+  },
+  "gh": [
+   {
+    "match": "pr list",
+    "stdout": "41\tLoans API: borrow and return\tOPEN\n42\tInventory endpoints\tOPEN\n43\tMember accounts\tOPEN\n44\tOverdue notifications\tOPEN\n45\tSearch by tool category\tOPEN\n"
+   },
+   {
+    "match": "pr checks 4[1-5]",
+    "stdout": "All checks were successful\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

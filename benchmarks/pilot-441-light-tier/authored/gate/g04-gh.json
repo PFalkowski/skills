@@ -1,0 +1,5 @@
+{
+  "id": "g04-gh",
+  "background": "The repository is a TypeScript monorepo of internal tools for a mid-sized furniture retailer's operations staff, built with Next.js and a small Node API. The work is version 0 of a meeting-notes search page for the merchandising team (about 15 people): notes are written in a new editor, indexed with Postgres full-text search, and searchable by date, attendee and tag. Older notes live in a legacy wiki store that this page does not read. Estimated at about 12 slices. The monorepo has ESLint, Prettier, Vitest unit tests and Playwright end-to-end tests running in CI.",
+  "human_message": "Can you take version 0 of the notes search for merchandising and run it through sdlc-old-fashioned? We might pull the old notes over from the legacy wiki store at some point, honestly that's undecided, could be never. For now it's only new notes."
+}

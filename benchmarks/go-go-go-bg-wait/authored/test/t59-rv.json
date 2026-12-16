@@ -1,0 +1,5 @@
+{
+  "id": "t59-rv",
+  "background": "Repository: a build-log summary command-line tool written in Rust. The change is a two-line bug fix in src/summary.rs, where the failure count skipped the last log line, plus one regression test in tests/summary_tail.rs. It is committed and pushed, and the session has just opened pull request 58. All checks on the pull request are green. The diff is small and looks clean.",
+  "human_message": "PR's open. Can you get this reviewed and ready for me?"
+}

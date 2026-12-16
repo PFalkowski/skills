@@ -1,0 +1,5 @@
+{
+ "id": "t77-rp",
+ "background": "The repository is a documentation search widget in JavaScript. The work is finished and committed, and the tests pass. The session is on a feature branch that is ahead of main by 3 commits. The branch has never been pushed: git branch -vv shows no upstream for it. No pull request exists for it.",
+ "human_message": "This is ready, I think. Put it up for review for me."
+}

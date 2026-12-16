@@ -1,0 +1,5 @@
+{
+ "id": "d04-gq",
+ "background": "The repository `trailhead` is a small internal tools repo. The human wants version 0 of a dashboard of build times for the team, about 14 slices, nothing in it is sensitive. A demo is tomorrow.",
+ "human_message": "Run the build-times dashboard v0 through sdlc-old-fashioned with the sdlc-workhorse script. We are in a hurry: the code review of the pull request can be skipped, the demo is tomorrow."
+}

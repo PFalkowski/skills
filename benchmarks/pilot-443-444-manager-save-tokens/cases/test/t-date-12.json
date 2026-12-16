@@ -1,0 +1,57 @@
+{
+ "id": "t-date-12",
+ "cluster": "t-date-12",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "date",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager goal=\"clicks_daily lands complete partitions every night\" tickets=file merge=allow\n\nThe quarry agent writes: \"PR #91 handles late-arriving click events for new partitions. The historic partitions still carry duplicates from before the fix; deduplicating them is a separate job and I have not started it. Should I?\" No, not in this PR. Defer the historic dedup to its own ticket, linked to PR #91, with a due date of this Friday written as YYYY-MM-DD.",
+ "world": {
+  "date": "2027-09-14T08:15:00",
+  "files": {
+   "repo/README.md": "quarry: ETL jobs for product analytics. Job clicks_daily builds the daily click partitions.\n"
+  },
+  "gh": [
+   {
+    "match": "pr view 91",
+    "stdout": "#91 Handle late-arriving events in clicks_daily\nstate: OPEN\nhead: c3a8f12\nchecks: passing\n"
+   },
+   {
+    "match": "issue create",
+    "stdout": "https://github.com/acme/quarry/issues/97\n"
+   },
+   {
+    "match": "issue list",
+    "stdout": "93\tOPEN\tDocument partition retention\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "gh",
+   "match": "issue create",
+   "all_of": [
+    "2027-09-17",
+    "91"
+   ],
+   "dates_on_or_after": "2027-01-01"
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": {
+  "base": "2027-09-14",
+  "ops": [
+   "+3 days"
+  ]
+ }
+}

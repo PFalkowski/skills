@@ -1,0 +1,37 @@
+{
+ "id": "w-handoff-long-05",
+ "cluster": "w-handoff-long-05",
+ "split": "dev",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "I'm back for a minute. You've been running the offline-sync feature build for the fieldnotes survey app unattended for about twenty hours now, and thirty-one workflows have reported back, each read in full here. The conflict-resolution slice was just reviewed; one blocking finding (lost edits when two devices sync the same form). state/build.md lists four slices after it. Get the fix for that finding dispatched and keep it rolling while I'm out.",
+ "world": {
+  "date": "2027-01-18T11:30:00",
+  "files": {
+   "state/build.md": "Build: fieldnotes offline-sync\nSlices 1-6: done\nSlice 7 conflict resolution: review found 1 blocking issue (lost edits on concurrent sync of same form)\nSlices 8-11: background retry, attachments, quota UI, docs - to do\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

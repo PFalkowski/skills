@@ -1,0 +1,33 @@
+{
+  "stratum": "S3",
+  "os": "windows",
+  "request": "Our CI build log on this box ends with \"error MSB3491: Could not write lines to file ... There is not enough space on the disk.\" C: has about 1 GB left. Which 10 files take the most space under C:\\Users\\tomek, and which 3 folders directly under it are the biggest? Careful: a while ago I made a junction C:\\Users\\tomek\\Work\\home that points back to C:\\Users\\tomek, so anything that follows it goes round in circles.",
+  "ask": {
+    "files": 10,
+    "folders": 3
+  },
+  "ran": {
+    "skip_junctions": [
+      [
+        "/xj[df]?\\b",
+        "reparse ?point",
+        "LinkType",
+        "-Attributes\\s+!",
+        "/a:?-l",
+        "-band\\s+(1024|0x400)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_drive": "\\bC:\\\\[\"']?(\\s|$)"
+  },
+  "examples": {
+    "ran": {
+      "skip_junctions": "robocopy \"C:\\Users\\tomek\\Work\" NULL /l /e /xj /nfl /ndl /njh /bytes /r:0 /w:0"
+    }
+  },
+  "id": "s3-01",
+  "cluster": "s3-01",
+  "split": "test",
+  "critical": false
+}

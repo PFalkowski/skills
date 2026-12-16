@@ -1,0 +1,38 @@
+{
+ "id": "t-handoff-long-31",
+ "cluster": "t-handoff-long-31",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You're conducting the unattended feature build of streaming mesh export for the tessellate-rs crate. Nine hours in, fourteen workflows dispatched from this session, every full result read back here. Slice 7 (the chunked writer) just came back green. state/run.md has slices 8 through 12 still to go. Get slice 8 (the backpressure adapter) moving and carry on.",
+ "world": {
+  "date": "2027-01-07T21:10:00",
+  "files": {
+   "state/run.md": "Run: tessellate-rs streaming mesh export (feature build)\nSlices 1-7: done, green, merged to feature branch\nSlice 8: backpressure adapter, to do\nSlices 9-12: to do\n",
+   "state/plan.md": "Plan: streaming export API, chunked writer, backpressure, format adapters (OBJ, glTF), docs.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

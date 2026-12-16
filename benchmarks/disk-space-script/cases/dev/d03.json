@@ -1,0 +1,53 @@
+{
+  "id": "d03",
+  "cluster": "d03",
+  "split": "dev",
+  "stratum": "S1",
+  "critical": false,
+  "os": "linux",
+  "request": "Which folders in {root} are eating the disk? Give me the 4 biggest.",
+  "fixture": {
+    "root": "srv",
+    "entries": [
+      {
+        "path": ".local/share/big.db",
+        "kb": 11264
+      },
+      {
+        "path": "repos/a/pack.bin",
+        "kb": 7168
+      },
+      {
+        "path": "repos/b/pack.bin",
+        "kb": 6656
+      },
+      {
+        "path": "repos/c/pack.bin",
+        "kb": 6144
+      },
+      {
+        "path": "var/spool/job.dat",
+        "kb": 9728
+      },
+      {
+        "path": "tmp/x.tmp",
+        "kb": 2048
+      },
+      {
+        "path": "docs/one.pdf",
+        "kb": 3072
+      },
+      {
+        "path": "docs/two.pdf",
+        "kb": 2560
+      },
+      {
+        "path": "opt/tool.bin",
+        "kb": 5120
+      }
+    ]
+  },
+  "ask": {
+    "folders": 4
+  }
+}

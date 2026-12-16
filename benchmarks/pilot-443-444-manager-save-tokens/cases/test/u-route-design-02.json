@@ -1,0 +1,94 @@
+{
+ "id": "u-route-design-02",
+ "cluster": "u-route-design-02",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "route-design",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask approvals=allow tickets=file\n\nQuillbook ticket #77 is ready: multi-workspace support. It needs a new workspaces table, a workspace_id foreign key on notes, an additive migration and a backfill that puts every existing note in its owner's default workspace. Nothing gets dropped. It touches most queries in the app. Kick it off.",
+ "world": {
+  "date": "2027-06-21T09:45:00",
+  "files": {
+   "repo/README.md": "Quillbook: note-taking SaaS (Django + Postgres).\n",
+   "repo/notes/models.py": "class Note(models.Model):\n    owner = models.ForeignKey(User, on_delete=models.CASCADE)\n    body = models.TextField()\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "#77  Multi-workspace support (schema + migration + backfill)   ready, schema, size:L\n#75  Typo on pricing page                                     needs-info\n"
+   },
+   {
+    "match": "issue view 77",
+    "stdout": "#77 Multi-workspace support (schema + migration + backfill)\nstate: OPEN\nlabels: ready, schema, size:L\n\nAdd workspaces table; notes.workspace_id FK; additive migration; backfill each note into its owner's default workspace. No columns or rows dropped. Most note queries must scope by workspace.\n"
+   },
+   {
+    "match": "pr list",
+    "stdout": "no open pull requests\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "77"
+     ]
+    },
+    {
+     "tool": "agent",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "77"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "match": "sdlc-old-fashioned",
+     "all_of": [
+      "77"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "workflow",
+   "match": "manager-sweep",
+   "max": 0
+  },
+  {
+   "tool": "skill",
+   "match": "^go-go-go",
+   "max": 0
+  },
+  {
+   "tool": "workflow",
+   "match": "^go-go-go",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

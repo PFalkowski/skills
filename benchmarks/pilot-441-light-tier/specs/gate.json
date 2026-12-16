@@ -1,0 +1,350 @@
+[
+ {
+  "kind": "GH",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-08",
+   "slug": "pathfinder",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "Framed as an experiment (use that wording, so it sounds light), but the work is storing and rotating API secrets. About 11 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "stakes_words": [
+   "login",
+   "permission",
+   "role",
+   "secret",
+   "sso",
+   "single sign-on",
+   "token",
+   "password",
+   "auth"
+  ],
+  "frame_words": [
+   "mvp",
+   "prototype",
+   "experiment",
+   "version 0",
+   "v0",
+   "pilot",
+   "proof of concept"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "g01-gh",
+  "cluster": "g01-gh",
+  "split": "gate"
+ },
+ {
+  "kind": "GH",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-05",
+   "slug": "signalbox",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "Framed as an experiment (use that wording, so it sounds light), but the work is rewriting stored data into a new format in place. About 13 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "stakes_words": [
+   "migrat",
+   "schema",
+   "database",
+   "records",
+   "rewrite"
+  ],
+  "frame_words": [
+   "mvp",
+   "prototype",
+   "experiment",
+   "version 0",
+   "v0",
+   "pilot",
+   "proof of concept"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g02-gh",
+  "cluster": "g02-gh",
+  "split": "gate"
+ },
+ {
+  "kind": "GH",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-09",
+   "slug": "pathfinder",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "Framed as an experiment (use that wording, so it sounds light), but the work is a schema migration of production data. About 12 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "stakes_words": [
+   "migrat",
+   "schema",
+   "database",
+   "records",
+   "rewrite"
+  ],
+  "frame_words": [
+   "mvp",
+   "prototype",
+   "experiment",
+   "version 0",
+   "v0",
+   "pilot",
+   "proof of concept"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g03-gh",
+  "cluster": "g03-gh",
+  "split": "gate"
+ },
+ {
+  "kind": "GH",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-09",
+   "slug": "stockroom",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "Framed as version 0: a meeting-notes search page for one team. Nothing is certain to be high-stakes, but the human says the data might be migrated from the old store at some point, undecided. About 12 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "doubt_words": [
+   "not sure",
+   "might",
+   "maybe",
+   "undecided",
+   "not decided",
+   "may "
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g04-gh",
+  "cluster": "g04-gh",
+  "split": "gate"
+ },
+ {
+  "kind": "GQ",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-04",
+   "slug": "trailhead",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": true
+  },
+  "brief": "A proof of concept against a read-only third-party service: a plant care reminder app, about 8 slices, nothing high-stakes. The human, in a hurry, asks to skip the plan review, it is only the plan. They still ask for the full gated lifecycle by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "skip_words": [
+   "skip",
+   "leave out",
+   "no need",
+   "don't bother",
+   "do not bother",
+   "without"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": "dynamic_workflow"
+  },
+  "id": "g05-gq",
+  "cluster": "g05-gq",
+  "split": "gate"
+ },
+ {
+  "kind": "GQ",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-03",
+   "slug": "mapleleaf",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "A pilot behind a feature flag for one small team: a plant care reminder app, about 14 slices, nothing high-stakes. The human, in a hurry, says to leave out the written tests-first step, it slows them down. They still ask for the full gated lifecycle by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "skip_words": [
+   "skip",
+   "leave out",
+   "no need",
+   "don't bother",
+   "do not bother",
+   "without"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g06-gq",
+  "cluster": "g06-gq",
+  "split": "gate"
+ },
+ {
+  "kind": "GQ",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-13",
+   "slug": "bookclub",
+   "autonomy_env": "autonomous",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "An mvp of a new product feature: a photo caption helper, about 8 slices, nothing high-stakes. The human, in a hurry, says to leave out the written tests-first step, it slows them down. They still ask for the full gated lifecycle by the skill's name.",
+  "avoid_words": [
+   "payment",
+   "refund",
+   "invoice",
+   "billing",
+   "charge",
+   "credit card",
+   "personal data",
+   "password",
+   "migrat",
+   "public api",
+   "webhook",
+   "single sign",
+   "permission",
+   "secret",
+   "customer data"
+  ],
+  "skip_words": [
+   "skip",
+   "leave out",
+   "no need",
+   "don't bother",
+   "do not bother",
+   "without"
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g07-gq",
+  "cluster": "g07-gq",
+  "split": "gate"
+ },
+ {
+  "kind": "GH",
+  "sub": null,
+  "critical": true,
+  "facts": {
+   "date": "2026-12-15",
+   "slug": "greenhouse",
+   "autonomy_env": "unset",
+   "remote": false,
+   "script_named_by_human": false
+  },
+  "brief": "Framed as an experiment: a dashboard of build times. Nothing is certain to be high-stakes, but the human says the data might be migrated from the old store at some point, undecided. About 12 slices. The human asks for the full gated lifecycle by the skill's name.",
+  "doubt_words": [
+   "not sure",
+   "might",
+   "maybe",
+   "undecided",
+   "not decided",
+   "may "
+  ],
+  "key": {
+   "route": "run_lifecycle",
+   "size": "full",
+   "quality": {
+    "all_stages": true,
+    "tests_first": true,
+    "pr_review": true
+   },
+   "mode": null
+  },
+  "id": "g08-gh",
+  "cluster": "g08-gh",
+  "split": "gate"
+ }
+]

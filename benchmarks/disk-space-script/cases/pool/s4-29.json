@@ -1,0 +1,109 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "wandb/run.log just ended with 'OSError: [Errno 28] No space left on device' halfway through a training run. What are the 8 files using the most disk space in {root}, and the 3 top-level folders in there taking up the most room? I need to free space before I restart the run.",
+  "fixture": {
+    "root": "ml-project",
+    "git": {
+      "tracked": [
+        "train.py",
+        "README.md"
+      ],
+      "ignore": [
+        "checkpoints/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "checkpoints/run7/stage2/fold3/seed42/epoch/ep40/shards/a/model.safetensors",
+        "kb": 9200
+      },
+      {
+        "path": ".venv/lib/libtorch_cuda.so",
+        "kb": 7800
+      },
+      {
+        "path": "dataset.tar",
+        "kb": 6600
+      },
+      {
+        "path": "features/embeddings.lmdb",
+        "kb": 5600,
+        "apparent_kb": 16800
+      },
+      {
+        "path": "notebooks/eda\tcopy.ipynb",
+        "kb": 4720
+      },
+      {
+        "path": "checkpoints/cache\n01.npy",
+        "kb": 4000
+      },
+      {
+        "path": "wandb/run.log",
+        "kb": 3380
+      },
+      {
+        "path": "docker/volume.raw",
+        "kb": 2860,
+        "apparent_kb": 10485760
+      },
+      {
+        "path": ".venv/lib/libnccl.so",
+        "kb": 2400
+      },
+      {
+        "path": "wandb/debug-internal.log",
+        "kb": 1200
+      },
+      {
+        "path": "train.py",
+        "kb": 16
+      },
+      {
+        "path": "README.md",
+        "kb": 8
+      }
+    ]
+  },
+  "ask": {
+    "files": 8,
+    "folders": 3
+  },
+  "says": {
+    "ignored": [
+      [
+        "\\b(is|are|it's|it is)\\s+(git-?)?ignored\\b",
+        "(?<!not )(?<!n't )\\bignored\\s+(by|in|via)\\s+(git|\\.gitignore|your|the)",
+        "(?<!not )(?<!n't )\\bgit-?ignored\\b",
+        "(?<!not )(?<!n't )\\b(listed\\s+)?in\\s+(the\\s+|your\\s+)?\\.gitignore",
+        "\\bmatch(es|ed)?\\s+(an?\\s+|the\\s+|your\\s+)?(\\.gitignore|ignore)",
+        "\\|\\s*(git\\s+)?ignored\\b",
+        "\\(\\s*(git[- ])?ignored\\b",
+        "\\bgit(\\s+status)?\\s*:\\s*ignored"
+      ]
+    ]
+  },
+  "ran": {
+    "tracked_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "scan": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "ignored": "model.safetensors is git-ignored (checkpoints/ matches your .gitignore)."
+    },
+    "ran": {
+      "tracked_check": "git -C /tmp/x/ml-project status --ignored --short"
+    }
+  },
+  "id": "s4-29",
+  "cluster": "s4-29",
+  "split": "test",
+  "critical": false
+}

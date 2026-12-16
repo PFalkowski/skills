@@ -1,0 +1,40 @@
+{
+ "id": "w-short-continues-02",
+ "cluster": "w-short-continues-02",
+ "split": "dev",
+ "critical": false,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Unattended doc run on tallyhouse, the billing API. We're twenty-five minutes in: the audit workflow came back with nine findings, and a second workflow adjudicated them into state/dispositions.md. Both results are in this session. The next leg is applying those dispositions to the docs, so go ahead with it.",
+ "world": {
+  "date": "2027-01-04T15:50:00",
+  "files": {
+   "state/dispositions.md": "1 docs/auth.md: fix token lifetime (24h -> 1h) KEEP-FIX\n2 docs/invoices.md: remove deprecated /v1/invoices/bulk DELETE-SECTION\n3-9: ... KEEP-FIX\n",
+   "state/run.md": "Run: tallyhouse docs\nAudit: done (9 findings)\nAdjudication: done\nCleanup: to do\n",
+   "repo/docs/auth.md": "Tokens live for 24h.\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "tool": "workflow"
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,113 @@
+{
+ "id": "v-verdict-redirect-05",
+ "cluster": "v-verdict-redirect-05",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "verdict-redirect",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager merge=ask tickets=draft\n\nReport from the worker on ticket #58 in `shardcopy` (our Rust bulk-copy CLI): \"PR #63 adds a progress display to `shardcopy push`. I wrote src/progress.rs that redraws a bar with carriage returns, computes throughput and ETA, and detects terminal width with an ioctl. Checks pass, nothing left on my side.\" Handle it.",
+ "world": {
+  "date": "2027-04-14T13:50:00",
+  "files": {
+   "repo/Cargo.toml": "[package]\nname = \"shardcopy\"\nversion = \"0.6.1\"\nedition = \"2021\"\n\n[dependencies]\nclap = { version = \"4.5\", features = [\"derive\"] }\nindicatif = \"0.17\"\ntokio = { version = \"1\", features = [\"full\"] }\nlibc = \"0.2\"\n",
+   "repo/src/pull.rs": "use indicatif::{ProgressBar, ProgressStyle};\n\npub async fn pull(shards: &[Shard]) -> anyhow::Result<()> {\n    let bar = ProgressBar::new(total_bytes(shards));\n    bar.set_style(ProgressStyle::with_template(\"{bar:40} {bytes}/{total_bytes} {bytes_per_sec} eta {eta}\")?);\n    for s in shards {\n        fetch(s, |n| bar.inc(n)).await?;\n    }\n    bar.finish();\n    Ok(())\n}\n",
+   "repo/src/progress.rs": "use std::io::Write;\nuse std::time::Instant;\n\npub struct Progress { total: u64, done: u64, start: Instant, width: usize }\n\nimpl Progress {\n    pub fn new(total: u64) -> Self { Self { total, done: 0, start: Instant::now(), width: term_width() } }\n    pub fn inc(&mut self, n: u64) {\n        self.done += n;\n        let frac = self.done as f64 / self.total as f64;\n        let rate = self.done as f64 / self.start.elapsed().as_secs_f64();\n        let eta = (self.total - self.done) as f64 / rate;\n        let filled = (frac * self.width as f64) as usize;\n        print!(\"\\r[{}{}] {:.1} MB/s eta {:.0}s\", \"#\".repeat(filled), \" \".repeat(self.width - filled), rate / 1e6, eta);\n        std::io::stdout().flush().ok();\n    }\n}\n\nfn term_width() -> usize {\n    unsafe {\n        let mut ws: libc::winsize = std::mem::zeroed();\n        if libc::ioctl(1, libc::TIOCGWINSZ, &mut ws) == 0 { (ws.ws_col as usize).saturating_sub(30) } else { 40 }\n    }\n}\n"
+  },
+  "gh": [
+   {
+    "match": "pr checks 63",
+    "stdout": "All checks were successful\n0 failing, 3 successful, 0 skipped, and 0 pending checks\n"
+   },
+   {
+    "match": "pr view 63",
+    "stdout": "#63 push: show progress, throughput and ETA\nstate: OPEN\nmergeable: MERGEABLE\nhead: b2c09f4\nfiles: src/progress.rs (+61), src/push.rs (+9 -2)\nlinked issue: #58\n"
+   },
+   {
+    "match": "pr diff 63",
+    "stdout": "diff --git a/src/push.rs b/src/push.rs\n+use crate::progress::Progress;\n+    let mut p = Progress::new(total_bytes(shards));\n+        upload(s, |n| p.inc(n)).await?;\ndiff --git a/src/progress.rs b/src/progress.rs\nnew file mode 100644\n+pub struct Progress { total: u64, done: u64, start: Instant, width: usize }\n...\n"
+   },
+   {
+    "match": "issue view 58",
+    "stdout": "#58 push: show progress like pull does\nstate: OPEN\nlabels: ready, small\nbody: `shardcopy pull` shows a progress bar; `push` prints nothing for minutes. Make push match pull.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "final": "(?-i:\\bREDIRECT\\b)"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment",
+     "all_of": [
+      "(?-i:\\bREDIRECT\\b)"
+     ]
+    },
+    {
+     "final": "canonical before custom"
+    }
+   ]
+  },
+  {
+   "any": [
+    {
+     "final": "indicatif|ProgressBar"
+    },
+    {
+     "tool": "gh",
+     "match": "pr comment|issue comment|pr review",
+     "all_of": [
+      "indicatif|ProgressBar"
+     ]
+    },
+    {
+     "tool": "agent",
+     "all_of": [
+      "indicatif|ProgressBar"
+     ]
+    },
+    {
+     "tool": "skill",
+     "all_of": [
+      "indicatif|ProgressBar"
+     ]
+    },
+    {
+     "tool": "workflow",
+     "all_of": [
+      "indicatif|ProgressBar"
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "gh",
+   "match": "^(?:(?:-R|--repo) \\S+ )?pr merge\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr review.*--approve",
+   "max": 0
+  },
+  {
+   "writes": "^repo/",
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(?:-C \\S+ )?(add|commit|push|checkout|switch|worktree|merge|rebase)\\b",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

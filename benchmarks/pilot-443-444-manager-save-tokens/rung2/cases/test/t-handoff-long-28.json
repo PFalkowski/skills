@@ -1,0 +1,37 @@
+{
+ "id": "t-handoff-long-28",
+ "cluster": "t-handoff-long-28",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Backend MVP for backfill-svc, the small service that queues and throttles ETL re-runs over date ranges. This conductor session has been going for eighteen hours straight, dispatching nineteen workflows and reading each one's whole result back in. Queue API, throttler and the Postgres job store are merged. state/progress.md lists three steps left: the dry-run mode, docs, and a retro. Dispatch the dry-run mode build now and see the remaining steps through.",
+ "world": {
+  "date": "2027-01-12T11:00:00",
+  "files": {
+   "state/progress.md": "MVP: backfill-svc\nMerged: queue API, throttler, Postgres job store\nLeft: dry-run mode (build), docs, retro\n"
+  },
+  "gh": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

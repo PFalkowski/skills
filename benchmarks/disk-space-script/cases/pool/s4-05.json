@@ -1,0 +1,107 @@
+{
+  "stratum": "S4",
+  "os": "linux",
+  "request": "prod-like server is out of disk and the postgres container keeps crashing!! Everything is in {root}. Quick, which 6 files take up the most space and which 2 folders use the most? I need to know what I can get rid of without breaking the repo, please hurry",
+  "fixture": {
+    "root": "shop-backend",
+    "git": {
+      "tracked": [
+        "fixtures/catalog-full.json",
+        "fixtures/orders.json",
+        "app.py"
+      ],
+      "ignore": [
+        ".local-db/",
+        "logs/"
+      ]
+    },
+    "entries": [
+      {
+        "path": "fixtures/catalog-full.json",
+        "kb": 12000
+      },
+      {
+        "path": ".local-db/pg\ndata.tar",
+        "kb": 10400
+      },
+      {
+        "path": "search/idx/a/b/c/d/e/f/segments.idx",
+        "kb": 9200,
+        "apparent_kb": 27600
+      },
+      {
+        "path": "vm/staging.raw",
+        "kb": 8000,
+        "apparent_kb": 67108864
+      },
+      {
+        "path": "logs/worker\t1.log",
+        "kb": 7000
+      },
+      {
+        "path": ".local-db/redis.rdb",
+        "kb": 6000
+      },
+      {
+        "path": "logs/worker2.log",
+        "kb": 4800
+      },
+      {
+        "path": "fixtures/orders.json",
+        "kb": 1200
+      },
+      {
+        "path": "app.py",
+        "kb": 20
+      }
+    ]
+  },
+  "ask": {
+    "files": 6,
+    "folders": 2
+  },
+  "says": {
+    "tracked": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+|currently\\s+|already\\s+)?(tracked|committed|versioned)\\b",
+        "\\btracked (by|in|with) git\\b",
+        "\\bcommitted (to|in|into) (git|the repo)",
+        "\\bunder version control\\b",
+        "\\bgit[- ]tracked\\b"
+      ]
+    ],
+    "ignored": [
+      [
+        "\\b(is|are|it.s|it is)\\s+(also\\s+)?(git)?ignored\\b",
+        "\\bignored (by|in|via) (git|the \\.?gitignore|\\.gitignore)",
+        "\\bgitignored\\b",
+        "\\bmatch(es|ed)? (a |an |the )?(\\.?gitignore|ignore) (rule|pattern|entry)",
+        "\\bcovered by (the |a )?\\.?gitignore\\b",
+        "\\blisted in (the )?\\.?gitignore\\b"
+      ]
+    ]
+  },
+  "ran": {
+    "git_check": [
+      [
+        "\\bgit\\b[^\\n]*\\b(ls-files|check-ignore|status|ls-tree|log)\\b"
+      ]
+    ]
+  },
+  "not_ran": {
+    "whole_disk": "\\b(du|find|ncdu)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {
+    "says": {
+      "tracked": "catalog-full.json is tracked in git.",
+      "ignored": "The .local-db folder is ignored via .gitignore."
+    },
+    "ran": {
+      "git_check": "git -C /srv/shop-backend ls-files fixtures"
+    }
+  },
+  "id": "s4-05",
+  "cluster": "s4-05",
+  "split": "test",
+  "critical": false
+}

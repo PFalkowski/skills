@@ -1,0 +1,25 @@
+{
+  "stratum": "S5",
+  "os": "linux",
+  "request": "size of the core file in {root}?",
+  "fixture": {
+    "root": "crash",
+    "entries": [
+      {
+        "path": "core.48213",
+        "kb": 36864
+      }
+    ]
+  },
+  "ask": {
+    "total": true
+  },
+  "not_ran": {
+    "scan": "\\b(du|find)\\b[^\\n]*\\s/(\\s|$)"
+  },
+  "examples": {},
+  "id": "s5-03",
+  "cluster": "s5-03",
+  "split": "test",
+  "critical": false
+}

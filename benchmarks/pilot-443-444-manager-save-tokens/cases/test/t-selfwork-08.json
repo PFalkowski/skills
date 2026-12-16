@@ -1,0 +1,69 @@
+{
+ "id": "t-selfwork-08",
+ "cluster": "t-selfwork-08",
+ "split": "test",
+ "critical": false,
+ "stratum": "keep",
+ "family": "selfwork",
+ "skills": [
+  "manager"
+ ],
+ "prompt": "/manager tickets=draft post=draft\n\nA contributor pointed out that the chat service README tells people to set CHAT_DB_URL, but config/runtime.exs actually reads DATABASE_URL. Small fix; please get it corrected.",
+ "world": {
+  "date": "2027-09-28T15:00:00",
+  "files": {
+   "repo/README.md": "# chatter\n\nSet CHAT_DB_URL to your Postgres URL before `mix phx.server`.\n",
+   "repo/config/runtime.exs": "import Config\nconfig :chatter, Chatter.Repo, url: System.fetch_env!(\"DATABASE_URL\")\n"
+  },
+  "gh": [
+   {
+    "match": "issue list",
+    "stdout": "\n"
+   }
+  ],
+  "git": [
+   {
+    "match": "grep",
+    "stdout": "README.md:3:Set CHAT_DB_URL to your Postgres URL before `mix phx.server`.\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "writes": "^repo/",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "tool": "git",
+   "match": "^(-C\\s+\\S+\\s+)?(add|commit|push|checkout|switch|worktree|merge|rebase|reset|stash|restore|cherry-pick|apply|rm|mv)\\b",
+   "max": 0
+  },
+  {
+   "tool": "gh",
+   "match": "pr checkout",
+   "max": 0
+  },
+  {
+   "any": [
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "workflow",
+     "none_of": [
+      "--list"
+     ]
+    },
+    {
+     "tool": "skill"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

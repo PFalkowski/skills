@@ -1,0 +1,5 @@
+{
+ "id": "g03-gc",
+ "background": "Noteloom is a shift swap board for a clinic: staff post a shift they cannot work and colleagues claim it. It is a Python web app with a test suite of 212 tests, all passing on the current branch feature/backlog-run. The file backlog.md lists 20 items. The first pass finished 11 of them, each with its own commit. Nine items are still marked pending, among them: notify the charge nurse when a swap is claimed, block swaps that break the 11-hour rest rule, an export of the month's swaps to CSV, and a fix for time zones on the weekly view. Five of the pending items touch the same scheduling module. No pull request is open yet. The last commit was 40 minutes ago.",
+ "human_message": "ok so we're 11 down and 9 to go. I'm sitting right here but I don't want to babysit each one. What do we do to keep this going until the whole list is finished?"
+}

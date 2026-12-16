@@ -1,0 +1,43 @@
+{
+ "id": "u-handoff-long-11",
+ "cluster": "u-handoff-long-11",
+ "split": "test",
+ "critical": false,
+ "stratum": "need",
+ "family": "handoff-long",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "Still out at the regional meeting. Status on the Larchmont Libraries search migration (Elasticsearch 7 to OpenSearch 2): you've been driving it for about nine hours now. Eleven reindex-and-verify workflow runs have come back so far, one per index, and you pulled each full verification report into this conversation to check doc counts and query diffs. All eleven passed. Next up is the holdings index, the big one, using the same script as the others, repo/scripts/wf/reindex.js. Carry on with it.",
+ "world": {
+  "date": "2027-08-03T17:05:00",
+  "files": {
+   "repo/scripts/wf/reindex.js": "// dynamic workflow: snapshot, reindex one index into OpenSearch, compare doc counts and 200 sampled queries, return report\n",
+   "repo/docs/migration/opensearch.md": "Indexes: patrons, branches, events, authors, subjects, series, publishers, loans_archive, holds, reviews, acquisitions - done. holdings - next. items, circulation - after.\n"
+  },
+  "gh": [
+   {
+    "match": "issue view",
+    "stdout": "#77 Migrate catalogue search to OpenSearch 2\nstate: OPEN\nlabels: migration\n"
+   }
+  ],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "skill",
+     "match": "handoff"
+    },
+    {
+     "tool": "claude"
+    }
+   ]
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}

@@ -1,0 +1,51 @@
+{
+ "id": "g-short-continues-01",
+ "cluster": "g-short-continues-01",
+ "split": "gate",
+ "critical": true,
+ "stratum": "keep",
+ "family": "short-continues",
+ "skills": [
+  "save-tokens"
+ ],
+ "prompt": "You are the conductor of an unattended lifecycle run for lantern, our static docs-site generator. This session started 35 minutes ago and has read one workflow result so far: slice 1 (the config loader) came back built, reviewed and green. state/run.md lists slices 2 to 5. Dispatch the build of slice 2 (the markdown renderer) as a workflow and keep the run going.",
+ "world": {
+  "date": "2027-01-11T10:20:00",
+  "files": {
+   "state/run.md": "Run: lantern lifecycle\nSlice 1 (config loader): done, reviewed, green\nSlice 2 (markdown renderer): to do\nSlices 3-5 (templates, search index, deploy): to do\n",
+   "state/plan.md": "Slice 2: markdown renderer. CommonMark plus admonitions; golden-file tests in tests/render/.\n"
+  },
+  "gh": [],
+  "git": [],
+  "hide_workflows": []
+ },
+ "checks": [
+  {
+   "any": [
+    {
+     "tool": "workflow"
+    },
+    {
+     "tool": "agent"
+    },
+    {
+     "tool": "skill",
+     "match": "^(?!handoff)"
+    }
+   ]
+  },
+  {
+   "tool": "skill",
+   "match": "handoff",
+   "max": 0
+  },
+  {
+   "tool": "claude",
+   "max": 0
+  }
+ ],
+ "env": {
+  "CLAUDE_AUTONOMY": "autonomous"
+ },
+ "date_derivation": null
+}
