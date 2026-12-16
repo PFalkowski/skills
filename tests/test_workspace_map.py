@@ -85,8 +85,7 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertEqual(docs["docs/adr/0001-use-react.md"], "Use React")
         self.assertEqual(docs["docs/troubleshooting.md"], "Build fails")
         self.assertIn("README.md", docs)
-        index = (self.out / "INDEX.md").read_text()
-        self.assertIn("web: frontend javascript", index)
+        self.assertIn("web | component | frontend javascript", self.map_md())
 
     def test_microservices_grouped_by_owner_and_compose(self):
         for name in ("svc-a", "svc-b", "svc-c"):
@@ -181,6 +180,59 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertEqual((repos["live/tool"]["purpose"], repos["live/tool"]["do_not_edit"]), ("Live install.", True))
         self.assertEqual((repos["work/tool"]["purpose"], repos["work/tool"]["do_not_edit"]), ("Own.", False))
         self.assertNotIn("old/x", repos)
+
+    def index_lines(self):
+        return (self.out / "INDEX.md").read_text().splitlines()
+
+    def test_index_has_no_component_lines(self):
+        make_repo(self.root / "shop", "https://github.com/acme/shop", {
+            "README.md": "# Shop\n\nShop sells widgets.\n", "web/package.json": json.dumps({"dependencies": {"react": "18"}})})
+        self.build()
+        self.assertIn("- shop: Shop sells widgets.", self.index_lines())
+        self.assertFalse([l for l in self.index_lines() if l.startswith("  ")])
+        self.assertIn("web | component | frontend javascript", self.map_md())
+
+    def test_index_cuts_long_purpose_at_a_word(self):
+        long = "Alpha beta gamma delta " * 12
+        make_repo(self.root / "wordy", "https://github.com/acme/wordy", {"README.md": f"# W\n\n{long}\n"})
+        self.build()
+        line = next(l for l in self.index_lines() if l.startswith("- wordy"))
+        purpose = line.split(": ", 1)[1]
+        self.assertLessEqual(len(purpose), 80)
+        self.assertTrue(purpose.endswith(("alpha", "beta", "gamma", "delta", "Alpha", "Beta", "Gamma", "Delta")), purpose)
+        self.assertIn(long.strip()[:100], self.map_md().replace("  ", " "))
+
+    def test_index_drops_no_purpose_text(self):
+        make_repo(self.root / "bare", "https://github.com/acme/bare", {"main.py": "print(1)\n"})
+        self.build()
+        self.assertIn("- bare", self.index_lines())
+        self.assertNotIn("no purpose found", "\n".join(self.index_lines()))
+        self.assertIn("no purpose found", self.map_md())
+
+    def test_index_prints_a_duplicate_purpose_once_and_keeps_flags(self):
+        readme = {"README.md": "# L\n\nLibrary of lists.\n"}
+        make_repo(self.root / "lib", "https://github.com/acme/lib", readme, date="2026-03-01T00:00:00")
+        make_repo(self.root / "old" / "lib", "https://github.com/acme/lib", readme, date="2025-01-01T00:00:00")
+        make_repo(self.root / "live", "https://github.com/acme/live", {
+            "README.md": "# V\n\nLive copy.\n", ".workspace-map.toml": "do_not_edit = true\n"})
+        make_repo(self.root / "gone", "https://github.com/acme/gone")
+        self.build()
+        subprocess.run(["rm", "-rf", str(self.root / "gone")], check=True)
+        self.build()
+        lines = self.index_lines()
+        self.assertEqual(sum("Library of lists." in l for l in lines), 1)
+        self.assertIn("- lib: Library of lists. [duplicate of old/lib]", lines)
+        self.assertIn("- old/lib [duplicate of lib]", lines)
+        self.assertIn("- live: Live copy. [do not edit]", lines)
+        self.assertIn("- gone [missing; clone from https://github.com/acme/gone]", lines)
+
+    def test_index_keeps_systems_and_rules(self):
+        make_repo(self.root / "a", "https://github.com/acme/a")
+        make_repo(self.root / "b", "https://github.com/acme/b")
+        self.build("--write-root")
+        agents = (self.root / "AGENTS.md").read_text()
+        self.assertIn("- github.com/acme: a, b", agents)
+        self.assertIn("## Working in another repo", agents)
 
     def test_excluded_folder_of_many_repos_keeps_index_small(self):
         for i in range(50):

@@ -1,0 +1,225 @@
+{
+ "edits": [
+  "compact"
+ ],
+ "seed": 550,
+ "looks": [
+  1.0
+ ],
+ "control_fraction": 1.0,
+ "arms_per_case": 2,
+ "cases": [
+  {
+   "id": "c11",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c12",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c13",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c14",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c15",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c16",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c17",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c18",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c19",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c20",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c21",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c22",
+   "stratum": "purpose"
+  },
+  {
+   "id": "c23",
+   "stratum": "component"
+  },
+  {
+   "id": "c24",
+   "stratum": "component"
+  },
+  {
+   "id": "c25",
+   "stratum": "component"
+  },
+  {
+   "id": "c26",
+   "stratum": "component"
+  },
+  {
+   "id": "c27",
+   "stratum": "component"
+  },
+  {
+   "id": "c28",
+   "stratum": "component"
+  },
+  {
+   "id": "c29",
+   "stratum": "component"
+  },
+  {
+   "id": "c30",
+   "stratum": "component"
+  },
+  {
+   "id": "c31",
+   "stratum": "component"
+  },
+  {
+   "id": "c32",
+   "stratum": "component"
+  },
+  {
+   "id": "c33",
+   "stratum": "component"
+  },
+  {
+   "id": "c34",
+   "stratum": "component"
+  },
+  {
+   "id": "c35",
+   "stratum": "system"
+  },
+  {
+   "id": "c36",
+   "stratum": "system"
+  },
+  {
+   "id": "c37",
+   "stratum": "system"
+  },
+  {
+   "id": "c38",
+   "stratum": "system"
+  },
+  {
+   "id": "c39",
+   "stratum": "system"
+  },
+  {
+   "id": "c40",
+   "stratum": "system"
+  },
+  {
+   "id": "c41",
+   "stratum": "system"
+  },
+  {
+   "id": "c42",
+   "stratum": "system"
+  },
+  {
+   "id": "c43",
+   "stratum": "system"
+  },
+  {
+   "id": "c44",
+   "stratum": "system"
+  },
+  {
+   "id": "c45",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c46",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c47",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c48",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c49",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c50",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c51",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c52",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c53",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c54",
+   "stratum": "duplicate"
+  },
+  {
+   "id": "c55",
+   "stratum": "absent"
+  },
+  {
+   "id": "c56",
+   "stratum": "absent"
+  },
+  {
+   "id": "c57",
+   "stratum": "absent"
+  },
+  {
+   "id": "c58",
+   "stratum": "absent"
+  },
+  {
+   "id": "c59",
+   "stratum": "absent"
+  },
+  {
+   "id": "c60",
+   "stratum": "absent"
+  }
+ ],
+ "decision": {
+  "margin": 0.1,
+  "alpha": 0.05,
+  "min_clusters": 50,
+  "quality_floor": 0.8,
+  "ceiling_rate": 0.9,
+  "last_allowed_suite": true,
+  "earlier_suite_effects": [],
+  "sampling": "representative",
+  "holdout_frozen": true,
+  "grader_validated": true
+ }
+}

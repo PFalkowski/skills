@@ -378,23 +378,30 @@ def join(a, b):
     return os.path.normpath(os.path.join(a, b))
 
 
+def short(text, limit=80):
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+
+
 def index_text(repos, systems, out):
     lines = [f"# Workspace index ({len(repos)} repos, {len(systems)} systems)", "",
-             f"Full map, one line per repo, doc and component: {out / 'MAP.md'} (grep it).", "", "## Systems"]
+             f"Full map, one line per repo, doc and component, with components, commit dates and full purposes: {out / 'MAP.md'} (grep it).", "", "## Systems"]
     lines += [f"- {name}: {', '.join(members[:8])}" + (f" (+{len(members) - 8} more)" if len(members) > 8 else "")
               for name, members in systems.items() if len(members) > 1]
     single = [f"{m[0]} ({name})" for name, m in systems.items() if len(m) == 1]
     if single:
         lines.append(f"- single-repo systems: {', '.join(single)}")
     lines += ["", "## Repos"]
+    seen = set()
     for r in repos:
+        twins = r.get("duplicates", [])
         flags = [f for f, on in (("missing; clone from " + str(r["remote"]), r["missing"]),
                                  ("do not edit", r["do_not_edit"]),
-                                 ("duplicate of " + ", ".join(r.get("duplicates", [])), r.get("duplicates"))) if on]
-        lines.append(f"- {r['path']}: {r['purpose'] or 'no purpose found'}" + "".join(f" [{f}]" for f in flags))
-        main = [c for c in r["components"] if c["role"] not in ("unknown", "tests", "docs")][:5]
-        if main:
-            lines.append("  - " + "; ".join(f"{c['path']}: {c['role']} {c['language']}" for c in main))
+                                 ("duplicate of " + ", ".join(twins), twins)) if on]
+        purpose = "" if seen.intersection(twins) else short(r["purpose"])
+        seen.add(r["path"])
+        lines.append(f"- {r['path']}" + (f": {purpose}" if purpose else "") + "".join(f" [{f}]" for f in flags))
     return "\n".join(lines) + "\n"
 
 
