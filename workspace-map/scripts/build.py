@@ -399,7 +399,7 @@ def index_text(repos, systems, out):
 
 
 def write_root(root, out):
-    pointer = f"The map of every repo under this folder is {out / 'MAP.md'}. Grep it; never load the whole map or the index into context."
+    pointer = f"The map of every repo under this folder is {out / 'MAP.md'}. Grep it rather than loading it whole."
     targets = {"AGENTS.md": f"{HEADER}\n\n{pointer}\n\n{RULES}\n",
                "CLAUDE.md": f"{HEADER}\n\n@AGENTS.md\n"}
     for name in targets:
