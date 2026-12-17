@@ -398,8 +398,9 @@ def index_text(repos, systems, out):
     return "\n".join(lines) + "\n"
 
 
-def write_root(root, index, out):
-    targets = {"AGENTS.md": f"{HEADER}\n\n{index}\nFull map: {out / 'MAP.md'}\n\n{RULES}\n",
+def write_root(root, out):
+    pointer = f"The map of every repo under this folder is {out / 'MAP.md'}. Grep it; never load the whole map or the index into context."
+    targets = {"AGENTS.md": f"{HEADER}\n\n{pointer}\n\n{RULES}\n",
                "CLAUDE.md": f"{HEADER}\n\n@AGENTS.md\n"}
     for name in targets:
         if subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", name], capture_output=True).returncode == 0:
@@ -454,7 +455,7 @@ def main():
     (out / "map.json").write_text(json.dumps(data, indent=1) + "\n")
     print(f"{len(repos)} repos, {len(systems)} systems -> {out}")
     if a.write_root:
-        error = write_root(root, index, out)
+        error = write_root(root, out)
         if error:
             print(f"error: {error}", file=sys.stderr)
             return 2
