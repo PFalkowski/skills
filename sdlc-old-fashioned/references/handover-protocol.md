@@ -66,7 +66,7 @@ The conductor uses the `handoff` skill to produce a minimal, lossless brief. Poi
 Run the **<phase>** phase. Delegate to `/<owning-skill>`.
 GATE you must meet before exiting: <copy the gate text from the lifecycle table>.
 <For code phases 8, 9 and 10 only — copy this line verbatim:>
-Standing quality standard, part of the gate: `/less-is-more` and `/no-comment`. Smallest
+Standing quality standard, part of the gate: the quality rules in templates/CLAUDE.md. Smallest
 architecturally honest change, no parallel additive path, no abstraction with one caller,
 no comment a name or an extracted function could have replaced.
 <When an optional step's trigger plausibly fires for this phase, name it here:>

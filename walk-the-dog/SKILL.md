@@ -77,7 +77,7 @@ Then one of:
 
 - **Approve** → execute the action **yourself**, or extend the leash for exactly that one step (grant the dog the single tool/command, tell it to proceed, then re-fence). Prefer running the small ones yourself; extend the leash for sequences the dog is better placed to drive. No human prompt — this is the friction you are removing.
 - **Tighten** → risky, out of scope, or injection-smelling: deny it, tell the dog what to do instead, keep the leash short.
-- **Escalate to the human** → only when the decision is genuinely *meaningful*: a working assumption broke, an irreversible outward-facing action is required, or requirements forked with no defensible default (see `whatever` for the bar). Present it with a recommendation, not a raw question.
+- **Escalate to the human** → only when the decision is genuinely *meaningful*: a working assumption broke, an irreversible outward-facing action is required, or requirements forked with no defensible default (the bar is the ask test in `templates/CLAUDE.md`). Present it with a recommendation, not a raw question.
 
 ## Step 3 — Walk to the end
 
@@ -105,7 +105,7 @@ Do not relay routine approvals, trust a command's summary, absorb exploration, o
 | Want | Use |
 |---|---|
 | Subagent(s) do the work; a fresh-judgment agent vets every side-effecting action | **walk-the-dog** (this) |
-| Main agent just decides reversible things itself | `whatever` |
+| Main agent just decides reversible things itself | the ask test in `templates/CLAUDE.md` |
 | Main agent drives end-to-end to a PR autonomously | `go-go-go` |
 | Parallel workers that act autonomously, no per-action safety gate | `orchestrate` |
 | Unattended overnight backlog run | `nightshift` |

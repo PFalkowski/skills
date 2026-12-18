@@ -59,7 +59,7 @@ Do:
 1. Phase 1: write a vertical-slice plan. Each slice names the atoms it covers, the public
    interface it changes, its failure modes and its test command. No code in this phase.
 2. Phase 3, per slice: read the failing tests first. Make the smallest architecturally honest
-   change that turns them green. Follow less-is-more and no-comment. Run the full suite. Refactor
+   change that turns them green. Follow the quality rules in templates/CLAUDE.md. Run the full suite. Refactor
    with tests green in a separate commit. Update docs the slice invalidates. Commit per slice.
 3. Never edit an acceptance test. If a test is wrong or blocks on a missing decision, return
    NEEDS-DECISION with the command, the output and the smallest evidence. The Testwright and
@@ -90,7 +90,7 @@ You do not accept an unverified finding.
 Mandate: <goal; done; non-goals; budget; merge policy>
 Run: <state path>; worktree <path>; branch <name>; leg <contract|red|slice-review|final-review|re-review>.
 Read: findings.md for earlier rounds, contract.md, tests.md, plan.md, the diff at <base>...<head>, the changed files at full context,
-the repo's docs and ADRs, and the quality standard (less-is-more, no-comment).
+the repo's docs and ADRs, and the quality standard (the quality rules in templates/CLAUDE.md).
 
 Do:
 1. Contract and plan review (Phase 1): check the atom split with atomic-decomposition's probes

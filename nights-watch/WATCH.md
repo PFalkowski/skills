@@ -328,7 +328,7 @@ await parallel(Array.from({ length: poolSize }, (_, i) => i + 1).map(w => async 
        automated process — write them as any contributor would, describing only the change.
        Commit, push, and open a PR that references the ticket. If the ticket leaves a
        choice open, DECIDE IT YOURSELF unless being wrong is irreversible or grave —
-       run the "whatever" skill, take the sensible default, and state the choice and why
+       apply the ask test in templates/CLAUDE.md, take the sensible default, and state the choice and why
        in the PR body so a reader can overrule it in one revert. A config value, a wording,
        a name, a scope call on a sweep: decide. Data loss, money, anything published or sent
        outside, a schema or public API, or a fork the ticket itself flags as contested:

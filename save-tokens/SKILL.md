@@ -76,4 +76,4 @@ A workflow cannot stop to ask the human: its questions arrive only in its return
 
 ## Relationship to sibling skills
 
-[`handoff`](../handoff/SKILL.md) writes the fresh-context note (supersedes archived `handoff-check`); [`reflect`](../reflect/SKILL.md) budgets obstacles; [`whatever`](../whatever/SKILL.md) makes compaction suggestions defaults with cheap veto. [`nights-watch`](../nights-watch/TRIAGE.md) and [`manager`](../manager/SKILL.md) use this tier rubric; [`go-go-go`](../go-go-go/SKILL.md) keeps its shipping table. [`statusline`](../statusline/SKILL.md) shows usage.
+[`handoff`](../handoff/SKILL.md) writes the fresh-context note (supersedes archived `handoff-check`); [`reflect`](../reflect/SKILL.md) budgets obstacles; the ask test in [templates/CLAUDE.md](../templates/CLAUDE.md) makes compaction suggestions defaults with cheap veto. [`nights-watch`](../nights-watch/TRIAGE.md) and [`manager`](../manager/SKILL.md) use this tier rubric; [`go-go-go`](../go-go-go/SKILL.md) keeps its shipping table. [`statusline`](../statusline/SKILL.md) shows usage.

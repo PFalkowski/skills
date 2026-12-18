@@ -87,7 +87,7 @@ Never use `off` when no whole-PR review will follow: the run would report a diff
 | Deferred controls need a hook | When a control goes to the owner (approval check, variable group), the plan must create the hook the owner will attach it to (an `environment`, a named variable). |
 | Pipeline macros and cleaning are test-backed | Every `$(name)` in pipeline YAML is checked by a test against a declared variable, and every "folder is cleaned between runs" assumption is proven for the agent pool that runs it. |
 | invert in design | Plan and plan review read invert/SKILL.md; every failure mode names what blocks it. |
-| The quality standard is a gate | GREEN writes to `less-is-more` and `no-comment`; a verified breach blocks `mergeReady` whatever its severity. |
+| The quality standard is a gate | GREEN writes to the quality rules in `templates/CLAUDE.md`; a verified breach blocks `mergeReady` whatever its severity. |
 | Findings are verified | Every review finding is refute-tested before it counts, by one refuter; a blocking one the refuter leaves unverifiable blocks `mergeReady`. A dead or unverifiable refuter is no verdict. |
 | A gate that did not run did not pass | A dead reviewer, lens or claim extractor blocks `mergeReady` and is named in `mergeBlockedBy`. |
 | Docs ship with the code | The Document phase updates docs and re-runs the baseline. |
