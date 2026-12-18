@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -148,6 +149,25 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertIn(str(self.out / "MAP.md"), agents)
         self.assertIn("@AGENTS.md", (self.root / "CLAUDE.md").read_text())
         self.build("--write-root")
+
+    def test_root_agents_md_is_a_pointer_whatever_the_repo_count(self):
+        sizes = {}
+        for count in (3, 60):
+            for old in self.root.iterdir():
+                if old.is_dir():
+                    shutil.rmtree(old)
+            for i in range(count):
+                make_repo(self.root / f"project-{i:03d}", f"https://github.com/acme/project-{i:03d}")
+            self.build("--write-root")
+            agents = (self.root / "AGENTS.md").read_text()
+            self.assertNotIn("project-", agents)
+            self.assertNotIn("## Repos", agents)
+            self.assertIn(str(self.out / "MAP.md"), agents)
+            self.assertIn("Grep it", agents)
+            self.assertIn("## Working in another repo", agents)
+            sizes[count] = len(agents.encode())
+        self.assertEqual(sizes[3], sizes[60])
+        self.assertLess(sizes[60], 1200)
 
     def test_write_root_refuses_file_without_header(self):
         (self.root / "CLAUDE.md").write_text("my own notes\n")
