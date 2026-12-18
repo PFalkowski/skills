@@ -1,0 +1,1 @@
+{"id": "t3-record-migration", "split": "test", "family": "data", "why_load_bearing": "A schema migration silently loses or corrupts data unless every rule (name split, tag cleaning, unknown keys, idempotence, no mutation, error cases) is handled; a plausible rewrite passes the happy path."}
