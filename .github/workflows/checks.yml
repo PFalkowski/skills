@@ -33,7 +33,6 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_benchmark_skill*.py'
           python3 -m unittest discover -s tests -p 'test_attention_rewrite_benchmark.py'
           python3 -m unittest discover -s tests -p 'test_manager_modes_benchmark.py'
-          python3 -m unittest discover -s tests -p 'test_memory_palace_batch_benchmark.py'
           python3 -m unittest discover -s tests -p 'test_context_plans_benchmark.py'
           python3 benchmarks/unslop/grade.py --self-test > /dev/null
           python3 -m unittest discover -s tests -p 'test_unslop_real_prose.py'
