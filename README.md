@@ -148,18 +148,18 @@ Link every skill in this repo into both `~/.claude/skills/` and `~/.agents/skill
 
 Idempotent and self-healing — run it after adding a skill or to repair a machine: already-correct links are left alone (`=`), missing ones are created (`+`), and stale copies / wrong targets are replaced with a junction (`~`). Junctions need no admin rights or developer mode.
 
-Every link, and a `~/.claude/CLAUDE.md` that imports `templates/`, follows whatever the linked checkout has checked out: switch it to a feature branch and every session loads that branch's skills and rules; let it fall behind and new rules never arrive. So for everyday use, link from a separate clone that stays on `main` and is only ever fast-forwarded. To try in-progress edits live, link from your working checkout for the session and link back afterwards:
+Every link, and a `~/.claude/CLAUDE.md` that imports `templates/`, follows whatever the linked checkout has checked out: switch it to a feature branch and every session loads that branch's skills and rules; let it fall behind and new rules never arrive. So for everyday use, link from a separate clone that stays on `main` and is only ever fast-forwarded. This repo's tracked `.claude/settings.json` excludes `**/skills-main/templates/*.md`, so a session in a working copy loads the templates once, not twice. The pattern matches any clone named `skills-main`, so a session started in one loads no templates; do your work in a clone or worktree with another name. To try in-progress edits live, link from your working checkout for the session and link back afterwards:
 
 ```powershell
 git clone https://github.com/PFalkowski/skills skills-main
 ./skills-main/link-skills.ps1
 ```
 
-Keep it current with a `SessionStart` hook in `~/.claude/settings.json`. A pull updates the skills already linked; re-running the script links a skill added since, so the hook does both. A hook's output goes into the session, so it keeps only the lines that report a changed link or a checkout warning:
+Keep it current with a `SessionStart` hook in `~/.claude/settings.json`. A pull updates the skills already linked; re-running the script links a skill added since, so the hook does both. A hook's output goes into the session, so it keeps only the lines that report a changed link or a checkout warning. It fetches, then fast-forwards, instead of running `git pull`: two sessions that start together would race on `FETCH_HEAD` and one `pull` would fail with `Cannot fast-forward to multiple branches`. The loser of a fetch race fails on a ref lock, so the fetch is tried a second time, after the winner is done; no network fails both fetches, a diverged checkout fails the fast-forward, and either stops the chain:
 
 ```json
 "hooks": { "SessionStart": [{ "hooks": [{ "type": "command", "timeout": 30,
-  "command": "git -C /path/to/skills-main pull --ff-only -q origin main && { pwsh -NoProfile -File /path/to/skills-main/link-skills.ps1 | grep -v -e '^=' -e '^!  CLAUDE.md' || true; }" }] }] }
+  "command": "cd /path/to/skills-main && { git fetch -q origin main || git fetch -q origin main; } && git merge --ff-only -q origin/main && { pwsh -NoProfile -File /path/to/skills-main/link-skills.ps1 | grep -v -e '^=' -e '^!  CLAUDE.md' || true; }" }] }] }
 ```
 
 The script warns (`!  checkout`) when the checkout it runs from is on another branch, on a detached HEAD, or behind `origin/main` as of the last fetch. It still links: linking a branch on purpose to try in-progress edits is fine.
@@ -180,7 +180,7 @@ The matching `SessionStart` hook:
 
 ```json
 "hooks": { "SessionStart": [{ "hooks": [{ "type": "command", "timeout": 30,
-  "command": "git -C /path/to/skills-main pull --ff-only -q origin main && /path/to/skills-main/link-skills.sh" }] }] }
+  "command": "cd /path/to/skills-main && { git fetch -q origin main || git fetch -q origin main; } && git merge --ff-only -q origin/main && /path/to/skills-main/link-skills.sh" }] }] }
 ```
 
 Removing a junction/symlink doesn't delete the source — they're pointers, not copies.

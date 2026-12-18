@@ -2,7 +2,7 @@
 
 `benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
 
-The platform is generic. Each skill gets an adapter folder; the first is [memory-palace/](memory-palace/README.md).
+The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md), and [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines.
 
 ## Files
 
@@ -18,7 +18,11 @@ Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library on
 
 ## The adapter interface
 
-An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`. Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
+An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`.
+
+Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev`, and the run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid.
+
+Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
 
 ## The sandbox
 
