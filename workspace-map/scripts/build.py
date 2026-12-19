@@ -80,14 +80,13 @@ def parse_remote(url):
     if not url:
         return None, None, None
     u = re.sub(r"\.git$", "", url.strip().rstrip("/"))
-    u = re.sub(r"^[a-z+]+://[^/]*", lambda m: m.group(0).lower(), u, flags=re.I)
-    m = re.match(r"(?:https?://[^/]*dev\.azure\.com/|git@ssh\.dev\.azure\.com:v3/)([^/]+)/([^/]+)/(?:_git/)?([^/]+)$", u) \
-        or re.match(r"https?://([^./]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)$", u)
+    m = re.match(r"(?:https?://[^/]*dev\.azure\.com/|git@ssh\.dev\.azure\.com:v3/)([^/]+)/([^/]+)/(?:_git/)?([^/]+)$", u, re.I) \
+        or re.match(r"https?://([^./]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)$", u, re.I)
     if m:
         org, proj, name = m.groups()
         system = f"dev.azure.com/{org}/{proj}"
         return "azure-devops", system, f"{system}/{name}".lower()
-    m = re.match(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[:/](.+)$", u)
+    m = re.match(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[:/](.+)$", u, re.I)
     if not m:
         return "other", None, u.lower()
     host, path = m.group(1).lower(), m.group(2).lstrip("/")
@@ -437,7 +436,7 @@ def main():
         previous = {}
     present = {r["canonical"] for r in repos if r["canonical"]}
     for old in previous.get("repos", []) if previous.get("root") == str(root) else []:
-        if old["path"] not in seen and not is_repo(root / old["path"]) and old["canonical"] not in present:
+        if old["path"] not in seen and not is_repo(root / old["path"]) and parse_remote(old["remote"])[2] not in present:
             repos.append(dict(old, missing=True, links=[]))
     repos.sort(key=lambda r: r["path"])
     by_canon = {}

@@ -132,6 +132,26 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertEqual(repos["old/lib"]["host"], "github")
         self.assertEqual(repos["old/lib"]["system"], "github.com/acme")
 
+    def test_azure_devops_remote_case_keeps_organization_and_matches_scp_host(self):
+        make_repo(self.root / "web", "https://Contoso.visualstudio.com/Shop/_git/web")
+        make_repo(self.root / "api", "https://dev.azure.com/Contoso/Shop/_git/api")
+        make_repo(self.root / "a" / "lib", "git@ssh.dev.azure.com:v3/Contoso/Shop/lib")
+        make_repo(self.root / "b" / "lib", "git@SSH.dev.azure.com:v3/Contoso/Shop/lib")
+        repos, data = self.build_and_load()
+        self.assertEqual(data["systems"], {"dev.azure.com/Contoso/Shop": ["a/lib", "api", "b/lib", "web"]})
+        self.assertEqual(repos["b/lib"]["host"], "azure-devops")
+        self.assertEqual(data["duplicates"], [["a/lib", "b/lib"]])
+
+    def test_moved_clone_is_not_missing_when_stored_key_predates_a_parse_change(self):
+        lib = make_repo(self.root / "lib", "HTTPS://github.com/acme/lib")
+        self.build()
+        stored = json.loads((self.out / "map.json").read_text())
+        stored["repos"][0]["canonical"] = "stale-key-from-an-older-build"
+        (self.out / "map.json").write_text(json.dumps(stored))
+        lib.rename(self.root / "moved")
+        repos, _ = self.build_and_load()
+        self.assertEqual(set(repos), {"moved"})
+
     def test_repo_deleted_between_runs_is_missing(self):
         make_repo(self.root / "keep", "https://github.com/acme/keep")
         gone = make_repo(self.root / "gone", "https://github.com/acme/gone.git")
