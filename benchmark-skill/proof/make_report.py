@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write REPORT.md from results.json and real_results.json, so no number is copied by hand."""
+"""Write REPORT.md from the result files beside it, so no number is copied by hand."""
 import json
 from pathlib import Path
 
@@ -7,6 +7,8 @@ HERE = Path(__file__).resolve().parent
 R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
 C = json.loads((HERE / "real_results.json").read_text(encoding="utf-8"))
 G = json.loads((HERE / "gate_results.json").read_text(encoding="utf-8"))
+N = json.loads((HERE / "null_results.json").read_text(encoding="utf-8"))
+PAST = json.loads((HERE / "null_past.json").read_text(encoding="utf-8"))
 MIX_CASES = {"slice": 72, "filing": 78, "tier": 44}
 MIX = {"slice": "slice review (2 strata, 72 cases)", "filing": "filing bar (3 strata, 78 cases)", "tier": "light tier (2 strata, 44 cases)"}
 pct = lambda x, n: f"{100 * x / n:.2f}%"
@@ -139,11 +141,83 @@ power_sims_text = str(power_sims[0]) if len(power_sims) == 1 else " to ".join(ma
 ratios = [x["cases_same_sessions"] / MIX_CASES[x["mix"]] for x in R["power"]]
 ratio_text = f"{min(ratios):.1f}" if f"{min(ratios):.1f}" == f"{max(ratios):.1f}" else f"{min(ratios):.1f} to {max(ratios):.1f}"
 cur = R["current_method_null"]["tier"].get("NO_MEANINGFUL_CHANGE", 0)
+
+
+def exact_null_table():
+    out = [f"| {100 * float(level):.2f}% | {100 * v['t interval alone']['rate']:.2f}% | {100 * v['t interval alone, at most half the cases differ']['rate']:.2f}% | {100 * v['with the exact test']['rate']:.2f}% |"
+           for level, v in N["exact"].items()]
+    return rows(out, ("| Level | t interval alone, worst | t interval alone, worst with at most half the cases differing | With the exact test, worst |", "|---|---|---|---|"))
+
+
+def need_table():
+    cell = {(r["effect"], r["a"], r["sd"]): r for r in N["power"]}
+    show = lambda n: "over 3000" if n is None else str(n)
+    out = []
+    for a in (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
+        parts = [f"{show(cell[e, a, 1]['new'])} / {show(cell[e, a, 1]['old'])}" for e in ("small", "medium", "large")]
+        out.append(f"| {100 * a:.0f}% | " + " | ".join(parts) + f" | {show(cell['none', a, 1]['new'])} |")
+    return rows(out, ("| Baseline (A) | Small gain, new / old | Medium gain, new / old | Large gain, new / old | Same behaviour |", "|---|---|---|---|---|"))
+
+
+def check_table():
+    out = [f"| {100 * r['a']:.0f}% | {r['rule']} | {r['cases']} | {r['power']:.3f} | {r['mean_sessions']:.0f} of {r['max_sessions']} |" for r in N["power_check"]]
+    return rows(out, ("| Baseline (A) | Rule | Cases | Power with three looks | Mean sessions, three per case |", "|---|---|---|---|---|"))
+
+
+def past_table():
+    out = [f"| {r['run']} | {r['published']} | {r['effect']:+.3f} | [{r['interval'][0]:.3f}, {r['interval'][1]:.3f}] | {r['new_rule']}{' (changes)' if r['changes'] else ''} |" for r in PAST]
+    return rows(out, ("| Scored run | Published verdict | Effect | Interval | Under the new rule |", "|---|---|---|---|---|"))
+
+
+crit, cal, ex = N["criteria"], N["calibration"], lambda x: f"{100 * x:.2f}%"
+worlds, banded = cal["worlds"], cal["worlds"] - cal.get("no level in the band", 0)
+ladder = max((r["counts"]["new full"].get("IMPROVEMENT", 0) / r["reps"], r["a"][0]) for r in N["rows"] if r["group"] == "ladder")
+passed = lambda c: "passed" if crit[c]["passed"] else "**FAILED**"
+reg = crit["C3"]["worst_regression_row"]["new"]
+null_section = f"""## (e) IMPROVEMENT rejects "B does nothing"
+
+Since 2026-12-19 IMPROVEMENT means that the interval of B minus A lies above 0; before, it had to lie above the margin, which tested "more than 10 points better".
+The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` ({N['seconds'] // 60} minutes on 32 cores; raw counts in `null_results.json`).
+Every simulated verdict comes from the shipped `efficient.py`, with the floor, ceiling, quality and sensitivity gates switched off, because the test has to hold without them.
+Sections (a) to (d) are the record of the design under the rule of their time; rebuild their numbers with the scripts of commit 25d3e78.
+
+**Pass criteria.**
+- C1 {passed('C1')}: when B does nothing, false IMPROVEMENT is at most its level, by exact enumeration and in all {crit['C1']['rows']} simulated rows (baselines 5% to 95%, 20 to 160 cases, one to four strata, unequal weights, cases that flip, one and three looks, 20000 experiments each). The worst simulated row is {ex(crit['C1']['worst_simulated'][0])} ({crit['C1']['worst_simulated'][1]}, {sum(crit['C1']['worst_simulated'][2])} cases, {crit['C1']['worst_simulated'][4]} look(s)).
+- C2 {passed('C2')}: when B helps one stratum and harms another by as much, the worst rate is {ex(crit['C2']['worst_average_zero'][0])}; a per-edit claim exceeds its own level by {100 * crit['C2']['worst_edit_excess'][0]:.2f} points at worst. Both tests are approximate and had half a point of slack declared.
+- C3 {passed('C3')}: false REGRESSION when B does nothing is {ex(crit['C3']['worst'][0])} at worst. At a true loss of exactly the margin the old and the new rule call it at the same rate, {ex(crit['C3']['regression_rows_total']['new'])} against {ex(crit['C3']['regression_rows_total']['old'])} over {sum(r['group'] == 'regression' for r in N['rows'])} rows. The worst of those rows is {ex(reg[0])} under both rules, over 2.5%: the t interval is a little loose on the loss side with one look, as it was before. That error blocks a change, so it was left alone.
+- C4 {passed('C4')}: the new rule needs fewer cases in all {crit['C4']['cells']} cells.
+- C5 {passed('C5')}: after calibration, choice of the level and sizing, the scored run's false IMPROVEMENT is {ex(crit['C5']['rate'])}.
+
+**Why the exact test.** One stratum, 6 to 400 cases, any share of cases that only one arm passes, by enumeration. The t interval alone is too loose, so the full claim's lower end counts as above 0 only when the exact paired test agrees at the same level.
+
+{exact_null_table()}
+**Cases for 80% power**, one look, margin 0.10, by enumeration. Case difficulty varies (logit-normal, standard deviation 1); the gains are 14, 23 and 34 points at a baseline of 50% and smaller toward the ends. The last column is the cases for an 80% chance of NO_MEANINGFUL_CHANGE or IMPROVEMENT when B does nothing, which is what a same-behaviour claim costs.
+
+{need_table()}
+**The target band** is every baseline that needs at most 1.5 times the fewest cases, for all three gains and three spreads of difficulty (standard deviation 0.5, 1 and 3): {100 * N['band'][0]:.0f}% to {100 * N['band'][1]:.0f}%.
+
+The medium gain at those sizes, through `efficient.py` with three looks:
+
+{check_table()}
+Three looks cost a little power, so `plan`, which simulates them, asks for a few more cases than the one-look table.
+
+**Calibration.** {worlds} simulated worlds, three models by three levels, 30 cases of A per level tried, B doing nothing.
+- It used {cal['calibration sessions'] / worlds:.0f} sessions on average and found a level in the band in {ex(banded / worlds)} of worlds. The true baseline was then in the band in {ex(cal['true baseline in the band'] / banded)} and between 10% and 75% in {ex(cal['true baseline in 0.10 to 0.75'] / banded)}; the medium gain needs {cal['cases at the true baseline over the fewest'] / banded:.2f} times the fewest cases there on average.
+- Choosing a level and rerunning A on fresh cases: false IMPROVEMENT {ex(crit['C5']['rate'])}. Keeping the cases A failed and reusing that score: {ex(cal['trap: only the cases A failed, that score reused'] / cal['worlds with 8 failed cases'])}. Keeping those cases and rerunning A: {ex(cal['only the cases A failed, A rerun'] / cal['worlds with 8 failed cases'])}. Reusing A's score on a whole level: {ex(cal['trap: whole level, calibration A reused'] / worlds)} (30 cases, one look).
+- Up to three suites with the ceiling rule on, reported without a criterion: false IMPROVEMENT over the whole ladder is {ex(ladder[0])} at worst (baseline {100 * ladder[1]:.0f}%).
+
+**The gates.** The sensitivity, ceiling and floor rules can only block an IMPROVEMENT, so the new null needs no change to them, with one exception: a new skill is compared with no skill, so A cannot also beat the control, and the sensitivity gate is skipped. The floor rule stays because REGRESSION keeps its margin and cannot show when A is at or below it. The ceiling rule stays as the route to a harder level; its old reason, that IMPROVEMENT is out of reach above one minus the margin, no longer holds and was removed.
+
+**Past scored runs, for information only.** No published verdict changes; each run keeps the rule it was frozen under. `null_past.py` reads the stored results.
+
+{past_table()}
+**What is lost.** A real gain smaller than the margin now passes. The report names it ("small gain") when the whole interval lies inside the margin, and prints the effect and interval in every case.
+"""
 text = f"""# Proof report: efficient design
 
 Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -207,8 +281,10 @@ quarter-sized subsample passed the sensitivity gate in about 40% of draws on thi
 into IMPROVEMENT.
 
 {gate_section}
+{null_section}
 ## Not validated
 
+- Section (e) simulates a calibration in which Haiku, Sonnet and the production model differ only in their pass rates. No session shows yet that a gain measured on a cheap model carries over to the production model, nor that an agent follows the new text.
 - No new model session was run. The re-analysis reuses the original outputs, so it shows the verdicts survive one trial per case and arm, not that new sessions behave alike.
 - The simulated cases come from three runs of one author's benchmarks, near-deterministic per case. Cases with more run-to-run noise are covered only by the plan command's Beta generator, which is not checked against real data.
 - Effects of separate edits are assumed to add. Edits that interact, or a fractional design whose aliased interaction is not zero, bias the edit effects and the full-B contrast; the full-B claim no longer depends on additivity (it is decided from arms A and B alone), but the per-edit claims do, and interactions were not simulated.

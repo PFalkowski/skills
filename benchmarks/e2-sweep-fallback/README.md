@@ -231,7 +231,7 @@ A fresh delta re-review at 18f3bae found 0 blockers, 1 major and 2 minor; the ma
 
 Freeze commit (full hash; its message starts `benchmark e2-sweep-fallback: re-freeze after the delta review`): e6fbeb391542420f919ecde2ca89eb425b35ea79
 
-This section is the record of the scored run, which has already run (see "Scored result"). A rerun is the owner's decision; if one is authorised, the first block appends to `scored-final.log` and keeps the record.
+This section is the record of the scored run, which has already run (see "Scored result"). A rerun is the owner's decision; if one is authorised, the first block appends to `scored-final.log` and keeps the record. It starts from a checkout of the freeze commit: `efficient.py` on main changed its rule on 2026-12-19, so `freeze.py check` refuses a later checkout.
 
 Every block below runs as written in a fresh shell: it sets `S` and `FREEZE` and changes into the suite folder of the checkout it is started from (any folder inside the checkout). Run them in this order.
 
