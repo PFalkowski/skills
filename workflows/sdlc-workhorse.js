@@ -374,6 +374,11 @@ const REFUTE_SCHEMA = {
         'authoritative deep link. Your confidence is not evidence. status "unverifiable" still requires evidence: ' +
         'name why it could not be run and the exact command that would settle it.',
     },
+    wordingIssue: { type: 'string', description: 'When status is refuted for overstating: the words that overstate.' },
+    narrowedClaim: {
+      type: 'string',
+      description: 'When status is refuted for overstating: the strongest version of the claim that does hold, empty when none does.',
+    },
   },
 }
 
@@ -627,6 +632,12 @@ const RETRO_SCHEMA = {
 // intention. Discovering a premise is wrong is a success of the process.
 // ---------------------------------------------------------------------------
 const REFUTER_FOCUS = 'correctness — is the claim simply, factually wrong?'
+const AS_WORDED_RULE =
+  `Judge the claim exactly as worded, every quantifier and condition included ("all", "only", "never", "exactly", "still"). ` +
+  `The "Why it is load-bearing" line says what the claim is for; it never widens what the claim says. A claim that holds ` +
+  `only once narrowed is refuted: put the words that overstate in wordingIssue and the strongest version that does hold ` +
+  `in narrowedClaim (empty when none does). Refute for wording only on a counterexample you name or a missing support for ` +
+  `the broad part.`
 
 // A claim's truth does not depend on which artifact quoted it, so proving it twice in one run buys
 // nothing. This matters most exactly where it hurt: a second plan round re-extracts most of the
@@ -648,7 +659,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
       `${EVEN_HANDED_OPENING}\n\n` +
       `Claim: ${claim}\nWhy it is load-bearing: ${whyLoadBearing}\n` +
       `${context ? `Context:\n${context}\n` : ''}\n` +
-      `Your focus: ${REFUTER_FOCUS}\n\n` +
+      `Your focus: ${REFUTER_FOCUS}\n\n${AS_WORDED_RULE}\n\n` +
       // The evidence METHOD belongs to the fact-check skill — invoke it rather than
       // restating it here, or this workflow silently keeps a stale copy of the
       // method the day fact-check improves. The verdict is the refuter's own; the
@@ -671,6 +682,7 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
     // An unverifiable claim is open: a premise treats that as false, a review finding as open.
     unverified: vote.status === 'unverifiable',
     why: vote.evidence,
+    narrowedClaim: vote.status === 'refuted' ? String(vote.narrowedClaim || '').trim() : '',
     votes: [vote],
   }
   if (memo) provenMemo.set(memoKey, verdict)
@@ -750,7 +762,8 @@ async function adjudicateClaims(artifactName, artifactText, phaseName, artifactP
 
 const verdictWord = v => v.proven ? 'confirmed' : v.unverified ? 'unsettled' : 'refuted'
 const statusOf = c => c.status || (c.unverified ? 'unsettled' : 'refuted')
-const voteLines = c => c.votes ? c.votes.map(v => `vote ${v.status}: ${v.evidence}`) : [`why: ${c.why}`]
+const narrowedLine = v => v.narrowedClaim ? [`wording issue: ${v.wordingIssue || 'not given'}`, `narrowed claim that holds: ${v.narrowedClaim}`] : []
+const voteLines = c => c.votes ? c.votes.flatMap(v => [`vote ${v.status}: ${v.evidence}`, ...narrowedLine(v)]) : [`why: ${c.why}`]
 const claimEvidence = c => [`claim: ${c.claim}`, `status: ${statusOf(c)}`, ...voteLines(c), ...(c.trail || [])].join('\n')
 const claimBlocker = c => ({ what: `plan claim ${statusOf(c)}: ${c.claim}`, claim: c.claim, detail: claimEvidence(c) })
 
@@ -909,7 +922,7 @@ async function premiseGate(artifactName, artifactText, phaseName, unchecked = re
     (unexamined ? `, ${unexamined} unexamined (over maxClaimsPerGate)` : ''))
   if (refutedClaims.length) {
     say(`${refutedClaims.length} claim(s) in the ${artifactName} did not survive refutation and are NOT part of the premise:\n` +
-      refutedClaims.map(c => `  ✗ ${c.claim} — ${c.why}`).join('\n'))
+      refutedClaims.map(c => `  ✗ ${c.claim} — ${c.why}${c.narrowedClaim ? ` (narrowed claim that holds: ${c.narrowedClaim})` : ''}`).join('\n'))
   }
   if (unsettled.length) {
     say(`${unsettled.length} claim(s) in the ${artifactName} no refuter could settle; they are NOT part of the premise:\n` +
@@ -1193,7 +1206,7 @@ for (let round = 1; round <= maxPlanRounds; round++) {
 
   planFeedback =
     (fixes.length ? `${mustFix.length ? 'Must-fix findings' : 'Findings'}:\n${fixes.map(f => `- [${f.category}] ${f.concern}`).join('\n')}\n` : '') +
-    (bad.length ? `\nClaims extracted from your saved plan that could NOT be proven. If the saved plan does not make a claim, keep that part as it is and say so in your chronicle; otherwise fix the plan:\n${bad.map(claimEvidence).join('\n\n')}\n` : '')
+    (bad.length ? `\nClaims extracted from your saved plan that could NOT be proven. If the saved plan does not make a claim, keep that part as it is and say so in your chronicle; otherwise fix the plan. Where a claim lists a "narrowed claim that holds" and the plan rests on the claim, restate it that way so the next round proves it:\n${bad.map(claimEvidence).join('\n\n')}\n` : '')
   if (!planFeedback) planFeedback = `The review returned "${review ? review.verdict : 'nothing'}" without naming a fix. Re-check the design against the spec.\n`
 
   if (review && review.verdict === 'reopens-requirements') {
@@ -1590,13 +1603,15 @@ const buildStages = [
           `${reviews.length} raw finding(s) → ${findings.length} after dedupe`)
     }
     // Verify before reporting: a plausible-but-wrong finding costs a real fix cycle.
-    const verified = await parallel(findings.map(f => () =>
-      proven(f.summary, f.failureScenario, 'Review',
-        `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}\n${rangeNote(prev.range)}` +
-        (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : ''),
-        { memoKey: `${slice.id}::${f.file || ''}::${f.summary}` })
-        .then(v => ({ ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }))
-    ))
+    const verified = await parallel(findings.map(f => async () => {
+      const context = `Slice: ${slice.title}\nCriterion: ${slice.acceptanceCriterion}\nRule: ${f.rule || 'behaviour'}\n${rangeNote(prev.range)}` +
+        (isQualityFinding(f) ? `\n${QUALITY_REFUTE_RULE}` : '')
+      const memoKey = `${slice.id}::${f.file || ''}::${f.summary}`
+      const v = await proven(f.summary, f.failureScenario, 'Review', context, { memoKey })
+      if (!v.narrowedClaim) return { ...f, confirmed: v.proven, unverified: v.unverified, evidence: v.why }
+      const n = await proven(v.narrowedClaim, f.failureScenario, 'Review', context, { memoKey: `${memoKey}::narrowed` })
+      return { ...f, summary: v.narrowedClaim, wordedAs: f.summary, confirmed: n.proven, unverified: n.unverified, evidence: n.why }
+    }))
     const real = verified.filter(f => f && f.confirmed)
     const unadjudicated = findings.filter((f, i) => blocksMerge(f) && (!verified[i] || verified[i].unverified))
     if (unadjudicated.length) {
@@ -1716,7 +1731,7 @@ return finish({
     green: !r.skipped && !!(r.green && r.green.passed),
     skipped: r.skipped || null,
     testPath: r.red ? r.red.testPath : null,
-    verifiedFindings: (r.findings || []).map(f => ({ severity: f.severity, rule: f.rule, summary: f.summary, evidence: f.evidence })),
+    verifiedFindings: (r.findings || []).map(f => ({ severity: f.severity, rule: f.rule, summary: f.summary, wordedAs: f.wordedAs, evidence: f.evidence })),
   })),
   docs,
   retro,
