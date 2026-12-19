@@ -1949,11 +1949,12 @@ console.log('\nthe refuter judges the claim as worded and returns the narrowed c
     'refute:': prompt => prompt.includes('the cache is always write-through') ? verdict : undefined, ...extra }) })
   const r = await gated(overstated)
   const refute = r.calls.find(c => c.opts.label === 'refute:1' && c.opts.phase === 'Plan review')
-  await t('the refuter is told to judge exactly as worded, quantifiers included',
-    () => /exactly as worded/.test(refute.prompt) && /quantifier/.test(refute.prompt))
-  await t('...that the load-bearing line never widens the claim', () => /never widens what the claim says/.test(refute.prompt))
-  await t('...to put an overstatement in wordingIssue and narrowedClaim, and to refute on a named counterexample only',
-    () => /wordingIssue/.test(refute.prompt) && /narrowedClaim/.test(refute.prompt) && /counterexample/.test(refute.prompt))
+  await t('the refuter is told to judge the claim as worded, not only the part its reason needs',
+    () => /Judge the claim as worded, not only the part its load-bearing reason needs/.test(refute.prompt))
+  await t('...and to refute an overstated claim even when its narrower version would be enough',
+    () => /even if a narrower version holds and would be enough/.test(refute.prompt))
+  await t('...to put an overstatement in wordingIssue and narrowedClaim, and to ignore loose phrasing that misleads nobody',
+    () => /wordingIssue/.test(refute.prompt) && /narrowedClaim/.test(refute.prompt) && /ignore loose phrasing/.test(refute.prompt))
   await t('REFUTE_SCHEMA carries both fields as optional, status and evidence stay required',
     () => ['wordingIssue', 'narrowedClaim'].every(k => refute.opts.schema.properties[k].type === 'string') &&
       refute.opts.schema.required.join() === 'status,evidence')

@@ -374,10 +374,10 @@ const REFUTE_SCHEMA = {
         'authoritative deep link. Your confidence is not evidence. status "unverifiable" still requires evidence: ' +
         'name why it could not be run and the exact command that would settle it.',
     },
-    wordingIssue: { type: 'string', description: 'When status is refuted for overstating: the words that overstate.' },
+    wordingIssue: { type: 'string', description: 'When the claim is refuted as overstated, the exact words in it that assert more than the evidence supports.' },
     narrowedClaim: {
       type: 'string',
-      description: 'When status is refuted for overstating: the strongest version of the claim that does hold, empty when none does.',
+      description: 'When the claim is refuted, the strongest version of it that the evidence does support, as one standalone sentence; empty when none does.',
     },
   },
 }
@@ -633,11 +633,11 @@ const RETRO_SCHEMA = {
 // ---------------------------------------------------------------------------
 const REFUTER_FOCUS = 'correctness — is the claim simply, factually wrong?'
 const AS_WORDED_RULE =
-  `Judge the claim exactly as worded, every quantifier and condition included ("all", "only", "never", "exactly", "still"). ` +
-  `The "Why it is load-bearing" line says what the claim is for; it never widens what the claim says. A claim that holds ` +
-  `only once narrowed is refuted: put the words that overstate in wordingIssue and the strongest version that does hold ` +
-  `in narrowedClaim (empty when none does). Refute for wording only on a counterexample you name or a missing support for ` +
-  `the broad part.`
+  `Judge the claim as worded, not only the part its load-bearing reason needs. When your evidence shows the ` +
+  `wording asserts more than is true, answer "refuted" even if a narrower version holds and would be enough; quote ` +
+  `the overstating words in "wordingIssue" and give the strongest version your evidence supports in ` +
+  `"narrowedClaim". Read the claim as an ordinary reader would: if it is true on that reading, answer "confirmed", ` +
+  `and ignore loose phrasing that misleads nobody.`
 
 // A claim's truth does not depend on which artifact quoted it, so proving it twice in one run buys
 // nothing. This matters most exactly where it hurt: a second plan round re-extracts most of the
