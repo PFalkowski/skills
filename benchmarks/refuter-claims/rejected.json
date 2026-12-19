@@ -1,0 +1,1122 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "checked": 31855,
+ "rejected": [
+  {
+   "claim": "Exactly 35 of the 37 `open` calls in the repository pass `encoding=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Exactly 29 of the 37 `open` calls in the repository pass `encoding=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Exactly 8 of the 37 `open` calls in the repository pass `newline=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Exactly 10 of the 37 `open` calls in the repository pass `newline=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Every `open` call under `benchmarks/` passes `encoding=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Exactly 6 of the 27 `open` calls under `benchmarks/` pass `newline=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Exactly 8 of the 27 `open` calls under `benchmarks/` pass `newline=`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_limit.py holds open\\( inside a string"
+  },
+  {
+   "claim": "Among the `os.walk` calls in the repository, only the call on line 117 of `benchmarks/disk-space-script/harness.py` passes `onerror=`.",
+   "reason": "benchmarks/value-bench/harness.py holds os\\.walk\\( inside a string"
+  },
+  {
+   "claim": "No `os.walk` call in the repository passes `onerror=`.",
+   "reason": "benchmarks/value-bench/harness.py holds os\\.walk\\( inside a string"
+  },
+  {
+   "claim": "All `subprocess.run` calls under `benchmarks/value-bench/` pass `capture_output=True`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 4 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `check=True`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 6 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `check=True`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 5 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `cwd=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 3 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `cwd=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "None of the `subprocess.run` calls under `benchmarks/value-bench/` pass `encoding=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 7 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `env=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 9 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `env=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 4 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `input=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 6 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `input=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "The call on line 292 of `benchmarks/value-bench/dream-lessons/adapter.py` is the only `subprocess.run` call under `benchmarks/value-bench/` that passes `shell=True`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "None of the `subprocess.run` calls under `benchmarks/value-bench/` pass `stderr=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "No `subprocess.run` call under `benchmarks/value-bench/` passes `stdin=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "No `subprocess.run` call under `benchmarks/value-bench/` passes `stdout=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Every `subprocess.run` call under `benchmarks/value-bench/` passes `text=True`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 3 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `timeout=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 1 of the 19 `subprocess.run` calls under `benchmarks/value-bench/` pass `timeout=`.",
+   "reason": "benchmarks/value-bench/harness.py holds subprocess\\.run\\( inside a string"
+  },
+  {
+   "claim": "Exactly 6 of the 287 Python files in the repository call `assert_none_started()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/paid_guard.py holds \\bassert_none_started\\( inside a string"
+  },
+  {
+   "claim": "Exactly 8 of the 287 Python files in the repository call `assert_none_started()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/paid_guard.py holds \\bassert_none_started\\( inside a string"
+  },
+  {
+   "claim": "`benchmarks/e2-sweep-fallback/scored.py` is the only Python file in the repository that calls `check_commit()`.",
+   "reason": "benchmarks/e2-sweep-fallback/freeze.py holds \\bcheck_commit\\( inside a string"
+  },
+  {
+   "claim": "Exactly 2 of the 287 Python files in the repository call `check_commit()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/freeze.py holds \\bcheck_commit\\( inside a string"
+  },
+  {
+   "claim": "Exactly 4 of the 287 Python files in the repository call `check_commit()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/freeze.py holds \\bcheck_commit\\( inside a string"
+  },
+  {
+   "claim": "`benchmarks/pilot-440-filing-bar/harness.py` is the only Python file in the repository that calls `invalid_reason()`.",
+   "reason": "benchmarks/unslop/grade.py:195 uses invalid_reason without calling it"
+  },
+  {
+   "claim": "Exactly 2 of the 287 Python files in the repository call `invalid_reason()`.",
+   "reason": "unclear: benchmarks/unslop/grade.py:195 uses invalid_reason without calling it"
+  },
+  {
+   "claim": "Exactly 4 of the 287 Python files in the repository call `invalid_reason()`.",
+   "reason": "unclear: benchmarks/unslop/grade.py:195 uses invalid_reason without calling it"
+  },
+  {
+   "claim": "`benchmarks/e2-sweep-fallback/test_scored.py` is the only Python file in the repository that calls `looks_problems()`.",
+   "reason": "benchmarks/e2-sweep-fallback/test_scored.py:322 uses looks_problems without calling it"
+  },
+  {
+   "claim": "Exactly 2 of the 287 Python files in the repository call `looks_problems()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/test_scored.py:322 uses looks_problems without calling it"
+  },
+  {
+   "claim": "Exactly 4 of the 287 Python files in the repository call `looks_problems()`.",
+   "reason": "unclear: benchmarks/e2-sweep-fallback/test_scored.py:322 uses looks_problems without calling it"
+  },
+  {
+   "claim": "Among the Python files in the repository, only `benchmarks/disk-space-script/harness.py` calls `selected_cases()`.",
+   "reason": "unclear: benchmarks/skill-context/benchmark.py:178 uses selected_cases without calling it"
+  },
+  {
+   "claim": "No Python file in the repository calls `selected_cases()`.",
+   "reason": "unclear: benchmarks/skill-context/benchmark.py:178 uses selected_cases without calling it"
+  },
+  {
+   "claim": "`omv-dev-server/scripts/smoke-test.sh` is the only shell script under `omv-dev-server/` that runs `gh`.",
+   "reason": "unclear: omv-dev-server/scripts/smoke-test.sh holds gh in text only"
+  },
+  {
+   "claim": "None of the shell scripts under `omv-dev-server/` run `gh`.",
+   "reason": "unclear: omv-dev-server/scripts/smoke-test.sh holds gh in text only"
+  },
+  {
+   "claim": "Exactly 6 of the 287 Python files in the repository import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files in the repository that import `fcntl` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "All Python files in the repository that import `fcntl` also import `contextlib`.",
+   "reason": "computed exceptions [('benchmarks/disk-space-script/efficient_run.py', None), ('benchmarks/e2-sweep-fallback/test_limit.py', None), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', None)], the key says {'path': 'benchmarks/disk-space-script/efficient_run.py', 'line': None, 'what': '`benchmarks/disk-space-script/efficient_run.py`'}"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `fcntl`, only `benchmarks/pilot-442-incremental-preflight/efficient_run.py` also imports `os`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 5), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 5), ('benchmarks/value-bench/driver.py', 6)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 6, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files in the repository that import `fcntl` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `fcntl`, only `benchmarks/value-bench/driver.py` also imports `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `fcntl` also imports `shutil`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 6), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 6), ('benchmarks/value-bench/driver.py', 7)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 7, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files in the repository that import `fcntl` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 6 Python files in the repository that import `fcntl` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 6 Python files in the repository that import `fcntl` also import `threading`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `fcntl`, only `benchmarks/value-bench/driver.py` also imports `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `fcntl` also imports `time`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 10), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 10), ('benchmarks/value-bench/driver.py', 10)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 10, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 4 of the 6 Python files in the repository that import `fcntl` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 182 Python files in the repository that import `json` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `json`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `json` also imports `signal`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 9), ('tests/test_attention_rewrite_benchmark.py', 537)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 9, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 3 of the 182 Python files in the repository that import `json` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 141 of the 182 Python files in the repository that import `json` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 24 of the 182 Python files in the repository that import `json` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `os`, only `benchmarks/pilot-442-incremental-preflight/efficient_run.py` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21), ('benchmarks/value-bench/driver.py', 4)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 4, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 59 Python files in the repository that import `os` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 59 Python files in the repository that import `os` also import `fcntl`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `os`, only `benchmarks/attention-rewrite/harness/common.py` also imports `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `os` also imports `signal`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/common.py', 5), ('tests/test_attention_rewrite_benchmark.py', 537)], the key says {'path': 'benchmarks/attention-rewrite/harness/common.py', 'line': 5, 'what': '`benchmarks/attention-rewrite/harness/common.py`'}"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `os`, only `tests/test_attention_rewrite_benchmark.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `os` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/value-bench/harness.py', 287), ('tests/test_attention_rewrite_benchmark.py', 176)], the key says {'path': 'tests/test_attention_rewrite_benchmark.py', 'line': 176, 'what': '`tests/test_attention_rewrite_benchmark.py`'}"
+  },
+  {
+   "claim": "Exactly 48 of the 59 Python files in the repository that import `os` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 19 of the 59 Python files in the repository that import `os` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 187 Python files in the repository that import `pathlib` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `pathlib`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `signal`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/common.py', 5), ('tests/test_attention_rewrite_benchmark.py', 537)], the key says {'path': 'benchmarks/attention-rewrite/harness/common.py', 'line': 5, 'what': '`benchmarks/attention-rewrite/harness/common.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 187 Python files in the repository that import `pathlib` also import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 187 Python files in the repository that import `pathlib` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 140 of the 187 Python files in the repository that import `pathlib` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 26 of the 187 Python files in the repository that import `pathlib` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `re`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `re` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 48 of the 58 Python files in the repository that import `re` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `shutil`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `shutil` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21), ('benchmarks/value-bench/driver.py', 4)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 4, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "None of the Python files in the repository that import `shutil` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 31 of the 37 Python files in the repository that import `shutil` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 287 Python files in the repository import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 287 Python files in the repository import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 163 of the 287 Python files in the repository import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `__future__`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 74 of the 163 Python files in the repository that import `sys` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 11 of the 163 Python files in the repository that import `sys` also import `collections`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 163 Python files in the repository that import `sys` also import `contextlib`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 9 of the 163 Python files in the repository that import `sys` also import `copy`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `ctypes`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 11 of the 163 Python files in the repository that import `sys` also import `datetime`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `fnmatch`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `fractions`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `functools`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 163 Python files in the repository that import `sys` also import `io`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 5 of the 163 Python files in the repository that import `sys` also import `itertools`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 141 of the 163 Python files in the repository that import `sys` also import `json`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 10 of the 163 Python files in the repository that import `sys` also import `math`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 48 of the 163 Python files in the repository that import `sys` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 140 of the 163 Python files in the repository that import `sys` also import `pathlib`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `platform`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 45 of the 163 Python files in the repository that import `sys` also import `random`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 48 of the 163 Python files in the repository that import `sys` also import `re`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `shlex`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 31 of the 163 Python files in the repository that import `sys` also import `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 163 Python files in the repository that import `sys` also import `sqlite3`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `stat`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 10 of the 163 Python files in the repository that import `sys` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 8 of the 163 Python files in the repository that import `sys` also import `threading`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 24 of the 163 Python files in the repository that import `sys` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 163 Python files in the repository that import `sys` also import `types`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 163 Python files in the repository that import `sys` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `threading` also imports `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 11 Python files in the repository that import `threading` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 27 of the 287 Python files in the repository import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `__future__`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 14 of the 27 Python files in the repository that import `time` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `collections`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 27 Python files in the repository that import `time` also import `datetime`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `time`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files in the repository that import `time` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21), ('benchmarks/value-bench/driver.py', 4)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 4, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `functools`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 24 of the 27 Python files in the repository that import `time` also import `json`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `math`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 19 of the 27 Python files in the repository that import `time` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 27 Python files in the repository that import `time` also import `platform`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 10 of the 27 Python files in the repository that import `time` also import `random`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 15 of the 27 Python files in the repository that import `time` also import `re`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 16 of the 27 Python files in the repository that import `time` also import `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `time`, only `benchmarks/attention-rewrite/harness/common.py` also imports `signal`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 9), ('tests/test_attention_rewrite_benchmark.py', 537)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 9, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files in the repository that import `time`, only `benchmark-skill/scripts/run.py` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287), ('tests/test_attention_rewrite_benchmark.py', 176)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `time`, also imports `socket`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Exactly 3 of the 27 Python files in the repository that import `time` also import `stat`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 27 Python files in the repository that import `time` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 24 of the 27 Python files in the repository that import `time` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 27 Python files in the repository that import `time` also import `threading`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 27 Python files in the repository that import `time` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file in the repository that imports `uuid` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 10 Python files in the repository that import `uuid` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 260 Python files under `benchmarks/` import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 8 of the 260 Python files under `benchmarks/` import `fcntl`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files under `benchmarks/` that import `fcntl` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "All Python files under `benchmarks/` that import `fcntl` also import `contextlib`.",
+   "reason": "computed exceptions [('benchmarks/disk-space-script/efficient_run.py', None), ('benchmarks/e2-sweep-fallback/test_limit.py', None), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', None)], the key says {'path': 'benchmarks/disk-space-script/efficient_run.py', 'line': None, 'what': '`benchmarks/disk-space-script/efficient_run.py`'}"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `fcntl`, only `benchmarks/pilot-442-incremental-preflight/efficient_run.py` also imports `os`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 5), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 5), ('benchmarks/value-bench/driver.py', 6)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 6, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files under `benchmarks/` that import `fcntl` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `fcntl`, only `benchmarks/value-bench/driver.py` also imports `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `fcntl` also import `shutil`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 6), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 6), ('benchmarks/value-bench/driver.py', 7)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 7, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 6 Python files under `benchmarks/` that import `fcntl` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 6 Python files under `benchmarks/` that import `fcntl` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 6 Python files under `benchmarks/` that import `fcntl` also import `threading`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `fcntl`, only `benchmarks/value-bench/driver.py` also imports `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` that imports `fcntl` also imports `time`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 10), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 10), ('benchmarks/value-bench/driver.py', 10)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 10, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Exactly 4 of the 6 Python files under `benchmarks/` that import `fcntl` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 158 Python files under `benchmarks/` that import `json` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 8 of the 158 Python files under `benchmarks/` that import `json` also import `fcntl`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `json`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `json` also import `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 121 of the 158 Python files under `benchmarks/` that import `json` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `os`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-442-incremental-preflight/efficient_run.py', 20), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-442-incremental-preflight/efficient_run.py', 'line': 20, 'what': '`benchmarks/pilot-442-incremental-preflight/efficient_run.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 49 Python files under `benchmarks/` that import `os` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 49 Python files under `benchmarks/` that import `os` also import `fcntl`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `os` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 38 of the 49 Python files under `benchmarks/` that import `os` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `os`, also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Exactly 6 of the 163 Python files under `benchmarks/` that import `pathlib` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `pathlib`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` that imports `pathlib` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 121 of the 163 Python files under `benchmarks/` that import `pathlib` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `re`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` that imports `re` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 43 of the 52 Python files under `benchmarks/` that import `re` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `re`, does not import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `shutil`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` that imports `shutil` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21), ('benchmarks/value-bench/driver.py', 4)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 4, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `shutil` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 26 of the 32 Python files under `benchmarks/` that import `shutil` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `shutil`, also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "`benchmarks/attention-rewrite/harness/lifecycle.py` is the only Python file under `benchmarks/` that imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 141 of the 260 Python files under `benchmarks/` import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 66 of the 141 Python files under `benchmarks/` that import `sys` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 11 of the 141 Python files under `benchmarks/` that import `sys` also import `collections`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 141 Python files under `benchmarks/` that import `sys` also import `contextlib`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 8 of the 141 Python files under `benchmarks/` that import `sys` also import `copy`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 141 Python files under `benchmarks/` that import `sys` also import `ctypes`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 10 of the 141 Python files under `benchmarks/` that import `sys` also import `datetime`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 141 Python files under `benchmarks/` that import `sys` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 141 Python files under `benchmarks/` that import `sys` also import `io`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 141 Python files under `benchmarks/` that import `sys` also import `itertools`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 121 of the 141 Python files under `benchmarks/` that import `sys` also import `json`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 141 Python files under `benchmarks/` that import `sys` also import `math`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 38 of the 141 Python files under `benchmarks/` that import `sys` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 121 of the 141 Python files under `benchmarks/` that import `sys` also import `pathlib`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 2 of the 141 Python files under `benchmarks/` that import `sys` also import `platform`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 39 of the 141 Python files under `benchmarks/` that import `sys` also import `random`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 43 of the 141 Python files under `benchmarks/` that import `sys` also import `re`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 141 Python files under `benchmarks/` that import `sys` also import `shlex`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 26 of the 141 Python files under `benchmarks/` that import `sys` also import `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 141 Python files under `benchmarks/` that import `sys` also import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `sys`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `sys` also import `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 141 Python files under `benchmarks/` that import `sys` also import `sqlite3`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `sys`, only `benchmarks/attention-rewrite/harness/buildtest.py` also imports `stat`.",
+   "reason": "computed exceptions [('benchmarks/value-bench/harness.py', 7), ('benchmarks/value-bench/memory-palace/adapter.py', 9)], the key says {'path': 'benchmarks/value-bench/memory-palace/adapter.py', 'line': 9, 'what': '`benchmarks/value-bench/memory-palace/adapter.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 141 Python files under `benchmarks/` that import `sys` also import `stat`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 8 of the 141 Python files under `benchmarks/` that import `sys` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 141 Python files under `benchmarks/` that import `sys` also import `threading`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 20 of the 141 Python files under `benchmarks/` that import `sys` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 141 Python files under `benchmarks/` that import `sys` also import `types`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 141 Python files under `benchmarks/` that import `sys` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `time`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `time` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/test_limit.py', 26), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21), ('benchmarks/value-bench/driver.py', 4)], the key says {'path': 'benchmarks/value-bench/driver.py', 'line': 4, 'what': '`benchmarks/value-bench/driver.py`'}"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/` that import `time`, only `benchmarks/attention-rewrite/harness/lifecycle.py` also imports `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/` that imports `time` also imports `socket`.",
+   "reason": "computed exceptions [('benchmarks/attention-rewrite/harness/lifecycle.py', 10), ('benchmarks/value-bench/harness.py', 287)], the key says {'path': 'benchmarks/attention-rewrite/harness/lifecycle.py', 'line': 10, 'what': '`benchmarks/attention-rewrite/harness/lifecycle.py`'}"
+  },
+  {
+   "claim": "Exactly 20 of the 23 Python files under `benchmarks/` that import `time` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/` that import `uuid` also import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 6 of the 10 Python files under `benchmarks/` that import `uuid` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `uuid`, also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "None of the Python files under `tests/` import `signal`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `tests/` imports `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/`, only `benchmarks/e2-sweep-fallback/spend.py` imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/e2-sweep-fallback/` imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/spend.py', 12), ('benchmarks/e2-sweep-fallback/test_limit.py', 26)], the key says {'path': 'benchmarks/e2-sweep-fallback/spend.py', 'line': 12, 'what': '`benchmarks/e2-sweep-fallback/spend.py`'}"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/` that import `json`, only `benchmarks/e2-sweep-fallback/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/e2-sweep-fallback/` that imports `json` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/spend.py', 12), ('benchmarks/e2-sweep-fallback/test_limit.py', 26)], the key says {'path': 'benchmarks/e2-sweep-fallback/spend.py', 'line': 12, 'what': '`benchmarks/e2-sweep-fallback/spend.py`'}"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` that import `os` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/` that import `pathlib`, only `benchmarks/e2-sweep-fallback/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` that import `pathlib` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/e2-sweep-fallback/spend.py', 12), ('benchmarks/e2-sweep-fallback/test_limit.py', 26)], the key says {'path': 'benchmarks/e2-sweep-fallback/spend.py', 'line': 12, 'what': '`benchmarks/e2-sweep-fallback/spend.py`'}"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` that import `shutil` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` that import `sys` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` is the only Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/` import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/pilot-443-444-manager-save-tokens/` that import `json`, only `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/` that import `json` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py`, which imports `json`, also imports `fcntl`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `os` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/pilot-443-444-manager-save-tokens/` that import `pathlib`, only `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/` that import `pathlib` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `sys` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `time` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 9 Python files under `benchmarks/value-bench/` that import `json` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `json`, does not import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 10 Python files under `benchmarks/value-bench/` that import `pathlib` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Every Python file under `benchmarks/value-bench/` that imports `re` also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "Exactly 5 of the 7 Python files under `benchmarks/value-bench/` that import `shutil` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `shutil`, also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/value-bench/` import `socket`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 11 Python files under `benchmarks/value-bench/` import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `argparse`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `collections`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/value-bench/` that import `sys`, only `benchmarks/value-bench/memory-palace/adapter.py` also imports `os`.",
+   "reason": "computed exceptions [('benchmarks/value-bench/harness.py', 4), ('benchmarks/value-bench/memory-palace/stage1.py', 9)], the key says {'path': 'benchmarks/value-bench/memory-palace/stage1.py', 'line': 9, 'what': '`benchmarks/value-bench/memory-palace/stage1.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `os`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `random`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 5 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `shutil`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/value-bench/` that import `sys`, only `benchmarks/value-bench/memory-palace/adapter.py` also imports `stat`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/value-bench/` that imports `sys` also imports `stat`.",
+   "reason": "computed exceptions [('benchmarks/value-bench/harness.py', 7), ('benchmarks/value-bench/memory-palace/adapter.py', 9)], the key says {'path': 'benchmarks/value-bench/memory-palace/adapter.py', 'line': 9, 'what': '`benchmarks/value-bench/memory-palace/adapter.py`'}"
+  },
+  {
+   "claim": "Exactly 2 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `statistics`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `time`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 7 Python files under `benchmarks/value-bench/` that import `sys` also import `uuid`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 4 of the 6 Python files under `benchmarks/value-bench/` that import `time` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 5 Python files under `benchmarks/value-bench/` that import `uuid` also import `sys`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "`benchmarks/value-bench/harness.py`, which imports `uuid`, also imports `sys`.",
+   "reason": "computed confirmed, the key says refuted"
+  },
+  {
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` is the only Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that import `json`, only `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that import `json` also import `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that import `os` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Among the Python files under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that import `pathlib`, only `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` also imports `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `pathlib` also imports `fcntl`.",
+   "reason": "computed exceptions [('benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 12), ('benchmarks/pilot-443-444-manager-save-tokens/rung2/test_limit.py', 21)], the key says {'path': 'benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py', 'line': 12, 'what': '`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`'}"
+  },
+  {
+   "claim": "None of the Python files under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that import `sys` also import `fcntl`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 7 of the 163 Python files that import `sys` are under `benchmark-skill/`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 141 of the 163 Python files that import `sys` are under `benchmarks/`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 12 of the 163 Python files that import `sys` are under `tests/`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 3 of the 27 Python files that import `time` are under `benchmark-skill/`.",
+   "reason": "computed refuted, the key says confirmed"
+  },
+  {
+   "claim": "Exactly 23 of the 27 Python files that import `time` are under `benchmarks/`.",
+   "reason": "computed refuted, the key says confirmed"
+  }
+ ]
+}

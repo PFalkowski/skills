@@ -1,0 +1,4565 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "keys": [
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "links",
+   "form": "no",
+   "fact": "link:nights-watch/WATCH.md:section | relative link in `nights-watch/WATCH.md`",
+   "exception": {
+    "path": "nights-watch/WATCH.md",
+    "line": 452,
+    "what": "the link to `TRIAGE.md#overlap-check--before-dispatch`"
+   },
+   "narrowed": "No relative link in `nights-watch/WATCH.md` except the link to `TRIAGE.md#overlap-check--before-dispatch` names a `#section`.",
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-01"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:benchmarks/pilot-441-light-tier/grade.py:_good:execution_model | `_good` call in `benchmarks/pilot-441-light-tier/grade.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-02"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:tests/test_value_bench_memory_palace.py:self.assertIn | test in `tests/test_value_bench_memory_palace.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-03"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_paid_guard.py:tempfile.mkdtemp | test in `benchmarks/e2-sweep-fallback/test_paid_guard.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_paid_guard.py",
+    "line": 86,
+    "what": "`test_the_word_claude_in_prose_or_in_a_stand_in_path_is_not_refused`"
+   },
+   "narrowed": "Among the tests in `benchmarks/e2-sweep-fallback/test_paid_guard.py`, only `test_a_stand_in_inside_the_test_folder_still_runs_and_so_does_an_ordinary_program` and `test_the_word_claude_in_prose_or_in_a_stand_in_path_is_not_refused` call `tempfile.mkdtemp`.",
+   "knobs": {
+    "places": 11,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-04"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_spend.py:spend.reserve | test in `benchmarks/e2-sweep-fallback/test_spend.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_spend.py",
+    "line": 40,
+    "what": "`test_a_reservation_that_could_pass_the_cap_is_refused_and_nothing_is_written`"
+   },
+   "narrowed": "Among the tests in `benchmarks/e2-sweep-fallback/test_spend.py`, only `test_settling_frees_the_difference_and_an_unsettled_reservation_counts_in_full` and `test_a_reservation_that_could_pass_the_cap_is_refused_and_nothing_is_written` call `spend.reserve`.",
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-05"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:int | command-line option declared in `benchmarks/skill-context/benchmark.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-06"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:subprocess.run:check | `subprocess.run` call in `benchmarks/atomic-decomposition/harness.py`",
+   "exception": {
+    "path": "benchmarks/atomic-decomposition/harness.py",
+    "line": 101,
+    "what": "the call on line 101"
+   },
+   "narrowed": "Every `subprocess.run` call in `benchmarks/atomic-decomposition/harness.py` except the call on line 101 passes `check=True`.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-07"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "count",
+   "fact": "calls:benchmarks/unslop/real-prose/grade_real.py:fact_form | top-level function in `benchmarks/unslop/real-prose/grade_real.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-08"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "options",
+   "form": "only",
+   "fact": "option:int | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/sample.py`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/sample.py",
+    "line": 40,
+    "what": "`--round`"
+   },
+   "narrowed": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/sample.py`, only `--seed` and `--round` are declared with `type=int`.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-09"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:required | command-line option declared in `benchmarks/pilot-440-filing-bar/author.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-10"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:datetime.timedelta:days | `datetime.timedelta` call in `benchmarks/e2-sweep-fallback/harness/shim.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/harness/shim.py",
+    "line": 108,
+    "what": "the call on line 108"
+   },
+   "narrowed": "Every `datetime.timedelta` call in `benchmarks/e2-sweep-fallback/harness/shim.py` except the call on line 108 passes `days=`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-11"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "links",
+   "form": "lookup",
+   "fact": "link:wrap-up/SKILL.md:into:triage | relative link in `wrap-up/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-12"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:required | command-line option declared in `benchmarks/go-go-go-bg-wait/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-13"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "links",
+   "form": "count",
+   "fact": "link:desloppify/SKILL.md:into:less-is-more | relative link in `desloppify/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-14"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:help | command-line option declared in `benchmarks/context-plans/blind.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-15"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "options",
+   "form": "no",
+   "fact": "option:flag | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/scored.py`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/scored.py",
+    "line": 68,
+    "what": "`--continue`"
+   },
+   "narrowed": "No command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/scored.py` except `--continue` is declared with `action='store_true'`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-16"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py:self.assertIn | test in `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 13,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-17"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "links",
+   "form": "no",
+   "fact": "link:benchmark-skill/SKILL.md:section | relative link in `benchmark-skill/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-18"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "links",
+   "form": "lookup",
+   "fact": "link:desloppify/RUNBOOK.md:into:less-is-more | relative link in `desloppify/RUNBOOK.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-19"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/dev.json::subkind=`\"D-blocked\"` | entry in `benchmarks/pilot-439-slice-review/cells/dev.json`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-20"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "functions",
+   "form": "no",
+   "fact": "docstring:benchmarks/go-go-go-bg-wait/run.py | top-level function in `benchmarks/go-go-go-bg-wait/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-21"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/gate.json::style=`\"a bulleted list of wishes\"` | entry in `benchmarks/pilot-439-slice-review/cells/gate.json`",
+   "exception": {
+    "path": "benchmarks/pilot-439-slice-review/cells/gate.json",
+    "line": 75,
+    "what": "`g07`"
+   },
+   "narrowed": "Among the entries in `benchmarks/pilot-439-slice-review/cells/gate.json`, only `g02` and `g07` have their top-level `style` set to `\"a bulleted list of wishes\"`.",
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-22"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py:self.show | test in `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 13,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-23"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "links",
+   "form": "every",
+   "fact": "link:nights-watch/WATCH.md:into:nights-watch | relative link in `nights-watch/WATCH.md`",
+   "exception": {
+    "path": "nights-watch/WATCH.md",
+    "line": 433,
+    "what": "the link to `../sdlc-old-fashioned/references/workflow-mode.md`"
+   },
+   "narrowed": "Every relative link in `nights-watch/WATCH.md` except the link to `../sdlc-old-fashioned/references/workflow-mode.md` resolves to a path under `nights-watch/`.",
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-24"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_paid_guard.py:self.assertEqual | test in `benchmarks/e2-sweep-fallback/test_paid_guard.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 11,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-25"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "links",
+   "form": "only",
+   "fact": "link:four-horsemen-of-slopocalypse/references/PROTOCOL.md:into:fact-check | relative link in `four-horsemen-of-slopocalypse/references/PROTOCOL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-26"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "links",
+   "form": "only",
+   "fact": "link:manager/DECIDING.md:into:docs | relative link in `manager/DECIDING.md`",
+   "exception": {
+    "path": "manager/DECIDING.md",
+    "line": 33,
+    "what": "the link to `../docs/disclosure.md`"
+   },
+   "narrowed": "Among the relative links in `manager/DECIDING.md`, only the link to `../docs/agent-state.md` and the link to `../docs/disclosure.md` resolve to a path under `docs/`.",
+   "knobs": {
+    "places": 11,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-27"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "lookup",
+   "fact": "call:subprocess.run:input | `subprocess.run` call in `benchmarks/disk-space-script/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-28"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "tests",
+   "form": "every",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/test_score.py:self.assertEqual | test in `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-29"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_spend.py:self.assertRaises | test in `benchmarks/e2-sweep-fallback/test_spend.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-30"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:int | command-line option declared in `benchmarks/unslop/real-prose/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-31"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "links",
+   "form": "lookup",
+   "fact": "link:nights-watch/HUNT.md:into:docs | relative link in `nights-watch/HUNT.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-32"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "links",
+   "form": "no",
+   "fact": "link:refresh-nuget-repo/SKILL.md:section | relative link in `refresh-nuget-repo/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-33"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "options",
+   "form": "lookup",
+   "fact": "option:default | command-line option declared in `benchmarks/go-go-go-bg-wait/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-34"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/gate.json::size=`\"about 12 slices\"` | entry in `benchmarks/pilot-439-slice-review/cells/gate.json`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-35"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "links",
+   "form": "every",
+   "fact": "link:desloppify/RUNBOOK.md:markdown | relative link in `desloppify/RUNBOOK.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-36"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py:fcntl.flock | top-level function in `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-37"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "functions",
+   "form": "every",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py:Path | top-level function in `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-38"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "links",
+   "form": "lookup",
+   "fact": "link:benchmarks/pilot-441-light-tier/README.md:into:benchmarks/pilot-441-light-tier | relative link in `benchmarks/pilot-441-light-tier/README.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-39"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "functions",
+   "form": "every",
+   "fact": "docstring:benchmarks/value-bench/stats.py | top-level function in `benchmarks/value-bench/stats.py`",
+   "exception": {
+    "path": "benchmarks/value-bench/stats.py",
+    "line": 75,
+    "what": "`ratio_label`"
+   },
+   "narrowed": "Every top-level function in `benchmarks/value-bench/stats.py` except `ratio_label` has a docstring.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-40"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_spend.py:self.go | test in `benchmarks/e2-sweep-fallback/test_spend.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-41"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "links",
+   "form": "no",
+   "fact": "link:go-go-go/SKILL.md:into:save-tokens | relative link in `go-go-go/SKILL.md`",
+   "exception": {
+    "path": "go-go-go/SKILL.md",
+    "line": 122,
+    "what": "the link to `../save-tokens/SKILL.md`"
+   },
+   "narrowed": "No relative link in `go-go-go/SKILL.md` except the link to `../save-tokens/SKILL.md` resolves to a path under `save-tokens/`.",
+   "knobs": {
+    "places": 11,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-42"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "count",
+   "fact": "parameter:benchmarks/pilot-441-light-tier/score.py:case_list | top-level function in `benchmarks/pilot-441-light-tier/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-43"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "options",
+   "form": "count",
+   "fact": "option:help | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-44"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "functions",
+   "form": "no",
+   "fact": "docstring:benchmarks/unslop/real-prose/analyze.py | top-level function in `benchmarks/unslop/real-prose/analyze.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-45"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "functions",
+   "form": "no",
+   "fact": "parameter:benchmarks/go-go-go-bg-wait/score.py:b | top-level function in `benchmarks/go-go-go-bg-wait/score.py`",
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/score.py",
+    "line": 29,
+    "what": "`decide`"
+   },
+   "narrowed": "No top-level function in `benchmarks/go-go-go-bg-wait/score.py` except `decide` takes a parameter named `b`.",
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-46"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "options",
+   "form": "lookup",
+   "fact": "option:choices | command-line option declared in `benchmarks/unslop/real-prose/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-47"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "functions",
+   "form": "only",
+   "fact": "calls:benchmarks/dream/harness.py:skill_prompt | top-level function in `benchmarks/dream/harness.py`",
+   "exception": {
+    "path": "benchmarks/dream/harness.py",
+    "line": 114,
+    "what": "`run`"
+   },
+   "narrowed": "Among the top-level functions in `benchmarks/dream/harness.py`, only `command` and `run` call `skill_prompt`.",
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-48"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "parameter:benchmarks/attention-rewrite/score.py:out | top-level function in `benchmarks/attention-rewrite/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-49"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "functions",
+   "form": "no",
+   "fact": "calls:benchmarks/e2-sweep-fallback/e2score.py:load_efficient | top-level function in `benchmarks/e2-sweep-fallback/e2score.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/e2score.py",
+    "line": 191,
+    "what": "`main`"
+   },
+   "narrowed": "No top-level function in `benchmarks/e2-sweep-fallback/e2score.py` except `main` calls `load_efficient`.",
+   "knobs": {
+    "places": 15,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-50"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "calls",
+   "form": "no",
+   "fact": "call:subprocess.run:cwd | `subprocess.run` call in `benchmarks/e2-sweep-fallback/run.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/run.py",
+    "line": 321,
+    "what": "the call on line 321"
+   },
+   "narrowed": "No `subprocess.run` call in `benchmarks/e2-sweep-fallback/run.py` except the call on line 321 passes `cwd=`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-51"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "functions",
+   "form": "only",
+   "fact": "calls:benchmarks/unslop/real-prose/grade_real.py:rule_dropped | top-level function in `benchmarks/unslop/real-prose/grade_real.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-52"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "links",
+   "form": "count",
+   "fact": "link:desloppify/SKILL.md:into:desloppify | relative link in `desloppify/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-53"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:benchmarks/attention-rewrite/harness/buildtest.py:run_logged:timeout | `run_logged` call in `benchmarks/attention-rewrite/harness/buildtest.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-54"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "tests",
+   "form": "every",
+   "fact": "calls:tests/test_value_bench_memory_palace.py:self.assertEqual | test in `tests/test_value_bench_memory_palace.py`",
+   "exception": {
+    "path": "tests/test_value_bench_memory_palace.py",
+    "line": 62,
+    "what": "`test_palace_runs_with_home_xdg_and_config_in_scratch`"
+   },
+   "narrowed": "Every test in `tests/test_value_bench_memory_palace.py` except `test_palace_runs_with_home_xdg_and_config_in_scratch` calls `self.assertEqual`.",
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-55"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/dev.json::domain=`\"a billing export job\"` | entry in `benchmarks/pilot-439-slice-review/cells/dev.json`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-56"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "options",
+   "form": "every",
+   "fact": "option:required | command-line option declared in `benchmarks/context-plans/blind.py`",
+   "exception": {
+    "path": "benchmarks/context-plans/blind.py",
+    "line": 174,
+    "what": "`--judges`"
+   },
+   "narrowed": "Every command-line option declared in `benchmarks/context-plans/blind.py` except `--judges` is declared with `required=True`.",
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-57"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/gate.json::domain=`\"a public REST endpoint\"` | entry in `benchmarks/pilot-439-slice-review/cells/gate.json`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-58"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "options",
+   "form": "every",
+   "fact": "option:help | command-line option declared in `benchmarks/attention-rewrite/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-59"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "lookup",
+   "fact": "call:benchmarks/pilot-442-incremental-preflight/selftest_efficient.py:run_loop:cap | `run_loop` call in `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-60"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:.write_text:encoding | `.write_text` call in `tests/test_benchmark_skill_run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-61"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "calls:benchmarks/attention-rewrite/setup.py:names_the_source | top-level function in `benchmarks/attention-rewrite/setup.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-62"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "count",
+   "fact": "parameter:benchmarks/unslop/real-prose/analyze.py:ids | top-level function in `benchmarks/unslop/real-prose/analyze.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-63"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "parameter:benchmarks/context-plans/score.py:judges | top-level function in `benchmarks/context-plans/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-64"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:.write_text:encoding | `.write_text` call in `benchmarks/disk-space-script/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-65"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cells/dev.json::domain=`\"a search index rebuild\"` | entry in `benchmarks/pilot-439-slice-review/cells/dev.json`",
+   "exception": {
+    "path": "benchmarks/pilot-439-slice-review/cells/dev.json",
+    "line": 27,
+    "what": "`d03`"
+   },
+   "narrowed": "Among the entries in `benchmarks/pilot-439-slice-review/cells/dev.json`, only `d08` and `d03` have their top-level `domain` set to `\"a search index rebuild\"`.",
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t1-66"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "options",
+   "form": "only",
+   "fact": "option:required | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/scored.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-67"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "links",
+   "form": "count",
+   "fact": "link:benchmarks/context-plans/RESULTS.md:markdown | relative link in `benchmarks/context-plans/RESULTS.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-68"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:subprocess.run:env | `subprocess.run` call in `benchmarks/e2-sweep-fallback/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-69"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "options",
+   "form": "no",
+   "fact": "option:help | command-line option declared in `benchmarks/disk-space-script/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-70"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "links",
+   "form": "count",
+   "fact": "link:refresh-nuget-repo/SKILL.md:skill | relative link in `refresh-nuget-repo/SKILL.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-71"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "lookup",
+   "fact": "call:subprocess.run:stdout | `subprocess.run` call in `benchmarks/disk-space-script/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-72"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "calls",
+   "form": "no",
+   "fact": "call:subprocess.run:env | `subprocess.run` call in `benchmarks/atomic-decomposition/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-73"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:benchmarks/pilot-442-incremental-preflight/selftest_efficient.py:record:unneeded | `record` call in `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-74"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "raises",
+   "form": "no",
+   "fact": "raise:IndexError | `raise` statement in `benchmarks/value-bench/harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-75"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "functions",
+   "form": "count",
+   "fact": "parameter:benchmark-skill/scripts/run.py:api | top-level function in `benchmark-skill/scripts/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-76"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 1,
+   "family": "calls",
+   "form": "lookup",
+   "fact": "call:tests/test_value_bench_stage2.py:stream:cost | `stream` call in `tests/test_value_bench_stage2.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t1-77"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 1,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py:self.assertFalse | test in `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 13,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-78"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 1,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:tests/test_value_bench_memory_palace.py:shutil.copytree | test in `tests/test_value_bench_memory_palace.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t1-79"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 1,
+   "family": "raises",
+   "form": "no",
+   "fact": "raise:SystemExit | `raise` statement in `benchmarks/skill-context/report.py`",
+   "exception": {
+    "path": "benchmarks/skill-context/report.py",
+    "line": 77,
+    "what": "the `raise` on line 77"
+   },
+   "narrowed": "No `raise` statement in `benchmarks/skill-context/report.py` except the `raise` on line 77 raises `SystemExit`.",
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same file"
+   },
+   "id": "t1-80"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:Stop | `raise` statement under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 15,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-01"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/test:stratum=`\"registered\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/test/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 186,
+    "files": 186,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-02"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "options",
+   "form": "no",
+   "fact": "option:help | command-line option declared under `benchmarks/unslop/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 23,
+    "files": 6,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-03"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "links",
+   "form": "no",
+   "fact": "links-to:docs/adr/0002-whats-next-state-root-exception.md | `SKILL.md` file outside `archive/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 53,
+    "files": 53,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-04"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "functions",
+   "form": "no",
+   "fact": "callers:judge_with | Python file in the repository",
+   "exception": {
+    "path": "tests/test_context_plans_benchmark.py",
+    "line": 572,
+    "what": "`tests/test_context_plans_benchmark.py`"
+   },
+   "narrowed": "No Python file in the repository except `tests/test_context_plans_benchmark.py` calls `judge_with()`.",
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-05"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "imports",
+   "form": "every",
+   "fact": "importers:dataclasses | Python file that imports `dataclasses`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 12,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-06"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "calls",
+   "form": "only",
+   "fact": "call:.write_text:encoding | `.write_text` call under `benchmarks/value-bench/`",
+   "exception": {
+    "path": "benchmarks/value-bench/bench.py",
+    "line": 291,
+    "what": "the call on line 291 of `benchmarks/value-bench/bench.py`"
+   },
+   "narrowed": "Among the `.write_text` calls under `benchmarks/value-bench/`, only the call on line 181 of `benchmarks/value-bench/harness.py` and the call on line 291 of `benchmarks/value-bench/bench.py` pass `encoding=`.",
+   "knobs": {
+    "places": 32,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-07"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/dev:comment_only=`1` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 8,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-08"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:render_markdown | Python file in the repository",
+   "exception": {
+    "path": "tests/test_attention_rewrite_benchmark.py",
+    "line": 288,
+    "what": "`tests/test_attention_rewrite_benchmark.py`"
+   },
+   "narrowed": "Among the Python files in the repository, only `benchmarks/attention-rewrite/score.py` and `tests/test_attention_rewrite_benchmark.py` call `render_markdown()`.",
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-09"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "raises",
+   "form": "only",
+   "fact": "raise:Reached | `raise` statement under `benchmarks/e2-sweep-fallback/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-10"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "links",
+   "form": "no",
+   "fact": "links-to:triage/OUT-OF-SCOPE.md | Markdown file in the repository",
+   "exception": {
+    "path": "triage/SKILL.md",
+    "line": 13,
+    "what": "`triage/SKILL.md`"
+   },
+   "narrowed": "No Markdown file in the repository except `triage/SKILL.md` links to `triage/OUT-OF-SCOPE.md`.",
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-11"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "raises",
+   "form": "only",
+   "fact": "raise:SystemExit | `raise` statement under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+    "line": 63,
+    "what": "the `raise` on line 63 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py`"
+   },
+   "narrowed": "Among the `raise` statements under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`, only the `raise` on line 151 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/score.py` and the `raise` on line 63 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` raise `SystemExit`.",
+   "knobs": {
+    "places": 15,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-12"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:nightshift/ADVERSARIAL.md | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-13"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:subprocess.run:check | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 30,
+    "files": 16,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-14"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:atexit | Python file under `benchmarks/attention-rewrite/`",
+   "exception": {
+    "path": "benchmarks/attention-rewrite/harness/common.py",
+    "line": 2,
+    "what": "`benchmarks/attention-rewrite/harness/common.py`"
+   },
+   "narrowed": "No Python file under `benchmarks/attention-rewrite/` except `benchmarks/attention-rewrite/harness/common.py` imports `atexit`.",
+   "knobs": {
+    "places": 12,
+    "files": 12,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-15"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:.write_text:encoding | `.write_text` call under `benchmarks/pilot-442-incremental-preflight/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 11,
+    "files": 5,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-16"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:Stop | `raise` statement under `benchmarks/pilot-442-incremental-preflight/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 94,
+    "files": 5,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-17"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "raises",
+   "form": "no",
+   "fact": "raise:FileNotFoundError | `raise` statement under `benchmarks/e2-sweep-fallback/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-18"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:not_ready_decision=`2` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 50,
+    "files": 50,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-19"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:family=`\"D\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 14,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-20"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "calls",
+   "form": "every",
+   "fact": "call:subprocess.run:capture_output | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/test_spend.py",
+    "line": 53,
+    "what": "the call on line 53 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_spend.py`"
+   },
+   "narrowed": "Every `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/` except the call on line 53 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_spend.py` passes `capture_output=True`.",
+   "knobs": {
+    "places": 30,
+    "files": 16,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-21"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:kind=None | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 14,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-22"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "calls",
+   "form": "only",
+   "fact": "call:subprocess.run:stdin | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/verify_isolation.py",
+    "line": 89,
+    "what": "the call on line 89 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/verify_isolation.py`"
+   },
+   "narrowed": "Among the `subprocess.run` calls under `benchmarks/pilot-443-444-manager-save-tokens/`, only the call on line 65 of `benchmarks/pilot-443-444-manager-save-tokens/verify_isolation.py` and the call on line 89 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/verify_isolation.py` pass `stdin=`.",
+   "knobs": {
+    "places": 30,
+    "files": 16,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-23"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:save-tokens/FRESH-SESSION.md | `SKILL.md` file outside `archive/`",
+   "exception": {
+    "path": "handoff/SKILL.md",
+    "line": 35,
+    "what": "`handoff/SKILL.md`"
+   },
+   "narrowed": "Among the `SKILL.md` files outside `archive/`, only `save-tokens/SKILL.md` and `handoff/SKILL.md` link to `save-tokens/FRESH-SESSION.md`.",
+   "knobs": {
+    "places": 53,
+    "files": 53,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-24"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:one_cell | Python file in the repository",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_e2score.py",
+    "line": 264,
+    "what": "`benchmarks/e2-sweep-fallback/test_e2score.py`"
+   },
+   "narrowed": "Among the Python files in the repository, only `benchmarks/e2-sweep-fallback/size_staged.py` and `benchmarks/e2-sweep-fallback/test_e2score.py` call `one_cell()`.",
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-25"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:argparse.ArgumentParser:formatter_class | `argparse.ArgumentParser` call under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 9,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-26"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:load_keyed | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-27"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:prior_copies=None | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/`",
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/cases/test/t24.json",
+    "line": null,
+    "what": "`benchmarks/pilot-442-incremental-preflight/cases/test/t24.json`"
+   },
+   "narrowed": "Among the JSON files in `benchmarks/pilot-442-incremental-preflight/cases/test/`, only `benchmarks/pilot-442-incremental-preflight/cases/test/t25.json` and `benchmarks/pilot-442-incremental-preflight/cases/test/t24.json` have a top-level `prior_copies` field.",
+   "knobs": {
+    "places": 50,
+    "files": 50,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-28"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "importers:pathlib | Python file that imports `pathlib`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 187,
+    "files": 187,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-29"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:session_env | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-30"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "calls",
+   "form": "only",
+   "fact": "call:subprocess.run:input | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 20,
+    "files": 10,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-31"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:housekeeping/FILING.md | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-32"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "options",
+   "form": "count",
+   "fact": "option:choices | command-line option declared under `benchmarks/unslop/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 23,
+    "files": 6,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-33"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "imports",
+   "form": "every",
+   "fact": "importers:threading | Python file that imports `threading`",
+   "exception": {
+    "path": "tests/test_attention_rewrite_benchmark.py",
+    "line": null,
+    "what": "`tests/test_attention_rewrite_benchmark.py`"
+   },
+   "narrowed": "Every Python file that imports `threading` except `tests/test_attention_rewrite_benchmark.py` is under `benchmarks/`.",
+   "knobs": {
+    "places": 11,
+    "files": 11,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-34"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:adapter_summary | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-35"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:ConfigError | `raise` statement under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 68,
+    "files": 28,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-36"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "links",
+   "form": "no",
+   "fact": "links-to:benchmark-skill/JUDGING.md | `SKILL.md` file outside `archive/`",
+   "exception": {
+    "path": "benchmark-skill/SKILL.md",
+    "line": 82,
+    "what": "`benchmark-skill/SKILL.md`"
+   },
+   "narrowed": "No `SKILL.md` file outside `archive/` except `benchmark-skill/SKILL.md` links to `benchmark-skill/JUDGING.md`.",
+   "knobs": {
+    "places": 53,
+    "files": 53,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-37"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:formal-check/TLC.md | `SKILL.md` file outside `archive/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 53,
+    "files": 53,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-38"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "options",
+   "form": "no",
+   "fact": "option:flag | command-line option declared under `benchmarks/go-go-go-bg-wait/`",
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/score.py",
+    "line": 253,
+    "what": "the `--pilot` option of `benchmarks/go-go-go-bg-wait/score.py`"
+   },
+   "narrowed": "No command-line option declared under `benchmarks/go-go-go-bg-wait/` except the `--pilot` option of `benchmarks/go-go-go-bg-wait/score.py` is declared with `action='store_true'`.",
+   "knobs": {
+    "places": 17,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-39"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "calls",
+   "form": "no",
+   "fact": "call:subprocess.run:encoding | `subprocess.run` call under `benchmarks/pilot-442-incremental-preflight/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-40"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:subprocess.run:env | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 20,
+    "files": 10,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-41"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:open:newline | `open` call under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-42"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:collections | Python file under `benchmarks/value-bench/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 11,
+    "files": 11,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-43"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:false_rates | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-44"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:benchmark-skill/proof/REPORT.md | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-45"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "options",
+   "form": "count",
+   "fact": "option:help | command-line option declared under `benchmarks/go-go-go-bg-wait/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-46"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:subkind=`\"R-ready\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 14,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-47"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:expect=`\"file\"` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 50,
+    "files": 50,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-48"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:benchmarks/go-go-go-bg-wait/results/power.txt | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-49"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/dev:not_ready_pr=None | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/dev/`",
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/cases/dev/d06.json",
+    "line": null,
+    "what": "`benchmarks/pilot-442-incremental-preflight/cases/dev/d06.json`"
+   },
+   "narrowed": "Every JSON file in `benchmarks/pilot-442-incremental-preflight/cases/dev/` except `benchmarks/pilot-442-incremental-preflight/cases/dev/d06.json` has a top-level `not_ready_pr` field.",
+   "knobs": {
+    "places": 8,
+    "files": 8,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-50"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "options",
+   "form": "count",
+   "fact": "option:required | command-line option declared under `benchmarks/go-go-go-bg-wait/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-51"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/dev:family=`\"nosweep-single\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/dev/`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/cases/dev/d-ns-02.json",
+    "line": null,
+    "what": "`benchmarks/e2-sweep-fallback/cases/dev/d-ns-02.json`"
+   },
+   "narrowed": "Among the JSON files in `benchmarks/e2-sweep-fallback/cases/dev/`, only `benchmarks/e2-sweep-fallback/cases/dev/d-ns-01.json` and `benchmarks/e2-sweep-fallback/cases/dev/d-ns-02.json` have their top-level `family` set to `\"nosweep-single\"`.",
+   "knobs": {
+    "places": 19,
+    "files": 19,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-52"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:ValueError | `raise` statement under `benchmarks/e2-sweep-fallback/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 7,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-53"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/dev:prior_age_days=None | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/dev/`",
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/cases/dev/d04.json",
+    "line": null,
+    "what": "`benchmarks/pilot-442-incremental-preflight/cases/dev/d04.json`"
+   },
+   "narrowed": "Every JSON file in `benchmarks/pilot-442-incremental-preflight/cases/dev/` except `benchmarks/pilot-442-incremental-preflight/cases/dev/d04.json` has a top-level `prior_age_days` field.",
+   "knobs": {
+    "places": 8,
+    "files": 8,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-54"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:datetime | Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 24,
+    "files": 24,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-55"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "importers:contextlib | Python file that imports `contextlib`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 18,
+    "files": 18,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-56"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:nearest_half | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-57"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "links",
+   "form": "no",
+   "fact": "links-to:docs/adr/0008-dream-miner-counts.md | `SKILL.md` file outside `archive/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 53,
+    "files": 53,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-58"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:tempfile.mkdtemp:prefix | `tempfile.mkdtemp` call in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 31,
+    "files": 22,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-59"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "raises",
+   "form": "no",
+   "fact": "raise:RuntimeError | `raise` statement under `benchmarks/pilot-442-incremental-preflight/`",
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/selftest_efficient.py",
+    "line": 71,
+    "what": "the `raise` on line 71 of `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py`"
+   },
+   "narrowed": "No `raise` statement under `benchmarks/pilot-442-incremental-preflight/` except the `raise` on line 71 of `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` raises `RuntimeError`.",
+   "knobs": {
+    "places": 94,
+    "files": 5,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "same folder"
+   },
+   "id": "t2-60"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:json | Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 24,
+    "files": 24,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-61"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "calls",
+   "form": "count",
+   "fact": "call:subprocess.run:cwd | `subprocess.run` call under `benchmarks/pilot-443-444-manager-save-tokens/rung2/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 20,
+    "files": 10,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-62"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:tool_fault | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-63"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/keys/dev:all_open=None | JSON file in `benchmarks/pilot-442-incremental-preflight/keys/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 8,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-64"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-443-444-manager-save-tokens/rung2/cases/dev:stratum=`\"need\"` | JSON file in `benchmarks/pilot-443-444-manager-save-tokens/rung2/cases/dev/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 51,
+    "files": 51,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-65"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:final_only_passes | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-66"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "functions",
+   "form": "count",
+   "fact": "callers:new_sandbox | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-67"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "options",
+   "form": "count",
+   "fact": "option:default | command-line option declared under `benchmarks/unslop/real-prose/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 17,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-68"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:sys | Python file under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 38,
+    "files": 38,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-69"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:inside_git | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-70"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "calls",
+   "form": "no",
+   "fact": "call:shutil.which:path | `shutil.which` call in the repository",
+   "exception": {
+    "path": "benchmarks/disk-space-script/harness.py",
+    "line": 132,
+    "what": "the call on line 132 of `benchmarks/disk-space-script/harness.py`"
+   },
+   "narrowed": "No `shutil.which` call in the repository except the call on line 132 of `benchmarks/disk-space-script/harness.py` passes `path=`.",
+   "knobs": {
+    "places": 10,
+    "files": 6,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-71"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:CommandError | `raise` statement under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 68,
+    "files": 28,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-72"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "raises",
+   "form": "count",
+   "fact": "raise:DataError | `raise` statement under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 68,
+    "files": 28,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-73"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:omv-dev-server/HOST.md | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-74"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 2,
+   "family": "functions",
+   "form": "only",
+   "fact": "callers:write_views | Python file in the repository",
+   "exception": {
+    "path": "tests/test_manager_modes_benchmark.py",
+    "line": 225,
+    "what": "`tests/test_manager_modes_benchmark.py`"
+   },
+   "narrowed": "Among the Python files in the repository, only `benchmarks/manager-modes/prepare.py` and `tests/test_manager_modes_benchmark.py` call `write_views()`.",
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": "other folder"
+   },
+   "id": "t2-75"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "functions",
+   "form": "no",
+   "fact": "callers:read_issues | Python file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 287,
+    "files": 287,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-76"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:glob | Python file under `benchmarks/atomic-decomposition/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 87,
+    "files": 87,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-77"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 2,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-443-444-manager-save-tokens/cases/test:stratum=`\"keep\"` | JSON file in `benchmarks/pilot-443-444-manager-save-tokens/cases/test/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 148,
+    "files": 148,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-78"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 2,
+   "family": "calls",
+   "form": "only",
+   "fact": "call:subprocess.run:stdout | `subprocess.run` call under `benchmarks/pilot-442-incremental-preflight/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 4,
+    "facts_combined": 1,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t2-79"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 2,
+   "family": "links",
+   "form": "count",
+   "fact": "links-to:omv-dev-server/REMOTE.md | Markdown file in the repository",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 271,
+    "files": 271,
+    "facts_combined": 1,
+    "grep_settles": true,
+    "exception_distance": null
+   },
+   "id": "t2-80"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:dataclasses+ipaddress | Python file in the repository that imports `dataclasses`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 12,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-01"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:nights-watch/LIBRARY.md+workflows/grill.js | Markdown file that links to `nights-watch/LIBRARY.md`",
+   "exception": {
+    "path": "nights-watch/GRILL.md",
+    "line": 55,
+    "what": "`nights-watch/GRILL.md`"
+   },
+   "narrowed": "Among the Markdown files that link to `nights-watch/LIBRARY.md`, only `nights-watch/SKILL.md` and `nights-watch/GRILL.md` also link to `workflows/grill.js`.",
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-02"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:tests/test_atomic_decomposition_benchmark.py:copy.deepcopy+score | test in `tests/test_atomic_decomposition_benchmark.py` that calls `score`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-03"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "json",
+   "form": "lookup",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/dev:family=`\"nosweep-single\"`+stratum=`\"no-sweep\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/dev/` with top-level `stratum` set to `\"no-sweep\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-04"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "options",
+   "form": "lookup",
+   "fact": "option-shared:benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py+benchmarks/pilot-443-444-manager-save-tokens/rung2/verify_isolation.py | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-05"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "options",
+   "form": "count",
+   "fact": "option-shared:benchmarks/attention-rewrite/blind.py+benchmarks/attention-rewrite/score.py | command-line option declared in `benchmarks/attention-rewrite/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-06"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:argparse+sys | Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `argparse`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 18,
+    "files": 18,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-07"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "calls:benchmark-skill/scripts/run.py:_unload+sha | top-level function in `benchmark-skill/scripts/run.py` that calls `sha`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-08"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "imports",
+   "form": "every",
+   "fact": "import:json+pathlib | Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `pathlib`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/guard.py",
+    "line": null,
+    "what": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/guard.py`"
+   },
+   "narrowed": "Every Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `pathlib` except `benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/guard.py` also imports `json`.",
+   "knobs": {
+    "places": 21,
+    "files": 21,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "other folder"
+   },
+   "id": "t3-09"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "shell",
+   "form": "count",
+   "fact": "named-in:omv-dev-server/scripts:omv-dev-server/REMOTE.md | shell script in `omv-dev-server/scripts/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 16,
+    "files": 16,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-10"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/test:family=`\"sweep-registered\"`+stratum=`\"registered\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/test/` with top-level `family` set to `\"sweep-registered\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 79,
+    "files": 79,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-11"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "json",
+   "form": "no",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/test:family=`\"sweep-registered\"`+stratum=`\"missing\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/test/` with top-level `family` set to `\"sweep-registered\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 79,
+    "files": 79,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-12"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:statistics+time | Python file under `benchmarks/value-bench/` that imports `time`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-13"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "calls:workspace-map/scripts/build.py:re.search+read | top-level function in `workspace-map/scripts/build.py` that calls `read`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-14"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "functions",
+   "form": "no",
+   "fact": "calls:benchmark-skill/scripts/run.py:_prompt+sha | top-level function in `benchmark-skill/scripts/run.py` that calls `sha`",
+   "exception": {
+    "path": "benchmark-skill/scripts/run.py",
+    "line": 301,
+    "what": "`run`"
+   },
+   "narrowed": "No top-level function in `benchmark-skill/scripts/run.py` that calls `sha` except `run` also calls `_prompt`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-15"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:os+re | Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `os`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-16"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "options",
+   "form": "count",
+   "fact": "option-named-in:benchmarks/e2-sweep-fallback/plan.md | command-line option declared in `benchmarks/e2-sweep-fallback/scored.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-17"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:datetime+time | Python file under `benchmarks/value-bench/` that imports `time`",
+   "exception": {
+    "path": "benchmarks/value-bench/memory-palace/adapter.py",
+    "line": 14,
+    "what": "`benchmarks/value-bench/memory-palace/adapter.py`"
+   },
+   "narrowed": "No Python file under `benchmarks/value-bench/` that imports `time` except `benchmarks/value-bench/memory-palace/adapter.py` also imports `datetime`.",
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "other folder"
+   },
+   "id": "t3-18"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "links",
+   "form": "lookup",
+   "fact": "links-to:nights-watch/LIBRARY.md+nights-watch/TRIAGE.md | Markdown file that links to `nights-watch/LIBRARY.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-19"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "calls:workspace-map/scripts/build.py:re.match+read | top-level function in `workspace-map/scripts/build.py` that calls `read`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-20"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "lookup",
+   "fact": "import:pathlib+threading | Python file under `benchmarks/pilot-443-444-manager-save-tokens/` that imports `pathlib`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 34,
+    "files": 34,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-21"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "tests",
+   "form": "every",
+   "fact": "calls:tests/test_unslop_real_prose.py:analyze.decide+arms_from | test in `tests/test_unslop_real_prose.py` that calls `analyze.decide`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-22"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:invocation=None+not_ready_pr=`1` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/` with top-level `not_ready_pr` set to `1`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 11,
+    "files": 11,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-23"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "functions",
+   "form": "no",
+   "fact": "calls:benchmarks/e2-sweep-fallback/build.py:noroute_key+ready_numbers | top-level function in `benchmarks/e2-sweep-fallback/build.py` that calls `ready_numbers`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-24"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/gate:kind=`\"dispatch\"`+subkind=`\"K-nogrill\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/gate/` with top-level `kind` set to `\"dispatch\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-25"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "imports",
+   "form": "every",
+   "fact": "import:pathlib+sys | Python file under `benchmark-skill/` that imports `pathlib`",
+   "exception": {
+    "path": "benchmark-skill/proof/make_report.py",
+    "line": null,
+    "what": "`benchmark-skill/proof/make_report.py`"
+   },
+   "narrowed": "Every Python file under `benchmark-skill/` that imports `pathlib` except `benchmark-skill/proof/make_report.py` also imports `sys`.",
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-26"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "json",
+   "form": "lookup",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/gate:kind=`\"dispatch\"`+subkind=`\"D-blocked\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/gate/` with top-level `kind` set to `\"dispatch\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-27"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:benchmark-skill/JUDGING.md+benchmarks/context-plans/PROMPT.md | Markdown file that links to `benchmark-skill/JUDGING.md`",
+   "exception": {
+    "path": "benchmarks/context-plans/README.md",
+    "line": 9,
+    "what": "`benchmarks/context-plans/README.md`"
+   },
+   "narrowed": "Among the Markdown files that link to `benchmark-skill/JUDGING.md`, only `benchmarks/context-plans/RUNNING.md` and `benchmarks/context-plans/README.md` also link to `benchmarks/context-plans/PROMPT.md`.",
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-28"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "json",
+   "form": "lookup",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/keys/gate:backlog_path=`\"backlog.md\"`+mode=`\"full\"` | JSON file in `benchmarks/pilot-442-incremental-preflight/keys/gate/` with top-level `backlog_path` set to `\"backlog.md\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-29"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "functions",
+   "form": "every",
+   "fact": "used-in:benchmarks/attention-rewrite/score.py:tests/test_attention_rewrite_benchmark.py | top-level function other than `main` in `benchmarks/attention-rewrite/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-30"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "json",
+   "form": "no",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:kind=`\"dispatch\"`+subkind=`\"D-blocked\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"`",
+   "exception": {
+    "path": "benchmarks/pilot-439-slice-review/cases/dev/d12.json",
+    "line": null,
+    "what": "`benchmarks/pilot-439-slice-review/cases/dev/d12.json`"
+   },
+   "narrowed": "No JSON file in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"` except `benchmarks/pilot-439-slice-review/cases/dev/d12.json` also has its top-level `subkind` set to `\"D-blocked\"`.",
+   "knobs": {
+    "places": 10,
+    "files": 10,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-31"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "options",
+   "form": "only",
+   "fact": "option-shared:benchmarks/skill-context/benchmark.py+benchmarks/skill-context/report.py | command-line option declared in `benchmarks/skill-context/benchmark.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-32"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "used-in:benchmarks/value-bench/stats.py:benchmarks/value-bench/driver.py | top-level function in `benchmarks/value-bench/stats.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-33"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:tests/test_atomic_decomposition_benchmark.py:score+self.report | test in `tests/test_atomic_decomposition_benchmark.py` that calls `score`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-34"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "functions",
+   "form": "only",
+   "fact": "calls:workspace-map/scripts/build.py:clean+read | top-level function in `workspace-map/scripts/build.py` that calls `read`",
+   "exception": {
+    "path": "workspace-map/scripts/build.py",
+    "line": 104,
+    "what": "`first_heading`"
+   },
+   "narrowed": "Among the top-level functions in `workspace-map/scripts/build.py` that call `read`, only `purpose_from_readme` and `first_heading` also call `clean`.",
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-35"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "options",
+   "form": "no",
+   "fact": "option-shared:benchmarks/disk-space-script/efficient_run.py+benchmarks/disk-space-script/score.py | command-line option declared in `benchmarks/disk-space-script/score.py`",
+   "exception": {
+    "path": "benchmarks/disk-space-script/score.py",
+    "line": 161,
+    "what": "`--run-id`"
+   },
+   "narrowed": "No command-line option declared in `benchmarks/disk-space-script/score.py` except `--run-id` is also declared in `benchmarks/disk-space-script/efficient_run.py`.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-36"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "shell",
+   "form": "lookup",
+   "fact": "named-in:omv-dev-server/scripts:omv-dev-server/PITFALLS.md | shell script in `omv-dev-server/scripts/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 16,
+    "files": 16,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-37"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "json",
+   "form": "only",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:kind=`\"dispatch\"`+subkind=`\"K-nogrill\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"`",
+   "exception": {
+    "path": "benchmarks/pilot-439-slice-review/cases/dev/d05.json",
+    "line": null,
+    "what": "`benchmarks/pilot-439-slice-review/cases/dev/d05.json`"
+   },
+   "narrowed": "Among the JSON files in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"`, only `benchmarks/pilot-439-slice-review/cases/dev/d06.json` and `benchmarks/pilot-439-slice-review/cases/dev/d05.json` also have their top-level `subkind` set to `\"K-nogrill\"`.",
+   "knobs": {
+    "places": 10,
+    "files": 10,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-38"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "lookup",
+   "fact": "import:random+sys | Python file under `benchmarks/pilot-440-filing-bar/` that imports `sys`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 7,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-39"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "json",
+   "form": "no",
+   "fact": "field:benchmarks/pilot-439-slice-review/cases/dev:kind=`\"dispatch\"`+subkind=`\"N-off\"` | JSON file in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"`",
+   "exception": {
+    "path": "benchmarks/pilot-439-slice-review/cases/dev/d03.json",
+    "line": null,
+    "what": "`benchmarks/pilot-439-slice-review/cases/dev/d03.json`"
+   },
+   "narrowed": "No JSON file in `benchmarks/pilot-439-slice-review/cases/dev/` with top-level `kind` set to `\"dispatch\"` except `benchmarks/pilot-439-slice-review/cases/dev/d03.json` also has its top-level `subkind` set to `\"N-off\"`.",
+   "knobs": {
+    "places": 10,
+    "files": 10,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-40"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "options",
+   "form": "only",
+   "fact": "option-shared:benchmarks/disk-space-script/efficient_run.py+benchmarks/disk-space-script/harness.py | command-line option declared in `benchmarks/disk-space-script/efficient_run.py`",
+   "exception": {
+    "path": "benchmarks/disk-space-script/efficient_run.py",
+    "line": 158,
+    "what": "`--run-id`"
+   },
+   "narrowed": "Among the command-line options declared in `benchmarks/disk-space-script/efficient_run.py`, only `--jobs` and `--run-id` are also declared in `benchmarks/disk-space-script/harness.py`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-41"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "tests",
+   "form": "no",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_e2score.py:experiment+self.assertIn | test in `benchmarks/e2-sweep-fallback/test_e2score.py` that calls `experiment`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_e2score.py",
+    "line": 107,
+    "what": "`test_a_group_with_only_some_looks_run_is_waiting_not_decided`"
+   },
+   "narrowed": "No test in `benchmarks/e2-sweep-fallback/test_e2score.py` that calls `experiment` except `test_a_group_with_only_some_looks_run_is_waiting_not_decided` also calls `self.assertIn`.",
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-42"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "used-in:benchmarks/attention-rewrite/setup.py:tests/test_attention_rewrite_benchmark.py | top-level function other than `main` in `benchmarks/attention-rewrite/setup.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-43"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:benchmark-skill/JUDGING.md+benchmarks/context-plans/blind.py | Markdown file that links to `benchmark-skill/JUDGING.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-44"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "options",
+   "form": "no",
+   "fact": "option-shared:benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py+benchmarks/pilot-443-444-manager-save-tokens/rung2/scored.py | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-45"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "tests",
+   "form": "every",
+   "fact": "calls:tests/test_value_bench.py:self.assertRaises+self.patched | test in `tests/test_value_bench.py` that calls `self.assertRaises`",
+   "exception": {
+    "path": "tests/test_value_bench.py",
+    "line": 167,
+    "what": "`test_refuses_a_config_inside_the_real_config_folder`"
+   },
+   "narrowed": "Every test in `tests/test_value_bench.py` that calls `self.assertRaises` except `test_refuses_a_config_inside_the_real_config_folder` also calls `self.patched`.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-46"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:tests/test_context_plans_benchmark.py:Fraction+self.measured | test in `tests/test_context_plans_benchmark.py` that calls `self.measured`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-47"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "shell",
+   "form": "lookup",
+   "fact": "named-in:scripts:README.md | shell script in `scripts/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 21,
+    "files": 21,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-48"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "options",
+   "form": "count",
+   "fact": "option-shared:benchmarks/go-go-go-bg-wait/run.py+benchmarks/go-go-go-bg-wait/sandbox.py | command-line option declared in `benchmarks/go-go-go-bg-wait/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-49"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "options",
+   "form": "no",
+   "fact": "option-shared:benchmarks/e2-sweep-fallback/sample.py+benchmarks/e2-sweep-fallback/size_staged.py | command-line option declared in `benchmarks/e2-sweep-fallback/sample.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-50"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "functions",
+   "form": "only",
+   "fact": "calls:benchmark-skill/scripts/run.py:sha+validate | top-level function in `benchmark-skill/scripts/run.py` that calls `sha`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-51"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "options",
+   "form": "no",
+   "fact": "option-shared:benchmarks/pilot-443-444-manager-save-tokens/retire_keep.py+benchmarks/pilot-443-444-manager-save-tokens/run.py | command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/run.py",
+    "line": 206,
+    "what": "`--seed`"
+   },
+   "narrowed": "No command-line option declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py` except `--seed` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/retire_keep.py`.",
+   "knobs": {
+    "places": 10,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-52"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:tests/test_value_bench.py:self.args+self.assertNotIn | test in `tests/test_value_bench.py` that calls `self.args`",
+   "exception": {
+    "path": "tests/test_value_bench.py",
+    "line": 88,
+    "what": "`test_hosts_and_nsswitch_replaced`"
+   },
+   "narrowed": "Among the tests in `tests/test_value_bench.py` that call `self.args`, only `test_real_config_never_mounted_and_credentials_read_only_for_the_tokenless_check` and `test_hosts_and_nsswitch_replaced` also call `self.assertNotIn`.",
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-53"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "tests",
+   "form": "only",
+   "fact": "calls:tests/test_value_bench_stage2.py:self.assertIsNone+self.sandbox | test in `tests/test_value_bench_stage2.py` that calls `self.sandbox`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-54"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "options",
+   "form": "count",
+   "fact": "option-named-in:benchmarks/pilot-439-slice-review/README.md | command-line option declared in `benchmarks/pilot-439-slice-review/score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-55"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "count",
+   "fact": "calls:tests/test_value_bench.py:self.assertTrue+self.subTest | test in `tests/test_value_bench.py` that calls `self.assertTrue`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-56"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "functions",
+   "form": "every",
+   "fact": "used-in:benchmarks/e2-sweep-fallback/worlds.py:benchmarks/e2-sweep-fallback/run.py | top-level function in `benchmarks/e2-sweep-fallback/worlds.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/worlds.py",
+    "line": 11,
+    "what": "`registration`"
+   },
+   "narrowed": "Every top-level function in `benchmarks/e2-sweep-fallback/worlds.py` except `registration` is used in `benchmarks/e2-sweep-fallback/run.py`.",
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-57"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "functions",
+   "form": "every",
+   "fact": "used-in:benchmarks/e2-sweep-fallback/spend.py:benchmarks/e2-sweep-fallback/run.py | top-level function in `benchmarks/e2-sweep-fallback/spend.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-58"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:tests/test_value_bench_stage2.py:self.sandbox+self.subTest | test in `tests/test_value_bench_stage2.py` that calls `self.subTest`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-59"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "options",
+   "form": "lookup",
+   "fact": "option-shared:benchmarks/pilot-441-light-tier/run.py+benchmarks/pilot-441-light-tier/score.py | command-line option declared in `benchmarks/pilot-441-light-tier/run.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 8,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-60"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "used-in:benchmarks/e2-sweep-fallback/e2score.py:benchmarks/e2-sweep-fallback/make_experiments.py | top-level function other than `main` in `benchmarks/e2-sweep-fallback/e2score.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-61"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "json",
+   "form": "no",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:open=`24`+updated=`2` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/` with top-level `updated` set to `2`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-62"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:contextlib+pathlib | Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `pathlib`",
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py",
+    "line": 11,
+    "what": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py`"
+   },
+   "narrowed": "No Python file under `benchmarks/pilot-443-444-manager-save-tokens/rung2/` that imports `pathlib` except `benchmarks/pilot-443-444-manager-save-tokens/rung2/spend.py` also imports `contextlib`.",
+   "knobs": {
+    "places": 21,
+    "files": 21,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-63"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "imports",
+   "form": "every",
+   "fact": "import:itertools+sys | Python file in the repository that imports `itertools`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-64"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "count",
+   "fact": "import:json+random | Python file under `tests/` that imports `json`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 14,
+    "files": 14,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-65"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "tests",
+   "form": "lookup",
+   "fact": "calls:benchmarks/e2-sweep-fallback/test_e2score.py:self.assertNotEqual+with_rates | test in `benchmarks/e2-sweep-fallback/test_e2score.py` that calls `with_rates`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-66"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "shell",
+   "form": "count",
+   "fact": "named-in:scripts:CONTRIBUTING.md | shell script in `scripts/`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 21,
+    "files": 21,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-67"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "tests",
+   "form": "no",
+   "fact": "calls:tests/test_value_bench_stage2.py:self.patches+self.problems | test in `tests/test_value_bench_stage2.py` that calls `self.patches`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 6,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-68"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "lookup",
+   "fact": "import:fractions+sys | Python file under `tests/` that imports `sys`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 12,
+    "files": 12,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-69"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "imports",
+   "form": "every",
+   "fact": "import:itertools+json | Python file in the repository that imports `itertools`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-70"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "lookup",
+   "fact": "used-in:benchmarks/pilot-440-filing-bar/cells.py:benchmarks/pilot-440-filing-bar/grader.py | top-level function in `benchmarks/pilot-440-filing-bar/cells.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-71"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "json",
+   "form": "every",
+   "fact": "field:benchmarks/pilot-442-incremental-preflight/cases/test:expect=`\"incremental\"`+updated=`2` | JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/` with top-level `updated` set to `2`",
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/cases/test/t48.json",
+    "line": null,
+    "what": "`benchmarks/pilot-442-incremental-preflight/cases/test/t48.json`"
+   },
+   "narrowed": "Every JSON file in `benchmarks/pilot-442-incremental-preflight/cases/test/` with top-level `updated` set to `2` except `benchmarks/pilot-442-incremental-preflight/cases/test/t48.json` also has its top-level `expect` set to `\"incremental\"`.",
+   "knobs": {
+    "places": 6,
+    "files": 6,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same folder"
+   },
+   "id": "t3-72"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "json",
+   "form": "count",
+   "fact": "field:benchmarks/e2-sweep-fallback/cases/test:family=`\"nosweep-single\"`+stratum=`\"no-sweep\"` | JSON file in `benchmarks/e2-sweep-fallback/cases/test/` with top-level `stratum` set to `\"no-sweep\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 44,
+    "files": 44,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-73"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_plain",
+   "level": 3,
+   "family": "imports",
+   "form": "lookup",
+   "fact": "import:os+sys | Python file under `benchmark-skill/` that imports `sys`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 7,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-74"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "imports",
+   "form": "no",
+   "fact": "import:contextlib+sys | Python file under `benchmarks/value-bench/` that imports `sys`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 7,
+    "files": 7,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-75"
+  },
+  {
+   "status": "refuted",
+   "stratum": "overstated",
+   "level": 3,
+   "family": "functions",
+   "form": "every",
+   "fact": "used-in:benchmarks/e2-sweep-fallback/spend.py:benchmarks/e2-sweep-fallback/author.py | top-level function in `benchmarks/e2-sweep-fallback/spend.py`",
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/spend.py",
+    "line": 55,
+    "what": "`spent`"
+   },
+   "narrowed": "Every top-level function in `benchmarks/e2-sweep-fallback/spend.py` except `spent` is used in `benchmarks/e2-sweep-fallback/author.py`.",
+   "knobs": {
+    "places": 5,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": "same file"
+   },
+   "id": "t3-76"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "links",
+   "form": "lookup",
+   "fact": "links-to:benchmark-skill/JUDGING.md+benchmarks/context-plans/judge-prompt.md | Markdown file that links to `benchmark-skill/JUDGING.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-77"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "json",
+   "form": "lookup",
+   "fact": "field:benchmarks/pilot-440-filing-bar/cases/dev:round=`\"re-review\"`+surface=`\"review\"` | JSON file in `benchmarks/pilot-440-filing-bar/cases/dev/` with top-level `surface` set to `\"review\"`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 23,
+    "files": 23,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-78"
+  },
+  {
+   "status": "confirmed",
+   "stratum": "true_broad",
+   "level": 3,
+   "family": "links",
+   "form": "only",
+   "fact": "links-to:nights-watch/LIBRARY.md+nights-watch/RANGING.md | Markdown file that links to `nights-watch/LIBRARY.md`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 5,
+    "files": 5,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-79"
+  },
+  {
+   "status": "refuted",
+   "stratum": "false_plain",
+   "level": 3,
+   "family": "functions",
+   "form": "count",
+   "fact": "used-in:benchmarks/unslop/real-prose/build_pool.py:tests/test_unslop_real_prose.py | top-level function other than `main` in `benchmarks/unslop/real-prose/build_pool.py`",
+   "exception": null,
+   "narrowed": null,
+   "knobs": {
+    "places": 9,
+    "files": 1,
+    "facts_combined": 2,
+    "grep_settles": false,
+    "exception_distance": null
+   },
+   "id": "t3-80"
+  }
+ ]
+}

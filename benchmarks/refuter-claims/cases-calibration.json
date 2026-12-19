@@ -1,0 +1,636 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "seed": 20261219,
+ "cases": [
+  {
+   "level": 1,
+   "cluster": "functions: benchmarks/attention-rewrite/harness/buildtest.py",
+   "claim": "All top-level functions in `benchmarks/attention-rewrite/harness/buildtest.py` have a docstring.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-01"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_authoring.py",
+   "claim": "Among the tests in `benchmarks/e2-sweep-fallback/test_authoring.py`, only `test_malformed_specs_are_retired_by_rule_and_the_rest_validate` calls `build.make_case`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-02"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/atomic-decomposition/harness.py",
+   "claim": "None of the command-line options declared in `benchmarks/atomic-decomposition/harness.py` are declared with `action='store_true'`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-03"
+  },
+  {
+   "level": 1,
+   "cluster": "links: systematic-debugging/SKILL.md",
+   "claim": "All relative links in `systematic-debugging/SKILL.md` resolve to a path under `systematic-debugging/`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-04"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_limit.py",
+   "claim": "Among the tests in `benchmarks/e2-sweep-fallback/test_limit.py`, only `test_only_an_api_error_of_status_500_or_more_or_an_overloaded_type_is_transient` calls `self.assertFalse`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-05"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: tests/test_disk_space_script_benchmark.py",
+   "claim": "No `subprocess.run` call in `tests/test_disk_space_script_benchmark.py` passes `stdout=`.",
+   "whyLoadBearing": "The shared wrapper that replaces these calls is written to fit this.",
+   "id": "c1-06"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Exactly 1 of the 5 `subprocess.run` calls in `benchmarks/pilot-442-incremental-preflight/harness.py` pass `capture_output=True`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-07"
+  },
+  {
+   "level": 1,
+   "cluster": "functions: benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py",
+   "claim": "Every top-level function in `benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py` takes a parameter named `cfg`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-08"
+  },
+  {
+   "level": 1,
+   "cluster": "links: benchmarks/disk-space-script/README.md",
+   "claim": "Exactly 12 of the 14 relative links in `benchmarks/disk-space-script/README.md` resolve to a path under `benchmarks/`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-09"
+  },
+  {
+   "level": 1,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Exactly 4 of the 14 top-level functions in `benchmarks/pilot-442-incremental-preflight/harness.py` take a parameter named `arm`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-10"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: tests/test_attention_rewrite_benchmark.py",
+   "claim": "No `card` call in `tests/test_attention_rewrite_benchmark.py` passes `candidate_pin=`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-11"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/value-bench/bench.py",
+   "claim": "The `--cases` option of `benchmarks/value-bench/bench.py` does not have a fixed list of `choices`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-12"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: benchmarks/value-bench/dream-lessons/adapter.py",
+   "claim": "Exactly 4 of the 6 `subprocess.run` calls in `benchmarks/value-bench/dream-lessons/adapter.py` pass `env=`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-13"
+  },
+  {
+   "level": 1,
+   "cluster": "links: nights-watch/GRILL.md",
+   "claim": "The link to `LIBRARY.md` in `nights-watch/GRILL.md` resolves to a path under `tests/`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-14"
+  },
+  {
+   "level": 1,
+   "cluster": "links: save-tokens/SKILL.md",
+   "claim": "The link to `../nights-watch/TRIAGE.md` in `save-tokens/SKILL.md` resolves to a path under `nights-watch/`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-15"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_authoring.py",
+   "claim": "The test `test_an_authoring_batch_is_charged_to_the_ledger_and_stops_at_the_cap` in `benchmarks/e2-sweep-fallback/test_authoring.py` calls `author.slots`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-16"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/manager-modes/score.py",
+   "claim": "The `--splits` option of `benchmarks/manager-modes/score.py` does not have help text.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-17"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "The `--fraction` option of `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` does not have an explicit `default=`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-18"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_limit.py",
+   "claim": "Among the tests in `benchmarks/e2-sweep-fallback/test_limit.py`, only `test_the_message_of_a_real_refusal_is_one_and_a_warning_alone_is_not` calls `run.usage_limit`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-19"
+  },
+  {
+   "level": 1,
+   "cluster": "functions: benchmarks/attention-rewrite/harness/dbcompat.py",
+   "claim": "Exactly 5 of the 7 top-level functions in `benchmarks/attention-rewrite/harness/dbcompat.py` take a parameter named `db`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-20"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "The call on line 186 is the only `subprocess.run` call in `benchmarks/pilot-442-incremental-preflight/harness.py` that passes `cwd=`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-21"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmark-skill/proof/gate_proof.py",
+   "claim": "The `--out` option of `benchmark-skill/proof/gate_proof.py` has help text.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c1-22"
+  },
+  {
+   "level": 1,
+   "cluster": "calls: benchmarks/value-bench/dream-lessons/adapter.py",
+   "claim": "The call on line 234 is the only `subprocess.run` call in `benchmarks/value-bench/dream-lessons/adapter.py` that passes `check=True`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-23"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmark-skill/proof/gate_proof.py",
+   "claim": "No command-line option declared in `benchmark-skill/proof/gate_proof.py` is declared with `type=int`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-24"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_authoring.py",
+   "claim": "`test_an_authoring_batch_is_charged_to_the_ledger_and_stops_at_the_cap` is the only test in `benchmarks/e2-sweep-fallback/test_authoring.py` that calls `self.assertFalse`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-25"
+  },
+  {
+   "level": 1,
+   "cluster": "links: save-tokens/SKILL.md",
+   "claim": "Exactly 4 of the 14 relative links in `save-tokens/SKILL.md` resolve to a path under `handoff/`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c1-26"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "`--state` is the only command-line option declared in `benchmarks/pilot-442-incremental-preflight/harness.py` that is declared with `required=True`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-27"
+  },
+  {
+   "level": 1,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/author.py`, only `--round` has a fixed list of `choices`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c1-28"
+  },
+  {
+   "level": 1,
+   "cluster": "links: formal-check/CREATE.md",
+   "claim": "Every relative link in `formal-check/CREATE.md` resolves to a path under `formal-check/`.",
+   "whyLoadBearing": "The documents are about to be moved, and the redirects rely on it.",
+   "id": "c1-29"
+  },
+  {
+   "level": 1,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_limit.py",
+   "claim": "The test `test_a_rerun_without_continue_refuses_the_folder_and_continue_refuses_a_void_run` in `benchmarks/e2-sweep-fallback/test_limit.py` does not call `self.assertEqual`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c1-30"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: io",
+   "claim": "Exactly 3 of the 17 Python files that import `io` are under `tests/`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-01"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/disk-space-script/`",
+   "claim": "All Python files under `benchmarks/disk-space-script/` import `sys`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-02"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-441-light-tier/`",
+   "claim": "Exactly 3 of the 10 Python files under `benchmarks/pilot-441-light-tier/` import `argparse`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c2-03"
+  },
+  {
+   "level": 2,
+   "cluster": "links: omv-dev-server/DEVCONTAINER.md",
+   "claim": "Exactly 5 of the 271 Markdown files in the repository link to `omv-dev-server/DEVCONTAINER.md`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-04"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `scripts/`",
+   "claim": "No shell script under `scripts/` runs `docker`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c2-05"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` calls `integrity_problems()`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-06"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-440-filing-bar/harness.py",
+   "claim": "Exactly 4 of the 287 Python files in the repository call `load_record()`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-07"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/attention-rewrite/harness/buildtest.py",
+   "claim": "Exactly 2 of the 287 Python files in the repository call `ancestor_build_files()`.",
+   "whyLoadBearing": "The module is about to be split, and the cut follows from it.",
+   "id": "c2-08"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Exactly 8 of the 60 JSON files in `benchmarks/disk-space-script/cases/dev/` have their top-level `os` set to `\"windows\"`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-09"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "claim": "No `raise` statement under `benchmarks/pilot-443-444-manager-save-tokens/` raises `KeyError`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c2-10"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/`, only `benchmarks/attention-rewrite/harness/ctrlc.py` imports `ctypes`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-11"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/`",
+   "claim": "No `shutil.copytree` call under `benchmarks/` passes `dirs_exist_ok=True`.",
+   "whyLoadBearing": "The shared wrapper that replaces these calls is written to fit this.",
+   "id": "c2-12"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/disk-space-script/`",
+   "claim": "None of the `raise` statements under `benchmarks/disk-space-script/` raise `IndexError`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-13"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-440-filing-bar/retired/suite1-test",
+   "claim": "`benchmarks/pilot-440-filing-bar/retired/suite1-test/t10.json` is the only JSON file in `benchmarks/pilot-440-filing-bar/retired/suite1-test/` that has its top-level `round` set to `\"re-review\"`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-14"
+  },
+  {
+   "level": 2,
+   "cluster": "links: triage/AGENT-BRIEF.md",
+   "claim": "Among the Markdown files in the repository, only `triage/SKILL.md` links to `triage/AGENT-BRIEF.md`.",
+   "whyLoadBearing": "The documents are about to be moved, and the redirects rely on it.",
+   "id": "c2-15"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "None of the `subprocess.run` calls under `tests/` pass `encoding=`.",
+   "whyLoadBearing": "The shared wrapper that replaces these calls is written to fit this.",
+   "id": "c2-16"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/value-bench/bench.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/value-bench/bench.py` calls `freeze_problems()`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c2-17"
+  },
+  {
+   "level": 2,
+   "cluster": "links: omv-dev-server/PITFALLS.md",
+   "claim": "Exactly 2 of the 271 Markdown files in the repository link to `omv-dev-server/PITFALLS.md`.",
+   "whyLoadBearing": "The documents are about to be moved, and the redirects rely on it.",
+   "id": "c2-18"
+  },
+  {
+   "level": 2,
+   "cluster": "links: formal-check/MAINTAIN.md",
+   "claim": "`.claude/skills/merge-guard-shapes/SKILL.md` is the only `SKILL.md` file outside `archive/` that links to `formal-check/MAINTAIN.md`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-19"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Among the JSON files in `benchmarks/disk-space-script/cases/dev/`, only `benchmarks/disk-space-script/cases/dev/d11.json` has a top-level `not_ran` field.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-20"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/disk-space-script/`",
+   "claim": "Exactly 10 of the 14 `raise` statements under `benchmarks/disk-space-script/` raise `SystemExit`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c2-21"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-439-slice-review/cases/test",
+   "claim": "Exactly 10 of the 72 JSON files in `benchmarks/pilot-439-slice-review/cases/test/` have their top-level `family` set to `\"D\"`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c2-22"
+  },
+  {
+   "level": 2,
+   "cluster": "links: formal-check/CREATE.md",
+   "claim": "Exactly 5 of the 271 Markdown files in the repository link to `formal-check/CREATE.md`.",
+   "whyLoadBearing": "The documents are about to be moved, and the redirects rely on it.",
+   "id": "c2-23"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-441-light-tier/`",
+   "claim": "`benchmarks/pilot-441-light-tier/pipeline_test.py` is the only Python file under `benchmarks/pilot-441-light-tier/` that imports `copy`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c2-24"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/`",
+   "claim": "Exactly 36 of the 80 `argparse.ArgumentParser` calls under `benchmarks/` pass `description=`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c2-25"
+  },
+  {
+   "level": 2,
+   "cluster": "links: nights-watch/TRIAGE.md",
+   "claim": "Exactly 5 of the 271 Markdown files in the repository link to `nights-watch/TRIAGE.md`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-26"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "Exactly 5 of the 12 `subprocess.run` calls under `tests/` pass `check=True`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-27"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "All Python files under `benchmarks/pilot-442-incremental-preflight/` import `json`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c2-28"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `omv-dev-server/`",
+   "claim": "No shell script under `omv-dev-server/` runs `find`.",
+   "whyLoadBearing": "The container image for these scripts is being trimmed to match it.",
+   "id": "c2-29"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "claim": "Exactly 16 of the 22 `raise` statements under `benchmarks/pilot-443-444-manager-save-tokens/` raise `ValueError`.",
+   "whyLoadBearing": "The caller that handles these errors is being rewritten around it.",
+   "id": "c2-30"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "No test in `benchmarks/e2-sweep-fallback/test_harness.py` that calls `self.assertTrue` also calls `build.run`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-01"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/scored.py",
+   "claim": "No top-level function in `benchmarks/e2-sweep-fallback/scored.py` that calls `json.loads` also calls `e2score.open_pr`.",
+   "whyLoadBearing": "The module is about to be split, and the cut follows from it.",
+   "id": "c3-02"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_disk_space_script_benchmark.py",
+   "claim": "Exactly 2 of the 6 tests in `tests/test_disk_space_script_benchmark.py` that call `self.assertLessEqual` also call `self.assertGreater`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-03"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/pool",
+   "claim": "Exactly 117 of the 122 JSON files in `benchmarks/disk-space-script/cases/pool/` with top-level `os` set to `\"linux\"` also have a top-level `examples` field.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-04"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-439-slice-review/author.py",
+   "claim": "Exactly 3 of the 5 command-line options declared in `benchmarks/pilot-439-slice-review/author.py` are also declared in `benchmarks/pilot-439-slice-review/run.py`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-05"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/pool",
+   "claim": "Exactly 106 of the 122 JSON files in `benchmarks/disk-space-script/cases/pool/` with top-level `os` set to `\"linux\"` also have a top-level `not_ran` field.",
+   "whyLoadBearing": "The loader for this data is being tightened to match it.",
+   "id": "c3-06"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Exactly 4 of the 7 command-line options declared in `benchmarks/pilot-442-incremental-preflight/harness.py` are named in `benchmarks/pilot-442-incremental-preflight/README.md`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-07"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/author.py`, only `--jobs` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-08"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "None of the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` are also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-09"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_workspace_map.py",
+   "claim": "All tests in `tests/test_workspace_map.py` that call `self.map_md` also call `make_repo`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-10"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-439-slice-review/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-439-slice-review/author.py`, only `--state` is also declared in `benchmarks/pilot-439-slice-review/score.py`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-11"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_disk_space_script_benchmark.py",
+   "claim": "No test in `tests/test_disk_space_script_benchmark.py` that calls `self.assertLessEqual` also calls `self.assertLess`.",
+   "whyLoadBearing": "The test helpers are being merged on the strength of it.",
+   "id": "c3-12"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/` that import `statistics`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-13"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "The top-level function `smoke` in `benchmarks/pilot-442-incremental-preflight/efficient_run.py`, which calls `json.dumps`, does not call `subject_env`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-14"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Exactly 5 of the 9 Python files under `benchmarks/e2-sweep-fallback/` that import `argparse` also import `pathlib`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-15"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-442-incremental-preflight/keys/test",
+   "claim": "Exactly 16 of the 48 JSON files in `benchmarks/pilot-442-incremental-preflight/keys/test/` with top-level `backlog_path` set to `\"backlog.md\"` also have their top-level `mode` set to `\"full\"`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-16"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-442-incremental-preflight/harness.py`, only `--splits` is also declared in `benchmarks/pilot-442-incremental-preflight/selftest.py`.",
+   "whyLoadBearing": "The launcher that starts this script builds its command line from it.",
+   "id": "c3-17"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/e2-sweep-fallback/author.py",
+   "claim": "None of the command-line options declared in `benchmarks/e2-sweep-fallback/author.py` are also declared in `benchmarks/e2-sweep-fallback/size_provisional.py`.",
+   "whyLoadBearing": "The launcher that starts this script builds its command line from it.",
+   "id": "c3-18"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Exactly 6 of the 23 Python files under `benchmarks/` that import `time` also import `uuid`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-19"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/disk-space-script/harness.py",
+   "claim": "None of the top-level functions in `benchmarks/disk-space-script/harness.py` that call `json.dumps` also call `grade_run`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-20"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py`, only `--model` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-21"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-443-444-manager-save-tokens/cases/dev",
+   "claim": "Every JSON file in `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/` with top-level `stratum` set to `\"need\"` also has a top-level `env` field.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-22"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_value_bench_dream_lessons.py",
+   "claim": "Exactly 6 of the 33 tests in `tests/test_value_bench_dream_lessons.py` that call `self.assertEqual` also call `self.adapter`.",
+   "whyLoadBearing": "The test helpers are being merged on the strength of it.",
+   "id": "c3-23"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-439-slice-review/run.py",
+   "claim": "The `--trials` option of `benchmarks/pilot-439-slice-review/run.py` is also declared in `benchmarks/pilot-439-slice-review/score.py`.",
+   "whyLoadBearing": "The launcher that starts this script builds its command line from it.",
+   "id": "c3-24"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/` that import `random`, only `benchmarks/e2-sweep-fallback/run.py` also imports `time`.",
+   "whyLoadBearing": "The list of what this code needs at run time is taken from it.",
+   "id": "c3-25"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Every JSON file in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also has a top-level `ask` field.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "c3-26"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/e2-sweep-fallback/run.py",
+   "claim": "The `--state` option of `benchmarks/e2-sweep-fallback/run.py` is also declared in `benchmarks/e2-sweep-fallback/verify_isolation.py`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-27"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "All tests in `benchmarks/e2-sweep-fallback/test_harness.py` that call `self.assertNotIn` also call `self.build`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "c3-28"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Exactly 25 of the 26 JSON files in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also have their top-level `os` set to `\"linux\"`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "c3-29"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/run.py",
+   "claim": "The top-level function `run_one` in `benchmarks/e2-sweep-fallback/run.py`, which calls `subprocess.run`, also calls `cell_of`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "c3-30"
+  }
+ ]
+}
