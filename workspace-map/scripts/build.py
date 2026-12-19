@@ -80,6 +80,7 @@ def parse_remote(url):
     if not url:
         return None, None, None
     u = re.sub(r"\.git$", "", url.strip().rstrip("/"))
+    u = re.sub(r"^[a-z+]+://[^/]*", lambda m: m.group(0).lower(), u, flags=re.I)
     m = re.match(r"(?:https?://[^/]*dev\.azure\.com/|git@ssh\.dev\.azure\.com:v3/)([^/]+)/([^/]+)/(?:_git/)?([^/]+)$", u) \
         or re.match(r"https?://([^./]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)$", u)
     if m:
@@ -89,7 +90,7 @@ def parse_remote(url):
     m = re.match(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[:/](.+)$", u)
     if not m:
         return "other", None, u.lower()
-    host, path = m.group(1), m.group(2).lstrip("/")
+    host, path = m.group(1).lower(), m.group(2).lstrip("/")
     kind = "github" if host == "github.com" else "other"
     return kind, f"{host}/{path.split('/')[0]}", f"{host}/{path}".lower()
 

@@ -110,6 +110,28 @@ class WorkspaceMapTest(unittest.TestCase):
         dup_lines = [l for l in self.map_md().splitlines() if "duplicate" in l]
         self.assertTrue(any("2026-03-01" in l and "2025-01-01" in l for l in dup_lines), dup_lines)
 
+    def test_duplicate_clone_without_commits_has_no_date(self):
+        make_repo(self.root / "lib", "https://github.com/acme/lib", date="2026-03-01T00:00:00")
+        empty = self.root / "empty" / "lib"
+        empty.mkdir(parents=True)
+        subprocess.run(GIT + ["-C", str(empty), "init", "-q"], check=True, capture_output=True)
+        subprocess.run(GIT + ["-C", str(empty), "remote", "add", "origin", "https://github.com/acme/lib"],
+                       check=True, capture_output=True)
+        _, data = self.build_and_load()
+        self.assertEqual(data["duplicates"], [["empty/lib", "lib"]])
+        dup_lines = [l for l in self.map_md().splitlines() if l.startswith("lib | repo") and "duplicate" in l]
+        self.assertEqual(len(dup_lines), 1)
+        self.assertTrue(dup_lines[0].endswith("duplicate of empty/lib"), dup_lines)
+
+    def test_remote_scheme_and_host_case_do_not_hide_duplicates(self):
+        make_repo(self.root / "lib", "https://github.com/acme/lib.git")
+        make_repo(self.root / "old" / "lib", "HTTPS://GitHub.com/acme/lib.git")
+        make_repo(self.root / "other" / "lib", "git@GitHub.COM:acme/lib")
+        repos, data = self.build_and_load()
+        self.assertEqual(data["duplicates"], [["lib", "old/lib", "other/lib"]])
+        self.assertEqual(repos["old/lib"]["host"], "github")
+        self.assertEqual(repos["old/lib"]["system"], "github.com/acme")
+
     def test_repo_deleted_between_runs_is_missing(self):
         make_repo(self.root / "keep", "https://github.com/acme/keep")
         gone = make_repo(self.root / "gone", "https://github.com/acme/gone.git")
