@@ -17,7 +17,9 @@ from statistics import NormalDist
 NORMAL = NormalDist()
 DEFAULTS = {"margin": 0.10, "alpha": 0.05, "min_clusters": 1, "quality_floor": 0.0, "futility": 0.05,
             "last_allowed_suite": True, "earlier_suite_effects": [], "sampling": "representative",
-            "holdout_frozen": True, "grader_validated": True}
+            "holdout_frozen": True, "grader_validated": True, "a_is_control": False}
+BAND = (0.20, 0.60)
+SMALL = "small gain: the interval lies within the margin"
 
 
 def tq(p, df):
@@ -75,7 +77,7 @@ def schedule(spec):
             by_stratum[s] = [c for c in by_stratum[s] if c in pick]
         ids = rng.sample(by_stratum[s], len(by_stratum[s]))
         keyed += [((i + rng.random()) / len(ids), c, s) for i, c in enumerate(ids)]
-        frac = spec.get("control_fraction", 1.0)
+        frac = 0 if decision(spec)["a_is_control"] else spec.get("control_fraction", 1.0)
         control |= set(rng.sample(ids, max(1, round(frac * len(ids)))) if frac else [])
     extra = max(0, min(spec.get("arms_per_case", len(spec["edits"]) + 1), len(arms)) - 2)
     others = [a for a in arms if a not in (base, full)]
@@ -198,6 +200,13 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
     return out
 
 
+def paired_p(obs, order):
+    """One-sided exact paired test: the chance of at least this many wins among the cases only one arm passed, if B does nothing."""
+    flips = [sum(y if all(bits) else -y for bits, y in obs[c]["runs"] if all(bits) or not any(bits)) for c in order]
+    wins, n = flips.count(1), flips.count(1) + flips.count(-1)
+    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
+
+
 def conditional_power(est, parts, n_now, n_final, level_final, margin):
     """Chance of a decisive verdict at the last look if the current estimate is the true effect.
 
@@ -208,8 +217,8 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin):
     s = max(1e-9, se_f * math.sqrt(1 - 1 / grow))
     z = NORMAL.inv_cdf(1 - level_final)
     cdf = lambda x: NORMAL.cdf((x - est) / s)
-    lo, hi = -margin + z * se_f, margin - z * se_f
-    power = 1 - cdf(margin + z * se_f) + cdf(-margin - z * se_f)
+    lo, hi = -margin + z * se_f, min(z * se_f, margin - z * se_f)
+    power = 1 - cdf(z * se_f) + cdf(-margin - z * se_f)
     return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
@@ -221,12 +230,12 @@ def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
         return "INCONCLUSIVE", "floor effect" if a_rate <= m else "ceiling: run the next rung"
     if any(e < -m for e in dec["earlier_suite_effects"]):
         return "INCONCLUSIVE", "earlier loss"
-    if sens is None or sens <= m:
+    if not dec["a_is_control"] and (sens is None or sens <= m):
         return "INCONCLUSIVE", "skill not visible" if sens is not None else "control not run"
     if b_rate < dec["quality_floor"] or blocked:
         return "INCONCLUSIVE", "quality floor or critical case not met"
-    if lo > m:
-        return "IMPROVEMENT", ""
+    if lo > 0:
+        return "IMPROVEMENT", SMALL if hi <= m else ""
     if lo >= -m and hi <= m:
         return "NO_MEANINGFUL_CHANGE", ""
     return "INCONCLUSIVE", "ceiling" if ceiling else "interval straddles the margin"
@@ -295,6 +304,8 @@ def evaluate(spec, sched, obs, gate_obs):
                 continue
             t = tq(1 - level[c][i], df)
             lo, hi = e - t * se, e + t * se
+            if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
+                lo = 0.0
             verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
@@ -400,7 +411,7 @@ def beta_truth(spec, plan, rng):
             if abs(d) > room + 1e-9:
                 raise ValueError(f"effect {d} of {e} in {c['stratum']} exceeds the room {room:.2f}")
             fixes.append(d / room if room else 0.0)
-        truth[c["id"]] = {"p": arm_probs(arms, draw(st["a"]), fixes, rng.random()), "control": draw(st["control"])}
+        truth[c["id"]] = {"p": arm_probs(arms, draw(st["a"]), fixes, rng.random()), "control": draw(st.get("control", 0.0))}
     return truth
 
 
@@ -416,8 +427,11 @@ def plan(p):
     expected = {"full": sum(effect.values())}
     if len(edits) > 1:
         expected.update(effect)
-    want = {c: "IMPROVEMENT" if x > dec["margin"] else "REGRESSION" if x < -dec["margin"] else "NO_MEANINGFUL_CHANGE"
+    want = {c: "IMPROVEMENT" if x > 1e-9 else "REGRESSION" if x < -dec["margin"] else "NO_MEANINGFUL_CHANGE"
             for c, x in expected.items()}
+    low, high = BAND if want["full"] == "IMPROVEMENT" else (1 - BAND[1], 1 - BAND[0])
+    calibrated = next((r for r in p.get("calibration", []) if low <= r["a"] / r["n"] <= high
+                       and ("control" not in r or (r["a"] - r["control"]) / r["n"] > dec["margin"])), None)
     rows = []
     for n in p["case_counts"]:
         counts = {s: max(1, round(n * shares[s] / total)) for s in shares}
@@ -442,7 +456,8 @@ def plan(p):
     target = p.get("target", 0.8)
     ok = [r["cases"] for r in rows if all(v >= target for v in r["chance_of_expected_verdict"].values())]
     return {"expected_effect": {c: round(x, 3) for c, x in expected.items()}, "expected_verdict": want, "rows": rows,
-            "smallest_cases_reaching_target": min(ok) if ok else None, "target": target, "aliases": aliases(p)}
+            "smallest_cases_reaching_target": min(ok) if ok else None, "target": target, "band": [low, high],
+            "calibrated": calibrated, "aliases": aliases(p)}
 
 
 def main(argv=None):
