@@ -70,8 +70,9 @@ repeats first.
 
 ## Checks
 
-- The checker refused 279 of 31,855 candidates (0.9%) and none of the 330 selected claims. All 279 rest on
-  code inside a string, which readers count differently.
+- The checker refused 279 of 31,855 candidates (0.9%) and none of the 330 selected claims. Of these, 271
+  rest on code inside a string and 8 on a function that is passed on without a call; readers count both
+  differently.
 - Balanced accuracy on both files: always confirmed 50.0%, always refuted 50.0%, refuted whenever a broad word
   appears 50.0%.
 - A word-count guesser trained on the calibration claims scores 52.1% on the test claims.
