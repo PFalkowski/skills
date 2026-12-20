@@ -1,6 +1,6 @@
 ---
 name: nights-watch
-description: 'Continuously patrol issues, code or PRs and pick up tickets; never merge or approve. Use for "man the wall".'
+description: 'Continuously patrol issues, code or PRs and pick up tickets; use for "man the wall".'
 license: MIT
 metadata:
   author: Piotr Falkowski
