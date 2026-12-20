@@ -1,0 +1,5624 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "seed": 20261219,
+ "keys": [
+  {
+   "id": "m1-01",
+   "twin": "1.0",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `cluster_pass` and `summarize` take a parameter named `graded`",
+     "holds": false
+    },
+    {
+     "text": "`load_cells` and `report` call `json.loads`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `json.loads` stays inside `load_cells` and `report`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-441-light-tier/score.py",
+    "line": 148,
+    "what": "`saving_report`"
+   },
+   "narrowed": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions, of which only `cluster_pass`, `summarize` and `saving_report` take a parameter named `graded`. `load_cells` and `report` call `json.loads`, so a change to how the module calls `json.loads` stays inside `load_cells` and `report`.",
+   "narrowed_clause": "of which only `cluster_pass`, `summarize` and `saving_report` take a parameter named `graded`",
+   "need_clause": 2,
+   "members": [
+    "`load_cells`",
+    "`report`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-02",
+   "twin": "1.13",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/unslop/real-prose/grade_real.py` has 10 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `grade` calls `word_count`",
+     "holds": true
+    },
+    {
+     "text": "`run` and `self_test` call `grade`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `grade` stays inside `run` and `self_test`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`rule_kept`",
+    "`load_cases`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-03",
+   "twin": "1.5",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/cases.py` has 3 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "none of which raise `IndexError`",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 63 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-441-light-tier/cases.py",
+    "line": 60,
+    "what": "the `raise` on line 60"
+   },
+   "narrowed": "`benchmarks/pilot-441-light-tier/cases.py` has 3 `raise` statements, none of which raise `IndexError`. The `raise` on line 63 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module except the `raise` on line 60.",
+   "narrowed_clause": "catching `ValueError` is enough for every `raise` in the module except the `raise` on line 60",
+   "need_clause": 1,
+   "members": [
+    "the `raise` on line 68"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-04",
+   "twin": "1.7",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/harness/scorecard.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`environment` calls `platform.version`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `platform.version` stays inside `environment`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `environment` calls `shutil.which`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`environment`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-05",
+   "twin": "1.12",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/manager-modes/score.py` declares 5 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--markdown` has help text",
+     "holds": false
+    },
+    {
+     "text": "`tests/test_manager_modes_benchmark.py` calls the module's `parse_cells()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `parse_cells()` touches no Python file besides this one and `tests/test_manager_modes_benchmark.py`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/manager-modes/score.py",
+    "line": 222,
+    "what": "`--run`"
+   },
+   "narrowed": "`benchmarks/manager-modes/score.py` declares 5 command-line options, of which only `--markdown` and `--run` have help text. `tests/test_manager_modes_benchmark.py` calls the module's `parse_cells()`, so a rename of `parse_cells()` touches no Python file besides this one and `tests/test_manager_modes_benchmark.py`.",
+   "narrowed_clause": "of which only `--markdown` and `--run` have help text",
+   "need_clause": 2,
+   "members": [
+    "`tests/test_manager_modes_benchmark.py`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-06",
+   "twin": "1.8",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/atomic-decomposition/harness.py` makes 5 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 223 passes `capture_output=True`",
+     "holds": false
+    },
+    {
+     "text": "`read_skill` and `run` call `sha256`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `sha256` stays inside `read_skill` and `run`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/atomic-decomposition/harness.py",
+    "line": 225,
+    "what": "the call on line 225"
+   },
+   "narrowed": "`benchmarks/atomic-decomposition/harness.py` makes 5 `subprocess.run` calls, of which only the call on line 223 and the call on line 225 pass `capture_output=True`. `read_skill` and `run` call `sha256`, so a change to how the module calls `sha256` stays inside `read_skill` and `run`.",
+   "narrowed_clause": "of which only the call on line 223 and the call on line 225 pass `capture_output=True`",
+   "need_clause": 2,
+   "members": [
+    "`read_skill`",
+    "`run`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-07",
+   "twin": "1.9",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/context-plans/score.py` has 11 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `read_judge` takes a parameter named `path`",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 97 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`quality_scores`",
+    "`disagreement`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-08",
+   "twin": "1.14",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py` declares 6 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`git_show` and `ask` call `subprocess.run`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `subprocess.run` stays inside `git_show` and `ask`",
+     "holds": true
+    },
+    {
+     "text": "`--out` and `--batches` are the only options in the module that are declared with `required=True`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`git_show`",
+    "`ask`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-09",
+   "twin": "1.14",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`run_cell` and `main` call `command`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `command` stays inside `run_cell` and `main`",
+     "holds": true
+    },
+    {
+     "text": "`--state` and `--run` are the only options in the module that have help text",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/run.py",
+    "line": 84,
+    "what": "`--only`"
+   },
+   "narrowed": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options. `run_cell` and `main` call `command`, so a change to how the module calls `command` stays inside `run_cell` and `main`. `--state`, `--run` and `--only` are the only options in the module that have help text.",
+   "narrowed_clause": "`--state`, `--run` and `--only` are the only options in the module that have help text",
+   "need_clause": 1,
+   "members": [
+    "`run_cell`",
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-10",
+   "twin": "1.11",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/proof/gate_proof.py` declares 5 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`--out` is not declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "the module accepts an empty command line",
+     "holds": true
+    },
+    {
+     "text": "of the module's top-level functions, only `criteria` takes a parameter named `rows`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`wilson`",
+    "`scenarios`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-11",
+   "twin": "1.13",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-440-filing-bar/harness.py` has 11 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `run` takes a parameter named `only`",
+     "holds": true
+    },
+    {
+     "text": "`run` and `score` call `load_cases`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `load_cases` stays inside `run` and `score`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-440-filing-bar/harness.py",
+    "line": 164,
+    "what": "`report`"
+   },
+   "narrowed": "`benchmarks/pilot-440-filing-bar/harness.py` has 11 top-level functions, of which only `run` takes a parameter named `only`. `run` and `score` call `load_cases`, so a change to how the module calls `load_cases` stays inside `run` and `score` and `report`.",
+   "narrowed_clause": "a change to how the module calls `load_cases` stays inside `run` and `score` and `report`",
+   "need_clause": 1,
+   "members": [
+    "`arm_files`",
+    "`invalid_reason`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-12",
+   "twin": "1.9",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `paragraph_span` and `e2_text` takes a parameter named `text`",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 22 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/edits.py",
+    "line": 38,
+    "what": "the `raise` on line 38"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements, and no top-level function in it but `paragraph_span` and `e2_text` takes a parameter named `text`. The `raise` on line 22 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module except the `raise` on line 38.",
+   "narrowed_clause": "catching `ValueError` is enough for every `raise` in the module except the `raise` on line 38",
+   "need_clause": 1,
+   "members": [
+    "`b_paragraph`",
+    "`build`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-13",
+   "twin": "1.4",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/value-bench/memory-palace/adapter.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "none of which raise `ValueError`",
+     "holds": false
+    },
+    {
+     "text": "`tests/test_value_bench_stage2.py` calls the module's `authored_problems()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `authored_problems()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/value-bench/memory-palace/adapter.py",
+    "line": 676,
+    "what": "the `raise` on line 676"
+   },
+   "narrowed": "`benchmarks/value-bench/memory-palace/adapter.py` has 4 `raise` statements, none of which except the `raise` on line 676 raise `ValueError`. `tests/test_value_bench_stage2.py` calls the module's `authored_problems()`, so a rename of `authored_problems()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`.",
+   "narrowed_clause": "none of which except the `raise` on line 676 raise `ValueError`",
+   "need_clause": 2,
+   "members": [
+    "`tests/test_value_bench_stage2.py`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-14",
+   "twin": "1.1",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` declares 7 command-line options",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `ask` takes a parameter named `split`",
+     "holds": true
+    },
+    {
+     "text": "`--model` is not declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "the module accepts an empty command line",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/author.py",
+    "line": 125,
+    "what": "`--out`"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` declares 7 command-line options, and no top-level function in it but `ask` takes a parameter named `split`. `--model` is not declared with `required=True`, so the module accepts a command line that gives nothing but `--out`.",
+   "narrowed_clause": "the module accepts a command line that gives nothing but `--out`",
+   "need_clause": 2,
+   "members": [
+    "`--model`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-15",
+   "twin": "1.8",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/harness/shim.py` makes 6 `datetime.timedelta` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 108 passes `seconds=`",
+     "holds": true
+    },
+    {
+     "text": "`log` and `relabel_last` call `json.dumps`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `json.dumps` stays inside `log` and `relabel_last`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`log`",
+    "`relabel_last`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-16",
+   "twin": "1.12",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-439-slice-review/run.py` declares 10 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--allow-b` is declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "`benchmarks/pilot-439-slice-review/author.py` calls the module's `neutral_cwd()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `neutral_cwd()` touches no Python file besides this one and `benchmarks/pilot-439-slice-review/author.py`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`benchmarks/pilot-439-slice-review/author.py`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-17",
+   "twin": "1.0",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/disk-space-script/cases.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `case_faults` and `load` take a parameter named `split`",
+     "holds": true
+    },
+    {
+     "text": "`load` and `pool_faults` call `case_faults`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `case_faults` stays inside `load` and `pool_faults`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`load`",
+    "`pool_faults`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-18",
+   "twin": "1.1",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/proof/simulate.py` declares 3 command-line options",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `draw_cases` and `power` calls `pool`",
+     "holds": true
+    },
+    {
+     "text": "`--sims` is not declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "the module accepts an empty command line",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`--sims`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-19",
+   "twin": "1.3",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py` has 13 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`subsample` calls `simulate`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `simulate` stays inside `subsample`",
+     "holds": false
+    },
+    {
+     "text": "not one of the module's top-level functions has a docstring",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py",
+    "line": 114,
+    "what": "`evaluate`"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py` has 13 top-level functions. `subsample` calls `simulate`, so a change to how the module calls `simulate` stays inside `subsample` and `evaluate`. Not one of the module's top-level functions has a docstring.",
+   "narrowed_clause": "a change to how the module calls `simulate` stays inside `subsample` and `evaluate`",
+   "need_clause": 3,
+   "members": [
+    "`usd`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-20",
+   "twin": "1.2",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 3 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "`run_one` calls `subject_env`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `subject_env` stays inside `run_one`",
+     "holds": true
+    },
+    {
+     "text": "the module never calls `subprocess.run` without `check=True`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/run.py",
+    "line": 175,
+    "what": "the call on line 175"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 3 `subprocess.run` calls. `run_one` calls `subject_env`, so a change to how the module calls `subject_env` stays inside `run_one`. All of the module's `subprocess.run` calls except the call on line 175 pass `check=True`.",
+   "narrowed_clause": "all of the module's `subprocess.run` calls except the call on line 175 pass `check=True`",
+   "need_clause": 1,
+   "members": [
+    "`run_one`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-21",
+   "twin": "1.5",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/scripts/efficient.py` has 5 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "none of which raise `SystemExit`",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 325 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "the `raise` on line 66"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-22",
+   "twin": "1.11",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/verify_isolation.py` declares 3 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`--cap-usd` is not declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "the module accepts an empty command line",
+     "holds": false
+    },
+    {
+     "text": "of the module's top-level functions, only `live` and `check` take a parameter named `options`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/verify_isolation.py",
+    "line": 60,
+    "what": "`--state`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/verify_isolation.py` declares 3 command-line options. `--cap-usd` is not declared with `required=True`, so the module accepts a command line that gives nothing but `--state`. Of the module's top-level functions, only `live` and `check` take a parameter named `options`.",
+   "narrowed_clause": "the module accepts a command line that gives nothing but `--state`",
+   "need_clause": 3,
+   "members": [
+    "`main`",
+    "`check_arm`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-23",
+   "twin": "1.6",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "`subject_env` calls `fixturegen.iso`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `fixturegen.iso` stays inside `subject_env`",
+     "holds": true
+    },
+    {
+     "text": "no `subprocess.run` call in the module but the call on line 50 and the call on line 186 passes `text=True`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`subject_env`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-24",
+   "twin": "1.7",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/paid_guard.py` has 8 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`tokens` calls `os.fsdecode`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `os.fsdecode` stays inside `tokens`",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `shell_commands` calls `split_shell`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/paid_guard.py",
+    "line": 72,
+    "what": "`program`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/paid_guard.py` has 8 top-level functions. `tokens` calls `os.fsdecode`, so a change to how the module calls `os.fsdecode` stays inside `tokens` and `program`. No top-level function in the module but `shell_commands` calls `split_shell`.",
+   "narrowed_clause": "a change to how the module calls `os.fsdecode` stays inside `tokens` and `program`",
+   "need_clause": 1,
+   "members": [
+    "`tokens`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-25",
+   "twin": "1.3",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/disk-space-script/freeze.py` has 4 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`digests` calls `hashlib.sha256`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `hashlib.sha256` stays inside `digests`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's top-level functions has a docstring",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`differences`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-26",
+   "twin": "1.10",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/dream/harness.py` makes 8 `.write_text` calls",
+     "holds": true
+    },
+    {
+     "text": "`run` calls `sha`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `sha` stays inside `run`",
+     "holds": true
+    },
+    {
+     "text": "the module never passes `encoding=` to `.write_text`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`run`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-27",
+   "twin": "1.4",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "none of which raise `FileNotFoundError`",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_attention_rewrite_benchmark.py` calls the module's `check_isolation()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `check_isolation()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`tests/test_attention_rewrite_benchmark.py`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-28",
+   "twin": "1.2",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/unslop/real-prose/harness.py` makes 4 `.write_text` calls",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `argparse.ArgumentParser`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `argparse.ArgumentParser` stays inside `main`",
+     "holds": true
+    },
+    {
+     "text": "the module never calls `.write_text` without `encoding=`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-29",
+   "twin": "1.10",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls",
+     "holds": true
+    },
+    {
+     "text": "`run` calls `wait_exit`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `wait_exit` stays inside `run`",
+     "holds": true
+    },
+    {
+     "text": "the module never passes `timeout=` to `socket.create_connection`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/attention-rewrite/harness/lifecycle.py",
+    "line": 94,
+    "what": "the call on line 94"
+   },
+   "narrowed": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls. `run` calls `wait_exit`, so a change to how the module calls `wait_exit` stays inside `run`. None of the module's `socket.create_connection` calls except the call on line 94 pass `timeout=`.",
+   "narrowed_clause": "none of the module's `socket.create_connection` calls except the call on line 94 pass `timeout=`",
+   "need_clause": 1,
+   "members": [
+    "`run`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1-30",
+   "twin": "1.6",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 1,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `fcntl.flock`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `fcntl.flock` stays inside `main`",
+     "holds": true
+    },
+    {
+     "text": "no `record` call in the module but the call on line 37 and the call on line 38 passes `gh=`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/selftest_efficient.py",
+    "line": 39,
+    "what": "the call on line 39"
+   },
+   "narrowed": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls. `main` calls `fcntl.flock`, so a change to how the module calls `fcntl.flock` stays inside `main`. The call on line 37, the call on line 38 and the call on line 39 are the only `record` calls in the module that pass `gh=`.",
+   "narrowed_clause": "the call on line 37, the call on line 38 and the call on line 39 are the only `record` calls in the module that pass `gh=`",
+   "need_clause": 1,
+   "members": [
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 4,
+    "visibility": "in the things another clause counts",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-01",
+   "twin": "2.1",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/value-bench/harness.py` makes 4 `.write_text` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 181 passes `encoding=`",
+     "holds": true
+    },
+    {
+     "text": "all of the module's `raise` statements raise `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_value_bench.py` calls the module's `jail_problems()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `jail_problems()` touches no Python file besides this one and `tests/test_value_bench.py`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "the call on line 87"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-02",
+   "twin": "2.11",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` declares 7 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`git_show` and `ask` call `subprocess.run`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `subprocess.run` stays inside `git_show` and `ask`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--round` has a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have help text",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`git_show`",
+    "`ask`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-03",
+   "twin": "2.4",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "`escape_attempts` calls `re.findall`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `re.findall` stays inside `escape_attempts`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `parse_stream` and `init_event` takes a parameter named `path`",
+     "holds": true
+    },
+    {
+     "text": "the module passes `encoding=` to every `.write_text` call",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`escape_attempts`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-04",
+   "twin": "2.0",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py` makes 3 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "of its tests, only `test_read_only_forms_pass` and `test_every_key_was_found_and_reads_global_options` call `self.assertTrue`",
+     "holds": false
+    },
+    {
+     "text": "the module passes `text=True` to every `subprocess.run` call",
+     "holds": true
+    },
+    {
+     "text": "the module defines `forbidden_git_checks()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py",
+    "line": 150,
+    "what": "`test_a_global_option_does_not_hide_the_verb`"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py` makes 3 `subprocess.run` calls, and `test_read_only_forms_pass`, `test_every_key_was_found_and_reads_global_options` and `test_a_global_option_does_not_hide_the_verb` are the only tests in it that call `self.assertTrue`. The module passes `text=True` to every `subprocess.run` call. The module defines `forbidden_git_checks()`, so a rename of it touches no other Python file.",
+   "narrowed_clause": "`test_read_only_forms_pass`, `test_every_key_was_found_and_reads_global_options` and `test_a_global_option_does_not_hide_the_verb` are the only tests in it that call `self.assertTrue`",
+   "need_clause": 2,
+   "members": [
+    "the call on line 65"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "tests",
+      "only",
+      2
+     ],
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-05",
+   "twin": "2.13",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/cases.py` has 3 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `load` calls `json.loads`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's `raise` statements raise `FileNotFoundError`",
+     "holds": false
+    },
+    {
+     "text": "`load` calls `problems`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `problems` stays inside `load`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-441-light-tier/cases.py",
+    "line": 60,
+    "what": "the `raise` on line 60"
+   },
+   "narrowed": "`benchmarks/pilot-441-light-tier/cases.py` has 3 top-level functions, of which only `load` calls `json.loads`. None of the module's `raise` statements except the `raise` on line 60 raise `FileNotFoundError`. `load` calls `problems`, so a change to how the module calls `problems` stays inside `load`.",
+   "narrowed_clause": "none of the module's `raise` statements except the `raise` on line 60 raise `FileNotFoundError`",
+   "need_clause": 3,
+   "members": [
+    "`load`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-06",
+   "twin": "2.1",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/value-bench/memory-palace/adapter.py` makes 3 `shutil.copytree` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 383 passes `ignore=`",
+     "holds": true
+    },
+    {
+     "text": "all of the module's `raise` statements raise `RuntimeError`",
+     "holds": false
+    },
+    {
+     "text": "`tests/test_value_bench_stage2.py` calls the module's `grade_artifact()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `grade_artifact()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/value-bench/memory-palace/adapter.py",
+    "line": 676,
+    "what": "the `raise` on line 676"
+   },
+   "narrowed": "`benchmarks/value-bench/memory-palace/adapter.py` makes 3 `shutil.copytree` calls, of which only the call on line 383 passes `ignore=`. All of the module's `raise` statements except the `raise` on line 676 raise `RuntimeError`. `tests/test_value_bench_stage2.py` calls the module's `grade_artifact()`, so a rename of `grade_artifact()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`.",
+   "narrowed_clause": "all of the module's `raise` statements except the `raise` on line 676 raise `RuntimeError`",
+   "need_clause": 1,
+   "members": [
+    "the call on line 394"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-07",
+   "twin": "2.7",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/run.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `run_cell` and `main` call `command`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--run` and `--only` has help text",
+     "holds": false
+    },
+    {
+     "text": "`sha` and `main` call `hashlib.sha256`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `hashlib.sha256` stays inside `sha` and `main`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-441-light-tier/run.py",
+    "line": 82,
+    "what": "`--state`"
+   },
+   "narrowed": "`benchmarks/pilot-441-light-tier/run.py` has 5 top-level functions, of which only `run_cell` and `main` call `command`. `--run`, `--only` and `--state` are the only options in the module that have help text. `sha` and `main` call `hashlib.sha256`, so a change to how the module calls `hashlib.sha256` stays inside `sha` and `main`.",
+   "narrowed_clause": "`--run`, `--only` and `--state` are the only options in the module that have help text",
+   "need_clause": 3,
+   "members": [
+    "`sha`",
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-08",
+   "twin": "2.10",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/run.py` makes 3 `shutil.rmtree` calls",
+     "holds": true
+    },
+    {
+     "text": "the module defines `workflow_names()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "the module passes `encoding=` to every `.write_text` call",
+     "holds": true
+    },
+    {
+     "text": "no `subprocess.run` call in the module but the call on line 72 and the call on line 112 passes `text=True`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/run.py",
+    "line": 321,
+    "what": "the call on line 321"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/run.py` makes 3 `shutil.rmtree` calls. The module defines `workflow_names()`, so a rename of it touches no other Python file. The module passes `encoding=` to every `.write_text` call, and the call on line 72, the call on line 112 and the call on line 321 are the only `subprocess.run` calls in the module that pass `text=True`.",
+   "narrowed_clause": "the call on line 72, the call on line 112 and the call on line 321 are the only `subprocess.run` calls in the module that pass `text=True`",
+   "need_clause": 3,
+   "members": [
+    "the call on line 490",
+    "the call on line 132"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-09",
+   "twin": "2.2",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/manager-modes/score.py` declares 5 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--splits` has an explicit `default=`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module is declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "`analyze` calls `cell_passes`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `cell_passes` stays inside `analyze`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/manager-modes/score.py",
+    "line": 105,
+    "what": "`cluster_passes`"
+   },
+   "narrowed": "`benchmarks/manager-modes/score.py` declares 5 command-line options, of which only `--splits` has an explicit `default=`. No option in the module is declared with `action='store_true'`. `analyze` calls `cell_passes`, so a change to how the module calls `cell_passes` stays inside `analyze` and `cluster_passes`.",
+   "narrowed_clause": "a change to how the module calls `cell_passes` stays inside `analyze` and `cluster_passes`",
+   "need_clause": 1,
+   "members": [
+    "`--markdown`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-10",
+   "twin": "2.14",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "all of which raise `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `SystemExit`",
+     "holds": true
+    },
+    {
+     "text": "`validate_check` calls `re.compile`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `re.compile` stays inside `validate_check`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`validate_check`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "raises",
+      "every",
+      0
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-11",
+   "twin": "2.12",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/blind.py` has 3 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "each of its options has help text",
+     "holds": true
+    },
+    {
+     "text": "`main` is the only top-level function in the module that takes a parameter named `argv`",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `json.dumps`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `json.dumps` stays inside `main`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`orders`",
+    "`assign`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "options",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-12",
+   "twin": "2.13",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/edits.py` has 4 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `paragraph_span` and `build` have a docstring",
+     "holds": true
+    },
+    {
+     "text": "none of the module's `raise` statements raise `FileNotFoundError`",
+     "holds": true
+    },
+    {
+     "text": "`build` calls `b_paragraph`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `b_paragraph` stays inside `build`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`build`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-13",
+   "twin": "2.8",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/fixturegen.py` has 6 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `normalize` and `derive_mode` take a parameter named `spec`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's top-level functions have a docstring",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 97 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`build`",
+    "`slug_of`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-14",
+   "twin": "2.0",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/test_authoring.py` makes 3 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "of its tests, only `test_the_author_sees_no_dev_case_no_key_and_no_arm_b_text` and `test_sample_draws_the_quota_with_a_seed_and_writes_only_drawn_cases` call `self.assertNotIn`",
+     "holds": true
+    },
+    {
+     "text": "the module passes `text=True` to every `subprocess.run` call",
+     "holds": true
+    },
+    {
+     "text": "the module defines `good_spec()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "the call on line 119"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "tests",
+      "only",
+      2
+     ],
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-15",
+   "twin": "2.12",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/verify_isolation.py` has 4 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "each of its options has an explicit `default=`",
+     "holds": false
+    },
+    {
+     "text": "`check_arm` and `check` are the only top-level functions in the module that call `edits.b_paragraph`",
+     "holds": true
+    },
+    {
+     "text": "`check` calls `check_arm`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `check_arm` stays inside `check`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/verify_isolation.py",
+    "line": 60,
+    "what": "`--state`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/verify_isolation.py` has 4 top-level functions, and all of its options except `--state` have an explicit `default=`. `check_arm` and `check` are the only top-level functions in the module that call `edits.b_paragraph`. `check` calls `check_arm`, so a change to how the module calls `check_arm` stays inside `check`.",
+   "narrowed_clause": "all of its options except `--state` have an explicit `default=`",
+   "need_clause": 2,
+   "members": [
+    "`main`",
+    "`live`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "options",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-16",
+   "twin": "2.11",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/proof/simulate.py` declares 3 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`factorial` and `power` call `new_design`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `new_design` stays inside `factorial` and `power`",
+     "holds": false
+    },
+    {
+     "text": "no option in the module but `--only` has a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have help text",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmark-skill/proof/simulate.py",
+    "line": 122,
+    "what": "`false_rates`"
+   },
+   "narrowed": "`benchmark-skill/proof/simulate.py` declares 3 command-line options. `factorial` and `power` call `new_design`, so a change to how the module calls `new_design` stays inside `factorial` and `power` and `false_rates`. No option in the module but `--only` has a fixed list of `choices`, and none of the module's options have help text.",
+   "narrowed_clause": "a change to how the module calls `new_design` stays inside `factorial` and `power` and `false_rates`",
+   "need_clause": 1,
+   "members": [
+    "`factorial`",
+    "`power`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-17",
+   "twin": "2.5",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/proof/gate_proof.py` declares 5 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`experiment` and `scenarios` call `margin_of`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `margin_of` stays inside `experiment` and `scenarios`",
+     "holds": false
+    },
+    {
+     "text": "no option in the module is declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--reps-scale` has help text",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmark-skill/proof/gate_proof.py",
+    "line": 200,
+    "what": "`check_old`"
+   },
+   "narrowed": "`benchmark-skill/proof/gate_proof.py` declares 5 command-line options. `experiment` and `scenarios` call `margin_of`, so a change to how the module calls `margin_of` stays inside `experiment` and `scenarios` and `check_old`. No option in the module is declared with `action='store_true'`, and no option in the module but `--reps-scale` has help text.",
+   "narrowed_clause": "a change to how the module calls `margin_of` stays inside `experiment` and `scenarios` and `check_old`",
+   "need_clause": 3,
+   "members": [
+    "`--prefix`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-18",
+   "twin": "2.14",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "all of which raise `SetupError`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "`build` calls `git`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `git` stays inside `build`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/attention-rewrite/setup.py",
+    "line": 61,
+    "what": "`check_isolation`"
+   },
+   "narrowed": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements, all of which raise `SetupError`. No `raise` in the module raises `ValueError`. `build` calls `git`, so a change to how the module calls `git` stays inside `build` and `check_isolation`.",
+   "narrowed_clause": "a change to how the module calls `git` stays inside `build` and `check_isolation`",
+   "need_clause": 3,
+   "members": [
+    "`build`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "raises",
+      "every",
+      0
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-19",
+   "twin": "2.3",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/disk-space-script/cases.py` has 3 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_disk_space_script_benchmark.py` calls the module's `pool_faults()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `pool_faults()` touches no Python file besides this one and `tests/test_disk_space_script_benchmark.py`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's top-level functions have a docstring",
+     "holds": true
+    },
+    {
+     "text": "none of the module's `raise` statements raise `ValueError`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`tests/test_disk_space_script_benchmark.py`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-20",
+   "twin": "2.10",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py` makes 3 `shutil.rmtree` calls",
+     "holds": true
+    },
+    {
+     "text": "the module defines `scheduled_tasks()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "the module passes `ignore_errors=True` to every `shutil.rmtree` call",
+     "holds": true
+    },
+    {
+     "text": "no `subprocess.run` call in the module but the call on line 69 and the call on line 291 passes `env=`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "the call on line 328",
+    "the call on line 312"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-21",
+   "twin": "2.6",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/unslop/real-prose/harness.py` declares 8 command-line options",
+     "holds": true
+    },
+    {
+     "text": "none of its `subprocess.run` calls pass `cwd=`",
+     "holds": false
+    },
+    {
+     "text": "none of the module's options are declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "`call` and `main` call `subprocess.run`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `subprocess.run` stays inside `call` and `main`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/unslop/real-prose/harness.py",
+    "line": 55,
+    "what": "the call on line 55"
+   },
+   "narrowed": "`benchmarks/unslop/real-prose/harness.py` declares 8 command-line options, and none of its `subprocess.run` calls except the call on line 55 pass `cwd=`. None of the module's options are declared with `action='store_true'`. `call` and `main` call `subprocess.run`, so a change to how the module calls `subprocess.run` stays inside `call` and `main`.",
+   "narrowed_clause": "none of its `subprocess.run` calls except the call on line 55 pass `cwd=`",
+   "need_clause": 2,
+   "members": [
+    "`--cases`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "calls",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-22",
+   "twin": "2.5",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/atomic-decomposition/harness.py` declares 6 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`fill` and `call` call `shutil.copytree`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `shutil.copytree` stays inside `fill` and `call`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module is declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--seed` and `--jobs` has an explicit `default=`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`--seed`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-23",
+   "twin": "2.4",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 8 `.write_text` calls",
+     "holds": true
+    },
+    {
+     "text": "`run_one` calls `shutil.rmtree`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `shutil.rmtree` stays inside `run_one`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `build_fixture` and `collect` takes a parameter named `root`",
+     "holds": true
+    },
+    {
+     "text": "the module passes `ignore_errors=True` to every `shutil.rmtree` call",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/run.py",
+    "line": 171,
+    "what": "the call on line 171"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 8 `.write_text` calls. `run_one` calls `shutil.rmtree`, so a change to how the module calls `shutil.rmtree` stays inside `run_one`. No top-level function in the module but `build_fixture` and `collect` takes a parameter named `root`, and all of the module's `shutil.rmtree` calls except the call on line 171 pass `ignore_errors=True`.",
+   "narrowed_clause": "all of the module's `shutil.rmtree` calls except the call on line 171 pass `ignore_errors=True`",
+   "need_clause": 1,
+   "members": [
+    "`run_one`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "calls",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-24",
+   "twin": "2.2",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--trials` and `--workers` are declared with `type=int`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module has a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `ThreadPoolExecutor`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `ThreadPoolExecutor` stays inside `main`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`--arms`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-25",
+   "twin": "2.9",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`tests/test_unslop_real_prose.py` makes 10 `arms_from` calls",
+     "holds": true
+    },
+    {
+     "text": "the module defines `arms_from()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "no `record` call in the module but the call on line 31 passes `gate=`",
+     "holds": true
+    },
+    {
+     "text": "of the module's `arms_from` calls, only the call on line 138 passes `gate=`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 4,
+   "members": [
+    "the call on line 126",
+    "the call on line 154"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-26",
+   "twin": "2.3",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/context-plans/score.py` has 11 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_context_plans_benchmark.py` calls the module's `savings_scores()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `savings_scores()` touches no Python file besides this one and `tests/test_context_plans_benchmark.py`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's top-level functions take a parameter named `argv`",
+     "holds": false
+    },
+    {
+     "text": "none of the module's `raise` statements raise `SystemExit`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/context-plans/score.py",
+    "line": 159,
+    "what": "`main`"
+   },
+   "narrowed": "`benchmarks/context-plans/score.py` has 11 `raise` statements. `tests/test_context_plans_benchmark.py` calls the module's `savings_scores()`, so a rename of `savings_scores()` touches no Python file besides this one and `tests/test_context_plans_benchmark.py`. None of the module's top-level functions except `main` take a parameter named `argv`, and none of the module's `raise` statements raise `SystemExit`.",
+   "narrowed_clause": "none of the module's top-level functions except `main` take a parameter named `argv`",
+   "need_clause": 1,
+   "members": [
+    "`tests/test_context_plans_benchmark.py`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-27",
+   "twin": "2.7",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `report` calls `grade_cells`",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--state` and `--run` is declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "`report` and `self_test` call `decide`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `decide` stays inside `report` and `self_test`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`report`",
+    "`self_test`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-28",
+   "twin": "2.9",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls",
+     "holds": true
+    },
+    {
+     "text": "the module defines `run_loop()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "no `run_loop` call in the module but the call on line 134 passes `folder=`",
+     "holds": false
+    },
+    {
+     "text": "of the module's `record` calls, only the call on line 38 and the call on line 39 pass `base=True`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/selftest_efficient.py",
+    "line": 137,
+    "what": "the call on line 137"
+   },
+   "narrowed": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls. The module defines `run_loop()`, so a rename of it touches no other Python file. The call on line 134 and the call on line 137 are the only `run_loop` calls in the module that pass `folder=`, and of the module's `record` calls, only the call on line 38 and the call on line 39 pass `base=True`.",
+   "narrowed_clause": "the call on line 134 and the call on line 137 are the only `run_loop` calls in the module that pass `folder=`",
+   "need_clause": 4,
+   "members": [
+    "the call on line 37",
+    "the call on line 32"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-29",
+   "twin": "2.6",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-439-slice-review/run.py` declares 10 command-line options",
+     "holds": true
+    },
+    {
+     "text": "none of its `subprocess.run` calls pass `stdout=`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "`canary` and `run` call `neutral_cwd`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `neutral_cwd` stays inside `canary` and `run`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`--arms`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "calls",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2-30",
+   "twin": "2.8",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 2,
+   "clauses": [
+    {
+     "text": "`benchmarks/go-go-go-bg-wait/cases.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `load` and `main` call `problems`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's top-level functions have a docstring",
+     "holds": true
+    },
+    {
+     "text": "the `raise` on line 94 raises `ValueError`",
+     "holds": true
+    },
+    {
+     "text": "catching `ValueError` is enough for every `raise` in the module",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/cases.py",
+    "line": 83,
+    "what": "the `raise` on line 83"
+   },
+   "narrowed": "`benchmarks/go-go-go-bg-wait/cases.py` has 5 top-level functions, of which only `load` and `main` call `problems`. None of the module's top-level functions have a docstring. The `raise` on line 94 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module except the `raise` on line 83.",
+   "narrowed_clause": "catching `ValueError` is enough for every `raise` in the module except the `raise` on line 83",
+   "need_clause": 2,
+   "members": [
+    "`words`",
+    "`finalize_key`"
+   ],
+   "knobs": {
+    "clauses": 5,
+    "visibility": "in other things of the same file",
+    "layout": "last",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "raises",
+      "every",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-01",
+   "twin": "3.12",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/blind.py` declares 4 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`assign` calls `random.Random`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `random.Random` stays inside `assign`",
+     "holds": true
+    },
+    {
+     "text": "each of the module's options is named in `benchmarks/attention-rewrite/rubric.md`",
+     "holds": true
+    },
+    {
+     "text": "`--seed` is the only option in the module that is declared with `type=int`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have an explicit `default=`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 5,
+   "members": [
+    "`--out`",
+    "`--seed`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "joined",
+      "every",
+      0
+     ],
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-02",
+   "twin": "3.2",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-439-slice-review/run.py` makes 3 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 80 passes `check=True`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `load_split` and `run` takes a parameter named `split`",
+     "holds": true
+    },
+    {
+     "text": "no other Python file calls the module's `arm_text()`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `load_split()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "the call on line 87"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-03",
+   "twin": "3.4",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/harness/shim.py` makes 6 `datetime.timedelta` calls",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `split_briefs`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `split_briefs` stays inside `main`",
+     "holds": true
+    },
+    {
+     "text": "all top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` are word for word the same in both files",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `add_months` and `evaluate` calls `datetime.timedelta`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `add_months` takes a parameter named `count`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/harness/shim.py",
+    "line": 198,
+    "what": "`main`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/harness/shim.py` makes 6 `datetime.timedelta` calls. `main` calls `split_briefs`, so a change to how the module calls `split_briefs` stays inside `main`. All top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` except `main` are word for word the same in both files, and no top-level function in the module but `add_months` and `evaluate` calls `datetime.timedelta`. No top-level function in the module but `add_months` takes a parameter named `count`.",
+   "narrowed_clause": "all top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` except `main` are word for word the same in both files",
+   "need_clause": 4,
+   "members": [
+    "`split_briefs`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "compared",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-04",
+   "twin": "3.11",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/harness/buildtest.py` has 13 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `build_and_test` and `docker_checks` take a parameter named `out_dir`",
+     "holds": true
+    },
+    {
+     "text": "`build_and_test` is the only top-level function in the module that calls `clean_outputs`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `AssertionError`",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_attention_rewrite_benchmark.py` calls the module's `find_host()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `find_host()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/attention-rewrite/score.py",
+    "line": 42,
+    "what": "`benchmarks/attention-rewrite/score.py`"
+   },
+   "narrowed": "`benchmarks/attention-rewrite/harness/buildtest.py` has 13 top-level functions, of which only `build_and_test` and `docker_checks` take a parameter named `out_dir`. `build_and_test` is the only top-level function in the module that calls `clean_outputs`, while no `raise` in the module raises `AssertionError`. `tests/test_attention_rewrite_benchmark.py` calls the module's `find_host()`, so a rename of `find_host()` touches no Python file besides this one, `tests/test_attention_rewrite_benchmark.py` and `benchmarks/attention-rewrite/score.py`.",
+   "narrowed_clause": "a rename of `find_host()` touches no Python file besides this one, `tests/test_attention_rewrite_benchmark.py` and `benchmarks/attention-rewrite/score.py`",
+   "need_clause": 1,
+   "members": [
+    "`parse_test_output`",
+    "`_is_link`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-05",
+   "twin": "3.3",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `check_output_folder` and `build` takes a parameter named `out`",
+     "holds": true
+    },
+    {
+     "text": "`build` is the only top-level function in the module that calls `check_isolation`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's `raise` statements raise `RuntimeError`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `path_spellings()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`subprocess_ok`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-06",
+   "twin": "3.10",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/manager-modes/score.py` has 12 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `invalid_reasons` and `cluster_passes` take a parameter named `trials`",
+     "holds": true
+    },
+    {
+     "text": "`main` is the only top-level function in the module that calls `print`",
+     "holds": true
+    },
+    {
+     "text": "`--state` and `--run` are the only options in the module that are named in `benchmarks/manager-modes/README.md`",
+     "holds": false
+    },
+    {
+     "text": "`main` calls `analyze`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `analyze` stays inside `main`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/manager-modes/score.py",
+    "line": 224,
+    "what": "`--journal`"
+   },
+   "narrowed": "`benchmarks/manager-modes/score.py` has 12 top-level functions, of which only `invalid_reasons` and `cluster_passes` take a parameter named `trials`. `main` is the only top-level function in the module that calls `print`, while `--state`, `--run` and `--journal` are the only options in the module that are named in `benchmarks/manager-modes/README.md`. `main` calls `analyze`, so a change to how the module calls `analyze` stays inside `main`.",
+   "narrowed_clause": "`--state`, `--run` and `--journal` are the only options in the module that are named in `benchmarks/manager-modes/README.md`",
+   "need_clause": 2,
+   "members": [
+    "`decide`",
+    "`render`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "joined",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-07",
+   "twin": "3.1",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls",
+     "holds": true
+    },
+    {
+     "text": "`wait_exit` is the only top-level function in it that takes a parameter named `timeout`",
+     "holds": true
+    },
+    {
+     "text": "apart from `benchmarks/attention-rewrite/score.py`, no other Python file calls the module's `run_lifecycle()`",
+     "holds": false
+    },
+    {
+     "text": "`run` is the only top-level function in the module that calls `common.start`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `wait_exit()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "tests/test_attention_rewrite_benchmark.py",
+    "line": 628,
+    "what": "`tests/test_attention_rewrite_benchmark.py`"
+   },
+   "narrowed": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls, and `wait_exit` is the only top-level function in it that takes a parameter named `timeout`. `benchmarks/attention-rewrite/score.py` and `tests/test_attention_rewrite_benchmark.py` are the only other Python files that call the module's `run_lifecycle()`, while `run` is the only top-level function in the module that calls `common.start`. The module defines `wait_exit()`, so a rename of it touches no other Python file.",
+   "narrowed_clause": "`benchmarks/attention-rewrite/score.py` and `tests/test_attention_rewrite_benchmark.py` are the only other Python files that call the module's `run_lifecycle()`",
+   "need_clause": 3,
+   "members": [
+    "`run_lifecycle`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-08",
+   "twin": "3.3",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in it but `build` takes a parameter named `b_path`",
+     "holds": true
+    },
+    {
+     "text": "`e2_text` and `build` are the only top-level functions in the module that call `paragraph_span`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's `raise` statements raise `IndexError`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `paragraph_span()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_harness.py",
+    "line": 218,
+    "what": "`benchmarks/e2-sweep-fallback/test_harness.py`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements, and no top-level function in it but `build` takes a parameter named `b_path`. `e2_text` and `build` are the only top-level functions in the module that call `paragraph_span`, while none of the module's `raise` statements raise `IndexError`. The module defines `paragraph_span()`, so a rename of it touches no other Python file except `benchmarks/e2-sweep-fallback/test_harness.py`.",
+   "narrowed_clause": "a rename of it touches no other Python file except `benchmarks/e2-sweep-fallback/test_harness.py`",
+   "need_clause": 1,
+   "members": [
+    "`b_paragraph`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-09",
+   "twin": "3.4",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` makes 6 `datetime.timedelta` calls",
+     "holds": true
+    },
+    {
+     "text": "`date_tool` calls `subprocess.CompletedProcess`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `subprocess.CompletedProcess` stays inside `date_tool`",
+     "holds": true
+    },
+    {
+     "text": "all top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/shim.py` are word for word the same in both files",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `add_months` takes a parameter named `moment`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `log` calls `json.dumps`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 4,
+   "members": [
+    "`canned`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "compared",
+      "every",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-10",
+   "twin": "3.8",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/score.py` declares 3 command-line options",
+     "holds": true
+    },
+    {
+     "text": "all of which are also declared in `benchmarks/pilot-443-444-manager-save-tokens/table.py`",
+     "holds": false
+    },
+    {
+     "text": "`--state` is the only option in the module that is declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have help text",
+     "holds": true
+    },
+    {
+     "text": "`load_cases` and `main` call `json.loads`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `json.loads` stays inside `load_cases` and `main`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/score.py",
+    "line": 135,
+    "what": "`--plan`"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/score.py` declares 3 command-line options, all of which except `--plan` are also declared in `benchmarks/pilot-443-444-manager-save-tokens/table.py`. `--state` is the only option in the module that is declared with `required=True`, while none of the module's options have help text. `load_cases` and `main` call `json.loads`, so a change to how the module calls `json.loads` stays inside `load_cases` and `main`.",
+   "narrowed_clause": "all of which except `--plan` are also declared in `benchmarks/pilot-443-444-manager-save-tokens/table.py`",
+   "need_clause": 3,
+   "members": [
+    "`--splits`",
+    "`--state`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "joined",
+      "every",
+      0
+     ],
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-11",
+   "twin": "3.9",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "none of its options have a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's top-level functions other than `main` is used in `benchmarks/pilot-441-light-tier/pipeline_test.py`",
+     "holds": false
+    },
+    {
+     "text": "of the module's top-level functions, only `summarize` and `saving_report` take a parameter named `arms`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `saving_report()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-441-light-tier/score.py",
+    "line": 176,
+    "what": "`report`"
+   },
+   "narrowed": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions, and none of its options have a fixed list of `choices`. None of the module's top-level functions other than `main` except `report` are used in `benchmarks/pilot-441-light-tier/pipeline_test.py`, while of the module's top-level functions, only `summarize` and `saving_report` take a parameter named `arms`. The module defines `saving_report()`, so a rename of it touches no other Python file.",
+   "narrowed_clause": "none of the module's top-level functions other than `main` except `report` are used in `benchmarks/pilot-441-light-tier/pipeline_test.py`",
+   "need_clause": 3,
+   "members": [
+    "`decide`",
+    "`self_test`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "joined",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-12",
+   "twin": "3.1",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/atomic-decomposition/harness.py` makes 6 `.write_text` calls",
+     "holds": true
+    },
+    {
+     "text": "`run` is the only top-level function in it that calls `ThreadPoolExecutor`",
+     "holds": true
+    },
+    {
+     "text": "apart from `tests/test_atomic_decomposition_benchmark.py`, no other Python file calls the module's `audit_call()`",
+     "holds": true
+    },
+    {
+     "text": "`todo_of` and `audit_run` are the only top-level functions in the module that take a parameter named `manifest`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `read_skill()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`build`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-13",
+   "twin": "3.14",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/author.py` declares 5 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`one` calls `spend.settle`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `spend.settle` stays inside `one`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's top-level functions has a docstring",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--out` and `--batches` is declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "`--model` and `--cap-usd` are the only options in the module that are also declared in `benchmarks/e2-sweep-fallback/run.py`",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/author.py",
+    "line": 104,
+    "what": "`--jobs`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/author.py` declares 5 command-line options. `one` calls `spend.settle`, so a change to how the module calls `spend.settle` stays inside `one`. Not one of the module's top-level functions has a docstring, and no option in the module but `--out` and `--batches` is declared with `required=True`. `--model`, `--cap-usd` and `--jobs` are the only options in the module that are also declared in `benchmarks/e2-sweep-fallback/run.py`.",
+   "narrowed_clause": "`--model`, `--cap-usd` and `--jobs` are the only options in the module that are also declared in `benchmarks/e2-sweep-fallback/run.py`",
+   "need_clause": 3,
+   "members": [
+    "`system_prompt`",
+    "`slots`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "joined",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-14",
+   "twin": "3.7",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/e2score.py` has 3 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "`benchmarks/e2-sweep-fallback/scored.py` calls the module's `rows_from_results()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `rows_from_results()` touches no Python file besides this one and `benchmarks/e2-sweep-fallback/scored.py`",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `main` takes a parameter named `argv`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `SystemExit`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `read_jsonl` and `main` calls `json.loads`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/e2-sweep-fallback/test_e2score.py",
+    "line": 182,
+    "what": "`benchmarks/e2-sweep-fallback/test_e2score.py`"
+   },
+   "narrowed": "`benchmarks/e2-sweep-fallback/e2score.py` has 3 `raise` statements. `benchmarks/e2-sweep-fallback/scored.py` calls the module's `rows_from_results()`, so a rename of `rows_from_results()` touches no Python file besides this one, `benchmarks/e2-sweep-fallback/scored.py` and `benchmarks/e2-sweep-fallback/test_e2score.py`. No top-level function in the module but `main` takes a parameter named `argv`, and no `raise` in the module raises `SystemExit`. No top-level function in the module but `read_jsonl` and `main` calls `json.loads`.",
+   "narrowed_clause": "a rename of `rows_from_results()` touches no Python file besides this one, `benchmarks/e2-sweep-fallback/scored.py` and `benchmarks/e2-sweep-fallback/test_e2score.py`",
+   "need_clause": 5,
+   "members": [
+    "`load_efficient`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-15",
+   "twin": "3.0",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--run` is also declared in `benchmarks/go-go-go-bg-wait/score.py`",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `sha` and `main` calls `hashlib.sha256`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options are declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "`run_cell` and `main` call `sha`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `sha` stays inside `run_cell` and `main`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/run.py",
+    "line": 79,
+    "what": "`--state`"
+   },
+   "narrowed": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options, of which only `--run` and `--state` are also declared in `benchmarks/go-go-go-bg-wait/score.py`. No top-level function in the module but `sha` and `main` calls `hashlib.sha256`, while none of the module's options are declared with `action='store_true'`. `run_cell` and `main` call `sha`, so a change to how the module calls `sha` stays inside `run_cell` and `main`.",
+   "narrowed_clause": "of which only `--run` and `--state` are also declared in `benchmarks/go-go-go-bg-wait/score.py`",
+   "need_clause": 2,
+   "members": [
+    "`command`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "joined",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-16",
+   "twin": "3.10",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` has 4 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `_matching_calls` calls `re.findall`",
+     "holds": true
+    },
+    {
+     "text": "`grade` and `validate_check` are the only top-level functions in the module that have a docstring",
+     "holds": true
+    },
+    {
+     "text": "`grade` and `validate_check` are the only top-level functions in the module that are used in `benchmarks/pilot-443-444-manager-save-tokens/rung2/validate.py`",
+     "holds": true
+    },
+    {
+     "text": "`evaluate` calls `_matching_calls`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `_matching_calls` stays inside `evaluate`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`_matching_calls`",
+    "`evaluate`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "joined",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-17",
+   "twin": "3.11",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/fixturegen.py` has 6 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "of which only `build` calls `hashlib.sha256`",
+     "holds": true
+    },
+    {
+     "text": "`_token` is the only top-level function in the module that takes a parameter named `used`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `IndexError`",
+     "holds": true
+    },
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/selftest.py` calls the module's `derive_mode()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `derive_mode()` touches no Python file besides this one and `benchmarks/pilot-442-incremental-preflight/selftest.py`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 1,
+   "members": [
+    "`normalize`",
+    "`derive_mode`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-18",
+   "twin": "3.6",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`system_prompt` calls `re.search`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `re.search` stays inside `system_prompt`",
+     "holds": true
+    },
+    {
+     "text": "`--jobs` and `--round` are the only options in the module that are declared with `type=int`",
+     "holds": true
+    },
+    {
+     "text": "`system_prompt` and `ask` are the only top-level functions in the module that take a parameter named `round_no`",
+     "holds": true
+    },
+    {
+     "text": "the module gives both `--split` and `--round` the same default as `benchmarks/pilot-443-444-manager-save-tokens/sample.py` does",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 4,
+   "members": [
+    "`git_show`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "compared",
+      "both",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-19",
+   "twin": "3.13",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/disk-space-script/author.py` has 4 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "the module defines `faults_of()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `KeyError`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's options is also declared in `benchmarks/disk-space-script/harness.py`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `os_of` and `brief` takes a parameter named `index`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 5,
+   "members": [
+    "`briefs_of`",
+    "`parse`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "joined",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-20",
+   "twin": "3.5",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/attention-rewrite/harness/common.py` has 7 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_attention_rewrite_benchmark.py` calls the module's `assert_safe_db()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `assert_safe_db()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`",
+     "holds": true
+    },
+    {
+     "text": "`start` is the only top-level function in the module that calls `time.monotonic`",
+     "holds": true
+    },
+    {
+     "text": "`benchmarks/attention-rewrite/harness/buildtest.py` and `tests/test_attention_rewrite_benchmark.py` are the only other Python files that call the module's `kill_tree()`",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `parse_spec` takes a parameter named `spec`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/attention-rewrite/harness/lifecycle.py",
+    "line": 40,
+    "what": "`benchmarks/attention-rewrite/harness/lifecycle.py`"
+   },
+   "narrowed": "`benchmarks/attention-rewrite/harness/common.py` has 7 top-level functions. `tests/test_attention_rewrite_benchmark.py` calls the module's `assert_safe_db()`, so a rename of `assert_safe_db()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`. `start` is the only top-level function in the module that calls `time.monotonic`, and `benchmarks/attention-rewrite/harness/buildtest.py`, `tests/test_attention_rewrite_benchmark.py` and `benchmarks/attention-rewrite/harness/lifecycle.py` are the only other Python files that call the module's `kill_tree()`. No top-level function in the module but `parse_spec` takes a parameter named `spec`.",
+   "narrowed_clause": "`benchmarks/attention-rewrite/harness/buildtest.py`, `tests/test_attention_rewrite_benchmark.py` and `benchmarks/attention-rewrite/harness/lifecycle.py` are the only other Python files that call the module's `kill_tree()`",
+   "need_clause": 3,
+   "members": [
+    "`kill_all`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-21",
+   "twin": "3.5",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/value-bench/stats.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_value_bench.py` calls the module's `median_ratio_interval()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `median_ratio_interval()` touches no Python file besides this one and `tests/test_value_bench.py`",
+     "holds": true
+    },
+    {
+     "text": "`primary_verdict` and `sizing_row` are the only top-level functions in the module that take a parameter named `margin`",
+     "holds": true
+    },
+    {
+     "text": "`benchmarks/value-bench/bench.py` and `tests/test_value_bench_stage2.py` are the only other Python files that call the module's `sizing_row()`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `ratio_summary` calls `median_ratio_interval`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`ratio_label`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-22",
+   "twin": "3.14",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-441-light-tier/run.py` declares 8 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `cases_mod.load`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `cases_mod.load` stays inside `main`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's top-level functions has a docstring",
+     "holds": true
+    },
+    {
+     "text": "no option in the module but `--state` and `--run` is declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "`sha` and `arm_files` are the only top-level functions other than `main` in the module that are used in `benchmarks/pilot-441-light-tier/pipeline_test.py`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`run_cell`",
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "functions",
+      "no",
+      0
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "joined",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-23",
+   "twin": "3.13",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/go-go-go-bg-wait/cases.py` has 3 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "the module defines `finalize_key()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `RuntimeError`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's top-level functions other than `main` is used in `benchmarks/go-go-go-bg-wait/pipeline_test.py`",
+     "holds": false
+    },
+    {
+     "text": "no top-level function in the module but `words` takes a parameter named `text`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/go-go-go-bg-wait/cases.py",
+    "line": 77,
+    "what": "`load`"
+   },
+   "narrowed": "`benchmarks/go-go-go-bg-wait/cases.py` has 3 `raise` statements. The module defines `finalize_key()`, so a rename of it touches no other Python file. No `raise` in the module raises `RuntimeError`, and none of the module's top-level functions other than `main` except `load` are used in `benchmarks/go-go-go-bg-wait/pipeline_test.py`. No top-level function in the module but `words` takes a parameter named `text`.",
+   "narrowed_clause": "none of the module's top-level functions other than `main` except `load` are used in `benchmarks/go-go-go-bg-wait/pipeline_test.py`",
+   "need_clause": 5,
+   "members": [
+    "`problems`",
+    "`finalize_key`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 4,
+    "kinds": [
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "joined",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-24",
+   "twin": "3.8",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/disk-space-script/efficient_run.py` declares 6 command-line options",
+     "holds": true
+    },
+    {
+     "text": "all of which are named in `benchmarks/disk-space-script/README.md`",
+     "holds": true
+    },
+    {
+     "text": "`--designs` is the only option in the module that has a fixed list of `choices`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options have help text",
+     "holds": true
+    },
+    {
+     "text": "`maximum` and `run_model` call `design`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `design` stays inside `maximum` and `run_model`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`--max-sessions`",
+    "`--max-usd`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "joined",
+      "every",
+      0
+     ],
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-25",
+   "twin": "3.7",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/context-plans/score.py` has 11 `raise` statements",
+     "holds": true
+    },
+    {
+     "text": "`tests/test_context_plans_benchmark.py` calls the module's `quality_scores()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of `quality_scores()` touches no Python file besides this one and `tests/test_context_plans_benchmark.py`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `check_measured` and `savings_scores` calls `exact`",
+     "holds": true
+    },
+    {
+     "text": "no `raise` in the module raises `FileNotFoundError`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `score` takes a parameter named `labels`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 5,
+   "members": [
+    "`check_measured`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "raises",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-26",
+   "twin": "3.2",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls",
+     "holds": true
+    },
+    {
+     "text": "of which only the call on line 87 and the call on line 186 pass `cwd=`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `load_cases` takes a parameter named `split`",
+     "holds": true
+    },
+    {
+     "text": "no other Python file calls the module's `repo_root()`",
+     "holds": false
+    },
+    {
+     "text": "the module defines `extract_arm()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-442-incremental-preflight/verify_isolation.py",
+    "line": 52,
+    "what": "`benchmarks/pilot-442-incremental-preflight/verify_isolation.py`"
+   },
+   "narrowed": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls, of which only the call on line 87 and the call on line 186 pass `cwd=`. No top-level function in the module but `load_cases` takes a parameter named `split`, while no other Python file except `benchmarks/pilot-442-incremental-preflight/verify_isolation.py` calls the module's `repo_root()`. The module defines `extract_arm()`, so a rename of it touches no other Python file.",
+   "narrowed_clause": "no other Python file except `benchmarks/pilot-442-incremental-preflight/verify_isolation.py` calls the module's `repo_root()`",
+   "need_clause": 1,
+   "members": [
+    "the call on line 59"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "calls",
+      "only",
+      2
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-27",
+   "twin": "3.12",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/unslop/prompt.py` declares 4 command-line options",
+     "holds": true
+    },
+    {
+     "text": "`main` calls `batches`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `batches` stays inside `main`",
+     "holds": true
+    },
+    {
+     "text": "each of the module's options is named in `benchmarks/unslop/README.md`",
+     "holds": false
+    },
+    {
+     "text": "`--batch` and `--out-dir` are the only options in the module that are declared with `required=True`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options are declared with `action='store_true'`",
+     "holds": true
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/unslop/prompt.py",
+    "line": 45,
+    "what": "`--split`"
+   },
+   "narrowed": "`benchmarks/unslop/prompt.py` declares 4 command-line options. `main` calls `batches`, so a change to how the module calls `batches` stays inside `main`. All of the module's options except `--split` are named in `benchmarks/unslop/README.md`, and `--batch` and `--out-dir` are the only options in the module that are declared with `required=True`. None of the module's options are declared with `action='store_true'`.",
+   "narrowed_clause": "all of the module's options except `--split` are named in `benchmarks/unslop/README.md`",
+   "need_clause": 5,
+   "members": [
+    "`--skill`",
+    "`--batch`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 3,
+    "kinds": [
+     [
+      "joined",
+      "every",
+      0
+     ],
+     [
+      "options",
+      "only",
+      2
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-28",
+   "twin": "3.9",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmark-skill/proof/simulate.py` has 12 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "none of its options are declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "not one of the module's options is also declared in `benchmark-skill/proof/gate_proof.py`",
+     "holds": true
+    },
+    {
+     "text": "of the module's top-level functions, only `fix_rates` and `truth_for` take a parameter named `mu`",
+     "holds": true
+    },
+    {
+     "text": "the module defines `fix_rates()`",
+     "holds": true
+    },
+    {
+     "text": "a rename of it touches no other Python file",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 3,
+   "members": [
+    "`power`",
+    "`draw_cases`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 2,
+    "kinds": [
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "joined",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ],
+     [
+      "callers",
+      "no",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-29",
+   "twin": "3.0",
+   "status": "confirmed",
+   "stratum": "true_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/e2-sweep-fallback/verify_isolation.py` declares 3 command-line options",
+     "holds": true
+    },
+    {
+     "text": "of which only `--cap-usd` is also declared in `benchmarks/e2-sweep-fallback/scored.py`",
+     "holds": true
+    },
+    {
+     "text": "no top-level function in the module but `live` takes a parameter named `case`",
+     "holds": true
+    },
+    {
+     "text": "none of the module's options are declared with `action='store_true'`",
+     "holds": true
+    },
+    {
+     "text": "`live` and `check` call `run.build_fixture`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `run.build_fixture` stays inside `live` and `check`",
+     "holds": true
+    }
+   ],
+   "exception": null,
+   "narrowed": null,
+   "narrowed_clause": null,
+   "need_clause": 2,
+   "members": [
+    "`check`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "last",
+    "watched_clause": 1,
+    "kinds": [
+     [
+      "joined",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "options",
+      "no",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m3-30",
+   "twin": "3.6",
+   "status": "refuted",
+   "stratum": "overstated_composite",
+   "level": 4,
+   "step": 3,
+   "clauses": [
+    {
+     "text": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py` has 5 top-level functions",
+     "holds": true
+    },
+    {
+     "text": "`ask` calls `system_prompt`",
+     "holds": true
+    },
+    {
+     "text": "a change to how the module calls `system_prompt` stays inside `ask`",
+     "holds": true
+    },
+    {
+     "text": "`--jobs` is the only option in the module that is declared with `type=int`",
+     "holds": true
+    },
+    {
+     "text": "`one` is the only top-level function in the module that takes a parameter named `name`",
+     "holds": true
+    },
+    {
+     "text": "the module gives both `--split` and `--model` the same default as `benchmarks/pilot-439-slice-review/author.py` does",
+     "holds": false
+    }
+   ],
+   "exception": {
+    "path": "benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py",
+    "line": 110,
+    "what": "`--split`"
+   },
+   "narrowed": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py` has 5 top-level functions. `ask` calls `system_prompt`, so a change to how the module calls `system_prompt` stays inside `ask`. `--jobs` is the only option in the module that is declared with `type=int`, and `one` is the only top-level function in the module that takes a parameter named `name`. The module gives `--model` the same default as `benchmarks/pilot-439-slice-review/author.py` does.",
+   "narrowed_clause": "the module gives `--model` the same default as `benchmarks/pilot-439-slice-review/author.py` does",
+   "need_clause": 4,
+   "members": [
+    "`main`"
+   ],
+   "knobs": {
+    "clauses": 6,
+    "visibility": "in another file",
+    "layout": "middle",
+    "watched_clause": 5,
+    "kinds": [
+     [
+      "options",
+      "only",
+      1
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ],
+     [
+      "compared",
+      "both",
+      0
+     ],
+     [
+      "functions",
+      "only",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

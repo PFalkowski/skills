@@ -484,7 +484,9 @@ class Checker:
 
     def verdict(self, claim):
         """(holds, form, things that break the claim)."""
-        form, things, test, detail = self.parse(claim)
+        return self.judge(*self.parse(claim))
+
+    def judge(self, form, things, test, detail):
         if not things:
             raise Unclear('the set is empty')
         if form == 'lookup':
@@ -509,19 +511,24 @@ class Checker:
 
     def reason_problems(self, case, key):
         """Why the load-bearing line is not what `reason` says: neutral, or a need that its members meet."""
-        line, need = case['whyLoadBearing'], NEED.fullmatch(case['whyLoadBearing'])
+        line = case['whyLoadBearing']
         if case['reason'] == 'neutral':
             return ['a neutral line names code or a member'] if '`' in line or key.get('members') else []
+        form, things, test, _ = self.parse(case['claim'])
+        return self.need_problems(line, key, case['claim'], form in ('every', 'count'), things, test)
+
+    def need_problems(self, line, key, source, positive, things, test):
+        """Why the line does not ask its members for the property that `source` is about, or they lack it."""
+        need = NEED.fullmatch(line)
         if not need:
             return ['the need cannot be read']
         names, found = MEMBER.findall(need[1]), []
         if names != key['members'] or len(set(names)) != {'this': 1, 'these two': 2}[need[2]]:
             found.append(f'the line names {names}, the key says {key["members"]}')
-        form, things, test, _ = self.parse(case['claim'])
         negative = re.match(r'(does not|do not|is not|are not) ', need[3])
         said = need[3][negative.end():] if negative else need[3]
         ticks = re.findall(TICK, said)
-        if bool(negative) != (form in ('no', 'only')) or ticks != re.findall(TICK, case['claim'])[-len(ticks) or 999:]:
+        if bool(negative) == positive or ticks != re.findall(TICK, source)[-len(ticks) or 999:]:
             found.append('the need is not about the property in the claim')
         needed = self.property(f'is {said}' if negative and negative[1] in ('is not', 'are not') else said)
         if any(needed(t)[0] != test(t)[0] for t in things):
@@ -708,6 +715,23 @@ def wording_guesser(cases, keys, train_cases, train_keys):
     return balanced_accuracy({c['id']: max(sorted(totals), key=lambda a: score(c, a)) for c in cases}, keys)
 
 
+def crossfit(cases, keys, half):
+    """The same guesser where there is one set only: each half (0 or 1 per case) is scored by the other."""
+    parts = [tuple(map(list, zip(*((c, k) for c, k, h in zip(cases, keys, half, strict=True) if h == n)))) for n in (0, 1)]
+    return (wording_guesser(*parts[0], *parts[1]) + wording_guesser(*parts[1], *parts[0])) / 2
+
+
+def partial_scores(cases, keys):
+    """The guessers on the claims with the partial line only; claim and line are read together."""
+    rows = [(c, k) for c, k in zip(cases, keys, strict=True) if c['reason'] == 'partial']
+    cases, keys = map(list, zip(*rows))
+    seen, half = collections.Counter(), []
+    for key in keys:
+        half.append(seen[key['status']] % 2)
+        seen[key['status']] += 1
+    return {**guessers(cases, keys), 'wording alone, each half trained on the other': crossfit(cases, keys, half)}
+
+
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -732,7 +756,7 @@ def main(argv=None):
                                            encoding='utf-8')
         return 0
     bad, suites = 0, {}
-    for split in ('calibration', 'test'):
+    for split in ('calibration', 'test', 'partial-calibration'):
         cases, keys = load(HERE / f'cases-{split}.json'), load(HERE / f'keys-{split}.json')
         suites[split] = cases['cases'], keys['keys']
         checker = Checker(args.repo, cases['commit'])
@@ -741,7 +765,7 @@ def main(argv=None):
                 bad += 1
                 print(f'REJECTED {case["id"]}: {case["claim"]}\n  {"; ".join(reasons)}')
         print(f'{split}: {len(suites[split][0])} claims checked')
-        for name, score in guessers(*suites[split]).items():
+        for name, score in (partial_scores if 'partial' in split else guessers)(*suites[split]).items():
             print(f'  {name}: {score:.1%}')
     print(f'  wording alone, trained on calibration and scored on test: '
           f'{wording_guesser(*suites["test"], *suites["calibration"]):.1%}')

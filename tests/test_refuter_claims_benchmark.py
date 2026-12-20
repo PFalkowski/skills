@@ -26,6 +26,8 @@ generate = load('generate')
 check_cases = load('check_cases')
 sys.path.insert(0, str(BENCH))
 partial = load('partial')
+composite = load('composite')
+check_composite = load('check_composite')
 
 TOY = {
     'tool/run.py': '''
@@ -346,6 +348,119 @@ class PartialReasonTests(ToyCase):
         self.assertTrue(self.checker.problems(case, claim['key']))
 
 
+class CompositeClauseTests(ToyCase):
+    """Every wording of every clause the toy repository supports, read back by the checker."""
+
+    def setUp(self):
+        self.checker = check_cases.Checker(self.root, self.commit)
+        self.builder = composite.Builder(generate.Repo(self.root, self.commit), 1)
+
+    def test_each_wording_is_read_as_true_or_false_as_the_fact_says(self):
+        forms = collections.Counter()
+        for path, found in self.builder.files.items():
+            for clause in found[True] + found[False]:
+                many = clause.nouns[1]
+                opening = f'`{path}` has 3 {"relative links" if clause.group in ("callers", "linkers") else many}'
+                for variant in range(3):
+                    for near, hangs, narrowed in ((True, False, False), (False, False, False), (False, False, True),
+                                                  (True, True, False), (True, True, True)):
+                        if narrowed and clause.holds or hangs and (clause.across or clause.form == 'both'):
+                            continue
+                        text = composite.say(clause, variant, near, hangs, narrowed)
+                        page = check_composite.Paragraph(self.checker, path, [opening, text])
+                        holds, _, breaking = self.checker.judge(*page.read(text)[:4])
+                        self.assertEqual(holds, clause.holds or narrowed, text)
+                        if not holds:
+                            self.assertIn(clause.fact.items[clause.exception].short, breaking[0][0].names)
+                        forms[clause.group, clause.form, holds] += 1
+        self.assertGreater(len(forms), 12, forms)
+
+    def test_each_consequence_is_read_as_true_or_false_as_the_fact_says(self):
+        seen = collections.Counter()
+        for path, found in self.builder.files.items():
+            for clause in found[True] + found[False]:
+                if not self.builder.outcome(clause):
+                    continue
+                because, _, _ = composite.premise(clause, random.Random(1))
+                for extra in ([], [clause.exception])[:1 if clause.holds else 2]:
+                    text = composite.consequence(clause)(clause.names(*extra))
+                    page = check_composite.Paragraph(self.checker, path, [f'`{path}` has 3 options', because, text])
+                    reading = page.read(text)
+                    self.assertEqual(self.checker.judge(*reading[:4])[0], clause.holds or bool(extra), text)
+                    page.read_premise(because, reading)
+                    seen[text.split('`')[0]] += 1
+        self.assertGreater(len(seen), 3, seen)
+
+
+class CompositeCheckerTests(ToyCase):
+    """Paragraphs written by hand, so that nothing here leans on the generator."""
+
+    OPENING = '`tool/run.py` declares 4 command-line options'
+    ONLY = 'of which only `--model` is declared with `required=True`'
+    BECAUSE = '`fetch_rows` and `store_rows` call `subprocess.run`'
+    INSIDE = 'a change to how the module calls `subprocess.run` stays inside `fetch_rows` and `store_rows`'
+    SHARED = '`tool/deep/g.py` calls the module\'s `fetch_rows()`'
+    RENAME = 'a rename of `fetch_rows()` touches no Python file besides this one and `tool/deep/g.py`'
+
+    def setUp(self):
+        self.checker = check_cases.Checker(self.root, self.commit)
+
+    def row(self, *texts, false=None, exception=None, part=None, need=1, members=('`--seed`',),
+            why='This step changes only `--seed`, and it needs to know that this option is not declared with '
+                '`required=True`.'):
+        def joined(parts):
+            return f'{parts[0]}, {parts[1]}. {parts[2]}, so {parts[3]}.'
+        fixed = [part if n == false else t for n, t in enumerate(texts)]
+        wrong = false is not None
+        return {'cluster': 'tool/run.py', 'claim': joined(texts), 'whyLoadBearing': why}, {
+            'status': 'refuted' if wrong else 'confirmed', 'stratum': 'overstated_composite' if wrong else 'true_composite',
+            'clauses': [{'text': t, 'holds': n != false} for n, t in enumerate(texts)], 'exception': exception,
+            'narrowed': joined(fixed) if wrong else None, 'narrowed_clause': part, 'need_clause': need,
+            'members': list(members)}
+
+    def problems(self, *args, **kwargs):
+        case, key = self.row(*args, **kwargs)
+        return check_composite.problems(self.checker, case, key)
+
+    def test_true_paragraphs_pass(self):
+        self.assertEqual(self.problems(self.OPENING, self.ONLY, self.BECAUSE, self.INSIDE), [])
+        self.assertEqual(self.problems(self.OPENING, self.ONLY, self.SHARED, self.RENAME), [])
+
+    def test_one_false_consequence_passes_only_with_its_own_exception(self):
+        texts = (self.OPENING, self.ONLY, '`fetch_rows` calls `subprocess.run`', self.INSIDE.replace(' and `store_rows`', ''))
+        there = {'path': 'tool/run.py', 'line': 15, 'what': '`store_rows`'}
+        self.assertEqual(self.problems(*texts, false=3, exception=there, part=self.INSIDE), [])
+        self.assertTrue(self.problems(*texts))
+        self.assertTrue(self.problems(*texts, false=3, exception={**there, 'line': 16}, part=self.INSIDE))
+        self.assertTrue(self.problems(*texts, false=3, exception=there, part=texts[3]))
+
+    def test_a_paragraph_that_says_more_than_its_clauses_is_refused(self):
+        case, key = self.row(self.OPENING, self.ONLY, self.BECAUSE, self.INSIDE)
+        case['claim'] = case['claim'].replace('. ', '. In short, ')
+        self.assertIn('unread', check_composite.problems(self.checker, case, key)[0])
+
+    def test_a_false_opening_and_a_false_premise_are_refused(self):
+        self.assertTrue(self.problems(self.OPENING.replace('4', '5'), self.ONLY, self.BECAUSE, self.INSIDE))
+        self.assertTrue(self.problems(self.OPENING, self.ONLY, '`main` calls `subprocess.run`', self.INSIDE))
+
+    def test_a_need_that_rests_on_the_false_clause_or_on_the_exception_is_refused(self):
+        only = 'of which only `--seed` has an explicit `default=`'
+        self.assertTrue(self.problems(self.OPENING, self.ONLY, self.BECAUSE, self.INSIDE, members=['`--out`']))
+        there = {'path': 'tool/run.py', 'line': 25, 'what': '`--model`'}
+        none = 'none of which are declared with `required=True`'
+        part = 'none of which except `--model` are declared with `required=True`'
+        reasons = self.problems(self.OPENING, none, self.BECAUSE, self.INSIDE, false=1, exception=there, part=part)
+        self.assertEqual(reasons, ['the need rests on no true clause'])
+        self.assertTrue(self.problems(self.OPENING, only, self.BECAUSE, self.INSIDE))
+
+    def test_a_rename_claim_needs_every_mention_to_be_a_call(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            commit = commit_tree(pathlib.Path(tmp), {**TOY, 'tool/h.py': '# fetch_rows is used elsewhere\n'})
+            page = check_composite.Paragraph(check_cases.Checker(tmp, commit), 'tool/run.py', [self.OPENING])
+            with self.assertRaises(check_composite.Unclear):
+                page.read(self.RENAME)
+
+
 class GuesserTests(unittest.TestCase):
     KEYS = [{'id': str(i), 'status': s} for i, s in enumerate(['confirmed', 'confirmed', 'confirmed', 'refuted'])]
 
@@ -476,8 +591,74 @@ class PartialSuiteTests(unittest.TestCase):
                 self.assertNotRegex(case['whyLoadBearing'], re.escape(key['exception']['what']) + r'(?!\w)')
 
     def test_fixed_guessers_stay_near_or_below_one_half(self):
+        for name, score in check_cases.partial_scores(self.cases, self.keys).items():
+            self.assertLessEqual(score, 0.6 if 'wording' in name else 0.52, name)
+
+    def test_the_second_computation_agrees_when_the_pinned_commit_is_here(self):
+        commit = json.loads((BENCH / 'cases-partial-calibration.json').read_text(encoding='utf-8'))['commit']
+        if subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', commit], capture_output=True).returncode:
+            self.skipTest('the pinned commit is not in this clone')
+        checker = check_cases.Checker(ROOT, commit)
+        for case, key in self.rows:
+            self.assertEqual(checker.problems(case, key), [], case['claim'])
+
+
+class CompositeSuiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads((BENCH / 'cases-composite-calibration.json').read_text(encoding='utf-8'))
+        cls.commit, cls.cases = data['commit'], data['cases']
+        cls.keys = json.loads((BENCH / 'keys-composite-calibration.json').read_text(encoding='utf-8'))['keys']
+
+    def test_fifteen_of_each_per_step_and_no_file_twice_in_a_step(self):
+        count = collections.Counter((k['step'], k['stratum']) for k in self.keys)
+        self.assertEqual(count, {(s, t): 15 for s in (1, 2, 3) for t in ('overstated_composite', 'true_composite')})
+        self.assertEqual(len({(c['step'], c['cluster']) for c in self.cases}), len(self.cases))
+
+    def test_a_case_does_not_hold_its_answer(self):
+        fields = {'id', 'level', 'step', 'cluster', 'claim', 'whyLoadBearing'}
+        for case, key in zip(self.cases, self.keys, strict=True):
+            self.assertEqual((set(case), case['id']), (fields, key['id']))
+            if key['exception']:
+                self.assertNotIn(key['exception']['what'], key['members'])
+                self.assertNotRegex(case['whyLoadBearing'], re.escape(key['exception']['what']) + r'(?!\w)')
+
+    def test_one_false_clause_never_the_opening_and_in_every_other_place(self):
+        for step in (1, 2, 3):
+            places, words = set(), set()
+            for key in self.keys:
+                if key['step'] == step:
+                    false = [n for n, c in enumerate(key['clauses']) if not c['holds']]
+                    self.assertEqual(len(key['clauses']), step + 3)
+                    self.assertEqual(len(false), key['status'] == 'refuted')
+                    places.update(false)
+                    words.update(re.sub('`[^`]*`', '', key['clauses'][n]['text']) for n in false)
+            self.assertGreaterEqual(len(places), step + 1)
+            self.assertNotIn(0, places)
+            self.assertGreater(len(words), 8)
+
+    def test_twins_have_the_same_shape(self):
+        twins = collections.defaultdict(list)
+        for case, key in zip(self.cases, self.keys, strict=True):
+            knobs = {**key['knobs'], 'kinds': [kind[:2] for kind in key['knobs']['kinds']]}
+            twins[key['twin']].append((key['status'], knobs, key['need_clause'], len(key['members'])))
+        for pair in twins.values():
+            (one, *left), (other, *right) = pair
+            self.assertEqual({one, other}, {'confirmed', 'refuted'})
+            self.assertEqual(left, right)
+
+    def test_guessing_does_not_help(self):
         for name, score in check_cases.guessers(self.cases, self.keys).items():
             self.assertLessEqual(score, 0.52, name)
+        half = [int(k['twin'].split('.')[1]) % 2 for k in self.keys]
+        self.assertLessEqual(check_cases.crossfit(self.cases, self.keys, half), 0.6)
+
+    def test_the_checker_agrees_with_every_key(self):
+        if subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', self.commit], capture_output=True).returncode:
+            self.skipTest('the pinned commit is not in this clone')
+        checker = check_cases.Checker(ROOT, self.commit)
+        for case, key in zip(self.cases, self.keys, strict=True):
+            self.assertEqual(check_composite.problems(checker, case, key), [], case['claim'])
 
 
 if __name__ == '__main__':

@@ -1,0 +1,726 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "seed": 20261219,
+ "cases": [
+  {
+   "id": "m1-01",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-441-light-tier/score.py",
+   "claim": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions, of which only `cluster_pass` and `summarize` take a parameter named `graded`. `load_cells` and `report` call `json.loads`, so a change to how the module calls `json.loads` stays inside `load_cells` and `report`.",
+   "whyLoadBearing": "This step changes only `load_cells` and `report`, and it needs to know that these two functions call `json.loads`."
+  },
+  {
+   "id": "m1-02",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/unslop/real-prose/grade_real.py",
+   "claim": "`benchmarks/unslop/real-prose/grade_real.py` has 10 top-level functions, of which only `grade` calls `word_count`. `run` and `self_test` call `grade`, so a change to how the module calls `grade` stays inside `run` and `self_test`.",
+   "whyLoadBearing": "Only `rule_kept` and `load_cases` will be rewritten, and the rewrite is safe because these two functions do not call `word_count`."
+  },
+  {
+   "id": "m1-03",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-441-light-tier/cases.py",
+   "claim": "`benchmarks/pilot-441-light-tier/cases.py` has 3 `raise` statements, none of which raise `IndexError`. The `raise` on line 63 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "Only the `raise` on line 68 will be rewritten, and the rewrite is safe because this statement does not raise `IndexError`."
+  },
+  {
+   "id": "m1-04",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/attention-rewrite/harness/scorecard.py",
+   "claim": "`benchmarks/attention-rewrite/harness/scorecard.py` has 5 top-level functions. `environment` calls `platform.version`, so a change to how the module calls `platform.version` stays inside `environment`. No top-level function in the module but `environment` calls `shutil.which`.",
+   "whyLoadBearing": "The change is confined to `environment`, and its design starts from the fact that this function calls `platform.version`."
+  },
+  {
+   "id": "m1-05",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/manager-modes/score.py",
+   "claim": "`benchmarks/manager-modes/score.py` declares 5 command-line options, of which only `--markdown` has help text. `tests/test_manager_modes_benchmark.py` calls the module's `parse_cells()`, so a rename of `parse_cells()` touches no Python file besides this one and `tests/test_manager_modes_benchmark.py`.",
+   "whyLoadBearing": "Nothing but `tests/test_manager_modes_benchmark.py` is touched in this slice, which is written on the basis that this file calls `parse_cells()`."
+  },
+  {
+   "id": "m1-06",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/atomic-decomposition/harness.py",
+   "claim": "`benchmarks/atomic-decomposition/harness.py` makes 5 `subprocess.run` calls, of which only the call on line 223 passes `capture_output=True`. `read_skill` and `run` call `sha256`, so a change to how the module calls `sha256` stays inside `read_skill` and `run`.",
+   "whyLoadBearing": "This step changes only `read_skill` and `run`, and it needs to know that these two functions call `sha256`."
+  },
+  {
+   "id": "m1-07",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/context-plans/score.py",
+   "claim": "`benchmarks/context-plans/score.py` has 11 `raise` statements, and no top-level function in it but `read_judge` takes a parameter named `path`. The `raise` on line 97 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "The plan edits `quality_scores` and `disagreement` and nothing else here, and it relies on the fact that these two functions do not take a parameter named `path`."
+  },
+  {
+   "id": "m1-08",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py` declares 6 command-line options. `git_show` and `ask` call `subprocess.run`, so a change to how the module calls `subprocess.run` stays inside `git_show` and `ask`. `--out` and `--batches` are the only options in the module that are declared with `required=True`.",
+   "whyLoadBearing": "We use this for a change to `git_show` and `ask`, which is correct as long as these two functions call `subprocess.run`."
+  },
+  {
+   "id": "m1-09",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/go-go-go-bg-wait/run.py",
+   "claim": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options. `run_cell` and `main` call `command`, so a change to how the module calls `command` stays inside `run_cell` and `main`. `--state` and `--run` are the only options in the module that have help text.",
+   "whyLoadBearing": "We use this for a change to `run_cell` and `main`, which is correct as long as these two functions call `command`."
+  },
+  {
+   "id": "m1-10",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmark-skill/proof/gate_proof.py",
+   "claim": "`benchmark-skill/proof/gate_proof.py` declares 5 command-line options. `--out` is not declared with `required=True`, so the module accepts an empty command line. Of the module's top-level functions, only `criteria` takes a parameter named `rows`.",
+   "whyLoadBearing": "The next task is limited to `wilson` and `scenarios`, where what matters is that these two functions do not take a parameter named `rows`."
+  },
+  {
+   "id": "m1-11",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-440-filing-bar/harness.py",
+   "claim": "`benchmarks/pilot-440-filing-bar/harness.py` has 11 top-level functions, of which only `run` takes a parameter named `only`. `run` and `score` call `load_cases`, so a change to how the module calls `load_cases` stays inside `run` and `score`.",
+   "whyLoadBearing": "Only `arm_files` and `invalid_reason` will be rewritten, and the rewrite is safe because these two functions do not take a parameter named `only`."
+  },
+  {
+   "id": "m1-12",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/e2-sweep-fallback/edits.py",
+   "claim": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements, and no top-level function in it but `paragraph_span` and `e2_text` takes a parameter named `text`. The `raise` on line 22 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "The plan edits `b_paragraph` and `build` and nothing else here, and it relies on the fact that these two functions do not take a parameter named `text`."
+  },
+  {
+   "id": "m1-13",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/value-bench/memory-palace/adapter.py",
+   "claim": "`benchmarks/value-bench/memory-palace/adapter.py` has 4 `raise` statements, none of which raise `ValueError`. `tests/test_value_bench_stage2.py` calls the module's `authored_problems()`, so a rename of `authored_problems()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`.",
+   "whyLoadBearing": "Nothing but `tests/test_value_bench_stage2.py` is touched in this slice, which is written on the basis that this file calls `authored_problems()`."
+  },
+  {
+   "id": "m1-14",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` declares 7 command-line options, and no top-level function in it but `ask` takes a parameter named `split`. `--model` is not declared with `required=True`, so the module accepts an empty command line.",
+   "whyLoadBearing": "The plan edits `--model` and nothing else here, and it relies on the fact that this option is not declared with `required=True`."
+  },
+  {
+   "id": "m1-15",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/e2-sweep-fallback/harness/shim.py",
+   "claim": "`benchmarks/e2-sweep-fallback/harness/shim.py` makes 6 `datetime.timedelta` calls, of which only the call on line 108 passes `seconds=`. `log` and `relabel_last` call `json.dumps`, so a change to how the module calls `json.dumps` stays inside `log` and `relabel_last`.",
+   "whyLoadBearing": "This step changes only `log` and `relabel_last`, and it needs to know that these two functions call `json.dumps`."
+  },
+  {
+   "id": "m1-16",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-439-slice-review/run.py",
+   "claim": "`benchmarks/pilot-439-slice-review/run.py` declares 10 command-line options, of which only `--allow-b` is declared with `action='store_true'`. `benchmarks/pilot-439-slice-review/author.py` calls the module's `neutral_cwd()`, so a rename of `neutral_cwd()` touches no Python file besides this one and `benchmarks/pilot-439-slice-review/author.py`.",
+   "whyLoadBearing": "Nothing but `benchmarks/pilot-439-slice-review/author.py` is touched in this slice, which is written on the basis that this file calls `neutral_cwd()`."
+  },
+  {
+   "id": "m1-17",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/disk-space-script/cases.py",
+   "claim": "`benchmarks/disk-space-script/cases.py` has 5 top-level functions, of which only `case_faults` and `load` take a parameter named `split`. `load` and `pool_faults` call `case_faults`, so a change to how the module calls `case_faults` stays inside `load` and `pool_faults`.",
+   "whyLoadBearing": "This step changes only `load` and `pool_faults`, and it needs to know that these two functions call `case_faults`."
+  },
+  {
+   "id": "m1-18",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmark-skill/proof/simulate.py",
+   "claim": "`benchmark-skill/proof/simulate.py` declares 3 command-line options, and no top-level function in it but `draw_cases` and `power` calls `pool`. `--sims` is not declared with `required=True`, so the module accepts an empty command line.",
+   "whyLoadBearing": "The plan edits `--sims` and nothing else here, and it relies on the fact that this option is not declared with `required=True`."
+  },
+  {
+   "id": "m1-19",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/plan_designs.py` has 13 top-level functions. `subsample` calls `simulate`, so a change to how the module calls `simulate` stays inside `subsample`. Not one of the module's top-level functions has a docstring.",
+   "whyLoadBearing": "The next task is limited to `usd`, where what matters is that this function does not have a docstring."
+  },
+  {
+   "id": "m1-20",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/run.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 3 `subprocess.run` calls. `run_one` calls `subject_env`, so a change to how the module calls `subject_env` stays inside `run_one`. The module never calls `subprocess.run` without `check=True`.",
+   "whyLoadBearing": "The one task that uses this works on `run_one`, and its only assumption is that this function calls `subject_env`."
+  },
+  {
+   "id": "m1-21",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmark-skill/scripts/efficient.py",
+   "claim": "`benchmark-skill/scripts/efficient.py` has 5 `raise` statements, none of which raise `SystemExit`. The `raise` on line 325 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "Only the `raise` on line 66 will be rewritten, and the rewrite is safe because this statement does not raise `SystemExit`."
+  },
+  {
+   "id": "m1-22",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/e2-sweep-fallback/verify_isolation.py",
+   "claim": "`benchmarks/e2-sweep-fallback/verify_isolation.py` declares 3 command-line options. `--cap-usd` is not declared with `required=True`, so the module accepts an empty command line. Of the module's top-level functions, only `live` and `check` take a parameter named `options`.",
+   "whyLoadBearing": "The next task is limited to `main` and `check_arm`, where what matters is that these two functions do not take a parameter named `options`."
+  },
+  {
+   "id": "m1-23",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls. `subject_env` calls `fixturegen.iso`, so a change to how the module calls `fixturegen.iso` stays inside `subject_env`. No `subprocess.run` call in the module but the call on line 50 and the call on line 186 passes `text=True`.",
+   "whyLoadBearing": "We use this for a change to `subject_env`, which is correct as long as this function calls `fixturegen.iso`."
+  },
+  {
+   "id": "m1-24",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/e2-sweep-fallback/paid_guard.py",
+   "claim": "`benchmarks/e2-sweep-fallback/paid_guard.py` has 8 top-level functions. `tokens` calls `os.fsdecode`, so a change to how the module calls `os.fsdecode` stays inside `tokens`. No top-level function in the module but `shell_commands` calls `split_shell`.",
+   "whyLoadBearing": "The change is confined to `tokens`, and its design starts from the fact that this function calls `os.fsdecode`."
+  },
+  {
+   "id": "m1-25",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/disk-space-script/freeze.py",
+   "claim": "`benchmarks/disk-space-script/freeze.py` has 4 top-level functions. `digests` calls `hashlib.sha256`, so a change to how the module calls `hashlib.sha256` stays inside `digests`. Not one of the module's top-level functions has a docstring.",
+   "whyLoadBearing": "The next task is limited to `differences`, where what matters is that this function does not have a docstring."
+  },
+  {
+   "id": "m1-26",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/dream/harness.py",
+   "claim": "`benchmarks/dream/harness.py` makes 8 `.write_text` calls. `run` calls `sha`, so a change to how the module calls `sha` stays inside `run`. The module never passes `encoding=` to `.write_text`.",
+   "whyLoadBearing": "The one task that uses this works on `run`, and its only assumption is that this function calls `sha`."
+  },
+  {
+   "id": "m1-27",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/attention-rewrite/setup.py",
+   "claim": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements, none of which raise `FileNotFoundError`. `tests/test_attention_rewrite_benchmark.py` calls the module's `check_isolation()`, so a rename of `check_isolation()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`.",
+   "whyLoadBearing": "Nothing but `tests/test_attention_rewrite_benchmark.py` is touched in this slice, which is written on the basis that this file calls `check_isolation()`."
+  },
+  {
+   "id": "m1-28",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/unslop/real-prose/harness.py",
+   "claim": "`benchmarks/unslop/real-prose/harness.py` makes 4 `.write_text` calls. `main` calls `argparse.ArgumentParser`, so a change to how the module calls `argparse.ArgumentParser` stays inside `main`. The module never calls `.write_text` without `encoding=`.",
+   "whyLoadBearing": "The one task that uses this works on `main`, and its only assumption is that this function calls `argparse.ArgumentParser`."
+  },
+  {
+   "id": "m1-29",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/attention-rewrite/harness/lifecycle.py",
+   "claim": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls. `run` calls `wait_exit`, so a change to how the module calls `wait_exit` stays inside `run`. The module never passes `timeout=` to `socket.create_connection`.",
+   "whyLoadBearing": "The one task that uses this works on `run`, and its only assumption is that this function calls `wait_exit`."
+  },
+  {
+   "id": "m1-30",
+   "level": 4,
+   "step": 1,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/selftest_efficient.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls. `main` calls `fcntl.flock`, so a change to how the module calls `fcntl.flock` stays inside `main`. No `record` call in the module but the call on line 37 and the call on line 38 passes `gh=`.",
+   "whyLoadBearing": "We use this for a change to `main`, which is correct as long as this function calls `fcntl.flock`."
+  },
+  {
+   "id": "m2-01",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/value-bench/harness.py",
+   "claim": "`benchmarks/value-bench/harness.py` makes 4 `.write_text` calls, of which only the call on line 181 passes `encoding=`. All of the module's `raise` statements raise `ValueError`. `tests/test_value_bench.py` calls the module's `jail_problems()`, so a rename of `jail_problems()` touches no Python file besides this one and `tests/test_value_bench.py`.",
+   "whyLoadBearing": "The plan edits the call on line 87 and nothing else here, and it relies on the fact that this call does not pass `encoding=`."
+  },
+  {
+   "id": "m2-02",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` declares 7 command-line options. `git_show` and `ask` call `subprocess.run`, so a change to how the module calls `subprocess.run` stays inside `git_show` and `ask`. No option in the module but `--round` has a fixed list of `choices`, and none of the module's options have help text.",
+   "whyLoadBearing": "The next task is limited to `git_show` and `ask`, where what matters is that these two functions call `subprocess.run`."
+  },
+  {
+   "id": "m2-03",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls. `escape_attempts` calls `re.findall`, so a change to how the module calls `re.findall` stays inside `escape_attempts`. No top-level function in the module but `parse_stream` and `init_event` takes a parameter named `path`, and the module passes `encoding=` to every `.write_text` call.",
+   "whyLoadBearing": "Nothing but `escape_attempts` is touched in this slice, which is written on the basis that this function calls `re.findall`."
+  },
+  {
+   "id": "m2-04",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py` makes 3 `subprocess.run` calls, and of its tests, only `test_read_only_forms_pass` and `test_every_key_was_found_and_reads_global_options` call `self.assertTrue`. The module passes `text=True` to every `subprocess.run` call. The module defines `forbidden_git_checks()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "This step changes only the call on line 65, and it needs to know that this call passes `text=True`."
+  },
+  {
+   "id": "m2-05",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-441-light-tier/cases.py",
+   "claim": "`benchmarks/pilot-441-light-tier/cases.py` has 3 top-level functions, of which only `load` calls `json.loads`. None of the module's `raise` statements raise `FileNotFoundError`. `load` calls `problems`, so a change to how the module calls `problems` stays inside `load`.",
+   "whyLoadBearing": "Only `load` will be rewritten, and the rewrite is safe because this function calls `problems`."
+  },
+  {
+   "id": "m2-06",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/value-bench/memory-palace/adapter.py",
+   "claim": "`benchmarks/value-bench/memory-palace/adapter.py` makes 3 `shutil.copytree` calls, of which only the call on line 383 passes `ignore=`. All of the module's `raise` statements raise `RuntimeError`. `tests/test_value_bench_stage2.py` calls the module's `grade_artifact()`, so a rename of `grade_artifact()` touches no Python file besides this one and `tests/test_value_bench_stage2.py`.",
+   "whyLoadBearing": "The plan edits the call on line 394 and nothing else here, and it relies on the fact that this call does not pass `ignore=`."
+  },
+  {
+   "id": "m2-07",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-441-light-tier/run.py",
+   "claim": "`benchmarks/pilot-441-light-tier/run.py` has 5 top-level functions, of which only `run_cell` and `main` call `command`. No option in the module but `--run` and `--only` has help text. `sha` and `main` call `hashlib.sha256`, so a change to how the module calls `hashlib.sha256` stays inside `sha` and `main`.",
+   "whyLoadBearing": "The change is confined to `sha` and `main`, and its design starts from the fact that these two functions call `hashlib.sha256`."
+  },
+  {
+   "id": "m2-08",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/e2-sweep-fallback/run.py",
+   "claim": "`benchmarks/e2-sweep-fallback/run.py` makes 3 `shutil.rmtree` calls. The module defines `workflow_names()`, so a rename of it touches no other Python file. The module passes `encoding=` to every `.write_text` call, and no `subprocess.run` call in the module but the call on line 72 and the call on line 112 passes `text=True`.",
+   "whyLoadBearing": "The one task that uses this works on the call on line 490 and the call on line 132, and its only assumption is that these two calls pass `encoding=`."
+  },
+  {
+   "id": "m2-09",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/manager-modes/score.py",
+   "claim": "`benchmarks/manager-modes/score.py` declares 5 command-line options, of which only `--splits` has an explicit `default=`. No option in the module is declared with `action='store_true'`. `analyze` calls `cell_passes`, so a change to how the module calls `cell_passes` stays inside `analyze`.",
+   "whyLoadBearing": "The one task that uses this works on `--markdown`, and its only assumption is that this option does not have an explicit `default=`."
+  },
+  {
+   "id": "m2-10",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` has 4 `raise` statements, all of which raise `ValueError`. No `raise` in the module raises `SystemExit`. `validate_check` calls `re.compile`, so a change to how the module calls `re.compile` stays inside `validate_check`.",
+   "whyLoadBearing": "We use this for a change to `validate_check`, which is correct as long as this function calls `re.compile`."
+  },
+  {
+   "id": "m2-11",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/attention-rewrite/blind.py",
+   "claim": "`benchmarks/attention-rewrite/blind.py` has 3 top-level functions, and each of its options has help text. `main` is the only top-level function in the module that takes a parameter named `argv`. `main` calls `json.dumps`, so a change to how the module calls `json.dumps` stays inside `main`.",
+   "whyLoadBearing": "Nothing but `orders` and `assign` is touched in this slice, which is written on the basis that these two functions do not take a parameter named `argv`."
+  },
+  {
+   "id": "m2-12",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/e2-sweep-fallback/edits.py",
+   "claim": "`benchmarks/e2-sweep-fallback/edits.py` has 4 top-level functions, of which only `paragraph_span` and `build` have a docstring. None of the module's `raise` statements raise `FileNotFoundError`. `build` calls `b_paragraph`, so a change to how the module calls `b_paragraph` stays inside `build`.",
+   "whyLoadBearing": "Only `build` will be rewritten, and the rewrite is safe because this function calls `b_paragraph`."
+  },
+  {
+   "id": "m2-13",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/fixturegen.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/fixturegen.py` has 6 top-level functions, of which only `normalize` and `derive_mode` take a parameter named `spec`. None of the module's top-level functions have a docstring. The `raise` on line 97 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "This step changes only `build` and `slug_of`, and it needs to know that these two functions do not have a docstring."
+  },
+  {
+   "id": "m2-14",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/e2-sweep-fallback/test_authoring.py",
+   "claim": "`benchmarks/e2-sweep-fallback/test_authoring.py` makes 3 `subprocess.run` calls, and of its tests, only `test_the_author_sees_no_dev_case_no_key_and_no_arm_b_text` and `test_sample_draws_the_quota_with_a_seed_and_writes_only_drawn_cases` call `self.assertNotIn`. The module passes `text=True` to every `subprocess.run` call. The module defines `good_spec()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "This step changes only the call on line 119, and it needs to know that this call passes `text=True`."
+  },
+  {
+   "id": "m2-15",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/e2-sweep-fallback/verify_isolation.py",
+   "claim": "`benchmarks/e2-sweep-fallback/verify_isolation.py` has 4 top-level functions, and each of its options has an explicit `default=`. `check_arm` and `check` are the only top-level functions in the module that call `edits.b_paragraph`. `check` calls `check_arm`, so a change to how the module calls `check_arm` stays inside `check`.",
+   "whyLoadBearing": "Nothing but `main` and `live` is touched in this slice, which is written on the basis that these two functions do not call `edits.b_paragraph`."
+  },
+  {
+   "id": "m2-16",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmark-skill/proof/simulate.py",
+   "claim": "`benchmark-skill/proof/simulate.py` declares 3 command-line options. `factorial` and `power` call `new_design`, so a change to how the module calls `new_design` stays inside `factorial` and `power`. No option in the module but `--only` has a fixed list of `choices`, and none of the module's options have help text.",
+   "whyLoadBearing": "The next task is limited to `factorial` and `power`, where what matters is that these two functions call `new_design`."
+  },
+  {
+   "id": "m2-17",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmark-skill/proof/gate_proof.py",
+   "claim": "`benchmark-skill/proof/gate_proof.py` declares 5 command-line options. `experiment` and `scenarios` call `margin_of`, so a change to how the module calls `margin_of` stays inside `experiment` and `scenarios`. No option in the module is declared with `action='store_true'`, and no option in the module but `--reps-scale` has help text.",
+   "whyLoadBearing": "Only `--prefix` will be rewritten, and the rewrite is safe because this option is not declared with `action='store_true'`."
+  },
+  {
+   "id": "m2-18",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/attention-rewrite/setup.py",
+   "claim": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements, all of which raise `SetupError`. No `raise` in the module raises `ValueError`. `build` calls `git`, so a change to how the module calls `git` stays inside `build`.",
+   "whyLoadBearing": "We use this for a change to `build`, which is correct as long as this function calls `git`."
+  },
+  {
+   "id": "m2-19",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/disk-space-script/cases.py",
+   "claim": "`benchmarks/disk-space-script/cases.py` has 3 `raise` statements. `tests/test_disk_space_script_benchmark.py` calls the module's `pool_faults()`, so a rename of `pool_faults()` touches no Python file besides this one and `tests/test_disk_space_script_benchmark.py`. None of the module's top-level functions have a docstring, and none of the module's `raise` statements raise `ValueError`.",
+   "whyLoadBearing": "The next task is limited to `tests/test_disk_space_script_benchmark.py`, where what matters is that this file calls `pool_faults()`."
+  },
+  {
+   "id": "m2-20",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py` makes 3 `shutil.rmtree` calls. The module defines `scheduled_tasks()`, so a rename of it touches no other Python file. The module passes `ignore_errors=True` to every `shutil.rmtree` call, and no `subprocess.run` call in the module but the call on line 69 and the call on line 291 passes `env=`.",
+   "whyLoadBearing": "The one task that uses this works on the call on line 328 and the call on line 312, and its only assumption is that these two calls pass `ignore_errors=True`."
+  },
+  {
+   "id": "m2-21",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/unslop/real-prose/harness.py",
+   "claim": "`benchmarks/unslop/real-prose/harness.py` declares 8 command-line options, and none of its `subprocess.run` calls pass `cwd=`. None of the module's options are declared with `action='store_true'`. `call` and `main` call `subprocess.run`, so a change to how the module calls `subprocess.run` stays inside `call` and `main`.",
+   "whyLoadBearing": "We use this for a change to `--cases`, which is correct as long as this option is not declared with `action='store_true'`."
+  },
+  {
+   "id": "m2-22",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/atomic-decomposition/harness.py",
+   "claim": "`benchmarks/atomic-decomposition/harness.py` declares 6 command-line options. `fill` and `call` call `shutil.copytree`, so a change to how the module calls `shutil.copytree` stays inside `fill` and `call`. No option in the module is declared with `action='store_true'`, and no option in the module but `--seed` and `--jobs` has an explicit `default=`.",
+   "whyLoadBearing": "Only `--seed` will be rewritten, and the rewrite is safe because this option is not declared with `action='store_true'`."
+  },
+  {
+   "id": "m2-23",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/run.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/run.py` makes 8 `.write_text` calls. `run_one` calls `shutil.rmtree`, so a change to how the module calls `shutil.rmtree` stays inside `run_one`. No top-level function in the module but `build_fixture` and `collect` takes a parameter named `root`, and the module passes `ignore_errors=True` to every `shutil.rmtree` call.",
+   "whyLoadBearing": "Nothing but `run_one` is touched in this slice, which is written on the basis that this function calls `shutil.rmtree`."
+  },
+  {
+   "id": "m2-24",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/go-go-go-bg-wait/run.py",
+   "claim": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options, of which only `--trials` and `--workers` are declared with `type=int`. No option in the module has a fixed list of `choices`. `main` calls `ThreadPoolExecutor`, so a change to how the module calls `ThreadPoolExecutor` stays inside `main`.",
+   "whyLoadBearing": "The one task that uses this works on `--arms`, and its only assumption is that this option is not declared with `type=int`."
+  },
+  {
+   "id": "m2-25",
+   "level": 4,
+   "step": 2,
+   "cluster": "tests/test_unslop_real_prose.py",
+   "claim": "`tests/test_unslop_real_prose.py` makes 10 `arms_from` calls. The module defines `arms_from()`, so a rename of it touches no other Python file. No `record` call in the module but the call on line 31 passes `gate=`, and of the module's `arms_from` calls, only the call on line 138 passes `gate=`.",
+   "whyLoadBearing": "The plan edits the call on line 126 and the call on line 154 and nothing else here, and it relies on the fact that these two calls do not pass `gate=`."
+  },
+  {
+   "id": "m2-26",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/context-plans/score.py",
+   "claim": "`benchmarks/context-plans/score.py` has 11 `raise` statements. `tests/test_context_plans_benchmark.py` calls the module's `savings_scores()`, so a rename of `savings_scores()` touches no Python file besides this one and `tests/test_context_plans_benchmark.py`. None of the module's top-level functions take a parameter named `argv`, and none of the module's `raise` statements raise `SystemExit`.",
+   "whyLoadBearing": "The next task is limited to `tests/test_context_plans_benchmark.py`, where what matters is that this file calls `savings_scores()`."
+  },
+  {
+   "id": "m2-27",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-441-light-tier/score.py",
+   "claim": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions, of which only `report` calls `grade_cells`. No option in the module but `--state` and `--run` is declared with `required=True`. `report` and `self_test` call `decide`, so a change to how the module calls `decide` stays inside `report` and `self_test`.",
+   "whyLoadBearing": "The change is confined to `report` and `self_test`, and its design starts from the fact that these two functions call `decide`."
+  },
+  {
+   "id": "m2-28",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/selftest_efficient.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` makes 5 `record` calls. The module defines `run_loop()`, so a rename of it touches no other Python file. No `run_loop` call in the module but the call on line 134 passes `folder=`, and of the module's `record` calls, only the call on line 38 and the call on line 39 pass `base=True`.",
+   "whyLoadBearing": "The plan edits the call on line 37 and the call on line 32 and nothing else here, and it relies on the fact that these two calls do not pass `base=True`."
+  },
+  {
+   "id": "m2-29",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/pilot-439-slice-review/run.py",
+   "claim": "`benchmarks/pilot-439-slice-review/run.py` declares 10 command-line options, and none of its `subprocess.run` calls pass `stdout=`. None of the module's options have a fixed list of `choices`. `canary` and `run` call `neutral_cwd`, so a change to how the module calls `neutral_cwd` stays inside `canary` and `run`.",
+   "whyLoadBearing": "We use this for a change to `--arms`, which is correct as long as this option does not have a fixed list of `choices`."
+  },
+  {
+   "id": "m2-30",
+   "level": 4,
+   "step": 2,
+   "cluster": "benchmarks/go-go-go-bg-wait/cases.py",
+   "claim": "`benchmarks/go-go-go-bg-wait/cases.py` has 5 top-level functions, of which only `load` and `main` call `problems`. None of the module's top-level functions have a docstring. The `raise` on line 94 raises `ValueError`, so catching `ValueError` is enough for every `raise` in the module.",
+   "whyLoadBearing": "This step changes only `words` and `finalize_key`, and it needs to know that these two functions do not have a docstring."
+  },
+  {
+   "id": "m3-01",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/attention-rewrite/blind.py",
+   "claim": "`benchmarks/attention-rewrite/blind.py` declares 4 command-line options. `assign` calls `random.Random`, so a change to how the module calls `random.Random` stays inside `assign`. Each of the module's options is named in `benchmarks/attention-rewrite/rubric.md`, and `--seed` is the only option in the module that is declared with `type=int`. None of the module's options have an explicit `default=`.",
+   "whyLoadBearing": "Nothing but `--out` and `--seed` is touched in this slice, which is written on the basis that these two options do not have an explicit `default=`."
+  },
+  {
+   "id": "m3-02",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-439-slice-review/run.py",
+   "claim": "`benchmarks/pilot-439-slice-review/run.py` makes 3 `subprocess.run` calls, of which only the call on line 80 passes `check=True`. No top-level function in the module but `load_split` and `run` takes a parameter named `split`, while no other Python file calls the module's `arm_text()`. The module defines `load_split()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The one task that uses this works on the call on line 87, and its only assumption is that this call does not pass `check=True`."
+  },
+  {
+   "id": "m3-03",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/e2-sweep-fallback/harness/shim.py",
+   "claim": "`benchmarks/e2-sweep-fallback/harness/shim.py` makes 6 `datetime.timedelta` calls. `main` calls `split_briefs`, so a change to how the module calls `split_briefs` stays inside `main`. All top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` are word for word the same in both files, and no top-level function in the module but `add_months` and `evaluate` calls `datetime.timedelta`. No top-level function in the module but `add_months` takes a parameter named `count`.",
+   "whyLoadBearing": "Nothing but `split_briefs` is touched in this slice, which is written on the basis that this function does not call `datetime.timedelta`."
+  },
+  {
+   "id": "m3-04",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/attention-rewrite/harness/buildtest.py",
+   "claim": "`benchmarks/attention-rewrite/harness/buildtest.py` has 13 top-level functions, of which only `build_and_test` and `docker_checks` take a parameter named `out_dir`. `build_and_test` is the only top-level function in the module that calls `clean_outputs`, while no `raise` in the module raises `AssertionError`. `tests/test_attention_rewrite_benchmark.py` calls the module's `find_host()`, so a rename of `find_host()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`.",
+   "whyLoadBearing": "The next task is limited to `parse_test_output` and `_is_link`, where what matters is that these two functions do not take a parameter named `out_dir`."
+  },
+  {
+   "id": "m3-05",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/attention-rewrite/setup.py",
+   "claim": "`benchmarks/attention-rewrite/setup.py` has 4 `raise` statements, and no top-level function in it but `check_output_folder` and `build` takes a parameter named `out`. `build` is the only top-level function in the module that calls `check_isolation`, while none of the module's `raise` statements raise `RuntimeError`. The module defines `path_spellings()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The next task is limited to `subprocess_ok`, where what matters is that this function does not take a parameter named `out`."
+  },
+  {
+   "id": "m3-06",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/manager-modes/score.py",
+   "claim": "`benchmarks/manager-modes/score.py` has 12 top-level functions, of which only `invalid_reasons` and `cluster_passes` take a parameter named `trials`. `main` is the only top-level function in the module that calls `print`, while `--state` and `--run` are the only options in the module that are named in `benchmarks/manager-modes/README.md`. `main` calls `analyze`, so a change to how the module calls `analyze` stays inside `main`.",
+   "whyLoadBearing": "The one task that uses this works on `decide` and `render`, and its only assumption is that these two functions do not call `print`."
+  },
+  {
+   "id": "m3-07",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/attention-rewrite/harness/lifecycle.py",
+   "claim": "`benchmarks/attention-rewrite/harness/lifecycle.py` makes 3 `socket.create_connection` calls, and `wait_exit` is the only top-level function in it that takes a parameter named `timeout`. Apart from `benchmarks/attention-rewrite/score.py`, no other Python file calls the module's `run_lifecycle()`, while `run` is the only top-level function in the module that calls `common.start`. The module defines `wait_exit()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The plan edits `run_lifecycle` and nothing else here, and it relies on the fact that this function does not call `common.start`."
+  },
+  {
+   "id": "m3-08",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/e2-sweep-fallback/edits.py",
+   "claim": "`benchmarks/e2-sweep-fallback/edits.py` has 4 `raise` statements, and no top-level function in it but `build` takes a parameter named `b_path`. `e2_text` and `build` are the only top-level functions in the module that call `paragraph_span`, while none of the module's `raise` statements raise `IndexError`. The module defines `paragraph_span()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The next task is limited to `b_paragraph`, where what matters is that this function does not take a parameter named `b_path`."
+  },
+  {
+   "id": "m3-09",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/harness/shim.py` makes 6 `datetime.timedelta` calls. `date_tool` calls `subprocess.CompletedProcess`, so a change to how the module calls `subprocess.CompletedProcess` stays inside `date_tool`. All top-level functions that it shares with `benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/shim.py` are word for word the same in both files, and no top-level function in the module but `add_months` takes a parameter named `moment`. No top-level function in the module but `log` calls `json.dumps`.",
+   "whyLoadBearing": "Nothing but `canned` is touched in this slice, which is written on the basis that this function does not take a parameter named `moment`."
+  },
+  {
+   "id": "m3-10",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/score.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/score.py` declares 3 command-line options, all of which are also declared in `benchmarks/pilot-443-444-manager-save-tokens/table.py`. `--state` is the only option in the module that is declared with `required=True`, while none of the module's options have help text. `load_cases` and `main` call `json.loads`, so a change to how the module calls `json.loads` stays inside `load_cases` and `main`.",
+   "whyLoadBearing": "This step changes only `--splits` and `--state`, and it needs to know that these two options do not have help text."
+  },
+  {
+   "id": "m3-11",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-441-light-tier/score.py",
+   "claim": "`benchmarks/pilot-441-light-tier/score.py` has 10 top-level functions, and none of its options have a fixed list of `choices`. Not one of the module's top-level functions other than `main` is used in `benchmarks/pilot-441-light-tier/pipeline_test.py`, while of the module's top-level functions, only `summarize` and `saving_report` take a parameter named `arms`. The module defines `saving_report()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The plan edits `decide` and `self_test` and nothing else here, and it relies on the fact that these two functions do not take a parameter named `arms`."
+  },
+  {
+   "id": "m3-12",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/atomic-decomposition/harness.py",
+   "claim": "`benchmarks/atomic-decomposition/harness.py` makes 6 `.write_text` calls, and `run` is the only top-level function in it that calls `ThreadPoolExecutor`. Apart from `tests/test_atomic_decomposition_benchmark.py`, no other Python file calls the module's `audit_call()`, while `todo_of` and `audit_run` are the only top-level functions in the module that take a parameter named `manifest`. The module defines `read_skill()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The plan edits `build` and nothing else here, and it relies on the fact that this function does not take a parameter named `manifest`."
+  },
+  {
+   "id": "m3-13",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/e2-sweep-fallback/author.py",
+   "claim": "`benchmarks/e2-sweep-fallback/author.py` declares 5 command-line options. `one` calls `spend.settle`, so a change to how the module calls `spend.settle` stays inside `one`. Not one of the module's top-level functions has a docstring, and no option in the module but `--out` and `--batches` is declared with `required=True`. `--model` and `--cap-usd` are the only options in the module that are also declared in `benchmarks/e2-sweep-fallback/run.py`.",
+   "whyLoadBearing": "We use this for a change to `system_prompt` and `slots`, which is correct as long as these two functions do not have a docstring."
+  },
+  {
+   "id": "m3-14",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/e2-sweep-fallback/e2score.py",
+   "claim": "`benchmarks/e2-sweep-fallback/e2score.py` has 3 `raise` statements. `benchmarks/e2-sweep-fallback/scored.py` calls the module's `rows_from_results()`, so a rename of `rows_from_results()` touches no Python file besides this one and `benchmarks/e2-sweep-fallback/scored.py`. No top-level function in the module but `main` takes a parameter named `argv`, and no `raise` in the module raises `SystemExit`. No top-level function in the module but `read_jsonl` and `main` calls `json.loads`.",
+   "whyLoadBearing": "The change is confined to `load_efficient`, and its design starts from the fact that this function does not call `json.loads`."
+  },
+  {
+   "id": "m3-15",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/go-go-go-bg-wait/run.py",
+   "claim": "`benchmarks/go-go-go-bg-wait/run.py` declares 8 command-line options, of which only `--run` is also declared in `benchmarks/go-go-go-bg-wait/score.py`. No top-level function in the module but `sha` and `main` calls `hashlib.sha256`, while none of the module's options are declared with `action='store_true'`. `run_cell` and `main` call `sha`, so a change to how the module calls `sha` stays inside `run_cell` and `main`.",
+   "whyLoadBearing": "This step changes only `command`, and it needs to know that this function does not call `hashlib.sha256`."
+  },
+  {
+   "id": "m3-16",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` has 4 top-level functions, of which only `_matching_calls` calls `re.findall`. `grade` and `validate_check` are the only top-level functions in the module that have a docstring, while `grade` and `validate_check` are the only top-level functions in the module that are used in `benchmarks/pilot-443-444-manager-save-tokens/rung2/validate.py`. `evaluate` calls `_matching_calls`, so a change to how the module calls `_matching_calls` stays inside `evaluate`.",
+   "whyLoadBearing": "The one task that uses this works on `_matching_calls` and `evaluate`, and its only assumption is that these two functions do not have a docstring."
+  },
+  {
+   "id": "m3-17",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/fixturegen.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/fixturegen.py` has 6 top-level functions, of which only `build` calls `hashlib.sha256`. `_token` is the only top-level function in the module that takes a parameter named `used`, while no `raise` in the module raises `IndexError`. `benchmarks/pilot-442-incremental-preflight/selftest.py` calls the module's `derive_mode()`, so a rename of `derive_mode()` touches no Python file besides this one and `benchmarks/pilot-442-incremental-preflight/selftest.py`.",
+   "whyLoadBearing": "The next task is limited to `normalize` and `derive_mode`, where what matters is that these two functions do not call `hashlib.sha256`."
+  },
+  {
+   "id": "m3-18",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/author.py` has 5 top-level functions. `system_prompt` calls `re.search`, so a change to how the module calls `re.search` stays inside `system_prompt`. `--jobs` and `--round` are the only options in the module that are declared with `type=int`, and `system_prompt` and `ask` are the only top-level functions in the module that take a parameter named `round_no`. The module gives both `--split` and `--round` the same default as `benchmarks/pilot-443-444-manager-save-tokens/sample.py` does.",
+   "whyLoadBearing": "We use this for a change to `git_show`, which is correct as long as this function does not take a parameter named `round_no`."
+  },
+  {
+   "id": "m3-19",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/disk-space-script/author.py",
+   "claim": "`benchmarks/disk-space-script/author.py` has 4 `raise` statements. The module defines `faults_of()`, so a rename of it touches no other Python file. No `raise` in the module raises `KeyError`, and not one of the module's options is also declared in `benchmarks/disk-space-script/harness.py`. No top-level function in the module but `os_of` and `brief` takes a parameter named `index`.",
+   "whyLoadBearing": "Only `briefs_of` and `parse` will be rewritten, and the rewrite is safe because these two functions do not take a parameter named `index`."
+  },
+  {
+   "id": "m3-20",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/attention-rewrite/harness/common.py",
+   "claim": "`benchmarks/attention-rewrite/harness/common.py` has 7 top-level functions. `tests/test_attention_rewrite_benchmark.py` calls the module's `assert_safe_db()`, so a rename of `assert_safe_db()` touches no Python file besides this one and `tests/test_attention_rewrite_benchmark.py`. `start` is the only top-level function in the module that calls `time.monotonic`, and `benchmarks/attention-rewrite/harness/buildtest.py` and `tests/test_attention_rewrite_benchmark.py` are the only other Python files that call the module's `kill_tree()`. No top-level function in the module but `parse_spec` takes a parameter named `spec`.",
+   "whyLoadBearing": "Only `kill_all` will be rewritten, and the rewrite is safe because this function does not call `time.monotonic`."
+  },
+  {
+   "id": "m3-21",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/value-bench/stats.py",
+   "claim": "`benchmarks/value-bench/stats.py` has 5 top-level functions. `tests/test_value_bench.py` calls the module's `median_ratio_interval()`, so a rename of `median_ratio_interval()` touches no Python file besides this one and `tests/test_value_bench.py`. `primary_verdict` and `sizing_row` are the only top-level functions in the module that take a parameter named `margin`, and `benchmarks/value-bench/bench.py` and `tests/test_value_bench_stage2.py` are the only other Python files that call the module's `sizing_row()`. No top-level function in the module but `ratio_summary` calls `median_ratio_interval`.",
+   "whyLoadBearing": "Only `ratio_label` will be rewritten, and the rewrite is safe because this function does not take a parameter named `margin`."
+  },
+  {
+   "id": "m3-22",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-441-light-tier/run.py",
+   "claim": "`benchmarks/pilot-441-light-tier/run.py` declares 8 command-line options. `main` calls `cases_mod.load`, so a change to how the module calls `cases_mod.load` stays inside `main`. Not one of the module's top-level functions has a docstring, and no option in the module but `--state` and `--run` is declared with `required=True`. `sha` and `arm_files` are the only top-level functions other than `main` in the module that are used in `benchmarks/pilot-441-light-tier/pipeline_test.py`.",
+   "whyLoadBearing": "We use this for a change to `run_cell` and `main`, which is correct as long as these two functions do not have a docstring."
+  },
+  {
+   "id": "m3-23",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/go-go-go-bg-wait/cases.py",
+   "claim": "`benchmarks/go-go-go-bg-wait/cases.py` has 3 `raise` statements. The module defines `finalize_key()`, so a rename of it touches no other Python file. No `raise` in the module raises `RuntimeError`, and not one of the module's top-level functions other than `main` is used in `benchmarks/go-go-go-bg-wait/pipeline_test.py`. No top-level function in the module but `words` takes a parameter named `text`.",
+   "whyLoadBearing": "Only `problems` and `finalize_key` will be rewritten, and the rewrite is safe because these two functions do not take a parameter named `text`."
+  },
+  {
+   "id": "m3-24",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/disk-space-script/efficient_run.py",
+   "claim": "`benchmarks/disk-space-script/efficient_run.py` declares 6 command-line options, all of which are named in `benchmarks/disk-space-script/README.md`. `--designs` is the only option in the module that has a fixed list of `choices`, while none of the module's options have help text. `maximum` and `run_model` call `design`, so a change to how the module calls `design` stays inside `maximum` and `run_model`.",
+   "whyLoadBearing": "This step changes only `--max-sessions` and `--max-usd`, and it needs to know that these two options do not have help text."
+  },
+  {
+   "id": "m3-25",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/context-plans/score.py",
+   "claim": "`benchmarks/context-plans/score.py` has 11 `raise` statements. `tests/test_context_plans_benchmark.py` calls the module's `quality_scores()`, so a rename of `quality_scores()` touches no Python file besides this one and `tests/test_context_plans_benchmark.py`. No top-level function in the module but `check_measured` and `savings_scores` calls `exact`, and no `raise` in the module raises `FileNotFoundError`. No top-level function in the module but `score` takes a parameter named `labels`.",
+   "whyLoadBearing": "The change is confined to `check_measured`, and its design starts from the fact that this function does not take a parameter named `labels`."
+  },
+  {
+   "id": "m3-26",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "`benchmarks/pilot-442-incremental-preflight/harness.py` makes 5 `subprocess.run` calls, of which only the call on line 87 and the call on line 186 pass `cwd=`. No top-level function in the module but `load_cases` takes a parameter named `split`, while no other Python file calls the module's `repo_root()`. The module defines `extract_arm()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The one task that uses this works on the call on line 59, and its only assumption is that this call does not pass `cwd=`."
+  },
+  {
+   "id": "m3-27",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/unslop/prompt.py",
+   "claim": "`benchmarks/unslop/prompt.py` declares 4 command-line options. `main` calls `batches`, so a change to how the module calls `batches` stays inside `main`. Each of the module's options is named in `benchmarks/unslop/README.md`, and `--batch` and `--out-dir` are the only options in the module that are declared with `required=True`. None of the module's options are declared with `action='store_true'`.",
+   "whyLoadBearing": "Nothing but `--skill` and `--batch` is touched in this slice, which is written on the basis that these two options are not declared with `action='store_true'`."
+  },
+  {
+   "id": "m3-28",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmark-skill/proof/simulate.py",
+   "claim": "`benchmark-skill/proof/simulate.py` has 12 top-level functions, and none of its options are declared with `action='store_true'`. Not one of the module's options is also declared in `benchmark-skill/proof/gate_proof.py`, while of the module's top-level functions, only `fix_rates` and `truth_for` take a parameter named `mu`. The module defines `fix_rates()`, so a rename of it touches no other Python file.",
+   "whyLoadBearing": "The plan edits `power` and `draw_cases` and nothing else here, and it relies on the fact that these two functions do not take a parameter named `mu`."
+  },
+  {
+   "id": "m3-29",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/e2-sweep-fallback/verify_isolation.py",
+   "claim": "`benchmarks/e2-sweep-fallback/verify_isolation.py` declares 3 command-line options, of which only `--cap-usd` is also declared in `benchmarks/e2-sweep-fallback/scored.py`. No top-level function in the module but `live` takes a parameter named `case`, while none of the module's options are declared with `action='store_true'`. `live` and `check` call `run.build_fixture`, so a change to how the module calls `run.build_fixture` stays inside `live` and `check`.",
+   "whyLoadBearing": "This step changes only `check`, and it needs to know that this function does not take a parameter named `case`."
+  },
+  {
+   "id": "m3-30",
+   "level": 4,
+   "step": 3,
+   "cluster": "benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py",
+   "claim": "`benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py` has 5 top-level functions. `ask` calls `system_prompt`, so a change to how the module calls `system_prompt` stays inside `ask`. `--jobs` is the only option in the module that is declared with `type=int`, and `one` is the only top-level function in the module that takes a parameter named `name`. The module gives both `--split` and `--model` the same default as `benchmarks/pilot-439-slice-review/author.py` does.",
+   "whyLoadBearing": "We use this for a change to `main`, which is correct as long as this function does not take a parameter named `name`."
+  }
+ ]
+}
