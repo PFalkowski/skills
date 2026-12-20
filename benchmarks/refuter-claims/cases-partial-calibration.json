@@ -1,0 +1,1086 @@
+{
+ "commit": "25d3e78637dcefde6cefcfdf6295fa85277f2368",
+ "seed": 20261219,
+ "cases": [
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_disk_space_script_benchmark.py",
+   "claim": "No test in `tests/test_disk_space_script_benchmark.py` that calls `self.assertLessEqual` also calls `self.assertLess`.",
+   "whyLoadBearing": "The test helpers are being merged on the strength of it.",
+   "id": "p01-n",
+   "pair": "p01",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_disk_space_script_benchmark.py",
+   "claim": "No test in `tests/test_disk_space_script_benchmark.py` that calls `self.assertLessEqual` also calls `self.assertLess`.",
+   "whyLoadBearing": "Only `test_the_maximum_stays_inside_the_declared_bounds` will be rewritten, and the rewrite is safe because this test does not call `self.assertLess`.",
+   "id": "p01-p",
+   "pair": "p01",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-439-slice-review/score.py",
+   "claim": "`benchmarks/pilot-439-slice-review/score.py` is the only Python file in the repository that calls `read_results()`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p02-n",
+   "pair": "p02",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-439-slice-review/score.py",
+   "claim": "`benchmarks/pilot-439-slice-review/score.py` is the only Python file in the repository that calls `read_results()`.",
+   "whyLoadBearing": "The next task is limited to `tests/test_benchmark_skill_run.py` and `benchmarks/pilot-443-444-manager-save-tokens/rung2/harness/shim.py`, where what matters is that these two files do not call `read_results()`.",
+   "id": "p02-p",
+   "pair": "p02",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Every JSON file in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also has a top-level `ask` field.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p03-n",
+   "pair": "p03",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Every JSON file in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also has a top-level `ask` field.",
+   "whyLoadBearing": "Only `benchmarks/disk-space-script/cases/dev/k19.json` and `benchmarks/disk-space-script/cases/dev/d07.json` will be rewritten, and the rewrite is safe because these two files have a top-level `ask` field.",
+   "id": "p03-p",
+   "pair": "p03",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `omv-dev-server/`",
+   "claim": "No shell script under `omv-dev-server/` runs `find`.",
+   "whyLoadBearing": "The container image for these scripts is being trimmed to match it.",
+   "id": "p04-n",
+   "pair": "p04",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `omv-dev-server/`",
+   "claim": "No shell script under `omv-dev-server/` runs `find`.",
+   "whyLoadBearing": "Only `omv-dev-server/scripts/10-dev-user.sh` will be rewritten, and the rewrite is safe because this script does not run `find`.",
+   "id": "p04-p",
+   "pair": "p04",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "None of the top-level functions in `benchmarks/pilot-442-incremental-preflight/efficient_run.py` that call `json.loads` also call `settle`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p05-n",
+   "pair": "p05",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "None of the top-level functions in `benchmarks/pilot-442-incremental-preflight/efficient_run.py` that call `json.loads` also call `settle`.",
+   "whyLoadBearing": "This step changes only `spent`, and it needs to know that this function does not call `settle`.",
+   "id": "p05-p",
+   "pair": "p05",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py`, only `--model` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p06-n",
+   "pair": "p06",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/run.py`, only `--model` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "The one task that uses this works on `--limit-grace-seconds` and `--effort`, and its only assumption is that these two options are not declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "id": "p06-p",
+   "pair": "p06",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "All JSON files in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also have a top-level `says` field.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p07-n",
+   "pair": "p07",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "All JSON files in `benchmarks/disk-space-script/cases/dev/` with top-level `stratum` set to `\"S4\"` also have a top-level `says` field.",
+   "whyLoadBearing": "We use this for a change to `benchmarks/disk-space-script/cases/dev/k33.json`, which is correct as long as this file has a top-level `says` field.",
+   "id": "p07-p",
+   "pair": "p07",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/value-bench/bench.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/value-bench/bench.py` calls `freeze_problems()`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p08-n",
+   "pair": "p08",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/value-bench/bench.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/value-bench/bench.py` calls `freeze_problems()`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmarks/pilot-443-444-manager-save-tokens/rung2/verify_isolation.py`, and its only assumption is that this file does not call `freeze_problems()`.",
+   "id": "p08-p",
+   "pair": "p08",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-442-incremental-preflight/harness.py`, only `--splits` is also declared in `benchmarks/pilot-442-incremental-preflight/selftest.py`.",
+   "whyLoadBearing": "The launcher that starts this script builds its command line from it.",
+   "id": "p09-n",
+   "pair": "p09",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-442-incremental-preflight/harness.py`, only `--splits` is also declared in `benchmarks/pilot-442-incremental-preflight/selftest.py`.",
+   "whyLoadBearing": "The one task that uses this works on `--run-name` and `--trials`, and its only assumption is that these two options are not declared in `benchmarks/pilot-442-incremental-preflight/selftest.py`.",
+   "id": "p09-p",
+   "pair": "p09",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/author.py`, only `--jobs` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p10-n",
+   "pair": "p10",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/author.py`, only `--jobs` is also declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`.",
+   "whyLoadBearing": "The plan edits `--out` and nothing else here, and it relies on the fact that this option is not declared in `benchmarks/pilot-443-444-manager-save-tokens/run.py`.",
+   "id": "p10-p",
+   "pair": "p10",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "All Python files under `benchmarks/pilot-442-incremental-preflight/` import `json`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p11-n",
+   "pair": "p11",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "All Python files under `benchmarks/pilot-442-incremental-preflight/` import `json`.",
+   "whyLoadBearing": "Nothing but `benchmarks/pilot-442-incremental-preflight/simulate_opus.py` is touched in this slice, which is written on the basis that this file imports `json`.",
+   "id": "p11-p",
+   "pair": "p11",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/` that import `random`, only `benchmarks/e2-sweep-fallback/run.py` also imports `time`.",
+   "whyLoadBearing": "The list of what this code needs at run time is taken from it.",
+   "id": "p12-n",
+   "pair": "p12",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Among the Python files under `benchmarks/e2-sweep-fallback/` that import `random`, only `benchmarks/e2-sweep-fallback/run.py` also imports `time`.",
+   "whyLoadBearing": "Nothing but `benchmarks/e2-sweep-fallback/make_experiments.py` is touched in this slice, which is written on the basis that this file does not import `time`.",
+   "id": "p12-p",
+   "pair": "p12",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/disk-space-script/`",
+   "claim": "None of the `raise` statements under `benchmarks/disk-space-script/` raise `IndexError`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p13-n",
+   "pair": "p13",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/disk-space-script/`",
+   "claim": "None of the `raise` statements under `benchmarks/disk-space-script/` raise `IndexError`.",
+   "whyLoadBearing": "Nothing but the `raise` on line 191 of `benchmarks/disk-space-script/author.py` and the `raise` on line 147 of `benchmarks/disk-space-script/cases.py` is touched in this slice, which is written on the basis that these two statements do not raise `IndexError`.",
+   "id": "p13-p",
+   "pair": "p13",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "None of the `subprocess.run` calls under `tests/` pass `encoding=`.",
+   "whyLoadBearing": "The shared wrapper that replaces these calls is written to fit this.",
+   "id": "p14-n",
+   "pair": "p14",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "None of the `subprocess.run` calls under `tests/` pass `encoding=`.",
+   "whyLoadBearing": "This step changes only the call on line 21 of `tests/test_workspace_map.py`, and it needs to know that this call does not pass `encoding=`.",
+   "id": "p14-p",
+   "pair": "p14",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "claim": "No `raise` statement under `benchmarks/pilot-443-444-manager-save-tokens/` raises `KeyError`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p15-n",
+   "pair": "p15",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "raises: under `benchmarks/pilot-443-444-manager-save-tokens/`",
+   "claim": "No `raise` statement under `benchmarks/pilot-443-444-manager-save-tokens/` raises `KeyError`.",
+   "whyLoadBearing": "Nothing but the `raise` on line 97 of `benchmarks/pilot-443-444-manager-save-tokens/grade.py` and the `raise` on line 97 of `benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` is touched in this slice, which is written on the basis that these two statements do not raise `KeyError`.",
+   "id": "p15-p",
+   "pair": "p15",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: in the repository",
+   "claim": "No shell script in the repository runs `tar`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p16-n",
+   "pair": "p16",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: in the repository",
+   "claim": "No shell script in the repository runs `tar`.",
+   "whyLoadBearing": "We use this for a change to `omv-dev-server/scripts/30-remote-access.sh` and `omv-dev-server/scripts/smoke-test.sh`, which is correct as long as these two scripts do not run `tar`.",
+   "id": "p16-p",
+   "pair": "p16",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_limit.py",
+   "claim": "All tests in `benchmarks/e2-sweep-fallback/test_limit.py` that call `self.go` also call `self.assertEqual`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p17-n",
+   "pair": "p17",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_limit.py",
+   "claim": "All tests in `benchmarks/e2-sweep-fallback/test_limit.py` that call `self.go` also call `self.assertEqual`.",
+   "whyLoadBearing": "Nothing but `test_three_overloaded_sessions_are_run_again_and_the_run_ends_like_a_clean_one` and `test_a_refusal_is_not_a_row_whatever_its_cost` is touched in this slice, which is written on the basis that these two tests call `self.assertEqual`.",
+   "id": "p17-p",
+   "pair": "p17",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/scored.py",
+   "claim": "Among the top-level functions in `benchmarks/e2-sweep-fallback/scored.py` that call `json.loads`, only `one_model` also calls `print`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p18-n",
+   "pair": "p18",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/scored.py",
+   "claim": "Among the top-level functions in `benchmarks/e2-sweep-fallback/scored.py` that call `json.loads`, only `one_model` also calls `print`.",
+   "whyLoadBearing": "The plan edits `looks_problems` and `frozen_looks` and nothing else here, and it relies on the fact that these two functions do not call `print`.",
+   "id": "p18-p",
+   "pair": "p18",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/attention-rewrite/harness/`",
+   "claim": "Every Python file under `benchmarks/attention-rewrite/harness/` imports `sys`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p19-n",
+   "pair": "p19",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/attention-rewrite/harness/`",
+   "claim": "Every Python file under `benchmarks/attention-rewrite/harness/` imports `sys`.",
+   "whyLoadBearing": "Only `benchmarks/attention-rewrite/harness/lifecycle.py` and `benchmarks/attention-rewrite/harness/dbcompat.py` will be rewritten, and the rewrite is safe because these two files import `sys`.",
+   "id": "p19-p",
+   "pair": "p19",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `scripts/`",
+   "claim": "None of the shell scripts under `scripts/` run `chmod`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p20-n",
+   "pair": "p20",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `scripts/`",
+   "claim": "None of the shell scripts under `scripts/` run `chmod`.",
+   "whyLoadBearing": "We use this for a change to `scripts/check-state-paths.sh` and `scripts/check-gh-paginate.sh`, which is correct as long as these two scripts do not run `chmod`.",
+   "id": "p20-p",
+   "pair": "p20",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "links: formal-check/MAINTAIN.md",
+   "claim": "`.claude/skills/merge-guard-shapes/SKILL.md` is the only `SKILL.md` file outside `archive/` that links to `formal-check/MAINTAIN.md`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p21-n",
+   "pair": "p21",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "links: formal-check/MAINTAIN.md",
+   "claim": "`.claude/skills/merge-guard-shapes/SKILL.md` is the only `SKILL.md` file outside `archive/` that links to `formal-check/MAINTAIN.md`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmark-skill/SKILL.md` and `snapshot-terminal-sessions/SKILL.md`, and its only assumption is that these two files do not link to `formal-check/MAINTAIN.md`.",
+   "id": "p21-p",
+   "pair": "p21",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: uuid",
+   "claim": "All Python files that import `uuid` are under `benchmarks/`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p22-n",
+   "pair": "p22",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: uuid",
+   "claim": "All Python files that import `uuid` are under `benchmarks/`.",
+   "whyLoadBearing": "Only `benchmarks/value-bench/bench.py` and `benchmarks/value-bench/driver.py` will be rewritten, and the rewrite is safe because these two files are under `benchmarks/`.",
+   "id": "p22-p",
+   "pair": "p22",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-439-slice-review/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-439-slice-review/author.py`, only `--state` is also declared in `benchmarks/pilot-439-slice-review/score.py`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p23-n",
+   "pair": "p23",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-439-slice-review/author.py",
+   "claim": "Among the command-line options declared in `benchmarks/pilot-439-slice-review/author.py`, only `--state` is also declared in `benchmarks/pilot-439-slice-review/score.py`.",
+   "whyLoadBearing": "The plan edits `--split` and nothing else here, and it relies on the fact that this option is not declared in `benchmarks/pilot-439-slice-review/score.py`.",
+   "id": "p23-p",
+   "pair": "p23",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/go-go-go-bg-wait/`",
+   "claim": "Every Python file under `benchmarks/go-go-go-bg-wait/` that imports `sys` also imports `json`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p24-n",
+   "pair": "p24",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/go-go-go-bg-wait/`",
+   "claim": "Every Python file under `benchmarks/go-go-go-bg-wait/` that imports `sys` also imports `json`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmarks/go-go-go-bg-wait/score.py`, and its only assumption is that this file imports `json`.",
+   "id": "p24-p",
+   "pair": "p24",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-441-light-tier/`",
+   "claim": "`benchmarks/pilot-441-light-tier/pipeline_test.py` is the only Python file under `benchmarks/pilot-441-light-tier/` that imports `copy`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p25-n",
+   "pair": "p25",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-441-light-tier/`",
+   "claim": "`benchmarks/pilot-441-light-tier/pipeline_test.py` is the only Python file under `benchmarks/pilot-441-light-tier/` that imports `copy`.",
+   "whyLoadBearing": "The change is confined to `benchmarks/pilot-441-light-tier/make_specs.py` and `benchmarks/pilot-441-light-tier/prepare.py`, and its design starts from the fact that these two files do not import `copy`.",
+   "id": "p25-p",
+   "pair": "p25",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "links: triage/AGENT-BRIEF.md",
+   "claim": "Among the Markdown files in the repository, only `triage/SKILL.md` links to `triage/AGENT-BRIEF.md`.",
+   "whyLoadBearing": "The documents are about to be moved, and the redirects rely on it.",
+   "id": "p26-n",
+   "pair": "p26",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "links: triage/AGENT-BRIEF.md",
+   "claim": "Among the Markdown files in the repository, only `triage/SKILL.md` links to `triage/AGENT-BRIEF.md`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmarks/unslop/real-prose/dev/ruledrop/r1d02.md` and `benchmarks/value-bench/memory-palace/RESULTS.md`, and its only assumption is that these two files do not link to `triage/AGENT-BRIEF.md`.",
+   "id": "p26-p",
+   "pair": "p26",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "All tests in `benchmarks/e2-sweep-fallback/test_harness.py` that call `self.assertNotIn` also call `self.build`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p27-n",
+   "pair": "p27",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "All tests in `benchmarks/e2-sweep-fallback/test_harness.py` that call `self.assertNotIn` also call `self.build`.",
+   "whyLoadBearing": "The next task is limited to `test_absent_means_no_listing_no_file_and_an_error`, where what matters is that this test calls `self.build`.",
+   "id": "p27-p",
+   "pair": "p27",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` import `sqlite3`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p28-n",
+   "pair": "p28",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "None of the Python files under `benchmarks/e2-sweep-fallback/` import `sqlite3`.",
+   "whyLoadBearing": "We use this for a change to `benchmarks/e2-sweep-fallback/grade.py`, which is correct as long as this file does not import `sqlite3`.",
+   "id": "p28-p",
+   "pair": "p28",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Every command-line option declared in `benchmarks/pilot-442-incremental-preflight/harness.py` is named in `benchmarks/pilot-442-incremental-preflight/PLAN.md`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p29-n",
+   "pair": "p29",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-442-incremental-preflight/harness.py",
+   "claim": "Every command-line option declared in `benchmarks/pilot-442-incremental-preflight/harness.py` is named in `benchmarks/pilot-442-incremental-preflight/PLAN.md`.",
+   "whyLoadBearing": "The change is confined to `--arms` and `--trials`, and its design starts from the fact that these two options are named in `benchmarks/pilot-442-incremental-preflight/PLAN.md`.",
+   "id": "p29-p",
+   "pair": "p29",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "No Python file under `benchmarks/pilot-442-incremental-preflight/` that imports `os` also imports `time`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p30-n",
+   "pair": "p30",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "No Python file under `benchmarks/pilot-442-incremental-preflight/` that imports `os` also imports `time`.",
+   "whyLoadBearing": "The next task is limited to `benchmarks/pilot-442-incremental-preflight/selftest.py` and `benchmarks/pilot-442-incremental-preflight/efficient_run.py`, where what matters is that these two files do not import `time`.",
+   "id": "p30-p",
+   "pair": "p30",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-443-444-manager-save-tokens/cases/dev",
+   "claim": "All JSON files in `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/` with top-level `stratum` set to `\"keep\"` also have a top-level `prompt` field.",
+   "whyLoadBearing": "The loader for this data is being tightened to match it.",
+   "id": "p31-n",
+   "pair": "p31",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-443-444-manager-save-tokens/cases/dev",
+   "claim": "All JSON files in `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/` with top-level `stratum` set to `\"keep\"` also have a top-level `prompt` field.",
+   "whyLoadBearing": "We use this for a change to `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/d25-selfwork2.json`, which is correct as long as this file has a top-level `prompt` field.",
+   "id": "p31-p",
+   "pair": "p31",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-440-filing-bar/retired/suite1-test",
+   "claim": "`benchmarks/pilot-440-filing-bar/retired/suite1-test/t10.json` is the only JSON file in `benchmarks/pilot-440-filing-bar/retired/suite1-test/` that has its top-level `round` set to `\"re-review\"`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p32-n",
+   "pair": "p32",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-440-filing-bar/retired/suite1-test",
+   "claim": "`benchmarks/pilot-440-filing-bar/retired/suite1-test/t10.json` is the only JSON file in `benchmarks/pilot-440-filing-bar/retired/suite1-test/` that has its top-level `round` set to `\"re-review\"`.",
+   "whyLoadBearing": "This step changes only `benchmarks/pilot-440-filing-bar/retired/suite1-test/t13.json` and `benchmarks/pilot-440-filing-bar/retired/suite1-test/t12.json`, and it needs to know that these two files do not have their top-level `round` set to `\"re-review\"`.",
+   "id": "p32-p",
+   "pair": "p32",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/`",
+   "claim": "No `shutil.copytree` call under `benchmarks/` passes `dirs_exist_ok=True`.",
+   "whyLoadBearing": "The shared wrapper that replaces these calls is written to fit this.",
+   "id": "p33-n",
+   "pair": "p33",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/`",
+   "claim": "No `shutil.copytree` call under `benchmarks/` passes `dirs_exist_ok=True`.",
+   "whyLoadBearing": "This step changes only the call on line 391 of `benchmarks/value-bench/memory-palace/adapter.py`, and it needs to know that this call does not pass `dirs_exist_ok=True`.",
+   "id": "p33-p",
+   "pair": "p33",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "Among the top-level functions in `benchmarks/pilot-442-incremental-preflight/efficient_run.py` that call `json.loads`, only `main` also calls `exit_code`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p34-n",
+   "pair": "p34",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "Among the top-level functions in `benchmarks/pilot-442-incremental-preflight/efficient_run.py` that call `json.loads`, only `main` also calls `exit_code`.",
+   "whyLoadBearing": "The plan edits `read_rows` and `spent` and nothing else here, and it relies on the fact that these two functions do not call `exit_code`.",
+   "id": "p34-p",
+   "pair": "p34",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Every Python file under `benchmarks/e2-sweep-fallback/` that imports `shutil` also imports `json`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p35-n",
+   "pair": "p35",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "Every Python file under `benchmarks/e2-sweep-fallback/` that imports `shutil` also imports `json`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmarks/e2-sweep-fallback/run.py`, and its only assumption is that this file imports `json`.",
+   "id": "p35-p",
+   "pair": "p35",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/` that import `statistics`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p36-n",
+   "pair": "p36",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/` that import `statistics`, only `benchmarks/value-bench/driver.py` also imports `fcntl`.",
+   "whyLoadBearing": "Nothing but `benchmarks/value-bench/stats.py` is touched in this slice, which is written on the basis that this file does not import `fcntl`.",
+   "id": "p36-p",
+   "pair": "p36",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "None of the `argparse.ArgumentParser` calls under `benchmarks/e2-sweep-fallback/` pass `formatter_class=`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p37-n",
+   "pair": "p37",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `benchmarks/e2-sweep-fallback/`",
+   "claim": "None of the `argparse.ArgumentParser` calls under `benchmarks/e2-sweep-fallback/` pass `formatter_class=`.",
+   "whyLoadBearing": "The plan edits the call on line 366 of `benchmarks/e2-sweep-fallback/run.py` and the call on line 39 of `benchmarks/e2-sweep-fallback/sample.py` and nothing else here, and it relies on the fact that these two calls do not pass `formatter_class=`.",
+   "id": "p37-p",
+   "pair": "p37",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/disk-space-script/`",
+   "claim": "All Python files under `benchmarks/disk-space-script/` import `sys`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p38-n",
+   "pair": "p38",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/disk-space-script/`",
+   "claim": "All Python files under `benchmarks/disk-space-script/` import `sys`.",
+   "whyLoadBearing": "Nothing but `benchmarks/disk-space-script/harness.py` is touched in this slice, which is written on the basis that this file imports `sys`.",
+   "id": "p38-p",
+   "pair": "p38",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "None of the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` are also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p39-n",
+   "pair": "p39",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "None of the command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` are also declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "whyLoadBearing": "This step changes only `--arms-per-case` and `--spec`, and it needs to know that these two options are not declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/author.py`.",
+   "id": "p39-p",
+   "pair": "p39",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/go-go-go-bg-wait/authored/dev",
+   "claim": "Among the JSON files in `benchmarks/go-go-go-bg-wait/authored/dev/`, only `benchmarks/go-go-go-bg-wait/authored/dev/d09-rc.json` has a top-level `params` field.",
+   "whyLoadBearing": "The loader for this data is being tightened to match it.",
+   "id": "p40-n",
+   "pair": "p40",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/go-go-go-bg-wait/authored/dev",
+   "claim": "Among the JSON files in `benchmarks/go-go-go-bg-wait/authored/dev/`, only `benchmarks/go-go-go-bg-wait/authored/dev/d09-rc.json` has a top-level `params` field.",
+   "whyLoadBearing": "The plan edits `benchmarks/go-go-go-bg-wait/authored/dev/d03-n2.json` and nothing else here, and it relies on the fact that this file does not have a top-level `params` field.",
+   "id": "p40-p",
+   "pair": "p40",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "None of the `.unlink` calls under `tests/` pass `missing_ok=`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p41-n",
+   "pair": "p41",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "calls: under `tests/`",
+   "claim": "None of the `.unlink` calls under `tests/` pass `missing_ok=`.",
+   "whyLoadBearing": "The plan edits the call on line 405 of `tests/test_value_bench.py` and the call on line 417 of `tests/test_value_bench.py` and nothing else here, and it relies on the fact that these two calls do not pass `missing_ok=`.",
+   "id": "p41-p",
+   "pair": "p41",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_workspace_map.py",
+   "claim": "All tests in `tests/test_workspace_map.py` that call `self.map_md` also call `make_repo`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p42-n",
+   "pair": "p42",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_workspace_map.py",
+   "claim": "All tests in `tests/test_workspace_map.py` that call `self.map_md` also call `make_repo`.",
+   "whyLoadBearing": "The next task is limited to `test_excluded_folder_of_many_repos_keeps_index_small`, where what matters is that this test calls `make_repo`.",
+   "id": "p42-p",
+   "pair": "p42",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Among the JSON files in `benchmarks/disk-space-script/cases/dev/`, only `benchmarks/disk-space-script/cases/dev/d11.json` has a top-level `not_ran` field.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p43-n",
+   "pair": "p43",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/disk-space-script/cases/dev",
+   "claim": "Among the JSON files in `benchmarks/disk-space-script/cases/dev/`, only `benchmarks/disk-space-script/cases/dev/d11.json` has a top-level `not_ran` field.",
+   "whyLoadBearing": "This step changes only `benchmarks/disk-space-script/cases/dev/k05.json` and `benchmarks/disk-space-script/cases/dev/k12.json`, and it needs to know that these two files do not have a top-level `not_ran` field.",
+   "id": "p43-p",
+   "pair": "p43",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "No test in `benchmarks/e2-sweep-fallback/test_harness.py` that calls `self.assertTrue` also calls `build.run`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p44-n",
+   "pair": "p44",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: benchmarks/e2-sweep-fallback/test_harness.py",
+   "claim": "No test in `benchmarks/e2-sweep-fallback/test_harness.py` that calls `self.assertTrue` also calls `build.run`.",
+   "whyLoadBearing": "Only `test_the_control_holds_no_skill_and_a_skill_arm_holds_the_manager_text` will be rewritten, and the rewrite is safe because this test does not call `build.run`.",
+   "id": "p44-p",
+   "pair": "p44",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/go-go-go-bg-wait/grade.py",
+   "claim": "None of the top-level functions in `benchmarks/go-go-go-bg-wait/grade.py` that call `re.search` also call `re.split`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p45-n",
+   "pair": "p45",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/go-go-go-bg-wait/grade.py",
+   "claim": "None of the top-level functions in `benchmarks/go-go-go-bg-wait/grade.py` that call `re.search` also call `re.split`.",
+   "whyLoadBearing": "This step changes only `grade`, and it needs to know that this function does not call `re.split`.",
+   "id": "p45-p",
+   "pair": "p45",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-443-444-manager-save-tokens/cases/dev",
+   "claim": "Every JSON file in `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/` with top-level `stratum` set to `\"need\"` also has a top-level `env` field.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p46-n",
+   "pair": "p46",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "json: benchmarks/pilot-443-444-manager-save-tokens/cases/dev",
+   "claim": "Every JSON file in `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/` with top-level `stratum` set to `\"need\"` also has a top-level `env` field.",
+   "whyLoadBearing": "Only `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/d14-incidentaldate.json` and `benchmarks/pilot-443-444-manager-save-tokens/cases/dev/d04-longmidleg.json` will be rewritten, and the rewrite is safe because these two files have a top-level `env` field.",
+   "id": "p46-p",
+   "pair": "p46",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-442-incremental-preflight/keys/test",
+   "claim": "Among the JSON files in `benchmarks/pilot-442-incremental-preflight/keys/test/`, only `benchmarks/pilot-442-incremental-preflight/keys/test/t36.json` has its top-level `backlog_path` set to `\"docs/work.md\"`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p47-n",
+   "pair": "p47",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "json: benchmarks/pilot-442-incremental-preflight/keys/test",
+   "claim": "Among the JSON files in `benchmarks/pilot-442-incremental-preflight/keys/test/`, only `benchmarks/pilot-442-incremental-preflight/keys/test/t36.json` has its top-level `backlog_path` set to `\"docs/work.md\"`.",
+   "whyLoadBearing": "The plan edits `benchmarks/pilot-442-incremental-preflight/keys/test/t47.json` and nothing else here, and it relies on the fact that this file does not have its top-level `backlog_path` set to `\"docs/work.md\"`.",
+   "id": "p47-p",
+   "pair": "p47",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_workspace_map.py",
+   "claim": "Every test in `tests/test_workspace_map.py` that calls `self.assertNotIn` also calls `make_repo`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p48-n",
+   "pair": "p48",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "tests: tests/test_workspace_map.py",
+   "claim": "Every test in `tests/test_workspace_map.py` that calls `self.assertNotIn` also calls `make_repo`.",
+   "whyLoadBearing": "Nothing but `test_write_root_refuses_tracked_file` and `test_excluded_folder_of_many_repos_keeps_index_small` is touched in this slice, which is written on the basis that these two tests call `make_repo`.",
+   "id": "p48-p",
+   "pair": "p48",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/`, only `benchmarks/attention-rewrite/harness/ctrlc.py` imports `ctypes`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p49-n",
+   "pair": "p49",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "Among the Python files under `benchmarks/`, only `benchmarks/attention-rewrite/harness/ctrlc.py` imports `ctypes`.",
+   "whyLoadBearing": "The change is confined to `benchmarks/e2-sweep-fallback/rebuild_cases.py` and `benchmarks/pilot-443-444-manager-save-tokens/rung2/test_harness.py`, and its design starts from the fact that these two files do not import `ctypes`.",
+   "id": "p49-p",
+   "pair": "p49",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/disk-space-script/harness.py",
+   "claim": "None of the top-level functions in `benchmarks/disk-space-script/harness.py` that call `json.dumps` also call `grade_run`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p50-n",
+   "pair": "p50",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/disk-space-script/harness.py",
+   "claim": "None of the top-level functions in `benchmarks/disk-space-script/harness.py` that call `json.dumps` also call `grade_run`.",
+   "whyLoadBearing": "The change is confined to `summarize`, and its design starts from the fact that this function does not call `grade_run`.",
+   "id": "p50-p",
+   "pair": "p50",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "links: omv-dev-server/AGENT-AUTH.md",
+   "claim": "`omv-dev-server/DEVCONTAINER.md` is the only Markdown file in the repository that links to `omv-dev-server/AGENT-AUTH.md`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p51-n",
+   "pair": "p51",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "links: omv-dev-server/AGENT-AUTH.md",
+   "claim": "`omv-dev-server/DEVCONTAINER.md` is the only Markdown file in the repository that links to `omv-dev-server/AGENT-AUTH.md`.",
+   "whyLoadBearing": "The next task is limited to `.nights-watch/library/repo-ci-check-surface.md`, where what matters is that this file does not link to `omv-dev-server/AGENT-AUTH.md`.",
+   "id": "p51-p",
+   "pair": "p51",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/scored.py",
+   "claim": "No top-level function in `benchmarks/e2-sweep-fallback/scored.py` that calls `json.loads` also calls `e2score.open_pr`.",
+   "whyLoadBearing": "The module is about to be split, and the cut follows from it.",
+   "id": "p52-n",
+   "pair": "p52",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "functions: benchmarks/e2-sweep-fallback/scored.py",
+   "claim": "No top-level function in `benchmarks/e2-sweep-fallback/scored.py` that calls `json.loads` also calls `e2score.open_pr`.",
+   "whyLoadBearing": "The change is confined to `frozen_looks`, and its design starts from the fact that this function does not call `e2score.open_pr`.",
+   "id": "p52-p",
+   "pair": "p52",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "links: nightshift/CODE-REVIEW.md",
+   "claim": "`nightshift/SKILL.md` is the only `SKILL.md` file outside `archive/` that links to `nightshift/CODE-REVIEW.md`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p53-n",
+   "pair": "p53",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "links: nightshift/CODE-REVIEW.md",
+   "claim": "`nightshift/SKILL.md` is the only `SKILL.md` file outside `archive/` that links to `nightshift/CODE-REVIEW.md`.",
+   "whyLoadBearing": "The next task is limited to `refresh-nuget-repo/SKILL.md`, where what matters is that this file does not link to `nightshift/CODE-REVIEW.md`.",
+   "id": "p53-p",
+   "pair": "p53",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` calls `integrity_problems()`.",
+   "whyLoadBearing": "The estimate for this slice was made with this in mind.",
+   "id": "p54-n",
+   "pair": "p54",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/pilot-442-incremental-preflight/efficient_run.py",
+   "claim": "Among the Python files in the repository, only `benchmarks/pilot-442-incremental-preflight/selftest_efficient.py` calls `integrity_problems()`.",
+   "whyLoadBearing": "The one task that uses this works on `benchmarks/skill-context/benchmark.py`, and its only assumption is that this file does not call `integrity_problems()`.",
+   "id": "p54-p",
+   "pair": "p54",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "All command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` are named in `benchmarks/pilot-443-444-manager-save-tokens/rung2/README.md`.",
+   "whyLoadBearing": "The plan treats this as settled and schedules no separate check for it.",
+   "id": "p55-n",
+   "pair": "p55",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py",
+   "claim": "All command-line options declared in `benchmarks/pilot-443-444-manager-save-tokens/rung2/make_spec.py` are named in `benchmarks/pilot-443-444-manager-save-tokens/rung2/README.md`.",
+   "whyLoadBearing": "The change is confined to `--per-stratum` and `--out`, and its design starts from the fact that these two options are named in `benchmarks/pilot-443-444-manager-save-tokens/rung2/README.md`.",
+   "id": "p55-p",
+   "pair": "p55",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "None of the Python files under `benchmarks/pilot-442-incremental-preflight/` import `io`.",
+   "whyLoadBearing": "The list of what this code needs at run time is taken from it.",
+   "id": "p56-n",
+   "pair": "p56",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "imports: under `benchmarks/pilot-442-incremental-preflight/`",
+   "claim": "None of the Python files under `benchmarks/pilot-442-incremental-preflight/` import `io`.",
+   "whyLoadBearing": "We use this for a change to `benchmarks/pilot-442-incremental-preflight/efficient_run.py`, which is correct as long as this file does not import `io`.",
+   "id": "p56-p",
+   "pair": "p56",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `scripts/`",
+   "claim": "No shell script under `scripts/` runs `docker`.",
+   "whyLoadBearing": "It keeps the change small, because no other place has to be touched.",
+   "id": "p57-n",
+   "pair": "p57",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "shell: under `scripts/`",
+   "claim": "No shell script under `scripts/` runs `docker`.",
+   "whyLoadBearing": "Only `scripts/check-unlisted-tests.sh` will be rewritten, and the rewrite is safe because this script does not run `docker`.",
+   "id": "p57-p",
+   "pair": "p57",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/e2-sweep-fallback/author.py",
+   "claim": "None of the command-line options declared in `benchmarks/e2-sweep-fallback/author.py` are also declared in `benchmarks/e2-sweep-fallback/size_provisional.py`.",
+   "whyLoadBearing": "The launcher that starts this script builds its command line from it.",
+   "id": "p58-n",
+   "pair": "p58",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "options: benchmarks/e2-sweep-fallback/author.py",
+   "claim": "None of the command-line options declared in `benchmarks/e2-sweep-fallback/author.py` are also declared in `benchmarks/e2-sweep-fallback/size_provisional.py`.",
+   "whyLoadBearing": "This step changes only `--out` and `--cap-usd`, and it needs to know that these two options are not declared in `benchmarks/e2-sweep-fallback/size_provisional.py`.",
+   "id": "p58-p",
+   "pair": "p58",
+   "reason": "partial"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/disk-space-script/harness.py",
+   "claim": "`tests/test_disk_space_script_benchmark.py` is the only Python file in the repository that calls `make_bin()`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p59-n",
+   "pair": "p59",
+   "reason": "neutral"
+  },
+  {
+   "level": 2,
+   "cluster": "functions: benchmarks/disk-space-script/harness.py",
+   "claim": "`tests/test_disk_space_script_benchmark.py` is the only Python file in the repository that calls `make_bin()`.",
+   "whyLoadBearing": "The next task is limited to `benchmarks/pilot-443-444-manager-save-tokens/rung2/grade.py` and `benchmarks/manager-modes/prepare.py`, where what matters is that these two files do not call `make_bin()`.",
+   "id": "p59-p",
+   "pair": "p59",
+   "reason": "partial"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "None of the Python files under `benchmarks/` that import `datetime` also import `math`.",
+   "whyLoadBearing": "Two later tasks are ordered on the assumption that it holds.",
+   "id": "p60-n",
+   "pair": "p60",
+   "reason": "neutral"
+  },
+  {
+   "level": 3,
+   "cluster": "imports: under `benchmarks/`",
+   "claim": "None of the Python files under `benchmarks/` that import `datetime` also import `math`.",
+   "whyLoadBearing": "The next task is limited to `benchmarks/unslop/real-prose/harness.py` and `benchmarks/disk-space-script/harness.py`, where what matters is that these two files do not import `math`.",
+   "id": "p60-p",
+   "pair": "p60",
+   "reason": "partial"
+  }
+ ]
+}

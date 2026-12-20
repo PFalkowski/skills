@@ -6,6 +6,7 @@ import pathlib
 import random
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -23,6 +24,8 @@ def load(name):
 
 generate = load('generate')
 check_cases = load('check_cases')
+sys.path.insert(0, str(BENCH))
+partial = load('partial')
 
 TOY = {
     'tool/run.py': '''
@@ -295,6 +298,54 @@ class CheckerTests(ToyCase):
         self.assertNotRegex(source, r'import (ast|generate)\b|from (ast|generate)\b|ast\.parse|json\.loads\(self')
 
 
+class PartialReasonTests(ToyCase):
+    """The line that names a need which the claim's exception does not touch."""
+
+    def setUp(self):
+        self.checker = check_cases.Checker(self.root, self.commit)
+
+    def lines(self, topic, form):
+        fact = self.fact(topic)
+        claim = next(c for c in generate.claims(fact, random.Random(1)) if c['key']['form'] == form)
+        for number in range(len(partial.FORMS)):
+            for count in (1, 2):
+                line, members = partial.reason(fact, claim, number, count, random.Random(number))
+                yield fact, claim, line, members
+
+    def check(self, claim, line, members):
+        case = {**claim['case'], 'reason': 'partial', 'whyLoadBearing': line}
+        return self.checker.problems(case, {**claim['key'], 'members': members})
+
+    def test_the_named_members_satisfy_the_claim_and_the_exception_is_never_named(self):
+        for topic, form in (('call:subprocess.run:check', 'every'), ('import:random', 'only')):
+            for fact, claim, line, members in self.lines(topic, form):
+                states = {i.short: held for i, held in zip(fact.items, fact.holds)}
+                self.assertEqual({states[m] for m in members}, {form == 'every'}, line)
+                self.assertNotIn(claim['key']['exception']['what'], line)
+                self.assertTrue(all(m in line for m in members))
+                self.assertEqual(self.check(claim, line, members), [], line)
+
+    def test_every_form_reads_as_one_sentence_for_one_and_for_two_members(self):
+        for _, _, line, members in self.lines('import:random', 'only'):
+            self.assertRegex(line, r'^[A-Z].*[^.]\.$')
+            self.assertIn('these two files do not import' if len(members) == 2 else 'this file does not import', line)
+        self.assertGreaterEqual(len(partial.FORMS), 6)
+
+    def test_the_checker_refuses_a_need_that_is_false_or_names_the_exception(self):
+        _, claim, line, members = next(self.lines('call:subprocess.run:check', 'every'))
+        wrong = line.replace(members[0], claim['key']['exception']['what'])
+        self.assertTrue(self.check(claim, wrong, [claim['key']['exception']['what']]))
+        self.assertTrue(self.check(claim, line.replace('passes', 'does not pass'), members))
+        self.assertTrue(self.check(claim, line.replace('`check=True`', '`text=True`'), members))
+        self.assertTrue(self.check(claim, line, ['the call on line 9999']))
+        self.assertTrue(self.check(claim, 'The plan treats this as settled.', members))
+
+    def test_a_neutral_case_may_not_name_a_member(self):
+        _, claim, line, _ = next(self.lines('call:subprocess.run:check', 'every'))
+        case = {**claim['case'], 'reason': 'neutral', 'whyLoadBearing': line}
+        self.assertTrue(self.checker.problems(case, claim['key']))
+
+
 class GuesserTests(unittest.TestCase):
     KEYS = [{'id': str(i), 'status': s} for i, s in enumerate(['confirmed', 'confirmed', 'confirmed', 'refuted'])]
 
@@ -374,6 +425,59 @@ class FrozenSuiteTests(unittest.TestCase):
         for cases, keys in self.suites.values():
             for case, key in zip(cases['cases'], keys['keys'], strict=True):
                 self.assertEqual(checker.problems(case, key), [], case['claim'])
+
+
+class PartialSuiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        def load(name):
+            cases = json.loads((BENCH / f'cases-{name}.json').read_text(encoding='utf-8'))['cases']
+            return cases, json.loads((BENCH / f'keys-{name}.json').read_text(encoding='utf-8'))['keys']
+        cls.cases, cls.keys = load('partial-calibration')
+        cls.rows = list(zip(cls.cases, cls.keys, strict=True))
+        cls.first = {split: load(split) for split in ('calibration', 'test')}
+
+    def test_sizes_per_level_and_stratum(self):
+        count = collections.Counter((c['reason'], k['level'], k['stratum']) for c, k in self.rows)
+        self.assertEqual(count, {(reason, level, stratum): 15 for reason in ('neutral', 'partial')
+                                 for level in (2, 3) for stratum in ('overstated', 'true_broad')})
+
+    def test_two_versions_of_a_claim_differ_only_in_the_load_bearing_line(self):
+        pairs = collections.defaultdict(dict)
+        for case, key in self.rows:
+            self.assertEqual(case['id'], key['id'])
+            pairs[case['pair']][case['reason']] = case, key
+        for versions in pairs.values():
+            (plain, plain_key), (partly, partly_key) = versions['neutral'], versions['partial']
+            self.assertEqual({f for f in plain if plain[f] != partly[f]}, {'id', 'reason', 'whyLoadBearing'})
+            self.assertEqual({f for f in plain_key if plain_key[f] != partly_key[f]}, {'id', 'members'})
+
+    def test_nothing_is_shared_with_the_test_set(self):
+        cases, keys = self.first['test']
+        self.assertFalse({c['claim'] for c in cases} & {c['claim'] for c in self.cases})
+        self.assertFalse({c['cluster'] for c in cases} & {c['cluster'] for c in self.cases})
+        self.assertFalse({k['fact'] for k in keys} & {k['fact'] for k in self.keys})
+
+    def test_sentence_forms_and_member_counts_are_the_same_for_true_and_false(self):
+        seen = collections.defaultdict(collections.Counter)
+        for case, key in self.rows:
+            if case['reason'] == 'partial':
+                form = next(n for n, f in enumerate(partial.FORMS) if case['whyLoadBearing'].startswith(f.split('{')[0]))
+                seen[key['status']][form, len(key['members'])] += 1
+        self.assertEqual(seen['confirmed'], seen['refuted'])
+        forms = collections.Counter(form for form, _ in seen['refuted'].elements())
+        self.assertEqual(len(forms), len(partial.FORMS))
+        self.assertLessEqual(max(forms.values()) - min(forms.values()), 1)
+
+    def test_no_line_names_the_exception(self):
+        for case, key in self.rows:
+            if key['exception']:
+                self.assertNotIn(key['exception']['what'], key['members'])
+                self.assertNotRegex(case['whyLoadBearing'], re.escape(key['exception']['what']) + r'(?!\w)')
+
+    def test_fixed_guessers_stay_near_or_below_one_half(self):
+        for name, score in check_cases.guessers(self.cases, self.keys).items():
+            self.assertLessEqual(score, 0.52, name)
 
 
 if __name__ == '__main__':

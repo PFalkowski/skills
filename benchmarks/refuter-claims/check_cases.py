@@ -19,6 +19,9 @@ import tokenize
 HERE = pathlib.Path(__file__).resolve().parent
 BROAD = re.compile(r'\b(every|all|only|no|none|any|each|never|always)\b', re.I)
 TICK = r'`([^`]+)`'
+MEMBER = re.compile(r'the (?:call|`raise`) on line \d+(?: of `[^`]+`)?|the link to `[^`]+`'
+                    r'|the `[^`]+` option of `[^`]+`|`[^`]+`')
+NEED = re.compile(r'(.+) (this|these two) (?:call|statement|option|function|test|link|script|file|entry|entrie)s? (.+)\.')
 
 
 class Unclear(Exception):
@@ -504,6 +507,35 @@ class Checker:
         breaking = [r for r in (missing if form == 'every' else held) if not r[0].names & set(detail)]
         return not breaking, form, breaking
 
+    def reason_problems(self, case, key):
+        """Why the load-bearing line is not what `reason` says: neutral, or a need that its members meet."""
+        line, need = case['whyLoadBearing'], NEED.fullmatch(case['whyLoadBearing'])
+        if case['reason'] == 'neutral':
+            return ['a neutral line names code or a member'] if '`' in line or key.get('members') else []
+        if not need:
+            return ['the need cannot be read']
+        names, found = MEMBER.findall(need[1]), []
+        if names != key['members'] or len(set(names)) != {'this': 1, 'these two': 2}[need[2]]:
+            found.append(f'the line names {names}, the key says {key["members"]}')
+        form, things, test, _ = self.parse(case['claim'])
+        negative = re.match(r'(does not|do not|is not|are not) ', need[3])
+        said = need[3][negative.end():] if negative else need[3]
+        ticks = re.findall(TICK, said)
+        if bool(negative) != (form in ('no', 'only')) or ticks != re.findall(TICK, case['claim'])[-len(ticks) or 999:]:
+            found.append('the need is not about the property in the claim')
+        needed = self.property(f'is {said}' if negative and negative[1] in ('is not', 'are not') else said)
+        if any(needed(t)[0] != test(t)[0] for t in things):
+            found.append('the need is about another property than the claim')
+        for name in names:
+            match = [t for t in things if name in t.names]
+            if len(match) != 1:
+                found.append(f'{len(match)} members are called {name}')
+            elif needed(match[0])[0] == bool(negative):
+                found.append(f'the need does not hold for {name}')
+            if name == (key['exception'] or {}).get('what'):
+                found.append(f'{name} is the exception')
+        return found
+
     def problems(self, case, key):
         """Why the key is wrong; an empty list when this method agrees with it."""
         try:
@@ -526,7 +558,7 @@ class Checker:
                     found.append('the narrowed version does not hold')
             elif key['exception'] or key['narrowed']:
                 found.append('an exception or a narrowed version without an overstated claim')
-            return found
+            return found + (self.reason_problems(case, key) if 'reason' in case else [])
         except Unclear as problem:
             return [f'unclear: {problem}']
 

@@ -981,12 +981,12 @@ class Selection:
         for cell in self.cells.values():
             self.rng.shuffle(cell)
         self.seen_items, self.seen_shape, self.split_of = collections.defaultdict(set), set(), {}
-        self.per_cluster = collections.Counter()
+        self.per_cluster, self.cap = collections.Counter(), CLUSTER_CAP
 
     def fits(self, fact, claim, split):
         cluster = claim['case']['cluster']
         return (self.split_of.get(cluster, split) == split
-                and self.per_cluster[cluster, fact.level] < CLUSTER_CAP
+                and self.per_cluster[cluster, fact.level] < self.cap
                 and not (fact.topic in self.seen_items and fact.places & self.seen_items[fact.topic])
                 and fact.shape not in self.seen_shape)
 
