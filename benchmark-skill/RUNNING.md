@@ -83,7 +83,7 @@ population sample; `gate` contains purposively constructed critical cases and re
 `critical: true`. Gate cases cannot inflate the sample size of the primary estimate.
 
 Decision fields: `margin` (strictly positive practical difference), `alpha` (between
-0 and 1), `min_clusters`, `quality_floor` (0–1), `sampling` (`representative` or
+0 and 1; already divided by the number of declared suites), `min_clusters`, `quality_floor` (0–1), `sampling` (`representative` or
 `curated`), `holdout_frozen` and `grader_validated` (booleans). The last fields are
 auditable design attestations, not automatic facts established by setting a flag.
 Read [METHOD.md](METHOD.md) before choosing them.
@@ -157,12 +157,14 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 `experiment.json` fields: `edits` (names), `generators` (optional), `cases` (`id`, `stratum`), `gate_cases`,
 `gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
 `alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
-`sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill). `rows.jsonl` has one object per run:
+`sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill, `suites`: how many suites the
+ladder declares, default 1, which splits `alpha`). `rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look
 only when all its scheduled runs are in. `analyze` prints each claim's verdict, effect and interval, the look
 that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
 2 otherwise, 3 for INVALID. Plan fields are in `plan()`'s source: `strata` (`cases`, `a`, `control`, `icc`),
-`effects`, `case_counts`, `models` (USD per session), `sims`, `target`, and `calibration`: one object per model and
-level tried, cheapest model first, with `model`, `level`, `n`, `a` and (for a change) `control`, the last two as
-passes. `calibrated` in the output is the first that meets the target, or null.
+`effects`, `mix`, `case_counts`, `models` (USD per session), `sims`, `target`, and `calibration`: one object per
+model and level tried, cheapest model first, with `model`, `level`, `n`, `a` and (for a change) `control`, the last
+two as passes. `calibrated` in the output is the first that meets the target, or null; `no_size` says why no case
+count reached the target.

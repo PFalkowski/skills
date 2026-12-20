@@ -41,13 +41,14 @@ question this skill does not answer; use the description loop in Anthropic's
    rewrite or compaction of a skill, also read METHOD.md § Rewrites and compactions
    before writing cases. For a skill that guides code writing, read JUDGING.md
    § Skills that guide code writing before writing cases.
-   Before authoring the held-out suite, pilot the no-instruction control and arm A on
-   about six development cases, read the transcripts, and record the pilot as a
-   calibration attempt. When it misses the calibration target in METHOD.md § Ceiling
-   and floor effects (a control at the ceiling, for one), or a key that marks correct
-   answers wrong shows up, stop and redesign the cases or keys first. Then find the
-   difficulty: A alone on 30 development cases per level, cheapest model first, until a
-   whole level meets that target (same section).
+   Before authoring the held-out suite, find the difficulty: run the no-instruction
+   control and arm A, never B, on 30 development cases per level, cheapest model first,
+   until a whole level meets the calibration target in METHOD.md § Ceiling and floor
+   effects. For a new skill A is the control. Pilot the first level on about six
+   development cases and read the transcripts. Six cases check the machinery, not the
+   target: when a key that marks correct answers wrong or a control at the ceiling (it
+   passes all six) shows up, record the pilot as a calibration attempt, stop and redesign
+   the cases or keys. Otherwise the six count toward the 30.
 
 ## Grade what matters
 
@@ -92,7 +93,7 @@ repeat passes. [METHOD.md](METHOD.md) § Efficient design defines it; `scripts/e
 (`plan`), schedules (`schedule`) and scores (`analyze`) it; [proof/REPORT.md](proof/REPORT.md) holds its
 false-verdict rates, power and sessions saved. Before the first session, freeze in the experiment
 file: strata and mix, edits (and the fraction's aliasing), seed, looks, control fraction, gate
-cases, margin, alpha, ceiling and the decision flags. Run the cases in the order `schedule` prints,
+cases, margin, alpha, suites, ceiling and the decision flags. Run the cases in the order `schedule` prints,
 call `analyze` at each declared look, and stop only when it says so.
 
 ## Run and decide
@@ -112,7 +113,8 @@ run. Any change to a case, grader or prompt contract voids every earlier score.
 
 The scorer returns **IMPROVEMENT**, **REGRESSION**, **NO_MEANINGFUL_CHANGE**,
 **INCONCLUSIVE** or **INVALID**. IMPROVEMENT rejects "B does nothing": the interval of
-B minus A lies above 0, however small the gain, so state its size. Introduced or shared critical failures block promotion.
+B minus A lies above 0, however small the gain, so state its size and the effect in every
+stratum. Introduced or shared critical failures block promotion.
 Other decisive verdicts require the predeclared assumptions and confidence interval to
 support them. Report shared failures and the absolute quality floor even when the
 variants agree. Token or latency savings do not override quality gates.
