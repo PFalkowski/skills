@@ -43,6 +43,11 @@ Workflow({
 })
 ```
 
+`tiers.refuters` is off by default, and stays off until a benchmark proves it; leave it out unless you are measuring it. It lists one to three refuter
+models, cheapest first, each with an optional effort (default `efforts.verify`): `tiers: { refuters: [{ model: 'haiku', effort: 'medium' }, { model: 'sonnet' }, { model: 'opus' }] }`.
+The first model judges every claim and its `confirmed` is accepted, except for about 5% that are spot-checked. Anything else goes to the next model, which is not told why it is asked; if the two disagree, the last model decides.
+The run logs one `Refuters:` line with the counts, and the record's `refutations` holds every vote with its model.
+
 Without `backlogPath` or `chronicleDir` the prompts carry the placeholder
 `$HOME/.agent-state/<repo-slug>/sdlc-workhorse/<run-id>/…` for the agents to resolve. The run id comes from `startedAt` (or the goal's words) and a hash of the goal, so two different goals do not share a folder; pass both paths when a later dispatch must continue the same run.
 
