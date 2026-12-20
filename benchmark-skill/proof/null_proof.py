@@ -22,6 +22,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import efficient as new  # noqa: E402
+import score  # noqa: E402
+
+score._cp_interval = functools.lru_cache(maxsize=None)(score._cp_interval)
 
 PLAN = json.loads((HERE / "null-plan.json").read_text(encoding="utf-8"))
 LEVEL, MARGIN, LOOKS3 = PLAN["alpha_per_direction"], PLAN["margin"], [0.4, 0.7, 1.0]
@@ -38,9 +41,22 @@ def load_old():
 
 old = load_old()
 REAL_CALL = {"new": new.call, "old": old.call}
-GATED = new.call
-for name, module in (("new", new), ("old", old)):
-    module.call = lambda lo, hi, m, a, b, s, dec, last, blocked, real=REAL_CALL[name]: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+
+
+def without_gates(real):
+    return lambda lo, hi, m, a, b, s, dec, last, blocked, *worse: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+
+
+new.call, old.call = without_gates(new.call), without_gates(old.call)
+
+
+def with_gates(*args):
+    """One experiment under the shipped call(), every gate on."""
+    bypass, new.call = new.call, REAL_CALL["new"]
+    try:
+        return new.simulate(*args)
+    finally:
+        new.call = bypass
 
 
 def sigmoid(x):
@@ -61,6 +77,8 @@ def constants(n, level):
 
 def ends(w, l, n, level, rule):
     """(lo, hi) of w wins and l losses in n cases, in closed form; check_closed_form compares it with efficient.evaluate."""
+    if rule == "score":
+        return score.paired_interval(w, l, n, 2 * level)
     e = (w - l) / n
     t, tied, scale = constants(n, level)
     half = t * math.sqrt(max(scale * (w + l - n * e * e) / n / n, tied))
@@ -208,6 +226,30 @@ def power_rows(pool):
     return pool.map(power_task, tasks, chunksize=1)
 
 
+def suites_task(task):
+    row, rule, suites = task
+    _, _, p10, p01 = marginals(row["mu"], row["shift"], row["sd"])
+    return {"effect": row["effect"], "a": row["a"], "rule": rule, "suites": suites, "cases": need(lambda n: chance(n, p10, p01, LEVEL / suites, rule, 0.0))}
+
+
+def production_task(task):
+    """The fewest cases at which a blocking rule stops a loss of 20 points 80% of the time, and how often it stops a B that does nothing."""
+    name, a, icc = task
+    level, bar = {"REGRESSION": (LEVEL, MARGIN), "interval below 0": (LEVEL, 0.0), "interval below 0, one-sided 5%": (2 * LEVEL, 0.0),
+                  "observed loss above 10 points": (None, MARGIN)}[name]
+    loss, q = PLAN["production"]["loss"], a * (1 - a) * (1 - icc)
+    broken = loss / a
+
+    def stops(n, p_loss, p_win):
+        if level:
+            return chance(n, p_loss, p_win, level, "new", bar)
+        pd = p_loss + p_win
+        return sum(math.exp(log_pmf(n, d, pd)) * tail(d, math.floor((d + n * bar + 1e-9) / 2) + 1, p_loss / pd) for d in spread(n, pd))
+
+    n = need(lambda n: stops(n, (1 - broken) * q + loss, (1 - broken) * q))
+    return {"rule": name, "a": a, "icc": icc, "cases": n, "blocks_nothing": round(stops(n, q, q), 4)}
+
+
 def band(rows):
     cells = {}
     for r in rows:
@@ -219,7 +261,7 @@ def band(rows):
 
 # --- simulated rows ----------------------------------------------------------------------------------------------------------------
 
-def scenarios():
+def scenarios(prefix):
     out = []
 
     def add(group, label, reps, sizes, a, icc, looks, **kw):
@@ -246,9 +288,51 @@ def scenarios():
             for a in r["baselines"]:
                 for n in r["cases"]:
                     add("regression", f"baseline {a}", r["reps"], [n], [a], icc, looks, effect=[-MARGIN])
-    for a in PLAN["ladder"]["baselines"]:
-        add("ladder", f"baseline {a}", PLAN["ladder"]["reps"], [80], [a], 0.3, LOOKS3)
+    d = PLAN["drawn"]
+    for i in range(d["designs"]):
+        for group, average in (("average_zero", 0.0), ("regression", -MARGIN)):
+            sizes, mix, a, effect, icc = drawn(random.Random(f"{prefix}/design/{group}/{i}"), average, i % 2 == 0)
+            add(group, "drawn", d["reps"], sizes, a, icc, s["looks"][i // 2 % 2], effect=effect, **({} if i % 2 == 0 else {"mix": mix}))
+    add("edits", "3 edits", e["reps"], [40, 12], [0.5, 0.5], 0.3, [1.0], edits=3, mix=[0.5, 0.5])
+    ladder = PLAN["ladder"]
+    add("ladder", "no split", ladder["reps"], [80], [0.5], 0.3, [1.0], suites=3, split=1)
+    for suites in ladder["suites"]:
+        for icc in ladder["icc"]:
+            for looks in ladder["looks"]:
+                for a in ladder["baselines"]:
+                    for n in ladder["cases"]:
+                        add("ladder", f"{suites} suites", ladder["reps"], [n], [a], icc, looks, suites=suites, split=suites)
+    g = PLAN["strata"]
+    for kind in ("harmful", "harmless"):
+        for c in g[kind]:
+            for icc in g["icc"]:
+                effect = [c["gain"]] + [0.0] * (len(c["sizes"]) - 2) + [-c.get("loss", 0.0)]
+                add(kind, "strata", g["reps"], c["sizes"], c["a"], icc, LOOKS3, effect=effect)
+    f = PLAN["production"]
+    for a in f["a"]:
+        for icc in f["icc"]:
+            for shift in (-f["loss"], 0.0, f["loss"]):
+                add("production", f"{shift:+}", f["reps"], [f["cases"]], [a], icc, LOOKS3, effect=[min(shift, round(1 - a, 2))])
     return out
+
+
+def drawn(rng, average, default_weights):
+    """A random design whose weighted average effect is the one asked for."""
+    d = PLAN["drawn"]
+    while True:
+        k = rng.choice((2, 2, 3, 4))
+        sizes = [rng.choice(d["sizes"]) for _ in range(k)]
+        mix = [n * (1 if default_weights else rng.choice(d["weight_over_share"])) for n in sizes]
+        mix = [w / sum(mix) for w in mix]
+        a = [rng.choice(d["a"]) for _ in sizes]
+        effect = [rng.uniform(-x, 1 - x) * rng.choice((0.2, 0.5, 1)) for x in a]
+        up, down = sum(w * y for w, y in zip(mix, effect) if y > 0), -sum(w * y for w, y in zip(mix, effect) if y < 0)
+        if not up or not down:
+            continue
+        scale = (up - average) / down if up - down < average else (down + average) / up
+        effect = [y * scale if (y < 0) == (up - down < average) else y for y in effect]
+        if scale >= 0 and all(-x <= y <= 1 - x for x, y in zip(a, effect)) and abs(sum(w * y for w, y in zip(mix, effect)) - average) < 1e-9:
+            return sizes, mix, a, effect, rng.choice(d["icc"])
 
 
 def build(scn, rng, futility):
@@ -270,17 +354,23 @@ def experiment(scn, seed):
     """The verdicts of one experiment: {claim: verdict}, for the old rule too in the regression rows."""
     rng = random.Random(seed)
     if scn["group"] == "ladder":
-        bypass, new.call = new.call, GATED
-        try:
-            for suite in range(3):
-                spec, truth = build(scn, rng, 0.05)
-                spec["decision"].update(a_is_control=True, last_allowed_suite=suite == 2)
-                claim = new.simulate(spec, truth, rng)["claims"]["full"]
-                if not claim["reason"].startswith("ceiling"):
-                    break
-            return {"new full": claim["verdict"], "suites": suite + 1}
-        finally:
-            new.call = bypass
+        for suite in range(scn["suites"]):
+            spec, truth = build(scn, rng, 0)
+            spec["decision"]["suites"] = scn["split"]
+            verdict = new.simulate(spec, truth, rng)["claims"]["full"]["verdict"]
+            if verdict != "INCONCLUSIVE":
+                break
+        return {"new full": verdict, "suites": str(suite + 1)}
+    if scn["group"] in ("harmless", "harmful", "production"):
+        spec, truth = build(scn, rng, 0.05)
+        spec["decision"]["a_is_control"] = True
+        data = rng.randrange(10**9)
+        on = with_gates(spec, truth, random.Random(data))
+        out = {"new full": on["claims"]["full"]["verdict"], "sessions": on["sessions"]}
+        if scn["group"] != "production":
+            out["rule off"] = new.simulate(spec, truth, random.Random(data))["claims"]["full"]["verdict"]
+            out["stopped by the rule"] = str(out["rule off"] == "IMPROVEMENT" != out["new full"])
+        return out
     paired = scn["group"] == "regression"
     spec, truth = build(scn, rng, 0.05 if paired else 0)
     data = rng.randrange(10**9)
@@ -294,9 +384,10 @@ def run_chunk(task):
     index, scn, start, stop, prefix = task
     counts = {}
     for i in range(start, stop):
-        for claim, verdict in experiment(scn, f"{prefix}/{index}/{i}").items():
-            counts.setdefault(claim, {}).setdefault(verdict, 0)
-            counts[claim][verdict] += 1
+        for claim, got in experiment(scn, f"{prefix}/{index}/{i}").items():
+            key, by = ("total", got) if claim == "sessions" else (got, 1)
+            counts.setdefault(claim, {}).setdefault(key, 0)
+            counts[claim][key] += by
     return index, counts
 
 
@@ -309,11 +400,12 @@ def merge(into, counts):
 
 def check_power(task):
     """The medium effect at its exact size, through efficient.py with three looks: (verdict, sessions) per experiment."""
-    row, rule, n, start, stop, prefix = task
+    row, rule, suites, n, start, stop, prefix = task
     module, hits, used = {"new": new, "old": old}[rule], 0, 0
     for i in range(start, stop):
-        rng = random.Random(f"{prefix}/power/{row['a']}/{rule}/{i}")
-        spec = {"edits": ["e"], "cases": [{"id": str(j), "stratum": "s"} for j in range(n)], "seed": rng.randrange(10**9), "looks": LOOKS3}
+        rng = random.Random(f"{prefix}/power/{row['a']}/{rule}/{suites}/{n}/{i}")
+        spec = {"edits": ["e"], "cases": [{"id": str(j), "stratum": "s"} for j in range(n)], "seed": rng.randrange(10**9), "looks": LOOKS3,
+                "decision": {"suites": suites}}
         truth = {}
         for j in range(n):
             t = row["mu"] + row["sd"] * rng.gauss(0, 1)
@@ -321,7 +413,7 @@ def check_power(task):
         r = module.simulate(spec, truth, rng)
         hits += r["claims"]["full"]["verdict"] == "IMPROVEMENT"
         used += r["sessions"]
-    return row["a"], rule, n, hits, used, stop - start
+    return row["a"], rule, suites, n, hits, used, stop - start
 
 
 # --- calibration -------------------------------------------------------------------------------------------------------------------
@@ -345,7 +437,7 @@ def calibrate(rates, band, rng):
             continue
         break
     chosen = new.plan({"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.5, "icc": 0.3}}, "effects": {"e": {"s": 0.2}}, "case_counts": [],
-                       "calibration": visited})["calibrated"]
+                       "calibration": visited, "decision": {"a_is_control": True}})["calibrated"]
     return visited, chosen
 
 
@@ -377,11 +469,15 @@ def pipeline(task):
             count(f"chosen on model {row['model']}")
         true, measured = rates[row["model"], row["level"]], row["a"] / row["n"]
         near = lambda x: f"{min(0.95, max(0.05, round(x * 20) / 20)):.2f}"
-        n = sizes[near(measured)]
+        n = max(sizes[near(x)] for x in (max(0.15, measured - 0.18), measured, measured + 0.18))
         scn = {"group": "nothing", "sizes": [n], "a": [true], "icc": c["icc"], "looks": LOOKS3}
         spec, truth = build(scn, rng, 0)
-        count("fresh cases, A rerun", new.simulate(spec, truth, rng)["claims"]["full"]["verdict"] == "IMPROVEMENT")
+        scored = new.simulate(spec, truth, rng)
+        count("fresh cases, A rerun", scored["claims"]["full"]["verdict"] == "IMPROVEMENT")
         count("scored cases", n)
+        if band[0] <= measured <= 8.5 / 30:
+            count("measured 6 to 8 of 30")
+            count("measured 6 to 8 of 30, scored run at the floor", scored["looks"][-1]["a_rate"] <= MARGIN)
         if band[0] <= measured <= band[1]:
             count("true baseline in the band", band[0] <= true <= band[1])
             count("true baseline in 0.10 to 0.75", 0.10 <= true <= 0.75)
@@ -417,12 +513,20 @@ def criteria(res):
     cells = [r for r in res["power"] if r["effect"] != "none"]
     not_fewer = [(r["effect"], r["sd"], r["a"]) for r in cells if r["new"] is None or (r["old"] is not None and r["new"] >= r["old"])]
     cal = res["calibration"]["fresh cases, A rerun"] / res["calibration"]["worlds"]
+    ladder = {split: worst([r for r in group("ladder") if (r["label"] != "no split") == split], "new full", "IMPROVEMENT") for split in (True, False)}
+    blocked = max((r["counts"]["stopped by the rule"].get("True", 0) / r["counts"]["rule off"]["IMPROVEMENT"], r["sizes"], r["a"], r["icc"]) for r in group("harmless"))
+    review = [r for r in group("harmful") if r["effect"] == [0.23, -0.9]]
+    caught = min((rate(r, "new full", "REGRESSION"), r["a"], r["icc"]) for r in group("production") if r["label"] == "-0.2")
     return {"C1": {"passed": exact_ok and c1[0] <= LEVEL, "exact": exact_ok, "worst_simulated": c1, "rows": len(group("nothing"))},
             "C2": {"passed": zero[0] <= 0.030 and edits[0] <= 0.005, "worst_average_zero": zero, "worst_edit_excess": edits},
             "C3": {"passed": c3[0] <= LEVEL and total["new"] - total["old"] <= 0.001, "worst": c3, "regression_rows_total": total,
                    "worst_regression_row": {rule: worst(reg, f"{rule} full", "REGRESSION") for rule in ("new", "old")}},
             "C4": {"passed": not not_fewer, "cells": len(cells), "failures": not_fewer},
-            "C5": {"passed": cal <= LEVEL, "rate": cal}}
+            "C5": {"passed": cal <= LEVEL, "rate": cal},
+            "C6": {"passed": ladder[True][0] <= LEVEL, "worst": ladder[True], "without_the_split": ladder[False][0]},
+            "C7": {"passed": blocked[0] <= 0.05 and worst(review, "new full", "IMPROVEMENT")[0] <= 0.05, "worst_harmless_block": blocked,
+                   "review_case": worst(review, "new full", "IMPROVEMENT"), "review_case_rule_off": worst(review, "rule off", "IMPROVEMENT")},
+            "C8": {"passed": caught[0] >= 0.8, "fewest_caught": caught}}
 
 
 def main(argv=None):
@@ -438,20 +542,24 @@ def main(argv=None):
     with multiprocessing.Pool(args.workers) as pool:
         res = {"prefix": args.prefix, "scale": args.scale, "exact": exact(pool), "power": power_rows(pool)}
         res["band"] = band(res["power"])
-        rows = [{**s, "reps": scale(s["reps"]), "counts": {}} for s in scenarios()]
+        rows = [{**s, "reps": scale(s["reps"]), "counts": {}} for s in scenarios(args.prefix)]
         tasks = [(i, r, a, b, args.prefix) for i, r in enumerate(rows) for a, b in chunks(r["reps"])]
         for i, counts in pool.imap_unordered(run_chunk, tasks):
             merge(rows[i]["counts"], counts)
         res["rows"] = rows
+        picked = [r for r in res["power"] if r["effect"] != "none" and r["sd"] == 1 and r["a"] in (0.20, 0.40, 0.60, 0.80)]
+        res["power_suites"] = pool.map(suites_task, [(r, "new", k) for r in picked for k in PLAN["power"]["suites"]] + [(r, "score", 1) for r in picked], chunksize=1)
+        res["production_sizes"] = pool.map(production_task, [(rule, a, icc) for rule in ("REGRESSION", "interval below 0", "interval below 0, one-sided 5%", "observed loss above 10 points")
+                                                             for a in PLAN["production"]["a"] for icc in PLAN["production"]["icc"]], chunksize=1)
+        one_look = {(r["a"], r["suites"]): r["cases"] for r in res["power_suites"] if r["effect"] == "medium" and r["rule"] == "new"}
+        medium = [r for r in picked if r["effect"] == "medium"]
+        runs = [(r, "new", k, round(one_look[r["a"], k] * f)) for r in medium for k in (1, 3) for f in (1, 1.1, 1.2, 1.3)] + [(r, "old", 1, r["old"]) for r in medium if r["a"] == 0.40]
         checks = {}
-        picked = [r for r in res["power"] if r["effect"] == "medium" and r["sd"] == 1 and r["a"] in (0.10, 0.40, 0.80)]
-        tasks = [(r, rule, r[rule], a, b, args.prefix) for r in picked for rule in ("new", "old") if r[rule]
-                 for a, b in chunks(scale(PLAN["power"]["check_reps"]), 50)]
-        for a, rule, n, hits, used, reps in pool.imap_unordered(check_power, tasks):
-            got = checks.setdefault(f"{a} {rule}", {"a": a, "rule": rule, "cases": n, "hits": 0, "sessions": 0, "reps": 0})
+        for a, rule, suites, n, hits, used, reps in pool.imap_unordered(check_power, [(*r, a, b, args.prefix) for r in runs for a, b in chunks(scale(PLAN["power"]["check_reps"]), 50)]):
+            got = checks.setdefault((a, rule, suites, n), {"a": a, "rule": rule, "suites": suites, "cases": n, "hits": 0, "sessions": 0, "reps": 0})
             got["hits"], got["sessions"], got["reps"] = got["hits"] + hits, got["sessions"] + used, got["reps"] + reps
-        res["power_check"] = sorted(({**v, "power": round(v["hits"] / v["reps"], 3), "mean_sessions": round(v["sessions"] / v["reps"], 1),
-                                      "max_sessions": 3 * v["cases"]} for v in checks.values()), key=lambda v: (v["a"], v["rule"]))
+        res["power_check"] = [{**v, "power": round(v["hits"] / v["reps"], 3), "mean_sessions": round(v["sessions"] / v["reps"], 1),
+                               "max_sessions": 3 * v["cases"]} for _, v in sorted(checks.items())]
         sizes = {f"{r['a']:.2f}": r["new"] for r in res["power"] if r["effect"] == "medium" and r["sd"] == 1}
         totals = {}
         for got in pool.imap_unordered(pipeline, [(a, b, args.prefix, list(new.BAND), sizes) for a, b in chunks(scale(PLAN["calibration"]["reps"]))]):
@@ -462,8 +570,10 @@ def main(argv=None):
     for r in res["power"]:
         r.pop("mu", None), r.pop("shift", None)
     res["seconds"] = round(time.time() - began)
-    Path(args.out).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: res[k] for k in ("exact", "band", "power_check", "calibration", "criteria", "seconds")}, indent=1))
+    listed = lambda v: "[\n" + ",\n".join(map(json.dumps, v)) + "]" if isinstance(v, list) else json.dumps(v)
+    Path(args.out).write_text("{" + ",\n".join(f'"{k}": {listed(v)}' for k, v in res.items()) + "}\n", encoding="utf-8")
+    for k in ("band", "power_suites", "power_check", "production_sizes", "calibration", "criteria", "seconds"):
+        print(k, listed(res[k]))
     return 0 if all(c["passed"] for c in res["criteria"].values()) else 1
 
 
