@@ -236,7 +236,12 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin):
     return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
-def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, worse=()):
+def worse_strata(rows, m, last):
+    """The strata that stop an IMPROVEMENT: the interval is below 0 or, while more cases are still to come, the observed effect is below -margin."""
+    return sorted(s for s, r in rows.items() if r["interval"][1] < 0 or (r["effect"] < -m and not last))
+
+
+def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
     if hi < -m:
         return "REGRESSION", "interval below -margin"
     ceiling = a_rate >= dec["ceiling_rate"]
@@ -249,7 +254,7 @@ def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, worse=()):
     if b_rate < dec["quality_floor"] or blocked:
         return "INCONCLUSIVE", "quality floor or critical case not met"
     if lo > 0:
-        return ("INCONCLUSIVE", "B is worse in stratum " + ", ".join(worse)) if worse else ("IMPROVEMENT", SMALL if hi <= m else "")
+        return "IMPROVEMENT", SMALL if hi <= m else ""
     if lo >= -m and hi <= m:
         return "NO_MEANINGFUL_CHANGE", ""
     return "INCONCLUSIVE", "ceiling" if ceiling else "interval straddles the margin"
@@ -313,8 +318,7 @@ def evaluate(spec, sched, obs, gate_obs):
             continue
         entry.update(a_rate=round(est["a_rate"], 3), b_rate=round(est["b_rate"], 3), sensitivity=est["sensitivity"])
         report["strata"] = per_stratum(obs, order, strata, est, dec["alpha"] / len(mix))
-        # Too few cases of a stratum at an early look to show a loss: wait while its observed effect is below -margin.
-        worse = sorted(s for s, r in report["strata"].items() if r["interval"][1] < 0 or (r["effect"] < -m and not last))
+        worse = worse_strata(report["strata"], m, last)
         for c, (e, se, df, parts) in est["claims"].items():
             if c in report["claims"]:
                 continue
@@ -322,7 +326,9 @@ def evaluate(spec, sched, obs, gate_obs):
             lo, hi = e - t * se, e + t * se
             if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
                 lo = 0.0
-            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked, worse if c == "full" else ())
+            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
+            if c == "full" and verdict == "IMPROVEMENT" and worse:
+                verdict, reason = "INCONCLUSIVE", "B is worse in stratum " + ", ".join(worse)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
             entry[c] = {"effect": round(e, 4), "lo": round(lo, 4), "hi": round(hi, 4), "verdict": verdict}

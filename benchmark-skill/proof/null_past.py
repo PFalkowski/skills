@@ -19,7 +19,7 @@ import score  # noqa: E402
 sys.path.insert(0, str(HERE))
 import null_proof  # noqa: E402
 
-efficient.call, null_proof.old.call = null_proof.REAL_CALL["new"], null_proof.REAL_CALL["old"]
+efficient.call, efficient.worse_strata, null_proof.old.call = null_proof.REAL_CALL["new"], null_proof.REAL_STRATA, null_proof.REAL_CALL["old"]
 read = lambda path: json.loads((BENCH / path).read_text(encoding="utf-8"))
 lines = lambda path: [json.loads(line) for line in (BENCH / path).read_text(encoding="utf-8").splitlines() if line.strip()]
 OPUS, SONNET = "claude-opus-5-5", "claude-sonnet-5-5"

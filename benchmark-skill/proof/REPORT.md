@@ -271,8 +271,9 @@ The A-to-control gap and the B-minus-A effect are exact in expectation over the 
 ## (e) IMPROVEMENT rejects "B does nothing"
 
 Since 2026-12-19 IMPROVEMENT means that the interval of B minus A lies above 0; before, it had to lie above the margin, which tested "more than 10 points better".
-The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` (53 minutes on 32 cores; raw counts in `null_results.json`).
+The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` (53 minutes on a busy 32-core machine; raw counts in `null_results.json`).
 It is the second one: a review of the first (plan b6e159a, results bc58f95) found faults in the rule, so the code changed and everything was run again.
+After this run the stratum rule moved out of `call`, because the finished e2 experiment replaces that function. A second full run with the same seeds gave the same counts in every row.
 Every simulated verdict comes from the shipped `efficient.py`. The gates are switched off except in the stratum and production rows, because the test has to hold without them.
 Sections (a) to (d) are the record of the design under the rule of their time; rebuild their numbers with the scripts of commit 25d3e78.
 

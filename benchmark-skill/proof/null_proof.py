@@ -40,23 +40,24 @@ def load_old():
 
 
 old = load_old()
-REAL_CALL = {"new": new.call, "old": old.call}
+REAL_CALL, REAL_STRATA = {"new": new.call, "old": old.call}, new.worse_strata
 
 
 def without_gates(real):
-    return lambda lo, hi, m, a, b, s, dec, last, blocked, *worse: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+    return lambda lo, hi, m, a, b, s, dec, last, blocked: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
 
 
-new.call, old.call = without_gates(new.call), without_gates(old.call)
+new.call, old.call, new.worse_strata = without_gates(new.call), without_gates(old.call), lambda *args: []
 
 
 def with_gates(*args):
-    """One experiment under the shipped call(), every gate on."""
-    bypass, new.call = new.call, REAL_CALL["new"]
+    """One experiment under the shipped rules, every gate on."""
+    bypass = new.call, new.worse_strata
+    new.call, new.worse_strata = REAL_CALL["new"], REAL_STRATA
     try:
         return new.simulate(*args)
     finally:
-        new.call = bypass
+        new.call, new.worse_strata = bypass
 
 
 def sigmoid(x):

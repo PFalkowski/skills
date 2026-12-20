@@ -496,6 +496,12 @@ class StrataTest(unittest.TestCase):
         spec, passes = two_strata({"new": 110, "old": 10}, {"new": (40, 60, 0), "old": (9, 0, 0)}, looks=[0.4, 0.7, 1.0])
         self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["look"], 1)
 
+    def test_the_rule_holds_when_a_stored_experiment_replaces_the_gates(self):
+        real, eff.call = eff.call, lambda lo, hi, m, a, b, s, dec, last, blocked: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+        self.addCleanup(setattr, eff, "call", real)
+        spec, passes = two_strata({"new": 110, "old": 10}, {"new": (40, 35, 5), "old": (0, 0, 9)})
+        self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["reason"], "B is worse in stratum old")
+
     def test_the_level_is_split_over_the_strata(self):
         sizes = {"new": 110, "old": 12, "x": 12, "y": 12}
         for losses, strata, want in ((6, "new old", "INCONCLUSIVE"), (6, "new old x y", "IMPROVEMENT"), (7, "new old x y", "INCONCLUSIVE")):
