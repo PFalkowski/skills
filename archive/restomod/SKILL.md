@@ -1,6 +1,7 @@
 ---
 name: restomod
 description: 'Revives a dormant codebase without breaking its consumers: review, correctness fixes and modernization behind green CI. Use to revive an old library.'
+disable-model-invocation: true
 license: MIT
 metadata:
   author: Piotr Falkowski

@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -109,6 +110,48 @@ class WorkspaceMapTest(unittest.TestCase):
         dup_lines = [l for l in self.map_md().splitlines() if "duplicate" in l]
         self.assertTrue(any("2026-03-01" in l and "2025-01-01" in l for l in dup_lines), dup_lines)
 
+    def test_duplicate_clone_without_commits_has_no_date(self):
+        make_repo(self.root / "lib", "https://github.com/acme/lib", date="2026-03-01T00:00:00")
+        empty = self.root / "empty" / "lib"
+        empty.mkdir(parents=True)
+        subprocess.run(GIT + ["-C", str(empty), "init", "-q"], check=True, capture_output=True)
+        subprocess.run(GIT + ["-C", str(empty), "remote", "add", "origin", "https://github.com/acme/lib"],
+                       check=True, capture_output=True)
+        _, data = self.build_and_load()
+        self.assertEqual(data["duplicates"], [["empty/lib", "lib"]])
+        dup_lines = [l for l in self.map_md().splitlines() if l.startswith("lib | repo") and "duplicate" in l]
+        self.assertEqual(len(dup_lines), 1)
+        self.assertTrue(dup_lines[0].endswith("duplicate of empty/lib"), dup_lines)
+
+    def test_remote_scheme_and_host_case_do_not_hide_duplicates(self):
+        make_repo(self.root / "lib", "https://github.com/acme/lib.git")
+        make_repo(self.root / "old" / "lib", "HTTPS://GitHub.com/acme/lib.git")
+        make_repo(self.root / "other" / "lib", "git@GitHub.COM:acme/lib")
+        repos, data = self.build_and_load()
+        self.assertEqual(data["duplicates"], [["lib", "old/lib", "other/lib"]])
+        self.assertEqual(repos["old/lib"]["host"], "github")
+        self.assertEqual(repos["old/lib"]["system"], "github.com/acme")
+
+    def test_azure_devops_remote_case_keeps_organization_and_matches_scp_host(self):
+        make_repo(self.root / "web", "https://Contoso.visualstudio.com/Shop/_git/web")
+        make_repo(self.root / "api", "https://dev.azure.com/Contoso/Shop/_git/api")
+        make_repo(self.root / "a" / "lib", "git@ssh.dev.azure.com:v3/Contoso/Shop/lib")
+        make_repo(self.root / "b" / "lib", "git@SSH.dev.azure.com:v3/Contoso/Shop/lib")
+        repos, data = self.build_and_load()
+        self.assertEqual(data["systems"], {"dev.azure.com/Contoso/Shop": ["a/lib", "api", "b/lib", "web"]})
+        self.assertEqual(repos["b/lib"]["host"], "azure-devops")
+        self.assertEqual(data["duplicates"], [["a/lib", "b/lib"]])
+
+    def test_moved_clone_is_not_missing_when_stored_key_predates_a_parse_change(self):
+        lib = make_repo(self.root / "lib", "HTTPS://github.com/acme/lib")
+        self.build()
+        stored = json.loads((self.out / "map.json").read_text())
+        stored["repos"][0]["canonical"] = "stale-key-from-an-older-build"
+        (self.out / "map.json").write_text(json.dumps(stored))
+        lib.rename(self.root / "moved")
+        repos, _ = self.build_and_load()
+        self.assertEqual(set(repos), {"moved"})
+
     def test_repo_deleted_between_runs_is_missing(self):
         make_repo(self.root / "keep", "https://github.com/acme/keep")
         gone = make_repo(self.root / "gone", "https://github.com/acme/gone.git")
@@ -148,6 +191,25 @@ class WorkspaceMapTest(unittest.TestCase):
         self.assertIn(str(self.out / "MAP.md"), agents)
         self.assertIn("@AGENTS.md", (self.root / "CLAUDE.md").read_text())
         self.build("--write-root")
+
+    def test_root_agents_md_is_a_pointer_whatever_the_repo_count(self):
+        sizes = {}
+        for count in (3, 60):
+            for old in self.root.iterdir():
+                if old.is_dir():
+                    shutil.rmtree(old)
+            for i in range(count):
+                make_repo(self.root / f"project-{i:03d}", f"https://github.com/acme/project-{i:03d}")
+            self.build("--write-root")
+            agents = (self.root / "AGENTS.md").read_text()
+            self.assertNotIn("project-", agents)
+            self.assertNotIn("## Repos", agents)
+            self.assertIn(str(self.out / "MAP.md"), agents)
+            self.assertIn("Grep it", agents)
+            self.assertIn("## Working in another repo", agents)
+            sizes[count] = len(agents.encode())
+        self.assertEqual(sizes[3], sizes[60])
+        self.assertLess(sizes[60], 1200)
 
     def test_write_root_refuses_file_without_header(self):
         (self.root / "CLAUDE.md").write_text("my own notes\n")

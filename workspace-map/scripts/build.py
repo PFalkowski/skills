@@ -80,16 +80,16 @@ def parse_remote(url):
     if not url:
         return None, None, None
     u = re.sub(r"\.git$", "", url.strip().rstrip("/"))
-    m = re.match(r"(?:https?://[^/]*dev\.azure\.com/|git@ssh\.dev\.azure\.com:v3/)([^/]+)/([^/]+)/(?:_git/)?([^/]+)$", u) \
-        or re.match(r"https?://([^./]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)$", u)
+    m = re.match(r"(?:https?://[^/]*dev\.azure\.com/|git@ssh\.dev\.azure\.com:v3/)([^/]+)/([^/]+)/(?:_git/)?([^/]+)$", u, re.I) \
+        or re.match(r"https?://([^./]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)$", u, re.I)
     if m:
         org, proj, name = m.groups()
         system = f"dev.azure.com/{org}/{proj}"
         return "azure-devops", system, f"{system}/{name}".lower()
-    m = re.match(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[:/](.+)$", u)
+    m = re.match(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[:/](.+)$", u, re.I)
     if not m:
         return "other", None, u.lower()
-    host, path = m.group(1), m.group(2).lstrip("/")
+    host, path = m.group(1).lower(), m.group(2).lstrip("/")
     kind = "github" if host == "github.com" else "other"
     return kind, f"{host}/{path.split('/')[0]}", f"{host}/{path}".lower()
 
@@ -398,8 +398,9 @@ def index_text(repos, systems, out):
     return "\n".join(lines) + "\n"
 
 
-def write_root(root, index, out):
-    targets = {"AGENTS.md": f"{HEADER}\n\n{index}\nFull map: {out / 'MAP.md'}\n\n{RULES}\n",
+def write_root(root, out):
+    pointer = f"The map of every repo under this folder is {out / 'MAP.md'}. Grep it rather than loading it whole."
+    targets = {"AGENTS.md": f"{HEADER}\n\n{pointer}\n\n{RULES}\n",
                "CLAUDE.md": f"{HEADER}\n\n@AGENTS.md\n"}
     for name in targets:
         if subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", name], capture_output=True).returncode == 0:
@@ -435,7 +436,7 @@ def main():
         previous = {}
     present = {r["canonical"] for r in repos if r["canonical"]}
     for old in previous.get("repos", []) if previous.get("root") == str(root) else []:
-        if old["path"] not in seen and not is_repo(root / old["path"]) and old["canonical"] not in present:
+        if old["path"] not in seen and not is_repo(root / old["path"]) and parse_remote(old["remote"])[2] not in present:
             repos.append(dict(old, missing=True, links=[]))
     repos.sort(key=lambda r: r["path"])
     by_canon = {}
@@ -454,7 +455,7 @@ def main():
     (out / "map.json").write_text(json.dumps(data, indent=1) + "\n")
     print(f"{len(repos)} repos, {len(systems)} systems -> {out}")
     if a.write_root:
-        error = write_root(root, index, out)
+        error = write_root(root, out)
         if error:
             print(f"error: {error}", file=sys.stderr)
             return 2

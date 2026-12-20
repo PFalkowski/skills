@@ -23,7 +23,8 @@
 #      (with `--setting-sources project`, so the user's own settings are not loaded)
 #      session against a scratch repo with a nonexistent remote host, so a command that reaches
 #      git (git produces its own error or output) is unambiguously distinguishable from one the
-#      permission layer denied outright (no tool call happens at all). Requires the `claude` CLI
+#      permission layer denied outright (no tool call happens at all). Opt-in with DENY_RULES_LIVE=1,
+#      since each run starts 24 paid sessions: run it after changing a deny rule. Requires the `claude` CLI
 #      and working credentials; skips (not fails) without them, since most CI runners have neither
 #      -- layers 1-3 are the ones CI can actually enforce today.
 set -uo pipefail
@@ -221,6 +222,12 @@ else
 fi
 
 # --- 4. Live guard -----------------------------------------------------------------------------
+
+if [ "${DENY_RULES_LIVE:-}" != 1 ]; then
+  echo "SKIP: live permission checks start 24 paid claude sessions -- set DENY_RULES_LIVE=1 to run them (static guards above still apply)"
+  [ "$fail" -eq 0 ]
+  exit $?
+fi
 
 if ! command -v claude >/dev/null 2>&1; then
   echo "SKIP: 'claude' is not on PATH -- live permission checks not run (static guards above still apply)"
