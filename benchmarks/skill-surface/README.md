@@ -4,12 +4,12 @@ The benchmark for the skill-surface batch PR: seven changes, each with its own v
 "Changing a skill" (CLAUDE.md). Arm A is `origin/main` at `fd7a04e`; arm B is the PR's text. Built with
 [benchmark-skill](../../benchmark-skill/SKILL.md) and its [METHOD.md](../../benchmark-skill/METHOD.md).
 
-Status on 2026-12-12: **the routing suite is frozen and piloted; no scored run has been made.** The two fold suites
+Status on 2026-12-20: **the routing suite has its scored run: INCONCLUSIVE on both models, see § Scored results.** The two fold suites
 missed their calibration target on every attempt, so they have no held-out suite; see § Folds.
 
 | Suite | Changes | Claim | Needs | State |
 |---|---|---|---|---|
-| `route` | 3 to 7: shorter descriptions of `disk-space`, `housekeeping`, `nights-watch`, `handoff`, `sdlc-workhorse` | same routing at lower prefix cost | NO_MEANINGFUL_CHANGE or IMPROVEMENT, plus the measured saving | frozen, 160 held-out cases, ready to run |
+| `route` | 3 to 7: shorter descriptions of `disk-space`, `housekeeping`, `nights-watch`, `handoff`, `sdlc-workhorse` | same routing at lower prefix cost | NO_MEANINGFUL_CHANGE or IMPROVEMENT, plus the measured saving | scored on 160 held-out cases: INCONCLUSIVE on Sonnet and Opus |
 | `fold1` | 1: fold `no-comment` and `less-is-more` into `templates/CLAUDE.md` | agents follow the quality rules more often | IMPROVEMENT | calibration missed twice; not runnable |
 | `fold2` | 2: fold `whatever` into the template as the ask test | agents ask only when they should, more often | IMPROVEMENT | calibration missed three times; not runnable |
 
@@ -105,7 +105,39 @@ are in [sizing/](sizing/).
 there may sit below the pilot's, and it is the smallest count that gives Opus a better than 80% chance. Sessions:
 Sonnet expected 344, at most 480 (about 8 USD at most); Opus 480 (about 16 USD).
 
-### Scored-run command (not yet run)
+### Scored results (2026-12-20)
+
+[scored-results.json](scored-results.json) holds the scorer's reports and every row. 480 sessions per model, none invalid.
+
+| Model | A | B | Control, effect of A over it | B minus A (interval of the scorer) | Frozen verdict |
+|---|---|---|---|---|---|
+| Sonnet 5.5, three looks | 0.887 | 0.956 | 0.388 | +0.069 (+0.019 to +0.118) | INCONCLUSIVE, the interval straddles the margin |
+| Opus 5.5, one look | 0.825 | 0.894 | 0.325 | +0.069 (+0.011 to +0.127) | INCONCLUSIVE, the interval straddles the margin |
+
+Each interval crosses the upper margin, +0.10, so a gain larger than "same behaviour" allows is not ruled out; a loss
+larger than the margin is. No entry failed the per-entry
+gate, and all 80 neighbour and no-skill requests passed in both arms on both models.
+
+| Should-load requests passed | Sonnet, A / B | Opus, A / B |
+|---|---|---|
+| `disk-space` | 16 / 16 | 16 / 16 |
+| `housekeeping` | 15 / 14 | 4 / 3 |
+| `nights-watch` | 16 / 16 | 10 / 13 |
+| `handoff` | 14 / 13 | 16 / 15 |
+| `sdlc-workhorse` | 1 / 14 | 6 / 16 |
+
+- The whole effect is change 7. Without the words "Dispatched by sdlc-old-fashioned", sessions start the workhorse
+  directly. In A, Opus sent 10 of the 16 workhorse requests to `manager` or `sdlc-old-fashioned` instead, which is the
+  entry the house rules name for a new lifecycle. The key counts that as a miss, so change 7 alters behaviour, and
+  whether for the better is a question this suite does not answer.
+- Post hoc, not a verdict: without the 28 workhorse cases, B minus A is -0.016 (-0.037 to +0.006) on Sonnet and
+  +0.008 (-0.048 to +0.064) on Opus, inside the margin on both.
+- Opus rarely loads `housekeeping` in either arm (4 and 3 of 16), so the suite says little about that entry on Opus.
+- Departures: the runner was started with `env -i` and an allowlist (HOME, USER, LOGNAME, PATH, LANG, TERM), because
+  `environment()` in run.py removes host variables only by prefix and would pass other secrets on. The first look was
+  stopped after 21 sessions to check their cost and then resumed; no score was read before the look was complete.
+
+### Scored-run command
 
 Run from this branch's commit; `freeze.py check` must pass (`run.py` refuses a test split otherwise). Run each look in
 turn and score after it; stop when `score.py` reports every claim decided.
@@ -162,7 +194,8 @@ blocked; their fallback arm C (a shortening) has the same sensitivity problem.
 ## Spend
 
 [pilot-results.json](pilot-results.json) holds every pilot row, regraded with the frozen grader. Pilot and smoke
-sessions 7.38 USD, prefix measurement 1.06 USD, held-out authoring 0.54 USD: 8.98 USD in all.
+sessions 7.38 USD, prefix measurement 1.06 USD, held-out authoring 0.54 USD: 8.98 USD. The scored runs cost 7.52 USD
+(Sonnet) and 14.04 USD (Opus): 30.54 USD in all.
 
 ## Not measured
 
@@ -182,5 +215,6 @@ sessions 7.38 USD, prefix measurement 1.06 USD, held-out authoring 0.54 USD: 8.9
 | [author.py](author.py), [AUTHORING.md](AUTHORING.md) | the blind authoring of the held-out routing cases |
 | [make_experiments.py](make_experiments.py) | writes the two frozen experiment files |
 | [run.py](run.py), [score.py](score.py) | sessions, then the efficient-design verdict and the per-entry gate |
+| [scored-results.json](scored-results.json) | the scored runs: reports and rows |
 | [regrade.py](regrade.py), [pilot.py](pilot.py) | regrade development runs; compile `pilot-results.json` |
 | [measure.py](measure.py) | prefix tokens per arm |
