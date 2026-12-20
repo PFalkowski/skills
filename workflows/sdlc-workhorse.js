@@ -42,7 +42,7 @@ const startedAt = cfg.startedAt || ''
 const say = (m) => log(startedAt ? `[${startedAt}] ${m}` : m)
 
 if (!['sdlc-old-fashioned', 'nights-watch'].includes(cfg.dispatchedBy)) {
-  throw new Error('sdlc-workhorse: not started by its owner. Invoke the sdlc-old-fashioned skill instead; it decides how the work runs and starts this script when it fits.')
+  throw new Error('sdlc-workhorse: not started by its owner. Invoke the sdlc-old-fashioned skill instead; it decides how the work runs and starts this script when it fits. If you are already running that skill or nights-watch, pass every argument that its start example shows.')
 }
 
 if (typeof cfg.goal !== 'string' || !cfg.goal.trim()) {
