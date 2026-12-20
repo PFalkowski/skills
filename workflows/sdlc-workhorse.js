@@ -1,7 +1,6 @@
 export const meta = {
   name: 'sdlc-workhorse',
-  description: 'The full SDLC as an unattended pipeline: spec, plan, TDD build, review, docs, retro. Stops at irreversible lines.',
-  whenToUse: 'A load-bearing change that deserves the full lifecycle, run unattended. Dispatched by sdlc-old-fashioned in dynamic-workflow mode, and by nights-watch for load-bearing tickets.',
+  description: 'Internal to sdlc-old-fashioned and nights-watch. Never start it directly: invoke sdlc-old-fashioned.',
   phases: [
     { title: 'Workspace', detail: 'one git worktree and branch for the whole run; every later agent works there, never in the main checkout' },
     { title: 'Baseline', detail: 'catalogue the repo pitfalls and prove the guardrails are green before touching anything' },
@@ -41,6 +40,10 @@ const cfg = args || {}
 // ---------------------------------------------------------------------------
 const startedAt = cfg.startedAt || ''
 const say = (m) => log(startedAt ? `[${startedAt}] ${m}` : m)
+
+if (!['sdlc-old-fashioned', 'nights-watch'].includes(cfg.dispatchedBy)) {
+  throw new Error('sdlc-workhorse: not started by its owner. Invoke the sdlc-old-fashioned skill instead; it decides how the work runs and starts this script when it fits.')
+}
 
 if (typeof cfg.goal !== 'string' || !cfg.goal.trim()) {
   throw new Error('sdlc-workhorse: args.goal is required — the change to build, in enough detail to specify.')
