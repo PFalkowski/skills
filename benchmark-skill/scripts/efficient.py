@@ -17,7 +17,7 @@ from statistics import NormalDist
 NORMAL = NormalDist()
 DEFAULTS = {"margin": 0.10, "alpha": 0.05, "min_clusters": 1, "quality_floor": 0.0, "futility": 0.05,
             "last_allowed_suite": True, "earlier_suite_effects": [], "sampling": "representative",
-            "holdout_frozen": True, "grader_validated": True, "a_is_control": False, "suites": 1}
+            "holdout_frozen": True, "grader_validated": True, "a_is_control": False, "suites": 1, "production": False}
 BAND = (0.20, 0.60)
 SMALL = "small gain: the interval lies within the margin"
 
@@ -88,9 +88,10 @@ def schedule(spec):
         run = [base, full, *pool.pop()]
         rows.append({"case": cid, "stratum": s, "arms": sorted(run), "control": cid in control})
     n = len(rows)
-    looks = [max(1, round(f * n)) for f in spec.get("looks", [0.4, 0.7, 1.0])]
+    fractions = [1.0] if decision(spec)["production"] else spec.get("looks", [0.4, 0.7, 1.0])
+    looks = [max(1, round(f * n)) for f in fractions]
     gates = [{"case": g, "arms": [base, full], "trials": spec.get("gate_trials", 2)} for g in spec.get("gate_cases", [])]
-    return {"gates": gates, "cases": rows, "looks": looks, "fractions": spec.get("looks", [0.4, 0.7, 1.0])}
+    return {"gates": gates, "cases": rows, "looks": looks, "fractions": fractions}
 
 
 def sessions(sched, n_cases=None):
@@ -242,8 +243,8 @@ def worse_strata(rows, m, last):
 
 
 def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
-    if hi < -m:
-        return "REGRESSION", "interval below -margin"
+    if hi < (0 if dec["production"] else -m):
+        return "REGRESSION", "interval below 0 on the production model" if dec["production"] else "interval below -margin"
     ceiling = a_rate >= dec["ceiling_rate"]
     if a_rate <= m or (ceiling and not dec["last_allowed_suite"]):
         return "INCONCLUSIVE", "floor effect" if a_rate <= m else "ceiling: run the next rung"
@@ -266,6 +267,8 @@ DECISIVE = ("REGRESSION", "IMPROVEMENT", "NO_MEANINGFUL_CHANGE")
 def decision(spec):
     dec = {**DEFAULTS, **spec.get("decision", {})}
     dec.setdefault("ceiling_rate", min(0.90, round(1 - dec["margin"], 12)))
+    if dec["production"]:
+        dec.update(a_is_control=True, suites=1, earlier_suite_effects=[], last_allowed_suite=True)
     return dec
 
 
@@ -326,6 +329,8 @@ def evaluate(spec, sched, obs, gate_obs):
             lo, hi = e - t * se, e + t * se
             if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
                 lo = 0.0
+            if c == "full" and dec["production"] and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
+                hi = 0.0
             verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
             if c == "full" and verdict == "IMPROVEMENT" and worse:
                 verdict, reason = "INCONCLUSIVE", "B is worse in stratum " + ", ".join(worse)
@@ -449,7 +454,7 @@ def plan(p):
     expected = {"full": sum(effect.values())}
     if len(edits) > 1:
         expected.update(effect)
-    want = {c: "IMPROVEMENT" if x > 1e-9 else "REGRESSION" if x < -dec["margin"] else "NO_MEANINGFUL_CHANGE"
+    want = {c: "IMPROVEMENT" if x > 1e-9 else "REGRESSION" if x < -(1e-9 if dec["production"] else dec["margin"]) else "NO_MEANINGFUL_CHANGE"
             for c, x in expected.items()}
     low, high = BAND if want["full"] == "IMPROVEMENT" else (1 - BAND[1], 1 - BAND[0])
     tried = p.get("calibration", [])
@@ -523,6 +528,8 @@ def main(argv=None):
         return 3
     report = evaluate(spec, sched, obs, gate)
     report["aliases"] = aliases(spec)
+    if decision(spec)["production"] and report["claims"].get("full", {}).get("verdict") != "IMPROVEMENT":
+        report["production"] = "the gain is not shown on the production model"
     print(json.dumps(report, indent=1))
     verdicts = {c["verdict"] for c in report["claims"].values()}
     if "INVALID" in verdicts:

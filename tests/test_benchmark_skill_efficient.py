@@ -535,6 +535,52 @@ class StrataTest(unittest.TestCase):
             self.assertEqual(sum(r["control"] for r in head if r["stratum"] == "small"), 2)
 
 
+class ProductionRunTest(unittest.TestCase):
+    """The run on the production model: an interval below 0 blocks, with one look and no control."""
+
+    def report(self, counts, n=101, **decision):
+        spec, passes = two_strata({"s": n}, {"s": counts}, looks=[0.4, 0.7, 1.0], decision={"production": True, **decision})
+        return analyse(spec, passes)[1]
+
+    def test_an_interval_below_0_blocks_there_and_only_there(self):
+        claim = self.report((40, 2, 12))["claims"]["full"]
+        self.assertEqual((claim["verdict"], claim["reason"]), ("REGRESSION", "interval below 0 on the production model"))
+        self.assertTrue(-0.10 < claim["interval"][1] < 0)
+        self.assertEqual(self.report((40, 2, 12), production=False, a_is_control=True)["claims"]["full"]["verdict"], "INCONCLUSIVE")
+
+    def test_a_loss_that_chance_explains_does_not_block(self):
+        claim = self.report((40, 0, 5))["claims"]["full"]
+        self.assertEqual((claim["verdict"], claim["interval"][1]), ("NO_MEANINGFUL_CHANGE", 0.0))
+
+    def test_a_gain_stays_an_improvement(self):
+        self.assertEqual(self.report((40, 25, 2))["claims"]["full"]["verdict"], "IMPROVEMENT")
+
+    def test_the_setting_alone_turns_the_experiment_into_one_look_without_control_at_the_full_level(self):
+        spec, _ = two_strata({"s": 101}, {"s": (40, 2, 12)}, looks=[0.4, 0.7, 1.0], decision={"production": True})
+        sched = eff.schedule(spec)
+        self.assertEqual((sched["looks"], sched["fractions"], eff.sessions(sched)), ([101], [1.0], 202))
+        ladder = {"suites": 3, "earlier_suite_effects": [-0.2, 0.0], "last_allowed_suite": False}
+        self.assertEqual(self.report((40, 2, 12), **ladder), self.report((40, 2, 12)))
+
+    def test_plan_expects_any_declared_loss_to_block(self):
+        plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "icc": 0.1}}, "effects": {"e": {"s": -0.08}}, "case_counts": [20], "sims": 1}
+        for production, want in ((True, "REGRESSION"), (False, "NO_MEANINGFUL_CHANGE")):
+            self.assertEqual(eff.plan({**plan, "decision": {"production": production}})["expected_verdict"]["full"], want)
+
+    def test_the_report_says_when_the_gain_is_not_shown_there(self):
+        for counts, shown in (((40, 25, 2), True), ((40, 6, 5), False), ((40, 2, 12), False)):
+            spec, passes = two_strata({"s": 101}, {"s": counts}, decision={"production": True})
+            with tempfile.TemporaryDirectory() as tmp:
+                files = [pathlib.Path(tmp) / name for name in ("experiment.json", "rows.jsonl")]
+                files[0].write_text(json.dumps(spec), encoding="utf-8")
+                files[1].write_text("\n".join(map(json.dumps, rows_for(spec, passes)[1])), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    eff.main(["analyze", *map(str, files)])
+            report = json.loads(out.getvalue())
+            self.assertEqual(report.get("production"), None if shown else "the gain is not shown on the production model")
+            self.assertEqual(len(report["claims"]["full"]["interval"]), 2)
+
+
 class PlanAnswersTest(unittest.TestCase):
     def plan(self, a, counts, effect=0.2, **extra):
         return eff.plan({"edits": ["e"], "strata": {"s": {"cases": 1, "a": a, "icc": 0.3}}, "effects": {"e": {"s": effect}}, "case_counts": counts,

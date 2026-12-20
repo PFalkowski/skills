@@ -251,6 +251,13 @@ def production_task(task):
     return {"rule": name, "a": a, "icc": icc, "cases": n, "blocks_nothing": round(stops(n, q, q), 4)}
 
 
+def blocks_there(task):
+    """The chance that a run on the production model blocks: an interval below 0 with the exact test, one look, no simulation error."""
+    loss, a, icc = task
+    q = a * (1 - a) * (1 - icc) * (1 - loss / a)
+    return {"loss": loss, "a": a, "icc": icc, "blocks": round(chance(PLAN["production_run"]["cases"], q + loss, q, LEVEL, "new", 0.0), 4)}
+
+
 def band(rows):
     cells = {}
     for r in rows:
@@ -314,6 +321,11 @@ def scenarios(prefix):
         for icc in f["icc"]:
             for shift in (-f["loss"], 0.0, f["loss"]):
                 add("production", f"{shift:+}", f["reps"], [f["cases"]], [a], icc, LOOKS3, effect=[min(shift, round(1 - a, 2))])
+    f = PLAN["production_run"]
+    for a in f["a"]:
+        for icc in f["icc"]:
+            for loss in f["losses"]:
+                add("production_run", f"-{loss}", f["reps"], [f["cases"]], [a], icc, [1.0], effect=[-loss])
     return out
 
 
@@ -372,6 +384,10 @@ def experiment(scn, seed):
             out["rule off"] = new.simulate(spec, truth, random.Random(data))["claims"]["full"]["verdict"]
             out["stopped by the rule"] = str(out["rule off"] == "IMPROVEMENT" != out["new full"])
         return out
+    if scn["group"] == "production_run":
+        spec, truth = build(scn, rng, 0.05)
+        spec["decision"]["production"] = True
+        return {"new full": with_gates(spec, truth, rng)["claims"]["full"]["verdict"]}
     paired = scn["group"] == "regression"
     spec, truth = build(scn, rng, 0.05 if paired else 0)
     data = rng.randrange(10**9)
@@ -518,6 +534,10 @@ def criteria(res):
     blocked = max((r["counts"]["stopped by the rule"].get("True", 0) / r["counts"]["rule off"]["IMPROVEMENT"], r["sizes"], r["a"], r["icc"]) for r in group("harmless"))
     review = [r for r in group("harmful") if r["effect"] == [0.23, -0.9]]
     caught = min((rate(r, "new full", "REGRESSION"), r["a"], r["icc"]) for r in group("production") if r["label"] == "-0.2")
+    there = {(r["loss"], r["a"], r["icc"]): r["blocks"] for r in res["production_run"]}
+    least = min((v, a, icc) for (loss, a, icc), v in there.items() if loss == 0.2)
+    harmless = max((v, a, icc) for (loss, a, icc), v in there.items() if loss == 0)
+    gap = max((abs(rate(r, "new full", "REGRESSION") - there[-r["effect"][0], r["a"][0], r["icc"]]), r["label"], r["a"], r["icc"]) for r in group("production_run"))
     return {"C1": {"passed": exact_ok and c1[0] <= LEVEL, "exact": exact_ok, "worst_simulated": c1, "rows": len(group("nothing"))},
             "C2": {"passed": zero[0] <= 0.030 and edits[0] <= 0.005, "worst_average_zero": zero, "worst_edit_excess": edits},
             "C3": {"passed": c3[0] <= LEVEL and total["new"] - total["old"] <= 0.001, "worst": c3, "regression_rows_total": total,
@@ -527,7 +547,9 @@ def criteria(res):
             "C6": {"passed": ladder[True][0] <= LEVEL, "worst": ladder[True], "without_the_split": ladder[False][0]},
             "C7": {"passed": blocked[0] <= 0.05 and worst(review, "new full", "IMPROVEMENT")[0] <= 0.05, "worst_harmless_block": blocked,
                    "review_case": worst(review, "new full", "IMPROVEMENT"), "review_case_rule_off": worst(review, "rule off", "IMPROVEMENT")},
-            "C8": {"passed": caught[0] >= 0.8, "fewest_caught": caught}}
+            "C8": {"passed": caught[0] >= 0.8, "fewest_caught": caught},
+            "C9": {"passed": least[0] >= 0.8 and harmless[0] <= LEVEL and gap[0] <= 0.02, "fewest_caught": least, "most_harmless_blocked": harmless,
+                   "largest_gap_to_the_scorer": gap}}
 
 
 def main(argv=None):
@@ -552,6 +574,8 @@ def main(argv=None):
         res["power_suites"] = pool.map(suites_task, [(r, "new", k) for r in picked for k in PLAN["power"]["suites"]] + [(r, "score", 1) for r in picked], chunksize=1)
         res["production_sizes"] = pool.map(production_task, [(rule, a, icc) for rule in ("REGRESSION", "interval below 0", "interval below 0, one-sided 5%", "observed loss above 10 points")
                                                              for a in PLAN["production"]["a"] for icc in PLAN["production"]["icc"]], chunksize=1)
+        there = PLAN["production_run"]
+        res["production_run"] = pool.map(blocks_there, [(loss, a, icc) for loss in there["losses"] for a in there["enumerated_a"] for icc in there["icc"]], chunksize=1)
         one_look = {(r["a"], r["suites"]): r["cases"] for r in res["power_suites"] if r["effect"] == "medium" and r["rule"] == "new"}
         medium = [r for r in picked if r["effect"] == "medium"]
         runs = [(r, "new", k, round(one_look[r["a"], k] * f)) for r in medium for k in (1, 3) for f in (1, 1.1, 1.2, 1.3)] + [(r, "old", 1, r["old"]) for r in medium if r["a"] == 0.40]
@@ -573,7 +597,7 @@ def main(argv=None):
     res["seconds"] = round(time.time() - began)
     listed = lambda v: "[\n" + ",\n".join(map(json.dumps, v)) + "]" if isinstance(v, list) else json.dumps(v)
     Path(args.out).write_text("{" + ",\n".join(f'"{k}": {listed(v)}' for k, v in res.items()) + "}\n", encoding="utf-8")
-    for k in ("band", "power_suites", "power_check", "production_sizes", "calibration", "criteria", "seconds"):
+    for k in ("band", "power_suites", "power_check", "production_sizes", "production_run", "calibration", "criteria", "seconds"):
         print(k, listed(res[k]))
     return 0 if all(c["passed"] for c in res["criteria"].values()) else 1
 

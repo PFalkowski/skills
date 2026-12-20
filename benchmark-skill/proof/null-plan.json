@@ -77,7 +77,8 @@
   "C5": "After calibration, choice and sizing, the scored run's false IMPROVEMENT is at most 2.5%.",
   "C6": "Over the whole ladder, false IMPROVEMENT is at most 2.5% measured in every row that splits alpha.",
   "C7": "The stratum rule blocks at most 5% of the IMPROVEMENTs of a harmless change in every row, and the reviewer's harmful case (first in the list) ends as IMPROVEMENT at most 5% of the time.",
-  "C8": "With 450 cases on the production model, a loss of 20 points ends as REGRESSION at least 80% of the time in every row."},
+  "C8": "With 450 cases on the production model, a loss of 20 points ends as REGRESSION at least 80% of the time in every row.",
+  "C9": "With decision.production, 101 cases and one look, by enumeration at every baseline and spread: a loss of 20 points blocks at least 80% of the time and a B that does nothing at most 2.5%. The shipped scorer stays within 2 points of the enumeration in every simulated row."},
  "supersedes": "The plan of commit b6e159a, whose scored run is in commit bc58f95. A review of that commit found six faults (F1 to F6) and two gaps (F7, F8) in the rule and the code, so the code changed and all parts are run again.",
  "drawn": {
   "designs": 200,
@@ -99,4 +100,13 @@
   "loss": 0.2,
   "a": [0.4, 0.6, 0.8, 0.95],
   "icc": [0.1, 0.3, 0.5],
-  "what": "The run on the production model, default three looks: how often a loss of 20 points ends as REGRESSION with 450 cases, and the sessions used when B loses 20 points, does nothing, or gains 20. By enumeration, one look: the cases each possible blocking rule needs for 80%, and how often that rule blocks a B that does nothing there."}}
+  "what": "The run on the production model, default three looks: how often a loss of 20 points ends as REGRESSION with 450 cases, and the sessions used when B loses 20 points, does nothing, or gains 20. By enumeration, one look: the cases each possible blocking rule needs for 80%, and how often that rule blocks a B that does nothing there."},
+ "addition": "2026-12-20, frozen in a second commit after the scored run and before the run that adds it. The rule for the production model changed: an interval below 0 now blocks (decision.production), with 101 cases and one look, instead of only a REGRESSION with 450 cases and three looks. Added: production_run and C9. Nothing else in this plan changed; C8 stays as the record of the rule that was replaced. Everything is run again with the same seeds, so every other count must come out the same. The enumeration has no random part and was seen before this freeze.",
+ "production_run": {
+  "reps": 10000,
+  "cases": 101,
+  "losses": [0.2, 0.15, 0.1, 0.05, 0.0],
+  "enumerated_a": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95],
+  "a": [0.3, 0.4, 0.5, 0.6, 0.8, 0.95],
+  "icc": [0.1, 0.3, 0.5],
+  "what": "decision.production with 101 cases, one look: how often a run blocks when B loses 20, 15, 10, 5 or 0 points there, by enumeration at every enumerated baseline and spread, and with the shipped scorer, every gate on, at the baselines in a."}}
