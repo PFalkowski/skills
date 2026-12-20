@@ -1,6 +1,6 @@
 ---
 name: housekeeping
-description: 'Audit docs against code and read-only externals, then scan code drift; human approval gates deletions.'
+description: 'Audit docs against code and external sources, then scan the code for drift.'
 license: MIT
 metadata:
   author: Piotr Falkowski
