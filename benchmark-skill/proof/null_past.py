@@ -33,7 +33,9 @@ def fixed(name, wins, losses, n, published, blocked=False):
 
 
 def rerun(name, spec, rows, published):
-    out = {}
+    dec, out = spec.get("decision", {}), {}
+    suites = len(dec.get("earlier_suite_effects", [])) + 1 + (not dec.get("last_allowed_suite", True))
+    spec = {**spec, "decision": {**dec, "suites": suites}}
     for rule, module in (("new", efficient), ("old", null_proof.old)):
         sched = module.schedule(spec)
         report = module.evaluate(spec, sched, *module.to_obs(spec, sched, rows))
@@ -42,7 +44,7 @@ def rerun(name, spec, rows, published):
         if rule == "new":
             last = report["looks"][-1]["full"]
     return {"run": name, "published": published, "effect": last["effect"], "interval": [last["lo"], last["hi"]], "main_rule_before": " ".join(out["old"]).strip(),
-            "new_rule": out["new"][0], "reason": out["new"][1], "changes": out["new"][0] != out["old"][0]}
+            "new_rule": out["new"][0], "reason": out["new"][1], "suites": suites, "changes": out["new"][0] != out["old"][0]}
 
 
 def main():

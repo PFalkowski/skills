@@ -180,12 +180,13 @@
   "published": "INCONCLUSIVE",
   "effect": 0.1013,
   "interval": [
-   -0.0932,
-   0.2958
+   -0.1118,
+   0.3144
   ],
   "main_rule_before": "INCONCLUSIVE futility",
   "new_rule": "the run would go on",
   "reason": "waiting for look 2",
+  "suites": 1,
   "changes": true
  },
  {
@@ -193,12 +194,13 @@
   "published": "INCONCLUSIVE",
   "effect": 0.287,
   "interval": [
-   0.1747,
-   0.3994
+   0.1619,
+   0.4122
   ],
   "main_rule_before": "INCONCLUSIVE skill not visible",
   "new_rule": "INCONCLUSIVE",
   "reason": "skill not visible",
+  "suites": 2,
   "changes": false
  },
  {
@@ -206,38 +208,41 @@
   "published": "INCONCLUSIVE",
   "effect": 0.0664,
   "interval": [
-   -0.1158,
-   0.2486
+   -0.2121,
+   0.3449
   ],
   "main_rule_before": "INCONCLUSIVE futility",
-  "new_rule": "the run would go on",
-  "reason": "waiting for look 2",
-  "changes": true
+  "new_rule": "INCONCLUSIVE",
+  "reason": "futility",
+  "suites": 2,
+  "changes": false
  },
  {
   "run": "manager and save-tokens, rung 2, opus",
   "published": "INCONCLUSIVE",
   "effect": -0.155,
   "interval": [
-   -0.3563,
-   0.0463
+   -0.5049,
+   0.1949
   ],
   "main_rule_before": "INCONCLUSIVE interval straddles the margin",
   "new_rule": "INCONCLUSIVE",
   "reason": "interval straddles the margin",
+  "suites": 1,
   "changes": false
  },
  {
   "run": "disk-space script, opus",
   "published": "INCONCLUSIVE",
-  "effect": 0.2231,
+  "effect": 0.2222,
   "interval": [
-   0.0695,
-   0.3767
+   0.0422,
+   0.4023
   ],
   "main_rule_before": "INCONCLUSIVE skill not visible",
   "new_rule": "INCONCLUSIVE",
   "reason": "skill not visible",
+  "suites": 2,
   "changes": false
  },
  {
@@ -245,12 +250,13 @@
   "published": "INCONCLUSIVE",
   "effect": 0.08,
   "interval": [
-   -0.2181,
-   0.3781
+   -0.5865,
+   0.7465
   ],
   "main_rule_before": "INCONCLUSIVE quality floor or critical case not met",
   "new_rule": "INCONCLUSIVE",
   "reason": "quality floor or critical case not met",
+  "suites": 2,
   "changes": false
  }
 ]

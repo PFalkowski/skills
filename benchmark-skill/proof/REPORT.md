@@ -271,16 +271,20 @@ The A-to-control gap and the B-minus-A effect are exact in expectation over the 
 ## (e) IMPROVEMENT rejects "B does nothing"
 
 Since 2026-12-19 IMPROVEMENT means that the interval of B minus A lies above 0; before, it had to lie above the margin, which tested "more than 10 points better".
-The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` (12 minutes on 32 cores; raw counts in `null_results.json`).
-Every simulated verdict comes from the shipped `efficient.py`, with the floor, ceiling, quality and sensitivity gates switched off, because the test has to hold without them.
+The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` (53 minutes on 32 cores; raw counts in `null_results.json`).
+It is the second one: a review of the first (plan b6e159a, results bc58f95) found faults in the rule, so the code changed and everything was run again.
+Every simulated verdict comes from the shipped `efficient.py`. The gates are switched off except in the stratum and production rows, because the test has to hold without them.
 Sections (a) to (d) are the record of the design under the rule of their time; rebuild their numbers with the scripts of commit 25d3e78.
 
 **Pass criteria.**
-- C1 passed: when B does nothing, false IMPROVEMENT is at most its level, by exact enumeration and in all 220 simulated rows (baselines 5% to 95%, 20 to 160 cases, one to four strata, unequal weights, cases that flip, one and three looks, 20000 experiments each). The worst simulated row is 2.09% (baseline 0.5, 160 cases, 1 look(s)).
-- C2 passed: when B helps one stratum and harms another by as much, the worst rate is 2.41%; a per-edit claim exceeds its own level by 0.17 points at worst. Both tests are approximate and had half a point of slack declared.
-- C3 passed: false REGRESSION when B does nothing is 0.56% at worst. At a true loss of exactly the margin the old and the new rule call it at the same rate, 1.68% against 1.68% over 48 rows. The worst of those rows is 2.66% under both rules, over 2.5%: the t interval is a little loose on the loss side with one look, as it was before. That error blocks a change, so it was left alone.
+- C1 passed: when B does nothing, false IMPROVEMENT is at most its level, by exact enumeration and in all 220 simulated rows (baselines 5% to 95%, 20 to 160 cases, one to four strata, unequal weights, cases that flip, one and three looks, 20000 experiments each). The worst simulated row is 1.96%.
+- C2 passed: when B helps some strata and harms others so that the average is 0, the worst of 228 rows is 2.05% (200 of them are randomly drawn designs, the rest include the reviewer's). A per-edit claim exceeds its own level by 0.32 points at worst. Both tests are approximate and had half a point of slack declared.
+- C3 passed: false REGRESSION when B does nothing is 0.55% at worst. At a true loss of exactly the margin the new rule calls it 1.04% of the time and the old rule 1.44%, over 248 rows. The worst single-stratum row is 2.95% (old 2.95%) and the worst drawn design 3.04% (old 4.06%): the t interval is loose on the loss side, as it was before. That error blocks a change, so it was left alone.
 - C4 passed: the new rule needs fewer cases in all 171 cells.
-- C5 passed: after calibration, choice of the level and sizing, the scored run's false IMPROVEMENT is 1.26%.
+- C5 passed: after calibration, choice of the level and sizing, the scored run's false IMPROVEMENT is 1.39%.
+- C6 passed: with a new suite after every INCONCLUSIVE one, false IMPROVEMENT over the whole ladder is 1.75% at worst with two or three declared suites. Without splitting alpha the one row tried gives 4.70%.
+- C7 passed: the stratum rule stops at most 0.60% of the IMPROVEMENTs of a harmless change. The reviewer's case, ten old cases that all break beside 110 that gain, ends as IMPROVEMENT 0.09% of the time instead of 52.60%.
+- C8 passed: with 450 cases and three looks on the production model, a loss of 20 points ends as REGRESSION at least 82.64% of the time.
 
 **Why the exact test.** One stratum, 6 to 400 cases, any share of cases that only one arm passes, by enumeration. The t interval alone is too loose, so the full claim's lower end counts as above 0 only when the exact paired test agrees at the same level.
 
@@ -291,7 +295,7 @@ Sections (a) to (d) are the record of the design under the rule of their time; r
 | 0.70% | 1.82% | 0.88% | 0.64% |
 | 1.76% | 3.31% | 2.31% | 1.61% |
 
-**Cases for 80% power**, one look, margin 0.10, by enumeration. Case difficulty varies (logit-normal, standard deviation 1); the gains are 14, 23 and 34 points at a baseline of 50% and smaller toward the ends. The last column is the cases for an 80% chance of NO_MEANINGFUL_CHANGE or IMPROVEMENT when B does nothing, which is what a same-behaviour claim costs.
+**Cases for 80% power**, one suite, one look, margin 0.10, by enumeration. Case difficulty varies (logit-normal, standard deviation 1); the gains are 14, 23 and 34 points at a baseline of 50% and smaller toward the ends. The last column is the cases for an 80% chance of NO_MEANINGFUL_CHANGE or IMPROVEMENT when B does nothing, which is what a same-behaviour claim costs.
 
 | Baseline (A) | Small gain, new / old | Medium gain, new / old | Large gain, new / old | Same behaviour |
 |---|---|---|---|---|
@@ -309,26 +313,53 @@ Sections (a) to (d) are the record of the design under the rule of their time; r
 
 **The target band** is every baseline that needs at most 1.5 times the fewest cases, for all three gains and three spreads of difficulty (standard deviation 0.5, 1 and 3): 20% to 60%.
 
-The medium gain at those sizes, through `efficient.py` with three looks:
+**Cases for the medium gain by declared suites.** One look unless the column says otherwise. The three-look columns give the smallest of four sizes tried that keeps 80%, and the mean sessions with three runs per case.
 
-| Baseline (A) | Rule | Cases | Power with three looks | Mean sessions, three per case |
+| Baseline (A) | Old rule | 1 suite | 2 suites | 3 suites | 1 suite, three looks (mean sessions) | 3 suites, three looks (mean sessions) | `score.py`, 1 suite |
+|---|---|---|---|---|---|---|---|
+| 20% | 240 | 77 | 90 | 97 | 85 (204) | 107 (265) | 128 |
+| 40% | 162 | 66 | 77 | 83 | 73 (176) | 91 (226) | 105 |
+| 60% | 249 | 77 | 90 | 101 | 92 (219) | 111 (276) | 128 |
+| 80% | over 3000 | 133 | 156 | 168 | 146 (370) | 185 (483) | 230 |
+
+**The stratum rule.** Three looks, difficulty correlation 0.5, 10000 experiments per row. A stratum of six cases is too small to show that it broke, and one of ten misses a loss of half its cases more often than not.
+
+| B is | Cases per stratum | True effect per stratum, points | IMPROVEMENT, rule off | IMPROVEMENT, rule on |
 |---|---|---|---|---|
-| 10% | new | 114 | 0.762 | 286 of 342 |
-| 10% | old | 1151 | 0.745 | 2718 of 3453 |
-| 40% | new | 66 | 0.765 | 161 of 198 |
-| 40% | old | 162 | 0.729 | 378 of 486 |
-| 80% | new | 133 | 0.781 | 341 of 399 |
+| harmful | 110 / 10 | +23 / -90 | 52.6% | 0.1% |
+| harmful | 110 / 10 | +55 / -90 | 100.0% | 0.1% |
+| harmful | 110 / 6 | +40 / -90 | 100.0% | 46.7% |
+| harmful | 110 / 10 | +40 / -50 | 100.0% | 63.2% |
+| harmful | 110 / 20 | +40 / -50 | 99.5% | 7.4% |
+| harmless | 110 / 10 | +23 / +0 | 95.9% | 95.9% |
+| harmless | 110 / 10 | +40 / +0 | 100.0% | 100.0% |
+| harmless | 40 / 40 | +40 / +0 | 79.1% | 78.9% |
+| harmless | 60 / 60 | +40 / +0 | 98.8% | 98.5% |
+| harmless | 60 / 20 / 20 | +40 / +0 / +0 | 98.2% | 97.9% |
+| harmless | 40 / 40 / 40 / 40 | +50 / +0 / +0 / +0 | 74.2% | 73.8% |
+| harmless | 100 / 100 | +30 / +0 | 94.6% | 94.0% |
 
-Three looks cost a little power, so `plan`, which simulates them, asks for a few more cases than the one-look table.
+It does not block NO_MEANINGFUL_CHANGE: a small stratum can break while the average stays inside the margin, as before. `analyze` now prints it.
+
+**The production model.** The cases each possible blocking rule needs so that a true loss of 20 points blocks 80% of the time, one look, the largest over three spreads of difficulty. Two sessions per case.
+
+| What blocks | A at 40% | A at 60% | A at 80% | A at 95% | Sessions at the largest size | Blocks a B that does nothing there, at most |
+|---|---|---|---|---|---|---|
+| REGRESSION | 303 | 369 | 303 | 182 | 738 | 0.0% |
+| interval below 0 | 90 | 101 | 90 | 54 | 202 | 1.8% |
+| interval below 0, one-sided 5% | 71 | 83 | 71 | 46 | 166 | 3.7% |
+| observed loss above 10 points | 26 | 34 | 26 | 16 | 68 | 22.8% |
+
+The method uses the first rule with the default three looks, which need 450 cases. The run then uses 459 sessions on average when B gains 20 points there, 815 when it does nothing and 679 when it loses 20 (worst row of each).
 
 **Calibration.** 40000 simulated worlds, three models by three levels, 30 cases of A per level tried, B doing nothing.
-- It used 58 sessions on average and found a level in the band in 94.33% of worlds. The true baseline was then in the band in 86.61% and between 10% and 75% in 99.50%; the medium gain needs 1.08 times the fewest cases there on average.
-- Choosing a level and rerunning A on fresh cases: false IMPROVEMENT 1.26%. Keeping the cases A failed and reusing that score: 33.87%. Keeping those cases and rerunning A: 0.44%. Reusing A's score on a whole level: 0.87% (30 cases, one look).
-- Up to three suites with the ceiling rule on, reported without a criterion: false IMPROVEMENT over the whole ladder is 1.17% at worst (baseline 85%).
+- It used 58 sessions of A on average (a change also runs the control, which doubles that) and found a level in the band in 94.22% of worlds. The true baseline was then in the band in 86.55% and between 10% and 75% in 99.50%; the medium gain needs 1.08 times the fewest cases there on average.
+- Sizing for the measured rate and both ends of its range gives 103 cases on average. A level measured at 6 to 8 of 30 turns out to be at the floor in the scored run 3.96% of the time.
+- Choosing a level and rerunning A on fresh cases: false IMPROVEMENT 1.39%. Keeping the cases A failed and reusing that score: 33.91%. Keeping those cases and rerunning A: 0.44%. Reusing A's score on a whole level: 0.95% (30 cases, one look).
 
 **The gates.** The sensitivity, ceiling and floor rules can only block an IMPROVEMENT, so the new null needs no change to them, with one exception: a new skill is compared with no skill, so A cannot also beat the control, and the sensitivity gate is skipped. The floor rule stays because REGRESSION keeps its margin and cannot show when A is at or below it. The ceiling rule stays as the route to a harder level; its old reason, that IMPROVEMENT is out of reach above one minus the margin, no longer holds and was removed.
 
-**Past scored runs, for information only.** No published verdict changes; each run keeps the rule it was frozen under. `null_past.py` reads the stored results.
+**Past scored runs, for information only.** No published verdict changes; each run keeps the rule it was frozen under. `null_past.py` reads the stored results and splits alpha over the suites each stored design declares.
 
 | Scored run | Published verdict | Effect | Interval | Under the new rule |
 |---|---|---|---|---|
@@ -348,12 +379,12 @@ Three looks cost a little power, so `plan`, which simulates them, asks for a few
 | sweep fallback (e2), sonnet, missing workflow; interval as published, its rows are not in the repository | IMPROVEMENT | +0.516 | [0.276, 0.756] | IMPROVEMENT |
 | sweep fallback (e2), sonnet, the other strata; interval as published, its rows are not in the repository | NO_MEANINGFUL_CHANGE | +0.021 | [-0.045, 0.088] | NO_MEANINGFUL_CHANGE |
 | sweep fallback (e2), opus, missing workflow; interval as published, its rows are not in the repository | IMPROVEMENT | +0.400 | [0.171, 0.629] | IMPROVEMENT |
-| manager and save-tokens, rung 2, sonnet | INCONCLUSIVE | +0.101 | [-0.093, 0.296] | the run would go on (changes) |
-| disk-space script, sonnet | INCONCLUSIVE | +0.287 | [0.175, 0.399] | INCONCLUSIVE |
-| incremental preflight (442), sonnet | INCONCLUSIVE | +0.066 | [-0.116, 0.249] | the run would go on (changes) |
-| manager and save-tokens, rung 2, opus | INCONCLUSIVE | -0.155 | [-0.356, 0.046] | INCONCLUSIVE |
-| disk-space script, opus | INCONCLUSIVE | +0.223 | [0.070, 0.377] | INCONCLUSIVE |
-| incremental preflight (442), opus | INCONCLUSIVE | +0.080 | [-0.218, 0.378] | INCONCLUSIVE |
+| manager and save-tokens, rung 2, sonnet | INCONCLUSIVE | +0.101 | [-0.112, 0.314] | the run would go on (changes) |
+| disk-space script, sonnet | INCONCLUSIVE | +0.287 | [0.162, 0.412] | INCONCLUSIVE |
+| incremental preflight (442), sonnet | INCONCLUSIVE | +0.066 | [-0.212, 0.345] | INCONCLUSIVE |
+| manager and save-tokens, rung 2, opus | INCONCLUSIVE | -0.155 | [-0.505, 0.195] | INCONCLUSIVE |
+| disk-space script, opus | INCONCLUSIVE | +0.222 | [0.042, 0.402] | INCONCLUSIVE |
+| incremental preflight (442), opus | INCONCLUSIVE | +0.080 | [-0.587, 0.747] | INCONCLUSIVE |
 
 **What is lost.** A real gain smaller than the margin now passes. The report names it ("small gain") when the whole interval lies inside the margin, and prints the effect and interval in every case.
 
