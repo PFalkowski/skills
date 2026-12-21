@@ -709,6 +709,35 @@ class Crashes(unittest.TestCase):
             run.run(self.cases[:1], ["notes", "none"], 1)
         self.assertAlmostEqual(run.budget.reserved, 0.0)
 
+    def test_a_cancelled_arm_releases_its_reservation(self):
+        agent = FakeAgent(self.cases[:1])
+        run, out, ledger = self.runner("cancelled", agent)
+
+        class CancelledAfterFirst:
+            def __init__(self, workers):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def map(self, fn, arms):
+                arms = iter(arms)
+
+                def results():
+                    yield fn(next(arms))
+
+                return results()
+
+        with mock.patch.object(driver.concurrent.futures, "ThreadPoolExecutor", CancelledAfterFirst), \
+                mock.patch.object(harness, "new_sandbox", side_effect=OSError("disk full")), self.assertRaises(OSError):
+            run.workload(self.cases[0], ["notes", "none"])
+        self.assertEqual(agent.calls, 0)
+        self.assertTrue(run.stopping.is_set())
+        self.assertAlmostEqual(run.budget.reserved, 0.0)
+
     def test_an_exception_cancels_the_queued_workloads(self):
         agent = FakeAgent(self.cases, die=RuntimeError("boom"))
         run, out, ledger = self.runner("cancel", agent)
