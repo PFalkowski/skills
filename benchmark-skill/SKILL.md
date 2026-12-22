@@ -24,8 +24,8 @@ question this skill does not answer; use the description loop in Anthropic's
    references, model, harness, tools and resource budget. Reuse the project's eval
    infrastructure when it already fits. The bundled runner handles single-turn text;
    tool-using skills need an isolated agent harness and verified end states.
-   Subjects run as Sonnet sessions by default; when the skill runs on another model
-   in production, that model is always a factor on a declared
+   Subjects run on the cheapest model whose baseline meets the calibration target; when
+   the skill runs on another model in production, that model also runs on a declared
    subsample ([METHOD.md](METHOD.md) § Efficient design). The claim covers only what
    was measured.
 2. Before either run, freeze a primary outcome, practical difference margin, quality
@@ -41,11 +41,14 @@ question this skill does not answer; use the description loop in Anthropic's
    rewrite or compaction of a skill, also read METHOD.md § Rewrites and compactions
    before writing cases. For a skill that guides code writing, read JUDGING.md
    § Skills that guide code writing before writing cases.
-   Before authoring the held-out suite, pilot the no-instruction control and arm A on
-   about six development cases, read the transcripts, and record the pilot as a
-   calibration attempt. When it misses the calibration target in METHOD.md § Ceiling
-   and floor effects (a control at the ceiling, for one), or a key that marks correct
-   answers wrong shows up, stop and redesign the cases or keys first.
+   Before authoring the held-out suite, find the difficulty: run the no-instruction
+   control and arm A, never B, on 30 development cases per level, cheapest model first,
+   until a whole level meets the calibration target in METHOD.md § Ceiling and floor
+   effects. For a new skill A is the control. Pilot the first level on about six
+   development cases and read the transcripts. Six cases check the machinery, not the
+   target: when a key that marks correct answers wrong or a control at the ceiling (it
+   passes all six) shows up, record the pilot as a calibration attempt, stop and redesign
+   the cases or keys. Otherwise the six count toward the 30.
 
 ## Grade what matters
 
@@ -77,7 +80,7 @@ gate yourself from § Ceiling and floor effects before you trust the verdict.
   (step 6).
 - Sensitivity: run a no-instruction or weakened control on the same frozen suite; if
   A does not beat it by more than the margin, the verdict is **INCONCLUSIVE**,
-  "skill not visible" (step 7).
+  "skill not visible" (step 7). It does not apply to a new skill, whose A is no skill.
 
 For subjective outputs, read [JUDGING.md](JUDGING.md): calibrated blind comparisons,
 order reversal and disagreement handling are required before decisive use.
@@ -90,7 +93,7 @@ repeat passes. [METHOD.md](METHOD.md) § Efficient design defines it; `scripts/e
 (`plan`), schedules (`schedule`) and scores (`analyze`) it; [proof/REPORT.md](proof/REPORT.md) holds its
 false-verdict rates, power and sessions saved. Before the first session, freeze in the experiment
 file: strata and mix, edits (and the fraction's aliasing), seed, looks, control fraction, gate
-cases, margin, alpha, ceiling and the decision flags. Run the cases in the order `schedule` prints,
+cases, margin, alpha, suites, ceiling and the decision flags. Run the cases in the order `schedule` prints,
 call `analyze` at each declared look, and stop only when it says so.
 
 ## Run and decide
@@ -109,7 +112,9 @@ losing answers or silently exclude failures. Fix the cause and make a fresh comp
 run. Any change to a case, grader or prompt contract voids every earlier score.
 
 The scorer returns **IMPROVEMENT**, **REGRESSION**, **NO_MEANINGFUL_CHANGE**,
-**INCONCLUSIVE** or **INVALID**. Introduced or shared critical failures block promotion.
+**INCONCLUSIVE** or **INVALID**. IMPROVEMENT rejects "B does nothing": the interval of
+B minus A lies above 0, however small the gain, so state its size and the effect in every
+stratum. Introduced or shared critical failures block promotion.
 Other decisive verdicts require the predeclared assumptions and confidence interval to
 support them. Report shared failures and the absolute quality floor even when the
 variants agree. Token or latency savings do not override quality gates.

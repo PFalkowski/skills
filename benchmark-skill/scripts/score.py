@@ -555,8 +555,10 @@ def analyze(records, context=None):
         verdict = "INCONCLUSIVE"
         if ceiling_effect:
             reason = "ceiling"
-    elif interval[0] > margin:
+    elif interval[0] > 0:
         verdict = "IMPROVEMENT"
+        if interval[1] <= margin:
+            reason = "small gain: the interval lies within the margin"
     elif interval[0] >= -margin and interval[1] <= margin:
         verdict = "NO_MEANINGFUL_CHANGE"
     else:

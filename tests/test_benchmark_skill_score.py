@@ -207,6 +207,25 @@ class AnalyzeTests(unittest.TestCase):
                                   sampling="curated" if key == "sampling" else "representative")
             self.assertEqual(score.analyze(altered)["verdict"], "INCONCLUSIVE")
 
+    def test_a_gain_is_an_improvement_when_its_interval_is_above_0_though_not_above_the_margin(self):
+        data = records_for([(f"c{i}", i < 40, i < 52) for i in range(100)])
+        report = score.analyze(data)
+        self.assertTrue(0 < report["test_delta_interval"][0] < 0.05)
+        self.assertEqual((report["verdict"], report["reason"]), ("IMPROVEMENT", None))
+
+    def test_a_gain_inside_the_margin_is_an_improvement_named_small(self):
+        data = records_for([(f"c{i}", i < 250, i < 262) for i in range(500)], repeats=1)
+        report = score.analyze(data)
+        self.assertTrue(0 < report["test_delta_interval"][0] < report["test_delta_interval"][1] < 0.05)
+        self.assertEqual((report["verdict"], report["reason"]), ("IMPROVEMENT", "small gain: the interval lies within the margin"))
+        self.assertAlmostEqual(report["test_point_delta"], 0.024)
+
+    def test_a_loss_inside_the_margin_keeps_no_meaningful_change(self):
+        data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
+        report = score.analyze(data)
+        self.assertLess(report["test_delta_interval"][1], 0)
+        self.assertEqual(report["verdict"], "NO_MEANINGFUL_CHANGE")
+
     def test_identical_bad_results_are_not_an_improvement(self):
         data = records_for([(f"a{i}", False, False) for i in range(40)], min_clusters=30)
         self.assertEqual(score.analyze(data)["verdict"], "INCONCLUSIVE")

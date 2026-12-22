@@ -65,6 +65,10 @@ by only one arm, the bound has half-width `1-(alpha/4)^(1/n)`. At alpha .05, at 
 precision calculation, not a general power analysis. Each cluster passed by only one
 arm widens the interval, so more clusters may be needed.
 
+**The null hypothesis is that B does nothing.** A gain is shown when the interval of B minus A lies entirely
+above 0; for a new skill A is no skill. A loss and equivalence keep the margin. The verdict says that B helps,
+not by how much, so always report the effect and its interval beside it.
+
 ## Verdict precedence
 
 Apply the first step that matches; exactly one does. "Interval" means the paired
@@ -83,20 +87,23 @@ but a normal stop, makes the run INVALID (step 1).
 3. Without validated graders, frozen holdout, representative independent sampling
    from the suite's declared population, or the predeclared minimum cluster count:
    **INCONCLUSIVE**. Still report observed improvements/losses on the suite.
-4. Interval entirely below `-m`: **REGRESSION**.
+4. Interval entirely below `-m`: **REGRESSION**. In a run on the production model, below
+   0 is enough (§ Efficient design, Models).
 5. A ceiling or floor effect (§ Ceiling and floor effects) on a suite that is not the
    last allowed suite: **INCONCLUSIVE** with `next_step` "run the next rung". The last
    allowed suite is the one run when the rung cap is reached, or when no remaining
    declared rung meets its calibration target. A floor effect on the last allowed suite:
    **INCONCLUSIVE**, reason "floor effect". A ceiling on the last allowed suite goes on
-   to step 6, and the report names the ceiling; IMPROVEMENT is out of reach there
-   when A's rate is at or above `1-m`.
+   to step 6, and the report names the ceiling.
 6. An earlier suite of the ladder showed an observed paired effect below `-m`:
    **INCONCLUSIVE**, and the report states that loss.
 7. A does not beat the control by more than the margin (the sensitivity gate):
-   **INCONCLUSIVE**, reason "skill not visible".
-8. Interval entirely above `+m`: **IMPROVEMENT**, provided B meets the quality floor
-   and passes every critical case.
+   **INCONCLUSIVE**, reason "skill not visible". A new skill skips this step: its A is
+   the control.
+8. Interval entirely above 0: **IMPROVEMENT**, provided B meets the quality floor,
+   passes every critical case and, in the efficient design, is worse in no stratum
+   (§ Efficient design, Strata). This comes before step 9, so an interval above 0 and
+   inside the margin is an IMPROVEMENT, with the reason "small gain".
 9. Interval entirely inside `[-m,+m]`: **NO_MEANINGFUL_CHANGE**, provided B meets the
    quality floor and passes every critical case.
 10. Otherwise: **INCONCLUSIVE**, with the reason "ceiling" when the suite is at one.
@@ -120,20 +127,19 @@ mirror: A passes so little that B has almost no room to do worse, so a regressio
 cannot show. Either one triggers a new suite, harder or easier, by the procedure
 below, without tuning to results already seen. The scorer applies these rules when
 it is given the ceiling rate, the ladder position, the earlier suites' effects and the
-control run.
+control run. They can only block an IMPROVEMENT, so they never add a false one.
 
 **Detect.** Before the first run, freeze a ceiling rate. The floor rate is `m`; it is
 not a free choice. Both are compared with arm A's reliable-success rate: the share of
 `test` clusters in which every case and every trial passed for A (the scorer's
-`a_success_rate`). The frozen ceiling rate must exceed `2m`; otherwise no rung can
-meet the calibration target below. With the default ceiling rate, that means `m`
+`a_success_rate`). The frozen ceiling rate must exceed `2m`; otherwise too little room
+is left between the floor rate and the ceiling rate. With the default ceiling rate, that means `m`
 below one third.
 
 - Ceiling: A's rate at or above the ceiling rate. The default is the lower of 0.90
-  and `1-m`. At or above `1-m`, IMPROVEMENT cannot be reached: B can win only
-  clusters A failed, so the paired effect cannot exceed one minus A's rate. At 0.90,
-  at most one cluster in ten is left for B to win. A lower rate may be frozen; a
-  higher one needs a stated reason.
+  and `1-m`. B can win only clusters A failed, so the paired effect cannot exceed one
+  minus A's rate, and a gain that small takes many cases to show. A lower rate may be
+  frozen; a higher one needs a stated reason.
 - Floor: A's rate at or below `m`, or every arm, the control included, failing every
   `test` case. At or below `m`, REGRESSION by the interval cannot be reached: B can
   lose only clusters A passed, so the loss cannot exceed A's rate. Since the ceiling
@@ -176,37 +182,65 @@ about that rung's population only, never about the first suite's. A hand-picked 
 is a curated challenge suite: it can supply `gate` cases but cannot carry a rung's
 verdict (§ Freeze before looking).
 
-**Calibrate on development cases, without B.** Development cases for the next rung
-come from its population and are written by an author who has seen no output of B,
-for example a fresh subagent given only the frozen plan. Run only the control and A on
-them; never run B there, and never use the A-against-B outcome of any suite. The
-target is A's development success rate below the ceiling rate by at least the margin
-and above the floor rate, with the control below A by more than the margin. When the
-target is missed, move to the next declared rung; do not invent one. When no remaining
-declared rung meets its target, stop and decide the last suite run by step 5 as if it
-were the last allowed suite. Record every calibration attempt. Attempts do not use up
-a rung, because B never runs on them.
+**Find the difficulty first, on development cases, without B.** Declare at least three
+levels of difficulty; each is a rung. Write a level's development cases only when you
+reach it, from its population, by an author who has seen no output of B, for example a
+fresh subagent given only the frozen plan. Never run B on them, and never use the
+A-against-B outcome of any suite.
+
+- Target: A, the arm that plays baseline (no skill for a new skill), passes 20 to 60% of
+  the cases. A gain of any size then needs at most 1.5 times the fewest cases possible; at
+  80% it needs about twice as many and at 90% about four times. For a claim of the same
+  behaviour the target is the mirror image, 40 to 80%, because a loss is a gain read
+  backwards; its upper end is the cheapest.
+- Order: the cheapest model first (Haiku, then Sonnet, then the production model), from
+  the middle level, with 30 cases and one run of A each. Go harder above the target and
+  easier below it. Take the first model and level that meet it. For a change to a skill
+  run the control there too: A must beat it by more than the margin, otherwise go on.
+  `plan` refuses calibration results of a change without it.
+- Choose whole levels, never single cases by how A did. Some cases A failed by bad luck,
+  so a B that does nothing beats that score. The scored run uses new held-out cases of
+  the level and runs A again.
+- With 30 cases the baseline is known only to about plus or minus 18 points. That is
+  enough to choose a level. Size the run for the measured rate and for both ends of that
+  range, and take the largest size. Use 0.15 for a lower end below it: at or below the
+  floor rate no size decides. When `plan` finds no size it says why: `futility` or
+  `interval` asks for more cases, any other reason for another level.
+- When no level meets the target, take the nearest one between the floor rate and the
+  ceiling rate and pay for the extra cases. When there is none, do not run B: declare
+  other levels and calibrate again.
+
+Record every calibration attempt. Attempts do not use up a rung, because B never runs on
+them. After a ceiling or floor effect in a scored suite, go to the next level that meets
+the target; when none is left, decide the last suite run by step 5 as if it were the last
+allowed suite.
 
 **Run each rung as a new experiment.** Never edit, regrade, trim or extend the
 saturated suite. Its cases and outputs become development evidence. The next rung's
 held-out cases are new, drawn or written by an author who has seen no output of the
 saturated suite and no output of B. Freeze and commit them before the run, record the
 run as a new one, and rerun the sensitivity gate on the new suite; an earlier gate
-result does not carry over. Stop at the first suite that steps 2 to 4 of § Verdict
-precedence decide, or that has neither a ceiling nor a floor effect. An INVALID run
+result does not carry over. Stop at the first suite that returns REGRESSION,
+IMPROVEMENT or NO_MEANINGFUL_CHANGE. After an INCONCLUSIVE one the next declared suite
+may run, on the same level when that still meets the target. An INVALID run
 does not end the ladder: fix the cause and rerun the same suite as a new run, which
 does not use up a rung. Once an earlier suite has shown an observed paired effect
 below `-m`, a later rung can return only REGRESSION or INCONCLUSIVE, so the agent may
 stop there and report INCONCLUSIVE with that loss instead of climbing on.
 
-**Multiple suites.** The ladder is a preregistered multi-stage procedure, the kind
-§ Freeze before looking allows in place of a fixed sample. Each suite run is one more
-chance of a false REGRESSION: across `k` suites, the chance of at least one is at most
-about `k` times alpha, by the union bound. Report the number of suites run.
+**Split alpha over the declared suites.** The ladder is a preregistered multi-stage
+procedure, the kind § Freeze before looking allows in place of a fixed sample. Each
+suite is one more chance of a false verdict, so score each one at alpha divided by the
+number of suites declared before the first run, run or not. Then the whole ladder stays
+at alpha, by the union bound. `efficient.py` does it from `suites` in `decision`, for
+`plan` and for `analyze`; for `score.py` set `alpha` to the quotient yourself. Report the
+number of suites declared and run.
 
-**Cap the rungs.** The default cap is two rungs after the first suite, so three suites
-in all. Each rung costs a new held-out set and a full run, and climbing without a cap
-becomes a search for any difference, which is optional stopping by another name. The
+**Cap the rungs.** Declare one suite by default, because calibration has already found
+the level, and three at most. Two declared suites need about 20% more cases each, three
+about 30%. Each rung also costs a new held-out set and a full run, and climbing without
+a cap becomes a search for any difference, which is optional stopping by another name. A
+change that used up its suites gets no new ladder; a revised change does. The
 headline verdict comes from the final suite through § Verdict precedence; its step 6
 keeps a loss seen on an earlier suite from being washed out by a later one. Report
 every earlier suite by rung number with its population, interval and what it shows
@@ -214,10 +248,10 @@ for that population. An interval inside `[-m,+m]` on a ceiling suite does establ
 that B loses no more than `m` on that population; it cannot show a gain larger than
 one minus A's rate. On the last
 allowed suite, a ceiling goes through steps 6 to 10 as usual: NO_MEANINGFUL_CHANGE
-when the interval fits, and IMPROVEMENT only when A's rate is below `1-m` and the
-interval lies above `+m`. When step 10 applies, the reason is "ceiling", stated with
-the number of clusters only one arm passed and the interval half-width: no regression
-was established at this difficulty, which is not equivalence.
+when the interval fits, and IMPROVEMENT when it lies above 0. When step 10 applies, the
+reason is "ceiling", stated with the number of clusters only one arm passed and the
+interval half-width: no regression was established at this difficulty, which is not
+equivalence.
 
 **Floor effects.** When every arm, the control included, fails a case, suspect the
 answer key or the grader first. Put the reference answer or fix through the grader and
@@ -241,7 +275,18 @@ cases per stratum). The margin applies to that difference, not to "all trials pa
 stratum effects combine with the mix weights. The interval uses the Student t quantile with Satterthwaite
 degrees of freedom. A stratum's variance is never below the exact all-tied bound (no difference seen in `g`
 cases bounds the chance of one by `1-level^(1/g)`), so a run of ties cannot give a zero-width interval. A
-design the cases cannot fit is not estimable, and no look decides on it.
+design the cases cannot fit is not estimable, and no look decides on it. Alone, the t interval lies above 0 a
+little too often when B does nothing, so the full-B claim's lower end is reported as 0 unless the exact paired
+test (a sign test on the cases that only one of A and B passed) rejects at the same level. A stratum whose mix
+weight exceeds its share of the cases counts as if four more of its cases had differed: a small one often shows
+no loss where there is one. Give a stratum cases in proportion to its weight and nothing is added.
+
+**Strata.** `analyze` prints the effect and interval of every stratum, at a one-sided level of alpha divided by
+the number of strata. A stratum whose interval lies entirely below 0 blocks IMPROVEMENT, reason "B is worse in
+stratum"; by chance that stops a harmless change less than 5% of the time. At an early look IMPROVEMENT also
+waits while a stratum's observed effect is below `-m`. Ten cases show that a stratum broke completely, and it
+takes about twenty to show that half of it did; with fewer, put behaviour that must survive into gate cases.
+The rule does not block NO_MEANINGFUL_CHANGE, so read the printed strata before you merge a same-behaviour claim.
 
 **Edits.** When B bundles separable edits, each edit is a factor, on or off. Arms are every combination or a
 fraction (`"generators": {"e3": ["e1", "e2"]}` sets e3 to e1 xor e2). `schedule` prints each main effect's
@@ -256,28 +301,42 @@ edit's claim has alpha divided by the number of edits. With one edit this is A a
 which every case runs. It feeds step 7 only: the observed gap, A minus control averaged over the mix, must
 exceed the margin, as in the fixed design. A smaller `control_fraction` runs the control on a seeded
 subsample of each stratum, so the gap is noisier and a subsample can open or close the gate by chance; a
-stratum with fewer than two control cases, or no control run, is INCONCLUSIVE, reason "control not run".
-An experiment frozen under the earlier lower-bound gate keeps it: score it with the `efficient.py` it
-pinned, never with a later copy.
+stratum with fewer than two control runs so far is INCONCLUSIVE at that look, reason "control not run".
+For a new skill set `a_is_control` in `decision`: A is no skill, no separate control runs and step 7 is
+skipped. An experiment keeps the rules it was frozen under: score it with the `efficient.py` or `score.py` of
+its freeze, never with a later copy.
 
-**Looks.** Freeze the look fractions (default 0.4, 0.7, 1.0). Cases run in the seeded order `schedule`
-prints, strata interleaved. Gate cases run first, A and B with `gate_trials` runs each (default 2): step 2
-stops the run there. At each look the one-sided level per direction is the increment of the Lan-DeMets
-O'Brien-Fleming spending of alpha/2, so by the union bound each direction's false-verdict chance stays below
-alpha/2. Apply § Verdict precedence at that level. Stop only for a decisive verdict (REGRESSION, IMPROVEMENT,
-NO_MEANINGFUL_CHANGE) or futility: the chance of a decisive verdict at the last look, taking the current
-estimate as the truth, is below `futility` (default 0.05). A claim keeps the verdict of the look that decided
-it. Steps 5 to 7 blocking at an early look do not stop the run. Any other stop, or an unplanned look, voids
-the error rates.
+**Looks.** Freeze the look fractions (default 0.4, 0.7, 1.0). Cases run in the seeded order `schedule` prints,
+strata interleaved. Gate cases run first, A and B with `gate_trials` runs each (default 2): step 2 stops the run
+there. At each look the one-sided level per direction is the increment of the Lan-DeMets O'Brien-Fleming spending
+of alpha/2 (alpha already divided by `suites`), so by the union bound each direction's false-verdict chance stays
+below alpha/2. Apply § Verdict precedence at that level. Stop only for a decisive verdict (REGRESSION, IMPROVEMENT,
+NO_MEANINGFUL_CHANGE) or futility: the chance of a decisive verdict at the last look, taking the current estimate
+as the truth, is below `futility` (default 0.05). A claim keeps the verdict of the look that decided it. Steps 5 to
+7 blocking at an early look do not stop the run. Any other stop, or an unplanned look, voids the error rates.
 
-**Another model.** Set `subsample` (`fraction`, `seed`) in a copy of the experiment file and run it as its own
-experiment on that model with `looks` `[1.0]`. Its verdict covers that model on that subsample only.
+**Models.** Subjects run on the model that calibration chose, and the verdict covers that model on that level's
+population. When production uses another model, run that model too, as its own `efficient.py` experiment: a copy of
+the experiment file with `production` set to true in `decision`. The run then has one look and no control, and it
+is not a suite of the ladder, so alpha is not split. An interval of B minus A entirely below 0 is a REGRESSION
+there and blocks the PR. No other valid verdict blocks; an INVALID run, or one with unmet attestations, has to be
+run again. `analyze` prints the effect and interval, and says that the gain is not shown on the production model
+unless the verdict is IMPROVEMENT. Report both. A stratum that B makes worse is printed but does not block there.
 
-**Size it.** `efficient.py plan` simulates the design from pilot rates (A and control rate per stratum, case
-heterogeneity as an intraclass correlation, expected effect per edit and stratum) and prints, per candidate
-number of cases, the chance of the expected verdict, the sessions and the cost per model. `min_clusters`
-applies to the planned cases, not to the number run when a look stops early: fewer planned cases than
-`min_clusters` is INCONCLUSIVE (step 3). A ceiling rate at or below twice the margin is INVALID (step 1).
+Give that run 101 cases, 202 sessions. A real loss of 20 points then blocks at least 80% of the time, at the worst
+baseline tried (A at 60%), and a B that does nothing is blocked less than 2% of the time. Smaller losses can pass:
+at its worst baseline a loss of 15 points passes 45% of the time, one of 10 points 73% and one of 5 points 91%.
+When the suite has fewer cases, add fresh ones of the level; when it has more, set `subsample` (`fraction`,
+`seed`). [proof/REPORT.md](proof/REPORT.md) § (e) compares the rule with others.
+
+**Size it.** Before any paid scored run, `efficient.py plan` simulates the design from pilot rates (A and control
+rate per stratum, case heterogeneity as an intraclass correlation, expected effect per edit and stratum) and
+prints, per candidate number of cases, the chance of the expected verdict, the sessions and the cost per model. Any
+expected gain asks for IMPROVEMENT, so the size is the one that rejects "B does nothing". The size holds for
+`analyze` only; `score.py` needs about 1.6 to 1.8 times as many cases for the same gain. Give it the calibration
+results, cheapest model first, and it names the one to use. `min_clusters` applies to the planned cases, not to the
+number run when a look stops early: fewer planned cases than `min_clusters` is INCONCLUSIVE (step 3). A ceiling
+rate at or below twice the margin is INVALID (step 1).
 
 ## Rewrites and compactions
 
