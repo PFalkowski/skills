@@ -1939,6 +1939,59 @@ console.log('\nrm targets must be guarded (the built-in check prompts on a bare 
   await t('templates/CLAUDE.md holds the full rule', () => /rm -rf "\$\{root:\?\}\/\$\{sub:\?\}"/.test(fs.readFileSync(path.join(root, 'templates/CLAUDE.md'), 'utf8')))
 }
 
+console.log('\nthe refuter judges the claim as worded and returns the narrowed claim:')
+{
+  const NARROWED = 'the cache is write-through for POST only'
+  const ISSUE = 'the word "always" overstates'
+  const overstated = { status: 'refuted', evidence: 'GET bypasses it at a.js:9', wordingIssue: ISSUE, narrowedClaim: NARROWED }
+  const gated = (verdict, extra = {}) => runWorkhorse({ args: baseArgs(), agentFn: overriding({
+    'claims:plan': () => ({ claims: [{ claim: 'the cache is always write-through', whyLoadBearing: 'w', blastRadius: 'total' }] }),
+    'refute:': prompt => prompt.includes('the cache is always write-through') ? verdict : undefined, ...extra }) })
+  const r = await gated(overstated)
+  const refute = r.calls.find(c => c.opts.label === 'refute:1' && c.opts.phase === 'Plan review')
+  await t('the refuter is told to judge the claim as worded, not only the part its reason needs',
+    () => /Judge the claim as worded, not only the part its load-bearing reason needs/.test(refute.prompt))
+  await t('...and to refute an overstated claim even when its narrower version would be enough',
+    () => /even if a narrower version holds and would be enough/.test(refute.prompt))
+  await t('...to put an overstatement in wordingIssue and narrowedClaim, and to ignore loose phrasing that misleads nobody',
+    () => /wordingIssue/.test(refute.prompt) && /narrowedClaim/.test(refute.prompt) && /ignore loose phrasing/.test(refute.prompt))
+  await t('REFUTE_SCHEMA carries both fields as optional, status and evidence stay required',
+    () => ['wordingIssue', 'narrowedClaim'].every(k => refute.opts.schema.properties[k].type === 'string') &&
+      refute.opts.schema.required.join() === 'status,evidence')
+  await t('a refuted plan claim sends the narrowed claim and its wording issue back to the planner',
+    () => promptFor(r, 'plan:r2').includes(`narrowed claim that holds: ${NARROWED}`) && promptFor(r, 'plan:r2').includes(ISSUE))
+  await t('...and tells the planner to restate the claim that way so the next round proves it',
+    () => /restate it that way/.test(promptFor(r, 'plan:r2')))
+  const bare = await gated({ status: 'refuted', evidence: 'false at a.js:9' })
+  await t('a refutation with no narrowed claim carries no such line', () => !/narrowed claim that holds:/.test(promptFor(bare, 'plan:r2')))
+  const spec = await runWorkhorse({ args: baseArgs(), agentFn: overriding({
+    'claims:spec': () => ({ claims: [{ claim: 'the cache is always write-through', whyLoadBearing: 'w', blastRadius: 'total' }] }),
+    'refute:': prompt => prompt.includes('always write-through') ? overstated : undefined }) })
+  await t('a refuted spec claim logs its narrowed claim, and it is still not premise',
+    () => spec.logs.some(m => /did not survive refutation/.test(m) && m.includes(NARROWED)) && !promptFor(spec, 'plan:r1').includes(`- ${NARROWED}`))
+}
+{
+  const NARROWED = 'the loop is off by one for n = 0'
+  const wide = finding({ summary: 'the loop is off by one for every n', severity: 'blocker' })
+  const verdicts = { wide: { status: 'refuted', evidence: 'only n = 0', wordingIssue: '"every n"', narrowedClaim: NARROWED } }
+  const run = (second, v = verdicts.wide) => runWorkhorse({ args: baseArgs(), agentFn: overriding({
+    'refute:': prompt => prompt.includes(`Claim: ${NARROWED}\n`) ? second : prompt.includes('Claim: the loop is off by one for every n') ? v : undefined },
+    mkAgent({ reviews: { _single: [wide] } })) })
+  const refutes = r => r.calls.filter(c => c.opts.label.startsWith('refute:') && c.opts.phase === 'Review')
+  const kept = await run({ status: 'confirmed', evidence: 'n = 0 crashes' })
+  await t('a finding refuted for its wording gets its narrowed claim re-proven once', () => refutes(kept).length === 2)
+  await t('...and survives under the narrowed claim, keeping the original words',
+    () => findingsOf(kept).length === 1 && findingsOf(kept)[0].summary === NARROWED && findingsOf(kept)[0].wordedAs === wide.summary)
+  const dropped = await run({ status: 'refuted', evidence: 'n = 0 is guarded' })
+  await t('a narrowed claim that is refuted too drops the finding', () => findingsOf(dropped).length === 0 && dropped.mergeReady === true)
+  const open = await run({ status: 'unverifiable', evidence: 'no runtime' })
+  await t('a narrowed claim nobody can settle leaves a blocker unadjudicated', () => open.mergeReady === false)
+  const none = await run({ status: 'confirmed', evidence: 'x' }, { status: 'refuted', evidence: 'false', narrowedClaim: '' })
+  await t('an empty narrowedClaim costs no second refuter', () => refutes(none).length === 1 && findingsOf(none).length === 0)
+  const confirmed = await run({ status: 'confirmed', evidence: 'x' }, { status: 'confirmed', evidence: 'holds as worded', narrowedClaim: 'ignored' })
+  await t('a confirmed finding is never narrowed', () => refutes(confirmed).length === 1 && findingsOf(confirmed)[0].summary === wide.summary)
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()
