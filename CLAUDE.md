@@ -13,4 +13,4 @@ A new skill, or a change to what a skill, agent or workflow prompt tells an agen
 4. Run A again beside B. A claimed gain needs IMPROVEMENT: the interval of B minus A lies above 0. The same behaviour at lower cost needs NO_MEANINGFUL_CHANGE or IMPROVEMENT, plus a saving declared before the run and then measured. Every other verdict blocks the PR. Another try is a declared suite on fresh cases; after the last, revise the change or drop it.
 5. If production uses another model, run it too, sized by METHOD.md. There only an interval below 0 blocks.
 
-Put the verdict, the effect and interval per model and stratum, the counts, the run command and what was not measured in the PR. An edit that only fixes a typo or a link is exempt; a rewrite or a shortening is not.
+Put the verdict, the effect and interval per model and stratum, the counts, the run command and what was not measured in the PR. An edit is exempt when it only fixes a typo or a link, or corrects a statement about the code that a run or a test proves wrong, without changing what an agent is told to do; put that proof in the PR. A rewrite or a shortening is not exempt.
