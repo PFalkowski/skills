@@ -107,6 +107,8 @@ Sonnet expected 344, at most 480 (about 8 USD at most); Opus 480 (about 16 USD).
 
 ### Scored results (2026-12-20)
 
+After this run the owner accepted changes 3 to 6, which merged in #571. Change 7 was dropped; #574 takes its place.
+
 [scored-results.json](scored-results.json) holds the scorer's reports and every row. 480 sessions per model, none invalid.
 
 | Model | A | B | Control, effect of A over it | B minus A (interval of the scorer) | Frozen verdict |
@@ -139,7 +141,7 @@ gate, and all 80 neighbour and no-skill requests passed in both arms on both mod
 
 ### Scored-run command
 
-Run from this branch's commit; `freeze.py check` must pass (`run.py` refuses a test split otherwise). Run each look in
+Run from commit `0df02f8`: #567 later changed `efficient.py`, so `freeze.py check` fails on newer commits. It must pass (`run.py` refuses a test split otherwise). Run each look in
 turn and score after it; stop when `score.py` reports every claim decided.
 
 ```bash
