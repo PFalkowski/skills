@@ -134,6 +134,14 @@ const efforts = Object.assign({
 const badEffort = Object.entries(efforts).find(([, e]) => !EFFORT_NAMES.includes(e))
 if (badEffort) throw new Error(`sdlc-workhorse: efforts.${badEffort[0]} is '${badEffort[1]}' — use one of ${EFFORT_NAMES.join(', ')}.`)
 
+// Opt-in: the models that may judge a claim, cheapest first (see proven). The last one decides a disagreement, so a
+// fourth would never run.
+const validRefuter = r => r && typeof r.model === 'string' && r.model && !/fable/i.test(r.model) && (r.effort === undefined || EFFORT_NAMES.includes(r.effort))
+if (tiers.refuters && !(Array.isArray(tiers.refuters) && tiers.refuters.length >= 1 && tiers.refuters.length <= 3 && tiers.refuters.every(validRefuter))) {
+  throw new Error(`sdlc-workhorse: tiers.refuters must be 1 to 3 { model, effort } entries, cheapest first, none on fable, with effort absent or one of ${EFFORT_NAMES.join(', ')}; got ${JSON.stringify(tiers.refuters)}.`)
+}
+const refuters = tiers.refuters || [{ model: tiers.verify }]
+
 // ---------------------------------------------------------------------------
 // The premise gates are FLOORED, not defaulted. These four phases are where
 // "what correct means" is established, and every later phase inherits their
@@ -634,6 +642,11 @@ const REFUTER_FOCUS = 'correctness — is the claim simply, factually wrong?'
 // Scoped to a single run deliberately — across runs the repo has moved, and a git-state fact rots
 // the moment master does.
 const provenMemo = new Map()
+const refutations = []
+const NO_VERDICT = 'no verdict'
+// A wrong confirmation never escalates by itself, so about 1 in 20 is re-checked. Picked by hash, not at random:
+// a resumed run must make the same calls.
+const isSpotCheck = claim => parseInt(hashOf(claim), 36) % 20 === 0
 
 // Weaker evidence leaves a claim open rather than refuting it; the caller still holds only a confirmed claim.
 const EVEN_HANDED_OPENING = `Settle this claim either way on the same basis. Answer "refuted" or "confirmed" only on a run ` +
@@ -643,7 +656,8 @@ const EVEN_HANDED_OPENING = `Settle this claim either way on the same basis. Ans
 // The fallbacks pass memo: false: they re-check a claim with evidence its first check did not have.
 async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = String(claim).trim(), memo = true } = {}) {
   if (memo && provenMemo.has(memoKey)) return provenMemo.get(memoKey)
-  const [vote] = await parallel([() =>
+  const votes = []
+  const ask = ({ model, effort = efforts.verify }) => parallel([() =>
     agent(
       `${EVEN_HANDED_OPENING}\n\n` +
       `Claim: ${claim}\nWhy it is load-bearing: ${whyLoadBearing}\n` +
@@ -659,19 +673,32 @@ async function proven(claim, whyLoadBearing, phaseName, context, { memoKey = Str
       `two or more independent authoritative sources. Attach the evidence itself, never your confidence.\n\n` +
       `Return only your own verdict on this one claim: attack it on that focus and report what you actually found.\n\n` +
       READ_ONLY_RULE,
-      { label: 'refute:1', phase: phaseName, model: tiers.verify, effort: efforts.verify, schema: REFUTE_SCHEMA }
+      { label: `refute:${votes.length + 1}`, phase: phaseName, model, effort, schema: REFUTE_SCHEMA }
     )
-  ])
+  ]).then(([reply]) => votes.push({ ...(reply || { status: NO_VERDICT, evidence: 'the refuter returned nothing' }), model }))
+  const [first, second, last] = refuters
+  await ask(first)
+  const spotCheck = !!second && votes[0].status === 'confirmed' && isSpotCheck(claim)
+  if (second && (spotCheck || votes[0].status !== 'confirmed')) {
+    await ask(second)
+    const agreed = votes[0].status === votes[1].status && votes[1].status !== NO_VERDICT
+    if (last && !agreed) await ask(last)
+  }
+  refutations.push({ phase: phaseName, claim, spotCheck, votes: votes.map(({ model, status }) => ({ model, status })) })
+  // Agreement or not, the last vote cast is the verdict.
+  const vote = votes[votes.length - 1]
   // Not memoized: no verdict is not a verdict, and a transient agent failure must not pin this
   // claim as unproven for the rest of the run.
-  if (!vote) return { proven: false, unverified: true, why: 'no verifier returned a verdict — treated as unproven' }
+  if (vote.status === NO_VERDICT) {
+    return { proven: false, unverified: true, why: 'no verifier returned a verdict — treated as unproven', ...(votes.length > 1 && { votes }) }
+  }
   const isProven = vote.status === 'confirmed'
   const verdict = {
     proven: isProven,
     // An unverifiable claim is open: a premise treats that as false, a review finding as open.
     unverified: vote.status === 'unverifiable',
     why: vote.evidence,
-    votes: [vote],
+    votes,
   }
   if (memo) provenMemo.set(memoKey, verdict)
   return verdict
@@ -934,7 +961,13 @@ const note = (phase, detail) => { record.phases.push({ phase, detail }); say(`${
 // the state folder and only a short result comes back. A script has no file access, so one agent copies it.
 const recordPath = `${stateRoot}/record.json`
 async function finish(run) {
-  const full = { ...run, workspace: { path: workspace.path, branch: workspace.branch, head: runHead } }
+  const full = { ...run, ...(tiers.refuters && { refutations }), workspace: { path: workspace.path, branch: workspace.branch, head: runHead } }
+  if (tiers.refuters) {
+    const spotChecks = refutations.filter(r => r.spotCheck)
+    const overturned = spotChecks.filter(r => !['confirmed', NO_VERDICT].includes(r.votes[r.votes.length - 1].status))
+    say(`Refuters: ${refuters.map(({ model }, i) => `${model} ${refutations.filter(r => r.votes[i]).length} claim(s)`).join(', ')}; ` +
+      `${refutations.filter(r => r.votes[1] && !r.spotCheck).length} escalated; ${spotChecks.length} spot-checked, ${overturned.length} overturned`)
+  }
   const saved = await agent(
     `Write the JSON below, byte for byte and with no edits, to ${recordPath}. Create the folder if it is missing. ` +
     `Report written: true only once the file exists. ${OUTWARD_RULE}\n\n<record>\n${JSON.stringify(full, null, 2)}\n</record>`,
