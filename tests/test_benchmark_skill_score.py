@@ -226,6 +226,34 @@ class AnalyzeTests(unittest.TestCase):
         self.assertLess(report["test_delta_interval"][1], 0)
         self.assertEqual(report["verdict"], "NO_MEANINGFUL_CHANGE")
 
+    def test_a_declared_same_behaviour_claim_passes_as_non_inferior_on_a_small_certain_loss(self):
+        data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
+        data[0]["config"]["decision"]["non_inferior"] = True
+        report = score.analyze(data)
+        self.assertTrue(-0.05 < report["test_delta_interval"][0] < report["test_delta_interval"][1] < 0)
+        self.assertEqual(report["verdict"], "NON_INFERIOR")
+
+    def test_a_better_b_whose_gain_is_not_shown_passes_where_the_two_sided_test_does_not(self):
+        clusters = [(f"c{i}", i < 50, i < 56) for i in range(100)]
+        self.assertEqual(score.analyze(records_for(clusters, repeats=1))["verdict"], "INCONCLUSIVE")
+        data = records_for(clusters, repeats=1)
+        data[0]["config"]["decision"]["non_inferior"] = True
+        self.assertEqual(score.analyze(data)["verdict"], "NON_INFERIOR")
+
+    def test_the_declaration_must_be_boolean(self):
+        data = records_for([(f"c{i}", True, True) for i in range(20)])
+        data[0]["config"]["decision"]["non_inferior"] = "yes"
+        self.assertEqual(score.analyze(data)["verdict"], "INVALID")
+
+    def test_the_command_exits_0_on_non_inferior(self):
+        data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
+        data[0]["config"]["decision"]["non_inferior"] = True
+        with tempfile.TemporaryDirectory() as folder:
+            run, out = pathlib.Path(folder) / "run.jsonl", pathlib.Path(folder) / "report.json"
+            run.write_text("\n".join(json.dumps(r) for r in data), encoding="utf-8")
+            self.assertEqual(score.main([str(run), str(out)]), 0)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["verdict"], "NON_INFERIOR")
+
     def test_identical_bad_results_are_not_an_improvement(self):
         data = records_for([(f"a{i}", False, False) for i in range(40)], min_clusters=30)
         self.assertEqual(score.analyze(data)["verdict"], "INCONCLUSIVE")

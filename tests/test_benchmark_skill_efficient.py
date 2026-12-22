@@ -581,6 +581,84 @@ class ProductionRunTest(unittest.TestCase):
             self.assertEqual(len(report["claims"]["full"]["interval"]), 2)
 
 
+class NonInferiorTest(unittest.TestCase):
+    """A same-behaviour claim, declared as decision.non_inferior, passes when the lower end of the interval lies above -margin."""
+
+    def report(self, sizes, counts, **decision):
+        spec, passes = two_strata(sizes, counts, decision={"non_inferior": True, **decision})
+        return analyse(spec, passes)[1]
+
+    def claim(self, n, counts, **decision):
+        return self.report({"s": n}, {"s": counts}, **decision)["claims"]["full"]
+
+    def test_a_small_certain_loss_is_non_inferior(self):
+        claim = self.claim(400, (200, 0, 16))
+        self.assertTrue(-0.10 < claim["interval"][0] < claim["interval"][1] < 0)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("NON_INFERIOR", ""))
+
+    def test_a_better_b_whose_gain_is_not_shown_passes_where_the_two_sided_test_does_not(self):
+        self.assertEqual(self.claim(80, (40, 6, 2))["verdict"], "NON_INFERIOR")
+        self.assertEqual(self.claim(80, (40, 6, 2), non_inferior=False)["verdict"], "INCONCLUSIVE")
+
+    def test_an_improvement_still_passes(self):
+        self.assertEqual(self.claim(80, (30, 25, 2))["verdict"], "IMPROVEMENT")
+
+    def test_the_lower_end_counts_only_when_the_exact_test_agrees(self):
+        self.assertGreater(self.claim(80, (40, 0, 4), non_inferior=False)["interval"][0], -0.10)
+        self.assertGreater(eff.ni_p(0, 4, 80, 0.10), 0.025)
+        claim = self.claim(80, (40, 0, 4))
+        self.assertEqual((claim["verdict"], claim["interval"][0]), ("INCONCLUSIVE", -0.10))
+
+    def test_the_exact_test_keeps_its_level_whatever_the_share_of_cases_that_differ(self):
+        for n in (12, 30):
+            region = [(w, l) for w in range(n + 1) for l in range(n + 1 - w) if eff.ni_p(w, l, n, 0.10) <= 0.025]
+            for i in range(201):
+                pd = 0.10 + 0.90 * i / 200
+                p10, p01 = (pd - 0.10) / 2, (pd + 0.10) / 2
+                size = sum(math.comb(n, w) * math.comb(n - w, l) * p10**w * p01**l * (1 - pd) ** (n - w - l) for w, l in region)
+                self.assertLessEqual(size, 0.025, (n, pd))
+
+    def test_a_stratum_that_b_breaks_blocks_it(self):
+        report = self.report({"new": 400, "old": 20}, {"new": (200, 0, 0), "old": (0, 0, 20)})
+        claim = report["claims"]["full"]
+        self.assertGreater(claim["interval"][0], -0.10)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "B is worse in stratum old"))
+        self.assertLess(report["strata"]["old"]["interval"][1], 0)
+
+    def test_an_early_look_stops_on_it(self):
+        claim = self.report({"s": 400}, {"s": (200, 2, 2)}, looks=[0.4, 0.7, 1.0])["claims"]["full"]
+        self.assertEqual((claim["verdict"], claim["look"]), ("NON_INFERIOR", 1))
+
+    def test_futility_counts_every_lower_end_above_minus_the_margin(self):
+        parts = [(1.0, 0.002, 100)]
+        self.assertGreater(eff.conditional_power(0.08, parts, 100, 200, 0.025, 0.10, non_inferior=True), 0.95)
+        self.assertLess(eff.conditional_power(0.08, parts, 100, 200, 0.025, 0.10), 0.9)
+
+    def test_plan_sizes_a_declared_claim_for_it(self):
+        plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "control": 0.1, "icc": 0.3}}, "effects": {"e": {"s": 0.0}},
+                "case_counts": [150], "sims": 60, "seed": 3}
+        new, old = eff.plan({**plan, "decision": {"non_inferior": True}}), eff.plan(plan)
+        self.assertEqual(new["expected_verdict"], {"full": "NON_INFERIOR"})
+        self.assertEqual([round(x, 9) for x in new["band"]], [0.4, 0.8])
+        self.assertGreater(new["rows"][0]["chance_of_expected_verdict"]["full"], old["rows"][0]["chance_of_expected_verdict"]["full"] + 0.2)
+        better = eff.plan({**plan, "effects": {"e": {"s": 0.15}}, "decision": {"non_inferior": True}})
+        self.assertEqual(better["expected_verdict"], {"full": "NON_INFERIOR"})
+        self.assertGreater(better["rows"][0]["chance_of_expected_verdict"]["full"], 0.9)
+
+    def test_on_the_production_model_an_interval_below_0_still_blocks(self):
+        self.assertEqual(self.claim(101, (40, 2, 12), production=True)["verdict"], "REGRESSION")
+        self.assertEqual(self.claim(101, (40, 0, 3), production=True)["verdict"], "NON_INFERIOR")
+
+    def test_the_command_exits_0_on_it(self):
+        spec, passes = two_strata({"s": 400}, {"s": (200, 0, 16)}, decision={"non_inferior": True})
+        with tempfile.TemporaryDirectory() as tmp:
+            files = [pathlib.Path(tmp) / name for name in ("experiment.json", "rows.jsonl")]
+            files[0].write_text(json.dumps(spec), encoding="utf-8")
+            files[1].write_text("\n".join(map(json.dumps, rows_for(spec, passes)[1])), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(eff.main(["analyze", *map(str, files)]), 0)
+
+
 class PlanAnswersTest(unittest.TestCase):
     def plan(self, a, counts, effect=0.2, **extra):
         return eff.plan({"edits": ["e"], "strata": {"s": {"cases": 1, "a": a, "icc": 0.3}}, "effects": {"e": {"s": effect}}, "case_counts": counts,
