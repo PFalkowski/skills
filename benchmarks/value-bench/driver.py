@@ -189,11 +189,11 @@ class Run:
         shutil.rmtree(self.out / "work" / name, ignore_errors=True)
         harness.Sandbox(self.out / "sandboxes" / name, self.out / "configs" / name).remove()
 
-    def cell(self, case, arm):
+    def cell(self, case, arm, hold):
         """One (workload, arm). A cell made invalid by an API, auth or limit fault alone, or by any Claude Code version change, is not recorded and halts the run:
         a resumed run reruns it from its first session in a fresh sandbox [R2]."""
         name = f"{case['id']}--{arm}"
-        record = self.cell_once(case, arm, name)
+        record = self.cell_once(case, arm, name, hold)
         reasons = [r.split(": ", 1)[1] for r in record["invalid"]]
         if reasons and (all(r.startswith(API_FAULTS) for r in reasons) or any(r.startswith(VERSION_FAULT) for r in reasons)):
             self.halted = f"{name}: {record['invalid']}"
@@ -222,8 +222,8 @@ class Run:
         record["invalid"] += [f"d{k}: {p}" for p in summary["invalid"]]
         return not summary["invalid"]
 
-    def cell_once(self, case, arm, name):
-        hold, works, sb = [len(case["sessions"]) + self.dreams(case, arm)], [], None
+    def cell_once(self, case, arm, name, hold):
+        works, sb = [], None
         record = {"case": case["id"], "arm": arm, "kind": case.get("kind"), "scale": case.get("scale"), "cluster": cluster_of(case),
                   "sessions": [], "invalid": []}
         try:
@@ -248,7 +248,6 @@ class Run:
             record["grade"] = self.adapter.grade(arm, sb, case, works, ctx)
             record["disk"] = self.adapter.disk(arm, sb)
         finally:
-            self.budget.release(hold[0])
             if sb:
                 sb.remove()
         return record
@@ -261,14 +260,19 @@ class Run:
             return "done before"
         if self.halted:
             return "stopped: halted"
-        if not self.budget.reserve(sum(len(case["sessions"]) + self.dreams(case, a) for a in todo)):
+        holds = {arm: [len(case["sessions"]) + self.dreams(case, arm)] for arm in todo}
+        if not self.budget.reserve(sum(hold[0] for hold in holds.values())):
             return "stopped: budget"
         try:
             with concurrent.futures.ThreadPoolExecutor(len(todo)) as pool:
-                list(pool.map(lambda arm: self.cell(case, arm), todo))
+                list(pool.map(lambda arm: self.cell(case, arm, holds[arm]), todo))
         except BaseException:
             self.stopping.set()
             raise
+        finally:
+            for hold in holds.values():
+                self.budget.release(hold[0])
+                hold[0] = 0
         return "ran"
 
     def canary(self, phrases):
