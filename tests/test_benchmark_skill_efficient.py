@@ -582,7 +582,6 @@ class ProductionRunTest(unittest.TestCase):
 
 
 class NonInferiorTest(unittest.TestCase):
-    """A same-behaviour claim, declared as decision.non_inferior, passes when the lower end of the interval lies above -margin."""
 
     def report(self, sizes, counts, **decision):
         spec, passes = two_strata(sizes, counts, decision={"non_inferior": True, **decision})
@@ -591,10 +590,15 @@ class NonInferiorTest(unittest.TestCase):
     def claim(self, n, counts, **decision):
         return self.report({"s": n}, {"s": counts}, **decision)["claims"]["full"]
 
-    def test_a_small_certain_loss_is_non_inferior(self):
+    def test_a_small_loss_that_chance_explains_is_non_inferior(self):
+        claim = self.claim(400, (200, 5, 10))
+        self.assertTrue(-0.10 < claim["interval"][0] < 0 < claim["interval"][1])
+        self.assertEqual((claim["verdict"], claim["reason"]), ("NON_INFERIOR", ""))
+
+    def test_a_small_loss_that_the_stratum_shows_is_blocked(self):
         claim = self.claim(400, (200, 0, 16))
         self.assertTrue(-0.10 < claim["interval"][0] < claim["interval"][1] < 0)
-        self.assertEqual((claim["verdict"], claim["reason"]), ("NON_INFERIOR", ""))
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "B is worse in stratum s"))
 
     def test_a_better_b_whose_gain_is_not_shown_passes_where_the_two_sided_test_does_not(self):
         self.assertEqual(self.claim(80, (40, 6, 2))["verdict"], "NON_INFERIOR")
@@ -617,6 +621,10 @@ class NonInferiorTest(unittest.TestCase):
                 p10, p01 = (pd - 0.10) / 2, (pd + 0.10) / 2
                 size = sum(math.comb(n, w) * math.comb(n - w, l) * p10**w * p01**l * (1 - pd) ** (n - w - l) for w, l in region)
                 self.assertLessEqual(size, 0.025, (n, pd))
+
+    def test_counts_whose_score_has_a_double_root_get_a_p_value(self):
+        for wins, losses, n in ((0, 6, 33), (0, 12, 66), (0, 40, 220)):
+            self.assertTrue(0 < eff.ni_p(wins, losses, n, 0.10) <= 1)
 
     def test_a_stratum_that_b_breaks_blocks_it(self):
         report = self.report({"new": 400, "old": 20}, {"new": (200, 0, 0), "old": (0, 0, 20)})
@@ -650,7 +658,7 @@ class NonInferiorTest(unittest.TestCase):
         self.assertEqual(self.claim(101, (40, 0, 3), production=True)["verdict"], "NON_INFERIOR")
 
     def test_the_command_exits_0_on_it(self):
-        spec, passes = two_strata({"s": 400}, {"s": (200, 0, 16)}, decision={"non_inferior": True})
+        spec, passes = two_strata({"s": 400}, {"s": (200, 5, 10)}, decision={"non_inferior": True})
         with tempfile.TemporaryDirectory() as tmp:
             files = [pathlib.Path(tmp) / name for name in ("experiment.json", "rows.jsonl")]
             files[0].write_text(json.dumps(spec), encoding="utf-8")

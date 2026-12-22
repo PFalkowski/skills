@@ -7,6 +7,8 @@
 """
 
 import argparse
+import bisect
+import functools
 import itertools
 import json
 import math
@@ -17,7 +19,8 @@ from statistics import NormalDist
 NORMAL = NormalDist()
 DEFAULTS = {"margin": 0.10, "alpha": 0.05, "min_clusters": 1, "quality_floor": 0.0, "futility": 0.05,
             "last_allowed_suite": True, "earlier_suite_effects": [], "sampling": "representative",
-            "holdout_frozen": True, "grader_validated": True, "a_is_control": False, "suites": 1, "production": False}
+            "holdout_frozen": True, "grader_validated": True, "a_is_control": False, "suites": 1, "production": False,
+            "non_inferior": False}
 BAND = (0.20, 0.60)
 SMALL = "small gain: the interval lies within the margin"
 
@@ -202,11 +205,56 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
     return out
 
 
+def counts(obs, order):
+    flips = [sum(y if all(bits) else -y for bits, y in obs[c]["runs"] if all(bits) or not any(bits)) for c in order]
+    return flips.count(1), flips.count(-1), len(flips)
+
+
 def paired_p(obs, order, sign=1):
     """One-sided exact paired test: the chance of at least this many wins (losses for sign -1) among the cases only one arm passed, if B does nothing."""
-    flips = [sum(y if all(bits) else -y for bits, y in obs[c]["runs"] if all(bits) or not any(bits)) for c in order]
-    wins, n = flips.count(sign), flips.count(1) + flips.count(-1)
-    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
+    wins, losses, _ = counts(obs, order)
+    k, n = wins if sign == 1 else losses, wins + losses
+    return sum(math.comb(n, j) for j in range(k, n + 1)) / 2**n
+
+
+def ni_score(wins, losses, n, m):
+    a, b, c = 2 * n, -wins - losses - (2 * n - wins + losses) * m, losses * m * (1 + m)
+    only_a = (-b + math.sqrt(max(0.0, b * b - 4 * a * c))) / (2 * a)
+    return (wins - losses + n * m) / math.sqrt(n * (2 * only_a - m - m * m))
+
+
+def near(n, p):
+    mid, width = n * p, 8 * math.sqrt(n * p * (1 - p)) + 8
+    return range(max(0, int(mid - width)), min(n, int(mid + width)) + 1)
+
+
+def pmf(n, k, p, log_factorial):
+    if p in (0.0, 1.0):
+        return float(k == n * p)
+    return math.exp(log_factorial[n] - log_factorial[k] - log_factorial[n - k] + k * math.log(p) + (n - k) * math.log1p(-p))
+
+
+@functools.lru_cache(maxsize=16)
+def ni_table(n, m):
+    order = sorted(((ni_score(w, l, n, m), w, l) for w in range(n + 1) for l in range(n + 1 - w)), reverse=True)
+    rank = {(w, l): i for i, (_, w, l) in enumerate(order)}
+    log_factorial = [math.lgamma(k + 1) for k in range(n + 1)]
+    worst = [0.0] * len(order)
+    for i in range(61):
+        differ = m + (1 - m) * (1 - math.cos(math.pi * i / 60)) / 2
+        b_alone = (differ - m) / 2 / differ
+        chance = [0.0] * len(order)
+        for d in near(n, differ):
+            of_d = pmf(n, d, differ, log_factorial)
+            for w in near(d, b_alone):
+                chance[rank[w, d - w]] = of_d * pmf(d, w, b_alone, log_factorial)
+        worst = list(map(max, worst, itertools.accumulate(chance)))
+    return [-s for s, _, _ in order], worst
+
+
+def ni_p(wins, losses, n, m):
+    scores, worst = ni_table(n, m)
+    return worst[bisect.bisect_right(scores, -ni_score(wins, losses, n, m)) - 1]
 
 
 def per_stratum(obs, order, strata, est, level):
@@ -222,7 +270,7 @@ def per_stratum(obs, order, strata, est, level):
     return out
 
 
-def conditional_power(est, parts, n_now, n_final, level_final, margin):
+def conditional_power(est, parts, n_now, n_final, level_final, margin, non_inferior=False):
     """Chance of a decisive verdict at the last look if the current estimate is the true effect.
 
     parts: (squared weight, variance, cases) per stratum. Variances shrink with the cases; the tied floor is taken at the last look's level.
@@ -233,12 +281,14 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin):
     z = NORMAL.inv_cdf(1 - level_final)
     cdf = lambda x: NORMAL.cdf((x - est) / s)
     lo, hi = -margin + z * se_f, min(z * se_f, margin - z * se_f)
+    if non_inferior:
+        return 1 - cdf(lo) + cdf(-margin - z * se_f)
     power = 1 - cdf(z * se_f) + cdf(-margin - z * se_f)
     return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
 def worse_strata(rows, m, last):
-    """The strata that stop an IMPROVEMENT: the interval is below 0 or, while more cases are still to come, the observed effect is below -margin."""
+    """The strata that stop an IMPROVEMENT or NON_INFERIOR: the interval is below 0 or, while more cases are still to come, the observed effect is below -margin."""
     return sorted(s for s, r in rows.items() if r["interval"][1] < 0 or (r["effect"] < -m and not last))
 
 
@@ -256,12 +306,14 @@ def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
         return "INCONCLUSIVE", "quality floor or critical case not met"
     if lo > 0:
         return "IMPROVEMENT", SMALL if hi <= m else ""
-    if lo >= -m and hi <= m:
+    if dec["non_inferior"] and lo > -m:
+        return "NON_INFERIOR", ""
+    if not dec["non_inferior"] and lo >= -m and hi <= m:
         return "NO_MEANINGFUL_CHANGE", ""
     return "INCONCLUSIVE", "ceiling" if ceiling else "interval straddles the margin"
 
 
-DECISIVE = ("REGRESSION", "IMPROVEMENT", "NO_MEANINGFUL_CHANGE")
+DECISIVE = ("REGRESSION", "IMPROVEMENT", "NON_INFERIOR", "NO_MEANINGFUL_CHANGE")
 
 
 def decision(spec):
@@ -329,10 +381,12 @@ def evaluate(spec, sched, obs, gate_obs):
             lo, hi = e - t * se, e + t * se
             if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
                 lo = 0.0
+            if c == "full" and dec["non_inferior"] and -m < lo <= 0 and ni_p(*counts(obs, order), m) > level[c][i]:
+                lo = -m
             if c == "full" and dec["production"] and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
                 hi = 0.0
             verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
-            if c == "full" and verdict == "IMPROVEMENT" and worse:
+            if c == "full" and verdict in ("IMPROVEMENT", "NON_INFERIOR") and worse:
                 verdict, reason = "INCONCLUSIVE", "B is worse in stratum " + ", ".join(worse)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
@@ -340,7 +394,7 @@ def evaluate(spec, sched, obs, gate_obs):
             if (verdict in DECISIVE and eligible) or last:
                 report["claims"][c] = {"verdict": verdict, "reason": reason, "look": i + 1, "effect": round(e, 4),
                                        "interval": [round(lo, 4), round(hi, 4)]}
-            elif conditional_power(e, parts, n_now, n_final, level[c][-1], m) < dec["futility"]:
+            elif conditional_power(e, parts, n_now, n_final, level[c][-1], m, dec["non_inferior"]) < dec["futility"]:
                 report["claims"][c] = {"verdict": "INCONCLUSIVE", "reason": "futility", "look": i + 1, "effect": round(e, 4),
                                        "interval": [round(lo, 4), round(hi, 4)]}
         if last:
@@ -454,8 +508,9 @@ def plan(p):
     expected = {"full": sum(effect.values())}
     if len(edits) > 1:
         expected.update(effect)
-    want = {c: "IMPROVEMENT" if x > 1e-9 else "REGRESSION" if x < -(1e-9 if dec["production"] else dec["margin"]) else "NO_MEANINGFUL_CHANGE"
-            for c, x in expected.items()}
+    want = {c: "REGRESSION" if x < -(1e-9 if dec["production"] else dec["margin"]) else "NON_INFERIOR" if dec["non_inferior"]
+            else "IMPROVEMENT" if x > 1e-9 else "NO_MEANINGFUL_CHANGE" for c, x in expected.items()}
+    passes = {c: (w, "IMPROVEMENT") if w == "NON_INFERIOR" else (w,) for c, w in want.items()}
     low, high = BAND if want["full"] == "IMPROVEMENT" else (1 - BAND[1], 1 - BAND[0])
     tried = p.get("calibration", [])
     if not dec["a_is_control"] and any("control" not in r for r in tried):
@@ -476,8 +531,8 @@ def plan(p):
             r = simulate(spec, beta_truth(spec, p, rng), rng)
             for c in expected:
                 got = r["claims"].get(c, {})
-                hit[c] += got.get("verdict") == want[c]
-                missed += [got.get("reason") or got.get("verdict")] * (got.get("verdict") != want[c])
+                hit[c] += got.get("verdict") in passes[c]
+                missed += [got.get("reason") or got.get("verdict")] * (got.get("verdict") not in passes[c])
             used.append(r["sessions"])
         sims = p.get("sims", 200)
         mean = sum(used) / sims
@@ -536,7 +591,7 @@ def main(argv=None):
         return 3
     if "REGRESSION" in verdicts:
         return 1
-    return 0 if verdicts and verdicts <= {"IMPROVEMENT", "NO_MEANINGFUL_CHANGE"} else 2
+    return 0 if verdicts and verdicts <= {"IMPROVEMENT", "NON_INFERIOR", "NO_MEANINGFUL_CHANGE"} else 2
 
 
 if __name__ == "__main__":
