@@ -205,7 +205,20 @@ worlds, banded = cal["worlds"], cal["worlds"] - cal.get("no level in the band", 
 passed = lambda c: "passed" if crit[c]["passed"] else "**FAILED**"
 group = lambda g: [r for r in N["rows"] if r["group"] == g]
 worst_loss = lambda rule, drawn: max((r["counts"][f"{rule} full"].get("REGRESSION", 0) / r["reps"], r["sizes"]) for r in group("regression") if (r["label"] == "drawn") == drawn)
-sessions_at = lambda label: [r["counts"]["sessions"]["total"] / r["reps"] for r in group("production") if r["label"] == label]
+
+
+def losses_table():
+    there = N["production_run"]
+    bases, out = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.95), []
+    for loss in dict.fromkeys(r["loss"] for r in there):
+        got = [r for r in there if r["loss"] == loss]
+        f = max if loss == 0 else min
+        cells = [f(r["blocks"] for r in got if r["a"] == a) for a in bases]
+        out.append(f"| {100 * loss:.0f} points | " + " | ".join(f"{100 * x:.0f}%" if loss else f"{100 * x:.1f}%" for x in cells)
+                   + f" | {100 * f(r['blocks'] for r in got):.1f}% |")
+    return rows(out, ("| True loss | " + " | ".join(f"A at {100 * a:.0f}%" for a in bases) + " | Worst baseline of all |", "|---|" + "---|" * (len(bases) + 1)))
+
+
 block = crit["C7"]["worst_harmless_block"]
 low6 = cal["measured 6 to 8 of 30, scored run at the floor"] / cal["measured 6 to 8 of 30"]
 null_section = f"""## (e) IMPROVEMENT rejects "B does nothing"
@@ -213,7 +226,7 @@ null_section = f"""## (e) IMPROVEMENT rejects "B does nothing"
 Since 2026-12-19 IMPROVEMENT means that the interval of B minus A lies above 0; before, it had to lie above the margin, which tested "more than 10 points better".
 The plan and its pass criteria, `null-plan.json`, were committed before the scored run of `null_proof.py` ({N['seconds'] // 60} minutes on a busy 32-core machine; raw counts in `null_results.json`).
 It is the second one: a review of the first (plan b6e159a, results bc58f95) found faults in the rule, so the code changed and everything was run again.
-After this run the stratum rule moved out of `call`, because the finished e2 experiment replaces that function. A second full run with the same seeds gave the same counts in every row.
+After its scored run the stratum rule moved out of `call`, because the finished e2 experiment replaces that function, and the rule for the production model changed. `production_run` and C9 were added to the plan and frozen in df7b537 before the run reported here. It used the same seeds, and every earlier count came out the same.
 Every simulated verdict comes from the shipped `efficient.py`. The gates are switched off except in the stratum and production rows, because the test has to hold without them.
 Sections (a) to (d) are the record of the design under the rule of their time; rebuild their numbers with the scripts of commit 25d3e78.
 
@@ -225,7 +238,8 @@ Sections (a) to (d) are the record of the design under the rule of their time; r
 - C5 {passed('C5')}: after calibration, choice of the level and sizing, the scored run's false IMPROVEMENT is {ex(crit['C5']['rate'])}.
 - C6 {passed('C6')}: with a new suite after every INCONCLUSIVE one, false IMPROVEMENT over the whole ladder is {ex(crit['C6']['worst'][0])} at worst with two or three declared suites. Without splitting alpha the one row tried gives {ex(crit['C6']['without_the_split'])}.
 - C7 {passed('C7')}: the stratum rule stops at most {ex(block[0])} of the IMPROVEMENTs of a harmless change. The reviewer's case, ten old cases that all break beside 110 that gain, ends as IMPROVEMENT {ex(crit['C7']['review_case'][0])} of the time instead of {ex(crit['C7']['review_case_rule_off'][0])}.
-- C8 {passed('C8')}: with 450 cases and three looks on the production model, a loss of 20 points ends as REGRESSION at least {ex(crit['C8']['fewest_caught'][0])} of the time.
+- C8 {passed('C8')}: with 450 cases and three looks on the production model, a loss of 20 points ends as REGRESSION at least {ex(crit['C8']['fewest_caught'][0])} of the time. This is the rule that C9 replaced.
+- C9 {passed('C9')}: with `production` set, 101 cases and one look, a loss of 20 points blocks at least {ex(crit['C9']['fewest_caught'][0])} of the time and a B that does nothing at most {ex(crit['C9']['most_harmless_blocked'][0])}, by enumeration at 14 baselines from 30% to 95% and three spreads. The shipped scorer is within {100 * crit['C9']['largest_gap_to_the_scorer'][0]:.1f} points of that in all {len(group('production_run'))} simulated rows.
 
 **Why the exact test.** One stratum, 6 to 400 cases, any share of cases that only one arm passes, by enumeration. The t interval alone is too loose, so the full claim's lower end counts as above 0 only when the exact paired test agrees at the same level.
 
@@ -246,7 +260,10 @@ It does not block NO_MEANINGFUL_CHANGE: a small stratum can break while the aver
 **The production model.** The cases each possible blocking rule needs so that a true loss of 20 points blocks 80% of the time, one look, the largest over three spreads of difficulty. Two sessions per case.
 
 {production_table()}
-The method uses the first rule with the default three looks, which need 450 cases. The run then uses {max(sessions_at('+0.2')):.0f} sessions on average when B gains 20 points there, {max(sessions_at('+0.0')):.0f} when it does nothing and {max(sessions_at('-0.2')):.0f} when it loses 20 (worst row of each).
+The method uses the second rule, with 101 cases and one look. The first rule would cost more than most runs that show a gain. How often a run of 101 cases blocks, the lowest of three spreads of difficulty (for a loss of 0, the highest):
+
+{losses_table()}
+Losses under 20 points can pass. If every case were equally hard, a loss of 20 points would block only 78% of the time at the worst baseline (`blocks_there((0.2, 0.6, 0.0))`).
 
 **Calibration.** {worlds} simulated worlds, three models by three levels, 30 cases of A per level tried, B doing nothing.
 - It used {cal['calibration sessions'] / worlds:.0f} sessions of A on average (a change also runs the control, which doubles that) and found a level in the band in {ex(banded / worlds)} of worlds. The true baseline was then in the band in {ex(cal['true baseline in the band'] / banded)} and between 10% and 75% in {ex(cal['true baseline in 0.10 to 0.75'] / banded)}; the medium gain needs {cal['cases at the true baseline over the fewest'] / banded:.2f} times the fewest cases there on average.
