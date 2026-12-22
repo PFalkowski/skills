@@ -158,7 +158,8 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 `gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
 `alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
 `sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill, `suites`: how many suites the
-ladder declares, default 1, which splits `alpha`). `rows.jsonl` has one object per run:
+ladder declares, default 1, which splits `alpha`, and `production`: true for the run on the production model, where
+an interval below 0 is a REGRESSION). `rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look
 only when all its scheduled runs are in. `analyze` prints each claim's verdict, effect and interval, the look

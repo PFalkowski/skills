@@ -87,7 +87,8 @@ but a normal stop, makes the run INVALID (step 1).
 3. Without validated graders, frozen holdout, representative independent sampling
    from the suite's declared population, or the predeclared minimum cluster count:
    **INCONCLUSIVE**. Still report observed improvements/losses on the suite.
-4. Interval entirely below `-m`: **REGRESSION**.
+4. Interval entirely below `-m`: **REGRESSION**. In a run on the production model, below
+   0 is enough (§ Efficient design, Models).
 5. A ceiling or floor effect (§ Ceiling and floor effects) on a suite that is not the
    last allowed suite: **INCONCLUSIVE** with `next_step` "run the next rung". The last
    allowed suite is the one run when the rung cap is reached, or when no remaining
@@ -315,14 +316,18 @@ as the truth, is below `futility` (default 0.05). A claim keeps the verdict of t
 7 blocking at an early look do not stop the run. Any other stop, or an unplanned look, voids the error rates.
 
 **Models.** Subjects run on the model that calibration chose, and the verdict covers that model on that level's
-population. When production uses another model, run that model too, as its own experiment in a copy of the
-experiment file. Only a REGRESSION there blocks. Any other verdict does not, so always report its effect and
-interval, and say that the gain is not shown on the production model unless it is an IMPROVEMENT. It needs no
-control and is not a suite of the ladder: set `a_is_control` to true and `suites` to 1. Freeze at least 450 cases
-for it with the default looks: a real loss of 20 points then blocks at least 80% of the time, and 40 cases would
-let it pass 83% of the time. That is more cases than most claims of a gain need, so add fresh cases of the level;
-when the suite has more, set `subsample` (`fraction`, `seed`). [proof/REPORT.md](proof/REPORT.md) § (e) has the
-sizes that other blocking rules need.
+population. When production uses another model, run that model too, as its own `efficient.py` experiment: a copy of
+the experiment file with `production` set to true in `decision`. The run then has one look and no control, and it
+is not a suite of the ladder, so alpha is not split. An interval of B minus A entirely below 0 is a REGRESSION
+there and blocks the PR. No other valid verdict blocks; an INVALID run, or one with unmet attestations, has to be
+run again. `analyze` prints the effect and interval, and says that the gain is not shown on the production model
+unless the verdict is IMPROVEMENT. Report both. A stratum that B makes worse is printed but does not block there.
+
+Give that run 101 cases, 202 sessions. A real loss of 20 points then blocks at least 80% of the time, at the worst
+baseline tried (A at 60%), and a B that does nothing is blocked less than 2% of the time. Smaller losses can pass:
+at its worst baseline a loss of 15 points passes 45% of the time, one of 10 points 73% and one of 5 points 91%.
+When the suite has fewer cases, add fresh ones of the level; when it has more, set `subsample` (`fraction`,
+`seed`). [proof/REPORT.md](proof/REPORT.md) § (e) compares the rule with others.
 
 **Size it.** Before any paid scored run, `efficient.py plan` simulates the design from pilot rates (A and control
 rate per stratum, case heterogeneity as an intraclass correlation, expected effect per edit and stratum) and

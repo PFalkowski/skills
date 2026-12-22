@@ -11,6 +11,6 @@ A new skill, or a change to what a skill, agent or workflow prompt tells an agen
 2. Find the difficulty without B: run A and the no-skill control on the cheapest model first (Haiku, Sonnet, then production's) and take the first whole level where A passes 20 to 60%, or 40 to 80% for a same-behaviour claim ([METHOD.md](benchmark-skill/METHOD.md)).
 3. Size the run with `efficient.py plan`, then freeze fresh cases, keys and trial count. Grade by script or by a judge calibrated as [JUDGING.md](benchmark-skill/JUDGING.md) describes.
 4. Run A again beside B. A claimed gain needs IMPROVEMENT: the interval of B minus A lies above 0. The same behaviour at lower cost needs NO_MEANINGFUL_CHANGE or IMPROVEMENT, plus a saving declared before the run and then measured. Every other verdict blocks the PR. Another try is a declared suite on fresh cases; after the last, revise the change or drop it.
-5. When production uses another model, run it too, at the size METHOD.md sets. There only a REGRESSION blocks.
+5. If production uses another model, run it too, sized by METHOD.md. There only an interval below 0 blocks.
 
 Put the verdict, the effect and interval per model and stratum, the counts, the run command and what was not measured in the PR. An edit that only fixes a typo or a link is exempt; a rewrite or a shortening is not.
