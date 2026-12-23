@@ -125,7 +125,8 @@ A shortening, a cheaper model or any change meant to keep behaviour and cost les
 than A by more than the margin. Before the run, set `non_inferior` to true in `decision` and declare the saving:
 what is measured (tokens, sessions, latency or money) and how large it must be. The claim passes as NON_INFERIOR
 when the lower end of the interval of B minus A lies above `-m`, a one-sided test at alpha/2, or as IMPROVEMENT;
-then the saving must be measured. A B worse by exactly the margin passes at most 2.5% of the time. What is given
+then the saving must be measured. A B worse by exactly the margin passes at most 2.5% of the time with one stratum; with several strata that rate is
+simulated, 2.42% at most against a declared 3%, and not an exact bound. What is given
 up: a B worse by less than the margin passes unless a stratum shows the loss, and so does a B that is better,
 which NO_MEANINGFUL_CHANGE failed when the upper end passed `+m`. NO_MEANINGFUL_CHANGE stays for other claims: it
 ends a run that shows B within the margin and passes none.
@@ -139,7 +140,8 @@ below 0 blocks NON_INFERIOR as it blocks IMPROVEMENT (§ Efficient design, Strat
 the suite shows blocks. `score.py` has no strata, so no stratum rule, and its interval, built from exact
 binomial bounds, already holds the level. Calibrate to the band for a same-behaviour claim (§ Ceiling and floor
 effects) and size with `plan` given `non_inferior`, which counts NON_INFERIOR and IMPROVEMENT as the expected
-verdict. [proof/REPORT.md](proof/REPORT.md) § (f) has the error rates and the cases needed.
+verdict. [proof/REPORT.md](proof/REPORT.md) § (f) has the error rates and the cases needed. The proof covers
+margin 0.10 only.
 
 ## Ceiling and floor effects
 
@@ -311,6 +313,8 @@ the number of strata. A stratum whose interval lies entirely below 0 blocks IMPR
 "B is worse in stratum"; by chance that stops a harmless change less than 5% of the time. At an early look either verdict also
 waits while a stratum's observed effect is below `-m`. Ten cases show that a stratum broke completely, and it
 takes about twenty to show that half of it did; with fewer, put behaviour that must survive into gate cases.
+A harmed stratum inside the overall margin can still pass: in the reviewer's measurement, 40 of 200 cases losing 30
+points passed 9% of the time, and 20 of 420 cases half broken passed 14%.
 It does not block NO_MEANINGFUL_CHANGE, which passes no claim.
 
 **Edits.** When B bundles separable edits, each edit is a factor, on or off. Arms are every combination or a

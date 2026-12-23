@@ -179,6 +179,16 @@ class RunTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn('"verdict": "INCONCLUSIVE"', captured.getvalue())
 
+    @patch.object(run, "Ollama", FakeOllama)
+    def test_cli_exits_zero_for_a_non_inferior_verdict(self):
+        output = self.root / "ni.jsonl"
+        captured = io.StringIO()
+        import score
+        with patch.object(score, "analyze", return_value={"verdict": "NON_INFERIOR"}):
+            with contextlib.redirect_stdout(captured):
+                code = run.main(["--config", str(self.config_path), "--output", str(output)])
+        self.assertEqual(code, 0)
+
     def test_non_string_host_is_a_config_error_not_a_verdict(self):
         self.config["host"] = 5
         self.config_path.write_text(json.dumps(self.config), encoding="utf-8")

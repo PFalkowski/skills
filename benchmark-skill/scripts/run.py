@@ -397,8 +397,8 @@ def main(argv: list[str] | None = None) -> int:
             records = [json.loads(line) for line in result_file if line.strip()]
         report = importlib.import_module("score").analyze(records)
         print(json.dumps(report, indent=2))
-        return {"IMPROVEMENT": 0, "NO_MEANINGFUL_CHANGE": 0, "REGRESSION": 1,
-                "INCONCLUSIVE": 2, "INVALID": 3}.get(report.get("verdict"), 3)
+        return {"IMPROVEMENT": 0, "NON_INFERIOR": 0, "NO_MEANINGFUL_CHANGE": 0,
+                "REGRESSION": 1, "INCONCLUSIVE": 2, "INVALID": 3}.get(report.get("verdict"), 3)
     except RunError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 3
