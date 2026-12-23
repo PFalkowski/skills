@@ -27,6 +27,7 @@ harness, driver = bench.harness, bench.driver
 adapter = load(ADAPTER, "adapter")
 PLAN = json.loads((ADAPTER / "plan.json").read_text())
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-5")
+CALIBRATION_LIMIT = PLAN["stage2"]["budget"]["spent_before_usd"] + PLAN["calibration"]["budget_usd"]
 
 
 def namespace(**over):
@@ -81,7 +82,7 @@ class Spending(unittest.TestCase):
         self.state = Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
 
-    def spend(self, args, booked=0.0):
+    def spend(self, args, booked=0.0, plan=PLAN):
         folder = self.state / "memory-palace"
         ledger = driver.Ledger(folder / "stage2-ledger.jsonl")
         if booked:
@@ -93,7 +94,7 @@ class Spending(unittest.TestCase):
         made.return_value.halted = None
         with mock.patch.object(driver, "Run", made), mock.patch.object(bench, "freeze_commit", return_value="c0ffee"), \
                 mock.patch("sys.stdout", new_callable=io.StringIO):
-            code = bench.spend(args, adapter, PLAN, [], ["none"], "tok", "9.9.9", frozen)
+            code = bench.spend(args, adapter, plan, [], ["none"], "tok", "9.9.9", frozen)
         return code, made
 
     def test_the_limit_is_what_is_booked_plus_the_allowance(self):
@@ -102,13 +103,24 @@ class Spending(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertAlmostEqual(budget.limit, PLAN["stage2"]["budget"]["spent_before_usd"] + 1.0 + 2.5)
 
-    def test_the_allowance_never_raises_the_stage_limit(self):
+    def test_the_allowance_never_raises_the_limit(self):
         _, made = self.spend(namespace(max_spend_usd=1e6))
-        budget = made.call_args.kwargs["budget"]
-        self.assertAlmostEqual(budget.limit, PLAN["stage2"]["budget"]["spent_before_usd"] + PLAN["stage2"]["budget"]["stage2_usd"])
+        self.assertAlmostEqual(made.call_args.kwargs["budget"].limit, CALIBRATION_LIMIT)
 
-    def test_without_the_option_the_stage_limit_stands(self):
+    def test_while_the_calibration_is_open_the_limit_is_the_calibrations_not_stage_2s(self):
         _, made = self.spend(namespace())
+        self.assertAlmostEqual(made.call_args.kwargs["budget"].limit, CALIBRATION_LIMIT)
+        self.assertLess(CALIBRATION_LIMIT, 25)
+
+    def test_the_calibration_limit_counts_the_spend_already_booked(self):
+        _, made = self.spend(namespace(max_spend_usd=1e6), booked=7.0)
+        self.assertAlmostEqual(made.call_args.kwargs["budget"].limit, CALIBRATION_LIMIT)
+        self.assertAlmostEqual(made.call_args.kwargs["budget"].spent, PLAN["stage2"]["budget"]["spent_before_usd"] + 7.0)
+
+    def test_once_the_calibration_is_closed_the_stage_limit_stands(self):
+        closed = json.loads(json.dumps(PLAN))
+        closed["calibration"]["open"] = False
+        _, made = self.spend(namespace(), plan=closed)
         self.assertAlmostEqual(made.call_args.kwargs["budget"].limit, PLAN["stage2"]["budget"]["spent_before_usd"] + PLAN["stage2"]["budget"]["stage2_usd"])
 
     def test_the_allowance_is_recorded_in_run_json(self):
@@ -200,6 +212,37 @@ class RefusedOptions(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("claude-haiku-4", shown)
 
+    def test_an_open_calibration_run_needs_the_allowance(self):
+        code, shown = self.refuse(split="dev", level="L3", workers=1, cases="L3-dev-001")
+        self.assertEqual(code, 1)
+        self.assertIn("--max-spend-usd", shown)
+
+    def test_a_closed_calibration_does_not_need_the_allowance(self):
+        closed = json.loads(json.dumps(PLAN))
+        closed["calibration"]["open"] = False
+        self.assertEqual(bench.calibration_problems(adapter, closed, [], ["none"], 8, None, 1.5), [])
+
+    def test_runs_whose_holds_in_flight_pass_the_calibration_cap_are_refused(self):
+        for model, workers, arms in (("claude-haiku-5-5", 8, ["none", "notes", "automem"]), ("claude-opus-5-5", 8, ["none", "notes", "automem"]),
+                                     ("claude-opus-5-5", 3, ["none", "notes", "automem"]), ("claude-opus-5-5", 2, ["none", "notes"])):
+            with self.subTest(model=model, workers=workers, arms=arms):
+                code, shown = self.refuse(split="dev", level="L3", model=model, workers=workers, arms=",".join(arms), max_spend_usd=3.0,
+                                          cases="L3-dev-001,L3-dev-002,L3-dev-003,L3-dev-004")
+                self.assertEqual(code, 1)
+                self.assertIn("in flight", shown)
+
+    def test_the_in_flight_holds_are_the_workloads_at_once_times_their_sessions_times_the_hold(self):
+        cases = [{"id": f"c{i}", "sessions": [0] * 5} for i in range(4)]
+        arms = ["none", "notes", "automem"]
+        self.assertEqual(bench.in_flight_usd(adapter, cases, arms, 8, 0.15), 2 * 3 * 5 * 0.15)
+        self.assertEqual(bench.in_flight_usd(adapter, cases, arms, 3, 0.15), 1 * 3 * 5 * 0.15)
+        self.assertEqual(bench.in_flight_usd(adapter, cases[:1], ["none"], 8, 0.4), 5 * 0.4)
+
+    def test_a_run_inside_the_cap_is_not_refused_for_it(self):
+        cases = [{"id": f"c{i}", "sessions": [0] * 5} for i in range(4)]
+        self.assertEqual(bench.calibration_problems(adapter, PLAN, cases, ["none", "notes", "automem"], 3, 3.0, 0.15), [])
+        self.assertTrue(bench.calibration_problems(adapter, PLAN, cases, ["none", "notes", "automem"], 8, 3.0, 0.15))
+
     def test_a_non_positive_allowance_is_refused(self):
         for value in (0, -1.0):
             with self.subTest(value=value):
@@ -270,7 +313,8 @@ class Gates(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def attempt(self, module, plan, split, arm, name="memory-palace"):
-        args = namespace(token_file=self.token, state=Path(self.tmp.name), split=split, arms=arm, canary="phrases", per_scale=None, adapter=name)
+        args = namespace(token_file=self.token, state=Path(self.tmp.name), split=split, arms=arm, canary="phrases", per_scale=None, adapter=name,
+                         max_spend_usd=1.0, workers=1)
         with mock.patch.object(bench, "spend", return_value=0) as spent, mock.patch("sys.stdout", new_callable=io.StringIO):
             bench.run(args, module, plan)
         return spent.called

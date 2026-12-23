@@ -263,10 +263,23 @@ def _inside(path, allowed):
     return any(path == base or path.startswith(base + "/") for base in allowed)
 
 
+def _hidden_folders():
+    return [os.path.realpath(p) for p in (HOME, "/tmp", "/run", "/mnt", "/media")]
+
+
+def exposure_problems(repo, state):
+    """The checkout and the state folder must lie inside a folder the jail hides: the contamination rule reads the paths a
+    command spells out, so it cannot catch `..`, a glob or a recursive search that reaches another cell's store."""
+    hidden = _hidden_folders()
+    return [f"the {label} {real} lies outside the folders the jail hides: a session could reach every cell's store"
+            for label, folder in (("checkout", repo), ("state folder", state)) for real in [os.path.realpath(folder)]
+            if not _inside(real, hidden)]
+
+
 def exposed_folders(state=None):
     """What the jail leaves readable outside a cell's own folders: the bound tool folders under the home, and the checkout and
     the state folder when they lie outside every folder the jail hides. Read from the same facts `jail_args` uses."""
-    hidden = [os.path.realpath(p) for p in (HOME, "/tmp", "/run", "/mnt", "/media")]
+    hidden = _hidden_folders()
     found = [os.path.normpath(str(p)) for p in _bound_tools()]
     for folder in (REPO, state or STATE):
         real = os.path.realpath(folder)
@@ -375,6 +388,8 @@ def jail_problems(report, facts):
 def verify_jail(base, repo, token=None):
     """Build a jail exactly like a session's and check from inside that it holds. Fails closed: any error is a problem.
     With a token there must be no credentials file in the jail at all."""
+    if exposed := exposure_problems(repo, base.parent):
+        return exposed
     sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token, credentials=not token)
     try:
         credentials = sb.config / ".credentials.json"

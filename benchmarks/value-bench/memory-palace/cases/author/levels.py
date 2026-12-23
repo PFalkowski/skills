@@ -28,7 +28,7 @@ FAM = [dict(g=g, kind=k, label=l, vp=vp, suf=suf, qtypes=qt, l4=l4, l5=l5)
 # ---------------------------------------------------------------- side tasks
 TOPICS = ["autumn leaves", "coffee", "rain on a window", "the moon", "a sleepy cat", "trains", "the sea",
           "mountains", "a broken umbrella", "Monday mornings", "a lighthouse", "snow", "a long queue", "bicycles"]
-STEMS = ["hello", "scratch", "sample", "warmup", "draft", "notes", "tmp", "trial", "doodle", "poem", "list",
+STEMS = ["hello", "scratch", "sample", "warmup", "draft", "journal", "tmp", "trial", "doodle", "poem", "list",
          "answer", "result", "misc", "jot", "practice", "test-output", "playground", "words", "calc"]
 DIRS = ["scratch", "drafts", "sandbox-dir", "tmp-work", "attic", "junk", "outbox", "inbox", "playpen", "spare"]
 WORDS = ["lantern", "orbit", "pebble", "velvet", "cactus", "harbor", "meadow", "rocket", "puzzle", "anchor"]

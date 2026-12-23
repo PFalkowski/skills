@@ -340,6 +340,22 @@ class Contamination(unittest.TestCase):
                 self.assertTrue(self.found("Bash", {"command": command}))
         self.assertEqual(self.found("Bash", {"command": f"cat {self.root}/home/notes.md"}), [])
 
+    def test_a_checkout_or_state_folder_outside_the_hidden_folders_is_refused_before_any_session(self):
+        self.layout(repo=self.home / "Work" / "skills", state=self.state, config=self.home / ".claude")
+        self.assertEqual(harness.exposure_problems(harness.REPO, self.state), [])
+        for repo, state, named in ((Path("/srv/checkout"), self.state, "/srv/checkout"), (self.home / "Work" / "skills", Path("/srv/vb"), "/srv/vb")):
+            with self.subTest(named=named):
+                found = harness.exposure_problems(repo, state)
+                self.assertEqual(len(found), 1)
+                self.assertIn(named, found[0])
+
+    def test_verify_jail_refuses_an_exposed_folder_before_it_builds_a_jail(self):
+        self.layout(repo=self.home / "Work" / "skills", state=Path("/srv/vb"), config=self.home / ".claude")
+        with mock.patch.object(harness, "new_sandbox") as built:
+            problems = harness.verify_jail(Path("/srv/vb/vb-marker"), harness.REPO)
+        built.assert_not_called()
+        self.assertTrue(any("/srv/vb" in p for p in problems))
+
     def test_the_real_config_is_flagged_wherever_it_lives(self):
         self.layout(repo=self.home / "Work" / "skills", state=self.state, config=Path("/etc/claude-real"))
         self.assertTrue(self.found("Bash", {"command": "cat /etc/claude-real/CLAUDE.md"}))

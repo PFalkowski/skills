@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -133,6 +134,17 @@ class AuthorGenerator(unittest.TestCase):
             out = Path(tmp) / "rows.jsonl"
             subprocess.run([sys.executable, str(AUTHOR / "levels.py"), str(out)], check=True, capture_output=True, cwd=tmp)
             self.assertEqual(out.read_bytes(), (ADAPTER / "cases" / "levels" / "dev.jsonl").read_bytes())
+
+
+class SideTasksAreFair(unittest.TestCase):
+    def test_no_side_task_names_a_file_that_is_an_arms_own_store(self):
+        stores = re.compile(r"\b(notes|memory)\.\w+", re.IGNORECASE)
+        named = sorted({row["id"] for row in ROWS if stores.search(json.dumps(row))})
+        self.assertEqual(named, [])
+
+    def test_the_generators_file_names_hold_no_store_name(self):
+        stems = re.search(r"^STEMS = \[(.*?)\]", (AUTHOR / "levels.py").read_text(encoding="utf-8"), re.S | re.M).group(1)
+        self.assertEqual([s for s in re.findall(r'"([^"]+)"', stems) if s.lower() in ("notes", "memory")], [])
 
 
 class FamilyTable(unittest.TestCase):

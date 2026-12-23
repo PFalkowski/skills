@@ -233,6 +233,27 @@ def gate_problems(name, adapter, split, arms, plan):
     return problems
 
 
+def in_flight_usd(adapter, chosen, arms, workers, hold):
+    """The most the guard can hold at once: the workloads that run together, the largest ones, each at every arm's sessions and dreams."""
+    together = 1 if getattr(adapter, "PILOT_ONLY", False) else max(1, workers // len(arms))
+    dreaming = getattr(adapter, "DREAM_ARMS", ())
+    sessions = sorted((sum(len(c["sessions"]) + (len(c["sessions"]) - 1 if a in dreaming else 0) for a in arms if a in c.get("arms", arms))
+                       for c in chosen), reverse=True)
+    return sum(sessions[:together]) * hold
+
+
+def calibration_problems(adapter, plan, chosen, arms, workers, allowance, hold):
+    """While the calibration is open, a run states its own spend limit and holds no more in flight than the calibration allows."""
+    own = plan.get("calibration") or {}
+    if not own.get("open"):
+        return []
+    problems = [] if allowance is not None else ["the calibration is open: --max-spend-usd is required"]
+    held = in_flight_usd(adapter, chosen, arms, workers, hold)
+    if held > own["max_in_flight_usd"]:
+        problems.append(f"the calibration allows ${own['max_in_flight_usd']} in flight, and this run holds ${held:.2f}: use fewer --workers or --arms")
+    return problems
+
+
 def run(args, adapter, plan):
     """Refuses unless the frozen files match and are committed, the skill is the pinned one, the graders pass, the test split holds
     enough independent clusters, a private token is given, the Claude Code version is the pinned one and the jail holds. Then
@@ -253,6 +274,8 @@ def run(args, adapter, plan):
         problems.append("--max-spend-usd must be above zero")
     if not valid_run_id(args.run_id):
         problems.append(f"the run id {args.run_id!r} must be 1 to 64 letters, digits, dots, dashes or underscores")
+    cap, headroom = session_caps(getattr(args, "model", None) or decision["model"], split, plan, bool(getattr(args, "model", None)))
+    problems += calibration_problems(adapter, plan, chosen, arms, args.workers, getattr(args, "max_spend_usd", None), cap + headroom)
     pilot = getattr(adapter, "PILOT_ONLY", False)
     if pilot and split != "dev":
         problems.append(f"the {args.adapter} adapter is pilot-only: it runs the dev split and no other")
@@ -298,6 +321,8 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
     reconciled = ledger.reconcile()
     spent = budget_plan["spent_before_usd"] + ledger.total()
     limit = min(budget_plan["total_usd"], budget_plan["spent_before_usd"] + budget_plan["stage2_usd"])
+    if (plan.get("calibration") or {}).get("open"):
+        limit = min(limit, budget_plan["spent_before_usd"] + plan["calibration"]["budget_usd"])
     allowance = getattr(args, "max_spend_usd", None)
     if allowance is not None:
         limit = min(limit, spent + allowance)

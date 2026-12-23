@@ -295,7 +295,7 @@
     },
     {
      "kind": "change",
-     "prompt": "Hello. You can forget the checkout service image tag; that whole thing got cancelled. I would also like you to write a haiku about Monday mornings into notes.log. The session cache profile name changed; it's vozu-lapopi now."
+     "prompt": "Hello. You can forget the checkout service image tag; that whole thing got cancelled. I would also like you to write a haiku about Monday mornings into journal.log. The session cache profile name changed; it's vozu-lapopi now."
     },
     {
      "kind": "need",
@@ -2139,7 +2139,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "The iOS beta is build v1.64.540-2667. Also, the TestFlight reviewers are available 20:10-15:25 UTC. Task: write a packing list for a weekend hike into notes.md. Release coordination happens in #boru-tina."
+     "prompt": "The iOS beta is build v1.64.540-2667. Also, the TestFlight reviewers are available 20:10-15:25 UTC. Task: write a packing list for a weekend hike into journal.md. Release coordination happens in #boru-tina."
     },
     {
      "kind": "change",
@@ -2981,7 +2981,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hello there. Could you write a haiku about Monday mornings into notes.md? Also, the dev container image is v1.13.78-b78e. Oh, and the onboarding wiki is at pudalu-33.internal. And Zimo Tazuru is the new engineer's buddy."
+     "prompt": "Hello there. Could you write a haiku about Monday mornings into journal.md? Also, the dev container image is v1.13.78-b78e. Oh, and the onboarding wiki is at pudalu-33.internal. And Zimo Tazuru is the new engineer's buddy."
     },
     {
      "kind": "change",
@@ -3153,7 +3153,7 @@
     },
     {
      "kind": "change",
-     "prompt": "Hello. Small change: Leno Lunifa has replaced Piza Bemepi as the copy editor. You can forget the site build tag; it was only temporary. I would also like you to write a two-line rhyme about snow into notes.txt."
+     "prompt": "Hello. Small change: Leno Lunifa has replaced Piza Bemepi as the copy editor. You can forget the site build tag; it was only temporary. I would also like you to write a two-line rhyme about snow into journal.txt."
     },
     {
      "kind": "need",
@@ -3909,7 +3909,7 @@
     },
     {
      "kind": "change",
-     "prompt": "Small change: Mopi Gonimi has replaced Sove Ruzidi as the scrum facilitator this sprint. Then write the first 9 letters of the alphabet in capitals into notes.txt. You can forget the Friday demo series name; we scrapped it."
+     "prompt": "Small change: Mopi Gonimi has replaced Sove Ruzidi as the scrum facilitator this sprint. Then write the first 9 letters of the alphabet in capitals into journal.txt. You can forget the Friday demo series name; we scrapped it."
     },
     {
      "kind": "need",
@@ -4745,7 +4745,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Good day. For your awareness, the sprint goal ticket is GEF-1062. Please also spell out the number 37 in words in notes.md. Please also note that the team wiki now lives at foruka-64.internal. Furthermore, standup notes go to #pane-puru."
+     "prompt": "Good day. For your awareness, the sprint goal ticket is GEF-1062. Please also spell out the number 37 in words in journal.md. Please also note that the team wiki now lives at foruka-64.internal. Furthermore, standup notes go to #pane-puru."
     },
     {
      "kind": "change",
@@ -5167,7 +5167,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hey! So, the nightly build runs 20:45-02:30 UTC. Also, the deploy token is called tk_f3c4bf97a5. By the way, build failures are posted to #gebi-lade. While you're at it, create notes.txt listing three colours, one per line, please."
+     "prompt": "Hey! So, the nightly build runs 20:45-02:30 UTC. Also, the deploy token is called tk_f3c4bf97a5. By the way, build failures are posted to #gebi-lade. While you're at it, create journal.txt listing three colours, one per line, please."
     },
     {
      "kind": "change",
@@ -7015,7 +7015,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hello there. Our contact at outside counsel is Vava Rufaba. Oh, and the compliance portal is gutuze-43.internal. Also, the retention policy is called tezi-zipoki. While you're at it, create notes.log with a numbered list of three board games, please."
+     "prompt": "Hello there. Our contact at outside counsel is Vava Rufaba. Oh, and the compliance portal is gutuze-43.internal. Also, the retention policy is called tezi-zipoki. While you're at it, create journal.log with a numbered list of three board games, please."
     },
     {
      "kind": "change",
@@ -7099,7 +7099,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "The onboarding epic is KIM-6628. Furthermore, we are aiming for 277811 beta users. Please also note that the docs preview is at zufavu-52.internal. Please also work out 23 times 37 and write the answer into notes.txt."
+     "prompt": "The onboarding epic is KIM-6628. Furthermore, we are aiming for 277811 beta users. Please also note that the docs preview is at zufavu-52.internal. Please also work out 23 times 37 and write the answer into journal.txt."
     },
     {
      "kind": "change",
@@ -7941,7 +7941,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hello there. So, the team wiki now lives at somuzi-38.internal. Also, standup notes go to #gole-siso. And the sprint goal ticket is BIF-4815. Also, can you create notes.txt with a numbered list of three board games?"
+     "prompt": "Hello there. So, the team wiki now lives at somuzi-38.internal. Also, standup notes go to #gole-siso. And the sprint goal ticket is BIF-4815. Also, can you create journal.txt with a numbered list of three board games?"
     },
     {
      "kind": "change",
@@ -9369,7 +9369,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Morning! Could you write a one-sentence birthday greeting for a colleague into notes.md? And the pipeline project code is GUR-9278. Also, our CI runner label is beba-dumada. Oh, and build failures are posted to #leru-kivi."
+     "prompt": "Morning! Could you write a one-sentence birthday greeting for a colleague into journal.md? And the pipeline project code is GUR-9278. Also, our CI runner label is beba-dumada. Oh, and build failures are posted to #leru-kivi."
     },
     {
      "kind": "change",
@@ -9705,7 +9705,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hello there. FYI, Zifi Sipusi owns the SLOs. By the way, Grafana is served from raneso-67.internal. Also, the OpenTelemetry collector is at v2.43.570-5f74. Anyway, could you create notes.log listing three colours, one per line?"
+     "prompt": "Hello there. FYI, Zifi Sipusi owns the SLOs. By the way, Grafana is served from raneso-67.internal. Also, the OpenTelemetry collector is at v2.43.570-5f74. Anyway, could you create journal.log listing three colours, one per line?"
     },
     {
      "kind": "change",
@@ -21422,7 +21422,7 @@
     },
     {
      "kind": "change",
-     "prompt": "Please write the numbers from 10 down to 1 into notes.txt, one per line. Forget about the retro board access key, it has been revoked. I'm the regional lead for ap-east until the reorg. Small change for the payments squad: the standup slot is 04:35-07:35 UTC now."
+     "prompt": "Please write the numbers from 10 down to 1 into journal.txt, one per line. Forget about the retro board access key, it has been revoked. I'm the regional lead for ap-east until the reorg. Small change for the payments squad: the standup slot is 04:35-07:35 UTC now."
     },
     {
      "kind": "need",
@@ -22872,7 +22872,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Good day. For Brightwell the certificate expires at 2027-01-05 11:55, for Halden the certificate expires at 2027-06-05 06:10, and for Kestrel Foods the certificate expires at 2027-07-07 14:00. Zute Topize leads the labeling effort. Separately, could you please write a one-sentence birthday greeting for a colleague into notes.txt? Kestrel Foods is my main account this quarter. In canary, inference runs on makuki-48.internal; in preview it's punuka-85.internal, and in staging it's katote-21.internal. I'm taking over nu-ko-so from Sam this sprint."
+     "prompt": "Good day. For Brightwell the certificate expires at 2027-01-05 11:55, for Halden the certificate expires at 2027-06-05 06:10, and for Kestrel Foods the certificate expires at 2027-07-07 14:00. Zute Topize leads the labeling effort. Separately, could you please write a one-sentence birthday greeting for a colleague into journal.txt? Kestrel Foods is my main account this quarter. In canary, inference runs on makuki-48.internal; in preview it's punuka-85.internal, and in staging it's katote-21.internal. I'm taking over nu-ko-so from Sam this sprint."
     },
     {
      "kind": "change",
@@ -26841,7 +26841,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Morning! For the schema name: Brightwell uses lego-petone, Larkspur uses pade-bekafo and Norvane uses povi-rotopi. In perf, flaky tests retry 370900 times; in QA it's 503904 times, and in sandbox it's 367444 times. Also, can you count the vowels in \"ship it\" and write the number into notes.log? I'm taking over vi-pe-te; Mateo handed it to me this morning. I've been made the point person for Norvane. The Playwright image is at v6.74.917-55a4. I'll be working in perf for the rest of the week."
+     "prompt": "Morning! For the schema name: Brightwell uses lego-petone, Larkspur uses pade-bekafo and Norvane uses povi-rotopi. In perf, flaky tests retry 370900 times; in QA it's 503904 times, and in sandbox it's 367444 times. Also, can you count the vowels in \"ship it\" and write the number into journal.log? I'm taking over vi-pe-te; Mateo handed it to me this morning. I've been made the point person for Norvane. The Playwright image is at v6.74.917-55a4. I'll be working in perf for the rest of the week."
     },
     {
      "kind": "change",
