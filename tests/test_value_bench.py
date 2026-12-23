@@ -356,6 +356,14 @@ class Contamination(unittest.TestCase):
         built.assert_not_called()
         self.assertTrue(any("/srv/vb" in p for p in problems))
 
+    def test_bench_verify_jail_prints_the_refusal_for_an_exposed_state_folder(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(bench.harness, "exposure_problems", return_value=["the state folder is exposed"]), \
+                mock.patch("builtins.print") as printed:
+            code = bench.verify_jail(Path(tmp))
+            self.assertEqual(os.listdir(tmp), [])
+        self.assertEqual(code, 1)
+        self.assertIn(mock.call("FAIL the state folder is exposed"), printed.call_args_list)
+
     def test_the_real_config_is_flagged_wherever_it_lives(self):
         self.layout(repo=self.home / "Work" / "skills", state=self.state, config=Path("/etc/claude-real"))
         self.assertTrue(self.found("Bash", {"command": "cat /etc/claude-real/CLAUDE.md"}))

@@ -121,7 +121,8 @@ def verify_jail(state, token=None):
     watched = [harness.REAL_CONFIG, harness.HOME / ".claude.json"]
     before = harness.config_listing(watched)
     problems = harness.verify_jail(state / marker, REPO, token)
-    shutil.rmtree(state / marker)
+    if (state / marker).exists():
+        shutil.rmtree(state / marker)
     problems += harness.listing_problems(before, harness.config_listing(watched), harness.REAL_CONFIG, marker)
     for problem in problems:
         print(f"FAIL {problem}")
