@@ -8,6 +8,9 @@ import math
 import os
 import sys
 
+MAX_SHARE = 0.5
+SHARE_RANGE = f"preserved_share must be at least 0 and at most {MAX_SHARE}: the proof shows the level holds for no larger share"
+
 
 def _number(value, name, *, minimum=None, maximum=None, inclusive_min=True):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -138,8 +141,8 @@ def validate_config(config):
         raise ValueError("grader_validated must be boolean")
     if not isinstance(decision.get("non_inferior", False), bool):
         raise ValueError("non_inferior must be boolean")
-    if _number(decision.get("preserved_share", 0.5), "preserved_share", minimum=0, maximum=1) >= 1:
-        raise ValueError("preserved_share must be below 1")
+    if _number(decision.get("preserved_share", 0.5), "preserved_share", minimum=0) > MAX_SHARE:
+        raise ValueError(SHARE_RANGE)
     if not isinstance(config.get("model"), str) or not config["model"]:
         raise ValueError("config model must be a nonempty string")
     options = config.get("options")
@@ -550,7 +553,7 @@ def analyze(records, context=None):
         verdict = "REGRESSION"
     elif not eligible:
         verdict = "INCONCLUSIVE"
-    elif interval[1] < (0 if non_inferior else -margin):
+    elif interval[1] < 0:
         verdict = "REGRESSION"
     elif floor_effect or (ceiling_effect and not last_suite):
         verdict = "INCONCLUSIVE"

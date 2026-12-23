@@ -21,6 +21,8 @@ DEFAULTS = {"margin": 0.10, "alpha": 0.05, "min_clusters": 1, "quality_floor": 0
             "non_inferior": False, "preserved_share": 0.5}
 BAND = (0.20, 0.60)
 SMALL = "small gain: the interval lies within the margin"
+MAX_SHARE = 0.5
+SHARE_RANGE = f"preserved_share must be at least 0 and at most {MAX_SHARE}: the proof shows the level holds for no larger share"
 
 
 def tq(p, df):
@@ -265,11 +267,10 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin, non_infer
     s = max(1e-9, se_f * math.sqrt(1 - 1 / grow))
     z = NORMAL.inv_cdf(1 - level_final)
     cdf = lambda x: NORMAL.cdf((x - est) / s)
-    lo, hi = -margin + z * se_f, min(z * se_f, margin - z * se_f)
+    lo, hi = max(-margin + z * se_f, -z * se_f), min(z * se_f, margin - z * se_f)
     if non_inferior:
         return 1 - cdf(lo) + cdf(-z * se_f)
-    power = 1 - cdf(z * se_f) + cdf(-margin - z * se_f)
-    return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
+    return 1 - cdf(z * se_f) + cdf(-z * se_f) + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
 def worse_strata(rows, m, last):
@@ -278,12 +279,8 @@ def worse_strata(rows, m, last):
 
 
 def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, m2=None):
-    if dec["production"] and hi < 0:
-        return "REGRESSION", "interval below 0 on the production model"
-    if dec["non_inferior"] and hi < 0:
-        return "REGRESSION", "interval below 0"
-    if hi < -m:
-        return "REGRESSION", "interval below -margin"
+    if hi < 0:
+        return "REGRESSION", "interval below 0 on the production model" if dec["production"] else "interval below 0"
     ceiling = a_rate >= dec["ceiling_rate"]
     if a_rate <= m or (ceiling and not dec["last_allowed_suite"]):
         return "INCONCLUSIVE", "floor effect" if a_rate <= m else "ceiling: run the next rung"
@@ -332,7 +329,7 @@ def evaluate(spec, sched, obs, gate_obs):
     problems = [reason for bad, reason in (
         (dec["ceiling_rate"] <= 2 * m, "ceiling rate must exceed twice the margin"),
         (dec["suites"] < needed, f"this ladder has at least {needed} suites: declare them all in decision.suites, which splits alpha over them"),
-        (not 0 <= dec["preserved_share"] < 1, "preserved_share must be at least 0 and below 1")) if bad]
+        (not 0 <= dec["preserved_share"] <= MAX_SHARE, SHARE_RANGE)) if bad]
     if problems:
         report.update(claims={c: {"verdict": "INVALID", "reason": problems[0], "look": 0} for c in contrasts}, stop="invalid")
         return report
@@ -375,7 +372,7 @@ def evaluate(spec, sched, obs, gate_obs):
             lo, hi = e - t * se, e + t * se
             if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
                 lo = 0.0
-            if c == "full" and (dec["production"] or dec["non_inferior"]) and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
+            if c == "full" and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
                 hi = 0.0
             m1, m2 = derived_margin(est, obs, order, c, level[c][i], dec["preserved_share"]) if dec["non_inferior"] else (None, None)
             margin = {"m1": round(m1, 4), "m2": round(m2, 4)} if m1 is not None else {}
@@ -497,6 +494,8 @@ def plan(p):
     its declared effect calls for, and the sessions and cost that takes."""
     rng = random.Random(p.get("seed", 1))
     dec = decision({"decision": p.get("decision", {})})
+    if not 0 <= dec["preserved_share"] <= MAX_SHARE:
+        raise ValueError(SHARE_RANGE)
     shares = {s: v["cases"] for s, v in p["strata"].items()}
     total, mix = sum(shares.values()), p.get("mix") or shares
     edits = p["edits"]
@@ -504,7 +503,7 @@ def plan(p):
     expected = {"full": sum(effect.values())}
     if len(edits) > 1:
         expected.update(effect)
-    want = {c: "NON_INFERIOR" if dec["non_inferior"] else "REGRESSION" if x < -(1e-9 if dec["production"] else dec["margin"])
+    want = {c: "NON_INFERIOR" if dec["non_inferior"] else "REGRESSION" if x < -1e-9
             else "IMPROVEMENT" if x > 1e-9 else "NO_MEANINGFUL_CHANGE" for c, x in expected.items()}
     gap = sum(mix[s] * (v["a"] - v.get("control", 0.0)) for s, v in p["strata"].items()) / sum(mix.values())
     reach = None

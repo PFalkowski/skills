@@ -13,10 +13,6 @@ import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "scripts"))
-import efficient as new
-import score
-
 PLAN = json.loads((HERE / "m2-plan.json").read_text(encoding="utf-8"))
 ALPHA, SHARE = PLAN["alpha"], PLAN["preserved_share"]
 PASS = ("NON_INFERIOR", "IMPROVEMENT")
@@ -24,18 +20,26 @@ USAGE = """Proof of the derived non-inferiority margin (M1, M2); the plan and it
 
   python3 m2_proof.py        rewrites m2_results.json (--scale 0.05 --prefix dev for a smoke run)
 
-Every efficient.py verdict comes from the shipped efficient.py. score.py verdicts come from its shipped paired_interval, and
-a sample of them is checked against score.analyze on full run files. The old rule is efficient.py of the commit named in
-the plan, read from git."""
+Every efficient.py verdict comes from efficient.py of the new rule's commit in the plan, read from git. score.py verdicts
+come from that commit's paired_interval, and a sample of them is checked against its score.analyze on full run files.
+The old rule is efficient.py of the old rule's commit. A later efficient.py or score.py does not change the proof."""
+
+
+def load(commit, name, digest):
+    source = subprocess.run(["git", "-C", str(HERE), "show", f"{commit}:benchmark-skill/scripts/{name}.py"], check=True, capture_output=True).stdout
+    module = types.ModuleType(f"{name}_{commit[:7]}")
+    module.sha256 = hashlib.sha256(source).hexdigest()
+    assert module.sha256 == digest
+    exec(compile(source, f"{name}.py", "exec"), module.__dict__)
+    return module
 
 
 def load_old():
-    source = subprocess.run(["git", "-C", str(HERE), "show", PLAN["old_rule"]["commit"] + ":benchmark-skill/scripts/efficient.py"],
-                            check=True, capture_output=True).stdout
-    assert hashlib.sha256(source).hexdigest() == PLAN["old_rule"]["sha256"]
-    module = types.ModuleType("efficient_old")
-    exec(compile(source, "efficient_old.py", "exec"), module.__dict__)
-    return module
+    return load(PLAN["old_rule"]["commit"], "efficient", PLAN["old_rule"]["sha256"])
+
+
+RULE = PLAN["new_rule"]
+new, score = load(RULE["commit"], "efficient", RULE["efficient_sha256"]), load(RULE["commit"], "score", RULE["score_sha256"])
 
 
 REAL_CALL, REAL_STRATA = new.call, new.worse_strata
@@ -227,8 +231,7 @@ def main():
     args = ap.parse_args()
     start = time.time()
     res = {"prefix": args.prefix, "scale": args.scale,
-           "efficient_sha256": hashlib.sha256(Path(new.__file__).read_bytes()).hexdigest(),
-           "score_sha256": hashlib.sha256(Path(score.__file__).read_bytes()).hexdigest(),
+           "efficient_sha256": new.sha256, "score_sha256": score.sha256,
            "score_replica_checked": check_score_replica(max(20, round(PLAN["score_replica_checks"] * args.scale)))}
     all_rows = rows(args.scale)
     chunk = PLAN["chunk"]

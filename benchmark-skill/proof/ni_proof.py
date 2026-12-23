@@ -14,28 +14,26 @@ import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "scripts"))
-import efficient as new
-
 PLAN = json.loads((HERE / "ni-plan.json").read_text(encoding="utf-8"))
 LEVEL, MARGIN, ALPHA, LOOKS3 = PLAN["alpha_per_direction"], PLAN["margin"], 2 * PLAN["alpha_per_direction"], [0.4, 0.7, 1.0]
 USAGE = """Proof of the non-inferiority rule for a same-behaviour claim; the plan and its pass criteria are ni-plan.json.
 
   python3 ni_proof.py        rewrites ni_results.json (--scale 0.02 --prefix dev for a smoke run)
 
-Every simulated verdict comes from the shipped efficient.py; the old rule is efficient.py of the commit named in the plan, read from git."""
+Both rules are efficient.py of the commits named in the plan, read from git, so a later efficient.py does not change the proof."""
 
 
-def load_old():
-    source = subprocess.run(["git", "-C", str(HERE), "show", PLAN["old_rule"]["commit"] + ":benchmark-skill/scripts/efficient.py"],
+def load(rule):
+    source = subprocess.run(["git", "-C", str(HERE), "show", PLAN[rule]["commit"] + ":benchmark-skill/scripts/efficient.py"],
                             check=True, capture_output=True).stdout
-    assert hashlib.sha256(source).hexdigest() == PLAN["old_rule"]["sha256"]
-    module = types.ModuleType("efficient_old")
-    exec(compile(source, "efficient_old.py", "exec"), module.__dict__)
+    module = types.ModuleType("efficient_" + rule)
+    module.sha256 = hashlib.sha256(source).hexdigest()
+    assert module.sha256 == PLAN[rule]["sha256"]
+    exec(compile(source, f"efficient_{rule}.py", "exec"), module.__dict__)
     return module
 
 
-old = load_old()
+new, old = load("new_rule"), load("old_rule")
 SHIPPED = {module: (module.call, module.worse_strata) for module in (new, old)}
 
 
@@ -377,7 +375,7 @@ def main(argv=None):
     check_closed_form()
     scale = lambda reps: max(50, round(reps * args.scale))
     with multiprocessing.Pool(args.workers) as pool:
-        res = {"prefix": args.prefix, "scale": args.scale, "efficient_sha256": hashlib.sha256(Path(new.__file__).read_bytes()).hexdigest()}
+        res = {"prefix": args.prefix, "scale": args.scale, "efficient_sha256": new.sha256}
         rows = [{**s, "reps": scale(s["reps"]), "counts": {}} for s in scenarios(args.prefix)]
         tasks = [(i, r, a, b, args.prefix) for i, r in enumerate(rows) for a, b in chunks(r["reps"])]
         pending = pool.imap_unordered(run_chunk, tasks)
