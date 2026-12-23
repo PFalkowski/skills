@@ -93,7 +93,7 @@ def _bound_tools():
     found = []
     for tool in (shutil.which("node"), CLAUDE):
         real = Path(os.path.realpath(tool)) if tool else None
-        if real and real.is_relative_to(HOME):
+        if real and real.exists() and real.is_relative_to(HOME):
             found.append(real.parent)
     return found
 
@@ -291,7 +291,7 @@ def exposed_folders(state=None):
 def contamination(calls, allowed, state=None):
     """Calls that could have reached outside the sandbox: a path the jail exposes or the real config, host mounts, the user's
     runtime folder, any tool path outside the allowed folders, another tool. A path under the home that the jail hides is not
-    flagged: a command over it reaches nothing. A parent of an exposed folder is not flagged either, because the jail shows it
+    flagged: a command over it reaches nothing. A parent of an exposed folder is not flagged either, because the jail shows it as
     only an empty tmpfs beside binaries, so a search over the home reads no data. This is a validity check behind the jail, not
     the security control."""
     allowed = [os.path.normpath(str(a)) for a in allowed]

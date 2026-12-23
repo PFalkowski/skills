@@ -113,7 +113,7 @@ class BoundFolders(SandboxCase):
         self.real = self.home / ".claude"
         (self.home / "bin").mkdir(parents=True)
         (self.real / "local").mkdir(parents=True)
-        for path in (self.home / "bin" / "claude", self.home / "node", self.real / "local" / "claude"):
+        for path in (self.home / "bin" / "claude", self.home / "claude", self.home / "node", self.real / "claude", self.real / "local" / "claude"):
             path.write_text("")
 
     def patched(self, claude, node="/usr/bin/node-none"):
@@ -126,6 +126,13 @@ class BoundFolders(SandboxCase):
     def test_binds_the_binarys_own_folder(self):
         self.patched(self.home / "bin" / "claude")
         self.assertEqual(harness._bound_tools(), [self.home / "bin"])
+
+    def test_a_binary_that_is_not_found_binds_nothing(self):
+        self.patched("no-such-claude")
+        before = os.getcwd()
+        self.addCleanup(os.chdir, before)
+        os.chdir(self.home)
+        self.assertEqual(harness._bound_tools(), [])
 
     def test_jail_args_refuse_the_home_as_a_bound_folder(self):
         self.patched(self.home / "claude")
