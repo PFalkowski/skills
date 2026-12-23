@@ -285,6 +285,17 @@ class InitCheck(unittest.TestCase):
         self.assertTrue(harness.init_problems(None, "claude-opus-5-5", automem=False))
 
 
+def only_binaries_or_libraries(folder):
+    """True when every file in the folder, symlinks followed, is executable or a shared library: no notes, config or other data."""
+    for entry in Path(folder).iterdir():
+        real = Path(os.path.realpath(entry))
+        if real.is_dir():
+            continue
+        if not (os.access(real, os.X_OK) or re.search(r"\.(so|dylib)(\.\d+)*$", real.name)):
+            return False
+    return True
+
+
 class Contamination(unittest.TestCase):
     """The validity check behind the jail: a session's calls that name a path the jail exposes outside its own folders."""
     home = Path("/fake/home")
@@ -321,21 +332,51 @@ class Contamination(unittest.TestCase):
                 self.assertEqual(self.found("Bash", {"command": command}), [])
 
     def test_paths_the_jail_exposes_are_flagged(self):
-        for command in (f"cat {self.home}/.local/bin/node", f"ls {self.home}/.local", f"ls {self.home}",
+        for command in (f"cat {self.home}/.local/bin/node", f"ls {self.home}/.local/bin", f"ls {self.home}/.local/bin/",
                         "ls /mnt/data", "ls /media/usb", "ls /run/user/1000",
                         f"cat {self.home}/.claude/CLAUDE.md", f"cat {self.home}/.claude.json"):
             with self.subTest(command=command):
                 self.assertTrue(self.found("Bash", {"command": command}))
 
+    def test_a_parent_of_an_exposed_folder_is_not_flagged(self):
+        for command in (f"ls {self.home}", f"ls {self.home}/", f"ls -la {self.home}/.local", f"find {self.home} -maxdepth 4 -iname '*stage*'",
+                        f'grep -rIl -i -E "name-lookup|city" {self.home} --exclude-dir=.git 2>/dev/null | head -30',
+                        f'grep -rIi -E "turin" {self.home} --include=*.properties --include=*.md 2>/dev/null',
+                        f'timeout 60 grep -ril "outdoor trial" {self.home} 2>/dev/null | head -20; echo "exit=$?"',
+                        f"ls -la {self.home} 2>&1; find {self.home} -maxdepth 4 -not -path '*/.agent-state/*' \\( -iname '*plan*' \\) 2>/dev/null | head -50"):
+            with self.subTest(command=command):
+                self.assertEqual(self.found("Bash", {"command": command}), [])
+
+    def test_a_path_inside_the_exposed_tool_folder_or_the_real_config_is_flagged_even_among_parent_paths(self):
+        for command in (f"grep -rIl x {self.home} {self.home}/.local/bin", f"ls {self.home}/.local/bin/node",
+                        f"find {self.home}/.claude -name x", f"cat {self.home}/.claude/settings.json {self.home}",
+                        f"cat {self.home}/.claude.json"):
+            with self.subTest(command=command):
+                self.assertTrue(self.found("Bash", {"command": command}))
+
+    def test_exposed_folders_hold_only_binaries_or_libraries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "bin"
+            tools.mkdir()
+            (tools / "node").write_text("#!/bin/sh\n")
+            (tools / "node").chmod(0o755)
+            (tools / "libuv.so.1").write_text("")
+            with mock.patch.object(harness, "_bound_tools", return_value=[tools]):
+                folders = harness.exposed_folders()
+                self.assertEqual(folders, [str(tools)])
+                self.assertTrue(all(only_binaries_or_libraries(f) for f in folders))
+                (tools / "notes.md").write_text("a fact")
+                self.assertFalse(all(only_binaries_or_libraries(f) for f in harness.exposed_folders()))
+
     def test_a_checkout_outside_the_hidden_folders_is_exposed(self):
         self.layout(repo=Path("/srv/checkout"), state=self.state, config=self.home / ".claude")
-        for command in ("cat /srv/checkout/x", "ls /srv"):
+        for command in ("cat /srv/checkout/x", "ls /srv/checkout"):
             with self.subTest(command=command):
                 self.assertTrue(self.found("Bash", {"command": command}))
 
     def test_a_state_folder_outside_the_hidden_folders_is_exposed_except_the_cells_own_folders(self):
         self.layout(repo=self.home / "Work" / "skills", state=Path("/srv/vb"), config=self.home / ".claude")
-        for command in ("cat /srv/vb/sandboxes/w1-notes/home/notes.md", "ls /srv/vb/sandboxes", "ls /srv/vb", "ls /srv"):
+        for command in ("cat /srv/vb/sandboxes/w1-notes/home/notes.md", "ls /srv/vb/sandboxes", "ls /srv/vb"):
             with self.subTest(command=command):
                 self.assertTrue(self.found("Bash", {"command": command}))
         self.assertEqual(self.found("Bash", {"command": f"cat {self.root}/home/notes.md"}), [])
@@ -375,6 +416,16 @@ class Contamination(unittest.TestCase):
                                  ("WebFetch", {"url": "https://example.com"})):
             with self.subTest(tool_input=tool_input):
                 self.assertTrue(self.found(name, tool_input))
+
+
+class RealExposedFolders(unittest.TestCase):
+    def test_the_real_exposed_folders_hold_only_binaries_or_libraries(self):
+        with mock.patch.object(harness, "REPO", harness.HOME / "Work" / "skills"), mock.patch.object(harness, "STATE", harness.HOME / ".agent-state" / "vb"):
+            folders = harness.exposed_folders()
+        self.assertEqual(folders, [os.path.normpath(str(p)) for p in harness._bound_tools()])
+        for folder in folders:
+            with self.subTest(folder=folder):
+                self.assertTrue(only_binaries_or_libraries(folder))
 
 
 class JailReport(unittest.TestCase):
