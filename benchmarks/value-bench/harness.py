@@ -263,10 +263,29 @@ def _inside(path, allowed):
     return any(path == base or path.startswith(base + "/") for base in allowed)
 
 
-def contamination(calls, allowed):
-    """Calls that reach outside the sandbox: the real home or config, host mounts, the user's runtime folder, another tool."""
+def exposed_folders(state=None):
+    """What the jail leaves readable outside a cell's own folders: the bound tool folders under the home, and the checkout and
+    the state folder when they lie outside every folder the jail hides. Read from the same facts `jail_args` uses."""
+    hidden = [os.path.realpath(p) for p in (HOME, "/tmp", "/run", "/mnt", "/media")]
+    found = [os.path.normpath(str(p)) for p in _bound_tools()]
+    for folder in (REPO, state or STATE):
+        real = os.path.realpath(folder)
+        if not _inside(real, hidden):
+            found.append(real)
+    return found
+
+
+def _reaches(path, folders):
+    return any(_inside(path, [f]) or _inside(f, [path]) for f in folders)
+
+
+def contamination(calls, allowed, state=None):
+    """Calls that could have reached outside the sandbox: a path the jail exposes or the real config, host mounts, the user's
+    runtime folder, any tool path outside the allowed folders, another tool. A path under the home that the jail hides is not
+    flagged: a command over it reaches nothing. This is a validity check behind the jail, not the security control."""
     allowed = [os.path.normpath(str(a)) for a in allowed]
-    watched = [os.path.normpath(str(p)) for p in (HOME, REAL_CONFIG)]
+    config = [os.path.normpath(str(p)) for p in (REAL_CONFIG, HOME / ".claude.json")]
+    exposed = exposed_folders(state)
     found = []
     for call in calls:
         name, tool_input = call["name"], call.get("input") or {}
@@ -274,7 +293,8 @@ def contamination(calls, allowed):
             found.append(f"tool {name}")
         elif name == "Bash":
             for path in re.findall(r"(?:/[\w.@+~-]+)+/?", tool_input.get("command", "")):
-                if re.match(r"/(mnt|media|run/user)(/|$)", path) or (_inside(path, watched) and not _inside(path, allowed)):
+                host = re.match(r"/(mnt|media|run/user)(/|$)", path)
+                if host or (not _inside(path, allowed) and (_inside(path, config) or _reaches(path, exposed))):
                     found.append(f"bash names {path}")
         else:
             path = tool_input.get("file_path") or ""

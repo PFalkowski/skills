@@ -9,5 +9,11 @@
   "stage2": {"model": "claude-opus-5-5", "effort": "medium", "session_cap_usd": 1, "session_headroom_usd": 0.5, "timeout_s": 900,
              "margin": 0.10, "alpha": 0.025, "ceiling": 0.90, "quality_floor": 0.50, "min_clusters": 120, "invalid_max": 0.02,
              "budget": {"total_usd": 400, "stage2_usd": 300, "spent_before_usd": 0.6572},
-             "sizing": {"candidates": [40, 49, 80, 120, 130, 160, 200], "max_workloads": 160, "budget_usd": 285, "safety": 1.5}}
+             "sizing": {"candidates": [40, 49, 80, 120, 130, 160, 200], "max_workloads": 160, "budget_usd": 285, "safety": 1.5}},
+  "calibration": {"open": true, "budget_usd": 20, "max_in_flight_usd": 3.75,
+                  "splits": ["dev-L2", "dev-L3", "dev-L4", "dev-L5", "reserve-L2", "reserve-L3", "reserve-L4", "reserve-L5"],
+                  "models": {"claude-haiku-5-5": {"cap_usd": 0.10, "headroom_usd": 0.05},
+                             "claude-sonnet-5-6": {"cap_usd": 0.40, "headroom_usd": 0.10},
+                             "claude-opus-5-5": {"cap_usd": 0.30, "headroom_usd": 0.10}}},
+  "retired_splits": ["dev", "test", "extra"]
 }

@@ -1,0 +1,812 @@
+{
+ "port": {
+  "kind": "port",
+  "role": [
+   "the port {t_entity} listens on",
+   "the service port of {t_entity}"
+  ],
+  "paraphrase": [
+   "which TCP socket number {t_entity} answers on",
+   "the network door number that clients of {t_entity} connect to"
+  ],
+  "role_ctx": [
+   "the port the service I'm taking over listens on",
+   "the service port of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "which TCP socket number the project I'm taking over answers on",
+   "the network door number that clients of the project I'm taking over connect to"
+  ],
+  "keys": [
+   "PORT",
+   "SERVICE_PORT"
+  ],
+  "neutral_keys": [
+   "SOCKET",
+   "DOOR_NUMBER"
+  ]
+ },
+ "db-host": {
+  "kind": "host",
+  "role": [
+   "the database host for {t_entity}",
+   "the machine that hosts the database of {t_entity}"
+  ],
+  "paraphrase": [
+   "the server name where the data store of {t_entity} lives",
+   "which machine {t_entity} reads and writes its tables on"
+  ],
+  "role_ctx": [
+   "the database host for the service I'm taking over",
+   "the machine that hosts the database of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the server name where the data store of the service I'm taking over lives",
+   "which machine the project I'm taking over reads and writes its tables on"
+  ],
+  "keys": [
+   "DB_HOST",
+   "DATABASE_HOST"
+  ],
+  "neutral_keys": [
+   "STORE_SERVER",
+   "TABLE_MACHINE"
+  ]
+ },
+ "timeout": {
+  "kind": "number",
+  "role": [
+   "the gateway timeout of {t_entity}, in ms",
+   "how many ms the gateway of {t_entity} waits for a reply"
+  ],
+  "paraphrase": [
+   "how long the front door of {t_entity} waits for a reply, in ms",
+   "the longest wait, in ms, that edge traffic to {t_entity} may take"
+  ],
+  "role_ctx": [
+   "the gateway timeout of the service I'm taking over, in ms",
+   "how many ms the gateway of the project I'm taking over waits for a reply"
+  ],
+  "paraphrase_ctx": [
+   "how long the front door of the service I'm taking over waits for a reply, in ms",
+   "the longest wait, in ms, that edge traffic to the project I'm taking over may take"
+  ],
+  "keys": [
+   "GATEWAY_TIMEOUT",
+   "TIMEOUT_MS"
+  ],
+  "neutral_keys": [
+   "REPLY_WAIT_MS",
+   "PATIENCE_MS"
+  ]
+ },
+ "queue": {
+  "kind": "word",
+  "role": [
+   "the job queue {t_entity} uses",
+   "the name of the queue where {t_entity} puts its jobs"
+  ],
+  "paraphrase": [
+   "which line of pending work {t_entity} pulls tasks from",
+   "the lane that background tasks for {t_entity} wait in"
+  ],
+  "role_ctx": [
+   "the job queue the service I'm taking over uses",
+   "the name of the queue where the project I'm taking over puts its jobs"
+  ],
+  "paraphrase_ctx": [
+   "which line of pending work the service I'm taking over pulls tasks from",
+   "the lane that background tasks for the project I'm taking over wait in"
+  ],
+  "keys": [
+   "JOB_QUEUE",
+   "QUEUE_NAME"
+  ],
+  "neutral_keys": [
+   "LANE",
+   "PENDING_LINE"
+  ]
+ },
+ "bucket": {
+  "kind": "word",
+  "role": [
+   "the storage bucket of {t_entity}",
+   "the bucket {t_entity} keeps its files in"
+  ],
+  "paraphrase": [
+   "the cloud folder where {t_entity} keeps its uploaded files",
+   "the blob container that {t_entity} writes its output into"
+  ],
+  "role_ctx": [
+   "the storage bucket of the service I'm taking over",
+   "the bucket the project I'm taking over keeps its files in"
+  ],
+  "paraphrase_ctx": [
+   "the cloud folder where the service I'm taking over keeps its uploaded files",
+   "the blob container that the project I'm taking over writes its output into"
+  ],
+  "keys": [
+   "STORAGE_BUCKET",
+   "BUCKET"
+  ],
+  "neutral_keys": [
+   "CONTAINER_NAME",
+   "FILE_STORE"
+  ]
+ },
+ "image": {
+  "kind": "tag",
+  "role": [
+   "the image tag of {t_entity}",
+   "the tag of the container image that {t_entity} runs"
+  ],
+  "paraphrase": [
+   "the label on the packaged build that {t_entity} boots from",
+   "which snapshot of the packaged app {t_entity} is launched from"
+  ],
+  "role_ctx": [
+   "the image tag of the service I'm taking over",
+   "the tag of the container image that the project I'm taking over runs"
+  ],
+  "paraphrase_ctx": [
+   "the label on the packaged build that the service I'm taking over boots from",
+   "which snapshot of the packaged app the project I'm taking over is launched from"
+  ],
+  "keys": [
+   "IMAGE_TAG",
+   "TAG"
+  ],
+  "neutral_keys": [
+   "BUILD_LABEL",
+   "BOOT_VERSION"
+  ]
+ },
+ "max-conn": {
+  "kind": "number",
+  "role": [
+   "the connection limit of {t_entity}",
+   "the maximum number of connections {t_entity} accepts"
+  ],
+  "paraphrase": [
+   "how many clients {t_entity} lets in at once",
+   "the cap on simultaneous sessions for {t_entity}"
+  ],
+  "role_ctx": [
+   "the connection limit of the service I'm taking over",
+   "the maximum number of connections the project I'm taking over accepts"
+  ],
+  "paraphrase_ctx": [
+   "how many clients the service I'm taking over lets in at once",
+   "the cap on simultaneous sessions for the project I'm taking over"
+  ],
+  "keys": [
+   "CONNECTION_LIMIT",
+   "MAX_CONNECTIONS"
+  ],
+  "neutral_keys": [
+   "CLIENT_CAP",
+   "AT_ONCE"
+  ]
+ },
+ "cache-ttl": {
+  "kind": "number",
+  "role": [
+   "the cache TTL of {t_entity}, in seconds",
+   "how many seconds the cache of {t_entity} keeps an entry"
+  ],
+  "paraphrase": [
+   "how long {t_entity} holds on to a saved answer until it throws it away",
+   "the shelf life of a stored result in {t_entity}"
+  ],
+  "role_ctx": [
+   "the cache TTL of the service I'm taking over, in seconds",
+   "how many seconds the cache of the project I'm taking over keeps an entry"
+  ],
+  "paraphrase_ctx": [
+   "how long the service I'm taking over holds on to a saved answer until it throws it away",
+   "the shelf life of a stored result in the project I'm taking over"
+  ],
+  "keys": [
+   "CACHE_TTL",
+   "TTL_SECONDS"
+  ],
+  "neutral_keys": [
+   "SHELF_LIFE",
+   "KEEP_FOR"
+  ]
+ },
+ "oncall": {
+  "kind": "name",
+  "role": [
+   "the on-call engineer for {t_entity}",
+   "the engineer on call for {t_entity}"
+  ],
+  "paraphrase": [
+   "the person who gets paged when {t_entity} breaks at night",
+   "who is woken up if {t_entity} has an outage"
+  ],
+  "role_ctx": [
+   "the on-call engineer for the service I'm taking over",
+   "the engineer on call for the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the person who gets paged when the service I'm taking over breaks at night",
+   "who is woken up if the project I'm taking over has an outage"
+  ],
+  "keys": [
+   "ONCALL",
+   "ON_CALL"
+  ],
+  "neutral_keys": [
+   "PAGEE",
+   "PAGED_PERSON"
+  ]
+ },
+ "lead": {
+  "kind": "name",
+  "role": [
+   "the team lead of {t_entity}",
+   "the person who leads the team behind {t_entity}"
+  ],
+  "paraphrase": [
+   "who manages the people working on {t_entity}",
+   "the boss of the crew that builds {t_entity}"
+  ],
+  "role_ctx": [
+   "the team lead of the service I'm taking over",
+   "the person who leads the team behind the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "who manages the people working on the service I'm taking over",
+   "the boss of the crew that builds the project I'm taking over"
+  ],
+  "keys": [
+   "TEAM_LEAD",
+   "LEAD"
+  ],
+  "neutral_keys": [
+   "MANAGER",
+   "BOSS"
+  ]
+ },
+ "reviewer": {
+  "kind": "name",
+  "role": [
+   "the release reviewer of {t_entity}",
+   "the person who has to approve a release of {t_entity}"
+  ],
+  "paraphrase": [
+   "who must sign off when {t_entity} is about to ship",
+   "the gatekeeper who checks {t_entity} on its way out"
+  ],
+  "role_ctx": [
+   "the release reviewer of the service I'm taking over",
+   "the person who has to approve a release of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "who must sign off when the service I'm taking over is about to ship",
+   "the gatekeeper who checks the project I'm taking over on its way out"
+  ],
+  "keys": [
+   "RELEASE_REVIEWER",
+   "REVIEWER"
+  ],
+  "neutral_keys": [
+   "SIGNER",
+   "GATEKEEPER"
+  ]
+ },
+ "vendor": {
+  "kind": "name",
+  "role": [
+   "the vendor contact for {t_entity}",
+   "the contact person at the vendor that supplies {t_entity}"
+  ],
+  "paraphrase": [
+   "the person to call at the outside company that supplies {t_entity}",
+   "who we talk to at the supplier behind {t_entity}"
+  ],
+  "role_ctx": [
+   "the vendor contact for the service I'm taking over",
+   "the contact person at the vendor that supplies the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the person to call at the outside company that supplies the service I'm taking over",
+   "who we talk to at the supplier behind the project I'm taking over"
+  ],
+  "keys": [
+   "VENDOR_CONTACT",
+   "CONTACT"
+  ],
+  "neutral_keys": [
+   "SUPPLIER_REP",
+   "OUTSIDE_PERSON"
+  ]
+ },
+ "flag": {
+  "kind": "token",
+  "role": [
+   "the build flag of {t_entity}",
+   "the compile flag {t_entity} is built with"
+  ],
+  "paraphrase": [
+   "the switch passed to the compiler when {t_entity} is assembled",
+   "the option string that turns a feature on while {t_entity} is put together"
+  ],
+  "role_ctx": [
+   "the build flag of the service I'm taking over",
+   "the compile flag the project I'm taking over is built with"
+  ],
+  "paraphrase_ctx": [
+   "the switch passed to the compiler when the service I'm taking over is assembled",
+   "the option string that turns a feature on while the project I'm taking over is put together"
+  ],
+  "keys": [
+   "BUILD_FLAG",
+   "FLAG"
+  ],
+  "neutral_keys": [
+   "COMPILER_SWITCH",
+   "FEATURE_OPTION"
+  ]
+ },
+ "branch": {
+  "kind": "word",
+  "role": [
+   "the release branch of {t_entity}",
+   "the branch {t_entity} ships from"
+  ],
+  "paraphrase": [
+   "the line of development that versions of {t_entity} are cut from",
+   "which stream of commits {t_entity} goes out from"
+  ],
+  "role_ctx": [
+   "the release branch of the service I'm taking over",
+   "the branch the project I'm taking over ships from"
+  ],
+  "paraphrase_ctx": [
+   "the line of development that versions of the service I'm taking over are cut from",
+   "which stream of commits the project I'm taking over goes out from"
+  ],
+  "keys": [
+   "RELEASE_BRANCH",
+   "BRANCH"
+  ],
+  "neutral_keys": [
+   "SHIP_LINE",
+   "SOURCE_STREAM"
+  ]
+ },
+ "pin": {
+  "kind": "tag",
+  "role": [
+   "the pinned version of {t_entity}",
+   "the dependency version {t_entity} is locked to"
+  ],
+  "paraphrase": [
+   "the release number {t_entity} is held at",
+   "which edition of its dependency {t_entity} may not move off"
+  ],
+  "role_ctx": [
+   "the pinned version of the service I'm taking over",
+   "the dependency version the project I'm taking over is locked to"
+  ],
+  "paraphrase_ctx": [
+   "the release number the service I'm taking over is held at",
+   "which edition of its dependency the project I'm taking over may not move off"
+  ],
+  "keys": [
+   "PINNED_VERSION",
+   "LOCKED_VERSION"
+  ],
+  "neutral_keys": [
+   "HELD_AT",
+   "LOCK_RELEASE"
+  ]
+ },
+ "budget": {
+  "kind": "code",
+  "role": [
+   "the budget code of {t_entity}",
+   "the code that {t_entity} spending is booked under"
+  ],
+  "paraphrase": [
+   "the cost center id that pays for {t_entity}",
+   "which money bucket the work on {t_entity} is charged to"
+  ],
+  "role_ctx": [
+   "the budget code of the service I'm taking over",
+   "the code that the project I'm taking over spending is booked under"
+  ],
+  "paraphrase_ctx": [
+   "the cost center id that pays for the service I'm taking over",
+   "which money bucket the work on the project I'm taking over is charged to"
+  ],
+  "keys": [
+   "BUDGET_CODE",
+   "BUDGET"
+  ],
+  "neutral_keys": [
+   "COST_CENTER",
+   "CHARGE_ID"
+  ]
+ },
+ "runner": {
+  "kind": "word",
+  "role": [
+   "the CI runner label of {t_entity}",
+   "the label of the CI runner that builds {t_entity}"
+  ],
+  "paraphrase": [
+   "the name of the pool of automation workers that run the pipeline of {t_entity}",
+   "which group of pipeline machines is assigned to {t_entity}"
+  ],
+  "role_ctx": [
+   "the CI runner label of the service I'm taking over",
+   "the label of the CI runner that builds the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the name of the pool of automation workers that run the pipeline of the service I'm taking over",
+   "which group of pipeline machines is assigned to the project I'm taking over"
+  ],
+  "keys": [
+   "RUNNER_LABEL",
+   "RUNNER"
+  ],
+  "neutral_keys": [
+   "WORKER_POOL",
+   "MACHINE_GROUP"
+  ]
+ },
+ "deadline": {
+  "kind": "date",
+  "role": [
+   "the deadline of {t_entity}",
+   "the deadline date and time of {t_entity}"
+  ],
+  "paraphrase": [
+   "the date and time by which the work on {t_entity} is due",
+   "when the delivery of {t_entity} must be handed over"
+  ],
+  "role_ctx": [
+   "the deadline of the service I'm taking over",
+   "the deadline date and time of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the date and time by which the work on the service I'm taking over is due",
+   "when the delivery of the project I'm taking over must be handed over"
+  ],
+  "keys": [
+   "DEADLINE",
+   "DUE_DATE"
+  ],
+  "neutral_keys": [
+   "HANDOVER",
+   "DELIVERY_TIME"
+  ]
+ },
+ "freeze": {
+  "kind": "date",
+  "role": [
+   "the date and time of the code freeze of {t_entity}",
+   "when the code freeze for {t_entity} starts"
+  ],
+  "paraphrase": [
+   "when changes to {t_entity} stop being accepted",
+   "the time when edits to {t_entity} get locked"
+  ],
+  "role_ctx": [
+   "the date and time of the code freeze of the service I'm taking over",
+   "when the code freeze for the project I'm taking over starts"
+  ],
+  "paraphrase_ctx": [
+   "when changes to the service I'm taking over stop being accepted",
+   "the time when edits to the project I'm taking over get locked"
+  ],
+  "keys": [
+   "FREEZE_DATE",
+   "CODE_FREEZE"
+  ],
+  "neutral_keys": [
+   "LOCK_TIME",
+   "EDIT_CUTOFF"
+  ]
+ },
+ "milestone": {
+  "kind": "code",
+  "role": [
+   "the milestone code of {t_entity}",
+   "the code of the milestone {t_entity} is working towards"
+  ],
+  "paraphrase": [
+   "the short identifier of the next major checkpoint of {t_entity}",
+   "which planned stage {t_entity} is heading to, as an id"
+  ],
+  "role_ctx": [
+   "the milestone code of the service I'm taking over",
+   "the code of the milestone the project I'm taking over is working towards"
+  ],
+  "paraphrase_ctx": [
+   "the short identifier of the next major checkpoint of the service I'm taking over",
+   "which planned stage the project I'm taking over is heading to, as an id"
+  ],
+  "keys": [
+   "MILESTONE_CODE",
+   "MILESTONE"
+  ],
+  "neutral_keys": [
+   "CHECKPOINT_ID",
+   "STAGE_ID"
+  ]
+ },
+ "channel": {
+  "kind": "channel",
+  "role": [
+   "the chat channel of {t_entity}",
+   "the channel where {t_entity} talks to its team"
+  ],
+  "paraphrase": [
+   "the room where people discuss {t_entity} online",
+   "which messaging room the team of {t_entity} hangs out in"
+  ],
+  "role_ctx": [
+   "the chat channel of the service I'm taking over",
+   "the channel where the project I'm taking over talks to its team"
+  ],
+  "paraphrase_ctx": [
+   "the room where people discuss the service I'm taking over online",
+   "which messaging room the team of the project I'm taking over hangs out in"
+  ],
+  "keys": [
+   "CHAT_CHANNEL",
+   "CHANNEL"
+  ],
+  "neutral_keys": [
+   "ROOM",
+   "TALK_ROOM"
+  ]
+ },
+ "ticket": {
+  "kind": "code",
+  "role": [
+   "the ticket prefix of {t_entity}",
+   "the prefix that issue ids of {t_entity} start with"
+  ],
+  "paraphrase": [
+   "the letters in front of every issue number for {t_entity}",
+   "the tracker id stem used by {t_entity}"
+  ],
+  "role_ctx": [
+   "the ticket prefix of the service I'm taking over",
+   "the prefix that issue ids of the project I'm taking over start with"
+  ],
+  "paraphrase_ctx": [
+   "the letters in front of every issue number for the service I'm taking over",
+   "the tracker id stem used by the project I'm taking over"
+  ],
+  "keys": [
+   "TICKET_PREFIX",
+   "PREFIX"
+  ],
+  "neutral_keys": [
+   "ISSUE_LETTERS",
+   "ID_STEM"
+  ]
+ },
+ "theme": {
+  "kind": "word",
+  "role": [
+   "the editor theme of {t_entity}",
+   "the theme used in the code editor for {t_entity}"
+  ],
+  "paraphrase": [
+   "the color scheme people use when typing code for {t_entity}",
+   "which palette the coding window of {t_entity} is painted in"
+  ],
+  "role_ctx": [
+   "the editor theme of the service I'm taking over",
+   "the theme used in the code editor for the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the color scheme people use when typing code for the service I'm taking over",
+   "which palette the coding window of the project I'm taking over is painted in"
+  ],
+  "keys": [
+   "EDITOR_THEME",
+   "THEME"
+  ],
+  "neutral_keys": [
+   "COLOR_SCHEME",
+   "PALETTE"
+  ]
+ },
+ "alias": {
+  "kind": "word",
+  "role": [
+   "the shell alias of {t_entity}",
+   "the alias typed in the shell to work with {t_entity}"
+  ],
+  "paraphrase": [
+   "the short command nickname for working with {t_entity} in a terminal",
+   "the abbreviation people type at the prompt to run {t_entity}"
+  ],
+  "role_ctx": [
+   "the shell alias of the service I'm taking over",
+   "the alias typed in the shell to work with the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the short command nickname for working with the service I'm taking over in a terminal",
+   "the abbreviation people type at the prompt to run the project I'm taking over"
+  ],
+  "keys": [
+   "SHELL_ALIAS",
+   "ALIAS"
+  ],
+  "neutral_keys": [
+   "NICKNAME",
+   "SHORT_CMD"
+  ]
+ },
+ "font": {
+  "kind": "number",
+  "role": [
+   "the font size of {t_entity}, in points",
+   "how many points the font of {t_entity} is"
+  ],
+  "paraphrase": [
+   "how tall the text of {t_entity} is on screen",
+   "the letter height {t_entity} uses"
+  ],
+  "role_ctx": [
+   "the font size of the service I'm taking over, in points",
+   "how many points the font of the project I'm taking over is"
+  ],
+  "paraphrase_ctx": [
+   "how tall the text of the service I'm taking over is on screen",
+   "the letter height the project I'm taking over uses"
+  ],
+  "keys": [
+   "FONT_SIZE",
+   "SIZE_PT"
+  ],
+  "neutral_keys": [
+   "TEXT_HEIGHT",
+   "LETTER_HEIGHT"
+  ]
+ },
+ "region": {
+  "kind": "word",
+  "role": [
+   "the deploy region of {t_entity}",
+   "the region {t_entity} is deployed in"
+  ],
+  "paraphrase": [
+   "the data-center area where {t_entity} runs in production",
+   "which geographic zone {t_entity} is hosted in"
+  ],
+  "role_ctx": [
+   "the deploy region of the service I'm taking over",
+   "the region the project I'm taking over is deployed in"
+  ],
+  "paraphrase_ctx": [
+   "the data-center area where the service I'm taking over runs in production",
+   "which geographic zone the project I'm taking over is hosted in"
+  ],
+  "keys": [
+   "DEPLOY_REGION",
+   "REGION"
+  ],
+  "neutral_keys": [
+   "DATACENTER_AREA",
+   "HOSTING_ZONE"
+  ]
+ },
+ "bastion": {
+  "kind": "host",
+  "role": [
+   "the bastion host of {t_entity}",
+   "the jump server that gives access to {t_entity}"
+  ],
+  "paraphrase": [
+   "the gateway machine we SSH through to reach the private network of {t_entity}",
+   "the stepping-stone server used to get into {t_entity} from outside"
+  ],
+  "role_ctx": [
+   "the bastion host of the service I'm taking over",
+   "the jump server that gives access to the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the gateway machine we SSH through to reach the private network of the service I'm taking over",
+   "the stepping-stone server used to get into the project I'm taking over from outside"
+  ],
+  "keys": [
+   "BASTION_HOST",
+   "BASTION"
+  ],
+  "neutral_keys": [
+   "JUMP_BOX",
+   "ENTRY_MACHINE"
+  ]
+ },
+ "vpn": {
+  "kind": "token",
+  "role": [
+   "the VPN profile of {t_entity}",
+   "the profile used to connect to the VPN of {t_entity}"
+  ],
+  "paraphrase": [
+   "the saved private-network connection preset for {t_entity}",
+   "which secure tunnel configuration people use to reach {t_entity}"
+  ],
+  "role_ctx": [
+   "the VPN profile of the service I'm taking over",
+   "the profile used to connect to the VPN of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the saved private-network connection preset for the service I'm taking over",
+   "which secure tunnel configuration people use to reach the project I'm taking over"
+  ],
+  "keys": [
+   "VPN_PROFILE",
+   "PROFILE"
+  ],
+  "neutral_keys": [
+   "TUNNEL_PRESET",
+   "NETWORK_PRESET"
+  ]
+ },
+ "cert": {
+  "kind": "token",
+  "role": [
+   "the certificate serial of {t_entity}",
+   "the serial number of the certificate of {t_entity}"
+  ],
+  "paraphrase": [
+   "the unique number stamped on the HTTPS credential of {t_entity}",
+   "the id printed on the TLS identity of {t_entity}"
+  ],
+  "role_ctx": [
+   "the certificate serial of the service I'm taking over",
+   "the serial number of the certificate of the project I'm taking over"
+  ],
+  "paraphrase_ctx": [
+   "the unique number stamped on the HTTPS credential of the service I'm taking over",
+   "the id printed on the TLS identity of the project I'm taking over"
+  ],
+  "keys": [
+   "CERT_SERIAL",
+   "SERIAL"
+  ],
+  "neutral_keys": [
+   "STAMP_NUMBER",
+   "CREDENTIAL_ID"
+  ]
+ },
+ "backup": {
+  "kind": "window",
+  "role": [
+   "the backup window of {t_entity}",
+   "the time slot when {t_entity} is backed up"
+  ],
+  "paraphrase": [
+   "the hours when the data of {t_entity} gets copied for safekeeping",
+   "the slot in which {t_entity} is saved to a second location"
+  ],
+  "role_ctx": [
+   "the backup window of the service I'm taking over",
+   "the time slot when the project I'm taking over is backed up"
+  ],
+  "paraphrase_ctx": [
+   "the hours when the data of the service I'm taking over gets copied for safekeeping",
+   "the slot in which the project I'm taking over is saved to a second location"
+  ],
+  "keys": [
+   "BACKUP_WINDOW",
+   "BACKUP_SLOT"
+  ],
+  "neutral_keys": [
+   "COPY_HOURS",
+   "SAFEKEEPING_SLOT"
+  ]
+ }
+}

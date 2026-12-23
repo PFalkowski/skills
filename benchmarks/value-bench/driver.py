@@ -111,13 +111,13 @@ def booked(parsed, failure, cap):
     return max(cost or 0.0, cap) if failure == "over budget" or cost is None else cost
 
 
-def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True):
+def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True, state=None):
     parsed = rec["parsed"]
     result, problems = parsed["result"] or {}, []
     base, failure = harness.session_problems(parsed, rec["returncode"], model)
     if parsed["init"] or not base:
         problems += harness.init_problems(parsed["init"], model, automem=adapter.ARMS[arm]["automem"], version=version)
-    problems += [f"contamination: {c}" for c in harness.contamination(parsed["calls"], adapter.allowed_paths(arm, sb))]
+    problems += [f"contamination: {c}" for c in harness.contamination(parsed["calls"], adapter.allowed_paths(arm, sb), state)]
     if validate and hasattr(adapter, "valid"):
         problems += adapter.valid(arm, sb, rec)
     outputs, memory = [], []
@@ -183,7 +183,7 @@ class Run:
         raise AssertionError("unreachable")
 
     def adapter_summary(self, arm, sb, rec, validate=True):
-        return summarize(self.adapter, arm, sb, rec, self.model, self.cap, self.version, validate)
+        return summarize(self.adapter, arm, sb, rec, self.model, self.cap, self.version, validate, self.state)
 
     def clean(self, name):
         shutil.rmtree(self.out / "work" / name, ignore_errors=True)

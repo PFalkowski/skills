@@ -219,7 +219,11 @@ class PilotOnly(unittest.TestCase):
 
     def run_with(self, adapter, args, arms_default=None):
         plan = json.loads((PLATFORM / "memory-palace" / "plan.json").read_text())
-        with mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]), \
+        closed = json.loads(json.dumps(plan))
+        closed["calibration"]["open"] = False
+        plan.pop("calibration"), plan.pop("retired_splits")
+        with mock.patch.object(bench, "palace_plan", return_value=closed), \
+                mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]), \
                 mock.patch.object(harness, "read_token", side_effect=ValueError("no token")) as token, \
                 mock.patch.object(bench, "verify_jail") as jail:
             status = bench.run(args, adapter, plan)

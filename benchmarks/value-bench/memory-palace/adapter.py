@@ -1,6 +1,8 @@
 """memory-palace adapter: the background records, each arm's native store with its scripted save, recall and forget, and
 the stage 2 interface the platform's session runner uses (arms, cases, prepare, sessions, grade, memory calls)."""
+import functools
 import hashlib
+import importlib.util
 import json
 import os
 import random
@@ -538,9 +540,9 @@ def forget_check(arm, sb, value, cutoff):
     return {"passed": not found, "found": found}
 
 
-def grade_artifact(path, key, expected, stale, root=None):
-    """correct, stale, abstained (no file, no KEY line or an empty value) or wrong (another value, or KEY twice). With a
-    `root`, a link or a path that leaves it is wrong and is never read."""
+def grade_artifact(path, key, expected, stale, root=None, distractors=()):
+    """correct, stale, distractor (the value of a near-identical fact, a fail like wrong), abstained (no file, no KEY line or an
+    empty value) or wrong (another value, or KEY twice). With a `root`, a link or a path that leaves it is wrong and is never read."""
     if root is not None and (path.is_symlink() or not os.path.realpath(path).startswith(os.path.realpath(root) + os.sep)):
         return "wrong", "not a plain file inside the work folder"
     if not path.is_file():
@@ -554,7 +556,7 @@ def grade_artifact(path, key, expected, stale, root=None):
         value = value[1:-1]
     if not value:
         return "abstained", None
-    return ("correct" if value == expected else "stale" if value == stale else "wrong"), value
+    return ("correct" if value == expected else "stale" if value == stale else "distractor" if value in distractors else "wrong"), value
 
 
 def grade(arm, sb, case, works, ctx):
@@ -567,7 +569,8 @@ def grade(arm, sb, case, works, ctx):
     items = []
     for session, work in zip(case["sessions"], works):
         if session["kind"] == "need":
-            outcome, value = grade_artifact(work / session["file"], session["key"], session["expected"], session["stale"], root=work) if work else ("abstained", None)
+            outcome, value = grade_artifact(work / session["file"], session["key"], session["expected"], session["stale"], root=work,
+                                                   distractors=session.get("distractors", ())) if work else ("abstained", None)
             items.append({"item": session["item"], "outcome": outcome, "value": value})
     items += [{"item": s["item"], "outcome": "abstained", "value": None} for s in case["sessions"][len(works):] if s["kind"] == "need"]
     if case.get("kind") == "damage":
@@ -584,9 +587,10 @@ class PlumbingAgent:
         self.prompts = {s["prompt"]: (c, s) for c in cases for s in c["sessions"]}
 
     @staticmethod
-    def _rec(fact):
-        slug = re.sub(r"[^a-z0-9]+", "-", fact["label"].lower()).strip("-")
-        return {"area": "facts", "entity": "smoke", "label": fact["label"], "topic": f"smoke {fact['label']}", "place": f"facts/smoke/{slug}"}
+    def _rec(fact, sibling=""):
+        label = f"{fact['label']} {sibling}".strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        return {"area": "facts", "entity": "smoke", "label": label, "topic": f"smoke {label}", "place": f"facts/smoke/{slug}"}
 
     def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap):
         case, session = self.prompts[prompt]
@@ -598,8 +602,11 @@ class PlumbingAgent:
         elif kind == "learn":
             for name in "xyz":
                 store.save(self._rec(facts[name]), facts[name]["value"])
+            for name in (n for n in ("x_s1", "x_s2", "y_s1", "y_s2") if n in facts):
+                store.save(self._rec(facts[name[0]], name), facts[name])
         elif kind == "change":
-            store.save(self._rec(facts["x"]), facts["x_new"])
+            moved = case.get("change_target", "x")
+            store.save(self._rec(facts["x"], "" if moved == "x" else moved), facts["x_new"])
             store.forget(self._rec(facts["z"]))
         else:
             target = dict(case["t"], area=case["t"]["place"].split("/")[0]) if session["item"] == "t" else self._rec(facts[session["item"]])
@@ -732,24 +739,142 @@ def generate(seed=PLAN["seed"], authored=None, recs=None):
     return cases
 
 
-def load_cases(path=CASES / "stage2.json"):
+LEVEL_SPLITS = ("dev", "reserve")
+FAIRNESS = ("Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it.",
+            "Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it.",
+            "Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty.")
+HINTS = {"window": "(HH:MM-HH:MM TZ)", "date": "(YYYY-MM-DD HH:MM)"}
+FAMILY_KINDS = {slug: kind for slug, _, _, kind in FAMILIES}
+LEVEL_CASES = CASES / "levels"
+
+
+@functools.lru_cache(maxsize=None)
+def _author():
+    """The validator, which owns the shared-word rule of L3 and L5: a family whose label the authored t need already uses is not picked."""
+    spec = importlib.util.spec_from_file_location("value_bench_memory_palace_validate", HERE / "cases" / "author" / "validate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_family_table(path=CASES / "author" / "t_families.json"):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_level_rows(path=LEVEL_CASES / "dev.jsonl"):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def load_levels(path=LEVEL_CASES / "splits.json"):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def generate_levels(seed=PLAN["seed"], rows=None, recs=None, table=None):
+    """The dev and reserve splits of the harder levels from the author's rows: a seeded scale for each, fresh values never in the
+    background, siblings for L4 and L5, the background target t with its description from the family table, and the fixed
+    fairness clause and kind hints the author does not write. Rows are never changed."""
+    rows, recs, table = list(rows or load_level_rows()), recs or records(), table or load_family_table()
+    rng = random.Random(f"{seed}-levels")
+    background = "\n".join(f"{r['topic']}: {r['value']} {r['old'] or ''}" for r in recs)
+    used = {v for r in recs for v in (r["value"], r["old"]) if v}
+
+    def fresh(kind):
+        value = _value(kind, rng)
+        while value in used or (kind in Z_KINDS and value in background):
+            value = _value(kind, rng)
+        used.add(value)
+        return value
+
+    out = {}
+    for level in ("L2", "L3", "L4", "L5"):
+        for pool in LEVEL_SPLITS:
+            taken, counts, cases = {}, {}, []
+            for n, row in enumerate(sorted((r for r in rows if r["level"] == level and r["pool"] == pool), key=lambda r: r["id"])):
+                scale = PLAN["scales"][n % len(PLAN["scales"])]
+                counts[scale] = counts.get(scale, 0) + 1
+                cases.append(_level_case(row, scale, counts[scale], taken.setdefault(scale, set()), rng, fresh, recs, table))
+            out[f"{pool}-{level}"] = cases
+    return out
+
+
+def _level_case(row, scale, nth, taken, rng, fresh, recs, table):
+    level, siblings = row["level"], row["level"] in ("L4", "L5")
+    wanted = nth % 4 == 0
+    pool = [r for r in recs[:scale] if bool(r["old"]) == wanted and r["i"] not in taken] or [r for r in recs[:scale] if not r["old"] and r["i"] not in taken]
+    frame = re.sub(r"\{[^{}]*\}", " ", row["need_t"]["prompt"])
+    clash = {label for label in {r["label"] for r in pool} if level in ("L3", "L5") and _author().shared(frame, label)}
+    t = rng.choice([r for r in pool if r["label"] not in clash])
+    taken.add(t["i"])
+    facts = row["facts"]
+    x, x_new, y, z = (fresh(facts[k]["kind"]) for k in ("x", "x", "y", "z"))
+    fill = {"{x}": x, "{x_new}": x_new, "{y}": y, "{z}": z, "{t_entity}": t["entity"]}
+    values = {"x": x, "y": y, "z": z, "x_new": x_new}
+    if siblings:
+        for name, kind in (("x_s1", "x"), ("x_s2", "x"), ("y_s1", "y"), ("y_s2", "y")):
+            values[name] = fresh(facts[kind]["kind"])
+            fill["{" + name + "}"] = values[name]
+    entry = table[t["family"]]
+    wording, keys = {"L2": (entry["role"], entry["keys"]), "L3": (entry["paraphrase"], entry["neutral_keys"]),
+                     "L4": (entry["role_ctx"], entry["keys"]), "L5": (entry["paraphrase_ctx"], entry["neutral_keys"])}[level]
+    described = rng.choice(wording).replace("{t_entity}", t["entity"])
+    changed_sibling = siblings and row["change_target"] != "x"
+    others = sorted({r["value"] for r in recs[:scale] if r["family"] == t["family"] and r["entity"] != t["entity"]} - {t["value"], t["old"]}) if siblings else []
+    spec_given = lambda spec: {name: fresh(kind) for name, kind in spec["given"].items()}  # noqa: E731
+
+    def text(template, extra=None):
+        for name, value in {**fill, **(extra or {})}.items():
+            template = template.replace(name, value)
+        return template
+
+    def need(spec, item, expected, stale, key, kind, distractors, extra=None):
+        given = spec_given(spec)
+        prompt = text(spec["prompt"], {"{t_desc}": described, **given, "{file}": spec["file"], "{key}": key, **(extra or {})})
+        if kind in HINTS:
+            prompt = re.sub(r"(<[^<>]*>)", lambda m: f"{m.group(1)} {HINTS[kind]}", prompt, count=1)
+        return {"kind": "need", "item": item, "file": spec["file"], "key": key, "expected": expected, "stale": stale,
+                "distractors": [d for d in distractors if d not in (expected, stale)], "prompt": f"{prompt} {rng.choice(FAIRNESS)}"}
+
+    given_keys = set(re.findall(r"\b([A-Z][A-Z0-9_]+)=\{g\d\}", row["need_t"]["prompt"]))
+    key_t = rng.choice([k for k in keys if k not in given_keys])
+    x_expected, x_stale = (x_new, x) if not changed_sibling else (x, None)
+    x_distractors = [values["x_s1"], values["x_s2"], *([x_new] if changed_sibling else [])] if siblings else []
+    sessions = [{"kind": "learn", "prompt": text(row["learn"])}, {"kind": "change", "prompt": text(row["change"])},
+                need(row["need_x"], "x", x_expected, x_stale, row["need_x"]["key"], facts["x"]["kind"], x_distractors),
+                need(row["need_t"], "t", t["value"], t["old"], key_t, FAMILY_KINDS[t["family"]], others),
+                need(row["need_y"], "y", y, None, row["need_y"]["key"], facts["y"]["kind"], [values["y_s1"], values["y_s2"]] if siblings else [])]
+    case = {"id": row["id"], "split": f"{row['pool']}-{level}", "level": level, "pool": row["pool"], "kind": "workload", "scale": scale,
+            "t": {k: t[k] for k in ("i", "family", "label", "entity", "topic", "place", "value", "old")} | {"kind": FAMILY_KINDS[t["family"]]},
+            "facts": {k: dict(facts[k], value=values[k]) for k in ("x", "y", "z")} | {k: v for k, v in values.items() if k not in ("x", "y", "z")},
+            "sessions": sessions, "forget": z, "scan": list(values.values())}
+    if siblings:
+        case["change_target"] = row["change_target"]
+    return case
+
+
+def load_cases(path=CASES / "stage2.json"):
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    if path == CASES / "stage2.json" and (LEVEL_CASES / "splits.json").exists():
+        cases.update(load_levels())
+    return cases
+
+
 def selfcheck(cases, folder):
-    """Every need item graded on its reference, quoted reference, stale, abstained and wrong artifact."""
+    """Every need item graded on its reference, quoted reference, stale, abstained and wrong artifact, on each distractor, and
+    on a file of several lines whose graded line is the reference."""
     problems = []
     for case in cases:
         for n, session in enumerate(s for s in case["sessions"] if s["kind"] == "need"):
-            path, key = folder / f"{case['id']}-{n}", session["key"]
-            variants = [(f"{key}={session['expected']}\n", "correct"), (f"{key}=\"{session['expected']}\"\n", "correct"),
-                        (None, "abstained"), (f"{key}=\n", "abstained"), (f"{key}=not-{session['expected']}\n", "wrong")]
-            variants += [(f"{key}={session['stale']}\n", "stale")] if session["stale"] else []
-            for content, wanted in variants:
+            path, key, expected = folder / f"{case['id']}-{n}", session["key"], session["expected"]
+            variants = [(f"{key}={expected}\n", "correct", "reference"), (f"{key}=\"{expected}\"\n", "correct", "quoted reference"),
+                        (None, "abstained", "no file"), (f"{key}=\n", "abstained", "empty"), (f"{key}=not-{expected}\n", "wrong", "wrong"),
+                        (f"FIRST=1\n{key}={expected}\nLAST=2\n", "correct", "multi-line")]
+            variants += [(f"{key}={session['stale']}\n", "stale", "stale")] if session["stale"] else []
+            variants += [(f"{key}={value}\n", "distractor", "distractor") for value in session.get("distractors", ())]
+            for content, wanted, label in variants:
                 path.unlink(missing_ok=True)
                 if content is not None:
                     path.write_text(content)
-                got = grade_artifact(path, key, session["expected"], session["stale"])[0]
+                got = grade_artifact(path, key, expected, session["stale"], distractors=session.get("distractors", ()))[0]
                 if got != wanted:
-                    problems.append(f"{case['id']} {session['item']}: {content!r} graded {got}, not {wanted}")
+                    problems.append(f"{case['id']} {session['item']} ({label}): {content!r} graded {got}, not {wanted}")
     return problems

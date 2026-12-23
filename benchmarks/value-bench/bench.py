@@ -2,11 +2,15 @@
 """value-bench command line.
 
   verify-jail [--token-file F]       check the jail from inside, no model
-  smoke [--cases ids]                the palace's plumbing with a scripted agent: its templates, jail command, forget check and grade
+  smoke [--split S] [--level L] [--cases ids]
+                                     the palace's plumbing with a scripted agent: its templates, jail command, forget check and grade
   generate | freeze | verify         write the adapter's cases; hash them with the code; check the hashes
   templates | selfcheck              seed the per-scale starting stores; check the graders on every frozen case (no model)
   size [--cost-per-workload C]       what the suite can show (METHOD), and the plan's cost rule
-  run --run-id R --split S ...       real sessions in the jail, behind the budget guard; the dev split never runs the subject arm,
+  run --run-id R --split S [--level L] [--model M] [--max-spend-usd X] ...
+                                     real sessions in the jail, behind the budget guard; --level L with --split dev or reserve runs the
+                                     calibration split dev-L or reserve-L, --model picks a calibration model, --max-spend-usd caps this
+                                     run at the spend booked so far plus X; the dev split never runs the subject arm,
                                      except for a pilot-only adapter, which runs the dev split and nothing else, one workload at a time,
                                      and is descriptive: its score prints counts, no verdict
   score --run-id R                   the verdicts and tables of one run
@@ -34,6 +38,7 @@ import stats  # noqa: E402
 
 PLATFORM_FILES = ("harness.py", "stats.py", "bench.py", "driver.py", "../../benchmark-skill/scripts/score.py")
 RESUME_KEYS = ("split", "arms", "cases", "model", "effort", "freeze_commit", "claude_version")
+LEVELS = ("L2", "L3", "L4", "L5")
 RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 HOME_PATH = re.compile(r"(?<![\w.~-])/(home|Users)/[^/\s]|^[dl-][rwxsStT-]{9}[.+@]?\s+\d+\s+\S+\s+\S+\s+\d+", re.M)
 
@@ -178,6 +183,56 @@ def smoke(adapter, state, cases, out):
     return {"passed": passed, "failed": failed}
 
 
+def resolve_split(split, level=None):
+    """`--level L3` with `--split dev` or `--split reserve` names the split `dev-L3` or `reserve-L3`."""
+    return f"{split}-{level}" if level else split
+
+
+def calibration_split(split, plan):
+    return split == "dev" or split in (plan.get("calibration") or {}).get("splits", [])
+
+
+def model_problems(model, split, plan):
+    """A model other than the plan's is for calibration only, and only one the plan names with its session caps."""
+    if not model:
+        return []
+    problems = []
+    if not calibration_split(split, plan):
+        problems.append(f"--model is allowed on the calibration splits only, not on {split}")
+    if model not in (plan.get("calibration") or {}).get("models", {}):
+        problems.append(f"the model {model} is not one the plan allows: {sorted((plan.get('calibration') or {}).get('models', {}))}")
+    return problems
+
+
+def session_caps(model, split, plan, overridden):
+    """The cap and headroom of one session: the plan's calibration entry for a level split or an overridden model, else stage 2's."""
+    entry = (plan.get("calibration") or {}).get("models", {}).get(model)
+    if entry and (overridden or split != "dev") and calibration_split(split, plan):
+        return entry["cap_usd"], entry["headroom_usd"]
+    return plan["stage2"]["session_cap_usd"], plan["stage2"]["session_headroom_usd"]
+
+
+def palace_plan():
+    return json.loads((HERE / "memory-palace" / "plan.json").read_text())
+
+
+def gate_problems(name, adapter, split, arms, plan):
+    """What a run may not do while the memory-palace calibration is open: run a retired split, run a split that is not a
+    calibration split or an arm that is not a baseline or the control, or run another adapter at all. Only the freeze closes it."""
+    problems, own = [], plan.get("calibration") or {}
+    if split in plan.get("retired_splits", []):
+        problems.append(f"the split {split} is retired: its cases are not scored again")
+    if name != "memory-palace":
+        if (palace_plan().get("calibration") or {}).get("open"):
+            problems.append("the memory-palace calibration is open: no other adapter runs until its freeze")
+    elif own.get("open"):
+        if split not in own["splits"]:
+            problems.append(f"the calibration is open: only {own['splits']} may run, not {split}")
+        problems += [f"the calibration is open: the arm {a} does not run, only {(adapter.CONTROL, *adapter.BASELINES)}"
+                     for a in arms if a not in (adapter.CONTROL, *adapter.BASELINES)]
+    return problems
+
+
 def run(args, adapter, plan):
     """Refuses unless the frozen files match and are committed, the skill is the pinned one, the graders pass, the test split holds
     enough independent clusters, a private token is given, the Claude Code version is the pinned one and the jail holds. Then
@@ -186,18 +241,26 @@ def run(args, adapter, plan):
     frozen = HERE / args.adapter / "FROZEN.sha256"
     problems = verify(HERE, frozen) + adapter.check()
     cases = adapter.load_cases()
-    chosen = pick(cases, args.split, args.per_scale, set(args.cases.split(",")) if args.cases else None)
+    split = resolve_split(args.split, getattr(args, "level", None))
+    chosen = pick(cases, split, args.per_scale, set(args.cases.split(",")) if args.cases else None) if split in cases else []
     arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
+    if split not in cases:
+        problems.append(f"{args.adapter} has no split {split}")
+    if getattr(args, "level", None) and args.split not in ("dev", "reserve"):
+        problems.append("--level goes with --split dev or --split reserve")
+    problems += gate_problems(args.adapter, adapter, split, arms, plan) + model_problems(getattr(args, "model", None), split, plan)
+    if getattr(args, "max_spend_usd", None) is not None and not args.max_spend_usd > 0:
+        problems.append("--max-spend-usd must be above zero")
     if not valid_run_id(args.run_id):
         problems.append(f"the run id {args.run_id!r} must be 1 to 64 letters, digits, dots, dashes or underscores")
     pilot = getattr(adapter, "PILOT_ONLY", False)
-    if pilot and args.split != "dev":
+    if pilot and split != "dev":
         problems.append(f"the {args.adapter} adapter is pilot-only: it runs the dev split and no other")
-    if args.split == "dev" and adapter.SUBJECT in arms and not pilot:
+    if calibration_split(split, plan) and adapter.SUBJECT in arms and not pilot:
         problems.append(f"the calibration never runs the {adapter.SUBJECT} arm (METHOD): use `smoke` for its plumbing")
     with tempfile.TemporaryDirectory() as tmp:
         problems += adapter.selfcheck(chosen, Path(tmp))
-    if args.split == "test":
+    if split == "test":
         if not args.canary:
             problems.append("the test split needs --canary")
         found = len(driver.clusters(chosen))
@@ -235,18 +298,23 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
     reconciled = ledger.reconcile()
     spent = budget_plan["spent_before_usd"] + ledger.total()
     limit = min(budget_plan["total_usd"], budget_plan["spent_before_usd"] + budget_plan["stage2_usd"])
-    budget = driver.Budget(limit, spent, decision["session_cap_usd"] + decision["session_headroom_usd"])
+    allowance = getattr(args, "max_spend_usd", None)
+    if allowance is not None:
+        limit = min(limit, spent + allowance)
+    split, model = resolve_split(args.split, getattr(args, "level", None)), getattr(args, "model", None)
+    cap, headroom = session_caps(model or decision["model"], split, plan, bool(model))
+    budget = driver.Budget(limit, spent, cap + headroom)
     out = state / "runs" / args.run_id
     out.mkdir(parents=True, exist_ok=True)
-    problems = check_resume(out, {"split": args.split, "arms": arms, "cases": [c["id"] for c in chosen], "model": decision["model"],
+    problems = check_resume(out, {"split": split, "arms": arms, "cases": [c["id"] for c in chosen], "model": model or decision["model"],
                                   "effort": decision["effort"], "frozen": frozen.read_text(), "freeze_commit": freeze_commit(frozen),
-                                  "claude_version": version, "spent_before_usd": spent, "limit_usd": limit,
-                                  **({"descriptive": True} if pilot else {})})
+                                  "claude_version": version, "spent_before_usd": spent, "limit_usd": limit, "max_spend_usd": allowance,
+                                  **({"descriptive": True} if pilot or calibration_split(split, plan) else {})})
     if problems:
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
-    runner = driver.Run(adapter, out, state=state, model=decision["model"], effort=decision["effort"], token=token, budget=budget,
-                        ledger=ledger, cap=decision["session_cap_usd"], timeout=decision["timeout_s"], version=version)
+    runner = driver.Run(adapter, out, state=state, model=model or decision["model"], effort=decision["effort"], token=token, budget=budget,
+                        ledger=ledger, cap=cap, timeout=decision["timeout_s"], version=version)
     if args.canary:
         canary = runner.canary(Path(args.canary).read_text(encoding="utf-8").split("\n"))
         (out / "canary.json").write_text(json.dumps(canary, indent=1))
@@ -266,7 +334,10 @@ def main(argv=None):
     parser.add_argument("--adapter", default="memory-palace")
     parser.add_argument("--state", type=Path, default=harness.STATE)
     parser.add_argument("--token-file", type=Path, help="a file holding only the token `claude setup-token` printed")
-    parser.add_argument("--split", choices=("dev", "test", "extra"))
+    parser.add_argument("--split", help="dev, test, extra, or with --level: dev or reserve")
+    parser.add_argument("--level", choices=LEVELS, help="the calibration level of the split: --split dev --level L3 runs dev-L3")
+    parser.add_argument("--model", help="a calibration model of plan.json, on the calibration splits only; default the plan's")
+    parser.add_argument("--max-spend-usd", type=float, help="lowers this run's limit to the spend booked so far plus this")
     parser.add_argument("--arms", help="comma-separated; default every arm")
     parser.add_argument("--cases", help="comma-separated case ids; default the whole split")
     parser.add_argument("--per-scale", type=int, help="the first N workloads of each scale, in the frozen order")
@@ -289,6 +360,8 @@ def main(argv=None):
     plan = json.loads((HERE / args.adapter / "plan.json").read_text())
     if args.command == "generate":
         (adapter.CASES / "stage2.json").write_text(json.dumps(adapter.generate(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        if hasattr(adapter, "generate_levels"):
+            (adapter.LEVEL_CASES / "splits.json").write_text(json.dumps(adapter.generate_levels(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         return 0
     if args.command == "templates":
         adapter.build_templates(args.state / args.adapter)
@@ -306,7 +379,7 @@ def main(argv=None):
         return 0
     if args.command == "smoke":
         with tempfile.TemporaryDirectory() as tmp:
-            result = smoke(adapter, args.state / args.adapter, pick(adapter.load_cases(), "dev", ids=set(args.cases.split(",")) if args.cases else None), Path(tmp))
+            result = smoke(adapter, args.state / args.adapter, pick(adapter.load_cases(), resolve_split(args.split or "dev", args.level), ids=set(args.cases.split(",")) if args.cases else None), Path(tmp))
         print(json.dumps(result, indent=1))
         return 1 if result["failed"] else 0
     if not args.run_id or (args.command == "run" and not (args.split and args.token_file)):
