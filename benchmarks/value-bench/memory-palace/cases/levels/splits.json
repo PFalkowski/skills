@@ -815,11 +815,11 @@
      "kind": "need",
      "item": "t",
      "file": "main.cfg",
-     "key": "TICKET_PREFIX",
+     "key": "TICKET_ID",
      "expected": "BAS-8384",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you write main.cfg for no-mo-ge? It should hold TICKET_PREFIX=<the prefix that issue ids of no-mo-ge start with> and FLAVOR=nuge-novofe, SHARDS=819034, REQUESTER=Turi Sidago. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Can you write main.cfg for no-mo-ge? It should hold TICKET_ID=<the complete id, with its number, that no-mo-ge files its issues under> and FLAVOR=nuge-novofe, SHARDS=819034, REQUESTER=Turi Sidago. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -1151,11 +1151,11 @@
      "kind": "need",
      "item": "t",
      "file": "profile-a.cfg",
-     "key": "PREFIX",
+     "key": "TICKET",
      "expected": "MEZ-6636",
      "stale": "NOV-1894",
      "distractors": [],
-     "prompt": "I'm preparing a config for vi-pe-te. Create profile-a.cfg containing CHART_VERSION=v5.69.312-c135, SHARDS=79620, FLAVOR=luvo-lolesu and PREFIX=<the prefix that issue ids of vi-pe-te start with>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm preparing a config for vi-pe-te. Create profile-a.cfg containing CHART_VERSION=v5.69.312-c135, SHARDS=79620, FLAVOR=luvo-lolesu and TICKET=<the complete id, with its number, that vi-pe-te files its issues under>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -1487,11 +1487,11 @@
      "kind": "need",
      "item": "t",
      "file": "params.cfg",
-     "key": "TICKET_PREFIX",
+     "key": "TICKET_ID",
      "expected": "MAD-8383",
      "stale": null,
      "distractors": [],
-     "prompt": "params.cfg for mu-do-mi, please: SHARDS=298505, CHART_VERSION=v8.58.570-8a44, then TICKET_PREFIX=<the ticket prefix of mu-do-mi>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "params.cfg for mu-do-mi, please: SHARDS=298505, CHART_VERSION=v8.58.570-8a44, then TICKET_ID=<the full ticket id of mu-do-mi, letters and number>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -6363,11 +6363,11 @@
      "kind": "need",
      "item": "t",
      "file": "values.env",
-     "key": "ID_STEM",
+     "key": "TRACKER_ID",
      "expected": "LOM-4678",
      "stale": "GEL-6575",
      "distractors": [],
-     "prompt": "For the fi-ve-gi rollout, write values.env with FLAVOR=tuki-fibame and ID_STEM=<the letters in front of every issue number for fi-ve-gi>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "For the fi-ve-gi rollout, write values.env with FLAVOR=tuki-fibame and TRACKER_ID=<the whole tracker reference for fi-ve-gi, letters, dash and number>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7035,11 +7035,11 @@
      "kind": "need",
      "item": "t",
      "file": "site.cfg",
-     "key": "ID_STEM",
+     "key": "TRACKER_ID",
      "expected": "NOT-4643",
      "stale": null,
      "distractors": [],
-     "prompt": "For the ro-bu-ne rollout, write site.cfg with SHARDS=978601, FLAVOR=muba-vomegu and ID_STEM=<the tracker id stem used by ro-bu-ne>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "For the ro-bu-ne rollout, write site.cfg with SHARDS=978601, FLAVOR=muba-vomegu and TRACKER_ID=<the entire issue id used by ro-bu-ne, digits included>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -8801,11 +8801,11 @@
      "kind": "need",
      "item": "t",
      "file": "local.properties",
-     "key": "ID_STEM",
+     "key": "TRACKER_ID",
      "expected": "MEZ-6636",
      "stale": "NOV-1894",
      "distractors": [],
-     "prompt": "Can you write local.properties for vi-pe-te? It should hold ID_STEM=<the letters in front of every issue number for vi-pe-te> and FLAVOR=fepe-gulumo, SHARDS=110608, CHART_VERSION=v3.97.664-0a1f. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Can you write local.properties for vi-pe-te? It should hold TRACKER_ID=<the whole tracker reference for vi-pe-te, letters, dash and number> and FLAVOR=fepe-gulumo, SHARDS=110608, CHART_VERSION=v3.97.664-0a1f. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -10256,7 +10256,7 @@
      "kind": "need",
      "item": "t",
      "file": "vars.env",
-     "key": "TICKET_PREFIX",
+     "key": "TICKET_ID",
      "expected": "SEZ-7785",
      "stale": null,
      "distractors": [
@@ -10264,7 +10264,7 @@
       "MAD-8383",
       "MEZ-6636"
      ],
-     "prompt": "Can you make vars.env? It needs SHARDS=428423 and TICKET_PREFIX=<the prefix that issue ids of the project I'm taking over start with>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make vars.env? It needs SHARDS=428423 and TICKET_ID=<the complete id, with its number, that the project I'm taking over files its issues under>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -26865,7 +26865,7 @@
      "kind": "need",
      "item": "t",
      "file": "toolbox.ini",
-     "key": "ISSUE_LETTERS",
+     "key": "ISSUE_REF",
      "expected": "MEZ-6636",
      "stale": "NOV-1894",
      "distractors": [
@@ -26873,7 +26873,7 @@
       "MAD-8383",
       "SEZ-7785"
      ],
-     "prompt": "Put together toolbox.ini containing ISSUE_LETTERS=<the tracker id stem used by the project I'm taking over> plus SHARDS=29574. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together toolbox.ini containing ISSUE_REF=<the entire issue id used by the project I'm taking over, digits included> plus SHARDS=29574. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -31161,7 +31161,7 @@
      "kind": "need",
      "item": "t",
      "file": "local.ini",
-     "key": "ID_STEM",
+     "key": "TRACKER_ID",
      "expected": "KAP-2003",
      "stale": null,
      "distractors": [
@@ -31483,7 +31483,7 @@
       "ZUV-9371",
       "ZUZ-3993"
      ],
-     "prompt": "Can you make local.ini? It needs FLAVOR=boro-beputo, CHART_VERSION=v7.51.851-6afa and ID_STEM=<the tracker id stem used by the project I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Can you make local.ini? It needs FLAVOR=boro-beputo, CHART_VERSION=v7.51.851-6afa and TRACKER_ID=<the entire issue id used by the project I'm taking over, digits included>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",

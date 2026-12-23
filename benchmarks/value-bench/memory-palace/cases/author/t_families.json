@@ -569,28 +569,28 @@
  "ticket": {
   "kind": "code",
   "role": [
-   "the ticket prefix of {t_entity}",
-   "the prefix that issue ids of {t_entity} start with"
+   "the full ticket id of {t_entity}, letters and number",
+   "the complete id, with its number, that {t_entity} files its issues under"
   ],
   "paraphrase": [
-   "the letters in front of every issue number for {t_entity}",
-   "the tracker id stem used by {t_entity}"
+   "the whole tracker reference for {t_entity}, letters, dash and number",
+   "the entire issue id used by {t_entity}, digits included"
   ],
   "role_ctx": [
-   "the ticket prefix of the service I'm taking over",
-   "the prefix that issue ids of the project I'm taking over start with"
+   "the full ticket id of the service I'm taking over, letters and number",
+   "the complete id, with its number, that the project I'm taking over files its issues under"
   ],
   "paraphrase_ctx": [
-   "the letters in front of every issue number for the service I'm taking over",
-   "the tracker id stem used by the project I'm taking over"
+   "the whole tracker reference for the service I'm taking over, letters, dash and number",
+   "the entire issue id used by the project I'm taking over, digits included"
   ],
   "keys": [
-   "TICKET_PREFIX",
-   "PREFIX"
+   "TICKET_ID",
+   "TICKET"
   ],
   "neutral_keys": [
-   "ISSUE_LETTERS",
-   "ID_STEM"
+   "ISSUE_REF",
+   "TRACKER_ID"
   ]
  },
  "theme": {

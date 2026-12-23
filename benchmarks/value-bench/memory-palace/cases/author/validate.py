@@ -50,6 +50,7 @@ KIND_RULES = {
     "port": ([], ["url", "address", "host"], ["HOST", "URL", "ADDR"]),
     "host": ([], ["url", "port", "ip"], ["PORT", "URL"]),
     "name": ([], ["email", "handle", "username", "login"], ["EMAIL"]),
+    "code": ([], ["prefix", "stem", "suffix", "in front of"], ["PREFIX", "STEM", "SUFFIX"]),
 }
 
 

@@ -166,6 +166,28 @@ class FamilyTable(unittest.TestCase):
         self.assertTrue(any("kind window" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
 
 
+class WholeIdFamily(unittest.TestCase):
+    def test_a_code_family_described_as_a_part_of_the_id_is_caught(self):
+        for field, text in (("paraphrase", "the letters in front of every issue number for {t_entity}"),
+                            ("role", "the ticket prefix of {t_entity}"), ("paraphrase", "the tracker id stem used by {t_entity}")):
+            bad = copy.deepcopy(TABLE)
+            bad["ticket"][field][0] = text
+            self.assertTrue(any("kind code" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)), text)
+
+    def test_a_code_family_keyed_as_a_prefix_is_caught(self):
+        bad = copy.deepcopy(TABLE)
+        bad["ticket"]["keys"][0] = "TICKET_PREFIX"
+        self.assertTrue(any("kind code" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
+
+    def test_no_ticket_case_asks_for_a_part_of_the_stored_id(self):
+        cases = [c for split in adapter.load_levels().values() for c in split if c["t"]["family"] == "ticket"]
+        self.assertTrue(cases)
+        for case in cases:
+            prompt = case["sessions"][3]["prompt"].lower()
+            self.assertFalse(re.search(r"prefix|stem|in front", prompt), case["id"])
+            self.assertIn("-", case["t"]["value"])
+
+
 class FixedText(unittest.TestCase):
     def test_the_clauses_and_hints_share_no_content_word_with_any_label(self):
         labels = [label for rows in ROWS for label in (f["label"] for f in rows["facts"].values())]
