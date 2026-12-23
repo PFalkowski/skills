@@ -12,7 +12,7 @@ metadata:
 
 Compare any two prompts or skills, A and B; neither needs to be a Git revision.
 Determine whether B improves the intended outcome, regresses, is practically
-equivalent or, for a claim of the same behaviour at lower cost, keeps at least half of A's shown effect over the no-skill control. Return **INCONCLUSIVE** when evidence cannot decide; identical sample
+equivalent or, for a claim of the same behaviour at lower cost, keeps a declared share of A's shown effect over the no-skill control, half by default. Return **INCONCLUSIVE** when evidence cannot decide; identical sample
 scores are not proof of equivalence. Keep local inference as the default.
 Whether a skill's description makes it load for the right requests is a separate
 question this skill does not answer; use the description loop in Anthropic's
@@ -116,11 +116,12 @@ run. Any change to a case, grader or prompt contract voids every earlier score.
 The scorer returns **IMPROVEMENT**, **REGRESSION**, **NON_INFERIOR**,
 **NO_MEANINGFUL_CHANGE**, **INCONCLUSIVE** or **INVALID**. IMPROVEMENT rejects "B does
 nothing": the interval of B minus A lies above 0, however small the gain, so state its size
-and the effect in every stratum. A claim of the same behaviour at lower cost is declared
+and the effect in every stratum. For every claim, an interval of B minus A wholly below 0 is a
+REGRESSION, inside the margin or not. A claim of the same behaviour at lower cost is declared
 before the run (`non_inferior` and the saving) and passes as NON_INFERIOR, the lower end
-above minus half the lower end of A's effect over the control, or as IMPROVEMENT; an interval
-of B minus A wholly below 0 is a REGRESSION ([METHOD.md](METHOD.md) § Same behaviour at lower
-cost). Introduced or shared critical failures block promotion.
+above minus half the lower end of A's effect over the control, or as IMPROVEMENT. A declared
+`preserved_share` from 0 to 0.5 replaces that half by one minus the share ([METHOD.md](METHOD.md)
+§ Same behaviour at lower cost). Introduced or shared critical failures block promotion.
 Other decisive verdicts require the predeclared assumptions and confidence interval to
 support them. Report shared failures and the absolute quality floor even when the
 variants agree. Token or latency savings do not override quality gates.

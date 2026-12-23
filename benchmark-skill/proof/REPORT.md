@@ -2,7 +2,7 @@
 
 Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), the fixed-margin rule for a same-behaviour claim: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`), `m2_results.json` and `m2_past.json` (section (g), **the current rule for a same-behaviour claim**: `python3 m2_proof.py`, `python3 m2_past.py`, plan in `m2-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), the fixed-margin rule for a same-behaviour claim: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`), `m2_results.json` and `m2_past.json` (section (g), the derived margin as first built: `python3 m2_proof.py`, `python3 m2_past.py`, plan in `m2-plan.json`), `m2_addendum_results.json` and `m2_addendum_past.json` (section (h), **the current rule for a same-behaviour claim and for a block below 0**: `python3 m2_addendum.py`, `python3 m2_addendum_past.py`, plan in `m2-addendum-plan.json`). Sections (f) to (h) read the rules they prove from git, so they rebuild after later changes; the earlier sections run the current scripts. The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -649,6 +649,93 @@ B is 5 points worse. No size up to 800 cases passes it under either rule; under 
 | unslop on real prose; a critical case failed, which no margin rule reaches | adapted skill against the upstream one | REGRESSION | REGRESSION | REGRESSION | none | not applicable |
 
 **Not measured.** Any model session; a ladder of several suites under `non_inferior`; a control on a subsample of the cases; per-edit claims; more than three strata. The planner's case model draws the control apart from A, which this proof's "control apart" structure matches; the cases needed for suites whose control shares A's difficulty were not tabulated.
+
+## (h) Addendum after review: the shares allowed and a block below 0 for every claim
+
+The review of PR #595 measured a B on the boundary of a declared share of 0.9 or 0.95 passing about 4% of the time, above the 2.5% the rule allows; the share is now capped at 0.5. The block on an interval of B minus A wholly below 0 now covers every claim, not only `non_inferior` and the production run, and the full claim's upper end counts as below 0 only when the exact sign test agrees. This is a new frozen experiment: `m2-addendum-plan.json`, with its claim, grid, seeds, trial counts and pass criteria, was committed before the scored run of `m2_addendum.py` (15 minutes on a busy 32-core machine; raw counts in `m2_addendum_results.json`). Section (g) and its files are unchanged. Both scorers are read from git at commit 0790eb2; 400 random run files were scored by `score.analyze` as a check of the replica. The case model is that of section (g). False passes run with the other gates off, as in (g); a harmless B runs with every gate, the stratum rule and futility on, as shipped.
+
+**Pass criteria.**
+- R passed: every share above 0.5 or below 0 is INVALID in `efficient.py analyze`, `efficient.py plan` and `score.py`, and 0.0, 0.1, 0.25, 0.4, 0.5 are accepted.
+- C1 passed: a B that keeps exactly the declared share passes at most 2.50% of the time, by share: 0.0 passed, 0.1 passed, 0.25 passed, 0.4 passed, 0.5 passed.
+- C2 passed: a B equal to A is a REGRESSION within each claim's one-sided level, by a binomial test of each of 720 row-and-claim pairs at 5% divided by their number.
+- C3 passed: in the design with two edits, a REGRESSION on any of its three claims stays within 5%, by the same test over 96 rows.
+- The rule that ran matches the files in `scripts/` at the run.
+
+**Shares.**
+
+| Share | efficient analyze | efficient plan | score.py |
+|---|---|---|---|
+| -0.1 | INVALID | INVALID | INVALID |
+| 0.55 | INVALID | INVALID | INVALID |
+| 0.6 | INVALID | INVALID | INVALID |
+| 0.75 | INVALID | INVALID | INVALID |
+| 0.9 | INVALID | INVALID | INVALID |
+| 0.95 | INVALID | INVALID | INVALID |
+| 1.0 | INVALID | INVALID | INVALID |
+| 1.5 | INVALID | INVALID | INVALID |
+| 0.0 | accepted | accepted | accepted |
+| 0.1 | accepted | accepted | accepted |
+| 0.25 | accepted | accepted | accepted |
+| 0.4 | accepted | accepted | accepted |
+| 0.5 | accepted | accepted | accepted |
+
+**False passes, worst row by share** (2000 experiments per row; 6 baselines, 4 sizes from 20 to 250 cases, 5 case structures, and three strata for `efficient.py`):
+
+| Share kept, f | efficient.py, one look | efficient.py, three looks | score.py |
+|---|---|---|---|
+| 0.0 | 0.15% (135 rows) | 0.05% (135 rows) | 0.00% (120 rows) |
+| 0.1 | 0.30% (135 rows) | 0.15% (135 rows) | 0.00% (120 rows) |
+| 0.25 | 0.30% (135 rows) | 0.15% (135 rows) | 0.00% (120 rows) |
+| 0.4 | 0.40% (135 rows) | 0.20% (135 rows) | 0.00% (120 rows) |
+| 0.5 | 0.65% (135 rows) | 0.25% (135 rows) | 0.00% (120 rows) |
+
+**A harmless B, by claim** (3000 experiments per row; B equal to A, 4 baselines, 4 sizes, 3 case structures):
+
+| Claim | Looks | Verdict of | Rows | Level | REGRESSION, worst row | Mean |
+|---|---|---|---|---|---|---|
+| gain | 1 | the full claim | 48 | 2.50% | 2.47% | 1.15% |
+| gain | 3 | the full claim | 48 | 2.50% | 1.77% | 0.81% |
+| new skill | 1 | the full claim | 48 | 2.50% | 2.30% | 1.15% |
+| new skill | 3 | the full claim | 48 | 2.50% | 1.83% | 0.84% |
+| same behaviour | 1 | the full claim | 48 | 2.50% | 2.37% | 1.13% |
+| same behaviour | 3 | the full claim | 48 | 2.50% | 1.67% | 0.77% |
+| production | 1 | the full claim | 48 | 2.50% | 2.03% | 1.08% |
+| two edits | 1 | the full claim | 48 | 2.50% | 2.43% | 1.15% |
+| two edits | 1 | edit e0 | 48 | 1.25% | 1.87% | 1.16% |
+| two edits | 1 | edit e1 | 48 | 1.25% | 1.93% | 1.21% |
+| two edits | 1 | any of the three | 48 | 5.00% | 4.57% | 3.19% |
+| two edits | 3 | edit e1 | 48 | 1.25% | 1.53% | 0.92% |
+| two edits | 3 | the full claim | 48 | 2.50% | 1.87% | 0.86% |
+| two edits | 3 | edit e0 | 48 | 1.25% | 1.43% | 0.95% |
+| two edits | 3 | any of the three | 48 | 5.00% | 3.67% | 2.50% |
+| score gain | 1 | the full claim | 48 | 2.50% | 0.27% | 0.07% |
+| score same behaviour | 1 | the full claim | 48 | 2.50% | 0.27% | 0.08% |
+
+Each edit's claim has no exact sign test, unlike the full claim, so its mean sits near its level and single rows go above it; every row stays within the binomial test of C2.
+
+**Past scored runs, for information only.** `m2_addendum_past.py` reruns the stored rows of the efficient-design runs as published, under the block for `non_inferior` and production only (commit 1706730) and under the block for every claim, and reads the published interval of the others. No published interval lies wholly below 0, so no verdict changes. The skill-surface runs were published as INCONCLUSIVE under the `efficient.py` of 0df02f8, as their frozen design requires; under any rule since #567 they read IMPROVEMENT, which this change does not touch.
+
+| Scored run | Published verdict | Block for `non_inferior` and production only | Block for every claim | Interval | Changes |
+|---|---|---|---|---|---|
+| disk-space script, sonnet | INCONCLUSIVE | full INCONCLUSIVE skill not visible | full INCONCLUSIVE skill not visible | [0.162, 0.412] | no |
+| incremental preflight (442), sonnet | INCONCLUSIVE | full INCONCLUSIVE futility | full INCONCLUSIVE futility | [-0.212, 0.345] | no |
+| manager save-tokens rung 2 (443-444), sonnet | INCONCLUSIVE | full the run would go on: waiting for look 2 | full the run would go on: waiting for look 2 | [-0.112, 0.314] | no |
+| disk-space script, opus | INCONCLUSIVE | full INCONCLUSIVE skill not visible | full INCONCLUSIVE skill not visible | [0.042, 0.402] | no |
+| incremental preflight (442), opus | INCONCLUSIVE | full INCONCLUSIVE quality floor or critical case not met | full INCONCLUSIVE quality floor or critical case not met | [-0.587, 0.747] | no |
+| manager save-tokens rung 2 (443-444), opus | INCONCLUSIVE | full INCONCLUSIVE interval straddles the margin | full INCONCLUSIVE interval straddles the margin | [-0.505, 0.195] | no |
+| skill surface, claude-sonnet-5-5; published under efficient.py of 0df02f8 | INCONCLUSIVE | full IMPROVEMENT | full IMPROVEMENT | [0.019, 0.118] | no |
+| skill surface, claude-opus-5-5; published under efficient.py of 0df02f8 | INCONCLUSIVE | full IMPROVEMENT | full IMPROVEMENT | [0.011, 0.127] | no |
+| go-go-go background wait, opus | IMPROVEMENT | not rerun | not rerun | [0.325, 0.595] | no |
+| slice review (439), opus | IMPROVEMENT | not rerun | not rerun | [0.279, 0.636] | no |
+| slice review (439), sonnet | IMPROVEMENT | not rerun | not rerun | [0.305, 0.636] | no |
+| filing bar (440), sonnet | IMPROVEMENT | not rerun | not rerun | [0.163, 0.465] | no |
+| filing bar (440), opus | IMPROVEMENT | not rerun | not rerun | [0.186, 0.492] | no |
+| light tier (441), opus | REGRESSION | not rerun | not rerun | [0.041, 0.449] | no |
+| light tier (441), sonnet | INCONCLUSIVE | not rerun | not rerun | [0.059, 0.473] | no |
+| sweep fallback (e2), sonnet, step 2: its rows are not in the repository and no interval of A over the control is recorded, so M1 cannot be computed | NO_MEANINGFUL_CHANGE | not rerun | not rerun | [-0.045, 0.088] | no |
+| unslop on real prose; a critical case failed, which no margin rule reaches | REGRESSION | not rerun | not rerun | not applicable | no |
+
+**Not measured.** Shares between the grid points rest on the large-sample bound in METHOD.md, not on a measurement. Designs with more than two edits or three strata, a control on a subsample of the cases, a ladder of several suites, and a B worse than A by less than its claim's margin (the power of the new block) are not measured here.
 
 ## Not validated
 

@@ -16,6 +16,9 @@ NI_PLAN = json.loads((HERE / "ni-plan.json").read_text(encoding="utf-8"))
 M2 = json.loads((HERE / "m2_results.json").read_text(encoding="utf-8"))
 M2_PAST = json.loads((HERE / "m2_past.json").read_text(encoding="utf-8"))
 M2_PLAN = json.loads((HERE / "m2-plan.json").read_text(encoding="utf-8"))
+ADD = json.loads((HERE / "m2_addendum_results.json").read_text(encoding="utf-8"))
+ADD_PAST = json.loads((HERE / "m2_addendum_past.json").read_text(encoding="utf-8"))
+ADD_PLAN = json.loads((HERE / "m2-addendum-plan.json").read_text(encoding="utf-8"))
 MIX_CASES = {"slice": 72, "filing": 78, "tier": 44}
 MIX = {"slice": "slice review (2 strata, 72 cases)", "filing": "filing bar (3 strata, 78 cases)", "tier": "light tier (2 strata, 44 cases)"}
 pct = lambda x, n: f"{100 * x / n:.2f}%"
@@ -449,11 +452,79 @@ B is 5 points worse. No size up to 800 cases passes it under either rule; under 
 {m2_past_table()}
 **Not measured.** Any model session; a ladder of several suites under `non_inferior`; a control on a subsample of the cases; per-edit claims; more than three strata. The planner's case model draws the control apart from A, which this proof's "control apart" structure matches; the cases needed for suites whose control shares A's difficulty were not tabulated.
 """
+add_passed = lambda c: "passed" if ADD["criteria"][c]["passed"] else "**FAILED**"
+ADD_SCORERS = (("efficient.py, one look", "same behaviour", 1), ("efficient.py, three looks", "same behaviour", 3), ("score.py", "score same behaviour", 1))
+
+
+def add_false_pass_table():
+    out = []
+    for share in ADD_PLAN["false_pass"]["shares"]:
+        cells = []
+        for _, claim, looks in ADD_SCORERS:
+            chosen = [r for r in ADD["rows"] if r["part"] == "false_pass" and r["share"] == share and r["claim"] == claim and len(r["looks"]) == looks]
+            cells.append(f"{ex(max(r['rates']['full']['pass'] for r in chosen))} ({len(chosen)} rows)")
+        out.append(f"| {share} | " + " | ".join(cells) + " |")
+    return rows(out, ("| Share kept, f | " + " | ".join(label for label, _, _ in ADD_SCORERS) + " |", "|---|---|---|---|"))
+
+
+def add_false_block_table():
+    out = []
+    for claim, looks in ADD_PLAN["false_block"]["claims"]:
+        chosen = [r for r in ADD["rows"] if r["part"] == "false_block" and r["claim"] == claim and r["looks"] == looks]
+        for name in chosen[0]["rates"]:
+            rates = [r["rates"][name]["regression"] for r in chosen]
+            level = ADD_PLAN["pass_criteria"]["C3_level"] if name == "any" else ADD_PLAN["pass_criteria"]["C2_level"] / (1 if name == "full" else ADD_PLAN["claims"][claim].get("edits", 1))
+            label = {"full": "the full claim", "any": "any of the three"}.get(name, f"edit {name}")
+            out.append(f"| {claim} | {len(looks)} | {label} | {len(chosen)} | {ex(level)} | {ex(max(rates))} | {ex(sum(rates) / len(rates))} |")
+    return rows(out, ("| Claim | Looks | Verdict of | Rows | Level | REGRESSION, worst row | Mean |", "|---|---|---|---|---|---|---|"))
+
+
+def add_refusal_table():
+    out = [f"| {share} | " + " | ".join("INVALID" if got else "accepted" for got in where.values()) + " |" for share, where in ADD["refusals"].items()]
+    return rows(out, ("| Share | " + " | ".join(next(iter(ADD["refusals"].values()))) + " |", "|---|---|---|---|"))
+
+
+def add_past_table():
+    show = lambda v: "; ".join(f"{k} {x}" for k, x in v.items()) if isinstance(v, dict) else v
+    out = [f"| {r['run']} | {r['published']} | {show(r.get('block_for_non_inferior_only', 'not rerun'))} | {show(r.get('block_for_every_claim', 'not rerun'))} | "
+           f"{'not applicable' if not (r.get('interval_at_last_look') or r.get('interval')) else '[{:.3f}, {:.3f}]'.format(*(r.get('interval_at_last_look') or r['interval']))} | "
+           f"{'yes' if r['changes'] else 'no'} |" for r in ADD_PAST]
+    return rows(out, ("| Scored run | Published verdict | Block for `non_inferior` and production only | Block for every claim | Interval | Changes |", "|---|---|---|---|---|---|"))
+
+
+adds = ADD["summary"]
+add_section = f"""## (h) Addendum after review: the shares allowed and a block below 0 for every claim
+
+The review of PR #595 measured a B on the boundary of a declared share of 0.9 or 0.95 passing about 4% of the time, above the 2.5% the rule allows; the share is now capped at {ADD_PLAN['refusal']['allowed'][-1]}. The block on an interval of B minus A wholly below 0 now covers every claim, not only `non_inferior` and the production run, and the full claim's upper end counts as below 0 only when the exact sign test agrees. This is a new frozen experiment: `m2-addendum-plan.json`, with its claim, grid, seeds, trial counts and pass criteria, was committed before the scored run of `m2_addendum.py` ({ADD['seconds'] // 60} minutes on a busy 32-core machine; raw counts in `m2_addendum_results.json`). Section (g) and its files are unchanged. Both scorers are read from git at commit {ADD_PLAN['rule']['commit'][:7]}; {ADD['score_replica_checked']} random run files were scored by `score.analyze` as a check of the replica. The case model is that of section (g). False passes run with the other gates off, as in (g); a harmless B runs with every gate, the stratum rule and futility on, as shipped.
+
+**Pass criteria.**
+- R {add_passed('R')}: every share above {ADD_PLAN['refusal']['allowed'][-1]} or below 0 is INVALID in `efficient.py analyze`, `efficient.py plan` and `score.py`, and {', '.join(map(str, ADD_PLAN['refusal']['allowed']))} are accepted.
+- C1 {add_passed('C1')}: a B that keeps exactly the declared share passes at most {ex(ADD_PLAN['pass_criteria']['C1_limit'])} of the time, by share: {', '.join(f"{k} {'passed' if v else 'failed'}" for k, v in ADD['criteria']['C1']['by_share'].items())}.
+- C2 {add_passed('C2')}: a B equal to A is a REGRESSION within each claim's one-sided level, by a binomial test of each of {ADD['criteria']['C2']['tests']} row-and-claim pairs at 5% divided by their number.
+- C3 {add_passed('C3')}: in the design with two edits, a REGRESSION on any of its three claims stays within 5%, by the same test over {ADD['criteria']['C3']['tests']} rows.
+- The rule that ran {'matches' if ADD['criteria']['shipped_rule']['passed'] else '**does not match**'} the files in `scripts/` at the run.
+
+**Shares.**
+
+{add_refusal_table()}
+**False passes, worst row by share** ({ADD_PLAN['false_pass']['reps']} experiments per row; {len(ADD_PLAN['false_pass']['baselines'])} baselines, {len(ADD_PLAN['false_pass']['cases'])} sizes from {ADD_PLAN['false_pass']['cases'][0]} to {ADD_PLAN['false_pass']['cases'][-1]} cases, {len(ADD_PLAN['false_pass']['loads'])} case structures, and three strata for `efficient.py`):
+
+{add_false_pass_table()}
+**A harmless B, by claim** ({ADD_PLAN['false_block']['reps']} experiments per row; B equal to A, {len(ADD_PLAN['false_block']['baselines'])} baselines, {len(ADD_PLAN['false_block']['cases'])} sizes, {len(ADD_PLAN['false_block']['loads'])} case structures):
+
+{add_false_block_table()}
+Each edit's claim has no exact sign test, unlike the full claim, so its mean sits near its level and single rows go above it; every row stays within the binomial test of C2.
+
+**Past scored runs, for information only.** `m2_addendum_past.py` reruns the stored rows of the efficient-design runs as published, under the block for `non_inferior` and production only (commit {M2_PLAN['new_rule']['commit'][:7]}) and under the block for every claim, and reads the published interval of the others. No published interval lies wholly below 0, so no verdict changes. The skill-surface runs were published as INCONCLUSIVE under the `efficient.py` of 0df02f8, as their frozen design requires; under any rule since #567 they read IMPROVEMENT, which this change does not touch.
+
+{add_past_table()}
+**Not measured.** {ADD_PLAN['not_covered']}
+"""
 text = f"""# Proof report: efficient design
 
 Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), the fixed-margin rule for a same-behaviour claim: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`), `m2_results.json` and `m2_past.json` (section (g), **the current rule for a same-behaviour claim**: `python3 m2_proof.py`, `python3 m2_past.py`, plan in `m2-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), the fixed-margin rule for a same-behaviour claim: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`), `m2_results.json` and `m2_past.json` (section (g), the derived margin as first built: `python3 m2_proof.py`, `python3 m2_past.py`, plan in `m2-plan.json`), `m2_addendum_results.json` and `m2_addendum_past.json` (section (h), **the current rule for a same-behaviour claim and for a block below 0**: `python3 m2_addendum.py`, `python3 m2_addendum_past.py`, plan in `m2-addendum-plan.json`). Sections (f) to (h) read the rules they prove from git, so they rebuild after later changes; the earlier sections run the current scripts. The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -520,6 +591,7 @@ into IMPROVEMENT.
 {null_section}
 {ni_section}
 {m2_section}
+{add_section}
 ## Not validated
 
 - Section (e) simulates a calibration in which Haiku, Sonnet and the production model differ only in their pass rates. No session shows yet that a gain measured on a cheap model carries over to the production model, nor that an agent follows the new text.
