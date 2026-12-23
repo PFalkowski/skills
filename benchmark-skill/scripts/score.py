@@ -138,6 +138,8 @@ def validate_config(config):
         raise ValueError("grader_validated must be boolean")
     if not isinstance(decision.get("non_inferior", False), bool):
         raise ValueError("non_inferior must be boolean")
+    if _number(decision.get("preserved_share", 0.5), "preserved_share", minimum=0, maximum=1) >= 1:
+        raise ValueError("preserved_share must be below 1")
     if not isinstance(config.get("model"), str) or not config["model"]:
         raise ValueError("config model must be a nonempty string")
     options = config.get("options")
@@ -512,17 +514,22 @@ def analyze(records, context=None):
     ceiling_effect = a_rate is not None and a_rate >= ctx["ceiling_rate"]
     floor_effect = a_rate is not None and a_rate <= margin
     earlier_loss = any(e < -margin for e in ctx["earlier_suite_effects"] or [])
-    control_rate = control_passes = None
+    share = float(decision.get("preserved_share", 0.5))
+    control_rate = control_passes = m1 = m2 = None
     if ctx["control"] is not None and test["clusters"]:
         passed_ids = set(ctx["control"])
         test_clusters = {}
         for case_id, case in cases.items():
             if case["split"] == "test":
                 test_clusters.setdefault(case["cluster"], []).append(case_id)
-        control_passes = sum(all(i in passed_ids for i in ids)
-                             for ids in test_clusters.values())
+        control_pass = {k: all(i in passed_ids for i in ids) for k, ids in test_clusters.items()}
+        control_passes = sum(control_pass.values())
         control_rate = control_passes / len(test_clusters)
-    skill_visible = (None if control_passes is None else
+        a_only = sum(test["outcomes"][k]["a"] and not passed for k, passed in control_pass.items())
+        control_only = sum(passed and not test["outcomes"][k]["a"] for k, passed in control_pass.items())
+        m1 = paired_interval(a_only, control_only, test["clusters"], alpha)[0]
+        m2 = (1 - share) * m1
+    skill_visible = (None if control_passes is None else m1 > 0 if non_inferior else
                      (test["a_reliable_successes"] - control_passes)
                      / test["clusters"] > margin)
     case_lists = {"every_arm_passed": [], "every_arm_failed": [], "only_one_arm_passed": []}
@@ -543,7 +550,7 @@ def analyze(records, context=None):
         verdict = "REGRESSION"
     elif not eligible:
         verdict = "INCONCLUSIVE"
-    elif interval[1] < -margin:
+    elif interval[1] < (0 if non_inferior else -margin):
         verdict = "REGRESSION"
     elif floor_effect or (ceiling_effect and not last_suite):
         verdict = "INCONCLUSIVE"
@@ -552,6 +559,8 @@ def analyze(records, context=None):
             next_step = "run the next rung"
     elif earlier_loss:
         verdict, reason = "INCONCLUSIVE", "earlier loss"
+    elif non_inferior and skill_visible is None:
+        verdict, reason = "INCONCLUSIVE", "control not run"
     elif skill_visible is False:
         verdict, reason = "INCONCLUSIVE", "skill not visible"
     elif not floor_met or candidate_critical_failures:
@@ -562,7 +571,7 @@ def analyze(records, context=None):
         verdict = "IMPROVEMENT"
         if interval[1] <= margin:
             reason = "small gain: the interval lies within the margin"
-    elif non_inferior and interval[0] > -margin:
+    elif non_inferior and interval[0] > -m2:
         verdict = "NON_INFERIOR"
     elif not non_inferior and interval[0] >= -margin and interval[1] <= margin:
         verdict = "NO_MEANINGFUL_CHANGE"
@@ -590,11 +599,12 @@ def analyze(records, context=None):
                       "last_allowed_suite": last_suite,
                       "earlier_loss": earlier_loss,
                       "control_success_rate": control_rate,
-                      "skill_visible": skill_visible},
+                      "skill_visible": skill_visible, "m1": m1, "m2": m2},
             "unchecked_gates": unchecked,
             "decision_eligible": eligible, "quality_floor_met": floor_met,
             "assumptions": {"margin": margin, "alpha": alpha, "quality_floor": floor,
-                            "min_clusters": minimum, "non_inferior": non_inferior}}
+                            "min_clusters": minimum, "non_inferior": non_inferior,
+                            "preserved_share": share}}
     if next_step:
         report["next_step"] = next_step
     return report

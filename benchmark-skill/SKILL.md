@@ -12,7 +12,7 @@ metadata:
 
 Compare any two prompts or skills, A and B; neither needs to be a Git revision.
 Determine whether B improves the intended outcome, regresses, is practically
-equivalent or, for a claim of the same behaviour at lower cost, is no worse than a margin. Return **INCONCLUSIVE** when evidence cannot decide; identical sample
+equivalent or, for a claim of the same behaviour at lower cost, keeps at least half of A's shown effect over the no-skill control. Return **INCONCLUSIVE** when evidence cannot decide; identical sample
 scores are not proof of equivalence. Keep local inference as the default.
 Whether a skill's description makes it load for the right requests is a separate
 question this skill does not answer; use the description loop in Anthropic's
@@ -82,6 +82,7 @@ gate yourself from § Ceiling and floor effects before you trust the verdict.
 - Sensitivity: run a no-instruction or weakened control on the same frozen suite; if
   A does not beat it by more than the margin, the verdict is **INCONCLUSIVE**,
   "skill not visible" (step 7). It does not apply to a new skill, whose A is no skill.
+  A same-behaviour claim takes its margin from the control, so it cannot pass without it.
 
 For subjective outputs, read [JUDGING.md](JUDGING.md): calibrated blind comparisons,
 order reversal and disagreement handling are required before decisive use.
@@ -117,7 +118,8 @@ The scorer returns **IMPROVEMENT**, **REGRESSION**, **NON_INFERIOR**,
 nothing": the interval of B minus A lies above 0, however small the gain, so state its size
 and the effect in every stratum. A claim of the same behaviour at lower cost is declared
 before the run (`non_inferior` and the saving) and passes as NON_INFERIOR, the lower end
-above minus the margin, or as IMPROVEMENT ([METHOD.md](METHOD.md) § Same behaviour at lower
+above minus half the lower end of A's effect over the control, or as IMPROVEMENT; an interval
+of B minus A wholly below 0 is a REGRESSION ([METHOD.md](METHOD.md) § Same behaviour at lower
 cost). Introduced or shared critical failures block promotion.
 Other decisive verdicts require the predeclared assumptions and confidence interval to
 support them. Report shared failures and the absolute quality floor even when the

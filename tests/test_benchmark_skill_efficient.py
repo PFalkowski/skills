@@ -497,7 +497,7 @@ class StrataTest(unittest.TestCase):
         self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["look"], 1)
 
     def test_the_rule_holds_when_a_stored_experiment_replaces_the_gates(self):
-        real, eff.call = eff.call, lambda lo, hi, m, a, b, s, dec, last, blocked: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+        real, eff.call = eff.call, lambda lo, hi, m, a, b, s, dec, last, blocked, *m2: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked, *m2)
         self.addCleanup(setattr, eff, "call", real)
         spec, passes = two_strata({"new": 110, "old": 10}, {"new": (40, 35, 5), "old": (0, 0, 9)})
         self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["reason"], "B is worse in stratum old")
