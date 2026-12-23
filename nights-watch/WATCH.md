@@ -96,7 +96,7 @@ export const meta = {
 //                     chroniclePath,          // one FILE — the lone ranger's field notes
 //                     chronicleDir}],         // a DIR — high only; the workhorse writes one file per agent
 //         libraryIndex: '<repo>/.nights-watch/library/INDEX.md',
-//         workhorsePath: '<abs path to the skills repo or plugin>/workflows/sdlc-workhorse.js',
+//         workhorse: 'sdlc-workhorse',             // from a plugin install: 'pfalkowski-skills:sdlc-workhorse'
 //         lockDir: '<state root>/locks',           // the watcher resolves the root (SKILL.md § Where the run state lives) — the script never guesses it
 //         lockTtlMin: 90,                          // staleness marker written into owner.md
 //         startedAt: '07-20 09:30',                // the WATCHER's clock at dispatch (MM-DD HH:mm).
@@ -139,13 +139,8 @@ await parallel(Array.from({ length: poolSize }, (_, i) => i + 1).map(w => async 
     // high-tier: the lifecycle is a Workflow, so the SCRIPT starts it. A ranger cannot:
     // an agent() inside a Workflow has no Workflow tool. See TRIAGE.md § Process assignment.
     if (t.tier === 'high') {
-      if (!A.workhorsePath) {
-        results.push({ id: t.id, blocked: true, reason: 'high-tier ticket but no workhorsePath configured',
-                       summary: 'cannot dispatch sdlc-workhorse' })
-        continue
-      }
       try {
-        const wh = await workflow({ scriptPath: A.workhorsePath }, {
+        const wh = await workflow(A.workhorse || 'sdlc-workhorse', {
           dispatchedBy: 'nights-watch',
           goal: `${t.title}\n\n${t.brief}\n\nTicket: ${t.url} (repo ${t.repo})\n\n` +
             `Stealth in the field (nights-watch Oath rule 8): write no code comments beyond ` +
@@ -432,7 +427,7 @@ Notes on the template:
 - The queue-shift pool means a fast `low` chore doesn't hold a slot while a `high` ticket grinds — workers rebalance naturally.
 - The watcher, not the workers, updates tracker labels/comments from `results` — workers get no tracker-write instructions, which keeps the report step consistent and idempotent.
 - **`high` tickets take the `workflow()` branch, not the `agent()` one**, because [`sdlc-workhorse`](../sdlc-old-fashioned/references/workflow-mode.md) is a Workflow and a ranger has no `Workflow` tool to start one with. This is the single level of nesting `workflow()` allows — the workhorse script itself calls no `workflow()`, so the budget holds and nothing throws. Both branches share the pool, the queue, and the budget.
-- **`workhorsePath`, not `{name:}`.** Pass an absolute `scriptPath` to `workflows/sdlc-workhorse.js` in the skills repo or the installed plugin. Without it, `high` tickets return blocked rather than silently degrading to a lesser process: an un-run gate is visible, a skipped one is not.
+- **Start the workhorse by name, not by path.** From another project Claude Code refuses a `scriptPath` outside that project unless its settings allow the read. A name that is not found returns the ticket blocked, with the names this session has, rather than silently degrading to a lesser process: an un-run gate is visible, a skipped one is not.
 - **CRLF workflow files break `scriptPath` dispatch on Windows.** If the approval dialog rejects a `scriptPath` dispatch as containing hidden control characters, the target `.js` has CRLF line endings and the validator is counting each `\r`. A `.gitattributes` rule (`*.js text eol=lf`) is the right repo-level fix, but it only takes effect on a fresh checkout and `core.autocrlf=true` can still reintroduce CRLF, so it is not a reliable guarantee on an existing clone. The dependable, environment-independent workaround is to read the script file and pass its **contents inline via `script`** (still this repo's copy, just LF-clean) rather than `scriptPath` — don't re-diagnose it as file corruption or a permissions problem.
 - **The watcher opens the PR for workhorse tickets.** The workhorse commits but never pushes, publishes, or merges — that line is enforced by absence in its script, and the patrol must not smuggle it back in through the ranger prompt. So a `needsPr` result is the watcher's job: push the branch, open the PR referencing the ticket, then label. Rangers on the other tiers still open their own PRs; only this tier splits the work.
 - **The workhorse's own grill satisfies the review gate.** Its per-slice fresh-agent grill already refute-tests every finding, so don't re-grill by reflex — that's paying twice for the same gate. Add a `code-review-grill` quorum only when its report shows no review ran. The `high` branch `continue`s before the grill stage for exactly this reason: workhorse tickets are grilled inside the child workflow, and passing them through the patrol's grill stage as well would double-pay.
