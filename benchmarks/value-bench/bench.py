@@ -309,7 +309,7 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
     problems = check_resume(out, {"split": split, "arms": arms, "cases": [c["id"] for c in chosen], "model": model or decision["model"],
                                   "effort": decision["effort"], "frozen": frozen.read_text(), "freeze_commit": freeze_commit(frozen),
                                   "claude_version": version, "spent_before_usd": spent, "limit_usd": limit, "max_spend_usd": allowance,
-                                  **({"descriptive": True} if pilot or calibration_split(split, plan) else {})})
+                                  **({"descriptive": True} if pilot or split in (plan.get("calibration") or {}).get("splits", []) else {})})
     if problems:
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
