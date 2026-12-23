@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -124,6 +125,14 @@ class LevelRows(unittest.TestCase):
 
 TABLE = json.loads((AUTHOR / "t_families.json").read_text(encoding="utf-8"))
 SPLITS = [f"{pool}-{level}" for level in ("L2", "L3", "L4", "L5") for pool in ("dev", "reserve")]
+
+
+class AuthorGenerator(unittest.TestCase):
+    def test_the_authors_seeded_generator_reproduces_the_committed_rows_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "rows.jsonl"
+            subprocess.run([sys.executable, str(AUTHOR / "levels.py"), str(out)], check=True, capture_output=True, cwd=tmp)
+            self.assertEqual(out.read_bytes(), (ADAPTER / "cases" / "levels" / "dev.jsonl").read_bytes())
 
 
 class FamilyTable(unittest.TestCase):
