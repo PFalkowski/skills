@@ -147,8 +147,11 @@ M1 and B minus A share A's runs, so they are correlated. The rule still holds it
 `(B − A) + (1 − f)(A − control)` lies above the sum of the two half-widths, and the standard error of that sum is
 never larger than the sum of the two standard errors, whatever the correlation. The synthesis method's single
 interval uses the smaller one, so the two-interval rule is the stricter of the two, as the FDA guidance says of
-independent estimates. [proof/REPORT.md](proof/REPORT.md) § (g) has the simulated error rates, the cases needed
-and the past runs this would change.
+independent estimates. In the proof a B that keeps exactly half of A's effect passed at most 0.4% of the time, and
+a B equal to A was blocked by an interval below 0 at most 2.5% of the time (4.4% with the stratum rule). Against
+the old fixed margin of 0.10 it needs about twice the cases when A beats the control by 20 points, about as many
+at 30 and a third at 50; at 10 points neither rule reaches a pass within 800 cases. [proof/REPORT.md](proof/REPORT.md)
+§ (g) has the rates, the cases needed and the past runs.
 
 `score.py` takes the control from `control_passed_case_ids` (RUNNING.md § Gate evidence) and builds M1 from the
 same union of exact binomial bounds as its interval of B minus A. In the efficient design, keep `control_fraction`
