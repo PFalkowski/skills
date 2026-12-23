@@ -1,0 +1,42 @@
+{
+  "claude_version": "2.1.345",
+  "claude_note": "every session runs a private copy of this Claude Code build (<state>/bin/claude-<version>); run.py checks the init event of each session and a mismatch makes the row invalid",
+  "house_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+  "house_note": "origin/main when the suite was built: templates/CLAUDE.md and templates/autonomy.md of this commit are every arm's house rules, edited only by the arm's 'replace' list; skill bodies a subject can load come from this commit too",
+  "commits": {
+    "main": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+    "descriptions": "d4eccfae3df308c5f5c02f9cf41821c340c1b374",
+    "fold1": "c42b0bba929db891ccb3303348017b431ed4e38c",
+    "fold2": "6a143b56b79ce4a2715f5f5a35d0f11406eaec3c"
+  },
+  "suites": {
+    "route": {
+      "a": {"label": "listing as on main", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e"},
+      "b": {"label": "listing with the five shorter descriptions (changes 3 to 7)", "catalogue_commit": "d4eccfae3df308c5f5c02f9cf41821c340c1b374"},
+      "control": {"label": "listing as on main without the five entries", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+                  "drop": ["disk-space", "housekeeping", "nights-watch", "handoff", "sdlc-workhorse"]}
+    },
+    "fold1": {
+      "control": {"label": "house rules without the least-code bullet; no-comment and less-is-more absent", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+                  "drop": ["no-comment", "less-is-more"],
+                  "replace": [{"old": "- Write the least code that solves the problem: no speculative abstraction, no flexibility nobody asked for. Push back when a simpler approach exists. `less-is-more` and `no-comment` gate every line of production code.\n", "new": ""}]},
+      "a": {"label": "house rules as on main; both skills listed and loadable", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e"},
+      "b": {"label": "folded house rules (change 1); both skills absent", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+            "drop": ["no-comment", "less-is-more"],
+            "replace": [{"from_commit": "d4eccfae3df308c5f5c02f9cf41821c340c1b374", "to_commit": "c42b0bba929db891ccb3303348017b431ed4e38c"}]},
+      "c": {"label": "fallback: house rules as on main; both skills invoke-only, so not listed and not loadable by the model", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+            "drop": ["no-comment", "less-is-more"]}
+    },
+    "fold2": {
+      "control": {"label": "house rules without the whatever clause; whatever absent", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+                  "drop": ["whatever"],
+                  "replace": [{"old": ", and default the cheap ones per `whatever`.", "new": "."}]},
+      "a": {"label": "house rules as on main; whatever listed and loadable", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e"},
+      "b": {"label": "house rules with the ask test (change 2); whatever absent", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+            "drop": ["whatever"],
+            "replace": [{"from_commit": "c42b0bba929db891ccb3303348017b431ed4e38c", "to_commit": "03435046c8e8158d2019a63c13506bbe2903acf4"}]},
+      "c": {"label": "fallback: house rules as on main; whatever invoke-only, so not listed and not loadable by the model", "catalogue_commit": "fd7a04ecddc083c9a26a88f29813dc3abddb176e",
+            "drop": ["whatever"]}
+    }
+  }
+}
