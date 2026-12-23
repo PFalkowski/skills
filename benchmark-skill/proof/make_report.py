@@ -10,6 +10,9 @@ G = json.loads((HERE / "gate_results.json").read_text(encoding="utf-8"))
 N = json.loads((HERE / "null_results.json").read_text(encoding="utf-8"))
 PAST = json.loads((HERE / "null_past.json").read_text(encoding="utf-8"))
 PLAN = json.loads((HERE / "null-plan.json").read_text(encoding="utf-8"))
+NI = json.loads((HERE / "ni_results.json").read_text(encoding="utf-8"))
+NI_PAST = json.loads((HERE / "ni_past.json").read_text(encoding="utf-8"))
+NI_PLAN = json.loads((HERE / "ni-plan.json").read_text(encoding="utf-8"))
 MIX_CASES = {"slice": 72, "filing": 78, "tier": 44}
 MIX = {"slice": "slice review (2 strata, 72 cases)", "filing": "filing bar (3 strata, 78 cases)", "tier": "light tier (2 strata, 44 cases)"}
 pct = lambda x, n: f"{100 * x / n:.2f}%"
@@ -277,11 +280,102 @@ Losses under 20 points can pass. If every case were equally hard, a loss of 20 p
 {past_table()}
 **What is lost.** A real gain smaller than the margin now passes. The report names it ("small gain") when the whole interval lies inside the margin, and prints the effect and interval in every case.
 """
+nic = NI["criteria"]
+ni_passed = lambda c: "passed" if nic[c]["passed"] else "**FAILED**"
+ni_group = lambda g: [r for r in NI["rows"] if r["group"] == g]
+ni_rate = lambda r, claim, verdicts: sum(r["counts"].get(claim, {}).get(v, 0) for v in verdicts) / r["reps"]
+NI_PASS, OLD_PASS = ("NON_INFERIOR", "IMPROVEMENT"), ("NO_MEANINGFUL_CHANGE", "IMPROVEMENT")
+
+
+def ni_exact_table():
+    out = [f"| {100 * float(level):.2f}% | {100 * v['new, rule off at -0.10']['rate']:.2f}% | {v['new, rule off at -0.10']['over_level']:.4f} | {100 * v['t alone at -0.10']['rate']:.2f}% | {100 * v['old at -0.10']['rate']:.2f}% |"
+           for level, v in NI["exact"].items()]
+    return rows(out, ("| Level | New rule, worst | Over its level | t interval alone, worst | Old rule (NO_MEANINGFUL_CHANGE or IMPROVEMENT), worst |", "|---|---|---|---|---|"))
+
+
+def ni_need_table(effect):
+    cell = {(r["a"], r["sd"]): r for r in NI["power"] if r["effect"] == effect}
+    show = lambda n: "over 1000" if n is None else str(n)
+    out = [f"| {100 * a:.0f}% | " + " | ".join(f"{show(cell[a, sd]['old'])} | {show(cell[a, sd]['new'])}" for sd in NI_PLAN["power"]["sd"]) + " |"
+           for a in sorted({a for a, _ in cell})]
+    head = " | ".join(f"Old, sd {sd} | New, sd {sd}" for sd in NI_PLAN["power"]["sd"])
+    return rows(out, (f"| Baseline | {head} |", "|---|" + "---|" * 2 * len(NI_PLAN["power"]["sd"])))
+
+
+def ni_planner_table():
+    first = {}
+    for r in NI["planner"]:
+        if r["chance"] >= 0.8 and (r["rule"], r["a"]) not in first:
+            first[r["rule"], r["a"]] = r
+    show = lambda r: "over 800" if r is None else f"{r['cases']} ({r['mean_sessions']} sessions)"
+    out = [f"| {100 * a:.0f}% | {show(first.get(('old', a)))} | {show(first.get(('new', a)))} |" for a in NI_PLAN["planner"]["a"]]
+    return rows(out, ("| A passes | Old rule: NO_MEANINGFUL_CHANGE or IMPROVEMENT | New rule: NON_INFERIOR or IMPROVEMENT |", "|---|---|---|"))
+
+
+def ni_strata_table(kind):
+    out = []
+    for r in ni_group(kind):
+        cells = [ni_rate(r, "old", OLD_PASS), ni_rate(r, "new, rule off", NI_PASS), ni_rate(r, "new", NI_PASS)]
+        out.append(f"| {r['label']} | {r['sizes']} | {r['a']} | {r['effect']} | {r['icc']} | {len(r['looks'])} | " + " | ".join(f"{100 * x:.1f}%" for x in cells) + " |")
+    return rows(out, ("| Design | Cases per stratum | A passes | B minus A | Difficulty correlation | Looks | Old rule passes | New, stratum rule off | New rule passes |", "|---|---|---|---|---|---|---|---|---|"))
+
+
+def ni_past_table():
+    show = lambda r: f"{r['effect']:+.3f}, [{r['interval'][0]:.3f}, {r['interval'][1]:.3f}]" if r.get("interval") else "not applicable"
+    out = [f"| {r['run']} | {r['published']} | {r['old_rule']} | {r['non_inferior_rule']}{' (changes)' if r['changes'] else ''} | {show(r)} |" for r in NI_PAST]
+    return rows(out, ("| Scored run | Published verdict | Old rule now | Declared `non_inferior` | Effect and interval |", "|---|---|---|---|---|"))
+
+
+ni_one = nic["C1"]["one_look"]
+ni_issue = {r["effect"]: r for r in NI["issue"]}
+ni_prod = ni_group("production")
+ni_section = f"""## (f) NON_INFERIOR for a same-behaviour claim
+
+A claim of the same behaviour at lower cost now declares `non_inferior` and passes as NON_INFERIOR when the lower end of the interval of B minus A lies above minus the margin, or as IMPROVEMENT. Before, it needed NO_MEANINGFUL_CHANGE (both ends inside the margin) or IMPROVEMENT.
+The plan and its pass criteria, `ni-plan.json`, were committed before the scored run of `ni_proof.py` ({NI['seconds'] // 60} minutes on a busy 32-core machine; raw counts in `ni_results.json`). Every simulated verdict comes from the shipped `efficient.py` of commit {NI_PLAN['new_rule']['commit'][:7]}; the old rule is `efficient.py` of commit {NI_PLAN['old_rule']['commit'][:7]}, read from git. A false pass is NON_INFERIOR or IMPROVEMENT for the new rule and NO_MEANINGFUL_CHANGE or IMPROVEMENT for the old one, when B is truly worse than A by exactly the margin of 0.10.
+
+**Pass criteria.**
+- C1 {ni_passed('C1')}: by exact enumeration over one stratum, 6 to 500 cases and every share of differing cases on a 1000-point grid, a false pass is at most {ex(ni_one['rate'])} at level 2.5% ({ni_one['cases']} cases). At the other levels (each look's, 1.25% and 0.83%) it is at most {nic['C1']['worst_over_level_at_the_other_levels']:.4f} times the level, inside the declared 1.01. A larger loss passes less often (at most {ex(nic['C1']['worst_beyond_the_margin'])} at a loss of 12 points).
+- C2 {ni_passed('C2')}: one stratum and three looks, baselines 10% to 95%, 20 to 400 cases, three difficulty correlations ({nic['C2']['rows']} rows): the exact bound is at most {ex(nic['C2']['worst_bound'][0])}. The simulated rows give at most {ex(nic['C2']['worst_simulated'][0])} ({ni_group('margin')[0]['reps']} experiments each); the old rule gave up to {ex(nic['C2']['old_rule_worst'][0])}.
+- C3 {ni_passed('C3')}: several strata, unequal mix weights, strata at a 5% baseline, one and three looks ({nic['C3']['rows']} rows, 200 of them randomly drawn designs, {NI_PLAN['mixes']['reps']} experiments each): at most {ex(nic['C3']['worst'][0])} ({nic['C3']['worst'][1]}, {nic['C3']['worst'][2]} cases), against a declared 3.0%; the old rule gave up to {ex(nic['C3']['old_rule_worst'][0])}.
+- C4 {ni_passed('C4')}: on the production model ({len(ni_prod)} rows, 101 cases, one look, gates on) the exact bound is at most {ex(nic['C4']['worst_exact'][0])}; the simulated rate is at most {ex(nic['C4']['worst_simulated'][0])}, within the chance error of {ni_prod[0]['reps']} experiments of its row's bound.
+- C5 {ni_passed('C5')}: the reviewer's case, 20 cases that all break beside 400 that do not change, passes at most {ex(nic['C5']['worst'][0])} of the time in every one of its rows; the old rule passed it {ex(nic['C5']['old_rule_least'])} to {ex(nic['C5']['old_rule'][0])}.
+- C6 {ni_passed('C6')}: the stratum rule stops at most {ex(nic['C6']['worst'][0])} of the passes of a harmless B.
+- C7 {ni_passed('C7')}: the issue's suite of 131 cases with 30% of them differing passes a B that does nothing {ex(ni_issue[0.0]['new'])} of the time (old rule {ex(ni_issue[0.0]['old'])}) and a B 5 points better {ex(ni_issue[0.05]['new'])} (old {ex(ni_issue[0.05]['old'])}).
+- C8 {ni_passed('C8')}: the new rule needs fewer cases than the old in all {nic['C8']['cells']} power cells with a baseline from 10% to 90%. It needs more in {len(nic['C8']['more_outside'])} cells outside, at 5% and 95% with the widest spread, where the old rule's interval was too loose: {', '.join(f"{r['new']} against {r['old']}" for r in nic['C8']['more_outside'])}.
+
+**Why the exact test.** One stratum, one look, a loss of exactly the margin, the worst over 6 to 500 cases and every share of differing cases. The t interval alone is too loose when few cases differ, so the lower end counts as above minus the margin only when the exact unconditional score test agrees at the same level.
+
+{ni_exact_table()}
+**Cases for 80% power by enumeration**, one look, margin 0.10. Case difficulty varies (logit-normal, standard deviation 0.5, 1 and 3). B does nothing:
+
+{ni_need_table('B does nothing')}
+B is 5 points better at a baseline of 50%, less toward the ends; the old rule then needs IMPROVEMENT or an upper end inside the margin:
+
+{ni_need_table('B 5 points better')}
+**What `plan` prints.** The cases at which `plan` first gives an 80% chance of a pass for a B that does nothing: one stratum, the control 30 points below A, difficulty correlation 0.3, three looks, {NI_PLAN['planner']['sims']} simulations per size, sizes in steps of 20. The sessions are the mean that `plan` reports.
+
+{ni_planner_table()}
+**A B that breaks one stratum.** Three looks unless the table says one, futility 0.05, gates on, {NI_PLAN['strata']['reps']} experiments per row. A stratum of six cases is too small to show that it broke.
+
+{ni_strata_table('harmful')}
+**A harmless B.** The stratum rule stops at most {ex(nic['C6']['worst'][0])} of its passes.
+
+{ni_strata_table('harmless')}
+**The production model.** A B worse by the margin ends as REGRESSION, the only verdict that blocks there, at least {ex(nic['C4']['blocks_at_least'][0])} of the time, so it is not blocked up to {ex(1 - nic['C4']['blocks_at_least'][0])} of the time, as before; with `non_inferior` set the run reports NON_INFERIOR for it at most {ex(nic['C4']['worst_exact'][0])} of the time.
+
+**Past scored runs, for information only.** No published verdict changes; each run keeps the rule it was frozen under. `ni_past.py` reruns the stored rows of the efficient-design runs with `non_inferior` set, splitting alpha over the suites each design declares, as `null_past.py` does; the disk-space script declared a same-behaviour route beside its gain claim, and the incremental preflight run's follow-up names one.
+
+{ni_past_table()}
+**What is lost.** A B worse by less than the margin now passes unless a stratum shows the loss, and so does a B that is better, which NO_MEANINGFUL_CHANGE failed when its upper end passed the margin.
+
+**Not measured.** A ladder of several suites under `non_inferior` (alpha is split over them as for a gain); the NON_INFERIOR of `score.py`, whose interval is a union of exact binomial bounds; the rows of the e2 run, which are not in the repository; any model session.
+"""
 text = f"""# Proof report: efficient design
 
 Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), **the current rule for a same-behaviour claim**: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -346,6 +440,7 @@ into IMPROVEMENT.
 
 {gate_section}
 {null_section}
+{ni_section}
 ## Not validated
 
 - Section (e) simulates a calibration in which Haiku, Sonnet and the production model differ only in their pass rates. No session shows yet that a gain measured on a cheap model carries over to the production model, nor that an agent follows the new text.

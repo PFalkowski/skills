@@ -136,6 +136,8 @@ def validate_config(config):
         raise ValueError("holdout_frozen must be boolean")
     if not isinstance(decision.get("grader_validated"), bool):
         raise ValueError("grader_validated must be boolean")
+    if not isinstance(decision.get("non_inferior", False), bool):
+        raise ValueError("non_inferior must be boolean")
     if not isinstance(config.get("model"), str) or not config["model"]:
         raise ValueError("config model must be a nonempty string")
     options = config.get("options")
@@ -504,6 +506,7 @@ def analyze(records, context=None):
                 and decision["sampling"] == "representative"
                 and test["clusters"] >= minimum)
     floor_met = test["b_success_rate"] is not None and test["b_success_rate"] >= floor
+    non_inferior = decision.get("non_inferior", False)
     a_rate = test["a_success_rate"]
     last_suite = ctx["last_allowed_suite"] is not False
     ceiling_effect = a_rate is not None and a_rate >= ctx["ceiling_rate"]
@@ -559,7 +562,9 @@ def analyze(records, context=None):
         verdict = "IMPROVEMENT"
         if interval[1] <= margin:
             reason = "small gain: the interval lies within the margin"
-    elif interval[0] >= -margin and interval[1] <= margin:
+    elif non_inferior and interval[0] > -margin:
+        verdict = "NON_INFERIOR"
+    elif not non_inferior and interval[0] >= -margin and interval[1] <= margin:
         verdict = "NO_MEANINGFUL_CHANGE"
     else:
         verdict = "INCONCLUSIVE"
@@ -589,7 +594,7 @@ def analyze(records, context=None):
             "unchecked_gates": unchecked,
             "decision_eligible": eligible, "quality_floor_met": floor_met,
             "assumptions": {"margin": margin, "alpha": alpha, "quality_floor": floor,
-                            "min_clusters": minimum}}
+                            "min_clusters": minimum, "non_inferior": non_inferior}}
     if next_step:
         report["next_step"] = next_step
     return report
@@ -630,7 +635,7 @@ def main(argv=None):
         except OSError:
             pass
     verdict = report["verdict"]
-    return 0 if verdict in ("IMPROVEMENT", "NO_MEANINGFUL_CHANGE") else (
+    return 0 if verdict in ("IMPROVEMENT", "NON_INFERIOR", "NO_MEANINGFUL_CHANGE") else (
         1 if verdict == "REGRESSION" else 3 if verdict == "INVALID" else 2)
 
 

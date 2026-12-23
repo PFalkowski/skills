@@ -86,7 +86,9 @@ Decision fields: `margin` (strictly positive practical difference), `alpha` (bet
 0 and 1; already divided by the number of declared suites), `min_clusters`, `quality_floor` (0–1), `sampling` (`representative` or
 `curated`), `holdout_frozen` and `grader_validated` (booleans). The last fields are
 auditable design attestations, not automatic facts established by setting a flag.
-Read [METHOD.md](METHOD.md) before choosing them.
+Read [METHOD.md](METHOD.md) before choosing them. The optional boolean `non_inferior`
+declares a claim of the same behaviour at lower cost: it then passes as NON_INFERIOR and
+never gets NO_MEANINGFUL_CHANGE.
 
 ## Graders
 
@@ -136,7 +138,7 @@ evidence, and terminate on infrastructure errors just as the local runner does.
 The offline scorer validates completeness, execution pins, frozen-request linkage and
 the built-in grades against recorded outputs. It cannot prove that
 a hand-authored manifest is honest or a declared grader is adequate. Audit the producer.
-Exit codes: 0 improvement/practical equivalence, 1 regression, 2 inconclusive, 3 invalid.
+Exit codes: 0 improvement, non-inferiority or practical equivalence, 1 regression, 2 inconclusive, 3 invalid.
 
 ## Agent sessions and the efficient design
 
@@ -159,11 +161,12 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 `alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
 `sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill, `suites`: how many suites the
 ladder declares, default 1, which splits `alpha`, and `production`: true for the run on the production model, where
-an interval below 0 is a REGRESSION). `rows.jsonl` has one object per run:
+an interval below 0 is a REGRESSION, and `non_inferior`: true for a claim of the same behaviour at lower cost).
+`rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look
 only when all its scheduled runs are in. `analyze` prints each claim's verdict, effect and interval, the look
-that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
+that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT, NON_INFERIOR or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
 2 otherwise, 3 for INVALID. Plan fields are in `plan()`'s source: `strata` (`cases`, `a`, `control`, `icc`),
 `effects`, `mix`, `case_counts`, `models` (USD per session), `sims`, `target`, and `calibration`: one object per
 model and level tried, cheapest model first, with `model`, `level`, `n`, `a` and (for a change) `control`, the last

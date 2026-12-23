@@ -1,0 +1,791 @@
+{
+ "frozen": "2026-12-23, committed before the scored run of ni_proof.py",
+ "claim": "For a claim declared non_inferior, efficient.py passes (NON_INFERIOR or IMPROVEMENT) a B that is worse than A by exactly the margin at most 2.5% of the time, over baselines 5% to 95%, small and large suites, several strata with unequal mix weights, early looks and the production rule; it blocks a B that breaks one whole stratum, the reviewer's 20 broken cases beside 400 unchanged ones included; the stratum rule rarely blocks a harmless B; and the new rule needs fewer cases than NO_MEANINGFUL_CHANGE did.",
+ "decision": "Owner, 2026-12-22: \"yes, add non-inferiority, then run the Haiku test!\" Issue #579, a follow-up to #567.",
+ "alpha_per_direction": 0.025,
+ "margin": 0.1,
+ "seed_prefix": "ni-proof-20261222",
+ "development": "Before the freeze, runs on dev seeds and exact tables chose the test. With one stratum and one look at a loss of exactly the margin, the t interval alone passes up to 8.8% (80 cases, 10% of them differing); a union of exact binomial bounds holds its level but needs far more cases; the asymptotic score test runs at 2.8 to 3.3%; the exact unconditional score test (Hsueh, Liu and Chen 2001, Tango's score) holds its level with the most power, and the t interval adds nothing to it with one stratum. Its chance of a false pass is largest at the boundary, a loss of exactly the margin. A grid of 41 shares with quadratic spacing went over the level by up to 12% near a share of 0.99, so the grid is 61 cosine-spaced shares, which in a check of 1001 shares went over a look's level by at most 0.35% of that level; C1 declares 1% of slack at the levels other than 0.025 for that reason. The grid check found a tiny negative discriminant in the score at 21 count pairs, now clamped at 0. With one stratum the stratum rule also blocks a loss that the whole suite shows, as the owner's rule reads. A dev pilot of 1000 experiments per row put the worst simulated multi-stratum row at 2.7% and the mean at 0.9%; a rerun of the 25 worst at 20000 experiments on other dev seeds put the worst at 2.62% (a drawn design whose 8-case stratum at a 5% baseline has a quarter of its share; the old rule gave the same), so C3 keeps #567's half point of slack. The reviewer's 46% is reproduced by 400 unchanged cases at 40 to 60% beside 20 at 90% that all break, difficulty correlation 0.3 and three looks, so the reviewer grid spans those settings. The exact tables, the bounds, the power cells and the 131-case suite have no random part and smoke runs had already shown them: the new rule needs more cases than the old only at baselines of 5% and 95% with the widest spread of difficulty, where the old rule's t interval is too loose, so C8 judges baselines from 10% to 90% and reports those cells.",
+ "old_rule": {
+  "commit": "aae424bd6b2b7f51b8d20df797ee15db18566e82",
+  "sha256": "fe4a88a388c0c1e2a58aca26efcc97d128bf63f63b1eb5d7f8ee7b1e57815989"
+ },
+ "new_rule": {
+  "commit": "2eb513bde828a493685ddff42775d335ca145724",
+  "sha256": "d796df87b35f09a23e6302575f870913178b88ef42e4a78a74bc1c799b3076b5"
+ },
+ "gates": "In the exact tables and the margin rows the sensitivity, ceiling, floor and critical-case gates, futility and the stratum rule are off, because the level must hold without them and each can only block a pass. In the production, harmful and harmless rows they are on, with futility 0.05; the harmful and harmless rows also run with the stratum rule off and under the old rule.",
+ "exact": {
+  "grid": 1000,
+  "deltas": [
+   -0.1,
+   -0.12,
+   -0.15,
+   -0.2
+  ],
+  "large": [
+   350,
+   400,
+   450,
+   500
+  ]
+ },
+ "margin_rows": {
+  "reps": 10000,
+  "icc": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "baselines": [
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95
+  ],
+  "cases": [
+   20,
+   40,
+   80,
+   160,
+   400
+  ]
+ },
+ "mixes": {
+  "reps": 20000,
+  "icc": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "looks": [
+   [
+    1.0
+   ],
+   [
+    0.4,
+    0.7,
+    1.0
+   ]
+  ],
+  "designs": {
+   "loss in every stratum": {
+    "a": [
+     0.3,
+     0.6,
+     0.9
+    ],
+    "sizes": [
+     [
+      20,
+      20,
+      20
+     ],
+     [
+      60,
+      60,
+      60
+     ]
+    ],
+    "effect": [
+     -0.1,
+     -0.1,
+     -0.1
+    ]
+   },
+   "loss in one stratum": {
+    "a": [
+     0.5,
+     0.5
+    ],
+    "sizes": [
+     [
+      30,
+      30
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "effect": [
+     0.0,
+     -0.2
+    ]
+   },
+   "gain in one, loss in the other": {
+    "a": [
+     0.4,
+     0.8
+    ],
+    "sizes": [
+     [
+      60,
+      60
+     ]
+    ],
+    "effect": [
+     0.1,
+     -0.3
+    ]
+   },
+   "four strata, one at 5%": {
+    "a": [
+     0.05,
+     0.2,
+     0.5,
+     0.9
+    ],
+    "sizes": [
+     [
+      30,
+      30,
+      30,
+      30
+     ]
+    ],
+    "effect": [
+     -0.05,
+     -0.1,
+     -0.1,
+     -0.15
+    ]
+   },
+   "oversampled loss": {
+    "a": [
+     0.5,
+     0.5
+    ],
+    "sizes": [
+     [
+      20,
+      60
+     ]
+    ],
+    "mix": [
+     0.5,
+     0.5
+    ],
+    "effect": [
+     0.0,
+     -0.2
+    ]
+   },
+   "undersampled loss": {
+    "a": [
+     0.5,
+     0.5
+    ],
+    "sizes": [
+     [
+      60,
+      20
+     ],
+     [
+      150,
+      50
+     ]
+    ],
+    "mix": [
+     0.5,
+     0.5
+    ],
+    "effect": [
+     0.0,
+     -0.2
+    ]
+   },
+   "heavy small stratum harmed": {
+    "a": [
+     0.4,
+     0.9
+    ],
+    "sizes": [
+     [
+      120,
+      8
+     ],
+     [
+      120,
+      20
+     ]
+    ],
+    "mix": [
+     0.6,
+     0.4
+    ],
+    "effect": [
+     0.0,
+     -0.25
+    ]
+   },
+   "heavy tiny stratum harmed": {
+    "a": [
+     0.7,
+     0.95
+    ],
+    "sizes": [
+     [
+      120,
+      2
+     ],
+     [
+      120,
+      12
+     ]
+    ],
+    "mix": [
+     0.8,
+     0.2
+    ],
+    "effect": [
+     0.0,
+     -0.5
+    ]
+   },
+   "light large stratum harmed": {
+    "a": [
+     0.5,
+     0.6
+    ],
+    "sizes": [
+     [
+      100,
+      100
+     ]
+    ],
+    "mix": [
+     0.8,
+     0.2
+    ],
+    "effect": [
+     0.0,
+     -0.5
+    ]
+   }
+  }
+ },
+ "drawn": {
+  "designs": 200,
+  "reps": 20000,
+  "sizes": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   15,
+   20,
+   30,
+   40,
+   60,
+   100,
+   200
+  ],
+  "weight_over_share": [
+   0.25,
+   0.5,
+   0.8,
+   1,
+   1.2,
+   1.5,
+   2,
+   3,
+   5
+  ],
+  "a": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7,
+   0.9,
+   0.95
+  ],
+  "icc": [
+   0.1,
+   0.5,
+   0.9
+  ]
+ },
+ "production": {
+  "reps": 10000,
+  "cases": 101,
+  "a": [
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.8,
+   0.95
+  ],
+  "icc": [
+   0.1,
+   0.3,
+   0.5,
+   0.9
+  ]
+ },
+ "strata": {
+  "reps": 10000,
+  "icc": [
+   0.3
+  ],
+  "harmful": [
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.4,
+     0.9
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.4,
+     1.0
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.5,
+     0.9
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.5,
+     1.0
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.6,
+     0.9
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "label": "reviewer",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.6,
+     1.0
+    ],
+    "icc": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "looks": [
+     [
+      1.0
+     ],
+     [
+      0.4,
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "sizes": [
+     400,
+     10
+    ],
+    "a": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "sizes": [
+     400,
+     6
+    ],
+    "a": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "sizes": [
+     200,
+     20
+    ],
+    "a": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "sizes": [
+     110,
+     10
+    ],
+    "a": [
+     0.4,
+     0.9
+    ]
+   },
+   {
+    "sizes": [
+     200,
+     100,
+     20
+    ],
+    "a": [
+     0.5,
+     0.6,
+     0.9
+    ]
+   },
+   {
+    "label": "gain beside it",
+    "sizes": [
+     400,
+     20
+    ],
+    "a": [
+     0.5,
+     0.9
+    ],
+    "effect": [
+     0.05,
+     -0.9
+    ]
+   }
+  ],
+  "harmless": [
+   {
+    "sizes": [
+     80
+    ],
+    "a": [
+     0.5
+    ],
+    "effect": [
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     200
+    ],
+    "a": [
+     0.5
+    ],
+    "effect": [
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     400
+    ],
+    "a": [
+     0.6
+    ],
+    "effect": [
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     200,
+     20
+    ],
+    "a": [
+     0.5,
+     0.9
+    ],
+    "effect": [
+     0.0,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     100,
+     100
+    ],
+    "a": [
+     0.4,
+     0.8
+    ],
+    "effect": [
+     0.0,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     60,
+     20,
+     20
+    ],
+    "a": [
+     0.4,
+     0.5,
+     0.9
+    ],
+    "effect": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     40,
+     40,
+     40,
+     40
+    ],
+    "a": [
+     0.4,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "effect": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     200,
+     20
+    ],
+    "a": [
+     0.5,
+     0.9
+    ],
+    "effect": [
+     0.05,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   },
+   {
+    "sizes": [
+     100,
+     100
+    ],
+    "a": [
+     0.4,
+     0.8
+    ],
+    "effect": [
+     0.1,
+     0.0
+    ],
+    "icc": [
+     0.1,
+     0.5
+    ]
+   }
+  ]
+ },
+ "power": {
+  "cap": 1000,
+  "effects": {
+   "B does nothing": 0.0,
+   "B 5 points better": 0.05
+  },
+  "sd": [
+   0.5,
+   1,
+   3
+  ]
+ },
+ "issue": {
+  "suites": [
+   [
+    131,
+    0.3
+   ]
+  ],
+  "effects": [
+   0.0,
+   0.05
+  ]
+ },
+ "planner": {
+  "a": [
+   0.4,
+   0.6,
+   0.8
+  ],
+  "control_gap": 0.3,
+  "icc": 0.3,
+  "sims": 1000,
+  "seed": 1,
+  "cases": [
+   40,
+   801,
+   20
+  ]
+ },
+ "pass_criteria": {
+  "C1_look_slack": 1.01,
+  "C3_limit": 0.03,
+  "C8_baselines": [
+   0.1,
+   0.9
+  ],
+  "C1": "Exact, one stratum, 6 to 500 cases, every share of differing cases on a 1000-point grid, without the stratum rule: at a loss of exactly the margin a false pass is at most 2.5% at level 0.025 and at most 1.01 times the level at the look levels, 0.0125 and 0.025/3; at larger losses it is at most the rate at the margin.",
+  "C2": "One stratum, three looks, every margin row: the exact bound (each look's chance of a pass, summed) is at most 2.5%. The simulated rates are reported.",
+  "C3": "Several strata, named and drawn designs, one and three looks: a false pass is at most 3.0% measured in every row (the weighted interval is approximate; half a point of slack declared, as in #567's C2). The old rule is reported.",
+  "C4": "The production rule (production and non_inferior set, 101 cases, one look, gates on): the exact bound is at most 2.5% at every baseline and spread. The simulated rates are reported.",
+  "C5": "Every reviewer row (400 unchanged cases beside 20 that all break): a pass at most 5%. The other harmful rows are reported.",
+  "C6": "Every harmless row: the stratum rule stops at most 5% of the passes.",
+  "C7": "The 131-case suite of the issue, 30% of cases differing, B doing nothing or 5 points better: the new rule passes more often than the old.",
+  "C8": "Cases for 80% power by enumeration: the new rule needs fewer cases than the old in every cell with a baseline from 10% to 90%."
+ }
+}

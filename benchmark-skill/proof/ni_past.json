@@ -1,0 +1,74 @@
+[
+ {
+  "run": "disk-space script, sonnet",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "old_rule": "INCONCLUSIVE skill not visible",
+  "non_inferior_rule": "INCONCLUSIVE skill not visible",
+  "effect": 0.287,
+  "interval": [
+   0.1619,
+   0.4122
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), sonnet",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "old_rule": "INCONCLUSIVE futility",
+  "non_inferior_rule": "the run would go on waiting for look 2",
+  "effect": 0.0664,
+  "interval": [
+   -0.2121,
+   0.3449
+  ],
+  "changes": true
+ },
+ {
+  "run": "disk-space script, opus",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "old_rule": "INCONCLUSIVE skill not visible",
+  "non_inferior_rule": "INCONCLUSIVE skill not visible",
+  "effect": 0.2222,
+  "interval": [
+   0.0422,
+   0.4023
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), opus",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "old_rule": "INCONCLUSIVE quality floor or critical case not met",
+  "non_inferior_rule": "INCONCLUSIVE quality floor or critical case not met",
+  "effect": 0.08,
+  "interval": [
+   -0.5865,
+   0.7465
+  ],
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), sonnet, step 2; interval as published, its rows are not in the repository, so neither the exact test nor the stratum rule could be applied",
+  "published": "NO_MEANINGFUL_CHANGE",
+  "margin": 0.1,
+  "old_rule": "NO_MEANINGFUL_CHANGE",
+  "non_inferior_rule": "NON_INFERIOR",
+  "effect": 0.0214,
+  "interval": [
+   -0.0452,
+   0.0879
+  ],
+  "changes": true
+ },
+ {
+  "run": "unslop on real prose; a critical case failed, which no margin rule reaches",
+  "published": "REGRESSION",
+  "old_rule": "REGRESSION",
+  "non_inferior_rule": "REGRESSION",
+  "changes": false
+ }
+]
