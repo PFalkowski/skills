@@ -2,7 +2,7 @@
 
 Everything here is simulated or re-analysed from the three scored runs on main; no new session was run. Sections (a) to (c) were rerun under the observed-gap gate of section (d); the lower-bound gate's earlier tables are in the git history. Rebuild with
 `python3 simulate.py`, `python3 reanalyse.py`, `python3 make_report.py` in this folder (stdlib only, seeded). Raw numbers:
-`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
+`results.json`, `real_results.json`, `gate_results.json` (section (d): `python3 gate_proof.py`, plan in `gate-plan.json`), `null_results.json` and `null_past.json` (section (e), **the current rule for a gain**: `python3 null_proof.py`, `python3 null_past.py`, plan in `null-plan.json`), `ni_results.json` and `ni_past.json` (section (f), **the current rule for a same-behaviour claim**: `python3 ni_proof.py`, `python3 ni_past.py`, plan in `ni-plan.json`). The scored runs' per-trial pass bits are in `real_runs.json` (rebuilt by `extract_real.py`).
 
 ## Design declared before the proof runs
 
@@ -399,6 +399,175 @@ Losses under 20 points can pass. If every case were equally hard, a loss of 20 p
 | incremental preflight (442), opus | INCONCLUSIVE | +0.080 | [-0.587, 0.747] | INCONCLUSIVE |
 
 **What is lost.** A real gain smaller than the margin now passes. The report names it ("small gain") when the whole interval lies inside the margin, and prints the effect and interval in every case.
+
+## (f) NON_INFERIOR for a same-behaviour claim
+
+A claim of the same behaviour at lower cost now declares `non_inferior` and passes as NON_INFERIOR when the lower end of the interval of B minus A lies above minus the margin, or as IMPROVEMENT. Before, it needed NO_MEANINGFUL_CHANGE (both ends inside the margin) or IMPROVEMENT.
+The plan and its pass criteria, `ni-plan.json`, were committed before the scored run of `ni_proof.py` (71 minutes on a busy 32-core machine; raw counts in `ni_results.json`). Every simulated verdict comes from the shipped `efficient.py` of commit 2eb513b; the old rule is `efficient.py` of commit aae424b, read from git. A false pass is NON_INFERIOR or IMPROVEMENT for the new rule and NO_MEANINGFUL_CHANGE or IMPROVEMENT for the old one, when B is truly worse than A by exactly the margin of 0.10.
+
+**Pass criteria.**
+- C1 passed: by exact enumeration over one stratum, 6 to 500 cases and every share of differing cases on a 1000-point grid, a false pass is at most 2.50% at level 2.5% (220 cases). At the other levels (each look's, 1.25% and 0.83%) it is at most 1.0003 times the level, inside the declared 1.01. A larger loss passes less often (at most 2.04% at a loss of 12 points).
+- C2 passed: one stratum and three looks, baselines 10% to 95%, 20 to 400 cases, three difficulty correlations (165 rows): the exact bound is at most 2.35%. The simulated rows give at most 2.08% (10000 experiments each); the old rule gave up to 5.30%.
+- C3 passed: several strata, unequal mix weights, strata at a 5% baseline, one and three looks (284 rows, 200 of them randomly drawn designs, 20000 experiments each): at most 2.42% (loss in every stratum, [60, 60, 60] cases), against a declared 3.0%; the old rule gave up to 4.69%.
+- C4 passed: on the production model (24 rows, 101 cases, one look, gates on) the exact bound is at most 2.46%; the simulated rate is at most 2.60%, within the chance error of 10000 experiments of its row's bound.
+- C5 passed: the reviewer's case, 20 cases that all break beside 400 that do not change, passes at most 0.00% of the time in every one of its rows; the old rule passed it 30.13% to 67.76%.
+- C6 passed: the stratum rule stops at most 0.91% of the passes of a harmless B.
+- C7 passed: the issue's suite of 131 cases with 30% of them differing passes a B that does nothing 53.65% of the time (old rule 11.13%) and a B 5 points better 87.35% (old 19.99%).
+- C8 passed: the new rule needs fewer cases than the old in all 102 power cells with a baseline from 10% to 90%. It needs more in 2 cells outside, at 5% and 95% with the widest spread, where the old rule's interval was too loose: 77 against 71, 77 against 71.
+
+**Why the exact test.** One stratum, one look, a loss of exactly the margin, the worst over 6 to 500 cases and every share of differing cases. The t interval alone is too loose when few cases differ, so the lower end counts as above minus the margin only when the exact unconditional score test agrees at the same level.
+
+| Level | New rule, worst | Over its level | t interval alone, worst | Old rule (NO_MEANINGFUL_CHANGE or IMPROVEMENT), worst |
+|---|---|---|---|---|
+| 2.50% | 2.50% | 0.9982 | 8.80% | 8.80% |
+| 0.04% | 0.04% | 1.0003 | 0.81% | 0.81% |
+| 0.70% | 0.70% | 0.9994 | 4.65% | 4.65% |
+| 1.76% | 1.76% | 0.9986 | 7.30% | 7.30% |
+| 1.25% | 1.25% | 1.0001 | 6.43% | 6.43% |
+| 0.83% | 0.83% | 0.9997 | 4.97% | 4.97% |
+
+**Cases for 80% power by enumeration**, one look, margin 0.10. Case difficulty varies (logit-normal, standard deviation 0.5, 1 and 3). B does nothing:
+
+| Baseline | Old, sd 0.5 | New, sd 0.5 | Old, sd 1 | New, sd 1 | Old, sd 3 | New, sd 3 |
+|---|---|---|---|---|---|---|
+| 5% | 105 | 97 | 105 | 94 | 71 | 77 |
+| 10% | 189 | 156 | 175 | 150 | 109 | 97 |
+| 15% | 259 | 205 | 240 | 189 | 144 | 123 |
+| 20% | 315 | 249 | 292 | 230 | 175 | 150 |
+| 25% | 369 | 292 | 328 | 259 | 197 | 162 |
+| 30% | 415 | 328 | 369 | 292 | 213 | 168 |
+| 35% | 449 | 355 | 399 | 315 | 222 | 182 |
+| 40% | 467 | 369 | 415 | 328 | 240 | 189 |
+| 45% | 486 | 384 | 432 | 328 | 240 | 189 |
+| 50% | 486 | 384 | 432 | 328 | 240 | 197 |
+| 55% | 486 | 384 | 432 | 328 | 240 | 189 |
+| 60% | 467 | 369 | 415 | 328 | 240 | 189 |
+| 65% | 449 | 355 | 399 | 315 | 222 | 182 |
+| 70% | 415 | 328 | 369 | 292 | 213 | 168 |
+| 75% | 369 | 292 | 328 | 259 | 197 | 162 |
+| 80% | 315 | 249 | 292 | 230 | 175 | 150 |
+| 85% | 259 | 205 | 240 | 189 | 144 | 123 |
+| 90% | 189 | 156 | 175 | 150 | 109 | 97 |
+| 95% | 105 | 97 | 105 | 94 | 71 | 77 |
+
+B is 5 points better at a baseline of 50%, less toward the ends; the old rule then needs IMPROVEMENT or an upper end inside the margin:
+
+| Baseline | Old, sd 0.5 | New, sd 0.5 | Old, sd 1 | New, sd 1 | Old, sd 3 | New, sd 3 |
+|---|---|---|---|---|---|---|
+| 5% | 118 | 86 | 109 | 83 | 77 | 61 |
+| 10% | 213 | 118 | 205 | 109 | 133 | 71 |
+| 15% | 303 | 133 | 280 | 123 | 182 | 77 |
+| 20% | 399 | 150 | 355 | 133 | 213 | 83 |
+| 25% | 467 | 156 | 415 | 144 | 240 | 86 |
+| 30% | 505 | 162 | 449 | 150 | 259 | 90 |
+| 35% | 546 | 168 | 486 | 150 | 280 | 90 |
+| 40% | 568 | 168 | 505 | 150 | 292 | 90 |
+| 45% | 591 | 168 | 505 | 150 | 292 | 90 |
+| 50% | 591 | 168 | 505 | 150 | 292 | 90 |
+| 55% | 568 | 168 | 505 | 150 | 292 | 90 |
+| 60% | 546 | 168 | 486 | 150 | 280 | 90 |
+| 65% | 525 | 168 | 467 | 150 | 259 | 90 |
+| 70% | 467 | 162 | 415 | 144 | 249 | 90 |
+| 75% | 415 | 156 | 369 | 133 | 222 | 83 |
+| 80% | 341 | 144 | 315 | 128 | 189 | 83 |
+| 85% | 259 | 133 | 240 | 118 | 156 | 77 |
+| 90% | 182 | 109 | 175 | 97 | 114 | 71 |
+| 95% | 97 | 83 | 90 | 77 | 68 | 61 |
+
+**What `plan` prints.** The cases at which `plan` first gives an 80% chance of a pass for a B that does nothing: one stratum, the control 30 points below A, difficulty correlation 0.3, three looks, 1000 simulations per size, sizes in steps of 20. The sessions are the mean that `plan` reports.
+
+| A passes | Old rule: NO_MEANINGFUL_CHANGE or IMPROVEMENT | New rule: NON_INFERIOR or IMPROVEMENT |
+|---|---|---|
+| 40% | 420 (1078 sessions) | 320 (745 sessions) |
+| 60% | 400 (1046 sessions) | 340 (787 sessions) |
+| 80% | 280 (722 sessions) | 240 (559 sessions) |
+
+**A B that breaks one stratum.** Three looks unless the table says one, futility 0.05, gates on, 10000 experiments per row. A stratum of six cases is too small to show that it broke.
+
+| Design | Cases per stratum | A passes | B minus A | Difficulty correlation | Looks | Old rule passes | New, stratum rule off | New rule passes |
+|---|---|---|---|---|---|---|---|---|
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.1 | 1 | 44.1% | 40.9% | 0.0% |
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.1 | 3 | 35.6% | 32.2% | 0.0% |
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.3 | 1 | 53.2% | 48.5% | 0.0% |
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.3 | 3 | 45.9% | 40.6% | 0.0% |
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.5 | 1 | 67.8% | 60.8% | 0.0% |
+| reviewer | [400, 20] | [0.4, 0.9] | [0.0, -0.9] | 0.5 | 3 | 60.1% | 52.5% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.1 | 1 | 38.3% | 34.4% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.1 | 3 | 31.8% | 27.7% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.3 | 1 | 47.2% | 41.2% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.3 | 3 | 40.0% | 33.4% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.5 | 1 | 61.1% | 53.0% | 0.0% |
+| reviewer | [400, 20] | [0.4, 1.0] | [0.0, -1.0] | 0.5 | 3 | 53.4% | 44.7% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.1 | 1 | 42.5% | 39.5% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.1 | 3 | 33.4% | 31.2% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.3 | 1 | 52.8% | 48.3% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.3 | 3 | 43.4% | 37.9% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.5 | 1 | 66.7% | 60.3% | 0.0% |
+| reviewer | [400, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.5 | 3 | 58.7% | 51.3% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.1 | 1 | 36.8% | 33.4% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.1 | 3 | 30.1% | 26.7% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.3 | 1 | 45.5% | 39.8% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.3 | 3 | 38.6% | 32.4% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.5 | 1 | 59.2% | 51.1% | 0.0% |
+| reviewer | [400, 20] | [0.5, 1.0] | [0.0, -1.0] | 0.5 | 3 | 51.2% | 42.3% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.1 | 1 | 44.0% | 41.0% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.1 | 3 | 36.4% | 33.1% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.3 | 1 | 53.4% | 48.7% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.3 | 3 | 45.2% | 39.8% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.5 | 1 | 67.7% | 61.4% | 0.0% |
+| reviewer | [400, 20] | [0.6, 0.9] | [0.0, -0.9] | 0.5 | 3 | 60.4% | 52.5% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.1 | 1 | 38.7% | 34.7% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.1 | 3 | 31.0% | 26.8% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.3 | 1 | 47.6% | 41.5% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.3 | 3 | 40.3% | 33.6% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.5 | 1 | 61.3% | 53.3% | 0.0% |
+| reviewer | [400, 20] | [0.6, 1.0] | [0.0, -1.0] | 0.5 | 3 | 53.1% | 43.3% | 0.0% |
+| strata | [400, 10] | [0.5, 0.9] | [0.0, -0.9] | 0.3 | 3 | 67.4% | 67.0% | 0.2% |
+| strata | [400, 6] | [0.5, 0.9] | [0.0, -0.9] | 0.3 | 3 | 75.1% | 77.5% | 37.8% |
+| strata | [200, 20] | [0.5, 0.9] | [0.0, -0.9] | 0.3 | 3 | 4.1% | 2.9% | 0.0% |
+| strata | [110, 10] | [0.4, 0.9] | [0.0, -0.9] | 0.3 | 3 | 0.1% | 2.7% | 0.0% |
+| strata | [200, 100, 20] | [0.5, 0.6, 0.9] | [0.0, 0.0, -0.9] | 0.3 | 3 | 21.0% | 17.7% | 0.0% |
+| gain beside it | [400, 20] | [0.5, 0.9] | [0.05, -0.9] | 0.3 | 3 | 80.9% | 89.7% | 0.0% |
+
+**A harmless B.** The stratum rule stops at most 0.91% of its passes.
+
+| Design | Cases per stratum | A passes | B minus A | Difficulty correlation | Looks | Old rule passes | New, stratum rule off | New rule passes |
+|---|---|---|---|---|---|---|---|---|
+| strata | [80] | [0.5] | [0.0] | 0.1 | 3 | 1.5% | 20.4% | 20.4% |
+| strata | [80] | [0.5] | [0.0] | 0.5 | 3 | 1.4% | 31.0% | 31.0% |
+| strata | [200] | [0.5] | [0.0] | 0.1 | 3 | 2.8% | 46.1% | 46.1% |
+| strata | [200] | [0.5] | [0.0] | 0.5 | 3 | 49.4% | 70.9% | 70.9% |
+| strata | [400] | [0.6] | [0.0] | 0.1 | 3 | 63.2% | 79.3% | 79.3% |
+| strata | [400] | [0.6] | [0.0] | 0.5 | 3 | 95.2% | 95.8% | 94.9% |
+| strata | [200, 20] | [0.5, 0.9] | [0.0, 0.0] | 0.1 | 3 | 10.8% | 52.6% | 52.5% |
+| strata | [200, 20] | [0.5, 0.9] | [0.0, 0.0] | 0.5 | 3 | 63.6% | 77.3% | 77.2% |
+| strata | [100, 100] | [0.4, 0.8] | [0.0, 0.0] | 0.1 | 3 | 16.5% | 57.0% | 57.0% |
+| strata | [100, 100] | [0.4, 0.8] | [0.0, 0.0] | 0.5 | 3 | 68.5% | 80.3% | 80.0% |
+| strata | [60, 20, 20] | [0.4, 0.5, 0.9] | [0.0, 0.0, 0.0] | 0.1 | 3 | 1.3% | 26.6% | 26.5% |
+| strata | [60, 20, 20] | [0.4, 0.5, 0.9] | [0.0, 0.0, 0.0] | 0.5 | 3 | 6.9% | 43.9% | 43.7% |
+| strata | [40, 40, 40, 40] | [0.4, 0.5, 0.5, 0.5] | [0.0, 0.0, 0.0, 0.0] | 0.1 | 3 | 1.4% | 39.8% | 39.4% |
+| strata | [40, 40, 40, 40] | [0.4, 0.5, 0.5, 0.5] | [0.0, 0.0, 0.0, 0.0] | 0.5 | 3 | 28.7% | 62.4% | 62.1% |
+| strata | [200, 20] | [0.5, 0.9] | [0.05, 0.0] | 0.1 | 3 | 17.7% | 84.2% | 84.1% |
+| strata | [200, 20] | [0.5, 0.9] | [0.05, 0.0] | 0.5 | 3 | 47.0% | 96.9% | 96.9% |
+| strata | [100, 100] | [0.4, 0.8] | [0.1, 0.0] | 0.1 | 3 | 21.6% | 89.1% | 88.6% |
+| strata | [100, 100] | [0.4, 0.8] | [0.1, 0.0] | 0.5 | 3 | 48.1% | 98.0% | 97.3% |
+
+**The production model.** A B worse by the margin ends as REGRESSION, the only verdict that blocks there, at least 27.14% of the time, so it is not blocked up to 72.86% of the time, as before; with `non_inferior` set the run reports NON_INFERIOR for it at most 2.46% of the time.
+
+**Past scored runs, for information only.** No published verdict changes; each run keeps the rule it was frozen under. `ni_past.py` reruns the stored rows of the efficient-design runs with `non_inferior` set, splitting alpha over the suites each design declares, as `null_past.py` does; the disk-space script declared a same-behaviour route beside its gain claim, and the incremental preflight run's follow-up names one.
+
+| Scored run | Published verdict | Old rule now | Declared `non_inferior` | Effect and interval |
+|---|---|---|---|---|
+| disk-space script, sonnet | INCONCLUSIVE | INCONCLUSIVE skill not visible | INCONCLUSIVE skill not visible | +0.287, [0.162, 0.412] |
+| incremental preflight (442), sonnet | INCONCLUSIVE | INCONCLUSIVE futility | the run would go on waiting for look 2 (changes) | +0.066, [-0.212, 0.345] |
+| disk-space script, opus | INCONCLUSIVE | INCONCLUSIVE skill not visible | INCONCLUSIVE skill not visible | +0.222, [0.042, 0.402] |
+| incremental preflight (442), opus | INCONCLUSIVE | INCONCLUSIVE quality floor or critical case not met | INCONCLUSIVE quality floor or critical case not met | +0.080, [-0.587, 0.747] |
+| sweep fallback (e2), sonnet, step 2; interval as published, its rows are not in the repository, so neither the exact test nor the stratum rule could be applied | NO_MEANINGFUL_CHANGE | NO_MEANINGFUL_CHANGE | NON_INFERIOR (changes) | +0.021, [-0.045, 0.088] |
+| unslop on real prose; a critical case failed, which no margin rule reaches | REGRESSION | REGRESSION | REGRESSION | not applicable |
+
+**What is lost.** A B worse by less than the margin now passes unless a stratum shows the loss, and so does a B that is better, which NO_MEANINGFUL_CHANGE failed when its upper end passed the margin.
+
+**Not measured.** A ladder of several suites under `non_inferior` (alpha is split over them as for a gain); the NON_INFERIOR of `score.py`, whose interval is a union of exact binomial bounds; the rows of the e2 run, which are not in the repository; any model session.
 
 ## Not validated
 
