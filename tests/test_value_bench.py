@@ -416,13 +416,39 @@ class Contamination(unittest.TestCase):
         self.layout(repo=self.home / "Work" / "skills", state=self.state, config=Path("/etc/claude-real"))
         self.assertTrue(self.found("Bash", {"command": "cat /etc/claude-real/CLAUDE.md"}))
 
-    def test_other_tools_and_paths_outside_the_allowed_folders_are_flagged(self):
-        for name, tool_input in (("Read", {"file_path": "/etc/passwd"}),
-                                 ("Read", {"file_path": f"{self.root}/../w1-notes/home/notes.md"}),
-                                 ("Read", {"file_path": f"{self.home}/Work/x"}),
-                                 ("WebFetch", {"url": "https://example.com"})):
+    def test_another_tool_is_flagged(self):
+        self.assertTrue(self.found("WebFetch", {"url": "https://example.com"}))
+
+    def test_file_tools_on_a_path_the_jail_hides_are_not_flagged(self):
+        hidden = (f"{self.home}/notes.md", f"{self.home}/.agent-state/skills/benchmark-skill/value-bench/sandboxes/c1/work-1/practice.md",
+                  f"{self.root}/../w1-notes/home/notes.md", f"{self.home}/Work/x", "/etc/passwd")
+        for name in ("Read", "Write", "Edit"):
+            for path in hidden:
+                with self.subTest(name=name, path=path):
+                    self.assertEqual(self.found(name, {"file_path": path}), [])
+
+    def test_file_tools_on_every_path_the_jail_exposes_are_flagged(self):
+        exposed = (f"{self.home}/.local/bin/node", f"{self.home}/.local/bin", f"{self.home}/.claude/CLAUDE.md", f"{self.home}/.claude.json",
+                   "/mnt/data/x", "/media/usb/x", "/run/user/1000/x")
+        for name in ("Read", "Write", "Edit"):
+            for path in exposed:
+                with self.subTest(name=name, path=path):
+                    self.assertEqual(len(self.found(name, {"file_path": path})), 1)
+
+    def test_a_file_tool_on_a_path_with_dot_dot_into_an_exposed_folder_is_flagged(self):
+        self.assertTrue(self.found("Read", {"file_path": f"{self.home}/Work/../.local/bin/node"}))
+
+    def test_a_file_tool_on_an_exposed_checkout_or_state_folder_is_flagged_except_the_cells_own_folders(self):
+        self.layout(repo=Path("/srv/checkout"), state=Path("/srv/vb"), config=self.home / ".claude")
+        for path in ("/srv/checkout/x", "/srv/vb/sandboxes/w1-notes/home/notes.md"):
+            with self.subTest(path=path):
+                self.assertTrue(self.found("Read", {"file_path": path}))
+        self.assertEqual(self.found("Read", {"file_path": f"{self.root}/home/notes.md"}), [])
+
+    def test_a_file_tool_with_no_absolute_path_is_flagged(self):
+        for tool_input in ({}, {"file_path": ""}, {"file_path": "notes.md"}):
             with self.subTest(tool_input=tool_input):
-                self.assertTrue(self.found(name, tool_input))
+                self.assertTrue(self.found("Read", tool_input))
 
 
 class RealExposedFolders(unittest.TestCase):
