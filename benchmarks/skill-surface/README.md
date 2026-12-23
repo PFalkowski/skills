@@ -25,7 +25,9 @@ server. The arm's text is appended to the system prompt by [surface.py](surface.
 ([PREAMBLE.md](PREAMBLE.md)), the skill listing built from the pinned commit ([arms.json](arms.json), with the public
 third-party entries of [third-party.json](third-party.json)), and the house rules of `templates/CLAUDE.md` and
 `templates/autonomy.md`. The shell's PATH holds only stand-ins ([harness/shim.py](harness/shim.py): `skill`,
-`workflow`, `agent`, `gh`, `date`) and utilities guarded to the fixture ([harness/guard.py](harness/guard.py)). In the
+`workflow`, `agent`, `gh`, `date`) and utilities guarded to the fixture ([harness/guard.py](harness/guard.py)). **The guard
+is not a security boundary:** a `git` alias or a `sed` command can still run any program as the host user, with network
+access. Run this suite only in a disposable container or virtual machine. In the
 routing suite the first accepted `skill` or `workflow` call ends the session. [run.py](run.py) checks every session's
 init event (build, model, no skills, no extra tools, no MCP server); a mismatch makes the row invalid, and an invalid row
 makes the run INVALID. Raw transcripts go under `~/.agent-state/skills/benchmark-skill/skill-surface/`, outside the
@@ -230,7 +232,7 @@ sessions 7.38 USD, prefix measurement 1.06 USD, held-out authoring 0.54 USD: 8.9
 - Skill bodies other than the five entries: every arm loads bodies from `fd7a04e`, so the body edits of changes 1 and
   2 (references and inline restatements) are not exercised.
 - Listing entries of private repositories and of desktop, browser and connector skills, left out of the catalogue.
-- Effort levels other than medium, and models other than Sonnet 5.5 and Opus 5.5.
+- Effort levels other than medium. The routing suite ran only on Sonnet 5.5 and Opus 5.5; the folds also on Haiku 5.5.
 
 ## Files
 
