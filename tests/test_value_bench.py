@@ -429,7 +429,8 @@ class Contamination(unittest.TestCase):
 
     def test_file_tools_on_every_path_the_jail_exposes_are_flagged(self):
         exposed = (f"{self.home}/.local/bin/node", f"{self.home}/.local/bin", f"{self.home}/.claude/CLAUDE.md", f"{self.home}/.claude.json",
-                   "/mnt/data/x", "/media/usb/x", "/run/user/1000/x")
+                   "/mnt/data/x", "/media/usb/x", "/run/user/1000/x", "//mnt/data/x", "///media/usb/x",
+                   f"/{self.home}/.local/bin/node", f"///{str(self.home).lstrip('/')}/.claude.json")
         for name in ("Read", "Write", "Edit"):
             for path in exposed:
                 with self.subTest(name=name, path=path):

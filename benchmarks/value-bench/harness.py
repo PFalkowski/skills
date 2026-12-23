@@ -313,7 +313,7 @@ def contamination(calls, allowed, state=None):
                     found.append(f"bash names {path}")
         else:
             path = tool_input.get("file_path") or ""
-            if not os.path.isabs(path) or _reaches(os.path.normpath(path), allowed, config, exposed):
+            if not os.path.isabs(path) or _reaches(os.path.normpath("/" + path.lstrip("/")), allowed, config, exposed):
                 found.append(f"{name} {path}")
     return found
 
