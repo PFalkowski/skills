@@ -220,11 +220,11 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual((report["verdict"], report["reason"]), ("IMPROVEMENT", "small gain: the interval lies within the margin"))
         self.assertAlmostEqual(report["test_point_delta"], 0.024)
 
-    def test_a_loss_inside_the_margin_keeps_no_meaningful_change(self):
+    def test_a_loss_inside_the_margin_whose_interval_lies_below_0_is_a_regression(self):
         data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
         report = score.analyze(data)
-        self.assertLess(report["test_delta_interval"][1], 0)
-        self.assertEqual(report["verdict"], "NO_MEANINGFUL_CHANGE")
+        self.assertTrue(-0.05 < report["test_delta_interval"][0] < report["test_delta_interval"][1] < 0)
+        self.assertEqual(report["verdict"], "REGRESSION")
 
     def non_inferior_run(self, b_pass=lambda i: i < 255 or 262 <= i < 266, **decision):
         data = records_for([(f"c{i}", i < 262, b_pass(i)) for i in range(500)], repeats=1)
@@ -255,13 +255,18 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual((score.analyze(data)["verdict"], score.analyze(data)["reason"]), ("INCONCLUSIVE", "control not run"))
 
     def test_a_declared_share_to_keep_sets_the_margin(self):
-        data = self.non_inferior_run(preserved_share=0.8)
-        report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:100]})
-        self.assertAlmostEqual(report["gates"]["m2"], 0.2 * report["gates"]["m1"])
+        for share in (0.0, 0.25, 0.5):
+            data = self.non_inferior_run(preserved_share=share)
+            report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:100]})
+            self.assertAlmostEqual(report["gates"]["m2"], (1 - share) * report["gates"]["m1"])
 
-    def test_a_share_outside_0_to_1_is_invalid(self):
+    def test_a_share_above_half_or_below_0_is_invalid(self):
         for share in (-0.1, 1.0, "half"):
             self.assertEqual(score.analyze(self.non_inferior_run(preserved_share=share))["verdict"], "INVALID")
+        for share in (0.55, 0.9):
+            report = score.analyze(self.non_inferior_run(preserved_share=share))
+            self.assertEqual(report["verdict"], "INVALID")
+            self.assertIn("at least 0 and at most 0.5", report["errors"][0])
 
     def test_a_small_certain_loss_on_a_declared_claim_is_a_regression(self):
         data = self.non_inferior_run(b_pass=lambda i: i < 250)
