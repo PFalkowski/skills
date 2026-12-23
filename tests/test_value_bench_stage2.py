@@ -28,6 +28,7 @@ adapter = load(ADAPTER, "adapter")
 PLAN = json.loads((ADAPTER / "plan.json").read_text())
 DECISION = PLAN["stage2"]
 CASES = adapter.load_cases()
+STAGE2 = {split: CASES[split] for split in ("dev", "test", "extra")}
 RECORDS = adapter.records()
 
 
@@ -147,10 +148,10 @@ class Authored(unittest.TestCase):
 
 class Cases(unittest.TestCase):
     def test_frozen_cases_are_what_the_generator_makes(self):
-        self.assertEqual(adapter.generate(), CASES)
+        self.assertEqual(adapter.generate(), STAGE2)
 
     def test_shape(self):
-        self.assertEqual({k: len(v) for k, v in CASES.items()}, {"dev": 8, "test": 160, "extra": 11})
+        self.assertEqual({k: len(v) for k, v in STAGE2.items()}, {"dev": 8, "test": 160, "extra": 11})
         for scale in PLAN["scales"]:
             mine = [c for c in CASES["test"] if c["scale"] == scale]
             self.assertEqual(len(mine), 40)

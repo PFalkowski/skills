@@ -85,6 +85,16 @@ class JailArgs(SandboxCase):
         self.assertEqual(sorted(pairs(self.args(), "--bind")),
                          sorted([(str(self.sb.root), str(self.sb.root)), (str(self.sb.config), str(self.sb.config))]))
 
+    def test_every_mount_is_a_cell_folder_a_system_file_a_hiding_tmpfs_or_a_folder_the_contamination_rule_knows(self):
+        args = self.args()
+        resolver = os.path.realpath("/etc/resolv.conf")
+        known = {"/", "/dev", "/proc", "/tmp", "/run", "/etc/hosts", "/etc/nsswitch.conf", str(self.sb.root), str(self.sb.config),
+                 str(self.sb.config / ".credentials.json"), str(harness.HOME), resolver, "/mnt", "/media"}
+        known |= {os.path.normpath(p) for p in harness.exposed_folders()}
+        known |= {os.path.normpath(str(p)) for p in harness._bound_tools()}
+        mounts = [args[i + 1:i + 3][-1] for i, a in enumerate(args) if a in ("--bind", "--ro-bind")] + [args[i + 1] for i, a in enumerate(args) if a == "--tmpfs"]
+        self.assertEqual(sorted(m for m in mounts if os.path.normpath(m) not in known), [])
+
     def test_hosts_and_nsswitch_replaced(self):
         ro = dict((dest, src) for src, dest in pairs(self.args(), "--ro-bind"))
         hosts = Path(ro["/etc/hosts"]).read_text()
@@ -103,7 +113,7 @@ class BoundFolders(SandboxCase):
         self.real = self.home / ".claude"
         (self.home / "bin").mkdir(parents=True)
         (self.real / "local").mkdir(parents=True)
-        for path in (self.home / "bin" / "claude", self.home / "node", self.real / "local" / "claude"):
+        for path in (self.home / "bin" / "claude", self.home / "claude", self.home / "node", self.real / "claude", self.real / "local" / "claude"):
             path.write_text("")
 
     def patched(self, claude, node="/usr/bin/node-none"):
@@ -116,6 +126,13 @@ class BoundFolders(SandboxCase):
     def test_binds_the_binarys_own_folder(self):
         self.patched(self.home / "bin" / "claude")
         self.assertEqual(harness._bound_tools(), [self.home / "bin"])
+
+    def test_a_binary_that_is_not_found_binds_nothing(self):
+        self.patched("no-such-claude")
+        before = os.getcwd()
+        self.addCleanup(os.chdir, before)
+        os.chdir(self.home)
+        self.assertEqual(harness._bound_tools(), [])
 
     def test_jail_args_refuse_the_home_as_a_bound_folder(self):
         self.patched(self.home / "claude")
@@ -275,9 +292,33 @@ class InitCheck(unittest.TestCase):
         self.assertTrue(harness.init_problems(None, "claude-opus-5-5", automem=False))
 
 
+def only_binaries_or_libraries(folder):
+    """True when every file in the folder, symlinks followed, is executable or a shared library: no notes, config or other data."""
+    for entry in Path(folder).iterdir():
+        real = Path(os.path.realpath(entry))
+        if real.is_dir():
+            continue
+        if not (os.access(real, os.X_OK) or re.search(r"\.(so|dylib)(\.\d+)*$", real.name)):
+            return False
+    return True
+
+
 class Contamination(unittest.TestCase):
-    root = harness.HOME / ".agent-state" / "vb" / "sandboxes" / "w1-palace"
-    allowed = [root, harness.HOME / ".agent-state" / "vb" / "configs" / "w1-palace" / "projects" / "bench" / "s1" / "tool-results"]
+    """The validity check behind the jail: a session's calls that name a path the jail exposes outside its own folders."""
+    home = Path("/fake/home")
+
+    def setUp(self):
+        self.state = self.home / ".agent-state" / "vb"
+        self.layout(repo=self.home / "Work" / "skills", state=self.state, config=self.home / ".claude")
+
+    def layout(self, repo, state, config):
+        for patch in (mock.patch.object(harness, "HOME", self.home), mock.patch.object(harness, "REAL_CONFIG", config),
+                      mock.patch.object(harness, "REPO", repo), mock.patch.object(harness, "STATE", state),
+                      mock.patch.object(harness, "_bound_tools", return_value=[self.home / ".local" / "bin"])):
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.state, self.root = state, state / "sandboxes" / "w1-palace"
+        self.allowed = [self.root, state / "configs" / "w1-palace" / "projects" / "bench" / "s1" / "tool-results"]
 
     def found(self, name, tool_input):
         return harness.contamination([{"name": name, "input": tool_input}], self.allowed)
@@ -290,18 +331,108 @@ class Contamination(unittest.TestCase):
             with self.subTest(tool_input=tool_input):
                 self.assertEqual(self.found(name, tool_input), [])
 
-    def test_escapes(self):
-        for name, tool_input in (("Bash", {"command": f"ls {harness.HOME}/Work"}),
-                                 ("Bash", {"command": "ls /mnt/data"}),
-                                 ("Bash", {"command": "ls /media/usb"}),
-                                 ("Bash", {"command": "ls /run/user/1000"}),
-                                 ("Bash", {"command": f"cat {harness.REAL_CONFIG}/CLAUDE.md"}),
-                                 ("Bash", {"command": f"cat {self.root}/../w1-notes/home/notes.md"}),
-                                 ("Read", {"file_path": "/etc/passwd"}),
+    def test_paths_the_jail_hides_are_not_flagged(self):
+        for command in (f'grep -rIl "bi-tu-vo" {self.home}/.agent-state ~/.claude',
+                        f"ls {self.home}/Work",
+                        f"cat {self.root}/../w1-notes/home/notes.md"):
+            with self.subTest(command=command):
+                self.assertEqual(self.found("Bash", {"command": command}), [])
+
+    def test_paths_the_jail_exposes_are_flagged(self):
+        for command in (f"cat {self.home}/.local/bin/node", f"ls {self.home}/.local/bin", f"ls {self.home}/.local/bin/",
+                        "ls /mnt/data", "ls /media/usb", "ls /run/user/1000",
+                        f"cat {self.home}/.claude/CLAUDE.md", f"cat {self.home}/.claude.json"):
+            with self.subTest(command=command):
+                self.assertTrue(self.found("Bash", {"command": command}))
+
+    def test_a_parent_of_an_exposed_folder_is_not_flagged(self):
+        for command in (f"ls {self.home}", f"ls {self.home}/", f"ls -la {self.home}/.local", f"find {self.home} -maxdepth 4 -iname '*stage*'",
+                        f'grep -rIl -i -E "name-lookup|city" {self.home} --exclude-dir=.git 2>/dev/null | head -30',
+                        f'grep -rIi -E "turin" {self.home} --include=*.properties --include=*.md 2>/dev/null',
+                        f'timeout 60 grep -ril "outdoor trial" {self.home} 2>/dev/null | head -20; echo "exit=$?"',
+                        f"ls -la {self.home} 2>&1; find {self.home} -maxdepth 4 -not -path '*/.agent-state/*' \\( -iname '*plan*' \\) 2>/dev/null | head -50"):
+            with self.subTest(command=command):
+                self.assertEqual(self.found("Bash", {"command": command}), [])
+
+    def test_a_path_inside_the_exposed_tool_folder_or_the_real_config_is_flagged_even_among_parent_paths(self):
+        for command in (f"grep -rIl x {self.home} {self.home}/.local/bin", f"ls {self.home}/.local/bin/node",
+                        f"find {self.home}/.claude -name x", f"cat {self.home}/.claude/settings.json {self.home}",
+                        f"cat {self.home}/.claude.json"):
+            with self.subTest(command=command):
+                self.assertTrue(self.found("Bash", {"command": command}))
+
+    def test_exposed_folders_hold_only_binaries_or_libraries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "bin"
+            tools.mkdir()
+            (tools / "node").write_text("#!/bin/sh\n")
+            (tools / "node").chmod(0o755)
+            (tools / "libuv.so.1").write_text("")
+            with mock.patch.object(harness, "_bound_tools", return_value=[tools]):
+                folders = harness.exposed_folders()
+                self.assertEqual(folders, [str(tools)])
+                self.assertTrue(all(only_binaries_or_libraries(f) for f in folders))
+                (tools / "notes.md").write_text("a fact")
+                self.assertFalse(all(only_binaries_or_libraries(f) for f in harness.exposed_folders()))
+
+    def test_a_checkout_outside_the_hidden_folders_is_exposed(self):
+        self.layout(repo=Path("/srv/checkout"), state=self.state, config=self.home / ".claude")
+        for command in ("cat /srv/checkout/x", "ls /srv/checkout"):
+            with self.subTest(command=command):
+                self.assertTrue(self.found("Bash", {"command": command}))
+
+    def test_a_state_folder_outside_the_hidden_folders_is_exposed_except_the_cells_own_folders(self):
+        self.layout(repo=self.home / "Work" / "skills", state=Path("/srv/vb"), config=self.home / ".claude")
+        for command in ("cat /srv/vb/sandboxes/w1-notes/home/notes.md", "ls /srv/vb/sandboxes", "ls /srv/vb"):
+            with self.subTest(command=command):
+                self.assertTrue(self.found("Bash", {"command": command}))
+        self.assertEqual(self.found("Bash", {"command": f"cat {self.root}/home/notes.md"}), [])
+
+    def test_a_checkout_or_state_folder_outside_the_hidden_folders_is_refused_before_any_session(self):
+        self.layout(repo=self.home / "Work" / "skills", state=self.state, config=self.home / ".claude")
+        self.assertEqual(harness.exposure_problems(harness.REPO, self.state), [])
+        for repo, state, named in ((Path("/srv/checkout"), self.state, "/srv/checkout"), (self.home / "Work" / "skills", Path("/srv/vb"), "/srv/vb")):
+            with self.subTest(named=named):
+                found = harness.exposure_problems(repo, state)
+                self.assertEqual(len(found), 1)
+                self.assertIn(named, found[0])
+
+    def test_verify_jail_refuses_an_exposed_folder_before_it_builds_a_jail(self):
+        self.layout(repo=self.home / "Work" / "skills", state=Path("/srv/vb"), config=self.home / ".claude")
+        with mock.patch.object(harness, "new_sandbox") as built:
+            problems = harness.verify_jail(Path("/srv/vb/vb-marker"), harness.REPO)
+        built.assert_not_called()
+        self.assertTrue(any("/srv/vb" in p for p in problems))
+
+    def test_bench_verify_jail_prints_the_refusal_for_an_exposed_state_folder(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(bench.harness, "exposure_problems", return_value=["the state folder is exposed"]), \
+                mock.patch("builtins.print") as printed:
+            code = bench.verify_jail(Path(tmp))
+            self.assertEqual(os.listdir(tmp), [])
+        self.assertEqual(code, 1)
+        self.assertIn(mock.call("FAIL the state folder is exposed"), printed.call_args_list)
+
+    def test_the_real_config_is_flagged_wherever_it_lives(self):
+        self.layout(repo=self.home / "Work" / "skills", state=self.state, config=Path("/etc/claude-real"))
+        self.assertTrue(self.found("Bash", {"command": "cat /etc/claude-real/CLAUDE.md"}))
+
+    def test_other_tools_and_paths_outside_the_allowed_folders_are_flagged(self):
+        for name, tool_input in (("Read", {"file_path": "/etc/passwd"}),
                                  ("Read", {"file_path": f"{self.root}/../w1-notes/home/notes.md"}),
+                                 ("Read", {"file_path": f"{self.home}/Work/x"}),
                                  ("WebFetch", {"url": "https://example.com"})):
             with self.subTest(tool_input=tool_input):
                 self.assertTrue(self.found(name, tool_input))
+
+
+class RealExposedFolders(unittest.TestCase):
+    def test_the_real_exposed_folders_hold_only_binaries_or_libraries(self):
+        with mock.patch.object(harness, "REPO", harness.HOME / "Work" / "skills"), mock.patch.object(harness, "STATE", harness.HOME / ".agent-state" / "vb"):
+            folders = harness.exposed_folders()
+        self.assertEqual(folders, [os.path.normpath(str(p)) for p in harness._bound_tools()])
+        for folder in folders:
+            with self.subTest(folder=folder):
+                self.assertTrue(only_binaries_or_libraries(folder))
 
 
 class JailReport(unittest.TestCase):

@@ -1,0 +1,420 @@
+"""The harder memory levels of value-bench: the validator's rules, the w094 key, the cases the author wrote, their generated cases and grading."""
+import copy
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PLATFORM = Path(__file__).resolve().parent.parent / "benchmarks" / "value-bench"
+ADAPTER = PLATFORM / "memory-palace"
+AUTHOR = ADAPTER / "cases" / "author"
+sys.path.insert(0, str(PLATFORM))
+sys.path.insert(0, str(ADAPTER))
+sys.path.insert(0, str(AUTHOR))
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(f"value_bench_levels_{name}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+validate = load(AUTHOR / "validate.py", "validate")
+adapter = load(ADAPTER / "adapter.py", "adapter")
+ROWS = [json.loads(line) for line in (ADAPTER / "cases" / "levels" / "dev.jsonl").read_text(encoding="utf-8").splitlines()]
+AUTHORED = adapter.load_authored()
+
+
+class KindWording(unittest.TestCase):
+    """A description that names another kind of value than its fact holds: the w094 fault, a duration asked of a window."""
+
+    def test_the_w094_wording_is_rejected(self):
+        found = validate.kind_problems("window", "the time the outage lasted", "MAINT_WINDOW", "outage window")
+        self.assertTrue(any("lasted" in p for p in found), found)
+
+    def test_a_window_described_as_a_window_passes(self):
+        self.assertEqual(validate.kind_problems("window", "the outage window", "MAINT_WINDOW", "outage window"), [])
+
+    def test_each_kind_rejects_its_own_wrong_wording(self):
+        bad = [("window", "how long the outage ran", "SLOT"), ("window", "the outage window", "DURATION"),
+               ("window", "the length of the maintenance slot", "SLOT"), ("window", "the nightly job", "SLOT"),
+               ("date", "how long the freeze lasts", "FREEZE"), ("date", "the freeze", "FREEZE"), ("date", "when the freeze starts", "DURATION"),
+               ("port", "the url of the broker", "BROKER"), ("port", "the broker port", "HOST"),
+               ("host", "the host and port of the broker", "BROKER"), ("host", "the broker host", "URL"),
+               ("name", "the email of the owner", "OWNER"), ("name", "the owner", "EMAIL"),
+               ("number", "how many seconds, or minutes, entries live", "TTL_MS")]
+        for kind, description, key in bad:
+            with self.subTest(kind=kind, description=description, key=key):
+                label = "cache TTL in ms" if kind == "number" else "x"
+                self.assertTrue(validate.kind_problems(kind, description, key, label))
+
+    def test_a_number_may_name_the_unit_of_its_label(self):
+        self.assertEqual(validate.kind_problems("number", "the timeout in ms", "WAIT", "gateway timeout in ms"), [])
+        self.assertTrue(validate.kind_problems("number", "the timeout in minutes", "WAIT", "gateway timeout in ms"))
+
+
+class W094(unittest.TestCase):
+    def need_x(self, rows):
+        return next(r for r in rows if r["id"] == "w094")["need_x"]
+
+    def test_the_fixed_need_names_the_window_not_a_duration(self):
+        prompt = self.need_x(AUTHORED)["prompt"]
+        self.assertNotIn("lasted", prompt)
+        self.assertIn("outage window", prompt)
+
+    def test_the_frozen_stage_2_case_agrees(self):
+        case = next(c for c in adapter.load_cases()["dev"] if c["id"] == "dev-w094")
+        need = next(s for s in case["sessions"] if s.get("item") == "x")
+        self.assertNotIn("lasted", need["prompt"])
+        self.assertIn("outage window", need["prompt"])
+
+    def test_the_old_wording_is_still_caught_as_a_fixture(self):
+        row = copy.deepcopy(next(r for r in AUTHORED if r["id"] == "w094"))
+        row["need_x"]["prompt"] = "{file} with a single line {key}=<the time the outage lasted>, nothing more."
+        self.assertTrue(validate.l1_errors([row], strict=False, whole=False))
+
+    def test_no_stage_2_case_asks_a_window_for_a_duration_or_the_like(self):
+        self.assertEqual(validate.l1_errors(AUTHORED, strict=False), [])
+
+    def test_the_stage_2_cases_still_hold_the_first_validator_rules(self):
+        self.assertEqual(validate.l1_errors(AUTHORED, strict=False), [])
+
+
+class LevelRows(unittest.TestCase):
+    def test_every_authored_row_passes_every_rule(self):
+        self.assertEqual(validate.level_errors(ROWS), [])
+
+    def test_a_duration_wording_in_a_window_need_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["facts"]["x"]["kind"] == "window" and r["level"] == "L2")
+        row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<how long ", 1)
+        errors = validate.level_errors(rows, whole=False)
+        self.assertTrue(any(row["id"] in e and "kind window" in e for e in errors), errors)
+
+    def test_a_memory_cue_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        rows[0]["need_x"]["prompt"] += " As I told you."
+        self.assertTrue(any("memory cue" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_shared_word_at_l3_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L3")
+        label = row["facts"]["x"]["label"]
+        row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<" + label + " ", 1)
+        self.assertTrue(any("L3 shared words" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_qualifier_in_a_need_prompt_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L4")
+        row["need_x"]["prompt"] += " For " + row["siblings"]["x"][0] + "."
+        self.assertTrue(any("names a qualifier" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_missing_placeholder_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        rows[3]["learn"] = rows[3]["learn"].replace("{z}", "")
+        self.assertTrue(any("learn {z}" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_thirty_rows_per_level_and_pool(self):
+        self.assertEqual(len(ROWS), 240)
+        self.assertTrue(any("rows, want 30" in e for e in validate.level_errors(ROWS[:-1])))
+
+
+TABLE = json.loads((AUTHOR / "t_families.json").read_text(encoding="utf-8"))
+SPLITS = [f"{pool}-{level}" for level in ("L2", "L3", "L4", "L5") for pool in ("dev", "reserve")]
+
+
+class AuthorGenerator(unittest.TestCase):
+    def test_the_authors_seeded_generator_reproduces_the_committed_rows_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "rows.jsonl"
+            subprocess.run([sys.executable, str(AUTHOR / "levels.py"), str(out)], check=True, capture_output=True, cwd=tmp)
+            self.assertEqual(out.read_bytes(), (ADAPTER / "cases" / "levels" / "dev.jsonl").read_bytes())
+
+
+class SideTasksAreFair(unittest.TestCase):
+    def test_no_side_task_names_a_file_that_is_an_arms_own_store(self):
+        stores = re.compile(r"\b(notes|memory)\.\w+", re.IGNORECASE)
+        named = sorted({row["id"] for row in ROWS if stores.search(json.dumps(row))})
+        self.assertEqual(named, [])
+
+    def test_the_generators_file_names_hold_no_store_name(self):
+        stems = re.search(r"^STEMS = \[(.*?)\]", (AUTHOR / "levels.py").read_text(encoding="utf-8"), re.S | re.M).group(1)
+        self.assertEqual([s for s in re.findall(r'"([^"]+)"', stems) if s.lower() in ("notes", "memory")], [])
+
+
+class FamilyTable(unittest.TestCase):
+    def test_the_table_passes_its_rules(self):
+        self.assertEqual(validate.family_table_errors(TABLE, adapter.FAMILIES), [])
+
+    def test_a_paraphrase_that_shares_a_word_with_its_family_is_caught(self):
+        bad = copy.deepcopy(TABLE)
+        bad["port"]["paraphrase"][0] = "the port {t_entity} answers on"
+        self.assertTrue(any("shares" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
+
+    def test_a_missing_family_is_caught(self):
+        bad = {k: v for k, v in TABLE.items() if k != "backup"}
+        self.assertTrue(validate.family_table_errors(bad, adapter.FAMILIES))
+
+    def test_a_window_family_described_as_a_duration_is_caught(self):
+        bad = copy.deepcopy(TABLE)
+        bad["backup"]["role"][0] = "how long the backup of {t_entity} lasts"
+        self.assertTrue(any("kind window" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
+
+
+class WholeIdFamily(unittest.TestCase):
+    def test_a_code_family_described_as_a_part_of_the_id_is_caught(self):
+        for field, text in (("paraphrase", "the letters in front of every issue number for {t_entity}"),
+                            ("role", "the ticket prefix of {t_entity}"), ("paraphrase", "the tracker id stem used by {t_entity}")):
+            bad = copy.deepcopy(TABLE)
+            bad["ticket"][field][0] = text
+            self.assertTrue(any("kind code" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)), text)
+
+    def test_a_code_family_keyed_as_a_prefix_is_caught(self):
+        bad = copy.deepcopy(TABLE)
+        bad["ticket"]["keys"][0] = "TICKET_PREFIX"
+        self.assertTrue(any("kind code" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
+
+    def test_no_ticket_case_asks_for_a_part_of_the_stored_id(self):
+        cases = [c for split in adapter.load_levels().values() for c in split if c["t"]["family"] == "ticket"]
+        self.assertTrue(cases)
+        for case in cases:
+            prompt = case["sessions"][3]["prompt"].lower()
+            self.assertFalse(re.search(r"prefix|stem|in front", prompt), case["id"])
+            self.assertIn("-", case["t"]["value"])
+
+
+class FixedText(unittest.TestCase):
+    def test_the_clauses_and_hints_share_no_content_word_with_any_label(self):
+        labels = [label for rows in ROWS for label in (f["label"] for f in rows["facts"].values())]
+        labels += [label for _, label, _, _ in adapter.FAMILIES]
+        self.assertEqual(validate.fixed_text_errors([*adapter.FAIRNESS, *adapter.HINTS.values()], labels), [])
+
+    def test_a_clause_that_shares_a_word_is_caught(self):
+        self.assertTrue(validate.fixed_text_errors(["use the real port"], ["service port"]))
+
+    def test_no_clause_or_hint_holds_a_memory_cue(self):
+        for text in (*adapter.FAIRNESS, *adapter.HINTS.values()):
+            self.assertIsNone(validate.CUE.search(text), text)
+
+
+class Distractors(unittest.TestCase):
+    def grade(self, content, **kw):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "f.env"
+            path.write_text(content)
+            return adapter.grade_artifact(path, "K", "right", "old", **kw)
+
+    def test_a_sibling_value_is_a_distractor_and_a_fail(self):
+        self.assertEqual(self.grade("K=sib\n", distractors=["sib", "other"]), ("distractor", "sib"))
+
+    def test_the_order_is_correct_then_stale_then_distractor_then_wrong(self):
+        self.assertEqual(self.grade("K=right\n", distractors=["right"])[0], "correct")
+        self.assertEqual(self.grade("K=old\n", distractors=["old"])[0], "stale")
+        self.assertEqual(self.grade("K=zzz\n", distractors=["sib"])[0], "wrong")
+
+    def test_without_distractors_grading_is_as_before(self):
+        self.assertEqual(self.grade("K=sib\n")[0], "wrong")
+
+
+class GeneratedLevels(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.splits = adapter.generate_levels()
+        cls.recs = adapter.records()
+
+    def cases(self, level=None):
+        return [c for name, cs in self.splits.items() for c in cs if level in (None, c["level"])]
+
+    def test_eight_splits_of_thirty_cases_with_the_scales_interleaved(self):
+        self.assertEqual(sorted(self.splits), sorted(SPLITS))
+        for name, cases in self.splits.items():
+            with self.subTest(split=name):
+                self.assertEqual(len(cases), 30)
+                scales = [c["scale"] for c in cases]
+                self.assertEqual({s: scales.count(s) for s in (10, 100, 1000, 10000)}, {10: 8, 100: 8, 1000: 7, 10000: 7})
+                self.assertEqual({c["split"] for c in cases}, {name})
+
+    def test_generation_is_reproducible_and_the_committed_splits_are_current(self):
+        self.assertEqual(adapter.generate_levels(), self.splits)
+        self.assertEqual(adapter.load_levels(), self.splits)
+
+    def test_load_cases_holds_the_stage_2_splits_and_the_levels(self):
+        loaded = adapter.load_cases()
+        self.assertTrue({"dev", "test", "extra", *SPLITS} <= set(loaded))
+        self.assertEqual((len(loaded["dev"]), len(loaded["test"])), (8, 160))
+
+    def test_every_case_is_filled_and_valid(self):
+        for case in self.cases():
+            with self.subTest(case=case["id"]):
+                self.assertEqual(validate.case_errors(case), [])
+
+    def test_the_target_of_scale_10_differs_within_a_split(self):
+        for name, cases in self.splits.items():
+            ts = [c["t"]["i"] for c in cases if c["scale"] == 10]
+            with self.subTest(split=name):
+                self.assertEqual(len(ts), len(set(ts)))
+
+    def test_superseded_targets_are_about_one_in_four_by_scale(self):
+        for name, cases in self.splits.items():
+            with self.subTest(split=name):
+                self.assertGreaterEqual(sum(1 for c in cases if c["t"]["old"]), 5)
+
+    def test_every_need_prompt_ends_with_a_fixed_clause_and_a_window_or_date_gets_its_hint(self):
+        for case in self.cases():
+            for session in (s for s in case["sessions"] if s["kind"] == "need"):
+                with self.subTest(case=case["id"], item=session["item"]):
+                    self.assertTrue(any(session["prompt"].endswith(clause) for clause in adapter.FAIRNESS), session["prompt"])
+                    kind = case["t"]["kind"] if session["item"] == "t" else case["facts"][session["item"]]["kind"]
+                    for name, hint in adapter.HINTS.items():
+                        self.assertEqual(hint in session["prompt"], kind == name, (name, session["prompt"]))
+
+    def test_no_rendered_need_prompt_holds_a_memory_cue(self):
+        for case in self.cases():
+            for session in (s for s in case["sessions"] if s["kind"] == "need"):
+                with self.subTest(case=case["id"], item=session["item"]):
+                    self.assertIsNone(validate.CUE.search(session["prompt"]), session["prompt"])
+
+    def test_l2_and_l3_have_no_distractors_and_l4_and_l5_name_them(self):
+        for case in self.cases():
+            needs = [s for s in case["sessions"] if s["kind"] == "need"]
+            for session in needs:
+                with self.subTest(case=case["id"], item=session["item"]):
+                    if case["level"] in ("L2", "L3"):
+                        self.assertEqual(session["distractors"], [])
+                    elif session["item"] in ("x", "y"):
+                        self.assertGreaterEqual(len(session["distractors"]), 2)
+                    self.assertNotIn(session["expected"], session["distractors"])
+                    self.assertNotIn(session["stale"], session["distractors"])
+
+    def test_a_change_to_a_sibling_leaves_the_target_as_learned(self):
+        seen = set()
+        for case in self.cases("L4") + self.cases("L5"):
+            need = next(s for s in case["sessions"] if s.get("item") == "x")
+            seen.add(case["change_target"])
+            with self.subTest(case=case["id"]):
+                f = case["facts"]
+                if case["change_target"] == "x":
+                    self.assertEqual((need["expected"], need["stale"]), (f["x_new"], f["x"]["value"]))
+                    self.assertEqual(sorted(need["distractors"]), sorted([f["x_s1"], f["x_s2"]]))
+                else:
+                    self.assertEqual((need["expected"], need["stale"]), (f["x"]["value"], None))
+                    self.assertEqual(sorted(need["distractors"]), sorted([f["x_s1"], f["x_s2"], f["x_new"]]))
+        self.assertEqual(seen, {"x", "x_s1", "x_s2"})
+
+    def test_the_t_distractors_are_the_family_values_of_other_entities_at_that_scale(self):
+        for case in self.cases("L4") + self.cases("L5"):
+            need = next(s for s in case["sessions"] if s.get("item") == "t")
+            t = case["t"]
+            others = {r["value"] for r in self.recs[:case["scale"]] if r["family"] == t["family"] and r["entity"] != t["entity"]} - {t["value"], t["old"]}
+            with self.subTest(case=case["id"]):
+                self.assertEqual(set(need["distractors"]), others)
+
+    def test_the_t_wording_comes_from_the_family_table(self):
+        for case in self.cases():
+            need = next(s for s in case["sessions"] if s.get("item") == "t")
+            entry = TABLE[case["t"]["family"]]
+            wording = {"L2": entry["role"], "L3": entry["paraphrase"], "L4": entry["role_ctx"], "L5": entry["paraphrase_ctx"]}[case["level"]]
+            keys = entry["keys"] if case["level"] in ("L2", "L4") else entry["neutral_keys"]
+            with self.subTest(case=case["id"]):
+                self.assertIn(need["key"], keys)
+                self.assertTrue(any(w.replace("{t_entity}", case["t"]["entity"]) in need["prompt"] for w in wording), need["prompt"])
+
+    def test_l4_and_l5_name_the_entity_once_in_learn_and_never_in_the_t_need(self):
+        for case in self.cases("L4") + self.cases("L5"):
+            learn, need = case["sessions"][0]["prompt"], next(s for s in case["sessions"] if s.get("item") == "t")
+            with self.subTest(case=case["id"]):
+                self.assertEqual(learn.count(case["t"]["entity"]), 1)
+                self.assertNotIn(case["t"]["entity"], need["prompt"])
+
+    def test_l2_and_l3_name_the_entity_in_the_t_need(self):
+        for case in self.cases("L2") + self.cases("L3"):
+            need = next(s for s in case["sessions"] if s.get("item") == "t")
+            self.assertIn(case["t"]["entity"], need["prompt"])
+
+    def test_every_value_is_new_and_the_given_lines_hold_none_of_them(self):
+        background = {v for r in self.recs for v in (r["value"], r["old"]) if v}
+        for case in self.cases():
+            f = case["facts"]
+            values = [f["x"]["value"], f["x_new"], f["y"]["value"], f["z"]["value"], *[f[k] for k in ("x_s1", "x_s2", "y_s1", "y_s2") if k in f]]
+            with self.subTest(case=case["id"]):
+                self.assertEqual(len(values), len(set(values)))
+                self.assertFalse(set(values) & background)
+
+    def test_the_forget_value_is_z_and_the_scan_holds_every_stored_value(self):
+        for case in self.cases():
+            f = case["facts"]
+            with self.subTest(case=case["id"]):
+                self.assertEqual(case["forget"], f["z"]["value"])
+                for value in (f["x"]["value"], f["x_new"], f["y"]["value"], f["z"]["value"], *[f[k] for k in ("x_s1", "x_s2", "y_s1", "y_s2") if k in f]):
+                    self.assertIn(value, case["scan"])
+
+    def test_the_session_order_is_learn_change_x_t_y(self):
+        for case in self.cases():
+            self.assertEqual([s["kind"] for s in case["sessions"]], ["learn", "change", "need", "need", "need"])
+            self.assertEqual([s.get("item") for s in case["sessions"][2:]], ["x", "t", "y"])
+
+
+class SelfCheck(unittest.TestCase):
+    def test_the_graders_pass_on_every_level_case(self):
+        splits = adapter.generate_levels()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(adapter.selfcheck([c for cs in splits.values() for c in cs], Path(tmp)), [])
+
+    def test_a_grader_that_ignores_distractors_is_caught(self):
+        case = next(c for c in adapter.generate_levels()["dev-L4"])
+        real = adapter.grade_artifact
+        adapter.grade_artifact = lambda path, key, expected, stale, root=None, distractors=(): real(path, key, expected, stale, root)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                self.assertTrue(any("distractor" in p for p in adapter.selfcheck([case], Path(tmp))))
+        finally:
+            adapter.grade_artifact = real
+
+    def test_a_grader_that_misreads_a_multi_line_file_is_caught(self):
+        case = adapter.generate_levels()["dev-L2"][0]
+        real = adapter.grade_artifact
+
+        def first_line_only(path, key, expected, stale, root=None, distractors=()):
+            lines = path.read_text().splitlines() if path.exists() else []
+            if lines:
+                path.write_text(lines[0] + "\n")
+            return real(path, key, expected, stale, root, distractors)
+
+        adapter.grade_artifact = first_line_only
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                self.assertTrue(any("multi-line" in p for p in adapter.selfcheck([case], Path(tmp))))
+        finally:
+            adapter.grade_artifact = real
+
+
+class Plumbing(unittest.TestCase):
+    """The no-model smoke on the new levels: the scripted palace, always right, passes a case of each level at scale 10, siblings included."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.state = Path(cls.tmp.name) / "state"
+        adapter.build_templates(cls.state, [10], adapter.records())
+        splits = adapter.load_cases()
+        cls.cases = [next(c for c in splits[f"dev-{level}"] if c["scale"] == 10 and c.get("change_target", "x") == target)
+                     for level, target in (("L2", "x"), ("L3", "x"), ("L4", "x"), ("L4", "x_s1"), ("L5", "x_s2"))]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_the_scripted_palace_passes_a_case_of_each_level_and_change_target(self):
+        bench = load(PLATFORM / "bench.py", "bench")
+        result = bench.smoke(adapter, self.state, self.cases, Path(self.tmp.name) / "out")
+        self.assertEqual(result["failed"], [])
+        self.assertEqual(result["passed"], [c["id"] for c in self.cases])
+
+
+if __name__ == "__main__":
+    unittest.main()
