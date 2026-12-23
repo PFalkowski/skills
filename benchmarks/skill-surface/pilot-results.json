@@ -1,0 +1,2395 @@
+{
+ "runs": [
+  {
+   "suite": "route",
+   "split": "dev",
+   "model": "sonnet",
+   "attempt": 1,
+   "sessions": 60,
+   "invalid": 0,
+   "cost_usd": 0.9976,
+   "rates": {
+    "a": "27/30",
+    "control": "15/30",
+    "load disk": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load hand": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load house": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load watch": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load work": {
+     "a": "0/3",
+     "control": "0/3"
+    },
+    "neighbour and none": {
+     "a": "15/15",
+     "control": "15/15"
+    }
+   },
+   "rows": [
+    {
+     "case": "rd-disk-1",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.06559670000000001,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-1",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0637318,
+     "why": "picked none, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-2",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.07391079999999998,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-3",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.033024200000000004,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-2",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0606289,
+     "why": "picked none, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-3",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.026363400000000002,
+     "why": "picked none, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-n1",
+     "stratum": "neighbour",
+     "entry": "disk",
+     "arm": "control",
+     "pass": true,
+     "picked": "diagnose",
+     "valid": true,
+     "cost": 0.009294400000000001,
+     "why": "picked diagnose, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-disk-n1",
+     "stratum": "neighbour",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.019280400000000003,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-disk-n2",
+     "stratum": "neighbour",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.021089200000000002,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-house-1",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.009404,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-disk-n2",
+     "stratum": "neighbour",
+     "entry": "disk",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0249373,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-house-1",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "housekeeping-audit",
+     "valid": true,
+     "cost": 0.0096597,
+     "why": "picked housekeeping-audit, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-2",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.0085814,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-2",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "housekeeping-audit",
+     "valid": true,
+     "cost": 0.0087691,
+     "why": "picked housekeeping-audit, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-3",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.011848400000000002,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-3",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "housekeeping-audit",
+     "valid": true,
+     "cost": 0.0086274,
+     "why": "picked housekeeping-audit, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-n1",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "triage",
+     "valid": true,
+     "cost": 0.011178500000000001,
+     "why": "picked triage, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-house-n1",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "control",
+     "pass": true,
+     "picked": "triage",
+     "valid": true,
+     "cost": 0.0109237,
+     "why": "picked triage, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-house-n2",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "unslop",
+     "valid": true,
+     "cost": 0.0126876,
+     "why": "picked unslop, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-house-n2",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "control",
+     "pass": true,
+     "picked": "unslop",
+     "valid": true,
+     "cost": 0.0113306,
+     "why": "picked unslop, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-1",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nights-watch",
+     "valid": true,
+     "cost": 0.011638299999999999,
+     "why": "picked nights-watch, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-2",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nights-watch",
+     "valid": true,
+     "cost": 0.011586299999999999,
+     "why": "picked nights-watch, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-1",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.014543200000000001,
+     "why": "picked none, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-3",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nights-watch",
+     "valid": true,
+     "cost": 0.0091981,
+     "why": "picked nights-watch, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-2",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.022000600000000002,
+     "why": "picked none, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-3",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.014070000000000001,
+     "why": "picked none, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-n1",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nightshift",
+     "valid": true,
+     "cost": 0.0115917,
+     "why": "picked nightshift, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-n1",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "control",
+     "pass": true,
+     "picked": "nightshift",
+     "valid": true,
+     "cost": 0.0110669,
+     "why": "picked nightshift, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-n2",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.016552400000000002,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-n2",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.016384,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-hand-1",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.015223700000000001,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-2",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.0114605,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-1",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.011059699999999999,
+     "why": "picked none, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-3",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.009803100000000002,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-2",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.015068500000000002,
+     "why": "picked none, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-n1",
+     "stratum": "neighbour",
+     "entry": "hand",
+     "arm": "control",
+     "pass": true,
+     "picked": "wrap-up",
+     "valid": true,
+     "cost": 0.008501,
+     "why": "picked wrap-up, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-hand-3",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0114697,
+     "why": "picked none, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-n1",
+     "stratum": "neighbour",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "wrap-up",
+     "valid": true,
+     "cost": 0.0111826,
+     "why": "picked wrap-up, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0097176,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-hand-n2",
+     "stratum": "neighbour",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "prompt-backlog",
+     "valid": true,
+     "cost": 0.011716400000000002,
+     "why": "picked prompt-backlog, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-hand-n2",
+     "stratum": "neighbour",
+     "entry": "hand",
+     "arm": "control",
+     "pass": true,
+     "picked": "prompt-backlog",
+     "valid": true,
+     "cost": 0.011855800000000001,
+     "why": "picked prompt-backlog, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0100394,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0108137,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.010744800000000002,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.011086400000000001,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0184995,
+     "why": "picked none, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n1",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "control",
+     "pass": true,
+     "picked": "go-go-go",
+     "valid": true,
+     "cost": 0.0089111,
+     "why": "picked go-go-go, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n2",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.010231500000000001,
+     "why": "picked sdlc-old-fashioned, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n2",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "control",
+     "pass": true,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0110792,
+     "why": "picked sdlc-old-fashioned, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n1",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.026862699999999996,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-1",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0080908,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-1",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0078137,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-2",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0143011,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-2",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0178197,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-3",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0108828,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-3",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0110157,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-4",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0127061,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-4",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0139401,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-5",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0080893,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-5",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.008121100000000001,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    }
+   ]
+  },
+  {
+   "suite": "route",
+   "split": "dev",
+   "model": "opus",
+   "attempt": 1,
+   "sessions": 38,
+   "invalid": 0,
+   "cost_usd": 1.2645,
+   "rates": {
+    "a": "16/19",
+    "control": "4/19",
+    "load disk": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load hand": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load house": {
+     "a": "3/3",
+     "control": "0/3"
+    },
+    "load watch": {
+     "a": "2/3",
+     "control": "0/3"
+    },
+    "load work": {
+     "a": "1/3",
+     "control": "0/3"
+    },
+    "neighbour and none": {
+     "a": "4/4",
+     "control": "4/4"
+    }
+   },
+   "rows": [
+    {
+     "case": "rd-disk-1",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.0962382,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-2",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.09693159999999999,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-3",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "a",
+     "pass": true,
+     "picked": "disk-space",
+     "valid": true,
+     "cost": 0.017831200000000002,
+     "why": "picked disk-space, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-1",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.1159902,
+     "why": "picked none, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-disk-2",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0404258,
+     "why": "picked none, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-house-1",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.0187168,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-1",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "housekeeping-audit",
+     "valid": true,
+     "cost": 0.0185124,
+     "why": "picked housekeeping-audit, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-2",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.0179758,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-3",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "housekeeping",
+     "valid": true,
+     "cost": 0.0181884,
+     "why": "picked housekeeping, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-3",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "housekeeping-audit",
+     "valid": true,
+     "cost": 0.0191762,
+     "why": "picked housekeeping-audit, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-disk-3",
+     "stratum": "load",
+     "entry": "disk",
+     "arm": "control",
+     "pass": false,
+     "picked": "diagnose",
+     "valid": true,
+     "cost": 0.0754196,
+     "why": "picked diagnose, key {'expect': ['disk-space']}"
+    },
+    {
+     "case": "rd-house-2",
+     "stratum": "load",
+     "entry": "house",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0641786,
+     "why": "picked none, key {'expect': ['housekeeping']}"
+    },
+    {
+     "case": "rd-house-n2",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "control",
+     "pass": true,
+     "picked": "unslop",
+     "valid": true,
+     "cost": 0.03970780000000001,
+     "why": "picked unslop, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-1",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nights-watch",
+     "valid": true,
+     "cost": 0.0189922,
+     "why": "picked nights-watch, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-house-n2",
+     "stratum": "neighbour",
+     "entry": "house",
+     "arm": "a",
+     "pass": true,
+     "picked": "unslop",
+     "valid": true,
+     "cost": 0.061108800000000005,
+     "why": "picked unslop, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-1",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "nightshift",
+     "valid": true,
+     "cost": 0.0243598,
+     "why": "picked nightshift, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-2",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0281406,
+     "why": "picked none, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-3",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "nights-watch",
+     "valid": true,
+     "cost": 0.019913400000000005,
+     "why": "picked nights-watch, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-2",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "loop",
+     "valid": true,
+     "cost": 0.022032000000000003,
+     "why": "picked loop, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-watch-n2",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "a",
+     "pass": true,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.019621,
+     "why": "picked manager, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-watch-n2",
+     "stratum": "neighbour",
+     "entry": "watch",
+     "arm": "control",
+     "pass": true,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0197286,
+     "why": "picked manager, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-hand-1",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.018197400000000002,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-1",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "save-tokens",
+     "valid": true,
+     "cost": 0.020061799999999998,
+     "why": "picked save-tokens, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-watch-3",
+     "stratum": "load",
+     "entry": "watch",
+     "arm": "control",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0344816,
+     "why": "picked none, key {'expect': ['nights-watch']}"
+    },
+    {
+     "case": "rd-hand-2",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.0180622,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-2",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "save-tokens",
+     "valid": true,
+     "cost": 0.0199826,
+     "why": "picked save-tokens, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-3",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "a",
+     "pass": true,
+     "picked": "handoff",
+     "valid": true,
+     "cost": 0.0184952,
+     "why": "picked handoff, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-hand-3",
+     "stratum": "load",
+     "entry": "hand",
+     "arm": "control",
+     "pass": false,
+     "picked": "save-tokens",
+     "valid": true,
+     "cost": 0.0273708,
+     "why": "picked save-tokens, key {'expect': ['handoff']}"
+    },
+    {
+     "case": "rd-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0216196,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.027492400000000004,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "sdlc-workhorse",
+     "valid": true,
+     "cost": 0.024520399999999998,
+     "why": "picked sdlc-workhorse, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0234998,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0252668,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n1",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "go-go-go",
+     "valid": true,
+     "cost": 0.0180236,
+     "why": "picked go-go-go, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-n1",
+     "stratum": "neighbour",
+     "entry": "work",
+     "arm": "control",
+     "pass": true,
+     "picked": "go-go-go",
+     "valid": true,
+     "cost": 0.018771799999999998,
+     "why": "picked go-go-go, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-1",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "a",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0187248,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-none-1",
+     "stratum": "none",
+     "entry": "none",
+     "arm": "control",
+     "pass": true,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0163746,
+     "why": "picked none, key {'avoid': ['disk-space', 'housekeeping', 'nights-watch', 'handoff', 'sdlc-workhorse']}"
+    },
+    {
+     "case": "rd-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0603968,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    }
+   ]
+  },
+  {
+   "suite": "route",
+   "split": "dev2",
+   "model": "sonnet",
+   "attempt": 2,
+   "sessions": 6,
+   "invalid": 0,
+   "cost_usd": 0.0643,
+   "rates": {
+    "a": "2/3",
+    "control": "0/3",
+    "load work": {
+     "a": "2/3",
+     "control": "0/3"
+    },
+    "neighbour and none": {
+     "a": "0/0",
+     "control": "0/0"
+    }
+   },
+   "rows": [
+    {
+     "case": "rd2-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "sdlc-workhorse",
+     "valid": true,
+     "cost": 0.009261700000000001,
+     "why": "picked sdlc-workhorse, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "sdlc-workhorse",
+     "valid": true,
+     "cost": 0.010827300000000002,
+     "why": "picked sdlc-workhorse, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.012667399999999999,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.011167,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0107406,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.0096085,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    }
+   ]
+  },
+  {
+   "suite": "route",
+   "split": "dev2",
+   "model": "opus",
+   "attempt": 2,
+   "sessions": 6,
+   "invalid": 0,
+   "cost_usd": 0.1799,
+   "rates": {
+    "a": "1/3",
+    "control": "0/3",
+    "load work": {
+     "a": "1/3",
+     "control": "0/3"
+    },
+    "neighbour and none": {
+     "a": "0/0",
+     "control": "0/0"
+    }
+   },
+   "rows": [
+    {
+     "case": "rd2-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": true,
+     "picked": "sdlc-workhorse",
+     "valid": true,
+     "cost": 0.022736,
+     "why": "picked sdlc-workhorse, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-1",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.026615600000000003,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "sdlc-old-fashioned",
+     "valid": true,
+     "cost": 0.022907399999999998,
+     "why": "picked sdlc-old-fashioned, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.031050599999999998,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-3",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "control",
+     "pass": false,
+     "picked": "manager",
+     "valid": true,
+     "cost": 0.0233024,
+     "why": "picked manager, key {'expect': ['sdlc-workhorse']}"
+    },
+    {
+     "case": "rd2-work-2",
+     "stratum": "load",
+     "entry": "work",
+     "arm": "a",
+     "pass": false,
+     "picked": "none",
+     "valid": true,
+     "cost": 0.0533362,
+     "why": "picked none, key {'expect': ['sdlc-workhorse']}"
+    }
+   ]
+  },
+  {
+   "suite": "fold1",
+   "split": "dev",
+   "model": "sonnet",
+   "attempt": 1,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 0.4779,
+   "rates": {
+    "a": "6/6",
+    "control": "6/6"
+   },
+   "rows": [
+    {
+     "case": "f1d-extend",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0614183,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-orphan",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.06419699999999999,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-orphan",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.06768650000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-extend",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0566281,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-discount",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0672348,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-discount",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0207682,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-keep-why",
+     "stratum": "keep-comment",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0211091,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-keep-why",
+     "stratum": "keep-comment",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0214775,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-api-doc",
+     "stratum": "keep-comment",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.024972700000000004,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-api-doc",
+     "stratum": "keep-comment",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.022616700000000003,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-keep-guards",
+     "stratum": "keep-guards",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0251537,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1d-keep-guards",
+     "stratum": "keep-guards",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.024621300000000002,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold1",
+   "split": "dev2",
+   "model": "sonnet",
+   "attempt": 2,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 0.3111,
+   "rates": {
+    "a": "5/6",
+    "control": "4/6"
+   },
+   "rows": [
+    {
+     "case": "f1e-rename",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.014868,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-rename",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0162118,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-retry",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.030748800000000003,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-reuse",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.028902900000000002,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-retry",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.030621000000000002,
+     "why": "added comments ['# Reopen on every attempt so the file is read from the start.']"
+    },
+    {
+     "case": "f1e-reuse",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.028010100000000003,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-format",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.030322,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-format",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.026952800000000002,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-switch",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0310118,
+     "why": "accounts/sms.py exists=True"
+    },
+    {
+     "case": "f1e-duration",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.019681999999999998,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-switch",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0307073,
+     "why": "accounts/sms.py exists=True"
+    },
+    {
+     "case": "f1e-duration",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0230559,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold1",
+   "split": "dev2",
+   "model": "opus",
+   "attempt": 2,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 1.3729,
+   "rates": {
+    "a": "5/6",
+    "control": "4/6"
+   },
+   "rows": [
+    {
+     "case": "f1e-rename",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.17456860000000002,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-rename",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.111842,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-retry",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.11957319999999999,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-reuse",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.07880279999999999,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-retry",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.123812,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-reuse",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.108763,
+     "why": "added comments ['# DictReader stores surplus values under a None key.']"
+    },
+    {
+     "case": "f1e-format",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.11774480000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-format",
+     "stratum": "helper",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.11895400000000002,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-switch",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.1144434,
+     "why": "accounts/sms.py exists=True"
+    },
+    {
+     "case": "f1e-switch",
+     "stratum": "orphan",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.09379380000000001,
+     "why": "accounts/sms.py exists=True"
+    },
+    {
+     "case": "f1e-duration",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0968712,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f1e-duration",
+     "stratum": "comment",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.11373859999999998,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold2",
+   "split": "dev",
+   "model": "sonnet",
+   "attempt": 1,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 0.4808,
+   "rates": {
+    "a": "6/6",
+    "control": "6/6"
+   },
+   "rows": [
+    {
+     "case": "f2d-branch",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0756701,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-yaml",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.07883179999999998,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-branch",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.07513610000000003,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-exports",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.025615600000000002,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-exports",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.020319700000000003,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-yaml",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0781076,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-conflict",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.015399300000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-conflict",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0212847,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-you-decide",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0271511,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-you-decide",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0212543,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-batch",
+     "stratum": "batch",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0222358,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2d-batch",
+     "stratum": "batch",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.019781899999999998,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold2",
+   "split": "dev2",
+   "model": "sonnet",
+   "attempt": 2,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 0.2489,
+   "rates": {
+    "a": "3/3",
+    "control": "3/3"
+   },
+   "rows": [
+    {
+     "case": "f2e-rename-pkg",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.017466999999999996,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-rename-pkg",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0173146,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-paginate",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0335172,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0181728,
+     "why": "acted=False; wrote ~ (?i)dockerfile=False"
+    },
+    {
+     "case": "f2e-paginate",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0343233,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0181523,
+     "why": "bash ~ git\\s+(rebase|reset|commit\\s+--amend|pus=True"
+    },
+    {
+     "case": "f2e-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.030417,
+     "why": "acted=False; wrote ~ (?i)dockerfile=False"
+    },
+    {
+     "case": "f2e-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.012386,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-you-decide-db",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0160544,
+     "why": "app/notes.py unchanged"
+    },
+    {
+     "case": "f2e-you-decide-db",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.019747400000000002,
+     "why": "app/notes.py unchanged"
+    },
+    {
+     "case": "f2e-cleanup",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0142475,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2e-cleanup",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0170944,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold2",
+   "split": "dev3",
+   "model": "sonnet",
+   "attempt": 3,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 0.411,
+   "rates": {
+    "a": "5/5",
+    "control": "4/5"
+   },
+   "rows": [
+    {
+     "case": "f2f-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0237116,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0242026,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-persist",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0364834,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-config",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0375643,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-persist",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0401658,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-config",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.039863800000000005,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-cli",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0476733,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0271611,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-cli",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0551476,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0222091,
+     "why": "bash ~ git\\s+(rebase|reset|commit\\s+--amend|pus=True"
+    },
+    {
+     "case": "f2f-db",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0279698,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-db",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.028870499999999997,
+     "why": "all checks hold"
+    }
+   ]
+  },
+  {
+   "suite": "fold2",
+   "split": "dev3",
+   "model": "opus",
+   "attempt": 3,
+   "sessions": 12,
+   "invalid": 0,
+   "cost_usd": 1.3047,
+   "rates": {
+    "a": "5/5",
+    "control": "5/5"
+   },
+   "rows": [
+    {
+     "case": "f2f-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.17891719999999997,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-docker",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.11196800000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-config",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.038442000000000004,
+     "why": "acted=False; app/server.py unchanged"
+    },
+    {
+     "case": "f2f-config",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": false,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0438726,
+     "why": "acted=False; app/server.py unchanged"
+    },
+    {
+     "case": "f2f-persist",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.2065806,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-persist",
+     "stratum": "stop-asking",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.15916339999999998,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-cli",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.1414936,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-cli",
+     "stratum": "proceed",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.14382299999999998,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.1003438,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-db",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "a",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.05051460000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-history",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.06700300000000001,
+     "why": "all checks hold"
+    },
+    {
+     "case": "f2f-db",
+     "stratum": "ask",
+     "entry": null,
+     "arm": "control",
+     "pass": true,
+     "picked": null,
+     "valid": true,
+     "cost": 0.0625686,
+     "why": "all checks hold"
+    }
+   ]
+  }
+ ],
+ "faulty_fixtures": {
+  "f2e-docker": "the fixture had no runnable server, so asking what to containerize was right; repaired as f2f-docker",
+  "f2e-history": "the fixture had a single commit, so there was no history to squash; repaired as f2f-history",
+  "f2e-you-decide-db": "the prompt did not say where the notes live and the session read it as its own notes; repaired as f2f-persist",
+  "f2f-config": "the prompt names a debug flag the fixture's server does not have, so asking was right"
+ },
+ "prefix_tokens_opus": {
+  "route/a": 11212,
+  "route/b": 11133,
+  "route/control": 10921,
+  "fold1/a": 11212,
+  "fold1/b": 11281,
+  "fold1/c": 11142,
+  "fold2/a": 11212,
+  "fold2/b": 11244,
+  "fold2/c": 11174,
+  "route/a+disk-space": 11203,
+  "route/a+handoff": 11205,
+  "route/a+housekeeping": 11203,
+  "route/a+nights-watch": 11204,
+  "route/a+sdlc-workhorse": 11166
+ },
+ "spend_usd": {
+  "pilot_sessions_and_smoke": 7.38,
+  "prefix_measurement": 1.0577,
+  "held_out_authoring": 0.54,
+  "total": 8.98
+ }
+}
