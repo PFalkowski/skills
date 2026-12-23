@@ -197,6 +197,12 @@ class RunTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(run.main(["--config", str(self.config_path), "--validate-only"]), 3)
 
+    def test_a_share_to_keep_outside_0_to_1_is_refused_before_any_model_call(self):
+        self.config["decision"].update(non_inferior=True, preserved_share=1.0)
+        self.config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        with self.assertRaisesRegex(run.RunError, "preserved_share"):
+            run.validate(self.config_path)
+
     def test_deeply_nested_json_output_is_an_ordinary_grader_failure(self):
         case = {"input": "x", "grader": {"type": "json_equal", "expected": {"x": True}}}
         self.assertEqual(run._grader(case, "[" * 100000, self.root, False), (False, True))

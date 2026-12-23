@@ -226,19 +226,55 @@ class AnalyzeTests(unittest.TestCase):
         self.assertLess(report["test_delta_interval"][1], 0)
         self.assertEqual(report["verdict"], "NO_MEANINGFUL_CHANGE")
 
-    def test_a_declared_same_behaviour_claim_passes_as_non_inferior_on_a_small_certain_loss(self):
-        data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
-        data[0]["config"]["decision"]["non_inferior"] = True
-        report = score.analyze(data)
-        self.assertTrue(-0.05 < report["test_delta_interval"][0] < report["test_delta_interval"][1] < 0)
+    def non_inferior_run(self, b_pass=lambda i: i < 255 or 262 <= i < 266, **decision):
+        data = records_for([(f"c{i}", i < 262, b_pass(i)) for i in range(500)], repeats=1)
+        data[0]["config"]["decision"].update(non_inferior=True, **decision)
+        return data
+
+    def test_a_declared_same_behaviour_claim_passes_when_the_loss_is_inside_half_of_a_s_shown_effect(self):
+        data = self.non_inferior_run()
+        report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:100]})
+        wins, losses = 162, 0
+        self.assertEqual(report["gates"]["m1"], score.paired_interval(wins, losses, 500, 0.05)[0])
+        self.assertAlmostEqual(report["gates"]["m2"], report["gates"]["m1"] / 2)
+        self.assertTrue(-report["gates"]["m2"] < report["test_delta_interval"][0] < 0 < report["test_delta_interval"][1])
         self.assertEqual(report["verdict"], "NON_INFERIOR")
+
+    def test_the_same_loss_beside_a_small_effect_of_a_does_not_pass(self):
+        data = self.non_inferior_run()
+        report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:250]})
+        self.assertGreater(report["gates"]["m1"], 0)
+        self.assertLess(report["test_delta_interval"][0], -report["gates"]["m2"])
+        self.assertEqual(report["verdict"], "INCONCLUSIVE")
+
+    def test_no_shown_effect_of_a_or_no_control_leaves_no_margin(self):
+        data = self.non_inferior_run()
+        none = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:262]})
+        self.assertLessEqual(none["gates"]["m1"], 0)
+        self.assertEqual((none["verdict"], none["reason"]), ("INCONCLUSIVE", "skill not visible"))
+        self.assertEqual((score.analyze(data)["verdict"], score.analyze(data)["reason"]), ("INCONCLUSIVE", "control not run"))
+
+    def test_a_declared_share_to_keep_sets_the_margin(self):
+        data = self.non_inferior_run(preserved_share=0.8)
+        report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:100]})
+        self.assertAlmostEqual(report["gates"]["m2"], 0.2 * report["gates"]["m1"])
+
+    def test_a_share_outside_0_to_1_is_invalid(self):
+        for share in (-0.1, 1.0, "half"):
+            self.assertEqual(score.analyze(self.non_inferior_run(preserved_share=share))["verdict"], "INVALID")
+
+    def test_a_small_certain_loss_on_a_declared_claim_is_a_regression(self):
+        data = self.non_inferior_run(b_pass=lambda i: i < 250)
+        report = score.analyze(data, {"control_passed_case_ids": case_ids(data)[:100]})
+        self.assertTrue(-report["gates"]["m2"] < report["test_delta_interval"][0] < report["test_delta_interval"][1] < 0)
+        self.assertEqual(report["verdict"], "REGRESSION")
 
     def test_a_better_b_whose_gain_is_not_shown_passes_where_the_two_sided_test_does_not(self):
         clusters = [(f"c{i}", i < 50, i < 56) for i in range(100)]
         self.assertEqual(score.analyze(records_for(clusters, repeats=1))["verdict"], "INCONCLUSIVE")
         data = records_for(clusters, repeats=1)
         data[0]["config"]["decision"]["non_inferior"] = True
-        self.assertEqual(score.analyze(data)["verdict"], "NON_INFERIOR")
+        self.assertEqual(score.analyze(data, {"control_passed_case_ids": case_ids(data)[:20]})["verdict"], "NON_INFERIOR")
 
     def test_the_declaration_must_be_boolean(self):
         data = records_for([(f"c{i}", True, True) for i in range(20)])
@@ -246,12 +282,12 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(score.analyze(data)["verdict"], "INVALID")
 
     def test_the_command_exits_0_on_non_inferior(self):
-        data = records_for([(f"c{i}", i < 262, i < 250) for i in range(500)], repeats=1)
-        data[0]["config"]["decision"]["non_inferior"] = True
+        data = self.non_inferior_run()
         with tempfile.TemporaryDirectory() as folder:
-            run, out = pathlib.Path(folder) / "run.jsonl", pathlib.Path(folder) / "report.json"
+            run, out, context = (pathlib.Path(folder) / name for name in ("run.jsonl", "report.json", "context.json"))
             run.write_text("\n".join(json.dumps(r) for r in data), encoding="utf-8")
-            self.assertEqual(score.main([str(run), str(out)]), 0)
+            context.write_text(json.dumps({"control_passed_case_ids": case_ids(data)[:100]}), encoding="utf-8")
+            self.assertEqual(score.main([str(run), str(out), "--context", str(context)]), 0)
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["verdict"], "NON_INFERIOR")
 
     def test_identical_bad_results_are_not_an_improvement(self):
