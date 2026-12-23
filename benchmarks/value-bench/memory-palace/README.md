@@ -14,7 +14,7 @@ Stage 1 drives each store with scripts and no model. Stage 2 runs real `claude -
 | palace | the skill's scripts as shipped, with the palace `setup {}` proposes: global, folder, encrypted with the machine key file, no remote | the subject |
 | palace-plain | the same palace with `"passphrase": null` | stage 1 only, to show what encryption costs |
 
-The skill folder is pinned to `memory-palace/` at `6c0533d`; stage 1 records the folder's git tree hash it ran.
+The skill folder is pinned to `memory-palace/` at `8673082`; stage 1 records the folder's git tree hash it ran. Stage 1 ran at `6c0533d`; since then only `SKILL.md` and `REFERENCE.md` changed, and stage 1 runs only the scripts, so its results still hold.
 
 ## Background facts
 
