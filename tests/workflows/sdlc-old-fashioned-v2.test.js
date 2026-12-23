@@ -103,7 +103,7 @@ for (const field of ['testStrategy', 'acceptanceCriterion']) {
 }
 
 const goal = 'Add a lease that two workers cannot both hold.\n\n' + block
-const a = await runWorkhorse({ args: { goal, chronicleDir: '/c' }, agentFn: mkAgent({ blockLines, grillWritesCriteria: true }) })
+const a = await runWorkhorse({ args: { dispatchedBy: 'sdlc-old-fashioned', goal, chronicleDir: '/c' }, agentFn: mkAgent({ blockLines, grillWritesCriteria: true }) })
 
 console.log('\nscenario A, the grill writes acceptance criteria:')
 await t('goal is put into the baseline, spec and document prompts, and into no other',
@@ -128,7 +128,7 @@ await t('the result returns the spec, whose scope holds the rules, and the plan,
 await t('the review prompt names code-review-grill, never code-review-grill-v2',
   () => prompt(a, 'review:s1').includes('"code-review-grill" skill') && !RAW.includes('code-review-grill-v2'))
 
-const b = await runWorkhorse({ args: { goal, chronicleDir: '/c' }, agentFn: mkAgent({ blockLines, grillWritesCriteria: false }) })
+const b = await runWorkhorse({ args: { dispatchedBy: 'sdlc-old-fashioned', goal, chronicleDir: '/c' }, agentFn: mkAgent({ blockLines, grillWritesCriteria: false }) })
 
 console.log('\nscenario B, the grill writes no acceptance criteria:')
 await t('every rule reaches the slicer through the spec', () => holdsAll(prompt(b, 'slice'), rules))

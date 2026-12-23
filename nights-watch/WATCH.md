@@ -146,6 +146,7 @@ await parallel(Array.from({ length: poolSize }, (_, i) => i + 1).map(w => async 
       }
       try {
         const wh = await workflow({ scriptPath: A.workhorsePath }, {
+          dispatchedBy: 'nights-watch',
           goal: `${t.title}\n\n${t.brief}\n\nTicket: ${t.url} (repo ${t.repo})\n\n` +
             `Stealth in the field (nights-watch Oath rule 8): write no code comments beyond ` +
             `what this repo's own house rules require (default to none). Nothing in commit ` +

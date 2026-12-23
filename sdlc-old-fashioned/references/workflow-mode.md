@@ -18,7 +18,8 @@ the lifecycle as fresh process per phase instead.
 Workflow({
   name: 'sdlc-workhorse',                  // from a plugin install: 'pfalkowski-skills:sdlc-workhorse'
   args: {
-    goal: '<the change, in enough detail to specify — the one required arg>',
+    dispatchedBy: 'sdlc-old-fashioned',    // required; the script refuses any start that does not come from this skill or nights-watch
+    goal: '<the change, in enough detail to specify — required>',
     backlogPath: '<state>/backlog.md',     // the conductor's backlog stays the live source of truth
     chronicleDir: '<state>/chronicles',
     startedAt: '<MM-dd HH:mm>',            // stamps every log line with the run
