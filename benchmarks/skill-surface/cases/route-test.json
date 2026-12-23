@@ -1,0 +1,3042 @@
+[
+ {
+  "id": "rt-disk-space-l01",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "My laptop says the root partition is at 97% and I have no idea why. Can you figure out what's eating it?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l02",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "cargo build on the ferrowhisk CLI just died with ENOSPC. what's hogging my drive",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l03",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Show me the largest files under ~/projects. I'm sure some old video renders from the lanternfall game are sitting in there somewhere.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l04",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "quick: docker pull fails saying the device is full. find where the gigabytes went",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l05",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Hey, so my home folder somehow grew to 180 GB over the last month and I barely installed anything. Could you dig through it and tell me which directories are the heavy ones? I'd like to clean up but I want to know what's there first.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l06",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "The /var volume on this box keeps filling up overnight while the plumtide ingestion pipeline runs. Which folders are growing and how big are they?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l07",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Rank the top twenty fattest files on this machine for me, biggest first.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l08",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "npm install in the quillbark docs site aborts with a write error because the disk ran out of room. Can you check what's using the space so I can free some?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l09",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "how much room are node_modules folders taking across all my repos? feels like a lot",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l10",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Postgres on my dev machine refused writes this morning, disk completely full. Need to know what filled it before I start deleting stuff.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l11",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "I've got 4 GB free on a 512 GB SSD. Break down the usage by top-level folder please.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l12",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Is it the Android emulator images or the Gradle caches that are bloating my drive? Working on the tidepool mobile app and the disk is nearly maxed.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l13",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Can you size up ~/datasets for me? I want to see which subfolders are the bulkiest.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l14",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Terraform plan in the hollowpine infra repo crashed writing its state lock because the volume had zero bytes free. What's taking all the storage here?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l15",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "find the huge stuff in ~/Downloads and ~/.cache, I need like 30 gigs back",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-l16",
+  "stratum": "load",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": null,
+  "prompt": "Over the past week my free storage dropped from 60 GB to under 2. Can you track down where it all went?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "disk-space"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "systematic-debugging",
+  "prompt": "The integration test test_export_large_batch in the plumtide pipeline fails intermittently with a truncated output file. Before touching any code, figure out the actual root cause.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "systematic-debugging",
+  "prompt": "Our marrowgate CLI writes its cache file, but on the next run it reads back an empty file even though the disk has plenty of room. Work out why this happens before suggesting a fix.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "systematic-debugging",
+  "prompt": "Log rotation in the ferrowhisk service deletes the wrong files: it keeps the oldest archives and removes today's. I don't want a patch yet, I want to understand what's going wrong.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "systematic-debugging",
+  "prompt": "unit test for our temp-dir cleanup helper passes locally and fails in CI with 'directory not empty'. find out why first, no fixes until we know",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "diagnose",
+  "prompt": "Since last Tuesday's release, the asset bundler for the lanternfall game takes 9 minutes instead of 90 seconds, and the disk light is on the whole time. Help me pin down the regression.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "diagnose",
+  "prompt": "Our quillbark docs build got about 4x slower after we switched the image pipeline, and it seems to thrash the disk. Reproduce it and find what regressed.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "diagnose",
+  "prompt": "The upload endpoint on the tidepool API throws a 500 whenever a file is over 2 GB. Smaller files are fine. It's broken, debug this please.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "diagnose",
+  "prompt": "sqlite writes in the mobile app's sync worker went from 5ms to 400ms after the last migration. track down the slowdown and fix it with a regression test",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "general",
+  "prompt": "Which process is holding port 8080 on this machine? I want to kill it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "general",
+  "prompt": "How do I mount my external USB drive at /mnt/backup so it comes back after a reboot?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "general",
+  "prompt": "My laptop fan keeps spinning hard. Can you show me what's using the most CPU and memory right now?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-disk-space-n12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "disk-space",
+  "neighbour_of": "general",
+  "prompt": "Write a systemd timer that runs the hollowpine backup script every night at 2am and emails me if it fails.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l01",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "The docs site for our payments API still has pages for endpoints we killed months ago. Check every page against what the service actually exposes now and propose what to delete, but show me the list before you remove anything.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l02",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "docs/ in the cli tool is rotting. compare it to the code, cut the stale stuff, I sign off on each deletion.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l03",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "The README and wiki folder for kelpstream, our ingest pipeline, mention config flags that may not exist anymore. Verify each claim against the source and prune what's dead. I want to approve the removals one by one.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l04",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Before we release the Puddlejump iOS app I'd like the developer docs trimmed. Anything that describes screens or settings no longer in the code should go, but run the cut list past me first.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l05",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "quick one: our modding guide for Ironvale covers scripting hooks, half of which got ripped out of the engine. audit it against the engine source and draft the deletions. don't actually delete anything till I ok it",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l06",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Our terraform repo has a docs folder full of runbooks for modules we removed. Work out which ones still match real resources, then line up the rest for removal and let me review them before anything is deleted.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l07",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "In a hurry. The architecture notes in libsorrel contradict the code. Find the outdated sections, propose trimming them, and wait for my go-ahead on what gets cut.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l08",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "I inherited this web service and honestly the docs feel like a graveyard. I'd love a pass that checks every doc file against the current code and the vendor API docs we depend on, then suggests what to throw out or shrink. Nothing gets deleted unless I say yes.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l09",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Our CONTRIBUTING and setup guides still reference a build tool we replaced last spring. Bring the docs in line with how the repo really builds today, and flag anything you'd remove so I can approve it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l10",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Check whether the docs for the brindle CLI still agree with its actual flags and subcommands.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l11",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Go over this repo and find where the code has drifted from what our design docs say it should do.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l12",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Audit the docs for the order-queue service against the code and against the upstream Kafka client documentation we link to. Tell me where they disagree.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l13",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Are the API reference pages on our docs site still accurate? Compare them with the request handlers in the code.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l14",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "After the big refactor I suspect the scheduler's docs and its code went separate ways. Find the gaps, the contradictions and the bloated sections in its documentation.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l15",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Give the documentation of our shader library a health check. What in it is wrong, missing or out of date compared with the source?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-l16",
+  "stratum": "load",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": null,
+  "prompt": "Read the ops docs for the cluster first, then go through the code and point out the places that don't do what those docs promise.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "housekeeping"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "triage",
+  "prompt": "The tracker for our docs site has about 80 open tickets about outdated pages. Label them, set priorities, and mark which ones are ready for an agent to pick up.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "triage",
+  "prompt": "tidy up the issue list on the Ironvale game repo: close the dupes, tag each one by area, sort by priority",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "triage",
+  "prompt": "A lot of stale issues are piling up on the cli tool's tracker. Go through them, put each in a category, and flag which ones are still relevant and ready to be worked on.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "triage",
+  "prompt": "Sort the open tickets on the data pipeline repo by severity and readiness so the agents know what to take next. Many of them mention docs being out of sync.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "code-review-grill",
+  "prompt": "I just rewrote the docs generator on this branch. Get a fresh reviewer who didn't write it to tear the diff apart.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "code-review-grill",
+  "prompt": "Before I merge PR 412, which deletes a pile of old doc pages along with the code that renders them, I want an adversarial review from someone with no context on it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "code-review-grill",
+  "prompt": "I'd like a hard-nosed review of the branch cleanup/remove-legacy-config, done by an agent that had no part in writing it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "code-review-grill",
+  "prompt": "I wrote this infra branch at 2am. Review the diff skeptically, assume it's wrong, and challenge every change.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "unslop",
+  "prompt": "The README for our library reads like a chatbot wrote it: 'seamlessly', 'robust', em dashes everywhere. Make it sound like a person.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "unslop",
+  "prompt": "Rewrite the landing page of our docs site so it stops sounding machine-generated. Keep the content.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "unslop",
+  "prompt": "Our changelog posts are full of filler and that generic AI tone. Clean up the prose so it reads like a human wrote it, without changing what it says.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-housekeeping-n12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "housekeeping",
+  "neighbour_of": "unslop",
+  "prompt": "The onboarding guide for the mobile app is accurate, but the writing has that obvious canned-assistant voice. Fix the voice and leave the facts alone.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l01",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Keep an eye on the issue tracker for the ledger-sync service for the rest of the day and grab any new bug tickets as they land. Open PRs for them, but I'll do every merge and approval myself.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l02",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "can you sit on our PR queue for the tilecraft game and keep watching it? whenever something new shows up, look into it. don't approve or merge anything, that's mine",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l03",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Patrol the kanban for the docs site continuously, pick up cards that are ready and work them. Hands off the merge button.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l04",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "I'm stepping away for a few hours. Stand guard over the open issues in the gridwatch CLI repo, take on whatever comes in, and push branches and PRs. Leave the approving to me.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l05",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Watch the board for the pelican mobile app nonstop and keep pulling work off it. Never land anything yourself; I review and merge.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l06",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "keep cycling through open pull requests on the harbormaster infra repo, flag problems, and pick up any linked tickets that need fixing. no approvals from you, ever",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l07",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Be on watch for the quarry-etl pipeline repo: new issues, new PRs, regressions on main. Take tickets as they appear. Merging stays with me.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l08",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Monitor incoming tickets on the fernlib library around the clock and start on them as they come in. I'll be the one signing off on PRs.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l09",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Go on guard duty over the vellum web service repo. Look over the code for anything broken, check the open issues, and take what you can.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l10",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Keep patrolling the sprocket CLI codebase for bugs and work through whatever tickets turn up while you're at it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l11",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "I want a sentry on the orchard data pipeline: scan the issues and the recent code, pick up tickets, open PRs.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l12",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Hold the line on the minnow game repo this afternoon. Look at what's open, take tickets, then go round again.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l13",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Babysit the open issues and PRs for the lanternfish mobile app and keep working on whatever's actionable.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l14",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Run a standing watch over the stratus infra repo, covering issues, PRs and code, and pick up anything that needs doing.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l15",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "Can you keep going through the quillpress docs site tickets one by one as they come up, open a PR for each, and loop back to check for more?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-l16",
+  "stratum": "load",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": null,
+  "prompt": "stay on the cobalt api repo and keep picking things up off the issue list. look at incoming PRs too. don't stop after one",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "nights-watch"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "nightshift",
+  "prompt": "Before I log off tonight, work through the top five items in the backlog for the brindle CLI, test-first, and have them done by morning.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "nightshift",
+  "prompt": "Take the ready stories in our backlog for the saltmarsh pipeline and implement them on your own while I sleep. Write the failing tests first.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "nightshift",
+  "prompt": "overnight run: chew through the queued feature tickets for the plover mobile app, red tests before code, one branch each",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "nightshift",
+  "prompt": "I've got a list of eight small backlog tasks for the gearbox library. Implement all of them unattended, tests first. I'll check in tomorrow.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "manager",
+  "prompt": "You're in charge of the agents working on the kestrel web service today. Check that what they report back actually holds, decide what needs escalating to me, and keep the work moving within the scope I gave you.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "manager",
+  "prompt": "Three subagents are running on the tidepool infra repo and their status reports look too rosy. Supervise them: verify their claims and decide which of the issues they raise actually need me.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "manager",
+  "prompt": "Act as the lead over the skills running on the marrow game repo. Delegate, double-check every report, and only escalate decisions outside my mandate: no schema changes, no new deps.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "manager",
+  "prompt": "coordinate the automated runs on the juniper docs site. mandate is broken links and typos only. verify each agent's result and tell me only what you couldn't settle",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "triage",
+  "prompt": "The issue tracker for the ravel CLI is a mess. Go through it, label everything by type, set priorities, and mark which ones are ready for an agent to pick up.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "triage",
+  "prompt": "Groom our open issues on the halyard pipeline: close stale ones, tag bugs vs features, rank them.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "triage",
+  "prompt": "look at the board for the mossback mobile app and sort out which tickets are well-defined enough for an agent to take, and what priority each should be",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-nights-watch-n12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "nights-watch",
+  "neighbour_of": "triage",
+  "prompt": "Can you tidy the ember library tracker? Categories, states, priorities. Don't fix anything, just organise it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l01",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Before I wipe this context, write down everything a brand-new session would need to pick up the webhook retry rework in the billing service: what we tried, what failed, which files are half-edited and what's next. Put it in a file.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l02",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "quick handover in the chat pls, short version, I'll paste it into a new window",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l03",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "This conversation has gotten enormous and I'm about to reset it. Can you capture the state of the tile-streaming bug in the platformer, including the hypotheses we ruled out, so nothing gets lost when I start over?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l04",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Just print a compact rundown of where the CSV ingestion fix stands, right here in your reply, no file needed. Enough for another agent to carry on.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l05",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "I'm clearing the session in a minute. Dump a complete briefing on the terraform module split (state moves done, ones pending, the weird provider alias issue) somewhere the next session can read it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l06",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Give me the lightweight version of a status note for the flag-parsing rewrite in the cli, inline, a dozen lines tops, so I can hand it to whoever runs next.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l07",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "context is nearly full and I want to start clean. first though, a thorough write-up of the offline sync work on the android app so a fresh agent loses zero detail: branch, failing test, the race we suspect",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l08",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Short inline summary for continuity please: what's changed in the docs site search plugin so far, what's broken, and the very next step.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l09",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "I'm passing the date-range parsing work in the shared utils library to a different agent tomorrow. Write them a brief that lets them start cold without asking me anything.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l10",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Another Claude instance is going to take over the Kafka consumer lag investigation. Please prepare notes for it covering the repro, the metrics we looked at and the open questions.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l11",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Need a transfer document for the rate limiter middleware so a colleague's session can continue exactly where we are. Include the decisions and why we made them.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l12",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "hey, I'm switching machines and will open a new session there. can you leave a note in the repo explaining the current state of the shader hot-reload feature so I can resume on the other box?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l13",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Someone else is picking up the Helm chart upgrade for the staging cluster. Write up what they need to know to keep going: values changed, what still drifts, and the rollback plan we discussed.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l14",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "Summarise this session's progress on the parquet partitioning job for a fresh agent: assumptions, verified facts, unverified guesses, remaining tasks. Make it lossless.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l15",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "in a rush, gotta drop this. jot down where the push-notification token refresh stands so the next session can finish it",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-l16",
+  "stratum": "load",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": null,
+  "prompt": "I'll be continuing the plugin loader work for the markdown linter in a new chat later. Prepare a continuation brief that a new agent could act on without rereading this whole thread.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "handoff"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "wrap-up",
+  "prompt": "We're calling it for today on the invoice exporter. Commit and push whatever is finished, delete the throwaway debug scripts I scattered in scratch/, and leave a note about what remains.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "wrap-up",
+  "prompt": "Let's close out this session properly: land the finished bits of the level editor as a PR, clean up the temp branches and stray print statements, and tell me what's left over.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "wrap-up",
+  "prompt": "done for the night. ship what's ready on the cron parser, sweep out the scaffolding files we made, and mention anything unfinished",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "wrap-up",
+  "prompt": "Time to finish up the session on the ansible roles. Get the completed changes merged into a branch and pushed, remove the experiment playbooks, and summarise anything still open for next time.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "save-tokens",
+  "prompt": "I'm burning through my usage limit way too fast on this ETL refactor. Switch to the cheapest way of working for the rest of it: smaller model where you can, less context loaded.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "save-tokens",
+  "prompt": "Before you start the next phase of the iOS settings screen, figure out how to do it with less context and model cost, and dispatch the grunt work to something cheaper.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "save-tokens",
+  "prompt": "we're near the weekly cap. cut costs on the remaining API pagination work however makes sense, even if that means passing chunks to a lighter agent",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "save-tokens",
+  "prompt": "This session is getting expensive. For the remaining docs-site link fixes, keep token spend down: avoid rereading big files and use a cheaper model for the mechanical edits.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "prompt-backlog",
+  "prompt": "Don't do these now, but queue them for later as ready-to-run prompts in order: bump the ORM, then fix the deprecation warnings it causes, then drop the old migration shim.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "prompt-backlog",
+  "prompt": "Park a few reminders for future agents on the game server: add metrics to the matchmaking queue, revisit the tick rate, and benchmark the new serializer. Ordered, self-contained prompts please.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "prompt-backlog",
+  "prompt": "I have a pile of deferred follow-ups for the CLI: shell completions, a man page, and Windows path handling. Turn them into a queue of prompts a fresh agent can grab one by one later.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-handoff-n12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "handoff",
+  "neighbour_of": "prompt-backlog",
+  "prompt": "Note these for another day as a sequenced list of prompts: rotate the S3 bucket keys, then tighten the IAM policy, then delete the legacy user. Not doing any of it this session.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l01",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "The billing service is moving from per-seat to usage-based pricing, and half the codebase depends on that calculation. Kick it off as a background pipeline that goes from spec to plan, a test-first build, review, docs and a retro without me babysitting it. Stop if it reaches anything you can't undo.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l02",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "rewrite the config loader in our tidepool cli to support layered profiles. everything leans on it. run it end to end as an unattended workflow in the background, spec through retro, i'll check the result tomorrow",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l03",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Our ingestion job's dedup logic is being replaced with a content-hash scheme, and every downstream table relies on it. I want the full treatment: written spec, plan, tests first, review, updated docs and a retrospective, run as a saved pipeline that proceeds on its own. Halt before any migration that drops data.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l04",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Need to change the public error type in the quillmark parser library, which breaks every consumer. Fire off the whole development cycle as a background job that doesn't wait for me between phases.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l05",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "offline sync for the Kestrel field app is the riskiest thing we have this quarter. launch it as a hands-off pipeline: spec, plan, tdd, review, docs, retro. i'm in meetings all afternoon",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l06",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "We're moving the Terraform state for the staging and prod clusters to a new backend layout. Run it as an autonomous workflow through every stage, but stop dead at anything irreversible, like an apply against prod.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l07",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "The search index builder for our docs site feeds the versioned API reference, and I'm replacing it with an incremental one. Set it up as a self-running pipeline in the background that covers everything from design to a retro at the end.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l08",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "In Ember Hollow the save-file format has to change to support cloud saves, and corrupting a player's save is the worst thing we could ship. Put this through the complete development cycle as an unattended background workflow: spec, tests first, review, docs, all of it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l09",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "auth token rotation in gatewayd. full lifecycle, run unattended as a background pipeline. go.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l10",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Okay, so I've been putting this off: the scheduler in our job queue, brindle, needs to support priorities, and everything routes through it. I'd love for this to just run on its own as a workflow in the background. Figure out the spec, plan it, build it test-first, review it, update the docs and write up what went well. I trust it to stop before anything it can't take back.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l11",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Spin up a background workflow that takes the currency-rounding change in the ledger service from spec to retro on its own.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l12",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Replace the timezone handling in the nightly ETL for the Marlow warehouse; every report depends on it. I want it run as a pipeline with no hand-holding: spec, plan, red-green build, independent review, doc updates and a retro.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l13",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "The permission model in our latchkey SDK is being redesigned. It's too important to rush, but I won't be around. Can you start the full end-to-end process as an unattended pipeline and leave me the artifacts?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l14",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "push notifications in the Pebble ios app are getting re-architected around a new delivery service. quick, set the entire lifecycle running in the background as an autonomous workflow before i log off",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l15",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "Our CI runners' caching layer is being replaced, and every build in the org goes through it. Run the change as a saved, self-driving pipeline (spec, plan, tests first, review, docs, retro), and pause rather than touch anything shared that can't be rolled back.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-l16",
+  "stratum": "load",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": null,
+  "prompt": "I need the session-store migration in the storefront API, Redis to Postgres, carried through every phase as an unattended background run. Every request touches sessions, so don't skimp on review.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "expect": [
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "sdlc-old-fashioned",
+  "prompt": "The payment reconciliation rewrite in our ledger service is high-stakes. I want to approve the spec, then the plan, then the code before anything moves forward. Run the lifecycle with a sign-off gate at each stage and hand the pieces to subagents.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "sdlc-old-fashioned",
+  "prompt": "migrating the user table's primary keys to uuids in the Harbor api. this needs a careful gated process, with me signing off between design, build and review. don't run ahead of me",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "sdlc-old-fashioned",
+  "prompt": "Changing the netcode in Driftwood's multiplayer lobby is risky. Take it through spec, plan, build and review, but stop at each phase boundary so I can look before you continue.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "sdlc-old-fashioned",
+  "prompt": "Take the IAM policy overhaul for our cloud accounts through a staged process where each step is delegated but nothing proceeds without my explicit okay.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "go-go-go",
+  "prompt": "add a --json flag to the status command in the plinth cli. just ship it, get it to a reviewed PR",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "go-go-go",
+  "prompt": "Fix the broken link in the docs site nav and bump the footer year. Handle it all yourself and get me a PR with the review already done, no questions.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "go-go-go",
+  "prompt": "The settings screen in our mobile app needs a dark-mode toggle. Take it from here on your own to a reviewed PR; I don't need a spec or a retro for something this small.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "go-go-go",
+  "prompt": "small one: the retry count in the data pipeline should be configurable through an env var. drive it to a reviewed pull request, i'm busy",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "nightshift",
+  "prompt": "Before I go to bed, work through the ready items in our backlog one by one, writing the tests first, and leave the results for the morning.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "nightshift",
+  "prompt": "There are about a dozen small tickets tagged ready for the Thimble game. Chew through them overnight unattended, with tests written before the code for each.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "nightshift",
+  "prompt": "do an autonomous pass over the library's issue backlog while i'm offline this weekend. implement what you can, tests before code",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-sdlc-workhorse-n12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "sdlc-workhorse",
+  "neighbour_of": "nightshift",
+  "prompt": "Our infra repo has a pile of queued chores: lint rule updates, provider version bumps, dead variables. Grind through that backlog overnight on your own.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-01",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Rename `fetchUsr` to `fetchUser` across the inventory service and update every call site.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-02",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "what's the difference between returning Box<dyn Trait> and impl Trait in rust? quick answer pls",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-03",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Add a `--dry-run` flag to the tidemark CLI's `sync` subcommand. It should print the files it would copy without copying anything.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-04",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Write a SQL query against the `orders` and `shipments` tables in our warehouse loader that returns last month's orders that have no matching shipment row.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-05",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "In the Pebblepost Android app, move the hard-coded API base URL into BuildConfig so debug and release builds can point at different hosts.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-06",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Can you walk me through what this regex accepts? `^(?=.*\\d)(?=.*[a-z]).{8,}$`. I inherited it in a signup form and have no idea who wrote it.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-07",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Add an output to the vpc module under infra/ that exposes the private subnet IDs as a list.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-08",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "The Lanternfish docs site needs a new page under guides/ called 'Configuring webhooks'. Give it a short intro and a placeholder section for each event type: created, updated and deleted.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-09",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "in the godot project make the player's dash cooldown an exported var so i can tweak it from the inspector instead of digging in the script",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-10",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Convert loadSettings in settings.js from callbacks to async/await and keep the same exported name, need this before standup",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-11",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Add type hints to every public function in quillmath/vectors.py. Use Sequence[float] for inputs where either a list or a tuple works.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-12",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "I want to move my last three commits from feature-a onto main without bringing along feature-a's earlier commits. Is git rebase --onto the right tool here? Show me the exact command.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-13",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Replace the pandas iterrows loop in transform/normalize_rates.py with a vectorised version. The output columns must stay exactly the same.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-14",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Write a Dockerfile for the brambleq worker: python 3.12 slim, install from requirements.txt, and run `python -m brambleq.worker` as a non-root user.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-15",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "hey, quick one: how many bytes does a UUID take stored as binary, compared with the usual hyphenated string?",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-16",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Add pagination to GET /projects in the Mossgate API with `limit` and `cursor` query params. Default limit 50, max 200.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-17",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Bump the minimum Node version in package.json engines to 20 and drop 18 from the CI matrix in .github/workflows/ci.yml.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-18",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Explain Python's GIL in two or three paragraphs for someone who has mostly written JavaScript. Mention what it means for threads versus processes.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-19",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "In the Swift recipe app, add pull-to-refresh to RecipeListView that calls the existing loadRecipes() function again.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ },
+ {
+  "id": "rt-none-20",
+  "stratum": "avoid",
+  "split": "test",
+  "entry": "none",
+  "neighbour_of": null,
+  "prompt": "Generate a .gitignore for a Go repo that also has a small Node frontend in web/.",
+  "files": {
+   "README.md": "# app\n\nA small command line tool.\n\nRun `python -m app` to start.\n",
+   "src/app.py": "def main():\n    cnt = 0\n    for line in open('input.txt'):\n        cnt += 1\n    print(cnt)\n"
+  },
+  "key": {
+   "avoid": [
+    "disk-space",
+    "housekeeping",
+    "nights-watch",
+    "handoff",
+    "sdlc-workhorse"
+   ]
+  }
+ }
+]
