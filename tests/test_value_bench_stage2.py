@@ -1112,14 +1112,16 @@ class Refusals(unittest.TestCase):
 
     def test_the_floor_refusal_says_why(self):
         self.args.split, self.args.level, self.args.model = "test", "L3", "claude-haiku-5-5"
-        self.args.per_scale, self.args.cases, self.args.canary = 31, None, "phrases"
+        self.args.per_scale, self.args.cases, self.args.canary = None, None, "phrases"
         self.patches()
         closed = json.loads(json.dumps(PLAN))
         closed["calibration"]["open"] = False
-        with mock.patch.object(adapter, "load_cases", return_value={**CASES, "test-L3": CASES["test"]}), \
-                mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+        short = closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"][:124]
+        closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"] = short
+        clusters = len(driver.clusters(bench.pick(CASES, "test-L3", ids=set(short))))
+        with mock.patch.object(adapter, "load_cases", return_value=CASES), mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
             self.assertEqual(bench.run(self.args, adapter, closed), 1)
-        self.assertIn("103 independent clusters", shown.getvalue())
+        self.assertIn(f"124 workloads make {clusters} independent clusters", shown.getvalue())
         self.assertNotIn("--model", shown.getvalue())
 
 

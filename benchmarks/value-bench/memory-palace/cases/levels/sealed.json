@@ -1,6 +1,6 @@
 {
  "sealed": "2026-12-24",
- "note": "Hashes only: the rows and the generated split are kept outside the repository and reveal no case here. Check with sha256sum on the files in the state folder.",
+ "note": "The generated L3 test split is committed at the freeze as splits-test-L3.json, byte for byte, under the hash recorded here. The authored rows stay outside the repository; check them with sha256sum on the file in the state folder.",
  "levels": {
   "L3": {
    "pool": "test",
@@ -19,7 +19,9 @@
     "case_errors": "0 errors on 300 generated cases, with the stricter close-word check of the test pool and the substring bar on the t need",
     "selfcheck": "the graders pass on 300 generated cases"
    },
-   "edits_to_the_authors_rows": "key wording only, under design 3.1 on 2026-12-24 (see resealed)"
+   "edits_to_the_authors_rows": "key wording only, under design 3.1 on 2026-12-24 (see resealed)",
+   "committed_split": "cases/levels/splits-test-L3.json",
+   "committed": "2026-12-24, at the freeze, copied without regenerating"
   }
  },
  "not_sealed": [

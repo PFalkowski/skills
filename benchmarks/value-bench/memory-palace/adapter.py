@@ -857,6 +857,7 @@ def load_cases(path=CASES / "stage2.json"):
     cases = json.loads(path.read_text(encoding="utf-8"))
     if path == CASES / "stage2.json" and (LEVEL_CASES / "splits.json").exists():
         cases.update(load_levels())
+        cases.update(load_levels(LEVEL_CASES / "splits-test-L3.json"))
     return cases
 
 

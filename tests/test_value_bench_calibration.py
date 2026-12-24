@@ -26,6 +26,7 @@ bench = load(PLATFORM, "bench")
 harness, driver = bench.harness, bench.driver
 adapter = load(ADAPTER, "adapter")
 PLAN = json.loads((ADAPTER / "plan.json").read_text())
+PLAN["calibration"]["open"] = True
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-5")
 RUNS = PLAN["stage2"]["runs"]
 CALIBRATION_LIMIT = PLAN["stage2"]["budget"]["spent_before_usd"] + PLAN["calibration"]["budget_usd"]
@@ -330,7 +331,7 @@ class ScoredSplitRun(unittest.TestCase):
         self.token.chmod(0o600)
         self.closed = json.loads(json.dumps(PLAN))
         self.closed["calibration"]["open"] = False
-        self.pool = {**adapter.load_cases(), "test-L3": adapter.load_cases()["test"]}
+        self.pool = adapter.load_cases()
         for patch in (mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]),
                       mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]),
                       mock.patch.object(adapter, "load_cases", return_value=self.pool), mock.patch.object(bench, "claude_version", return_value="9.9.9"),
@@ -343,6 +344,7 @@ class ScoredSplitRun(unittest.TestCase):
                             "workers": 8, "canary": "phrases", **over})
         with mock.patch.object(bench, "spend", return_value=0) as spent, mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
             bench.run(args, adapter, self.closed)
+        self.chosen = [c["id"] for c in spent.call_args.args[3]] if spent.called else []
         return spent.called, shown.getvalue()
 
     def test_suite_1_on_haiku_and_the_production_run_on_opus_are_admitted(self):
@@ -362,11 +364,39 @@ class ScoredSplitRun(unittest.TestCase):
         self.assertFalse(called)
         self.assertIn("--canary", shown)
 
+    def test_each_run_takes_exactly_the_case_list_the_plan_declares(self):
+        for model, arms, workers in (("claude-haiku-5-5", "none,notes,automem", 8), ("claude-opus-5-5", "notes,automem", 6)):
+            with self.subTest(model=model):
+                self.assertTrue(self.attempt(model=model, arms=arms, workers=workers)[0])
+                self.assertEqual(self.chosen, RUNS[model]["cases"])
+
+    def test_a_case_list_or_a_per_scale_count_typed_on_the_scored_split_is_refused(self):
+        for over in ({"cases": "L3-test-001,L3-test-002"}, {"per_scale": 31}):
+            with self.subTest(over=over):
+                called, shown = self.attempt(model="claude-haiku-5-5", **over)
+                self.assertFalse(called)
+                self.assertIn("plan.json", shown)
+
+    def test_a_declared_id_the_split_does_not_hold_is_refused(self):
+        self.closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"] = [*RUNS["claude-haiku-5-5"]["cases"][:-1], "L3-test-999"]
+        called, shown = self.attempt(model="claude-haiku-5-5")
+        self.assertFalse(called)
+        self.assertIn("159 of them are in test-L3", shown)
+
+    def test_a_run_with_no_declared_list_is_refused(self):
+        del self.closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"]
+        called, shown = self.attempt(model="claude-haiku-5-5")
+        self.assertFalse(called)
+        self.assertIn("declares 0 cases", shown)
+
     def test_suite_1_below_the_cluster_floor_is_refused_and_the_production_run_has_its_own_floor(self):
-        called, shown = self.attempt(model="claude-haiku-5-5", per_scale=31)
+        short = RUNS["claude-haiku-5-5"]["cases"][:50]
+        self.closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"] = short
+        self.closed["stage2"]["runs"]["claude-opus-5-5"]["cases"] = short
+        called, shown = self.attempt(model="claude-haiku-5-5")
         self.assertFalse(called)
         self.assertIn("independent clusters", shown)
-        self.assertTrue(self.attempt(model="claude-opus-5-5", arms="notes,automem", workers=6, per_scale=31)[0])
+        self.assertTrue(self.attempt(model="claude-opus-5-5", arms="notes,automem", workers=6)[0])
 
     def test_too_many_workers_for_the_declared_run_are_refused(self):
         called, shown = self.attempt(model="claude-haiku-5-5", workers=64)
@@ -462,7 +492,7 @@ class Gates(unittest.TestCase):
         for split in ("dev", "test", "extra", "dev-L3", "made-up"):
             for arm in lessons.STAGE2_ARMS:
                 with self.subTest(split=split, arm=arm), mock.patch.object(lessons, "check", return_value=[]), \
-                        mock.patch.object(lessons, "selfcheck", return_value=[]):
+                        mock.patch.object(lessons, "selfcheck", return_value=[]), mock.patch.object(bench, "palace_plan", return_value=PLAN):
                     self.assertFalse(self.attempt(lessons, lessons_plan, split, arm, "dream-lessons"))
 
     def test_dream_lessons_keeps_its_own_pilot_rule_once_the_calibration_is_closed(self):

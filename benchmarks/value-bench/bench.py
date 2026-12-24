@@ -13,7 +13,8 @@
                                      two declared runs: suite 1 and the production run), --max-spend-usd caps this run at the spend
                                      booked so far plus X; the dev split never runs the subject arm, except for a pilot-only adapter,
                                      which runs the dev split and nothing else, one workload at a time, and is descriptive: its score
-                                     prints counts, no verdict; the scored test-L split lifts that rule, for the declared runs only
+                                     prints counts, no verdict; the scored test-L split lifts that rule, for the declared runs only, and takes its
+                                     case list from the declared run in plan.json, so --cases and --per-scale are refused there
   score --run-id R                   the verdicts and tables of one run
 """
 import argparse
@@ -296,7 +297,9 @@ def run(args, adapter, plan):
     cases = adapter.load_cases()
     split = resolve_split(args.split, getattr(args, "level", None))
     decision = run_decision(plan, getattr(args, "model", None), split)
-    chosen = pick(cases, split, args.per_scale, set(args.cases.split(",")) if args.cases else None) if split in cases else []
+    typed = set(args.cases.split(",")) if args.cases else None
+    declared = decision.get("cases", []) if scored_split(split) else None
+    chosen = pick(cases, split, args.per_scale, set(declared) if declared is not None else typed) if split in cases else []
     arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
     if split not in cases:
         problems.append(f"{args.adapter} has no split {split}")
@@ -318,6 +321,10 @@ def run(args, adapter, plan):
     with tempfile.TemporaryDirectory() as tmp:
         problems += adapter.selfcheck(chosen, Path(tmp))
     if scored_split(split):
+        if args.cases or args.per_scale:
+            problems.append("the scored runs take their case list from plan.json: --cases and --per-scale are refused")
+        if len(chosen) != len(declared) or not declared:
+            problems.append(f"plan.json declares {len(declared)} cases for this run, and {len(chosen)} of them are in {split}")
         if not args.canary:
             problems.append("the test split needs --canary")
         found = len(driver.clusters(chosen))

@@ -2,16 +2,7 @@
 
 This records the calibration of levels L2 to L5, run with the baseline arms only. It follows the rule in `CLAUDE.md` ("Changing a skill") and `benchmark-skill/METHOD.md`: find the difficulty without the subject arm, on the cheapest model first, and take the first whole level where the baselines pass 20 to 60%.
 
-Latest (2026-12-24, [final keys](#l3-baselines-on-the-final-keys-2026-12-24-decides-the-scored-level)): after the key fixes the L3 baselines on Haiku 5.5 pass notes 11 of 60 (0.18) and automem 23 of 60 (0.38), inside METHOD's floor of 0.10 and ceiling of 0.90, so L3 stays the scored level. These rates replace every earlier L3 rate, including those in the short answer below.
-
-Short answer: **L3 on Haiku 5.5 (`claude-haiku-5-5`) is the working choice, and it does not meet the declared rule.** The floor check found a faulty key in `L3-dev-028` (see [Floor check](#floor-check)), and the rerun the rule requires has run on the fixed wording (see [Reruns after the floor check](#reruns-after-the-floor-check-2026-12-24)). Over the 30 dev and 30 reserve cases, the notes file passes 11 of 60 workloads (0.18) and Claude Code's built-in memory (automem) 28 of 60 (0.47). Notes sits just under the band of 20 to 60%, so the rule "the first whole level where both baselines pass 20 to 60%" is not met at any level. Whether to score at L3 on Haiku with notes just under the band, or to change the rule, is the owner's decision. The figures in the sections below that read 15 of 60 and 26 of 60 (0.25 and 0.43) are from the first wording and were declared superseded by the rerun. L2 is above the band. On Opus 5.5 the production check at L3 gave 9 and 10 of 12, not at the ceiling. The scored model follows the plan's recommendation: suite 1 runs on Haiku 5.5, and METHOD's production run of 101 workloads runs on Opus 5.5 from the same sealed pool, where only a regression blocks.
-
-The freeze has not happened, and **it cannot go ahead as declared.** Five things stop it (see [What stops the freeze](#what-stops-the-freeze)):
-- The rule is not met at L3 on the rerun (notes 0.18, just under the band): the owner decides whether to score there or change the rule. (The rerun itself is done, 2026-12-24.)
-- The sealed pool of L3 test rows that the plan assumes was never written. (Done 2026-12-24: 300 rows from a fresh blind author pass, generated into a test split with seed 20261224 and sealed in `cases/levels/sealed.json`. Its key review comes before the freeze.)
-- Sized for the margin's effect (+0.10), suite 1 needs about 500 clusters. The pool allows 169 workloads, which is about 136 clusters.
-- Under the frozen quality floor (the palace must pass at least 0.50), the comparison with notes cannot reach IMPROVEMENT at L3 unless the palace gains about 0.30.
-- `efficient.py plan` sizes the analysis of METHOD's efficient design. The benchmark scores with `bench.py score`, whose rule is stricter. `efficient.py` cannot model that rule.
+**Status (2026-12-24): frozen.** After the key fixes, the L3 baselines on Haiku 5.5 (`claude-haiku-5-5`) pass notes 11 of 60 (0.18) and automem 23 of 60 (0.38), inside METHOD's floor of 0.10 and ceiling of 0.90 ([final keys](#l3-baselines-on-the-final-keys-2026-12-24-decides-the-scored-level)). L3 on Haiku is the scored level, with notes under the 20 to 60% band as a declared departure, and METHOD's production run of 101 workloads on Opus 5.5 comes from the same sealed pool. These rates replace every earlier L3 rate. The sections from [Choice](#choice-2026-12-24) to [Floor check](#floor-check) record how the choice was reached on earlier wording and keep their old figures; the declarations, the size and the cost of the scored runs are in [The declared scored runs](#the-declared-scored-runs-2026-12-24). No scored session has run.
 
 ## L3 baselines on the final keys (2026-12-24, decides the scored level)
 
@@ -32,6 +23,8 @@ Setup: Claude Code 2.1.358 from a private copy of the binary (`VB_CLAUDE`; the p
 
 ## Choice (2026-12-24)
 
+*Superseded by the final-key baselines above for every L3 rate and for the choice of level; kept as the record of the rules and of the earlier attempts.*
+
 These are the rules declared before any session, applied to the runs on the fixed key:
 
 - **L2 does not qualify.** notes passes 20 of 29 valid workloads and automem 20 of 29. Counting each invalid cell as a fail still gives 20 of 30 (0.67), above the band's top of 18 of 30.
@@ -41,6 +34,8 @@ These are the rules declared before any session, applied to the runs on the fixe
 - **Suite 2, if it is needed.** After a floor effect, the step down is L2, the nearest easier level between the floor (0.10) and the ceiling (0.90). After a ceiling, there is no step up: L4 and L5 were never calibrated on the fixed key. L4 has only the stopped first attempt, and L5 has only the four-workload smoke run.
 
 ## The reruns on the fixed key
+
+*Superseded: these runs used the first wording.*
 
 Haiku 5.5, dev split, Claude Code 2.1.357, medium effort, 5 sessions per workload, the same jail and state folder as the first attempt. Intervals are 95% Clopper-Pearson. Cost is the mean per workload.
 
@@ -69,7 +64,7 @@ Run ids: `h3-L2-notesautomem`, `h3-L2-none`, `h3-L3-notesautomem`, `h3-L3-none` 
 
 - **The extension used a second run, not the reserve.** h3 notes (5 of 30) fell inside the extension zone (5 to 7 of 30). The plan then gives the level its 30 reserve cases and decides it on 60 different cases. Instead, the same 30 dev cases ran again after #593 (h4), and the two runs were pooled. So the 60 workloads are 30 cases run twice, not 60 cases. Per case, the two runs agreed with a correlation of 0.25 for notes and 0.46 for automem. That makes the effective count about 48 and 41, and widens the intervals to about 0.14 to 0.40 for notes and 0.28 to 0.60 for automem. Both point rates stay inside the band. automem's upper end then reaches the band's edge.
 - **The invalid-cell allowance.** The h3 L3 step had 5 invalid cells against an allowance of 1, which under the old rule ends the step. They are counted as fails because #593 reclassified that event.
-- **Carried to issue 600.** The departure is for the owner to accept or revoke; the rerun in [What stops the freeze](#what-stops-the-freeze) revokes it.
+- **Carried to issue 600.** The departure was revoked by the rerun in [What stopped the freeze](#what-stopped-the-freeze-and-how-each-point-was-decided).
 - **Neither run alone decides L3 the same way.** h3 notes (5 of 30) lies below the band, and h4 notes (10 of 30) inside it. The choice rests on the pool.
 
 ## Floor check
@@ -85,6 +80,8 @@ In 9 of the 30 L3 dev cases, every Haiku cell of both runs failed. Nearly every 
 **What it means.** The faulty font key touches one item in one case: the t item of `L3-dev-028`, 2 workloads of the 60 pooled for each baseline. The cache TTL paraphrase fault also touches two L3 dev cases (`L3-dev-005` and `L3-dev-019`), so a bound that counts only the font item would be too small, and none is given. The declared rule makes L3 a new attempt on the fixed wording instead of a bound. That rerun has run (see [Reruns after the floor check](#reruns-after-the-floor-check-2026-12-24)). Nothing in this paragraph was run.
 
 ## Sizing suite 1 and the production run
+
+*Superseded by [Final sizing](#final-sizing-on-the-rates-of-the-final-key-baselines), which uses the final-key rates and the declared claim; the method and the feed are the same.*
 
 The plan sizes with `benchmark-skill/scripts/efficient.py plan` at repository commit `5e23797`. It sizes at alpha/2, at each baseline's measured rate and at both ends of its interval, and takes the largest size. The floor is 120 clusters, and suite 1 may use at most 169 of the 270 sealed rows.
 
@@ -114,16 +111,16 @@ The largest size is therefore:
 
 **What `efficient.py` cannot take.** It sizes METHOD's efficient analysis (`efficient.py analyze`): a t interval, with IMPROVEMENT when the interval lies above 0. This benchmark scores with `bench.py score` (`stats.primary_verdict`): METHOD's union-bound Clopper-Pearson interval, and IMPROVEMENT only when the interval lies wholly above +0.10. METHOD says `score.py` needs about 1.6 to 1.8 times the cases for the same gain. The stricter +m rule asks for a larger effect still. So every size above is a lower bound for `bench.py score`, and no option of `efficient.py` closes the gap. I stopped here and did not switch tools.
 
-## What stops the freeze
+## What stopped the freeze, and how each point was decided
 
-These are for the owner to decide, through the manager. Each comes with a recommendation.
+Six things stopped the freeze when it was first tried. The manager decided each one on 2026-12-24 under the owner's delegation, before any test session.
 
-1. **The rerun of L3 (done 2026-12-24: notes 11 of 60, automem 28 of 60; see the reruns table).** The floor check found a faulty key, so the declared rule makes L3 a new attempt on the fixed wording, and no later step may treat "L3 on Haiku" as chosen before it. *Recommendation:* run the 30 dev cases for notes and automem on Haiku (about $0.6, the cost of the first L3 run), score them alone, and add the 30 reserve cases (about $0.6 more) when either count lies within one case of the band's edge, as the declared rule says. That brings the ledger to about $11 of $20. It also undoes the first departure below, which pooled a second run of the same 30 cases. If the owner would rather keep the pooled rule, the departure goes on the owner's list of decisions.
-2. **No sealed L3 test pool (since fixed: see the line above).** The plan's S0 was to write, generate and seal 270 test rows per level. It never did: `cases/levels/` holds only the 30 dev and 30 reserve rows per level, and there is no `sealed.json`. *Recommendation:* run a fresh blind author pass for L3 test rows only, at least 270 (169 for suite 1 and 101 for the production run). The plan estimates about $2.5 to $3 on Opus. Then seal them.
-3. **The declared effect.** +0.10 needs about 500 clusters, roughly four times the pool. *Recommendation:* declare +0.20 before any test session. Of the effects tried, it is the smallest that 130 clusters (160 workloads) can show here, and it is about what the old sizing table already implied: at 130 clusters an IMPROVEMENT needed 29 wins and no loss, an effect of about 0.22.
-4. **The quality floor of 0.50.** It was frozen when the baselines sat near 0.88 at L1. At L3 it blocks IMPROVEMENT against notes unless the palace gains about 0.30 at notes' measured rate, or 0.40 at its low end. *Recommendation:* lower it before any test session, to 0 (METHOD's default) or to a value at or below the baselines' calibration rates. This is a change to `plan.json` and needs a refreeze.
-5. **The scorer.** *Recommendation:* score suite 1 with `efficient.py analyze`, the analysis that sized it, or bring `stats.primary_verdict` to METHOD's current step 8 (IMPROVEMENT when the interval lies above 0) and size again with the 1.6 to 1.8 factor. Only the first fits 160 workloads at +0.20. Either way, decide before any test session.
-6. **Code the scored runs still need.** `run` allows `--model` only on calibration splits, so a test split cannot run on Haiku yet. `bench.py score` requires the no-memory arm in every workload and applies the suite's rule, not METHOD's production rule (one look, alpha not split, and only an interval below 0 blocks). These need a change before the scored runs. That change is outside this record.
+1. **The rerun of L3.** Done on the fixed wording, twice: first with the font and cache TTL fixes (notes 11 of 60, automem 28 of 60), then on the final keys after the 41 faulty test keys and the shared family table were fixed (notes 11 of 60, automem 23 of 60; [final keys](#l3-baselines-on-the-final-keys-2026-12-24-decides-the-scored-level)). L3 on Haiku stays the scored level. Notes sits under the 20 to 60% band, which is a declared departure: the band guards against a floor effect, and 0.18 leaves the subjects 0.82 of room.
+2. **No sealed L3 test pool.** A fresh blind author wrote 300 rows, which were generated with a recorded seed and sealed in `cases/levels/sealed.json`; a second fresh blind agent reviewed their keys ([Key review](#key-review-of-the-l3-test-split-2026-12-24)), and the faulty ones were fixed under design section 3.1.
+3. **The declared effect.** +0.20, because the subjects carry much more machinery than a flat file, so only a clear gain makes them worth having, and the owner asked for fewer sessions.
+4. **The quality floor of 0.50.** Removed as a gate. Absolute pass rates are reported.
+5. **The scorer.** `efficient.py analyze` scores suite 1 and the production run, the tool that sized them.
+6. **Code the scored runs needed.** Built: `--model` on the two declared runs, the production run's own decision, no required control arm in it, the lessons adapter on the scored split, and the case list from the plan.
 
 ## Key review of the L3 test split (2026-12-24)
 
@@ -142,41 +139,76 @@ Options for the owner, through the manager:
 1. **Fix everything alike (the design's rule; recommended).** Reword the family table's database-host variant and replace the key `FILE_STORE`, fix the 22 test descriptions and the frame sentence in the test bank, regenerate the dev, reserve and test splits with the recorded seeds (values and targets must not change), re-seal with the old and new hashes, and have a fresh agent check the diff. Then rerun the L3 baselines on Haiku on the 30 dev and 30 reserve cases (60 workloads each for notes and automem, 10 for no memory, about $1.2 by the measured per-workload costs) and size on the new rates. This is the only option that keeps the freeze consistent with the rule, and it costs about a dollar.
 2. **Drop the 14 affected test cases and leave the table.** The pool would keep 286 of 300 rows, more than the 261 the two runs need, and the calibration stands, with two of its 60 cases carrying the shared-root wording. It departs from the rule's "key wording only" and "every pool alike", and it leaves a known fault in the calibration cases. Acceptable only if the owner accepts that departure.
 
+**Decision (manager, 2026-12-24):** option 1. The family table's database-host variant and the `FILE_STORE` key, the faulty descriptions and the frame sentence of the test bank were fixed in key wording and key names only, in every pool alike; values, targets, scales and case ids did not move. Later reviews of the reworded keys found more faulty keys (shared word roots, the label `ms`), which were fixed the same way, and the L3 baselines were rerun on the final keys. Each reseal is a `resealed` entry in `sealed.json`.
+
+## The declared scored runs (2026-12-24)
+
+Declared by the manager under the owner's delegation, before any test session.
+
+- **Level and model.** L3, scored on `claude-haiku-5-5` (suite 1), with METHOD's production run on `claude-opus-5-5`. The departure from the 20 to 60% band is recorded in `plan.json` (`stage2.declared`) with its reason: on the final keys notes passes 0.18, and the band guards against a floor effect, which 0.18 does not show, because the subjects keep 0.82 of room.
+- **Claim.** Suite 1 claims an improvement of +0.20 in the workload pass rate of each subject over each baseline (notes, automem), at alpha/2 because two suites are declared. IMPROVEMENT means the interval of subject minus baseline lies above 0. The 0.50 quality floor is removed as a gate, and absolute pass rates are reported. Reason: the subjects carry much more machinery than a flat file, so only a clear gain makes them worth having.
+- **Production run.** 101 workloads on Opus 5.5 from the same sealed pool, disjoint from suite 1, with 10 workloads at scale 10, one per target record. Only an interval below 0 blocks. It may omit the no-memory arm, and the cost projection does.
+- **Scoring.** `bench.py score` calls `benchmark-skill/scripts/efficient.py analyze`'s code through `stats.primary_verdict`, fed from the run's cells. `efficient.py` is in the freeze list.
+- **Case lists.** `plan.json` holds each run's list (`stage2.runs[model].cases`), drawn from the 300 sealed cases by `cases/author/draw_runs.py` with seed 20261224 (`stage2.draw`). Suite 1 has 160 workloads: 40 at each scale, 130 clusters (scale 10 makes 10, one per target record, all present). Production has 101: 10 at scale 10 (one per target, 10 clusters), 31 at scale 100, 30 at 1,000 and 30 at 10,000, 101 clusters. The lists are disjoint and use 261 of the 300 cases; 39 stay unused. `bench.py run` takes the list from the declared run and refuses `--cases` and `--per-scale` on the scored split, so nobody types ids by hand. Both adapters hold the same lists.
+- **Caps.** Suite 1: session cap $0.10 plus $0.05 headroom, 8 workers, at most $8 in flight. Production: $0.30 plus $0.10, 6 workers, at most $16 in flight. A test holds each adapter's real lists and arms to those figures: the palace and the lessons arm at the declared workers hold $6 and $7.20 in suite 1, and $12 and $15.20 in production without the no-memory arm.
+- **Budget.** Each adapter's stage 2 budget is 1.5 times its projected cost of suite 1 plus production, and no higher: $133.19 for the palace and $145.44 for the lessons arm ([Cost projection](#cost-projection)). Use a new state folder for the scored runs, so that no earlier spend in it counts against the budget.
+- **Claude Code.** Every paid run uses one private copy of the Claude Code binary (`VB_CLAUDE`), so an update cannot halt a run. The pin is its version, 2.1.358.
+- **The canary.** `run` refuses `test-L3` without `--canary`. The canary file does not exist yet and is not created at the freeze.
+
+## Final sizing on the rates of the final-key baselines
+
+Same method and feed as the earlier sizing (above: `efficient.py plan` at alpha/2, both ends of each baseline's interval, scale 10 held at 10 clusters, the other three scales split evenly, `control_fraction` 1.0, one look, seed 20261224, 400 simulations, target 0.8), with these changes: the rates are the final-key rates, the effect is the declared +0.20 in every stratum, and `quality_floor` is 0. The run-to-run correlations per case are the ones measured on the earlier paired runs, 0.253 for notes and 0.464 for automem; the final-key run ran each case once, so they could not be measured again. The lower end of notes' interval (0.095) is below the floor rate, so 0.15 is used, as METHOD says.
+
+Chance that the run returns IMPROVEMENT at +0.20, by clusters:
+
+| Baseline, rate | 120 | 130 | 136 | 143 | 159 | Smallest size reaching 0.8 |
+|---|---|---|---|---|---|---|
+| notes, 0.183 (measured) | 0.823 | 0.897 | 0.900 | 0.953 | 0.965 | 120 |
+| notes, 0.15 (low end) | 0.818 | 0.868 | 0.880 | 0.915 | 0.932 | 120 |
+| notes, 0.304 (high end) | 0.792 | 0.850 | 0.858 | 0.860 | 0.935 | **130** |
+| automem, 0.383 (measured) | 0.850 | 0.895 | 0.922 | 0.915 | 0.938 | 120 |
+| automem, 0.261 (low end) | 0.858 | 0.940 | 0.940 | 0.953 | 0.980 | 120 |
+| automem, 0.518 (high end) | 0.895 | 0.917 | 0.938 | 0.940 | 0.983 | 120 |
+
+**The largest size is 130 clusters, which is 160 workloads at 40 per scale, the planning figure.** It fits the sealed pool beside the production run: 71 of 75 cases are used at each of scales 100, 1,000 and 10,000 (40 plus 31, 30 and 30), and 50 of 75 at scale 10. The floor of 120 clusters holds with 10 to spare. For comparison, at +0.15 no size up to 159 clusters reaches 0.8 (the best chance is 0.70 to 0.80), so +0.20 is the smallest effect this pool can show. The production run's sizing is unchanged (Opus rates did not change): a real loss of 20 points blocks 81% of the time against notes and 89% against automem. The specs and outputs are in `calibration-record.json` in the state folder.
+
 ## Scored runs: what the code does now
 
 - **Scoring.** `bench.py score` calls `benchmark-skill/scripts/efficient.py analyze`'s code (`stats.primary_verdict`), the tool that sized the runs, fed one pass flag per cluster and arm, the four scales as strata. IMPROVEMENT means the interval of subject minus baseline lies above 0; there is no quality floor and no `+m` rule. `efficient.py` is in the freeze list.
 - **Two declared runs.** `plan.json` `stage2.runs` names suite 1 on `claude-haiku-5-5` (alpha split over `suites` 2, at least 120 clusters, the no-memory control required) and the production run on `claude-opus-5-5` (`production`, 1 cluster at least, no control needed, only an interval below 0 blocks). `--split test --level L3` runs `test-L3`. `--model` is accepted on it only for those two models; each run has its own session cap and headroom, declared workers and in-flight cap, and `run` refuses a run that holds more in flight. The model is recorded in `run.json` and its resume keys, and `score` reads the run's own decision from it.
+- **The case list** of each run comes from `plan.json` (`stage2.runs[model].cases`, see [The declared scored runs](#the-declared-scored-runs-2026-12-24)); `--cases` and `--per-scale` are refused on the scored split.
 - **The lessons arm** runs on `test-L3` like the palace: its pilot-only rule is lifted for that split, the dream sessions run between the workload sessions as designed, and their cost and time count in the arm's cost, in the secondary axes and in the spend.
 - **The canary.** `run` still refuses `test-L3` without `--canary`, and the canary file does not exist.
 - **Fix of the jail check.** The config snapshot skips an entry that disappears between the listing and its `lstat`, so a live session deleting a file no longer stops `verify-jail`; a changed or new file still shows.
-- **Not done, waiting for the key fix and the owner's decisions:** the declarations of the claim (+0.20 over each baseline, at alpha/2) and of the scored level, the sizing on the rates of the rerun, the cost projection and run commands, the copy of the sealed split into the repository, `calibration.open = false`, the smoke on test cases, and the canary.
+- **Live-session writes.** `rm-guard/` is in the harness's list of config paths that live sessions write, so a session of the owner's own that touches it no longer fails `verify-jail`.
+- **Done at the freeze (2026-12-24):** the claim, the level and the sizing are declared; the sealed L3 test split is copied into the repository byte for byte (`cases/levels/splits-test-L3.json`, its hash equal to `sealed.json`); `calibration.open` is false; both adapters are refrozen; and the smoke ran on test cases of both adapters. **Not done:** the canary file, and every scored session.
+- **Smoke and the lessons arm.** At L3 the hook of the lessons store matches no prompt word, so the scripted agent of the lessons smoke now looks the value up with `find` on the fact's label when the hook injected nothing. Without that the smoke failed on every L3 case, and it proved nothing about the plumbing there.
 
 ## Palace and lessons arms: one run or two
 
 The palace arm (this adapter) and the lessons arm (`dream-lessons`, which reuses these cases and baselines) **cannot share baseline cells under the current code. They need separate runs.**
 - `driver.score` scores the cells of one run folder against one adapter's control, baselines and subject. The memory-palace adapter has no lessons arm, and the dream-lessons adapter has no palace arm, so no single run holds both subjects.
 - Each adapter keeps its own state folder, ledger, version pin and freeze file. `score` refuses a run recorded under another freeze commit than the adapter's own, so lessons cannot score against the palace run's cells.
-- The dream-lessons adapter is pilot-only: `run` refuses every split but dev for it. Its plan also sets a different session cap ($0.50 plus $0.25, against $1 plus $0.50).
+- The dream-lessons adapter is pilot-only: `run` refuses every split but dev for it, except the scored `test-L3` for the two declared runs.
 
-Sharing would need new code: either one run with both subject arms, or scoring one adapter's subject against the other's cells. The two runs use the same cases and the same generated values, so sharing is sound in principle, and it would save the baselines' cost once. That saving is in the table below.
+Sharing would need new code: either one run with both subject arms, or scoring one adapter's subject against the other's cells. The manager decided on 2026-12-24 to run them separately; the baselines' cost is paid twice, which the projection below includes.
 
 ## Cost projection
 
-Per workload, as measured: on Haiku, none $0.006, notes $0.007, automem $0.012; on Opus, none $0.12, notes $0.18, automem $0.25. The subject arms have not run, so their costs are projected. **The palace at 1.5 times automem** (Haiku $0.018, Opus $0.375): stage 1 shows it making two memory calls per recall against one, plus a `status` call per session, and its prompt carries the skill's text. On Haiku, automem's 23 calls per workload already cost about 1.5 times notes' 13. **The lessons arm at 1.8 times automem** (Haiku $0.022, Opus $0.45): five sessions plus four dream sessions per workload. Both are assumptions, not measurements.
+Per workload, as measured: on Haiku with the final keys, none $0.0066, notes $0.0082, automem $0.0123; on Opus (the 12-case production check), none $0.116, notes $0.182, automem $0.25. The subject arms have not run, so their costs are assumptions: **the palace at 1.5 times automem** (Haiku $0.01845, Opus $0.375), because stage 1 shows it making two memory calls per recall against one, plus a `status` call per session, and its prompt carries the skill's text; **the lessons arm at 1.8 times automem** (Haiku $0.02214, Opus $0.45): five sessions plus four dream sessions per workload.
 
-| Run | Palace run | Lessons run, separate | Lessons, if it could share |
+| Run | Workloads and arms | Palace run | Lessons run |
 |---|---|---|---|
-| Suite 1, Haiku, 160 workloads (130 clusters) | $6.9 | $7.5 | $3.5 |
-| Suite 1, Haiku, 168 workloads (136 clusters, the pool's most) | $7.2 | $7.8 | $3.6 |
-| Suite 1, Haiku, 656 workloads (500 clusters, the +0.10 size) | $28.2 | $30.6 | $14.2 |
-| Production, Opus, 101 workloads, no control (METHOD) | $81.3 | $88.9 | $45.5 |
-| Production, Opus, 101 workloads, with no memory (`bench.py score` needs it) | $93.4 | $101.0 | $45.5 |
+| Suite 1, Haiku | 160, none, notes, automem and the subject | $7.29 | $7.88 |
+| Production, Opus | 101, notes, automem and the subject (no memory omitted) | $81.51 | $89.08 |
+| **Both runs** | | **$88.80** | **$96.96** |
+| **Budget, at 1.5 times** | | **$133.19** | **$145.44** |
 
-At 160 workloads with the control in the production run, both subjects in separate runs cost about $209, or $313 with the plan's safety factor of 1.5. The palace alone costs about $100, or $150 with the factor. Sharing would save about $4 on Haiku and about $55 on Opus. The freeze adds the author pass for the test rows (about $2.5 to $3) and the key review of the test split (about $1.1 to $1.4). All of this is outside the $20 calibration budget and needs its own approval.
+Both subjects, four runs: about $185.76 projected and $278.63 as budgeted. Keeping the no-memory arm in the production run would add $11.72 to either run and push the palace past its budget, so the production run omits it. Sessions: suite 1 is 3,200 sessions for the palace and 3,840 for the lessons arm with its dream sessions; production is 1,515 and 1,919. At the baselines' measured pace on Haiku (about a minute per workload, two workloads at once), suite 1 should take about an hour and a half; production on Opus is slower, probably two to three hours. Both are estimates. The freeze also paid for the author pass of the test rows and the key reviews, which the ledger does not hold.
 
 ## Spend
 
-The calibration ledger totals **$9.457**, against the $20 cap. That excludes the $0.657 spent before the plan. Preparation spend (the blind author and reviews) is not in this ledger and was not recorded, so the cap of $20 cannot be confirmed in full. That, and the departure from the reserve rule, are carried to issue 600.
+The ledger of the first state folder totals **$9.457**. The runs of all state folders cost $21.13 before the final-key baselines (the figure of [the reruns](#reruns-after-the-floor-check-2026-12-24)), and the final-key baselines cost $1.97 more, so **$23.10** in all against the first cap of $20. The owner opened the benchmark budget on 2026-12-23, so the cap no longer binds. The totals exclude the $0.657 spent before the plan. Preparation spend (the blind author and the key reviews) is not in any ledger and was not recorded, so the cost of the freeze itself cannot be confirmed in full. That, and the departure from the reserve rule, are carried to issue 600.
 
 | Part | Spend |
 |---|---|
@@ -184,6 +216,7 @@ The calibration ledger totals **$9.457**, against the $20 cap. That excludes the
 | h3 L2 (notes and automem, none) | $0.589 |
 | h3 L3 (notes and automem, none) | $0.629 |
 | h4 L3 (notes and automem) | $0.591 |
+| L3 baselines on the final keys (notes and automem on 60, none on 10; reruns of 2 invalid cells included) | $1.97 |
 
 The full calibration record, with the sizing specs and outputs, is `calibration-record.json` in the state folder.
 
@@ -304,6 +337,8 @@ Per-workload costs were small on Haiku (about $0.008 for notes against the plan'
 - The floor check on four L3 items, listed above, is still open.
 
 ## Reruns after the floor check (2026-12-24)
+
+*Superseded for L3 by the final-key baselines above (notes 11 of 60 and automem 23 of 60). The 28 of 60 for automem below ran on wording that the final key fixes changed. The Sonnet rows and the L2 row stay as measured.*
 
 Baseline arms only, dev and reserve splits only, at this branch's wording (the font and cache TTL families fixed). Claude Code 2.1.357 for the Haiku runs and Sonnet L2; it updated itself to 2.1.358 during Sonnet L2, which halted that run as designed, and the later runs used a new state folder pinned to 2.1.358. Runs under the two pins are not pooled.
 

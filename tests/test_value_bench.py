@@ -535,6 +535,11 @@ class ConfigListing(unittest.TestCase):
         os.chmod(self.config / ".credentials.json", 0)
         self.assertEqual(self.problems(), [])
 
+    def test_a_session_writing_the_rm_guard_folder_passes(self):
+        (self.config / "rm-guard" / "6e9e7394").mkdir(parents=True)
+        (self.config / "rm-guard" / "6e9e7394" / "rm").write_text("guard")
+        self.assertEqual(self.problems(), [])
+
     def test_other_writes_and_sandbox_paths_fail(self):
         (self.config / "settings.json").write_text('{"x": 1}')
         self.assertTrue(self.problems())

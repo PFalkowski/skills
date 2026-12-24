@@ -25,9 +25,9 @@ The skill folder is pinned to the git tree named in [plan.json](plan.json); `che
 
 ## Pilot only
 
-The adapter sets `PILOT_ONLY`. `bench.py run` refuses every split but `dev` for it, before it reads the token, except the scored split `test-L3` (`--split test --level L3`) for the two runs the plan declares: there the adapter runs like the palace's, its workloads in parallel and scored, with its dream sessions between workload sessions and counted in its cost. A dev run is descriptive: `run.json` carries `"descriptive": true` and `score` prints counts, with no verdict, no interval and no claim. The plan's budget is $25: a session cap of $0.50 plus $0.25 headroom is a $0.75 hold, one workload of four arms (5 sessions each, the lessons arm with 4 dream sessions more) reserves 24 holds, about $18, and one workload runs at a time.
+The adapter sets `PILOT_ONLY`. `bench.py run` refuses every split but `dev` for it, before it reads the token, except the scored split `test-L3` (`--split test --level L3`) for the two runs the plan declares: there the adapter runs like the palace's, its workloads in parallel and scored, with its dream sessions between workload sessions and counted in its cost. A dev run is descriptive: `run.json` carries `"descriptive": true` and `score` prints counts, with no verdict, no interval and no claim. The plan's budget is $145.44, 1.5 times the projected cost of the two declared scored runs. The pilot's holds: a session cap of $0.50 plus $0.25 headroom is a $0.75 hold, one workload of four arms (5 sessions each, the lessons arm with 4 dream sessions more) reserves 24 holds, about $18, and one workload runs at a time.
 
-The scored run, the sizing and the wording of the dream's skill text wait for the pilot's counts and the owner.
+The scored runs of this adapter are declared, sized and frozen with the palace's ([Scored runs](#scored-runs)); the wording of the dream's skill text is not changed by them.
 
 ## Stage 1 measurements
 
@@ -55,6 +55,26 @@ python3 benchmarks/value-bench/bench.py verify-jail --token-file <token file>
 python3 benchmarks/value-bench/bench.py run --adapter dream-lessons --run-id lessons-pilot --split dev --arms none,notes,automem,lessons --token-file <token file>
 python3 benchmarks/value-bench/bench.py score --adapter dream-lessons --run-id lessons-pilot
 ```
+
+## Scored runs
+
+Frozen on 2026-12-24 with the palace experiment, on the same sealed L3 split `test-L3`, the same two declared runs and the same case lists (`plan.json`, `stage2.runs[model].cases`, identical to the palace's). The lessons arm is the subject, against the same baselines, and its run is separate from the palace's, because a run holds one subject. No scored session has run. The declarations, the size (160 workloads, 130 clusters, +0.20 over each baseline at alpha/2) and the reasons are in [the palace's README](../memory-palace/README.md#scored-runs-declared-sized-and-frozen) and [CALIBRATION.md](../memory-palace/CALIBRATION.md).
+
+- **Dream sessions** run between the workload sessions as designed, and their cost, time and tool calls count in the arm. A lessons workload is 5 sessions and 4 dream sessions.
+- **Suite 1** (Haiku): none, notes, automem, lessons; 8 workers hold at most $7.20 in flight. **Production** (Opus): notes, automem, lessons; 6 workers hold at most $15.20 in flight, under the declared $16. Projected cost: $7.88 and $89.08, budget $145.44 (1.5 times).
+- **Templates**: `bench.py templates --adapter dream-lessons --state <state>` seeds the notes, automem and lessons stores at four scales in about a second. The notes and automem stores are the palace experiment's.
+
+```sh
+export VB_CLAUDE=<private copy of claude>
+python3 benchmarks/value-bench/bench.py templates --adapter dream-lessons --state <state>
+python3 benchmarks/value-bench/bench.py verify-jail --token-file <token file>
+python3 benchmarks/value-bench/bench.py run --adapter dream-lessons --state <state> --run-id lessons-suite1 --split test --level L3 --model claude-haiku-5-5 --workers 8 --canary <canary file> --token-file <token file>
+python3 benchmarks/value-bench/bench.py run --adapter dream-lessons --state <state> --run-id lessons-production --split test --level L3 --model claude-opus-5-5 --arms notes,automem,lessons --workers 6 --canary <canary file> --token-file <token file>
+python3 benchmarks/value-bench/bench.py score --adapter dream-lessons --state <state> --run-id lessons-suite1
+python3 benchmarks/value-bench/bench.py score --adapter dream-lessons --state <state> --run-id lessons-production
+```
+
+The canary file and the token file are as for the palace. `run` refuses `test-L3` without `--canary`.
 
 ## Not measured
 

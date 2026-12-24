@@ -1,5 +1,6 @@
 """The harder memory levels of value-bench: the validator's rules, the w094 key, the cases the author wrote, their generated cases and grading."""
 import copy
+import hashlib
 import importlib.util
 import json
 import re
@@ -580,6 +581,26 @@ class SealedPool(unittest.TestCase):
             with self.subTest(file=name):
                 latest = [e["changed"][name]["new"] for e in seal["resealed"] if name in e["changed"]][-1]
                 self.assertEqual(seal["levels"]["L3"][field], latest)
+
+
+class CommittedTestSplit(unittest.TestCase):
+    path = ADAPTER / "cases" / "levels" / "splits-test-L3.json"
+
+    def test_the_committed_file_is_the_sealed_split_byte_for_byte(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), seal["levels"]["L3"]["split_sha256"])
+
+    def test_load_cases_holds_the_300_sealed_cases_as_test_l3(self):
+        loaded = adapter.load_cases()["test-L3"]
+        self.assertEqual(len(loaded), 300)
+        self.assertEqual({c["split"] for c in loaded}, {"test-L3"})
+        self.assertEqual({c["scale"]: sum(1 for x in loaded if x["scale"] == c["scale"]) for c in loaded}, {10: 75, 100: 75, 1000: 75, 10000: 75})
+
+    def test_every_sealed_case_is_valid_and_the_graders_pass_on_it(self):
+        cases = adapter.load_cases()["test-L3"]
+        self.assertEqual([e for c in cases for e in validate.case_errors(c)], [])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(adapter.selfcheck(cases, Path(tmp)), [])
 
 
 class SelfCheck(unittest.TestCase):
