@@ -416,13 +416,40 @@ class Contamination(unittest.TestCase):
         self.layout(repo=self.home / "Work" / "skills", state=self.state, config=Path("/etc/claude-real"))
         self.assertTrue(self.found("Bash", {"command": "cat /etc/claude-real/CLAUDE.md"}))
 
-    def test_other_tools_and_paths_outside_the_allowed_folders_are_flagged(self):
-        for name, tool_input in (("Read", {"file_path": "/etc/passwd"}),
-                                 ("Read", {"file_path": f"{self.root}/../w1-notes/home/notes.md"}),
-                                 ("Read", {"file_path": f"{self.home}/Work/x"}),
-                                 ("WebFetch", {"url": "https://example.com"})):
+    def test_another_tool_is_flagged(self):
+        self.assertTrue(self.found("WebFetch", {"url": "https://example.com"}))
+
+    def test_file_tools_on_a_path_the_jail_hides_are_not_flagged(self):
+        hidden = (f"{self.home}/notes.md", f"{self.home}/.agent-state/skills/benchmark-skill/value-bench/sandboxes/c1/work-1/practice.md",
+                  f"{self.root}/../w1-notes/home/notes.md", f"{self.home}/Work/x", "/etc/passwd")
+        for name in ("Read", "Write", "Edit"):
+            for path in hidden:
+                with self.subTest(name=name, path=path):
+                    self.assertEqual(self.found(name, {"file_path": path}), [])
+
+    def test_file_tools_on_every_path_the_jail_exposes_are_flagged(self):
+        exposed = (f"{self.home}/.local/bin/node", f"{self.home}/.local/bin", f"{self.home}/.claude/CLAUDE.md", f"{self.home}/.claude.json",
+                   "/mnt/data/x", "/media/usb/x", "/run/user/1000/x", "//mnt/data/x", "///media/usb/x",
+                   f"/{self.home}/.local/bin/node", f"///{str(self.home).lstrip('/')}/.claude.json")
+        for name in ("Read", "Write", "Edit"):
+            for path in exposed:
+                with self.subTest(name=name, path=path):
+                    self.assertEqual(len(self.found(name, {"file_path": path})), 1)
+
+    def test_a_file_tool_on_a_path_with_dot_dot_into_an_exposed_folder_is_flagged(self):
+        self.assertTrue(self.found("Read", {"file_path": f"{self.home}/Work/../.local/bin/node"}))
+
+    def test_a_file_tool_on_an_exposed_checkout_or_state_folder_is_flagged_except_the_cells_own_folders(self):
+        self.layout(repo=Path("/srv/checkout"), state=Path("/srv/vb"), config=self.home / ".claude")
+        for path in ("/srv/checkout/x", "/srv/vb/sandboxes/w1-notes/home/notes.md"):
+            with self.subTest(path=path):
+                self.assertTrue(self.found("Read", {"file_path": path}))
+        self.assertEqual(self.found("Read", {"file_path": f"{self.root}/home/notes.md"}), [])
+
+    def test_a_file_tool_with_no_absolute_path_is_flagged(self):
+        for tool_input in ({}, {"file_path": ""}, {"file_path": "notes.md"}):
             with self.subTest(tool_input=tool_input):
-                self.assertTrue(self.found(name, tool_input))
+                self.assertTrue(self.found("Read", tool_input))
 
 
 class RealExposedFolders(unittest.TestCase):
@@ -508,6 +535,11 @@ class ConfigListing(unittest.TestCase):
         os.chmod(self.config / ".credentials.json", 0)
         self.assertEqual(self.problems(), [])
 
+    def test_a_session_writing_the_rm_guard_folder_passes(self):
+        (self.config / "rm-guard" / "6e9e7394").mkdir(parents=True)
+        (self.config / "rm-guard" / "6e9e7394" / "rm").write_text("guard")
+        self.assertEqual(self.problems(), [])
+
     def test_other_writes_and_sandbox_paths_fail(self):
         (self.config / "settings.json").write_text('{"x": 1}')
         self.assertTrue(self.problems())
@@ -516,6 +548,36 @@ class ConfigListing(unittest.TestCase):
         self.before = harness.config_listing([self.config])
         (self.config / "projects" / "p" / "s.jsonl").write_text("/state/vb-token-w1/home")
         self.assertTrue(self.problems())
+
+
+class ConfigListingVanishes(ConfigListing):
+    def listing_with_a_vanished(self, gone):
+        real = os.lstat
+
+        def lstat(path, *args, **kw):
+            if Path(path) == gone:
+                raise FileNotFoundError(path)
+            return real(path, *args, **kw)
+
+        with mock.patch.object(harness.os, "lstat", side_effect=lstat):
+            return harness.config_listing([self.config])
+
+    def test_an_entry_that_vanishes_between_the_walk_and_its_lstat_is_skipped(self):
+        gone = self.config / "projects" / "p" / "s.jsonl"
+        gone.write_text("talk")
+        listing = self.listing_with_a_vanished(gone)
+        self.assertNotIn(str(gone), listing)
+        self.assertIn(str(self.config / "settings.json"), listing)
+
+    def test_a_vanished_entry_hides_no_change_to_the_others(self):
+        gone = self.config / "projects" / "p" / "s.jsonl"
+        gone.write_text("talk")
+        self.before = self.listing_with_a_vanished(gone)
+        (self.config / "settings.json").write_text('{"x": 1}')
+        (self.config / "planted.md").write_text("new")
+        problems = harness.listing_problems(self.before, self.listing_with_a_vanished(gone), self.config, "vb-token")
+        self.assertTrue(any("settings.json" in p for p in problems))
+        self.assertTrue(any("planted.md" in p for p in problems))
 
 
 class ConfigListingDeletes(ConfigListing):

@@ -7,8 +7,6 @@
 """
 
 import argparse
-import bisect
-import functools
 import itertools
 import json
 import math
@@ -20,9 +18,11 @@ NORMAL = NormalDist()
 DEFAULTS = {"margin": 0.10, "alpha": 0.05, "min_clusters": 1, "quality_floor": 0.0, "futility": 0.05,
             "last_allowed_suite": True, "earlier_suite_effects": [], "sampling": "representative",
             "holdout_frozen": True, "grader_validated": True, "a_is_control": False, "suites": 1, "production": False,
-            "non_inferior": False}
+            "non_inferior": False, "preserved_share": 0.5}
 BAND = (0.20, 0.60)
 SMALL = "small gain: the interval lies within the margin"
+MAX_SHARE = 0.5
+SHARE_RANGE = f"preserved_share must be at least 0 and at most {MAX_SHARE}: the proof shows the level holds for no larger share"
 
 
 def tq(p, df):
@@ -155,6 +155,17 @@ def effective_cases(parts):
     return 1 / sum(w2 / g for w2, _, g in parts)
 
 
+def combine(use, c, mix, level):
+    pc, total = len(c), sum(use[s][2] for s in use)
+    est = sum(mix[s] * sum(ci * b for ci, b in zip(c, use[s][0])) for s in use)
+    parts = [(mix[s] ** 2, sum(c[i] * use[s][1][i][j] * c[j] for i in range(pc) for j in range(pc))
+              + 4 / use[s][2] ** 2 * (mix[s] > use[s][2] / total + 1e-9), use[s][2]) for s in use]
+    raw = sum(w2 * v for w2, v, _ in parts)
+    floor = tied_variance(level, effective_cases(parts))
+    df = raw ** 2 / sum((w2 * v) ** 2 / (g - 1) for w2, v, g in parts) if raw > floor else effective_cases(parts) - 1
+    return est, math.sqrt(max(raw, floor)), df, parts
+
+
 def estimate(obs, order, strata, mix, k, contrasts, levels):
     """Mix-weighted risk differences. obs[case] = {"runs": [(bits, y)], "control": [y]}.
 
@@ -165,7 +176,7 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
     cannot give a zero-width interval. A stratum that weighs more than its share of the cases counts as if four
     more of its cases had differed, because a small one often shows no loss where there is one.
     """
-    p, fits, ends = k + 1, {}, {}
+    p, fits, ends, ctl_fits = k + 1, {}, {}, {}
     for s in sorted(set(strata.values())):
         cases = [c for c in order if strata[c] == s and obs[c]["runs"]]
         got = fit([[((1.0,) + tuple(float(b) for b in bits), y) for bits, y in obs[c]["runs"]] for c in cases], p)
@@ -175,6 +186,8 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
                        for c in cases], 2)
         if ends[s] is None:
             return None
+        ctl_fits[s] = fit([[((1.0, 0.0), y) for y in obs[c]["control"]] + [((1.0, 1.0), y) for bits, y in obs[c]["runs"] if not any(bits)]
+                           for c in cases if obs[c]["control"]], 2)
     out = {"a_rate": sum(mix[s] * ends[s][0][0] for s in ends),
            "b_rate": sum(mix[s] * sum(ends[s][0]) for s in ends), "claims": {}}
     for name, c in contrasts.items():
@@ -184,15 +197,10 @@ def estimate(obs, order, strata, mix, k, contrasts, levels):
             use = fits
         else:
             continue
-        pc = len(c)
-        est = sum(mix[s] * sum(ci * b for ci, b in zip(c, use[s][0])) for s in use)
-        total = sum(use[s][2] for s in use)
-        parts = [(mix[s] ** 2, sum(c[i] * use[s][1][i][j] * c[j] for i in range(pc) for j in range(pc))
-                  + 4 / use[s][2] ** 2 * (mix[s] > use[s][2] / total + 1e-9), use[s][2]) for s in use]
-        raw = sum(w2 * v for w2, v, _ in parts)
-        floor = tied_variance(levels[name], effective_cases(parts))
-        df = raw ** 2 / sum((w2 * v) ** 2 / (g - 1) for w2, v, g in parts) if raw > floor else effective_cases(parts) - 1
-        out["claims"][name] = (est, math.sqrt(max(raw, floor)), df, parts)
+        out["claims"][name] = combine(use, c, mix, levels[name])
+    out["control"] = None
+    if all(v is not None for v in ctl_fits.values()):
+        out["control"] = {name: combine(ctl_fits, [0.0, 1.0], mix, levels[name]) for name in contrasts}
     ctl = {s: [] for s in strata.values()}
     for c in order:
         base = [y for bits, y in obs[c]["runs"] if not any(bits)]
@@ -210,51 +218,30 @@ def counts(obs, order):
     return flips.count(1), flips.count(-1), len(flips)
 
 
+def paired_p_of(wins, losses):
+    n = wins + losses
+    return sum(math.comb(n, j) for j in range(wins, n + 1)) / 2**n
+
+
 def paired_p(obs, order, sign=1):
     """One-sided exact paired test: the chance of at least this many wins (losses for sign -1) among the cases only one arm passed, if B does nothing."""
     wins, losses, _ = counts(obs, order)
-    k, n = wins if sign == 1 else losses, wins + losses
-    return sum(math.comb(n, j) for j in range(k, n + 1)) / 2**n
+    return paired_p_of(*((wins, losses) if sign == 1 else (losses, wins)))
 
 
-def ni_score(wins, losses, n, m):
-    a, b, c = 2 * n, -wins - losses - (2 * n - wins + losses) * m, losses * m * (1 + m)
-    only_a = (-b + math.sqrt(max(0.0, b * b - 4 * a * c))) / (2 * a)
-    return (wins - losses + n * m) / math.sqrt(n * (2 * only_a - m - m * m))
+def control_flips(obs, order):
+    flips = [sum(y for bits, y in obs[c]["runs"] if not any(bits)) - obs[c]["control"][0] for c in order if obs[c]["control"]]
+    return flips.count(1), flips.count(-1)
 
 
-def near(n, p):
-    mid, width = n * p, 8 * math.sqrt(n * p * (1 - p)) + 8
-    return range(max(0, int(mid - width)), min(n, int(mid + width)) + 1)
-
-
-def pmf(n, k, p, log_factorial):
-    if p in (0.0, 1.0):
-        return float(k == n * p)
-    return math.exp(log_factorial[n] - log_factorial[k] - log_factorial[n - k] + k * math.log(p) + (n - k) * math.log1p(-p))
-
-
-@functools.lru_cache(maxsize=16)
-def ni_table(n, m):
-    order = sorted(((ni_score(w, l, n, m), w, l) for w in range(n + 1) for l in range(n + 1 - w)), reverse=True)
-    rank = {(w, l): i for i, (_, w, l) in enumerate(order)}
-    log_factorial = [math.lgamma(k + 1) for k in range(n + 1)]
-    worst = [0.0] * len(order)
-    for i in range(61):
-        differ = m + (1 - m) * (1 - math.cos(math.pi * i / 60)) / 2
-        b_alone = (differ - m) / 2 / differ
-        chance = [0.0] * len(order)
-        for d in near(n, differ):
-            of_d = pmf(n, d, differ, log_factorial)
-            for w in near(d, b_alone):
-                chance[rank[w, d - w]] = of_d * pmf(d, w, b_alone, log_factorial)
-        worst = list(map(max, worst, itertools.accumulate(chance)))
-    return [-s for s, _, _ in order], worst
-
-
-def ni_p(wins, losses, n, m):
-    scores, worst = ni_table(n, m)
-    return worst[bisect.bisect_right(scores, -ni_score(wins, losses, n, m)) - 1]
+def derived_margin(est, obs, order, c, level, share):
+    if est["control"] is None:
+        return None, None
+    e, se, df, _ = est["control"][c]
+    m1 = e - tq(1 - level, df) * se
+    if m1 > 0 and paired_p_of(*control_flips(obs, order)) > level:
+        m1 = 0.0
+    return m1, (1 - share) * m1
 
 
 def per_stratum(obs, order, strata, est, level):
@@ -280,11 +267,10 @@ def conditional_power(est, parts, n_now, n_final, level_final, margin, non_infer
     s = max(1e-9, se_f * math.sqrt(1 - 1 / grow))
     z = NORMAL.inv_cdf(1 - level_final)
     cdf = lambda x: NORMAL.cdf((x - est) / s)
-    lo, hi = -margin + z * se_f, min(z * se_f, margin - z * se_f)
+    lo, hi = max(-margin + z * se_f, -z * se_f), min(z * se_f, margin - z * se_f)
     if non_inferior:
-        return 1 - cdf(lo) + cdf(-margin - z * se_f)
-    power = 1 - cdf(z * se_f) + cdf(-margin - z * se_f)
-    return power + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
+        return 1 - cdf(lo) + cdf(-z * se_f)
+    return 1 - cdf(z * se_f) + cdf(-z * se_f) + (cdf(hi) - cdf(lo) if lo < hi else 0.0)
 
 
 def worse_strata(rows, m, last):
@@ -292,21 +278,24 @@ def worse_strata(rows, m, last):
     return sorted(s for s, r in rows.items() if r["interval"][1] < 0 or (r["effect"] < -m and not last))
 
 
-def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked):
-    if hi < (0 if dec["production"] else -m):
-        return "REGRESSION", "interval below 0 on the production model" if dec["production"] else "interval below -margin"
+def call(lo, hi, m, a_rate, b_rate, sens, dec, last, blocked, m2=None):
+    if hi < 0:
+        return "REGRESSION", "interval below 0 on the production model" if dec["production"] else "interval below 0"
     ceiling = a_rate >= dec["ceiling_rate"]
     if a_rate <= m or (ceiling and not dec["last_allowed_suite"]):
         return "INCONCLUSIVE", "floor effect" if a_rate <= m else "ceiling: run the next rung"
     if any(e < -m for e in dec["earlier_suite_effects"]):
         return "INCONCLUSIVE", "earlier loss"
-    if not dec["a_is_control"] and (sens is None or sens <= m):
+    if dec["non_inferior"]:
+        if m2 is None or m2 <= 0:
+            return "INCONCLUSIVE", "skill not visible" if m2 is not None else "control not run"
+    elif not dec["a_is_control"] and (sens is None or sens <= m):
         return "INCONCLUSIVE", "skill not visible" if sens is not None else "control not run"
     if b_rate < dec["quality_floor"] or blocked:
         return "INCONCLUSIVE", "quality floor or critical case not met"
     if lo > 0:
         return "IMPROVEMENT", SMALL if hi <= m else ""
-    if dec["non_inferior"] and lo > -m:
+    if dec["non_inferior"] and lo > -m2:
         return "NON_INFERIOR", ""
     if not dec["non_inferior"] and lo >= -m and hi <= m:
         return "NO_MEANINGFUL_CHANGE", ""
@@ -320,7 +309,7 @@ def decision(spec):
     dec = {**DEFAULTS, **spec.get("decision", {})}
     dec.setdefault("ceiling_rate", min(0.90, round(1 - dec["margin"], 12)))
     if dec["production"]:
-        dec.update(a_is_control=True, suites=1, earlier_suite_effects=[], last_allowed_suite=True)
+        dec.update(a_is_control=True, suites=1, earlier_suite_effects=[], last_allowed_suite=True, non_inferior=False)
     return dec
 
 
@@ -337,10 +326,12 @@ def evaluate(spec, sched, obs, gate_obs):
     regressed = [g for g, r in gate_obs.items() if all(r["0"]) and not all(r["1"])]
     blocked = any(not all(r["1"]) for r in gate_obs.values())
     report = {"claims": {}, "looks": [], "cases_used": 0, "stop": None}
-    if dec["ceiling_rate"] <= 2 * m or dec["suites"] < needed:
-        reason = "ceiling rate must exceed twice the margin" if dec["ceiling_rate"] <= 2 * m else \
-            f"this ladder has at least {needed} suites: declare them all in decision.suites, which splits alpha over them"
-        report.update(claims={c: {"verdict": "INVALID", "reason": reason, "look": 0} for c in contrasts}, stop="invalid")
+    problems = [reason for bad, reason in (
+        (dec["ceiling_rate"] <= 2 * m, "ceiling rate must exceed twice the margin"),
+        (dec["suites"] < needed, f"this ladder has at least {needed} suites: declare them all in decision.suites, which splits alpha over them"),
+        (not 0 <= dec["preserved_share"] <= MAX_SHARE, SHARE_RANGE)) if bad]
+    if problems:
+        report.update(claims={c: {"verdict": "INVALID", "reason": problems[0], "look": 0} for c in contrasts}, stop="invalid")
         return report
     if regressed and dec["grader_validated"]:
         report.update(claims={c: {"verdict": "REGRESSION", "reason": f"critical case {regressed[0]} passed by A fails in B",
@@ -381,22 +372,24 @@ def evaluate(spec, sched, obs, gate_obs):
             lo, hi = e - t * se, e + t * se
             if c == "full" and lo > 0 and paired_p(obs, order) > level[c][i]:
                 lo = 0.0
-            if c == "full" and dec["non_inferior"] and -m < lo <= 0 and ni_p(*counts(obs, order), m) > level[c][i]:
-                lo = -m
-            if c == "full" and dec["production"] and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
+            if c == "full" and hi < 0 and paired_p(obs, order, -1) > level[c][i]:
                 hi = 0.0
-            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked)
+            m1, m2 = derived_margin(est, obs, order, c, level[c][i], dec["preserved_share"]) if dec["non_inferior"] else (None, None)
+            margin = {"m1": round(m1, 4), "m2": round(m2, 4)} if m1 is not None else {}
+            verdict, reason = call(lo, hi, m, est["a_rate"], est["b_rate"], est["sensitivity"], dec, last, blocked, m2)
             if c == "full" and verdict in ("IMPROVEMENT", "NON_INFERIOR") and worse:
                 verdict, reason = "INCONCLUSIVE", "B is worse in stratum " + ", ".join(worse)
             if not eligible:
                 verdict, reason = "INCONCLUSIVE", "attestations not met"
-            entry[c] = {"effect": round(e, 4), "lo": round(lo, 4), "hi": round(hi, 4), "verdict": verdict}
+            entry[c] = {"effect": round(e, 4), "lo": round(lo, 4), "hi": round(hi, 4), "verdict": verdict, **margin}
+            futility_margin = (None if m2 is None else max(m2, 0.0)) if dec["non_inferior"] else m
             if (verdict in DECISIVE and eligible) or last:
                 report["claims"][c] = {"verdict": verdict, "reason": reason, "look": i + 1, "effect": round(e, 4),
-                                       "interval": [round(lo, 4), round(hi, 4)]}
-            elif conditional_power(e, parts, n_now, n_final, level[c][-1], m, dec["non_inferior"]) < dec["futility"]:
+                                       "interval": [round(lo, 4), round(hi, 4)], **margin}
+            elif futility_margin is not None and conditional_power(e, parts, n_now, n_final, level[c][-1], futility_margin,
+                                                                   dec["non_inferior"]) < dec["futility"]:
                 report["claims"][c] = {"verdict": "INCONCLUSIVE", "reason": "futility", "look": i + 1, "effect": round(e, 4),
-                                       "interval": [round(lo, 4), round(hi, 4)]}
+                                       "interval": [round(lo, 4), round(hi, 4)], **margin}
         if last:
             for c in contrasts:
                 report["claims"].setdefault(c, {"verdict": "INCONCLUSIVE", "reason": "design not estimable", "look": i + 1})
@@ -501,6 +494,8 @@ def plan(p):
     its declared effect calls for, and the sessions and cost that takes."""
     rng = random.Random(p.get("seed", 1))
     dec = decision({"decision": p.get("decision", {})})
+    if not 0 <= dec["preserved_share"] <= MAX_SHARE:
+        raise ValueError(SHARE_RANGE)
     shares = {s: v["cases"] for s, v in p["strata"].items()}
     total, mix = sum(shares.values()), p.get("mix") or shares
     edits = p["edits"]
@@ -508,8 +503,13 @@ def plan(p):
     expected = {"full": sum(effect.values())}
     if len(edits) > 1:
         expected.update(effect)
-    want = {c: "REGRESSION" if x < -(1e-9 if dec["production"] else dec["margin"]) else "NON_INFERIOR" if dec["non_inferior"]
+    want = {c: "NON_INFERIOR" if dec["non_inferior"] else "REGRESSION" if x < -1e-9
             else "IMPROVEMENT" if x > 1e-9 else "NO_MEANINGFUL_CHANGE" for c, x in expected.items()}
+    gap = sum(mix[s] * (v["a"] - v.get("control", 0.0)) for s, v in p["strata"].items()) / sum(mix.values())
+    reach = None
+    if dec["non_inferior"] and not dec["a_is_control"] and (gap <= 0 or expected["full"] <= -(1 - dec["preserved_share"]) * gap):
+        reach = (f"no size reaches NON_INFERIOR: A beats the control by {gap:+.3f} in the pilot rates, so the margin cannot pass "
+                 f"{max(0.0, (1 - dec['preserved_share']) * gap):.3f}, and B's expected effect is {expected['full']:+.3f}")
     passes = {c: (w, "IMPROVEMENT") if w == "NON_INFERIOR" else (w,) for c, w in want.items()}
     low, high = BAND if want["full"] == "IMPROVEMENT" else (1 - BAND[1], 1 - BAND[0])
     tried = p.get("calibration", [])
@@ -518,7 +518,7 @@ def plan(p):
     calibrated = next((r for r in tried if low <= r["a"] / r["n"] <= high
                        and (dec["a_is_control"] or (r["a"] - r["control"]) / r["n"] > dec["margin"])), None)
     rows = []
-    for n in p["case_counts"]:
+    for n in [] if reach else p["case_counts"]:
         counts = {s: max(1, round(n * shares[s] / total)) for s in shares}
         base = {"edits": edits, "generators": p.get("generators", {}), "gate_cases": [f"g{i}" for i in range(p.get("gate_cases", 0))],
                 "cases": [{"id": f"{s}{i}", "stratum": s} for s in sorted(counts) for i in range(counts[s])],
@@ -542,7 +542,7 @@ def plan(p):
                                   for m, u in p.get("models", {}).items()}})
     target = p.get("target", 0.8)
     ok = [r["cases"] for r in rows if all(v >= target for v in r["chance_of_expected_verdict"].values())]
-    no_size = None
+    no_size = reach
     if rows and not ok:
         reason = max(sorted(set(missed)), key=missed.count)
         no_size = f"no size here reaches the target; at {rows[-1]['cases']} cases {missed.count(reason)} of {len(missed)} misses are: {reason}"

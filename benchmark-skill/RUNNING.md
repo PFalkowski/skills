@@ -45,11 +45,11 @@ it before the run for the frozen values, and add the control's cases afterwards.
 | `min_clusters` | The fewest planned cases a verdict may rest on; fewer is INCONCLUSIVE (step 3). Default 1. |
 | `last_allowed_suite` | `true` when the rung cap is reached or no remaining declared rung meets its calibration target; `false` when the ladder goes on. Absent counts as `true`, and the report lists "ladder position" as unchecked. |
 | `earlier_suite_effects` | The observed paired effect (B's rate minus A's) of each earlier suite, as numbers. Use `[]` for the first suite. |
-| `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none, and leave the field out for a new skill, whose arm `a` is no skill. |
+| `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none, and leave the field out for a new skill, whose arm `a` is no skill. A `non_inferior` claim needs it: its margin comes from it, and without it the verdict is INCONCLUSIVE, `control not run`. |
 
 The report adds `reason` (`ceiling`, `floor effect`, `earlier loss`, `skill not
-visible` or `small gain`), `next_step` ("run the next rung" before the last allowed suite), `gates`
-and `case_lists`: the test cases every arm passed, every arm failed, and only one
+visible`, `control not run` or `small gain`), `next_step` ("run the next rung" before the last allowed suite), `gates`
+(with `m1` and `m2`, the derived margin of a `non_inferior` claim) and `case_lists`: the test cases every arm passed, every arm failed, and only one
 arm passed, the control included.
 
 `<state>` is `~/.agent-state/<repo-slug>/benchmark-skill/` or another explicit directory
@@ -88,7 +88,10 @@ Decision fields: `margin` (strictly positive practical difference), `alpha` (bet
 auditable design attestations, not automatic facts established by setting a flag.
 Read [METHOD.md](METHOD.md) before choosing them. The optional boolean `non_inferior`
 declares a claim of the same behaviour at lower cost: it then passes as NON_INFERIOR and
-never gets NO_MEANINGFUL_CHANGE.
+never gets NO_MEANINGFUL_CHANGE. Its margin is `(1 - preserved_share)` times the lower end of
+A's effect over the control; the optional `preserved_share` is the share of that effect B must
+keep, from 0 to 0.5, default 0.5, and is frozen with the rest. A larger share is INVALID: the proof
+shows the level only up to 0.5 ([METHOD.md](METHOD.md) § Same behaviour at lower cost).
 
 ## Graders
 
@@ -160,8 +163,10 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 `gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
 `alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
 `sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill, `suites`: how many suites the
-ladder declares, default 1, which splits `alpha`, and `production`: true for the run on the production model, where
-an interval below 0 is a REGRESSION, and `non_inferior`: true for a claim of the same behaviour at lower cost).
+ladder declares, default 1, which splits `alpha`, and `production`: true for the run on the production model, with
+one look and no control, `non_inferior`: true for a claim of the same behaviour at lower cost, and
+`preserved_share`, from 0 to 0.5, default 0.5). Each claim of a `non_inferior` experiment reports `m1` and `m2`.
+For every claim an interval below 0 is a REGRESSION.
 `rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look

@@ -66,9 +66,10 @@ precision calculation, not a general power analysis. Each cluster passed by only
 arm widens the interval, so more clusters may be needed.
 
 **The null hypothesis is that B does nothing.** A gain is shown when the interval of B minus A lies entirely
-above 0; for a new skill A is no skill. A loss and equivalence keep the margin, and so does a claim of the same
-behaviour at lower cost (§ Same behaviour at lower cost). The verdict says that B helps, not by how much, so
-always report the effect and its interval beside it.
+above 0, and a loss when it lies entirely below 0, for every claim; for a new skill A is no skill. Equivalence
+keeps the margin. A claim of the same behaviour at lower cost takes its margin from A's effect over the control
+(§ Same behaviour at lower cost). The verdict says
+that B helps, not by how much, so always report the effect and its interval beside it.
 
 ## Verdict precedence
 
@@ -88,8 +89,10 @@ but a normal stop, makes the run INVALID (step 1).
 3. Without validated graders, frozen holdout, representative independent sampling
    from the suite's declared population, or the predeclared minimum cluster count:
    **INCONCLUSIVE**. Still report observed improvements/losses on the suite.
-4. Interval entirely below `-m`: **REGRESSION**. In a run on the production model, below
-   0 is enough (§ Efficient design, Models).
+4. Interval entirely below 0: **REGRESSION**, for every claim, inside the margin or not. A
+   negative estimate whose interval reaches 0 does not block. In the efficient design the
+   full-B claim's upper end counts as below 0 only when the exact paired test agrees
+   (§ Efficient design, Analysis).
 5. A ceiling or floor effect (§ Ceiling and floor effects) on a suite that is not the
    last allowed suite: **INCONCLUSIVE** with `next_step` "run the next rung". The last
    allowed suite is the one run when the rung cap is reached, or when no remaining
@@ -100,12 +103,13 @@ but a normal stop, makes the run INVALID (step 1).
    **INCONCLUSIVE**, and the report states that loss.
 7. A does not beat the control by more than the margin (the sensitivity gate):
    **INCONCLUSIVE**, reason "skill not visible". A new skill skips this step: its A is
-   the control.
+   the control. For a claim declared `non_inferior` the gate is M1 above 0 instead, and
+   without the control the reason is "control not run".
 8. Interval entirely above 0: **IMPROVEMENT**, provided B meets the quality floor,
    passes every critical case and, in the efficient design, is worse in no stratum
    (§ Efficient design, Strata). This comes before step 9, so an interval above 0 and
    inside the margin is an IMPROVEMENT, with the reason "small gain".
-9. For a claim declared `non_inferior`: lower end above `-m`, **NON_INFERIOR**, with the
+9. For a claim declared `non_inferior`: lower end above `-M2`, **NON_INFERIOR**, with the
    provisos of step 8. For any other claim: interval entirely inside `[-m,+m]`,
    **NO_MEANINGFUL_CHANGE**, provided B meets the quality floor and passes every critical case.
 10. Otherwise: **INCONCLUSIVE**, with the reason "ceiling" when the suite is at one.
@@ -121,27 +125,50 @@ testing/multiplicity control was planned. Do not pool runs with different pins.
 
 ## Same behaviour at lower cost
 
-A shortening, a cheaper model or any change meant to keep behaviour and cost less claims that B is not worse
-than A by more than the margin. Before the run, set `non_inferior` to true in `decision` and declare the saving:
-what is measured (tokens, sessions, latency or money) and how large it must be. The claim passes as NON_INFERIOR
-when the lower end of the interval of B minus A lies above `-m`, a one-sided test at alpha/2, or as IMPROVEMENT;
-then the saving must be measured. A B worse by exactly the margin passes at most 2.5% of the time with one stratum; with several strata that rate is
-simulated, 2.42% at most against a declared 3%, and not an exact bound. What is given
-up: a B worse by less than the margin passes unless a stratum shows the loss, and so does a B that is better,
-which NO_MEANINGFUL_CHANGE failed when the upper end passed `+m`. NO_MEANINGFUL_CHANGE stays for other claims: it
-ends a run that shows B within the margin and passes none.
+A shortening, a cheaper model or any change meant to keep behaviour and cost less claims that B keeps most of
+A's effect. Before the run, set `non_inferior` to true in `decision` and declare the saving: what is measured
+(tokens, sessions, latency or money) and how large it must be. The margin is not declared. It comes from the
+strength of A's own effect, by the fixed-margin (95-95) method of clinical non-inferiority trials (FDA 2016,
+§ Source basis):
 
-In the efficient design the lower end counts as above `-m` only when an exact test agrees at the same level,
-because the t interval alone passes a B worse by the margin up to about 9% of the time when few cases differ. The
-test is the exact unconditional test for paired outcomes of Hsueh, Liu and Chen (2001), with Tango's (1998)
-score for a loss of exactly `m` as its statistic; its p-value is the largest tail chance over 61 shares of cases
-that only one arm passes. It counts all cases together, whatever the mix. A stratum whose interval lies wholly
-below 0 blocks NON_INFERIOR as it blocks IMPROVEMENT (§ Efficient design, Strata); with one stratum, a loss that
-the suite shows blocks. `score.py` has no strata, so no stratum rule, and its interval, built from exact
-binomial bounds, already holds the level. Calibrate to the band for a same-behaviour claim (§ Ceiling and floor
-effects) and size with `plan` given `non_inferior`, which counts NON_INFERIOR and IMPROVEMENT as the expected
-verdict. [proof/REPORT.md](proof/REPORT.md) § (f) has the error rates and the cases needed. The proof covers
-margin 0.10 only.
+- **M1** is the lower end of the interval of A minus the no-skill control, at the level of the interval of B
+  minus A: with one look and one suite, the lower end of a 95% interval. The control runs on the scored cases,
+  paired with A, so M1 comes from the same suite. In the efficient design M1 counts as above 0 only when the
+  exact sign test on the cases that only one of A and the control passed agrees.
+- **M2 = (1 − f) × M1** is the largest loss allowed. f, `preserved_share` in `decision`, is the share of A's
+  effect that B must keep: 0.5 unless another value from 0 to 0.5 is declared before the run. A share above 0.5,
+  or below 0, makes the run INVALID. Above 0.5, M2 leaves the interval of B minus A almost no room, so the rule
+  rests on that interval alone, which is a little too loose in small suites: in the review a B that kept exactly
+  a declared share of 0.9 or 0.95 passed about 4% of the time, against the 2.5% allowed. Up to 0.5 the proof
+  holds the level ([proof/REPORT.md](proof/REPORT.md) § (h)).
+- **NON_INFERIOR** when M1 is above 0 and the lower end of B minus A lies above `-M2`. IMPROVEMENT passes too.
+  Then the saving must be measured.
+- **REGRESSION** when the whole interval of B minus A lies below 0, inside M2 or not, as for every claim
+  (§ Verdict precedence, step 4).
+- **No claim** when M1 is at or below 0: A has shown no effect to keep, so the verdict is INCONCLUSIVE, "skill
+  not visible", or "control not run" when the control is missing.
+- The margin `m` (0.10 by default in the efficient design) is a different threshold and plays no part in this
+  claim's pass or block. It still sets the floor, ceiling and earlier-loss gates of every claim, and the
+  sensitivity gate and equivalence of the other claims.
+
+M1 and B minus A share A's runs, so they are correlated. The rule passes when `(B − A) + (1 − f)(A − control)`
+lies above the half-width of B minus A plus (1 − f) times the half-width of A minus the control. The standard
+error of that sum is never larger than the standard error of B minus A plus (1 − f) times that of A minus the
+control, whatever the correlation, so in large suites the rule holds its level. The synthesis method's single
+interval uses the smaller standard error, so the two-interval rule is the stricter of the two, as the FDA
+guidance says of independent estimates. The bound is a large-sample one: in a small suite with extreme rates the
+level can slip (in the review, 4.6% at 20 cases with A at 99.9% and B exactly opposed to the control, a suite no
+calibration would pick). In the proof a B that keeps exactly the declared share, from 0 to 0.5, passed at most
+0.65% of the time, and a B equal to A was blocked by an interval below 0 at most 2.5% of the time (4.4% with the
+stratum rule). Against the old fixed margin of 0.10 it needs about twice the cases when A beats the control by 20
+points, about as many at 30 and a third at 50; at 10 points neither rule reaches a pass within 800 cases.
+[proof/REPORT.md](proof/REPORT.md) § (g) has the cases needed and § (h) the shares and the block for every claim.
+
+`score.py` takes the control from `control_passed_case_ids` (RUNNING.md § Gate evidence) and builds M1 from the
+same union of exact binomial bounds as its interval of B minus A. In the efficient design, keep `control_fraction`
+at 1.0: a subsample gives a smaller M1. A stratum whose interval lies wholly below 0 also blocks NON_INFERIOR
+(§ Efficient design, Strata). Calibrate to the band for a same-behaviour claim (§ Ceiling and floor effects) and
+size with `plan` given `non_inferior` (§ Efficient design, Size it).
 
 ## Ceiling and floor effects
 
@@ -167,9 +194,10 @@ below one third.
   minus A's rate, and a gain that small takes many cases to show. A lower rate may be
   frozen; a higher one needs a stated reason.
 - Floor: A's rate at or below `m`, or every arm, the control included, failing every
-  `test` case. At or below `m`, REGRESSION by the interval cannot be reached: B can
-  lose only clusters A passed, so the loss cannot exceed A's rate. Since the ceiling
-  rate exceeds `2m`, a suite cannot be at both.
+  `test` case. At or below `m`, a loss larger than the margin cannot show: B can
+  lose only clusters A passed, so the loss cannot exceed A's rate. A smaller loss whose
+  interval lies below 0 is still a REGRESSION, at step 4, before this gate. Since the
+  ceiling rate exceeds `2m`, a suite cannot be at both.
 - An A between the two that fails the sensitivity gate is not a floor effect. The
   verdict is INCONCLUSIVE with the reason "skill not visible", and the suite is not
   made easier: stepping down until the skill shows would tune the suite until the
@@ -303,8 +331,8 @@ degrees of freedom. A stratum's variance is never below the exact all-tied bound
 cases bounds the chance of one by `1-level^(1/g)`), so a run of ties cannot give a zero-width interval. A
 design the cases cannot fit is not estimable, and no look decides on it. Alone, the t interval lies above 0 a
 little too often when B does nothing, so the full-B claim's lower end is reported as 0 unless the exact paired
-test (a sign test on the cases that only one of A and B passed) rejects at the same level; for a `non_inferior` claim
-its lower end counts as above `-m` only when the exact test of § Same behaviour at lower cost agrees. A stratum whose mix
+test (a sign test on the cases that only one of A and B passed) rejects at the same level, and its upper end
+likewise unless the test rejects in the other direction. A stratum whose mix
 weight exceeds its share of the cases counts as if four more of its cases had differed: a small one often shows
 no loss where there is one. Give a stratum cases in proportion to its weight and nothing is added.
 
@@ -324,11 +352,14 @@ aliases: interactions it cannot be told from. Per-edit effects are assumed to ad
 `arms_per_case` (default the number of edits plus one). The full-B claim, the one that decides merging, is
 the difference between those two arms alone, so no interaction can move it; a design without the all-on arm
 is refused. The per-edit claims come from one model over all runs. The full-B claim has level alpha; each
-edit's claim has alpha divided by the number of edits. With one edit this is A against B.
+edit's claim has alpha divided by the number of edits. With one edit this is A against B. Each edit's claim has
+no exact test. In the proof a harmless edit was a REGRESSION 1.2% of the time on average, against its level of
+1.25%, and at most 1.9% in one row; with two edits, one of the three claims blocked a harmless B at most 4.6% of
+the time, within the 5% of the three levels together ([proof/REPORT.md](proof/REPORT.md) § (h)).
 
 **Control.** The control runs on every case by default (`control_fraction`, default 1.0), next to arm A,
-which every case runs. It feeds step 7 only: the observed gap, A minus control averaged over the mix, must
-exceed the margin, as in the fixed design. A smaller `control_fraction` runs the control on a seeded
+which every case runs. It feeds step 7: the observed gap, A minus control averaged over the mix, must
+exceed the margin, as in the fixed design, and for a `non_inferior` claim it gives M1 instead. A smaller `control_fraction` runs the control on a seeded
 subsample of each stratum, so the gap is noisier and a subsample can open or close the gate by chance; a
 stratum with fewer than two control runs so far is INCONCLUSIVE at that look, reason "control not run".
 For a new skill set `a_is_control` in `decision`: A is no skill, no separate control runs and step 7 is
@@ -341,7 +372,7 @@ there. At each look the one-sided level per direction is the increment of the La
 of alpha/2 (alpha already divided by `suites`), so by the union bound each direction's false-verdict chance stays
 below alpha/2. Apply § Verdict precedence at that level. Stop only for a decisive verdict (REGRESSION, IMPROVEMENT,
 NON_INFERIOR, NO_MEANINGFUL_CHANGE) or futility: the chance of a decisive verdict at the last look, taking the current estimate
-as the truth, is below `futility` (default 0.05). A claim keeps the verdict of the look that decided it. Steps 5 to
+as the truth and, for a `non_inferior` claim, the current M2 as the margin, is below `futility` (default 0.05). A claim keeps the verdict of the look that decided it. Steps 5 to
 7 blocking at an early look do not stop the run. Any other stop, or an unplanned look, voids the error rates.
 
 **Models.** Subjects run on the model that calibration chose, and the verdict covers that model on that level's
@@ -351,7 +382,7 @@ is not a suite of the ladder, so alpha is not split. An interval of B minus A en
 there and blocks the PR. No other valid verdict blocks; an INVALID run, or one with unmet attestations, has to be
 run again. `analyze` prints the effect and interval, and says that the gain is not shown on the production model
 unless the verdict is IMPROVEMENT. Report both. A stratum that B makes worse is printed but does not block there.
-With `non_inferior` set as well, the run can report NON_INFERIOR, but there too only an interval below 0 blocks.
+The run has no control and so no M1: `non_inferior` has no effect there, and only an interval below 0 blocks.
 
 Give that run 101 cases, 202 sessions. A real loss of 20 points then blocks at least 80% of the time, at the worst
 baseline tried (A at 60%), and a B that does nothing is blocked less than 2% of the time. Smaller losses can pass:
@@ -362,8 +393,11 @@ When the suite has fewer cases, add fresh ones of the level; when it has more, s
 **Size it.** Before any paid scored run, `efficient.py plan` simulates the design from pilot rates (A and control
 rate per stratum, case heterogeneity as an intraclass correlation, expected effect per edit and stratum) and
 prints, per candidate number of cases, the chance of the expected verdict, the sessions and the cost per model. Any
-expected gain asks for IMPROVEMENT, so the size is the one that rejects "B does nothing"; with `non_inferior` it asks
-for NON_INFERIOR or IMPROVEMENT, so the size is the one that rejects "B is worse by the margin". The size holds for
+expected gain asks for IMPROVEMENT, so the size is the one that rejects "B does nothing", and any expected loss
+asks for REGRESSION; with `non_inferior` it asks
+for NON_INFERIOR or IMPROVEMENT, with the control's sessions counted. When the pilot rates leave no margin that B's
+expected effect could clear, A no better than the control or B's loss at least `(1 − f)` times A's gap over it,
+it prints `no_size` without simulating. The size holds for
 `analyze` only; `score.py` needs about 1.6 to 1.8 times as many cases for the same gain. Give it the calibration
 results, cheapest model first, and it names the one to use. `min_clusters` applies to the planned cases, not to the
 number run when a look stops early: fewer planned cases than `min_clusters` is INCONCLUSIVE (step 3). A ceiling
@@ -425,11 +459,11 @@ then tests the model, not the skill.
   discusses paired comparisons, uncertainty and equivalence testing with a prespecified
   indifference zone. Its measurement-instrument examples motivate the logic here;
   their specific distributional formulas must not be copied onto incompatible metrics.
-- [Hsueh, Liu and Chen (2001), Unconditional exact tests for equivalence or noninferiority for paired binary endpoints, Biometrics 57(2):478–483](https://ideas.repec.org/a/bla/biomet/v57y2001i2p478-483.html)
-  gives the exact test behind NON_INFERIOR: the largest tail chance over the share of cases
-  that differ, attained on the boundary of the null. Tango (1998), Equivalence test and
-  confidence interval for the difference in proportions for the paired-sample design,
-  Statistics in Medicine 17(8):891–908, gives the score statistic it orders by.
+- [FDA (2016), Non-Inferiority Clinical Trials to Establish Effectiveness: Guidance for Industry](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-inferiority-clinical-trials)
+  defines M1 (the control's whole effect, typically the lower bound of the 95% interval of the historical
+  effect, § IV.A) and M2 (the largest acceptable loss, at most M1). Its example rules out the loss of more than
+  half of M1. § III.E shows that the 95%-95% method's standard error, SE_H + SE_N, is always larger than the
+  synthesis method's, sqrt(SE_H² + SE_N²), so the 95%-95% method is conservative.
 - [NIST AI 800-3, Statistical Models](https://doi.org/10.6028/NIST.AI.800-3)
   explains how assumptions about benchmark sampling affect uncertainty estimates.
 - [SciPy exact binomial interval documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html)

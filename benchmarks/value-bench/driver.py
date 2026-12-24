@@ -311,27 +311,36 @@ class Run:
         return results
 
 
+def spent(c):
+    """Every session of a cell: its workload sessions and the dream sessions between them, which are the arm's cost."""
+    return c["sessions"] + c.get("dream", [])
+
+
 AXES = {
     "recall_ms": lambda c: sum(s["duration_ms"] or 0 for s in c["sessions"] if s["kind"] == "need"),
-    "duration_ms": lambda c: sum(s["duration_ms"] or 0 for s in c["sessions"]),
-    "input_tokens": lambda c: sum(s["input_tokens"] for s in c["sessions"]),
-    "output_tokens": lambda c: sum(s["output_tokens"] for s in c["sessions"]),
-    "tool_calls": lambda c: sum(s["tool_calls"] for s in c["sessions"]),
-    "cost_usd": lambda c: sum(s["booked_usd"] for s in c["sessions"]),
+    "duration_ms": lambda c: sum(s["duration_ms"] or 0 for s in spent(c)),
+    "input_tokens": lambda c: sum(s["input_tokens"] for s in spent(c)),
+    "output_tokens": lambda c: sum(s["output_tokens"] for s in spent(c)),
+    "tool_calls": lambda c: sum(s["tool_calls"] for s in spent(c)),
+    "cost_usd": lambda c: sum(s["booked_usd"] for s in spent(c)),
     "disk_bytes": lambda c: c["disk"]["apparent"],
 }
 
 
-def score(adapter, cells, decision):
+def score(adapter, cells, decision, declared=None):
     """The primary verdicts (subject against each baseline, the control as the floor), the secondary median-ratio axes, per
-    scale tables, item outcomes and the case lists METHOD asks for, from the cell records of one run."""
+    scale tables, item outcomes and the case lists METHOD asks for, from the cell records of one run. A production run
+    (`decision["production"]`) needs no control and is blocked only by a REGRESSION. When `declared` lists the run's case ids,
+    a declared cell with no record makes every verdict INVALID: an unfinished run is run again, never scored."""
     versions = {s["claude_version"] for c in cells for s in c["sessions"] if s.get("claude_version")}
     if len(versions) > 1:
         raise ValueError(f"the cells span Claude Code versions {sorted(versions)}: runs with different pins are not pooled")
-    arms = (adapter.CONTROL, *adapter.BASELINES, adapter.SUBJECT)
+    production = decision.get("production", False)
+    arms = (*(() if production else (adapter.CONTROL,)), *adapter.BASELINES, adapter.SUBJECT)
     by = {(c["case"], c["arm"]): c for c in cells}
     work = [c for c in cells if c["kind"] == "workload"]
     invalid = [f"{c['case']} {c['arm']}" for c in work if c["invalid"]]
+    missing = [f"{w} {a}" for w in declared or () for a in arms if (w, a) not in by]
     ids = sorted({c["case"] for c in work})
     complete = [w for w in ids if all((w, a) in by and not by[w, a]["invalid"] for a in arms)]
     passed = {(w, a): by[w, a]["grade"]["passed"] for w in complete for a in arms}
@@ -340,17 +349,22 @@ def score(adapter, cells, decision):
     for w in complete:
         groups.setdefault(by[w, arms[0]].get("cluster") or w, []).append(w)
     keys = sorted(groups)
-    flags = {a: [2 * sum(passed[w, a] for w in groups[k]) > len(groups[k]) for k in keys] for a in arms}
+    flags = {a: {k: 2 * sum(passed[w, a] for w in groups[k]) > len(groups[k]) for k in keys} for a in arms}
+    scales = {k: by[groups[k][0], arms[0]]["scale"] for k in keys}
     report = {"cells": len(work), "invalid_cells": invalid, "invalid_share": share, "void": share > decision["invalid_max"],
+              "missing_cells": missing,
               "workloads": len(complete), "clusters": len(keys), "primary": {}, "secondary": {}, "per_scale": {}, "arms": {}, "lists": {}}
     for baseline in adapter.BASELINES:
         report["primary"][baseline] = stats.primary_verdict(
-            flags[baseline], flags[adapter.SUBJECT], flags[adapter.CONTROL],
-            margin=decision["margin"], alpha=decision["alpha"], ceiling=decision["ceiling"], quality_floor=decision["quality_floor"],
-            min_clusters=decision["min_clusters"], invalid=report["void"])
+            scales, flags[baseline], flags[adapter.SUBJECT], None if production else flags[adapter.CONTROL], invalid=report["void"],
+            margin=decision["margin"], alpha=decision["alpha"], suites=decision.get("suites", 1), ceiling_rate=decision["ceiling"],
+            min_clusters=decision["min_clusters"], production=production)
         report["secondary"][baseline] = {axis: stats.ratio_summary([(f(by[w, adapter.SUBJECT]), f(by[w, baseline])) for w in complete], decision["alpha"])
                                          for axis, f in AXES.items()}
-    report["headline"] = headline(report["primary"])
+    if missing:
+        for result in report["primary"].values():
+            result.update(verdict="INVALID", reason=f"{len(missing)} declared cells have no record ({len(declared)} cases, {len(arms)} arms): the run is incomplete and is run again")
+    report["headline"] = headline(report["primary"], production)
     for scale in sorted({by[w, arms[0]]["scale"] for w in complete}):
         mine = [w for w in complete if by[w, arms[0]]["scale"] == scale]
         report["per_scale"][scale] = {
@@ -376,7 +390,7 @@ def score(adapter, cells, decision):
     report["extras"] = [{"case": c["case"], "arm": c["arm"], "passed": not c["invalid"] and c.get("grade", {}).get("passed"),
                          "items": c.get("grade", {}).get("items"), "invalid": c["invalid"],
                          **{axis: f(c) for axis, f in AXES.items() if axis != "disk_bytes"}} for c in extras]
-    report["spend_usd"] = sum(s["booked_usd"] for c in cells for s in c["sessions"])
+    report["spend_usd"] = sum(s["booked_usd"] for c in cells for s in spent(c))
     return report
 
 
@@ -400,9 +414,14 @@ def descriptive(cells):
     return report
 
 
-def headline(primary):
-    """The subject is better than trivial memory only when it is an IMPROVEMENT against every baseline."""
+def headline(primary, production=False):
+    """The subject is better than trivial memory only when it is an IMPROVEMENT against every baseline. A production run only
+    asks whether the subject is worse than a baseline. An INVALID verdict makes neither claim."""
     verdicts = {baseline: result["verdict"] for baseline, result in primary.items()}
+    if "INVALID" in verdicts.values():
+        return {"invalid": True, "per_baseline": verdicts}
+    if production:
+        return {"regression_blocks": "REGRESSION" in verdicts.values(), "per_baseline": verdicts}
     return {"subject_better_than_every_baseline": bool(verdicts) and all(v == "IMPROVEMENT" for v in verdicts.values()),
             "per_baseline": verdicts}
 

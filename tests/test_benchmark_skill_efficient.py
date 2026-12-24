@@ -57,12 +57,12 @@ class StatisticsTest(unittest.TestCase):
         self.assertLess(levels[1], levels[2])
         self.assertLess(levels[0], 0.001)
 
-    def test_conditional_power_is_high_when_the_effect_is_far_over_0_and_low_halfway_to_the_margin_on_the_loss_side(self):
+    def test_conditional_power_is_high_when_the_effect_is_far_over_0_and_when_the_last_look_can_show_a_loss_inside_the_margin(self):
         parts = [(0.25, 0.01, 20), (0.25, 0.01, 20)]
         far = eff.conditional_power(0.4, parts, 40, 100, 0.025, 0.10)
         edge = eff.conditional_power(-0.10, parts, 40, 100, 0.025, 0.10)
         self.assertGreater(far, 0.95)
-        self.assertLess(edge, 0.10)
+        self.assertGreater(edge, 0.5)
 
 
 class DesignTest(unittest.TestCase):
@@ -343,7 +343,7 @@ class ReviewFixesTest(unittest.TestCase):
 
 
 class NullOfZeroTest(unittest.TestCase):
-    """IMPROVEMENT rejects "B does nothing": the whole interval lies above 0. The loss and equivalence verdicts keep the margin."""
+    """IMPROVEMENT rejects "B does nothing": the whole interval lies above 0, and REGRESSION is an interval below 0. Equivalence keeps the margin."""
 
     def claim(self, n, wins, losses=0, both=None, decision=None, **extra):
         """One stratum of n cases, one look: B alone passes `wins`, A alone `losses`, both pass `both` (default half)."""
@@ -367,10 +367,26 @@ class NullOfZeroTest(unittest.TestCase):
         self.assertEqual(claim["effect"], 0.04)
         self.assertLess(claim["interval"][1], 0.10)
 
-    def test_a_small_certain_loss_is_no_meaningful_change_because_the_loss_side_keeps_the_margin(self):
+    def test_a_small_certain_loss_is_a_regression_though_inside_the_margin(self):
         claim = self.claim(400, 0, 16)
-        self.assertLess(claim["interval"][1], 0)
-        self.assertEqual(claim["verdict"], "NO_MEANINGFUL_CHANGE")
+        self.assertTrue(-0.10 < claim["interval"][0] < claim["interval"][1] < 0)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("REGRESSION", "interval below 0"))
+
+    def test_a_loss_counts_as_shown_only_when_the_exact_paired_test_agrees(self):
+        for losses, exact_p in ((5, 1 / 32), (6, 1 / 64)):
+            claim = self.claim(100, 0, losses)
+            self.assertEqual(claim["verdict"] == "REGRESSION", exact_p <= 0.025, (losses, claim))
+
+    def test_a_new_skill_whose_interval_lies_below_0_is_a_regression(self):
+        claim = self.claim(400, 0, 16, decision={"a_is_control": True})
+        self.assertEqual((claim["verdict"], claim["reason"]), ("REGRESSION", "interval below 0"))
+
+    def test_an_edit_whose_interval_lies_below_0_is_a_regression_though_inside_the_margin(self):
+        spec = {"edits": ["a", "b"], "cases": [{"id": f"c{i}", "stratum": "s"} for i in range(400)], "seed": 1, "looks": [1.0],
+                "arms_per_case": 4, "decision": {"margin": 0.10}}
+        report = analyse(spec, lambda c, a: a != "control" and int(c[1:]) < (220 if a[1] == "0" else 200))[1]
+        self.assertTrue(-0.10 < report["claims"]["b"]["interval"][0] < report["claims"]["b"]["interval"][1] < 0)
+        self.assertEqual((report["claims"]["b"]["verdict"], report["claims"]["b"]["reason"]), ("REGRESSION", "interval below 0"))
 
     def test_the_lower_end_agrees_with_the_exact_paired_test_where_the_t_interval_is_too_loose(self):
         for wins, losses, exact_p in ((5, 0, 1 / 32), (7, 1, 9 / 256), (9, 2, 67 / 2048), (6, 0, 1 / 64), (8, 1, 10 / 512), (10, 2, 79 / 4096)):
@@ -397,7 +413,7 @@ class NullOfZeroTest(unittest.TestCase):
         self.assertGreater(eff.conditional_power(0.05, [(1.0, 0.0005, 100)], 100, 250, 0.025, 0.10), 0.5)
 
     def test_plan_expects_an_improvement_from_any_gain_and_equivalence_from_none(self):
-        for effect, want in ((0.05, "IMPROVEMENT"), (0.0, "NO_MEANINGFUL_CHANGE"), (-0.05, "NO_MEANINGFUL_CHANGE"), (-0.2, "REGRESSION")):
+        for effect, want in ((0.05, "IMPROVEMENT"), (0.0, "NO_MEANINGFUL_CHANGE"), (-0.05, "REGRESSION"), (-0.2, "REGRESSION")):
             out = eff.plan({"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.5, "icc": 0.3}}, "effects": {"e": {"s": effect}},
                             "case_counts": [20], "sims": 1})
             self.assertEqual(out["expected_verdict"], {"full": want})
@@ -497,7 +513,7 @@ class StrataTest(unittest.TestCase):
         self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["look"], 1)
 
     def test_the_rule_holds_when_a_stored_experiment_replaces_the_gates(self):
-        real, eff.call = eff.call, lambda lo, hi, m, a, b, s, dec, last, blocked: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked)
+        real, eff.call = eff.call, lambda lo, hi, m, a, b, s, dec, last, blocked, *m2: real(lo, hi, m, 0.5, 0.5, 1.0, dec, last, blocked, *m2)
         self.addCleanup(setattr, eff, "call", real)
         spec, passes = two_strata({"new": 110, "old": 10}, {"new": (40, 35, 5), "old": (0, 0, 9)})
         self.assertEqual(analyse(spec, passes)[1]["claims"]["full"]["reason"], "B is worse in stratum old")
@@ -542,11 +558,12 @@ class ProductionRunTest(unittest.TestCase):
         spec, passes = two_strata({"s": n}, {"s": counts}, looks=[0.4, 0.7, 1.0], decision={"production": True, **decision})
         return analyse(spec, passes)[1]
 
-    def test_an_interval_below_0_blocks_there_and_only_there(self):
+    def test_an_interval_below_0_blocks_there_as_it_does_for_every_claim(self):
         claim = self.report((40, 2, 12))["claims"]["full"]
         self.assertEqual((claim["verdict"], claim["reason"]), ("REGRESSION", "interval below 0 on the production model"))
         self.assertTrue(-0.10 < claim["interval"][1] < 0)
-        self.assertEqual(self.report((40, 2, 12), production=False, a_is_control=True)["claims"]["full"]["verdict"], "INCONCLUSIVE")
+        other = self.report((40, 2, 12), production=False, a_is_control=True)["claims"]["full"]
+        self.assertEqual((other["verdict"], other["reason"]), ("REGRESSION", "interval below 0"))
 
     def test_a_loss_that_chance_explains_does_not_block(self):
         claim = self.report((40, 0, 5))["claims"]["full"]
@@ -564,7 +581,7 @@ class ProductionRunTest(unittest.TestCase):
 
     def test_plan_expects_any_declared_loss_to_block(self):
         plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "icc": 0.1}}, "effects": {"e": {"s": -0.08}}, "case_counts": [20], "sims": 1}
-        for production, want in ((True, "REGRESSION"), (False, "NO_MEANINGFUL_CHANGE")):
+        for production, want in ((True, "REGRESSION"), (False, "REGRESSION")):
             self.assertEqual(eff.plan({**plan, "decision": {"production": production}})["expected_verdict"]["full"], want)
 
     def test_the_report_says_when_the_gain_is_not_shown_there(self):
@@ -583,22 +600,79 @@ class ProductionRunTest(unittest.TestCase):
 
 class NonInferiorTest(unittest.TestCase):
 
-    def report(self, sizes, counts, **decision):
-        spec, passes = two_strata(sizes, counts, decision={"non_inferior": True, **decision})
+    def report(self, sizes, counts, control=lambda s, i: False, **decision):
+        spec, passes = two_strata(sizes, counts, control, decision={"non_inferior": True, **decision})
         return analyse(spec, passes)[1]
 
-    def claim(self, n, counts, **decision):
-        return self.report({"s": n}, {"s": counts}, **decision)["claims"]["full"]
+    def claim(self, n, counts, control=lambda s, i: False, **decision):
+        return self.report({"s": n}, {"s": counts}, control, **decision)["claims"]["full"]
 
-    def test_a_small_loss_that_chance_explains_is_non_inferior(self):
+    def test_the_margin_is_half_the_lower_end_of_a_s_effect_over_the_control(self):
         claim = self.claim(400, (200, 5, 10))
-        self.assertTrue(-0.10 < claim["interval"][0] < 0 < claim["interval"][1])
+        self.assertGreater(claim["m1"], 0)
+        self.assertAlmostEqual(claim["m2"], claim["m1"] / 2, delta=1e-4)
+        self.assertTrue(-claim["m2"] < claim["interval"][0] < 0 < claim["interval"][1])
         self.assertEqual((claim["verdict"], claim["reason"]), ("NON_INFERIOR", ""))
 
-    def test_a_small_loss_that_the_stratum_shows_is_blocked(self):
+    def test_the_same_loss_passes_beside_a_large_effect_of_a_and_not_beside_a_small_one(self):
+        claim = self.claim(400, (200, 5, 10), control=lambda s, i: i < 180)
+        self.assertGreater(claim["m1"], 0)
+        self.assertLess(claim["interval"][0], -claim["m2"])
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "interval straddles the margin"))
+
+    def test_no_effect_of_a_over_the_control_leaves_no_margin(self):
+        claim = self.claim(400, (200, 5, 10), control=lambda s, i: i < 215)
+        self.assertLessEqual(claim["m1"], 0)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "skill not visible"))
+
+    def test_the_effect_of_a_counts_only_when_the_exact_sign_test_agrees(self):
+        self.assertGreater(eff.paired_p_of(5, 0), 0.025)
+        self.assertEqual(self.claim(200, (100, 0, 0), control=lambda s, i: i < 95)["m1"], 0.0)
+        self.assertGreater(self.claim(200, (100, 0, 0), control=lambda s, i: i < 93)["m1"], 0.0)
+
+    def test_without_the_control_no_margin_can_be_derived(self):
+        spec, passes = two_strata({"s": 400}, {"s": (200, 5, 10)}, decision={"non_inferior": True}, control_fraction=0)
+        claim = analyse(spec, passes)[1]["claims"]["full"]
+        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "control not run"))
+
+    def test_the_margin_is_taken_at_the_level_of_the_test(self):
+        m1 = [self.claim(400, (200, 5, 10), **decision)["m1"] for decision in ({"suites": 2}, {}, {"alpha": 0.10})]
+        self.assertLess(m1[0], m1[1])
+        self.assertLess(m1[1], m1[2])
+
+    def test_a_declared_share_to_keep_sets_the_margin(self):
+        for share in (0.0, 0.25, 0.5):
+            claim = self.claim(400, (200, 5, 10), preserved_share=share)
+            self.assertAlmostEqual(claim["m2"], (1 - share) * claim["m1"], delta=1e-4)
+
+    def test_a_share_above_half_or_below_0_is_invalid_because_no_proof_shows_its_level(self):
+        for share in (-0.1, 0.55, 0.9, 1.0):
+            claim = self.claim(400, (200, 5, 10), preserved_share=share)
+            self.assertEqual(claim["verdict"], "INVALID")
+            self.assertIn("at least 0 and at most 0.5", claim["reason"])
+
+    def test_plan_refuses_a_share_above_half(self):
+        plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "control": 0.1, "icc": 0.3}}, "effects": {"e": {"s": 0.0}},
+                "case_counts": [40], "sims": 1, "decision": {"non_inferior": True, "preserved_share": 0.6}}
+        with self.assertRaisesRegex(ValueError, "at least 0 and at most 0.5"):
+            eff.plan(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "plan.json"
+            path.write_text(json.dumps(plan), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(eff.main(["plan", str(path)]), 3)
+        self.assertEqual(json.loads(out.getvalue())["verdict"], "INVALID")
+
+    def test_a_loss_the_interval_shows_is_a_regression_even_inside_the_margin(self):
         claim = self.claim(400, (200, 0, 16))
-        self.assertTrue(-0.10 < claim["interval"][0] < claim["interval"][1] < 0)
-        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "B is worse in stratum s"))
+        self.assertTrue(-claim["m2"] < claim["interval"][0] < claim["interval"][1] < 0)
+        self.assertEqual((claim["verdict"], claim["reason"]), ("REGRESSION", "interval below 0"))
+
+    def test_a_loss_that_chance_explains_does_not_block(self):
+        claim = self.claim(400, (200, 0, 4))
+        self.assertLess(claim["interval"][0], 0)
+        self.assertGreaterEqual(claim["interval"][1], 0)
+        self.assertEqual(claim["verdict"], "NON_INFERIOR")
 
     def test_a_better_b_whose_gain_is_not_shown_passes_where_the_two_sided_test_does_not(self):
         self.assertEqual(self.claim(80, (40, 6, 2))["verdict"], "NON_INFERIOR")
@@ -607,55 +681,50 @@ class NonInferiorTest(unittest.TestCase):
     def test_an_improvement_still_passes(self):
         self.assertEqual(self.claim(80, (30, 25, 2))["verdict"], "IMPROVEMENT")
 
-    def test_the_lower_end_counts_only_when_the_exact_test_agrees(self):
-        self.assertGreater(self.claim(80, (40, 0, 4), non_inferior=False)["interval"][0], -0.10)
-        self.assertGreater(eff.ni_p(0, 4, 80, 0.10), 0.025)
-        claim = self.claim(80, (40, 0, 4))
-        self.assertEqual((claim["verdict"], claim["interval"][0]), ("INCONCLUSIVE", -0.10))
-
-    def test_the_exact_test_keeps_its_level_whatever_the_share_of_cases_that_differ(self):
-        for n in (12, 30):
-            region = [(w, l) for w in range(n + 1) for l in range(n + 1 - w) if eff.ni_p(w, l, n, 0.10) <= 0.025]
-            for i in range(201):
-                pd = 0.10 + 0.90 * i / 200
-                p10, p01 = (pd - 0.10) / 2, (pd + 0.10) / 2
-                size = sum(math.comb(n, w) * math.comb(n - w, l) * p10**w * p01**l * (1 - pd) ** (n - w - l) for w, l in region)
-                self.assertLessEqual(size, 0.025, (n, pd))
-
-    def test_counts_whose_score_has_a_double_root_get_a_p_value(self):
-        for wins, losses, n in ((0, 6, 33), (0, 12, 66), (0, 40, 220)):
-            self.assertTrue(0 < eff.ni_p(wins, losses, n, 0.10) <= 1)
-
     def test_a_stratum_that_b_breaks_blocks_it(self):
         report = self.report({"new": 400, "old": 20}, {"new": (200, 0, 0), "old": (0, 0, 20)})
         claim = report["claims"]["full"]
-        self.assertGreater(claim["interval"][0], -0.10)
-        self.assertEqual((claim["verdict"], claim["reason"]), ("INCONCLUSIVE", "B is worse in stratum old"))
+        self.assertGreater(claim["interval"][0], -claim["m2"])
+        self.assertNotIn(claim["verdict"], ("NON_INFERIOR", "IMPROVEMENT"))
         self.assertLess(report["strata"]["old"]["interval"][1], 0)
 
     def test_an_early_look_stops_on_it(self):
         claim = self.report({"s": 400}, {"s": (200, 2, 2)}, looks=[0.4, 0.7, 1.0])["claims"]["full"]
         self.assertEqual((claim["verdict"], claim["look"]), ("NON_INFERIOR", 1))
 
-    def test_futility_counts_every_lower_end_above_minus_the_margin(self):
+    def test_futility_counts_a_lower_end_above_minus_the_margin_and_an_interval_below_0(self):
         parts = [(1.0, 0.002, 100)]
         self.assertGreater(eff.conditional_power(0.08, parts, 100, 200, 0.025, 0.10, non_inferior=True), 0.95)
         self.assertLess(eff.conditional_power(0.08, parts, 100, 200, 0.025, 0.10), 0.9)
+        self.assertGreater(eff.conditional_power(-0.10, parts, 100, 200, 0.025, 0.10, non_inferior=True), 0.9)
+        self.assertGreater(eff.conditional_power(-0.10, parts, 100, 200, 0.025, 0.10), 0.9)
+        self.assertLessEqual(eff.conditional_power(-0.30, parts, 100, 200, 0.025, 0.40, non_inferior=True), 1.0)
 
-    def test_plan_sizes_a_declared_claim_for_it(self):
+    def test_plan_sizes_a_declared_claim_for_it_with_the_control_in_every_case(self):
         plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "control": 0.1, "icc": 0.3}}, "effects": {"e": {"s": 0.0}},
                 "case_counts": [150], "sims": 60, "seed": 3}
         new, old = eff.plan({**plan, "decision": {"non_inferior": True}}), eff.plan(plan)
         self.assertEqual(new["expected_verdict"], {"full": "NON_INFERIOR"})
         self.assertEqual([round(x, 9) for x in new["band"]], [0.4, 0.8])
+        self.assertEqual(new["rows"][0]["max_sessions"], 3 * 150)
         self.assertGreater(new["rows"][0]["chance_of_expected_verdict"]["full"], old["rows"][0]["chance_of_expected_verdict"]["full"] + 0.2)
         better = eff.plan({**plan, "effects": {"e": {"s": 0.15}}, "decision": {"non_inferior": True}})
         self.assertEqual(better["expected_verdict"], {"full": "NON_INFERIOR"})
         self.assertGreater(better["rows"][0]["chance_of_expected_verdict"]["full"], 0.9)
 
-    def test_on_the_production_model_an_interval_below_0_still_blocks(self):
+    def test_plan_finds_no_size_when_the_effect_of_a_leaves_no_reachable_margin(self):
+        plan = {"edits": ["e"], "strata": {"s": {"cases": 1, "a": 0.6, "control": 0.6, "icc": 0.3}}, "effects": {"e": {"s": 0.0}},
+                "case_counts": [150], "sims": 60, "seed": 3, "decision": {"non_inferior": True}}
+        loss = {**plan, "strata": {"s": {"cases": 1, "a": 0.6, "control": 0.5, "icc": 0.3}}, "effects": {"e": {"s": -0.06}}}
+        for out in (eff.plan(plan), eff.plan(loss)):
+            self.assertEqual((out["rows"], out["smallest_cases_reaching_target"]), ([], None))
+            self.assertIn("no size reaches NON_INFERIOR", out["no_size"])
+        self.assertIsNotNone(eff.plan({**loss, "effects": {"e": {"s": -0.04}}})["rows"])
+
+    def test_on_the_production_model_the_declaration_changes_nothing_and_an_interval_below_0_blocks(self):
         self.assertEqual(self.claim(101, (40, 2, 12), production=True)["verdict"], "REGRESSION")
-        self.assertEqual(self.claim(101, (40, 0, 3), production=True)["verdict"], "NON_INFERIOR")
+        verdicts = [self.claim(101, (40, 0, 3), production=True, non_inferior=flag)["verdict"] for flag in (True, False)]
+        self.assertEqual(verdicts, ["NO_MEANINGFUL_CHANGE"] * 2)
 
     def test_the_command_exits_0_on_it(self):
         spec, passes = two_strata({"s": 400}, {"s": (200, 5, 10)}, decision={"non_inferior": True})

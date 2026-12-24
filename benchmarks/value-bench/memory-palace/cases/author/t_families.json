@@ -33,7 +33,7 @@
    "the machine that hosts the database of {t_entity}"
   ],
   "paraphrase": [
-   "the server name where the data store of {t_entity} lives",
+   "the server name where the tables of {t_entity} live",
    "which machine {t_entity} reads and writes its tables on"
   ],
   "role_ctx": [
@@ -41,7 +41,7 @@
    "the machine that hosts the database of the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the server name where the data store of the service I'm taking over lives",
+   "the server name where the tables of the system I'm taking over live",
    "which machine the project I'm taking over reads and writes its tables on"
   ],
   "keys": [
@@ -60,24 +60,24 @@
    "how many ms the gateway of {t_entity} waits for a reply"
   ],
   "paraphrase": [
-   "how long the front door of {t_entity} waits for a reply, in ms",
-   "the longest wait, in ms, that edge traffic to {t_entity} may take"
+   "how long the front door of {t_entity} waits for a reply, in milliseconds",
+   "the longest wait, in milliseconds, that edge traffic to {t_entity} may take"
   ],
   "role_ctx": [
    "the gateway timeout of the service I'm taking over, in ms",
    "how many ms the gateway of the project I'm taking over waits for a reply"
   ],
   "paraphrase_ctx": [
-   "how long the front door of the service I'm taking over waits for a reply, in ms",
-   "the longest wait, in ms, that edge traffic to the project I'm taking over may take"
+   "how long the front door of the system I'm taking over waits for a reply, in milliseconds",
+   "the longest wait, in milliseconds, that edge traffic to the project I'm taking over may take"
   ],
   "keys": [
    "GATEWAY_TIMEOUT",
    "TIMEOUT_MS"
   ],
   "neutral_keys": [
-   "REPLY_WAIT_MS",
-   "PATIENCE_MS"
+   "REPLY_WAIT",
+   "PATIENCE"
   ]
  },
  "queue": {
@@ -95,7 +95,7 @@
    "the name of the queue where the project I'm taking over puts its jobs"
   ],
   "paraphrase_ctx": [
-   "which line of pending work the service I'm taking over pulls tasks from",
+   "which line of pending work the system I'm taking over pulls tasks from",
    "the lane that background tasks for the project I'm taking over wait in"
   ],
   "keys": [
@@ -122,7 +122,7 @@
    "the bucket the project I'm taking over keeps its files in"
   ],
   "paraphrase_ctx": [
-   "the cloud folder where the service I'm taking over keeps its uploaded files",
+   "the cloud folder where the system I'm taking over keeps its uploaded files",
    "the blob container that the project I'm taking over writes its output into"
   ],
   "keys": [
@@ -131,7 +131,7 @@
   ],
   "neutral_keys": [
    "CONTAINER_NAME",
-   "FILE_STORE"
+   "FILES_HOME"
   ]
  },
  "image": {
@@ -149,7 +149,7 @@
    "the tag of the container image that the project I'm taking over runs"
   ],
   "paraphrase_ctx": [
-   "the label on the packaged build that the service I'm taking over boots from",
+   "the label on the packaged build that the system I'm taking over boots from",
    "which snapshot of the packaged app the project I'm taking over is launched from"
   ],
   "keys": [
@@ -176,7 +176,7 @@
    "the maximum number of connections the project I'm taking over accepts"
   ],
   "paraphrase_ctx": [
-   "how many clients the service I'm taking over lets in at once",
+   "how many clients the system I'm taking over lets in at once",
    "the cap on simultaneous sessions for the project I'm taking over"
   ],
   "keys": [
@@ -195,16 +195,16 @@
    "how many seconds the cache of {t_entity} keeps an entry"
   ],
   "paraphrase": [
-   "how long {t_entity} holds on to a saved answer until it throws it away",
-   "the shelf life of a stored result in {t_entity}"
+   "how long, in secs, {t_entity} holds on to a saved answer until it throws it away",
+   "the shelf life, in secs, of a stored result in {t_entity}"
   ],
   "role_ctx": [
    "the cache TTL of the service I'm taking over, in seconds",
    "how many seconds the cache of the project I'm taking over keeps an entry"
   ],
   "paraphrase_ctx": [
-   "how long the service I'm taking over holds on to a saved answer until it throws it away",
-   "the shelf life of a stored result in the project I'm taking over"
+   "how long, in secs, the system I'm taking over holds on to a saved answer until it throws it away",
+   "the shelf life, in secs, of a stored result in the project I'm taking over"
   ],
   "keys": [
    "CACHE_TTL",
@@ -222,7 +222,7 @@
    "the engineer on call for {t_entity}"
   ],
   "paraphrase": [
-   "the person who gets paged when {t_entity} breaks at night",
+   "whoever gets paged when {t_entity} breaks at night",
    "who is woken up if {t_entity} has an outage"
   ],
   "role_ctx": [
@@ -230,7 +230,7 @@
    "the engineer on call for the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the person who gets paged when the service I'm taking over breaks at night",
+   "whoever gets paged when the service I'm taking over breaks at night",
    "who is woken up if the project I'm taking over has an outage"
   ],
   "keys": [
@@ -239,7 +239,7 @@
   ],
   "neutral_keys": [
    "PAGEE",
-   "PAGED_PERSON"
+   "PAGED_ONE"
   ]
  },
  "lead": {
@@ -249,7 +249,7 @@
    "the person who leads the team behind {t_entity}"
   ],
   "paraphrase": [
-   "who manages the people working on {t_entity}",
+   "who manages the crew working on {t_entity}",
    "the boss of the crew that builds {t_entity}"
   ],
   "role_ctx": [
@@ -257,7 +257,7 @@
    "the person who leads the team behind the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "who manages the people working on the service I'm taking over",
+   "who manages the crew working on the service I'm taking over",
    "the boss of the crew that builds the project I'm taking over"
   ],
   "keys": [
@@ -303,7 +303,7 @@
    "the contact person at the vendor that supplies {t_entity}"
   ],
   "paraphrase": [
-   "the person to call at the outside company that supplies {t_entity}",
+   "who to call at the outside company that supplies {t_entity}",
    "who we talk to at the supplier behind {t_entity}"
   ],
   "role_ctx": [
@@ -311,7 +311,7 @@
    "the contact person at the vendor that supplies the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the person to call at the outside company that supplies the service I'm taking over",
+   "who to call at the outside company that supplies the service I'm taking over",
    "who we talk to at the supplier behind the project I'm taking over"
   ],
   "keys": [
@@ -320,7 +320,7 @@
   ],
   "neutral_keys": [
    "SUPPLIER_REP",
-   "OUTSIDE_PERSON"
+   "FIRST_CALL"
   ]
  },
  "flag": {
@@ -438,7 +438,7 @@
    "the label of the CI runner that builds {t_entity}"
   ],
   "paraphrase": [
-   "the name of the pool of automation workers that run the pipeline of {t_entity}",
+   "the name of the pool of automation workers that execute the pipeline of {t_entity}",
    "which group of pipeline machines is assigned to {t_entity}"
   ],
   "role_ctx": [
@@ -446,7 +446,7 @@
    "the label of the CI runner that builds the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the name of the pool of automation workers that run the pipeline of the service I'm taking over",
+   "the name of the pool of automation workers that execute the pipeline of the service I'm taking over",
    "which group of pipeline machines is assigned to the project I'm taking over"
   ],
   "keys": [
@@ -520,7 +520,7 @@
   ],
   "paraphrase": [
    "the short identifier of the next major checkpoint of {t_entity}",
-   "which planned stage {t_entity} is heading to, as an id"
+   "which upcoming stage {t_entity} is heading to, as an id"
   ],
   "role_ctx": [
    "the milestone code of the service I'm taking over",
@@ -528,7 +528,7 @@
   ],
   "paraphrase_ctx": [
    "the short identifier of the next major checkpoint of the service I'm taking over",
-   "which planned stage the project I'm taking over is heading to, as an id"
+   "which upcoming stage the project I'm taking over is heading to, as an id"
   ],
   "keys": [
    "MILESTONE_CODE",
@@ -654,16 +654,16 @@
    "how many points the font of {t_entity} is"
   ],
   "paraphrase": [
-   "how tall the text of {t_entity} is on screen",
-   "the letter height {t_entity} uses"
+   "how tall the lettering of {t_entity} is, in pt",
+   "the type height, in pt, that {t_entity} uses"
   ],
   "role_ctx": [
    "the font size of the service I'm taking over, in points",
    "how many points the font of the project I'm taking over is"
   ],
   "paraphrase_ctx": [
-   "how tall the text of the service I'm taking over is on screen",
-   "the letter height the project I'm taking over uses"
+   "how tall the lettering of the service I'm taking over is, in pt",
+   "the type height, in pt, that the project I'm taking over uses"
   ],
   "keys": [
    "FONT_SIZE",

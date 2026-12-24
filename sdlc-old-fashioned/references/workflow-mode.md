@@ -47,7 +47,8 @@ Workflow({
 Without `backlogPath` or `chronicleDir` the prompts carry the placeholder
 `$HOME/.agent-state/<repo-slug>/sdlc-workhorse/<run-id>/…` for the agents to resolve. The run id comes from `startedAt` (or the goal's words) and a hash of the goal, so two different goals do not share a folder; pass both paths when a later dispatch must continue the same run.
 
-**If the name is not found**, dispatch by `scriptPath` instead, resolved rather than guessed:
+**If the name is not found**, dispatch by `scriptPath` instead, resolved rather than guessed. From another project
+this works only when the settings allow Read on that path and on the real folder behind any link:
 
 - link install: the skills repo is the parent of the junction target of `~/.claude/skills/sdlc-old-fashioned`
   (`readlink`, or `(Get-Item ~/.claude/skills/sdlc-old-fashioned -Force).Target`); the script is

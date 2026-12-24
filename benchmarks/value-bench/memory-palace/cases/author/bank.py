@@ -4,7 +4,7 @@
 L23 = [
     # group, facts.py label, L2 role, L3 paraphrase
     ("web", "staging Postgres port", "the port the staging Postgres listens on", "which TCP socket the pre-prod SQL server answers on"),
-    ("web", "payments API hostname in staging", "the hostname of the payments API in staging", "the server name for charging cards in pre-prod"),
+    ("web", "payments API hostname in staging", "the hostname of the payments API in staging", "the machine for charging cards in pre-prod"),
     ("web", "session cache profile name", "the name of the session cache profile", "the storage preset for logged-in users' state"),
     ("web", "owner of the API gateway", "the person who owns the API gateway", "the engineer accountable for the edge proxy in front of our services"),
     ("web", "cutover time for the old login endpoint", "the cutover time for the old login endpoint", "when the legacy sign-in route is retired"),
@@ -12,7 +12,7 @@ L23 = [
     ("pipe", "Kafka broker host for the ingest pipeline", "the Kafka broker host the ingest pipeline reads from", "the streaming server our intake job pulls events off"),
     ("pipe", "metrics collector port", "the port of the metrics collector", "the socket number our telemetry gatherer accepts data on"),
     ("pipe", "dead-letter queue name", "the name of the dead-letter queue", "the topic that rejected messages get parked in"),
-    ("pipe", "data steward for the customer tables", "the data steward for the customer tables", "the person in charge of the client account datasets"),
+    ("pipe", "data steward for the customer tables", "the data steward for the customer tables", "the person in charge of the client account information"),
 
     ("mobile", "iOS beta build tag", "the build tag of the iOS beta", "which iPhone preview release testers should install"),
     ("mobile", "release manager for the mobile app", "the release manager for the mobile app", "the person shepherding our phone software out to the stores"),
@@ -34,7 +34,7 @@ L23 = [
     ("rituals", "team retrospective slot", "the team retrospective slot", "the window for our end-of-sprint look-back meeting"),
     ("rituals", "daily standup chat channel", "the daily standup chat channel", "the room where morning sync updates get posted"),
     ("rituals", "scrum facilitator this sprint", "the scrum facilitator this sprint", "the person running our agile ceremonies for the iteration"),
-    ("rituals", "team wiki hostname", "the team wiki hostname", "the server name of our group's knowledge base"),
+    ("rituals", "team wiki hostname", "the team wiki hostname", "the machine of our group's knowledge base"),
     ("rituals", "sprint planning day and time", "when sprint planning is", "the moment our iteration kickoff starts"),
 
     ("personal", "editor theme", "my editor theme", "the color scheme I code in"),
@@ -44,7 +44,7 @@ L23 = [
     ("personal", "side project demo date", "when my side project demo is", "the time I show off my hobby app"),
 
     ("vendor", "contract number with the CDN vendor", "the CDN contract number", "the agreement reference for our content delivery supplier"),
-    ("vendor", "vendor sandbox hostname", "the vendor sandbox hostname", "the server name of the supplier's test playground"),
+    ("vendor", "vendor sandbox hostname", "the vendor sandbox hostname", "the machine of the supplier's test playground"),
     ("vendor", "vendor webhook relay port", "the port of the vendor's webhook relay", "the TCP socket number the supplier's callback forwarder accepts traffic on"),
     ("vendor", "vendor support hours", "the vendor support hours", "the window when the supplier's helpdesk picks up"),
     ("vendor", "design tool seat count", "the design tool seat count", "how many licences we buy for the mock-up software"),
@@ -56,16 +56,16 @@ L23 = [
     ("incident", "peak error count during the outage", "the peak error count during the outage", "the highest number of failures we saw in that incident"),
 
     ("cicd", "CI runner label", "the CI runner label", "the agent selector our pipelines schedule jobs onto"),
-    ("cicd", "artifact registry hostname", "the artifact registry hostname", "the server name where compiled packages get pushed"),
+    ("cicd", "artifact registry hostname", "the artifact registry hostname", "the machine where compiled packages get pushed"),
     ("cicd", "build failure chat channel", "the build failure chat channel", "the room where broken pipeline alerts show up"),
-    ("cicd", "nightly build window", "the nightly build window", "the hours the overnight compile job may use"),
+    ("cicd", "nightly build window", "the nightly build window", "the hours the after-dark compile job may use"),
 
     ("security", "security champion on the team", "our security champion", "the engineer who advocates for safe coding practices in our group"),
     ("security", "penetration test ticket", "the penetration test ticket", "the issue reference for the hired-hacker assessment"),
     ("security", "Vault namespace name", "our Vault namespace", "the secrets-store partition we work in"),
     ("security", "SIEM syslog receiver port", "the SIEM syslog receiver port", "the TCP socket number our threat-monitoring collector listens on"),
     ("security", "weekly vulnerability scan window", "the weekly vulnerability scan window", "the hours the automated weakness sweep is allowed"),
-    ("security", "failed login lockout threshold", "the failed login lockout threshold", "how many wrong passwords trigger a block"),
+    ("security", "failed login lockout threshold", "the failed login lockout threshold", "how many wrong passwords get a user barred"),
 
     ("db", "reporting replica host", "the reporting replica host", "the read copy of the database that analytics queries hit"),
     ("db", "pgbouncer port", "the pgbouncer port", "the TCP socket number of the Postgres multiplexing proxy"),
@@ -74,10 +74,10 @@ L23 = [
     ("db", "new cluster cutover date", "the cluster cutover time", "when the move onto the replacement Postgres nodes happens"),
 
     ("frontend", "Storybook server port", "the Storybook server port", "the socket number of our UI component sandbox"),
-    ("frontend", "design preview hostname", "the design preview hostname", "the server name where mock-ups can be viewed"),
+    ("frontend", "design preview hostname", "the design preview hostname", "the machine where mock-ups can be looked at"),
     ("frontend", "design lead", "the design lead", "the person heading up the visual and UX work"),
     ("frontend", "weekly design review slot", "the weekly design review slot", "the window when mock-ups get critiqued together"),
-    ("frontend", "new landing page launch time", "the landing page launch time", "when the redesigned homepage goes live"),
+    ("frontend", "new landing page launch time", "the landing page launch time", "when the redesigned welcome screen of our website goes live"),
 
     ("ml", "GPU box hostname", "the GPU box hostname", "the server with the graphics cards for training"),
     ("ml", "model server port", "the model server port", "the socket the inference endpoint answers on"),
@@ -85,7 +85,7 @@ L23 = [
     ("ml", "labeling lead", "the labeling lead", "the person coordinating the data annotators"),
     ("ml", "training batch size", "the training batch size", "how many examples go through the network per step"),
 
-    ("obs", "Grafana hostname", "the Grafana hostname", "the server name of our dashboards UI"),
+    ("obs", "Grafana hostname", "the Grafana hostname", "the machine our dashboards UI lives on"),
     ("obs", "Prometheus port", "the Prometheus port", "the TCP socket number of the metrics scraper"),
     ("obs", "SLO owner", "the SLO owner", "the person accountable for our service-level objectives"),
     ("obs", "paging quiet hours", "the paging quiet hours", "the window when nobody gets woken by alerts"),
@@ -97,7 +97,7 @@ L23 = [
     ("oss", "contributors chat channel", "the contributors chat channel", "the room where outside helpers talk"),
     ("oss", "v2 API deprecation date", "the time the v2 API gets deprecated", "the cutoff for the second-version interface"),
 
-    ("qa", "test environment hostname", "the test environment hostname", "the server name of the QA stage"),
+    ("qa", "test environment hostname", "the test environment hostname", "the machine of the QA stage"),
     ("qa", "mock payment gateway port", "the port of the mock payment gateway", "the socket number of the fake card processor"),
     ("qa", "QA lead", "the QA lead", "the person heading quality assurance"),
     ("qa", "test freeze window", "the test freeze window", "the hours when no changes may land on the QA stage"),
@@ -105,13 +105,13 @@ L23 = [
 
     ("netit", "VPN gateway host", "the VPN gateway host", "the server name of our remote-access tunnel endpoint"),
     ("netit", "office IT administrator", "the office IT administrator", "the person in charge of our workplace computers"),
-    ("netit", "network maintenance window", "the network maintenance window", "the hours when the routers and switches may be worked on"),
+    ("netit", "network maintenance window", "the network maintenance window", "the hours when the routers and switches may be taken down for upkeep"),
     ("netit", "printer server port", "the print server port", "the TCP socket number for sending documents to the office copiers"),
     ("netit", "Wi-Fi upgrade date", "the time of the Wi-Fi upgrade", "the moment the wireless network refresh starts"),
 
     ("product", "product manager for the beta", "the product manager for the beta", "the PM running the early-access programme"),
     ("product", "project codename", "the project codename", "the internal nickname we use for this effort"),
-    ("product", "docs preview hostname", "the docs preview hostname", "the server name where draft help pages can be viewed"),
+    ("product", "docs preview hostname", "the docs preview hostname", "the machine where draft help pages can be read"),
     ("product", "customer demo slot", "the customer demo slot", "the window booked to walk the client through the product"),
     ("product", "beta launch time", "the beta launch time", "the moment early access starts"),
     ("product", "target beta user count", "the target beta user count", "the number of early-access sign-ups we're shooting for"),
@@ -123,7 +123,7 @@ L23 = [
     ("iot", "field test date", "when the field test is", "the time the outdoor trial starts"),
 
     ("billing", "finance contact for the team", "our finance contact", "the person in accounting we go to with money questions"),
-    ("billing", "billing sandbox hostname", "the billing sandbox hostname", "the server name of the invoicing test playground"),
+    ("billing", "billing sandbox hostname", "the billing sandbox hostname", "the machine of the invoicing test playground"),
     ("billing", "invoicing service port", "the invoicing service port", "the TCP socket number of the component that issues customer charges"),
     ("billing", "reconciliation window", "the reconciliation window", "the hours when the books are matched against the bank"),
     ("billing", "invoice cutoff time", "the invoice cutoff time", "the moment the billing period is due to close"),
@@ -134,7 +134,7 @@ L23 = [
     ("onboard", "orientation session slot", "the orientation session slot", "the hours for the welcome briefing"),
     ("onboard", "new hire start date and time", "when the incoming hire starts", "the moment our incoming colleague is due to begin"),
 
-    ("marketing", "CMS hostname", "the CMS hostname", "the server name of the content management system"),
+    ("marketing", "CMS hostname", "the CMS hostname", "the machine of the content management system"),
     ("marketing", "campaign name", "the campaign name", "the title of the promo push"),
     ("marketing", "copy editor", "the copy editor", "the person who polishes our wording"),
     ("marketing", "newsletter send window", "the newsletter send window", "the hours the email digest is mailed"),
@@ -151,7 +151,7 @@ L23 = [
 #      L4 core description, L5 paraphrased core or None when no plain paraphrase exists)
 SIB = [
     ("db", "port", "Postgres port", "Postgres listens on", "", ["env", "region"], "the Postgres port", "the TCP socket number of the main SQL server"),
-    ("web", "host", "API base hostname", "the API answers at", "", ["env", "region", "customer"], "the API base hostname", "the server name behind our frontends"),
+    ("web", "host", "API base hostname", "the API answers at", "", ["env", "region", "customer"], "the API base hostname", "the machine behind our frontends"),
     ("web", "number", "rate limit in requests per second", "the rate limit is", " requests per second", ["env", "customer"], "the rate limit in requests per second", None),
     ("cicd", "tag", "deployed build tag", "the deployed build is tagged", "", ["env", "region"], "the deployed build tag", "the running version"),
     ("obs", "host", "metrics gateway host", "metrics get pushed to", "", ["env", "region"], "the metrics gateway host", "the telemetry sink's server name"),
@@ -165,7 +165,7 @@ SIB = [
     ("netit", "host", "DNS resolver host", "the DNS resolver is", "", ["site", "region"], "the DNS resolver host", "the name-lookup server"),
     ("netit", "number", "uplink cap in Mbps", "the uplink is capped at", " Mbps", ["site"], "the uplink cap in Mbps", None),
     ("security", "token", "signing key id", "signing uses key id", "", ["env", "customer"], "the signing key id", "the identifier of our JWT stamping credential"),
-    ("ml", "host", "inference server host", "inference runs on", "", ["env", "region"], "the inference server host", "the prediction-serving machine"),
+    ("ml", "host", "inference server host", "inference runs on", "", ["env", "region"], "the inference server host", "the machine that answers prediction requests"),
     ("ml", "number", "worker count", "we run", " workers", ["env", "region"], "the worker count", "the number of parallel processes"),
     ("qa", "name", "testing contact", "testing questions go to", "", ["team", "customer", "site"], "the testing contact", "the quality sign-off person"),
     ("product", "date", "launch time", "the launch is at", "", ["region", "customer", "site"], "the launch time", "when it goes live"),
@@ -198,7 +198,7 @@ SIB = [
     ("product", "code", "epic code", "the epic is", "", ["team"], "the epic code", "the umbrella ticket"),
     ("product", "name", "product owner", "the product owner is", "", ["team", "customer"], "the product owner", "the person deciding priorities"),
     ("ops", "channel", "incident channel", "incidents are run in", "", ["region", "team", "customer"], "the incident channel", "the outages chat room"),
-    ("db", "word", "schema name", "the schema is called", "", ["customer", "env"], "the schema name", "the table namespace"),
+    ("db", "word", "schema name", "the schema is called", "", ["customer", "env"], "the schema name", "the table grouping"),
     ("qa", "number", "retry count", "flaky tests retry", " times", ["env", "team"], "the retry count", "the number of attempts per unreliable check"),
     ("security", "word", "vault path", "secrets live under the vault path", "", ["env", "team"], "the vault path", "the credential-store prefix"),
     ("billing", "number", "spend cap in dollars", "the monthly spend cap is", " dollars", ["team", "customer"], "the spend cap in dollars", None),

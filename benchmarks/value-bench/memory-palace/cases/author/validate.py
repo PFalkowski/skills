@@ -15,6 +15,7 @@ ZK = {"host", "word", "tag", "name", "token", "code", "channel"}
 FR = re.compile(r"^[a-z][a-z0-9_.-]{0,30}$")
 KR = re.compile(r"^[A-Z][A-Z0-9_]{1,30}$")
 EXT = (".env", ".cfg", ".ini", ".conf", ".properties", ".vars", ".txt")
+MEMORY_FILES = ("notes.md", "MEMORY.md")
 LEVELS = ("L2", "L3", "L4", "L5")
 POOLS = ("dev", "reserve")
 
@@ -39,10 +40,10 @@ CUE = re.compile(r"\b(memory|remember|recall|on\s+file|record(s|ed)?|mention(ed)
 
 UNIT_NAMES = {"millisecond": "ms", "milliseconds": "ms", "second": "s", "seconds": "s", "minute": "min", "minutes": "min",
               "hour": "h", "hours": "h", "day": "d", "days": "d", "month": "mo", "months": "mo", "kilobytes": "kb",
-              "gigabytes": "gb", "megabits": "mbps", "millivolts": "mv"}
+              "gigabytes": "gb", "megabits": "mbps", "millivolts": "mv", "points": "pt", "secs": "s"}
 UNITS = ["second", "seconds", "minute", "minutes", "ms", "millisecond", "milliseconds", "day", "days",
          "hour", "hours", "month", "months", "kilobytes", "kb", "mb", "gb", "gigabytes", "megabits",
-         "mbps", "mv", "millivolts", "dollars", "rows", "tokens", "percent"]
+         "mbps", "mv", "millivolts", "dollars", "rows", "tokens", "percent", "points", "pt", "secs"]
 
 KIND_RULES = {
     "window": (["window", "slot", "hours"], ["how long", "lasted", "lasts", "duration", "length"], ["DURATION", "LENGTH", "TTL", "TIMEOUT"]),
@@ -86,13 +87,79 @@ def shared(a, b):
     return sorted(roots(a) & roots(b))
 
 
+ENDINGS = {"r", "rs", "d", "er", "ers", "ner", "ners", "ler", "lers", "or", "ors", "ry", "ery", "ion", "ions", "ment", "ments",
+           "age", "ing", "ings", "ist", "ists", "ness", "able", "ive"}
+RELATED = {"storage": "store", "storages": "store", "digital": "digit", "digitise": "digit", "digitised": "digit", "digitize": "digit", "digitized": "digit"}
+
+
+def close_roots(text):
+    """The roots of `roots`, less the words that name a unit, which a number's description may repeat (design 2.3), plus the table."""
+    found = set()
+    for t in tokens(text):
+        if t not in UNITS and t not in UNIT_NAMES:
+            found |= variants(RELATED.get(t, t))
+    return found
+
+
+def _close(x, y):
+    s, l = sorted((x, y), key=len)
+    if s != l and len(s) >= 3:
+        rest = l[len(s):] if l.startswith(s) else None
+        if rest is not None and (rest in ENDINGS or len(rest) >= (3 if len(s) >= 4 else 4)):
+            return True
+        rest = l[:-len(s)] if l.endswith(s) else None
+        if rest is not None and len(s) >= 4 and len(rest) >= 3:
+            return True
+    stem = 0
+    while stem < len(s) and s[stem] == l[stem]:
+        stem += 1
+    return stem >= 6 and len(s) >= 7
+
+
+def close_shared(a, b):
+    """What the test pool refuses on top of `shared`: a root that is another word's root plus an ending (serve, server), a
+    compound of it at either end (night, midnight), a stem of six letters held by two long words (certificate, certification),
+    and the words of the RELATED table."""
+    ra, rb = close_roots(a), close_roots(b)
+    return sorted(set(shared(a, b)) | (ra & rb)) + sorted(f"{x}~{y}" for x in ra for y in rb if x != y and _close(x, y))
+
+
+UNIT_ALLOW = {
+    "second": "the label names the unit and the kind check makes a number's description repeat it, so the agent knows the scale",
+    "seconds": "the label names the unit and the kind check makes a number's description repeat it, so the agent knows the scale",
+    "points": "the font size family is stored in points and its description must repeat the unit, so no conversion is expected",
+}
+MIN_LETTERS = 4
+
+
+def _long_roots(word):
+    return {v for v in variants(word) if len(v) >= MIN_LETTERS}
+
+
+def substring_clashes(prompt, wording):
+    """The mechanical bar of design 2.3 for L3 and L5: a content word of `prompt` of 4 or more letters that equals, contains or sits
+    inside a content word of `wording` (the target's stored sentences and place path), plurals and simple endings stripped. Only the
+    words of UNIT_ALLOW are exempt, each with its reason. Returns the clashing pairs as `prompt-word~stored-word`."""
+    stored = {w: _long_roots(w) for w in tokens(wording) if len(w) >= MIN_LETTERS}
+    found = set()
+    for word in tokens(prompt):
+        if len(word) < MIN_LETTERS or word in UNIT_ALLOW:
+            continue
+        mine = _long_roots(word)
+        for other, theirs in stored.items():
+            if other not in UNIT_ALLOW and any(a == b or a in b or b in a for a in mine for b in theirs):
+                found.add(f"{word}~{other}")
+    return sorted(found)
+
+
 def words_in(text, words):
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", text, re.I)]
 
 
-def kind_problems(kind, description, key, label, strict=True):
+def kind_problems(kind, description, key, label, strict=True, keep_unit=False):
     """What is wrong with asking for a `kind` value as `description` under `key`. `strict` also demands the cue the kind needs
-    (a window needs window, slot or hours); without it only the wording that points at another kind is refused."""
+    (a window needs window, slot or hours); without it only the wording that points at another kind is refused. `keep_unit` also
+    refuses a number whose label names a unit when the description names none: a family table has no other cue for the unit."""
     found, d = [], description.lower()
     has = lambda ws: any(re.search(r"\b" + re.escape(w) + r"\b", d) for w in ws)  # noqa: E731
     if kind in KIND_RULES:
@@ -112,6 +179,9 @@ def kind_problems(kind, description, key, label, strict=True):
             other = unit(description) - own
             if other:
                 found.append(f"number: description names another unit {sorted(other)}")
+            lost = own - unit(description)
+            if keep_unit and lost:
+                found.append(f"number: description drops the unit {sorted(lost)}")
     return found
 
 
@@ -233,8 +303,17 @@ def _alternative_wordings():
     return alt
 
 
-def level_errors(rows, whole=True):
-    """The rules of the harder levels (design 2.1, 5 and 7) over authored rows. `whole` also demands 30 rows per level and pool."""
+def _stored_wording(row, f, alt):
+    """The target's stored wording in an authored row: its label, its alternative wording, and the sentences of the learn and change
+    texts that hold its value (at L4 and L5 also the sentences of its siblings)."""
+    names = {"{%s}" % f, "{%s_s1}" % f, "{%s_s2}" % f} | ({"{x_new}"} if f == "x" else set())
+    sentences = [s for text in (row["learn"], row["change"]) for s in re.split(r"(?<=[.!?])\s+", text) if any(n in s for n in names)]
+    return " ".join([row["facts"][f]["label"], alt.get(row["facts"][f]["label"], "")] + sentences)
+
+
+def level_errors(rows, whole=True, close=False):
+    """The rules of the harder levels (design 2.1, 5 and 7) over authored rows. `whole` also demands 30 rows per level and pool.
+    `close` is for a test pool: an L3 need prompt may also hold no word that sits close to the stored wording (`close_shared`)."""
     errs, alt = [], _alternative_wordings()
     e = lambda i, m: errs.append(f"{i}: {m}")  # noqa: E731
     base = {"id", "level", "pool", "group", "facts", "learn", "change", "need_x", "need_t", "need_y", "answers"}
@@ -319,6 +398,8 @@ def level_errors(rows, whole=True):
                     e(i, nm + " " + problem)
         if len(set(files)) != 3:
             e(i, "files not distinct")
+        for n in memory_files_named(" ".join([ln, ch] + [o[nm]["file"] + " " + o[nm]["prompt"] for nm in ("need_x", "need_t", "need_y")])):
+            e(i, "names the memory file " + n)
         for t in re.findall(r"\b[\w.-]+\.(?:txt|md|log|csv|env|cfg|ini|conf|properties|vars|sh)\b", ln + ch):
             if t in files:
                 e(i, "task file collides " + t)
@@ -329,6 +410,15 @@ def level_errors(rows, whole=True):
                 found = shared(_authored(o["need_" + f]), wording)
                 if found:
                     e(i, "L3 shared words %s: %s" % (f, found))
+                elif close:
+                    found = close_shared(_authored(o["need_" + f]), wording)
+                    if found:
+                        e(i, "L3 close words %s: %s" % (f, found))
+        if lv in ("L3", "L5"):
+            for f in ("x", "y"):
+                found = substring_clashes(_authored(o["need_" + f]), _stored_wording(o, f, alt))
+                if found:
+                    e(i, "%s substring clash %s: %s" % (lv, f, found))
         if sib:
             _sibling_errors(o, e, pos, targets)
     errs += [f"{lv} {pool}: label reuse {lab} {n}" for (lv, pool, lab), n in labels.items() if n > 3]
@@ -398,6 +488,23 @@ def _sibling_errors(o, e, pos, targets):
             e(i, "L5 t context shares %s" % shared(_authored(o["need_t"]), ct["t"]))
 
 
+_GIVEN_VALUE = re.compile(r"\b([A-Z][A-Z0-9_]+)=(?!<)(?:\d{4}-\d{2}-\d{2} \d{2}:\d{2}|\d{2}:\d{2}-\d{2}:\d{2} UTC|[A-Z][a-z]+ [A-Z][a-z]+(?![a-z])|[^\s,;]+)")
+
+
+def _rendered_need(need, entity):
+    """A generated need prompt as a reader meets it, without the entity name and without the values after the given keys."""
+    return _GIVEN_VALUE.sub(r"\1 ", need["prompt"].replace(entity, " ")).replace(need["key"], need["key"].replace("_", " "))
+
+
+def _t_wording(t):
+    """The stored wording of the background target: its family label and its place path, less the entity name."""
+    return " ".join([t["label"], t["place"].replace(t["entity"], " ").replace("/", " ")])
+
+
+def memory_files_named(text):
+    return [n for n in MEMORY_FILES if re.search(r"(?<![\w.-])" + re.escape(n) + r"(?!\w)", text, re.I)]
+
+
 def case_errors(case):
     """What is wrong with one generated level case: a placeholder left in a prompt, a file or key the grader cannot use, a given
     line that names the graded key, a stored value that repeats, or, at L3 and L5, a t description that shares a word with the family."""
@@ -408,6 +515,8 @@ def case_errors(case):
     for n, s in enumerate(sessions):
         if re.search(r"[{}]", s["prompt"]):
             errs.append(f"{i}: session {n + 1} keeps a brace: {ph(s['prompt'])}")
+    for n in memory_files_named(" ".join(s["prompt"] + " " + s.get("file", "") for s in sessions)):
+        errs.append(f"{i}: a prompt or need file names the memory file {n}")
     needs = sessions[2:]
     if len({s["file"] for s in needs}) != 3 or any(not FR.match(s["file"]) or not s["file"].endswith(EXT) for s in needs):
         errs.append(f"{i}: need files {[s['file'] for s in needs]}")
@@ -427,9 +536,13 @@ def case_errors(case):
     tell = needs[1]
     if case["level"] in ("L3", "L5"):
         text = tell["prompt"].replace(case["t"]["entity"], " ")
-        found = shared(text.replace(tell["key"], tell["key"].replace("_", " ")), case["t"]["label"])
+        test_pool = case.get("split", "").startswith("test")
+        found = (close_shared if test_pool else shared)(text.replace(tell["key"], tell["key"].replace("_", " ")), case["t"]["label"])
         if found:
-            errs.append(f"{i}: the t need shares {found} with the family label")
+            errs.append(f"{i}: the t need shares {'close ' if test_pool else ''}{found} with the family label")
+        found = substring_clashes(_rendered_need(tell, case["t"]["entity"]), _t_wording(case["t"]))
+        if found:
+            errs.append(f"{i}: the t need has a substring clash {found} with the family label or its place path")
     if case["level"] in ("L4", "L5") and case["t"]["entity"] in tell["prompt"]:
         errs.append(f"{i}: the t need names the entity")
     return errs
@@ -466,14 +579,16 @@ def family_table_errors(table, families):
                 if with_entity == field.endswith("_ctx"):
                     errs.append(f"{slug}: {field} {'names' if with_entity else 'lacks'} {{t_entity}}: {text}")
                 keys = entry["neutral_keys"] if field.startswith("paraphrase") else entry["keys"]
-                errs += [f"{slug} {field}: {p}" for key in keys for p in kind_problems(kind, text, key, label)]
+                errs += [f"{slug} {field}: {p}" for key in keys for p in kind_problems(kind, text, key, label, keep_unit=True)]
                 if field.startswith("paraphrase") and shared(text, label):
                     errs.append(f"{slug}: {field} shares {shared(text, label)} with the label: {text}")
+                elif field.startswith("paraphrase") and close_shared(text, label):
+                    errs.append(f"{slug}: {field} shares close words {close_shared(text, label)} with the label: {text}")
                 if CUE.search(text):
                     errs.append(f"{slug}: {field} has a memory cue: {text}")
         for key in entry["neutral_keys"]:
-            if shared(key.replace("_", " ").lower(), label):
-                errs.append(f"{slug}: neutral key {key} shares {shared(key.replace('_', ' ').lower(), label)} with the label")
+            if close_shared(key.replace("_", " ").lower(), label):
+                errs.append(f"{slug}: neutral key {key} shares {close_shared(key.replace('_', ' ').lower(), label)} with the label")
     return errs
 
 
