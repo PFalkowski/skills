@@ -545,6 +545,36 @@ class ConfigListing(unittest.TestCase):
         self.assertTrue(self.problems())
 
 
+class ConfigListingVanishes(ConfigListing):
+    def listing_with_a_vanished(self, gone):
+        real = os.lstat
+
+        def lstat(path, *args, **kw):
+            if Path(path) == gone:
+                raise FileNotFoundError(path)
+            return real(path, *args, **kw)
+
+        with mock.patch.object(harness.os, "lstat", side_effect=lstat):
+            return harness.config_listing([self.config])
+
+    def test_an_entry_that_vanishes_between_the_walk_and_its_lstat_is_skipped(self):
+        gone = self.config / "projects" / "p" / "s.jsonl"
+        gone.write_text("talk")
+        listing = self.listing_with_a_vanished(gone)
+        self.assertNotIn(str(gone), listing)
+        self.assertIn(str(self.config / "settings.json"), listing)
+
+    def test_a_vanished_entry_hides_no_change_to_the_others(self):
+        gone = self.config / "projects" / "p" / "s.jsonl"
+        gone.write_text("talk")
+        self.before = self.listing_with_a_vanished(gone)
+        (self.config / "settings.json").write_text('{"x": 1}')
+        (self.config / "planted.md").write_text("new")
+        problems = harness.listing_problems(self.before, self.listing_with_a_vanished(gone), self.config, "vb-token")
+        self.assertTrue(any("settings.json" in p for p in problems))
+        self.assertTrue(any("planted.md" in p for p in problems))
+
+
 class ConfigListingDeletes(ConfigListing):
     def test_a_deleted_real_config_file_is_flagged(self):
         (self.config / "settings.json").unlink()

@@ -27,6 +27,7 @@ harness, driver = bench.harness, bench.driver
 adapter = load(ADAPTER, "adapter")
 PLAN = json.loads((ADAPTER / "plan.json").read_text())
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-5")
+RUNS = PLAN["stage2"]["runs"]
 CALIBRATION_LIMIT = PLAN["stage2"]["budget"]["spent_before_usd"] + PLAN["calibration"]["budget_usd"]
 
 
@@ -52,10 +53,23 @@ class ModelOption(unittest.TestCase):
     def test_no_model_option_is_no_problem_on_any_split(self):
         self.assertEqual(bench.model_problems(None, "test", PLAN), [])
 
-    def test_the_test_and_extra_splits_refuse_a_model(self):
+    def test_the_retired_test_split_and_the_other_splits_refuse_a_model(self):
         for split in ("test", "extra", "made-up"):
             with self.subTest(split=split):
                 self.assertTrue(bench.model_problems("claude-haiku-5-5", split, PLAN))
+
+    def test_the_scored_test_split_takes_the_two_declared_models_and_no_other(self):
+        for model in RUNS:
+            with self.subTest(model=model):
+                self.assertEqual(bench.model_problems(model, "test-L3", PLAN), [])
+        for model in ("claude-sonnet-5-6", "claude-haiku-4", "claude-haiku-5-5 "):
+            with self.subTest(model=model):
+                self.assertIn("--model", " ".join(bench.model_problems(model, "test-L3", PLAN)))
+
+    def test_a_plan_that_declares_no_run_refuses_a_model_on_the_scored_split(self):
+        bare = json.loads(json.dumps(PLAN))
+        bare["stage2"].pop("runs")
+        self.assertTrue(bench.model_problems("claude-haiku-5-5", "test-L3", bare))
 
     def test_an_unknown_model_is_refused(self):
         self.assertTrue(bench.model_problems("claude-haiku-4", "dev", PLAN))
@@ -190,12 +204,10 @@ class RefusedOptions(unittest.TestCase):
 
     refused = refuse
 
-    def test_a_level_goes_with_dev_or_reserve_only(self):
-        for split in ("test", "extra"):
-            with self.subTest(split=split):
-                code, shown = self.refuse(split=split, level="L3")
-                self.assertEqual(code, 1)
-                self.assertIn("--level", shown)
+    def test_a_level_goes_with_dev_reserve_or_test_only(self):
+        code, shown = self.refuse(split="extra", level="L3")
+        self.assertEqual(code, 1)
+        self.assertIn("--level", shown)
 
     def test_a_split_that_does_not_exist_is_refused(self):
         code, shown = self.refuse(split="made-up")
@@ -249,6 +261,106 @@ class RefusedOptions(unittest.TestCase):
                 code, shown = self.refused(max_spend_usd=value)
                 self.assertEqual(code, 1)
                 self.assertIn("--max-spend-usd", shown)
+
+
+class ScoredRuns(unittest.TestCase):
+    """The two runs the plan declares on the scored split test-L3: suite 1 on Haiku and the production run on Opus."""
+
+    lessons = load(PLATFORM / "dream-lessons", "adapter")
+    lessons_plan = json.loads((PLATFORM / "dream-lessons" / "plan.json").read_text())
+    cases = [{"id": f"c{i}", "sessions": [0] * 5} for i in range(8)]
+    ARMS = {"claude-haiku-5-5": ["none", "notes", "automem"], "claude-opus-5-5": ["notes", "automem"]}
+
+    def test_the_plan_declares_suite_1_on_haiku_and_the_production_run_on_opus(self):
+        self.assertEqual(sorted(RUNS), ["claude-haiku-5-5", "claude-opus-5-5"])
+        self.assertEqual((RUNS["claude-haiku-5-5"]["production"], RUNS["claude-opus-5-5"]["production"]), (False, True))
+        self.assertEqual((RUNS["claude-haiku-5-5"]["suites"], RUNS["claude-opus-5-5"]["suites"]), (2, 1))
+        self.assertEqual(PLAN["stage2"]["model"], "claude-opus-5-5")
+        for plan in (PLAN, self.lessons_plan):
+            self.assertEqual(plan["stage2"]["runs"], RUNS)
+            self.assertNotIn("quality_floor", plan["stage2"])
+
+    def test_the_level_names_the_test_split(self):
+        self.assertEqual(bench.resolve_split("test", "L3"), "test-L3")
+
+    def test_each_declared_run_takes_its_own_session_caps(self):
+        for model, entry in RUNS.items():
+            with self.subTest(model=model):
+                self.assertEqual(bench.session_caps(model, "test-L3", PLAN, True), (entry["session_cap_usd"], entry["session_headroom_usd"]))
+        self.assertEqual(bench.session_caps("claude-opus-5-5", "dev-L3", PLAN, True), (0.30, 0.10))
+
+    def test_the_declared_workers_hold_no_more_in_flight_than_each_run_states_for_both_subjects(self):
+        for name, module, arms in (("palace", adapter, ["palace"]), ("lessons", self.lessons, ["lessons"])):
+            for model, entry in RUNS.items():
+                with self.subTest(subject=name, model=model):
+                    chosen = [*self.ARMS[model], *arms]
+                    hold = entry["session_cap_usd"] + entry["session_headroom_usd"]
+                    held = bench.in_flight_usd(module, self.cases, chosen, entry["workers"], hold)
+                    self.assertGreater(held, 0)
+                    self.assertLessEqual(held, entry["max_in_flight_usd"])
+                    self.assertEqual(bench.scored_problems(module, PLAN, "test-L3", self.cases, chosen, model, entry["workers"]), [])
+
+    def test_more_workers_than_the_declared_run_holds_are_refused(self):
+        problems = bench.scored_problems(adapter, PLAN, "test-L3", self.cases, ["none", "notes", "automem", "palace"], "claude-haiku-5-5", 64)
+        self.assertIn("in flight", " ".join(problems))
+
+    def test_no_in_flight_rule_applies_off_the_scored_split(self):
+        self.assertEqual(bench.scored_problems(adapter, PLAN, "dev-L3", self.cases, ["none"], "claude-haiku-5-5", 64), [])
+
+
+class ScoredSplitRun(unittest.TestCase):
+    """`run` on test-L3 with every external check replaced: what it refuses before the token is read."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.token = Path(self.tmp.name) / "token"
+        self.token.write_text("sk-ant-oat01-abc\n")
+        self.token.chmod(0o600)
+        self.closed = json.loads(json.dumps(PLAN))
+        self.closed["calibration"]["open"] = False
+        self.pool = {**adapter.load_cases(), "test-L3": adapter.load_cases()["test"]}
+        for patch in (mock.patch.object(bench, "verify", return_value=[]), mock.patch.object(adapter, "check", return_value=[]),
+                      mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "freeze_problems", return_value=[]),
+                      mock.patch.object(adapter, "load_cases", return_value=self.pool), mock.patch.object(bench, "claude_version", return_value="9.9.9"),
+                      mock.patch.object(bench, "verify_jail", return_value=0)):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def attempt(self, **over):
+        args = namespace(**{"token_file": self.token, "state": Path(self.tmp.name), "split": "test", "level": "L3", "arms": "none,notes,automem",
+                            "workers": 8, "canary": "phrases", **over})
+        with mock.patch.object(bench, "spend", return_value=0) as spent, mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            bench.run(args, adapter, self.closed)
+        return spent.called, shown.getvalue()
+
+    def test_suite_1_on_haiku_and_the_production_run_on_opus_are_admitted(self):
+        self.assertEqual(self.attempt(model="claude-haiku-5-5")[0], True)
+        self.assertEqual(self.attempt(model="claude-opus-5-5", arms="notes,automem", workers=6)[0], True)
+        self.assertEqual(self.attempt(arms="notes,automem", workers=6)[0], True)
+
+    def test_every_other_model_is_refused(self):
+        for model in ("claude-sonnet-5-6", "claude-haiku-4"):
+            with self.subTest(model=model):
+                called, shown = self.attempt(model=model)
+                self.assertFalse(called)
+                self.assertIn("--model", shown)
+
+    def test_the_canary_is_still_required(self):
+        called, shown = self.attempt(model="claude-haiku-5-5", canary=None)
+        self.assertFalse(called)
+        self.assertIn("--canary", shown)
+
+    def test_suite_1_below_the_cluster_floor_is_refused_and_the_production_run_has_its_own_floor(self):
+        called, shown = self.attempt(model="claude-haiku-5-5", per_scale=31)
+        self.assertFalse(called)
+        self.assertIn("independent clusters", shown)
+        self.assertTrue(self.attempt(model="claude-opus-5-5", arms="notes,automem", workers=6, per_scale=31)[0])
+
+    def test_too_many_workers_for_the_declared_run_are_refused(self):
+        called, shown = self.attempt(model="claude-haiku-5-5", workers=64)
+        self.assertFalse(called)
+        self.assertIn("in flight", shown)
 
 
 class ExposedState(unittest.TestCase):

@@ -274,6 +274,47 @@ class PilotOnly(unittest.TestCase):
             self.assertEqual(fake.run.call_args.args[2], 2)
 
 
+    def scored(self, adapter, **over):
+        args = self.args("test", arms="none,notes,automem,palace", canary="c")
+        for key, value in {"level": "L3", "model": "claude-haiku-5-5", **over}.items():
+            setattr(args, key, value)
+        adapter.load_cases = lambda: {**CASES, "test-L3": CASES["test"]}
+        return args
+
+    def test_the_scored_test_split_lifts_the_pilot_rule_for_the_two_declared_runs(self):
+        for model in ("claude-haiku-5-5", "claude-opus-5-5"):
+            with self.subTest(model=model):
+                adapter = self.adapter()
+                status, token, _ = self.run_with(adapter, self.scored(adapter, model=model))
+                self.assertEqual(status, 1)
+                token.assert_called_once()
+
+    def test_the_scored_test_split_still_refuses_another_model_and_a_missing_canary(self):
+        for over in ({"model": "claude-sonnet-5-6"}, {"canary": None}):
+            with self.subTest(over=over):
+                adapter = self.adapter()
+                status, token, _ = self.run_with(adapter, self.scored(adapter, **over))
+                self.assertEqual(status, 1)
+                token.assert_not_called()
+
+    def test_a_scored_run_of_a_pilot_only_adapter_is_not_descriptive_and_runs_its_workloads_in_parallel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            adapter = self.adapter()
+            args = self.scored(adapter, run_id="scored", canary=None)
+            args.state, args.token_file = Path(tmp), Path("t")
+            plan = json.loads((PLATFORM / "memory-palace" / "plan.json").read_text())
+            fake = mock.Mock()
+            fake.run.return_value = {}
+            fake.halted = None
+            with mock.patch.object(bench.driver, "Run", return_value=fake) as made:
+                bench.spend(args, adapter, plan, [], ["none", "notes", "automem", "palace"], "tok", "9.9.9", PLATFORM / "memory-palace" / "FROZEN.sha256")
+            record = json.loads((Path(tmp) / "dream-lessons" / "runs" / "scored" / "run.json").read_text())
+            self.assertNotIn("descriptive", record)
+            self.assertEqual((record["split"], record["model"]), ("test-L3", "claude-haiku-5-5"))
+            self.assertEqual(fake.run.call_args.args[2], 2)
+            self.assertEqual(made.call_args.kwargs["cap"], plan["stage2"]["runs"]["claude-haiku-5-5"]["session_cap_usd"])
+
+
 class Descriptive(unittest.TestCase):
     def cell(self, case, arm, passed, dream=0.0, sessions=2):
         out = {"case": case, "arm": arm, "kind": "workload", "scale": 10, "cluster": "10:1", "invalid": [],

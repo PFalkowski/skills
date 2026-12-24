@@ -1,5 +1,5 @@
-"""value-bench statistics: the primary verdict by `benchmark-skill/METHOD.md` § Verdict precedence, its sizing table, and a
-median-ratio interval with its own labels for the secondary axes."""
+"""value-bench statistics: the primary verdict from `benchmark-skill/scripts/efficient.py analyze`, the METHOD analysis that sizes the
+run, the fixed-design sizing table, and a median-ratio interval with its own labels for the secondary axes."""
 import importlib.util
 import math
 import statistics
@@ -10,44 +10,37 @@ _spec = importlib.util.spec_from_file_location("value_bench_score", _SCORE)
 _score = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_score)
 paired_interval = _score.paired_interval
+_EFFICIENT = _SCORE.with_name("efficient.py")
+_efficient_spec = importlib.util.spec_from_file_location("value_bench_efficient", _EFFICIENT)
+efficient = importlib.util.module_from_spec(_efficient_spec)
+_efficient_spec.loader.exec_module(efficient)
 
 
-def primary_verdict(a, b, control, *, margin, alpha, ceiling=0.90, quality_floor=0.50, min_clusters=1, invalid=False):
-    """METHOD steps 1, 3, 4, 5, 7 to 10 for one suite that is the last allowed (no ladder, no critical cases).
-    a, b and control are per-cluster pass flags in the same cluster order; b is the subject, a the baseline."""
-    n = len(a)
-    if not (n == len(b) == len(control)):
-        raise ValueError("a, b and control must pair cluster by cluster")
-    wins = sum(1 for x, y in zip(a, b) if y and not x)
-    losses = sum(1 for x, y in zip(a, b) if x and not y)
-    out = {"n": n, "wins": wins, "losses": losses, "a_rate": sum(a) / n if n else None, "b_rate": sum(b) / n if n else None,
-           "control_rate": sum(control) / n if n else None, "interval": None, "control_effect": None, "ceiling": False}
+def primary_verdict(strata, a, b, control, *, invalid=False, **decision):
+    """METHOD's analysis, by `efficient.py analyze`, the tool that sized the run: the subject against one baseline over the
+    clusters, one pass flag per cluster and arm, the scales as strata. `strata`, `a` (the baseline), `b` (the subject) and `control`
+    (None when the run has none) map a cluster to its scale and its flags. The decision names `margin`, `alpha`, `suites`,
+    `min_clusters`, `ceiling_rate` and `production`, as efficient.py reads them."""
+    n = len(strata)
+    wins = sum(1 for k in strata if b[k] and not a[k])
+    losses = sum(1 for k in strata if a[k] and not b[k])
+    out = {"n": n, "wins": wins, "losses": losses, "a_rate": sum(a.values()) / n if n else None, "b_rate": sum(b.values()) / n if n else None,
+           "control_rate": sum(control.values()) / n if n and control else None, "interval": None, "effect": None}
 
     def verdict(word, reason):
         return dict(out, verdict=word, reason=reason)
 
     if invalid:
         return verdict("INVALID", "too many invalid cells")
-    if ceiling <= 2 * margin:
-        return verdict("INVALID", "ceiling rate at or below twice the margin")
-    if n == 0 or n < min_clusters:
-        return verdict("INCONCLUSIVE", f"{n} clusters, fewer than the planned minimum {min_clusters}")
-    low, high = paired_interval(wins, losses, n, alpha)
-    out["interval"] = [low, high]
-    if high < -margin:
-        return verdict("REGRESSION", "interval wholly below -m")
-    if out["a_rate"] <= margin:
-        return verdict("INCONCLUSIVE", "floor effect")
-    out["ceiling"] = out["a_rate"] >= ceiling
-    gained = sum(1 for c, x in zip(control, a) if x and not c) - sum(1 for c, x in zip(control, a) if c and not x)
-    out["control_effect"] = gained / n
-    if out["control_effect"] <= margin:
-        return verdict("INCONCLUSIVE", "skill not visible: the baseline does not beat the control by more than m")
-    if low > margin and out["b_rate"] >= quality_floor:
-        return verdict("IMPROVEMENT", "interval wholly above +m")
-    if low >= -margin and high <= margin and out["b_rate"] >= quality_floor:
-        return verdict("NO_MEANINGFUL_CHANGE", "interval wholly inside [-m, +m]")
-    return verdict("INCONCLUSIVE", "ceiling" if out["ceiling"] else "interval spans a margin")
+    if n == 0 or n < decision.get("min_clusters", 1):
+        return verdict("INCONCLUSIVE", f"{n} clusters, fewer than the planned minimum {decision.get('min_clusters', 1)}")
+    rows = [{"case": k, "arm": arm, "pass": bool(flags[k])} for k in strata for arm, flags in (("0", a), ("1", b), ("control", control)) if flags]
+    spec = {"seed": 0, "edits": ["subject"], "cases": [{"id": k, "stratum": str(scale)} for k, scale in strata.items()], "looks": [1.0],
+            "control_fraction": 1.0, "decision": decision}
+    sched = efficient.schedule(spec)
+    claim = efficient.evaluate(spec, sched, *efficient.to_obs(spec, sched, rows))["claims"]["full"]
+    out.update(interval=claim.get("interval"), effect=claim.get("effect"))
+    return verdict(claim["verdict"], claim["reason"])
 
 
 def sizing_row(n, margin, alpha):

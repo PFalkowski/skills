@@ -420,7 +420,10 @@ def config_listing(paths):
     for base in paths:
         files = [base] if base.is_file() else [Path(d) / f for d, _, names in os.walk(base) for f in names]
         for path in files:
-            info = os.lstat(path)
+            try:
+                info = os.lstat(path)
+            except FileNotFoundError:
+                continue
             listing[str(path)] = (info.st_size, info.st_mtime_ns)
     return listing
 

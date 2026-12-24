@@ -1,6 +1,7 @@
 """dream-lessons adapter: the memory-palace experiment's facts, cases and baselines, with the dream's lessons store as the
 subject arm. It loads that experiment's adapter as a private copy and never edits it, so its freeze holds. The adapter is
-pilot-only: `bench.py run` refuses every split but dev for it, and a dev run is descriptive, with no verdict."""
+pilot-only: `bench.py run` refuses every split but dev for it, and a dev run is descriptive, with no verdict. The scored split
+`test-L3` is the exception, for the runs the plan declares."""
 import importlib.util
 import json
 import re

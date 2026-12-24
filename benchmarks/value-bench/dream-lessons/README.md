@@ -25,7 +25,7 @@ The skill folder is pinned to the git tree named in [plan.json](plan.json); `che
 
 ## Pilot only
 
-The adapter sets `PILOT_ONLY`. `bench.py run` refuses every split but `dev` for it, before it reads the token. A dev run is descriptive: `run.json` carries `"descriptive": true` and `score` prints counts, with no verdict, no interval and no claim. The plan's budget is $25: a session cap of $0.50 plus $0.25 headroom is a $0.75 hold, one workload of four arms (5 sessions each, the lessons arm with 4 dream sessions more) reserves 24 holds, about $18, and one workload runs at a time.
+The adapter sets `PILOT_ONLY`. `bench.py run` refuses every split but `dev` for it, before it reads the token, except the scored split `test-L3` (`--split test --level L3`) for the two runs the plan declares: there the adapter runs like the palace's, its workloads in parallel and scored, with its dream sessions between workload sessions and counted in its cost. A dev run is descriptive: `run.json` carries `"descriptive": true` and `score` prints counts, with no verdict, no interval and no claim. The plan's budget is $25: a session cap of $0.50 plus $0.25 headroom is a $0.75 hold, one workload of four arms (5 sessions each, the lessons arm with 4 dream sessions more) reserves 24 holds, about $18, and one workload runs at a time.
 
 The scored run, the sizing and the wording of the dream's skill text wait for the pilot's counts and the owner.
 
