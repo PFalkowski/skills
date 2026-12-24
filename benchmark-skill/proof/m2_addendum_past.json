@@ -1,0 +1,208 @@
+[
+ {
+  "run": "disk-space script, sonnet",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "block_for_non_inferior_only": {
+   "full": "INCONCLUSIVE skill not visible"
+  },
+  "block_for_every_claim": {
+   "full": "INCONCLUSIVE skill not visible"
+  },
+  "interval_at_last_look": [
+   0.1619,
+   0.4122
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), sonnet",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "INCONCLUSIVE futility"
+  },
+  "block_for_every_claim": {
+   "full": "INCONCLUSIVE futility"
+  },
+  "interval_at_last_look": [
+   -0.2121,
+   0.3449
+  ],
+  "changes": false
+ },
+ {
+  "run": "manager save-tokens rung 2 (443-444), sonnet",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "the run would go on: waiting for look 2"
+  },
+  "block_for_every_claim": {
+   "full": "the run would go on: waiting for look 2"
+  },
+  "interval_at_last_look": [
+   -0.1118,
+   0.3144
+  ],
+  "changes": false
+ },
+ {
+  "run": "disk-space script, opus",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "block_for_non_inferior_only": {
+   "full": "INCONCLUSIVE skill not visible"
+  },
+  "block_for_every_claim": {
+   "full": "INCONCLUSIVE skill not visible"
+  },
+  "interval_at_last_look": [
+   0.0422,
+   0.4023
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), opus",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "INCONCLUSIVE quality floor or critical case not met"
+  },
+  "block_for_every_claim": {
+   "full": "INCONCLUSIVE quality floor or critical case not met"
+  },
+  "interval_at_last_look": [
+   -0.5865,
+   0.7465
+  ],
+  "changes": false
+ },
+ {
+  "run": "manager save-tokens rung 2 (443-444), opus",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "INCONCLUSIVE interval straddles the margin"
+  },
+  "block_for_every_claim": {
+   "full": "INCONCLUSIVE interval straddles the margin"
+  },
+  "interval_at_last_look": [
+   -0.5049,
+   0.1949
+  ],
+  "changes": false
+ },
+ {
+  "run": "skill surface, claude-sonnet-5-5; published under efficient.py of 0df02f8",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "IMPROVEMENT"
+  },
+  "block_for_every_claim": {
+   "full": "IMPROVEMENT"
+  },
+  "interval_at_last_look": [
+   0.0191,
+   0.1184
+  ],
+  "changes": false
+ },
+ {
+  "run": "skill surface, claude-opus-5-5; published under efficient.py of 0df02f8",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "block_for_non_inferior_only": {
+   "full": "IMPROVEMENT"
+  },
+  "block_for_every_claim": {
+   "full": "IMPROVEMENT"
+  },
+  "interval_at_last_look": [
+   0.0105,
+   0.127
+  ],
+  "changes": false
+ },
+ {
+  "run": "go-go-go background wait, opus",
+  "published": "IMPROVEMENT",
+  "interval": [
+   0.325,
+   0.595
+  ],
+  "changes": false
+ },
+ {
+  "run": "slice review (439), opus",
+  "published": "IMPROVEMENT",
+  "interval": [
+   0.279,
+   0.636
+  ],
+  "changes": false
+ },
+ {
+  "run": "slice review (439), sonnet",
+  "published": "IMPROVEMENT",
+  "interval": [
+   0.305,
+   0.636
+  ],
+  "changes": false
+ },
+ {
+  "run": "filing bar (440), sonnet",
+  "published": "IMPROVEMENT",
+  "interval": [
+   0.163,
+   0.465
+  ],
+  "changes": false
+ },
+ {
+  "run": "filing bar (440), opus",
+  "published": "IMPROVEMENT",
+  "interval": [
+   0.186,
+   0.492
+  ],
+  "changes": false
+ },
+ {
+  "run": "light tier (441), opus",
+  "published": "REGRESSION",
+  "interval": [
+   0.041,
+   0.449
+  ],
+  "changes": false
+ },
+ {
+  "run": "light tier (441), sonnet",
+  "published": "INCONCLUSIVE",
+  "interval": [
+   0.059,
+   0.473
+  ],
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), sonnet, step 2: its rows are not in the repository and no interval of A over the control is recorded, so M1 cannot be computed",
+  "published": "NO_MEANINGFUL_CHANGE",
+  "interval": [
+   -0.0452,
+   0.0879
+  ],
+  "changes": false
+ },
+ {
+  "run": "unslop on real prose; a critical case failed, which no margin rule reaches",
+  "published": "REGRESSION",
+  "interval": null,
+  "changes": false
+ }
+]
