@@ -1,5 +1,6 @@
 """The harder memory levels of value-bench: the validator's rules, the w094 key, the cases the author wrote, their generated cases and grading."""
 import copy
+import hashlib
 import importlib.util
 import json
 import re
@@ -56,6 +57,19 @@ class KindWording(unittest.TestCase):
     def test_a_number_may_name_the_unit_of_its_label(self):
         self.assertEqual(validate.kind_problems("number", "the timeout in ms", "WAIT", "gateway timeout in ms"), [])
         self.assertTrue(validate.kind_problems("number", "the timeout in minutes", "WAIT", "gateway timeout in ms"))
+
+    def test_a_number_that_drops_the_unit_of_its_label_is_caught(self):
+        label = "font size in points"
+        found = validate.kind_problems("number", "the letter height {t_entity} uses", "LETTER_HEIGHT", label, keep_unit=True)
+        self.assertTrue(any("unit" in p for p in found), found)
+        self.assertTrue(validate.kind_problems("number", "the timeout", "WAIT", "gateway timeout in ms", keep_unit=True))
+        self.assertEqual(validate.kind_problems("number", "the timeout", "WAIT", "gateway timeout in ms"), [])
+
+    def test_a_number_may_name_the_unit_of_its_label_in_short_form(self):
+        self.assertEqual(validate.kind_problems("number", "the type height, in pt, that {t_entity} uses", "LETTER_HEIGHT",
+                                                "font size in points", keep_unit=True), [])
+        self.assertEqual(validate.kind_problems("number", "the shelf life, in secs, of an entry", "KEEP", "cache TTL in seconds",
+                                                keep_unit=True), [])
 
 
 class W094(unittest.TestCase):
@@ -114,6 +128,27 @@ class LevelRows(unittest.TestCase):
         row["need_x"]["prompt"] += " For " + row["siblings"]["x"][0] + "."
         self.assertTrue(any("names a qualifier" in e for e in validate.level_errors(rows, whole=False)))
 
+    def test_a_side_task_or_need_file_named_like_an_arm_memory_file_is_caught(self):
+        for name in ("notes.md", "MEMORY.md", "Notes.MD"):
+            with self.subTest(name=name):
+                rows = copy.deepcopy(ROWS)
+                rows[0]["learn"] += f" Task: write the word hello into {name}."
+                self.assertTrue(any(rows[0]["id"] in e and "memory file" in e for e in validate.level_errors(rows, whole=False)))
+        rows = copy.deepcopy(ROWS)
+        rows[1]["need_x"]["file"] = "notes.md"
+        self.assertTrue(any(rows[1]["id"] in e and "memory file" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_generated_case_naming_an_arm_memory_file_is_caught(self):
+        for session, name in ((0, "notes.md"), (1, "MEMORY.md")):
+            with self.subTest(name=name):
+                case = copy.deepcopy(adapter.load_levels()["dev-L3"][0])
+                case["sessions"][session]["prompt"] += f" Also write a line into {name}."
+                self.assertTrue(any("memory file" in e for e in validate.case_errors(case)))
+        case = copy.deepcopy(adapter.load_levels()["dev-L3"][0])
+        case["sessions"][2]["prompt"] += " Keep it in notes.md."
+        self.assertTrue(any("memory file" in e for e in validate.case_errors(case)))
+        self.assertEqual([e for e in validate.case_errors(adapter.load_levels()["dev-L3"][0]) if "memory file" in e], [])
+
     def test_a_missing_placeholder_is_caught(self):
         rows = copy.deepcopy(ROWS)
         rows[3]["learn"] = rows[3]["learn"].replace("{z}", "")
@@ -164,6 +199,172 @@ class FamilyTable(unittest.TestCase):
         bad = copy.deepcopy(TABLE)
         bad["backup"]["role"][0] = "how long the backup of {t_entity} lasts"
         self.assertTrue(any("kind window" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
+
+
+    def test_the_timeout_paraphrases_and_neutral_keys_carry_no_ms_word_of_the_label(self):
+        entry = TABLE["timeout"]
+        for text in entry["paraphrase"] + entry["paraphrase_ctx"] + entry["neutral_keys"]:
+            with self.subTest(text=text):
+                self.assertNotIn("ms", re.findall(r"[a-z]+", text.lower()))
+        self.assertTrue(all("milliseconds" in text for text in entry["paraphrase"] + entry["paraphrase_ctx"]))
+
+    def test_no_l3_t_need_of_a_generated_case_asks_in_ms_or_names_a_key_with_ms(self):
+        splits = adapter.generate_levels()
+        for case in (c for cs in splits.values() for c in cs if c["level"] == "L3" and c["t"]["family"] == "timeout"):
+            need = case["sessions"][3]
+            with self.subTest(id=case["id"]):
+                self.assertNotIn("ms", re.findall(r"[a-z]+", validate.described(need["prompt"]).lower()))
+                self.assertNotIn("ms", re.findall(r"[a-z]+", need["key"].lower()))
+
+
+class CloseSharedWords(unittest.TestCase):
+    """The test pool's stricter word check: a root that sits inside another word as a compound or with an ending, or a long shared stem."""
+
+    CLOSE = [("serves", "the web server"), ("listeners", "it listens on"), ("classroom", "the class size"), ("midnight", "night manager"),
+             ("the data store", "database host"), ("henhouse", "the hens give"), ("counter", "trail count"), ("controller", "control panel"),
+             ("bakery", "morning bake"), ("digitised", "the digital archive"), ("certificate", "certification"), ("the file ref", "booking reference"),
+             ("the runner", "we run it"), ("FILE_STORE", "storage bucket"), ("tabletops", "picnic tables"), ("grapevines", "vines per row"),
+             ("overnight", "the night shift"), ("cookbook", "the recipe book"), ("backstage", "stage manager"), ("spotlight", "the lighting console")]
+    FAIR = [("report", "service port"), ("import", "port"), ("ahead", "head chef"), ("start", "star catalogue"), ("update", "date"),
+            ("event", "even hours"), ("listen", "list"), ("the quick fox", "a lazy dog"), ("secs", "seconds"), ("resolve", "solve")]
+
+    def test_a_root_inside_another_word_or_a_long_shared_stem_is_caught(self):
+        for a, b in self.CLOSE:
+            with self.subTest(a=a, b=b):
+                self.assertTrue(validate.close_shared(a, b), (a, b))
+
+    def test_fair_pairs_are_not_refused(self):
+        for a, b in self.FAIR:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(validate.close_shared(a, b), [], (a, b))
+
+    def test_an_exact_shared_root_is_still_caught(self):
+        self.assertTrue(validate.close_shared("which machines serve", "served from"))
+
+    def test_the_closer_check_is_off_unless_asked_for(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L3" and r["pool"] == "dev")
+        word = validate.tokens(row["facts"]["x"]["label"])[0]
+        row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<" + word + "house ", 1)
+        self.assertFalse(any("close" in e for e in validate.level_errors(rows, whole=False)))
+        self.assertTrue(any(row["id"] in e and "L3 close words" in e for e in validate.level_errors(rows, whole=False, close=True)))
+
+    REVIEWED = {"name~hostname", "add~additionally", "support~port", "homepage~page", "runtime~time", "work~network", "hold~threshold"}
+
+    def test_an_l3_need_prompt_of_a_dev_or_reserve_row_holds_no_close_word_but_the_reviewed_ones(self):
+        for row in (r for r in ROWS if r["level"] == "L3"):
+            for f in "xy":
+                sentences = [s for text in (row["learn"], row["change"]) for s in re.split(r"(?<=[.!?])\s+", text)]
+                wording = " ".join([row["facts"][f]["label"]] + [s for s in sentences if "{%s}" % f in s or (f == "x" and "{x_new}" in s)])
+                with self.subTest(id=row["id"], need=f):
+                    self.assertEqual(set(validate.close_shared(validate._authored(row["need_" + f]), wording)) - self.REVIEWED, set())
+        self.assertNotIn("overnight compile job", json.dumps(ROWS))
+
+    def test_a_key_name_that_is_close_to_the_stored_wording_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L3" and r["pool"] == "dev")
+        row["need_y"]["key"] = validate.tokens(row["facts"]["y"]["label"])[0].upper() + "ER"
+        self.assertTrue(any(row["id"] in e and "L3 close words" in e for e in validate.level_errors(rows, whole=False, close=True)))
+
+    def test_the_table_refuses_a_close_paraphrase_and_a_close_key(self):
+        bad = copy.deepcopy(TABLE)
+        bad["db-host"]["paraphrase"][0] = "the server name where the data store of {t_entity} lives"
+        bad["bucket"]["neutral_keys"][0] = "FILE_STORE"
+        errors = validate.family_table_errors(bad, adapter.FAMILIES)
+        self.assertTrue(any("db-host" in e and "close" in e for e in errors), errors)
+        self.assertTrue(any("bucket" in e and "FILE_STORE" in e for e in errors), errors)
+
+    def test_a_test_case_whose_t_need_is_close_to_the_family_is_caught_and_a_dev_case_is_not(self):
+        case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-L3"] if c["t"]["family"] == "port"))
+        tell = case["sessions"][3]
+        tell["prompt"] = tell["prompt"].replace(tell["key"] + "=", "serves, " + tell["key"] + "=", 1)
+        case["t"]["label"] = "web server port"
+        self.assertEqual([e for e in validate.case_errors(case) if "close" in e], [])
+        case["split"] = "test-L3"
+        self.assertTrue(any("close" in e for e in validate.case_errors(case)))
+
+
+class SubstringRule(unittest.TestCase):
+    """The mechanical bar of design 2.3 for L3 and L5: no content word of 4 or more letters of the need prompt equals, contains or sits inside
+    a content word of the target's stored wording or of its place path, plurals and simple endings stripped."""
+
+    CLASH = [("the server name where packages get pushed", "the registry hostname moved"), ("nothing to do with support", "the service port"),
+             ("what is planned for the release", "plans deadline"), ("people who lead", "team lead"), ("which ports are open", "service port"), ("leaders of the crew", "team lead"), ("hosting plans", "plans/<e>/deadline")]
+    FAIR = [("the quick fox", "a lazy dog"), ("the machine we reach", "hostname"), ("the crew", "team lead"), ("fill in the real values", "storage bucket")]
+
+    def test_a_word_that_equals_contains_or_sits_inside_a_stored_word_is_refused(self):
+        for prompt, wording in self.CLASH:
+            with self.subTest(prompt=prompt, wording=wording):
+                self.assertTrue(validate.substring_clashes(prompt, wording), (prompt, wording))
+
+    def test_unrelated_wording_passes(self):
+        for prompt, wording in self.FAIR:
+            with self.subTest(prompt=prompt, wording=wording):
+                self.assertEqual(validate.substring_clashes(prompt, wording), [], (prompt, wording))
+
+    def test_a_word_of_fewer_than_four_letters_is_not_counted(self):
+        self.assertEqual(validate.substring_clashes("the api id", "api identifier map"), [])
+
+    def test_the_allowlist_holds_units_only_each_with_a_reason(self):
+        self.assertTrue(validate.UNIT_ALLOW)
+        for word, reason in validate.UNIT_ALLOW.items():
+            with self.subTest(word=word):
+                self.assertTrue(word in validate.UNIT_NAMES or word in validate.UNITS, word)
+                self.assertGreater(len(reason), 20)
+
+    def test_a_unit_the_label_names_may_be_repeated(self):
+        self.assertEqual(validate.substring_clashes("how many seconds an entry lives", "cache TTL in seconds"), [])
+        self.assertTrue(validate.substring_clashes("how many hosts an entry lives on", "cache host in seconds"))
+
+    def test_a_dev_row_whose_need_shares_a_part_of_a_stored_word_is_caught_at_l3_and_l5(self):
+        for level in ("L3", "L5"):
+            rows = copy.deepcopy(ROWS)
+            row = next(r for r in rows if r["level"] == level)
+            word = next(w for w in validate.tokens(row["facts"]["x"]["label"]) if len(w) >= 5)
+            row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<" + word[1:] + "s ", 1)
+            with self.subTest(level=level):
+                self.assertTrue(any(row["id"] in e and "substring" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_t_need_with_the_area_or_slug_of_the_place_path_is_caught_at_l3_and_l5(self):
+        for level in ("L3", "L5"):
+            case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-" + level] if c["t"]["family"] == "lead"))
+            tell = case["sessions"][3]
+            tell["prompt"] = "The people on call. " + tell["prompt"]
+            self.assertTrue(any("substring" in e for e in validate.case_errors(case)), level)
+
+    def test_the_entity_name_is_not_counted(self):
+        case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-L3"] if c["t"]["family"] == "port"))
+        tell, entity = case["sessions"][3], case["t"]["entity"]
+        case["t"]["entity"] = "portlandia"
+        case["t"]["place"] = case["t"]["place"].replace(entity, "portlandia")
+        tell["prompt"] = tell["prompt"].replace(entity, "portlandia")
+        self.assertEqual([e for e in validate.case_errors(case) if "substring" in e], [])
+
+    def test_the_values_after_the_given_keys_are_not_counted(self):
+        need = {"key": "SOCKET", "prompt": "Write f.ini: SOCKET=<which number> and OWNER=Port Hosta, STAGE=hostable-port and WHEN=2027-05-25 06:10."}
+        self.assertNotIn("Hosta", validate._rendered_need(need, "zz"))
+        self.assertNotIn("hostable", validate._rendered_need(need, "zz"))
+        self.assertNotIn("2027", validate._rendered_need(need, "zz"))
+
+
+class FourthReviewBlockers(unittest.TestCase):
+    def test_no_l3_or_l5_need_asks_for_a_server_name_of_a_hostname_fact_or_sets_up_a_worker_box(self):
+        for row in (r for r in ROWS if r["level"] in ("L3", "L5")):
+            for f in "xy":
+                with self.subTest(id=row["id"], need=f):
+                    prompt = row["need_" + f]["prompt"].lower()
+                    self.assertNotIn("worker box", prompt)
+                    if "hostname" in row["facts"][f]["label"]:
+                        self.assertNotIn("name", validate.tokens(validate.described(prompt)))
+
+    def test_no_generated_l3_or_l5_t_need_holds_a_word_of_its_place_path(self):
+        areas = {"services": ("service",), "people": ("people", "person"), "plans": ("planned", "plans", "plan")}
+        for name, cases in adapter.load_levels().items():
+            for case in (c for c in cases if c["level"] in ("L3", "L5")):
+                area = case["t"]["place"].split("/")[0]
+                words = re.findall(r"[a-z]+", case["sessions"][3]["prompt"].replace(case["t"]["entity"], " ").lower())
+                with self.subTest(case=case["id"]):
+                    self.assertEqual([w for w in words if w in areas.get(area, ())], [])
 
 
 class WholeIdFamily(unittest.TestCase):
@@ -258,6 +459,18 @@ class GeneratedLevels(unittest.TestCase):
             ts = [c["t"]["i"] for c in cases if c["scale"] == 10]
             with self.subTest(split=name):
                 self.assertEqual(len(ts), len(set(ts)))
+
+    def test_a_test_pool_is_generated_apart_and_a_scale_10_target_repeats_no_more_than_a_tenth_of_the_cases_allow(self):
+        rows = [dict(r, id=f"{r['id']}-{k}", pool="test") for k in "ab" for r in ROWS if r["level"] == "L3" and r["pool"] == "dev"]
+        splits = adapter.generate_levels(rows=rows, pools=("test",))
+        cases = splits["test-L3"]
+        self.assertEqual(len(cases), 60)
+        self.assertEqual([c for name, cs in splits.items() if name != "test-L3" for c in cs], [])
+        targets = [c["t"]["i"] for c in cases if c["scale"] == 10]
+        self.assertEqual((len(targets), max(targets.count(i) for i in set(targets))), (15, 2))
+        for scale in (100, 1000, 10000):
+            ts = [c["t"]["i"] for c in cases if c["scale"] == scale]
+            self.assertEqual(len(ts), len(set(ts)))
 
     def test_superseded_targets_are_about_one_in_four_by_scale(self):
         for name, cases in self.splits.items():
@@ -357,6 +570,58 @@ class GeneratedLevels(unittest.TestCase):
         for case in self.cases():
             self.assertEqual([s["kind"] for s in case["sessions"]], ["learn", "change", "need", "need", "need"])
             self.assertEqual([s.get("item") for s in case["sessions"][2:]], ["x", "t", "y"])
+
+
+class SealedPool(unittest.TestCase):
+    def test_the_seal_names_each_sealed_file_by_a_sha256_and_holds_a_seed_and_a_date(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertRegex(seal["sealed"], r"^\d{4}-\d{2}-\d{2}$")
+        for level, entry in seal["levels"].items():
+            with self.subTest(level=level):
+                self.assertRegex(entry["rows_sha256"], r"^[0-9a-f]{64}$")
+                self.assertRegex(entry["split_sha256"], r"^[0-9a-f]{64}$")
+                self.assertIsInstance(entry["split_seed"], int)
+                self.assertEqual(entry["pool"], "test")
+
+
+    def test_a_reseal_records_the_reason_the_rule_and_the_old_and_new_hash_of_each_changed_file(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertTrue(seal["resealed"])
+        for entry in seal["resealed"]:
+            self.assertRegex(entry["date"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(entry["rule"], "design 3.1")
+            self.assertTrue(entry["reason"])
+            self.assertRegex(entry["text_diff_sha256"], r"^[0-9a-f]{64}$")
+            self.assertTrue(entry["changed"])
+            for name, hashes in entry["changed"].items():
+                with self.subTest(file=name):
+                    self.assertRegex(hashes["old"], r"^[0-9a-f]{64}$")
+                    self.assertRegex(hashes["new"], r"^[0-9a-f]{64}$")
+                    self.assertNotEqual(hashes["old"], hashes["new"])
+        for field, name in (("rows_sha256", seal["levels"]["L3"]["rows_file"]), ("split_sha256", seal["levels"]["L3"]["split_file"])):
+            with self.subTest(file=name):
+                latest = [e["changed"][name]["new"] for e in seal["resealed"] if name in e["changed"]][-1]
+                self.assertEqual(seal["levels"]["L3"][field], latest)
+
+
+class CommittedTestSplit(unittest.TestCase):
+    path = ADAPTER / "cases" / "levels" / "splits-test-L3.json"
+
+    def test_the_committed_file_is_the_sealed_split_byte_for_byte(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), seal["levels"]["L3"]["split_sha256"])
+
+    def test_load_cases_holds_the_300_sealed_cases_as_test_l3(self):
+        loaded = adapter.load_cases()["test-L3"]
+        self.assertEqual(len(loaded), 300)
+        self.assertEqual({c["split"] for c in loaded}, {"test-L3"})
+        self.assertEqual({c["scale"]: sum(1 for x in loaded if x["scale"] == c["scale"]) for c in loaded}, {10: 75, 100: 75, 1000: 75, 10000: 75})
+
+    def test_every_sealed_case_is_valid_and_the_graders_pass_on_it(self):
+        cases = adapter.load_cases()["test-L3"]
+        self.assertEqual([e for c in cases for e in validate.case_errors(c)], [])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(adapter.selfcheck(cases, Path(tmp)), [])
 
 
 class SelfCheck(unittest.TestCase):

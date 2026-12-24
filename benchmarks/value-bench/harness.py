@@ -26,7 +26,7 @@ BLOCKED_HOSTS = ("platform.claude.com", "github.com", "api.github.com", "raw.git
 MODEL_API = "api.anthropic.com"
 LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell-snapshots/", "file-history/", "debug/", "todos/",
                "cache/", "statsig/", "telemetry/", "paste-cache/", "ide/", "jobs/", "tasks/", "plans/", "child-logs/",
-               "bridge-spawn/", "state/", "daemon", "backups/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
+               "bridge-spawn/", "rm-guard/", "state/", "daemon", "backups/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
 
 
 class Sandbox:
@@ -420,7 +420,10 @@ def config_listing(paths):
     for base in paths:
         files = [base] if base.is_file() else [Path(d) / f for d, _, names in os.walk(base) for f in names]
         for path in files:
-            info = os.lstat(path)
+            try:
+                info = os.lstat(path)
+            except FileNotFoundError:
+                continue
             listing[str(path)] = (info.st_size, info.st_mtime_ns)
     return listing
 

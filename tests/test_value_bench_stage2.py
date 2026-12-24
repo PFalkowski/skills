@@ -79,32 +79,77 @@ class TokenMode(unittest.TestCase):
 
 
 class Verdict(unittest.TestCase):
-    def verdict(self, a, b, control, **kw):
-        return stats.primary_verdict(a, b, control, margin=0.10, alpha=0.025, **kw)["verdict"]
+    """The primary verdict is `efficient.py analyze`: IMPROVEMENT when the interval of subject minus baseline lies above 0."""
 
-    def test_every_branch(self):
-        n = 160
-        good, bad = [True] * n, [False] * n
-        half = [i % 2 == 0 for i in range(n)]
-        self.assertEqual(self.verdict(good, good, bad, invalid=True), "INVALID")
-        self.assertEqual(self.verdict(good, good, bad, ceiling=0.2), "INVALID")
-        self.assertEqual(self.verdict(good, good, bad, min_clusters=200), "INCONCLUSIVE")
-        self.assertEqual(self.verdict(good, bad, bad), "REGRESSION")
-        self.assertEqual(stats.primary_verdict([i < 10 for i in range(n)], good, bad, margin=0.10, alpha=0.025)["reason"], "floor effect")
-        self.assertTrue(stats.primary_verdict(half, half, half, margin=0.10, alpha=0.025)["reason"].startswith("skill not visible"))
-        self.assertEqual(self.verdict(half, good, bad), "IMPROVEMENT")
-        self.assertEqual(self.verdict(half, half, bad), "NO_MEANINGFUL_CHANGE")
-        ceiling = stats.primary_verdict(good[:150] + bad[:10], good[:140] + bad[:20], bad, margin=0.10, alpha=0.025)
-        self.assertEqual((ceiling["verdict"], ceiling["reason"], ceiling["ceiling"]), ("INCONCLUSIVE", "ceiling", True))
-        wide = [i % 4 == 0 for i in range(n)]
-        self.assertEqual(stats.primary_verdict(half, [x != (i % 8 == 0) for i, x in enumerate(half)], bad, margin=0.10, alpha=0.025)["reason"],
-                         "interval spans a margin")
-        self.assertEqual(self.verdict(half, wide, bad), "REGRESSION")
+    SCALES = ["10"] * 10 + ["100"] * 40 + ["1000"] * 40 + ["10000"] * 40
+    DECISION = dict(margin=0.10, alpha=0.025, suites=2, min_clusters=120, ceiling_rate=0.90)
 
-    def test_quality_floor_blocks_promotion(self):
-        a = [i < 30 for i in range(160)]
-        b = [i < 70 for i in range(160)]
-        self.assertEqual(self.verdict(a, b, [False] * 160, quality_floor=0.5), "INCONCLUSIVE")
+    def run_of(self, both, only_b, only_a, neither, control=False, **decision):
+        """130 clusters: how many pass under both arms, only under the subject, only under the baseline, under neither."""
+        pairs = [(True, True)] * both + [(False, True)] * only_b + [(True, False)] * only_a + [(False, False)] * neither
+        keys = [f"c{i}" for i in range(len(pairs))]
+        strata = {k: self.SCALES[i % len(self.SCALES)] for i, k in enumerate(keys)}
+        flags = lambda column: {k: pair[column] for k, pair in zip(keys, pairs)}  # noqa: E731
+        return stats.primary_verdict(strata, flags(0), flags(1), None if control is None else {k: control for k in keys}, **{**self.DECISION, **decision})
+
+    def test_an_interval_above_zero_is_an_improvement_even_when_it_does_not_clear_the_margin(self):
+        got = self.run_of(20, 25, 5, 80)
+        self.assertEqual(got["verdict"], "IMPROVEMENT")
+        self.assertTrue(0 < got["interval"][0] < 0.10)
+
+    def test_the_subject_need_not_pass_half_the_workloads(self):
+        got = self.run_of(20, 25, 5, 80)
+        self.assertLess(got["b_rate"], 0.50)
+        self.assertEqual(got["verdict"], "IMPROVEMENT")
+
+    def test_an_interval_that_reaches_zero_is_not_an_improvement(self):
+        self.assertNotEqual(self.run_of(25, 25, 10, 70)["verdict"], "IMPROVEMENT")
+
+    def test_an_interval_below_zero_is_a_regression(self):
+        got = self.run_of(10, 0, 25, 95)
+        self.assertEqual((got["verdict"], got["reason"]), ("REGRESSION", "interval below 0"))
+        self.assertLess(got["interval"][1], 0)
+
+    def test_the_verdict_carries_the_interval_of_every_scale_from_efficient(self):
+        got = self.run_of(20, 25, 5, 80)
+        self.assertEqual(sorted(got["strata"]), ["10", "100", "1000", "10000"])
+        for scale, row in got["strata"].items():
+            self.assertEqual(sorted(row), ["cases", "effect", "interval"], scale)
+            self.assertLessEqual(row["interval"][0], row["effect"])
+            self.assertGreaterEqual(row["interval"][1], row["effect"])
+        self.assertEqual(sum(row["cases"] for row in got["strata"].values()), 130)
+
+    def test_a_verdict_that_was_not_analysed_has_no_strata(self):
+        self.assertIsNone(self.run_of(20, 25, 5, 80, invalid=True)["strata"])
+        self.assertIsNone(self.run_of(20, 25, 5, 80, min_clusters=200)["strata"])
+
+    def test_no_difference_is_no_meaningful_change(self):
+        self.assertEqual(self.run_of(30, 0, 0, 100)["verdict"], "NO_MEANINGFUL_CHANGE")
+
+    def test_a_baseline_at_the_floor_is_inconclusive(self):
+        got = self.run_of(5, 40, 0, 85)
+        self.assertEqual((got["verdict"], got["reason"]), ("INCONCLUSIVE", "floor effect"))
+
+    def test_a_baseline_the_control_matches_is_inconclusive(self):
+        got = self.run_of(20, 25, 5, 80, control=True)
+        self.assertEqual((got["verdict"], got["reason"]), ("INCONCLUSIVE", "skill not visible"))
+
+    def test_too_few_clusters_or_too_many_invalid_cells_decide_nothing(self):
+        self.assertEqual(self.run_of(20, 25, 5, 80, min_clusters=200)["verdict"], "INCONCLUSIVE")
+        self.assertEqual(self.run_of(20, 25, 5, 80, invalid=True)["verdict"], "INVALID")
+        self.assertEqual(stats.primary_verdict({}, {}, {}, {}, **self.DECISION)["verdict"], "INCONCLUSIVE")
+
+    def test_a_production_run_needs_no_control_and_reports_a_gain_or_a_loss(self):
+        gain = self.run_of(20, 25, 5, 80, control=None, production=True, min_clusters=1)
+        self.assertEqual(gain["verdict"], "IMPROVEMENT")
+        self.assertIsNone(gain["control_rate"])
+        self.assertEqual(self.run_of(10, 0, 25, 95, control=None, production=True, min_clusters=1)["verdict"], "REGRESSION")
+
+    def test_the_verdict_comes_from_the_frozen_efficient_py(self):
+        self.assertEqual(stats.efficient.__file__, str(stats._EFFICIENT))
+        frozen = {line.split("  ", 1)[1] for line in (ADAPTER / "FROZEN.sha256").read_text().splitlines()}
+        self.assertIn("../../benchmark-skill/scripts/efficient.py", frozen)
+        self.assertEqual((PLATFORM / "../../benchmark-skill/scripts/efficient.py").resolve(), stats._EFFICIENT)
 
     def test_sizing_matches_the_plan(self):
         self.assertEqual({k: stats.sizing_row(160, 0.10, 0.025)[k] for k in ("improvement_wins", "nmc_max_each_way")},
@@ -887,6 +932,90 @@ class Clusters(unittest.TestCase):
         jail.assert_not_called()
 
 
+class ScoredRunReport(unittest.TestCase):
+    """What `driver.score` reports for the two declared runs: suite 1 with the control, the production run without it, and the dream
+    sessions of the lessons arm counted in its cost."""
+
+    def cells(self, arms, passes, dream=0.0):
+        out = []
+        for w, (a_pass, b_pass) in enumerate(passes):
+            for arm in arms:
+                good = {"none": False, "notes": a_pass, "automem": a_pass, "palace": b_pass}[arm]
+                cell = {"case": f"w{w}", "arm": arm, "kind": "workload", "scale": 100, "cluster": f"100:{w}", "invalid": [],
+                        "sessions": [{"booked_usd": 0.1, "duration_ms": 10, "input_tokens": 1, "output_tokens": 1, "tool_calls": 1, "kind": "need",
+                                      "off_mechanism": [], "failure": None}] * 2,
+                        "disk": {"apparent": 0}, "grade": {"passed": good, "items": []}}
+                if dream and arm == "palace":
+                    cell["dream"] = [{"booked_usd": dream, "duration_ms": 5, "input_tokens": 2, "output_tokens": 2, "tool_calls": 3}]
+                out.append(cell)
+        return out
+
+    PASSES = [(False, True)] * 20 + [(False, False)] * 10 + [(True, True)] * 10
+    PRODUCTION = dict(DECISION, production=True, min_clusters=1, suites=1)
+
+    def test_a_production_run_scores_without_the_control_and_is_blocked_only_by_a_regression(self):
+        report = driver.score(adapter, self.cells(("notes", "automem", "palace"), self.PASSES), self.PRODUCTION)
+        self.assertEqual((report["workloads"], report["clusters"]), (40, 40))
+        self.assertNotIn("none", report["arms"])
+        self.assertEqual(report["primary"]["notes"]["verdict"], "IMPROVEMENT")
+        self.assertEqual(report["headline"], {"regression_blocks": False, "per_baseline": {"notes": "IMPROVEMENT", "automem": "IMPROVEMENT"}})
+        worse = driver.score(adapter, self.cells(("notes", "automem", "palace"), [(True, False)] * 40), self.PRODUCTION)
+        self.assertEqual(worse["headline"]["regression_blocks"], True)
+
+    def declared(self, n):
+        return [f"w{w}" for w in range(n)]
+
+    def test_a_production_run_with_cases_unrecorded_is_invalid_whatever_the_cases_it_has_show(self):
+        arms = ("notes", "automem", "palace")
+        for recorded in (101, 12, 0):
+            report = driver.score(adapter, self.cells(arms, [(True, False)] * recorded), self.PRODUCTION, declared=self.declared(101))
+            if recorded == 101:
+                self.assertEqual(report["headline"]["regression_blocks"], True)
+                self.assertEqual(report["missing_cells"], [])
+                continue
+            self.assertEqual({v["verdict"] for v in report["primary"].values()}, {"INVALID"})
+            self.assertIn("101", report["primary"]["notes"]["reason"])
+            self.assertEqual(len(report["missing_cells"]), (101 - recorded) * 3)
+            self.assertNotIn("regression_blocks", report["headline"])
+            self.assertEqual(report["headline"]["invalid"], True)
+
+    def test_one_arm_unrecorded_in_one_workload_makes_the_run_invalid(self):
+        cells = [c for c in self.cells(("notes", "automem", "palace"), self.PASSES) if (c["case"], c["arm"]) != ("w3", "palace")]
+        report = driver.score(adapter, cells, self.PRODUCTION, declared=self.declared(40))
+        self.assertEqual(report["missing_cells"], ["w3 palace"])
+        self.assertEqual(report["headline"]["invalid"], True)
+
+    def test_suite_1_with_workloads_unrecorded_is_invalid_not_an_improvement(self):
+        arms = ("none", "notes", "automem", "palace")
+        decision = dict(DECISION, min_clusters=1)
+        whole = driver.score(adapter, self.cells(arms, self.PASSES), decision, declared=self.declared(40))
+        self.assertEqual(whole["primary"]["notes"]["verdict"], "IMPROVEMENT")
+        part = driver.score(adapter, self.cells(arms, self.PASSES[:30]), decision, declared=self.declared(40))
+        self.assertEqual({v["verdict"] for v in part["primary"].values()}, {"INVALID"})
+        self.assertNotIn("subject_better_than_every_baseline", part["headline"])
+        self.assertEqual(part["headline"]["invalid"], True)
+
+    def test_suite_1_needs_the_control_arm_in_every_workload(self):
+        report = driver.score(adapter, self.cells(("notes", "automem", "palace"), self.PASSES), dict(DECISION, min_clusters=1))
+        self.assertEqual(report["workloads"], 0)
+
+    def test_the_dream_sessions_are_part_of_the_arms_cost_and_the_spend(self):
+        plain = driver.score(adapter, self.cells(("notes", "automem", "palace"), self.PASSES), self.PRODUCTION)
+        dreamt = driver.score(adapter, self.cells(("notes", "automem", "palace"), self.PASSES, dream=0.3), self.PRODUCTION)
+        self.assertAlmostEqual(plain["secondary"]["notes"]["cost_usd"]["median"], 1.0)
+        self.assertAlmostEqual(dreamt["secondary"]["notes"]["cost_usd"]["median"], 0.5 / 0.2)
+        self.assertAlmostEqual(dreamt["spend_usd"] - plain["spend_usd"], 40 * 0.3)
+        self.assertEqual(dreamt["secondary"]["notes"]["tool_calls"]["median"], 5 / 2)
+
+    def test_the_decision_of_a_scored_run_is_the_plans_with_its_declared_run_laid_over_it(self):
+        production = bench.run_decision(PLAN, "claude-opus-5-5", "test-L3")
+        self.assertEqual((production["production"], production["min_clusters"], production["suites"]), (True, 1, 1))
+        suite = bench.run_decision(PLAN, "claude-haiku-5-5", "test-L3")
+        self.assertEqual((suite["production"], suite["min_clusters"], suite["suites"]), (False, 120, 2))
+        self.assertEqual(bench.run_decision(PLAN, None, "test-L3")["production"], True)
+        self.assertIs(bench.run_decision(PLAN, "claude-haiku-5-5", "dev-L3"), PLAN["stage2"])
+
+
 class Headline(unittest.TestCase):
     def test_better_than_trivial_memory_needs_both_baselines(self):
         verdicts = lambda a, b: {"notes": {"verdict": a}, "automem": {"verdict": b}}  # noqa: E731
@@ -894,6 +1023,12 @@ class Headline(unittest.TestCase):
         self.assertFalse(driver.headline(verdicts("IMPROVEMENT", "NO_MEANINGFUL_CHANGE"))["subject_better_than_every_baseline"])
         self.assertFalse(driver.headline(verdicts("INCONCLUSIVE", "IMPROVEMENT"))["subject_better_than_every_baseline"])
         self.assertEqual(driver.headline(verdicts("IMPROVEMENT", "REGRESSION"))["per_baseline"], {"notes": "IMPROVEMENT", "automem": "REGRESSION"})
+
+    def test_an_invalid_run_has_no_regression_flag_and_no_better_than_baselines_claim(self):
+        verdicts = {"notes": {"verdict": "INVALID"}, "automem": {"verdict": "IMPROVEMENT"}}
+        self.assertEqual(driver.headline(verdicts, production=True), {"invalid": True, "per_baseline": {"notes": "INVALID", "automem": "IMPROVEMENT"}})
+        self.assertEqual(driver.headline(verdicts)["invalid"], True)
+        self.assertNotIn("subject_better_than_every_baseline", driver.headline(verdicts))
 
     def test_a_score_mixing_claude_versions_is_refused(self):
         cell = lambda v: {"case": "w", "arm": "none", "kind": "workload", "sessions": [{"claude_version": v}]}  # noqa: E731
@@ -959,6 +1094,57 @@ class Smoke(unittest.TestCase):
                 mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "verify_jail") as jail:
             self.assertEqual(bench.run(args, adapter, PLAN), 1)
         jail.assert_not_called()
+
+
+class ScorePrints(unittest.TestCase):
+    """What `bench.py score` prints: the interval of each scale beside the pooled one, and nothing of the tally for an unfinished run."""
+
+    SCALES = (10, 100, 1000, 10000)
+    PLAN_ROW = {"freeze_commit": "c", "model": "claude-opus-5-5", "split": "test-L3"}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = Path(self.tmp.name)
+        self.out = self.state / "memory-palace" / "runs" / "r"
+        self.out.mkdir(parents=True)
+
+    def cells(self, workloads):
+        out = []
+        for w in range(workloads):
+            for arm in ("none", "notes", "automem", "palace"):
+                good = {"none": False, "notes": w % 4 == 0, "automem": w % 4 == 0, "palace": w % 4 != 3}[arm]
+                scale = self.SCALES[w % 4]
+                out.append({"case": f"w{w}", "arm": arm, "kind": "workload", "scale": scale, "cluster": f"{scale}:{w}", "invalid": [],
+                            "sessions": [{"booked_usd": 0.1, "duration_ms": 10, "input_tokens": 1, "output_tokens": 1, "tool_calls": 1,
+                                          "kind": "need", "off_mechanism": [], "failure": None}],
+                            "disk": {"apparent": 0}, "grade": {"passed": good, "items": []}})
+        return out
+
+    def score(self, recorded, declared):
+        (self.out / "run.json").write_text(json.dumps(dict(self.PLAN_ROW, cases=[f"w{w}" for w in range(declared)])))
+        decision = dict(DECISION, min_clusters=1)
+        with mock.patch.object(bench, "freeze_commit", return_value="c"), mock.patch.object(driver, "load_cells", return_value=self.cells(recorded)), \
+                mock.patch.object(bench, "run_decision", return_value=decision), mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            code = bench.main(["score", "--run-id", "r", "--state", str(self.state)])
+        return code, shown.getvalue()
+
+    def test_a_finished_run_prints_the_interval_of_each_scale_beside_the_pooled_one(self):
+        code, shown = self.score(80, 80)
+        verdict_lines = [line for line in shown.splitlines() if " vs notes:" in line]
+        self.assertEqual(len(verdict_lines), 1)
+        self.assertIn("interval", verdict_lines[0])
+        report = json.loads((self.out / "score.json").read_text())
+        for scale, row in report["primary"]["notes"]["strata"].items():
+            self.assertIn(f"scale {scale}: {row['cases']} clusters, effect {row['effect']}, interval {row['interval']}", shown)
+        self.assertEqual(shown.count("scale 10:"), 2)
+
+    def test_an_unfinished_run_prints_no_wins_losses_or_interval(self):
+        code, shown = self.score(60, 80)
+        self.assertEqual(code, 1)
+        self.assertIn("INVALID", shown)
+        for word in ("wins", "losses", "interval", "scale 10"):
+            self.assertNotIn(word, shown)
 
 
 class Refusals(unittest.TestCase):
@@ -1027,12 +1213,32 @@ class Refusals(unittest.TestCase):
             self.assertEqual(bench.main(["score", "--run-id", "r", "--state", str(self.state)]), 1)
         self.assertFalse((out / "score.json").exists())
 
+    def test_score_of_a_halted_run_exits_nonzero_and_says_which_cells_are_missing(self):
+        out = self.state / "memory-palace" / "runs" / "r"
+        out.mkdir(parents=True)
+        (out / "run.json").write_text(json.dumps({"freeze_commit": "c", "model": "claude-opus-5-5", "split": "test-L3", "cases": ["a", "b"]}))
+        cells = [{"case": "a", "arm": arm, "kind": "workload", "scale": 10, "cluster": "10:a", "invalid": [], "sessions": [],
+                  "disk": {"apparent": 0}, "grade": {"passed": arm != "palace", "items": []}} for arm in ("notes", "automem", "palace")]
+        with mock.patch.object(bench, "freeze_commit", return_value="c"), mock.patch.object(driver, "load_cells", return_value=cells), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            self.assertEqual(bench.main(["score", "--run-id", "r", "--state", str(self.state)]), 1)
+        self.assertIn("b notes", shown.getvalue())
+        self.assertNotIn("regression_blocks", shown.getvalue())
+        self.assertIn("INVALID", shown.getvalue())
+
     def test_the_floor_refusal_says_why(self):
-        self.args.split, self.args.per_scale, self.args.cases, self.args.canary = "test", 31, None, "phrases"
+        self.args.split, self.args.level, self.args.model = "test", "L3", "claude-haiku-5-5"
+        self.args.per_scale, self.args.cases, self.args.canary = None, None, "phrases"
         self.patches()
-        with mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
-            self.assertEqual(bench.run(self.args, adapter, PLAN), 1)
-        self.assertIn("103 independent clusters", shown.getvalue())
+        closed = json.loads(json.dumps(PLAN))
+        closed["calibration"]["open"] = False
+        short = closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"][:124]
+        closed["stage2"]["runs"]["claude-haiku-5-5"]["cases"] = short
+        clusters = len(driver.clusters(bench.pick(CASES, "test-L3", ids=set(short))))
+        with mock.patch.object(adapter, "load_cases", return_value=CASES), mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            self.assertEqual(bench.run(self.args, adapter, closed), 1)
+        self.assertIn(f"124 workloads make {clusters} independent clusters", shown.getvalue())
+        self.assertNotIn("--model", shown.getvalue())
 
 
 if __name__ == "__main__":

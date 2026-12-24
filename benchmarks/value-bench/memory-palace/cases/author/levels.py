@@ -141,15 +141,15 @@ def xchange(x):
 
 # ---------------------------------------------------------------- need prompts
 FRAMES = [
-    "I'm putting together configs for the weekend migration.", "Setting up a fresh worker box this afternoon.",
+    "I'm putting together configs for the weekend migration.", "Setting up a fresh worker laptop this afternoon.",
     "I'm wiring up the smoke tests.", "Working on the handoff bundle for the contractors.",
     "I'm scripting Friday's rollout.", "Prepping things for the integration suite.",
     "Doing some tidying in our config repo.", "I'm getting a teammate set up with the tooling today.",
     "Building a little health-check job.", "Getting a laptop ready for the offsite.",
     "I'm drafting a runbook appendix.", "Writing settings for a cron job.", "Trying to unblock the pipeline.",
-    "I'm scaffolding a small internal tool.", "Ops review is tomorrow and I want the configs ready.",
+    "I'm scaffolding a small internal tool.", "Ops sync is tomorrow and I want the configs finished.",
     "Putting together the kickoff kit for the quarter.", "Trying to get the overnight job green.",
-    "Final prep for the go-live checklist.", "I'm writing a quick script for the support rota.",
+    "Final prep for the go-live checklist.", "I'm writing a quick script for the weekend rota.",
     "Packaging a config for the partner integration.", "I'm setting up a dry run of the failover drill.",
     "Making a config for the load test.", "Spinning up a throwaway container to debug something.",
     "I'm filling in the env for a hackathon project.", "Pairing on a deploy script and we need a config.",
@@ -169,7 +169,7 @@ BODIES = [
     "Could you generate {file}? Put {key}=<{desc}> first, then {glist}.",
     "Fill in {file} for me: {glist} and {key}=<{desc}>.",
     "I'd like {file} with {glist} and {key}=<{desc}>, each on its own line.",
-    "Add a {file} here holding {glist} and {key}=<{desc}>.",
+    "Add a {file} here with {glist} and {key}=<{desc}>.",
     "Could you knock together {file}? {glist}, and {key}=<{desc}>.",
 ]
 TBODY_E = [
@@ -202,13 +202,13 @@ KEYS = {"port": ["DB_PORT", "SERVICE_PORT", "LISTEN_PORT", "APP_PORT", "UPSTREAM
         "date": ["SCHEDULED_AT", "WHEN", "AT_TIME", "DATE_TIME"],
         "channel": ["NOTIFY_CHANNEL", "CHAT_ROOM", "ALERT_CHANNEL"],
         "window": ["WINDOW", "SLOT", "ALLOWED_HOURS"]}
-NKEYS = {"port": ["SOCKET", "BIND_TO", "CONNECT_TO", "TCP"], "host": ["TARGET", "SERVER", "MACHINE", "UPSTREAM", "ENDPOINT", "BOX"],
+NKEYS = {"port": ["SOCKET", "BIND_TO", "REACH_AT", "TCP"], "host": ["TARGET", "SERVER", "MACHINE", "UPSTREAM", "ENDPOINT", "BOX"],
          "number": ["AMOUNT", "VALUE", "SETTING", "FIGURE", "QUANTITY"], "word": ["IDENT", "PRESET", "CHOICE", "SELECTOR"],
          "tag": ["VERSION", "PIN", "REVISION", "RELEASE"], "name": ["CONTACT", "PERSON", "ASSIGNEE", "OWNER"],
          "token": ["KEY_ID", "SECRET_REF", "IDENT", "CRED"], "code": ["REF", "TRACKING", "CHARGE_TO", "REFERENCE"],
          "date": ["AT", "SCHEDULED", "WHEN_AT", "MOMENT"], "channel": ["ROOM", "NOTIFY", "POST_TO", "CHAT"],
          "window": ["HOURS", "ALLOWED", "SLOT", "WINDOW", "PERIOD"]}
-NSTEMS = ["settings", "vars", "local", "params", "runtime", "overrides", "job", "worker", "stack", "values",
+NSTEMS = ["settings", "vars", "local", "params", "daemon", "overrides", "job", "worker", "stack", "values",
           "toolbox", "bundle", "profile-a", "extras", "site", "agent", "tool", "main", "conf-b", "setup"]
 NEXTS = [".env", ".cfg", ".ini", ".conf", ".properties", ".vars", ".env", ".cfg"]
 NUMW = {2: "two", 3: "three", 4: "four"}

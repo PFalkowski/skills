@@ -274,6 +274,47 @@ class PilotOnly(unittest.TestCase):
             self.assertEqual(fake.run.call_args.args[2], 2)
 
 
+    def scored(self, adapter, **over):
+        args = self.args("test", arms="none,notes,automem,palace", canary="c")
+        for key, value in {"level": "L3", "model": "claude-haiku-5-5", **over}.items():
+            setattr(args, key, value)
+        adapter.load_cases = lambda: CASES
+        return args
+
+    def test_the_scored_test_split_lifts_the_pilot_rule_for_the_two_declared_runs(self):
+        for model in ("claude-haiku-5-5", "claude-opus-5-5"):
+            with self.subTest(model=model):
+                adapter = self.adapter()
+                status, token, _ = self.run_with(adapter, self.scored(adapter, model=model))
+                self.assertEqual(status, 1)
+                token.assert_called_once()
+
+    def test_the_scored_test_split_still_refuses_another_model_and_a_missing_canary(self):
+        for over in ({"model": "claude-sonnet-5-6"}, {"canary": None}):
+            with self.subTest(over=over):
+                adapter = self.adapter()
+                status, token, _ = self.run_with(adapter, self.scored(adapter, **over))
+                self.assertEqual(status, 1)
+                token.assert_not_called()
+
+    def test_a_scored_run_of_a_pilot_only_adapter_is_not_descriptive_and_runs_its_workloads_in_parallel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            adapter = self.adapter()
+            args = self.scored(adapter, run_id="scored", canary=None)
+            args.state, args.token_file = Path(tmp), Path("t")
+            plan = json.loads((PLATFORM / "memory-palace" / "plan.json").read_text())
+            fake = mock.Mock()
+            fake.run.return_value = {}
+            fake.halted = None
+            with mock.patch.object(bench.driver, "Run", return_value=fake) as made:
+                bench.spend(args, adapter, plan, [], ["none", "notes", "automem", "palace"], "tok", "9.9.9", PLATFORM / "memory-palace" / "FROZEN.sha256")
+            record = json.loads((Path(tmp) / "dream-lessons" / "runs" / "scored" / "run.json").read_text())
+            self.assertNotIn("descriptive", record)
+            self.assertEqual((record["split"], record["model"]), ("test-L3", "claude-haiku-5-5"))
+            self.assertEqual(fake.run.call_args.args[2], 2)
+            self.assertEqual(made.call_args.kwargs["cap"], plan["stage2"]["runs"]["claude-haiku-5-5"]["session_cap_usd"])
+
+
 class Descriptive(unittest.TestCase):
     def cell(self, case, arm, passed, dream=0.0, sessions=2):
         out = {"case": case, "arm": arm, "kind": "workload", "scale": 10, "cluster": "10:1", "invalid": [],
@@ -588,6 +629,13 @@ class StageTwo(unittest.TestCase):
         self.assertEqual(result["failed"], [])
         self.assertEqual(result["passed"], [self.case["id"]])
 
+    def test_smoke_passes_a_level_3_case_whose_prompts_share_no_word_with_the_stored_wording(self):
+        cases = [c for c in CASES["dev-L3"] if c["scale"] == 10][:3]
+        with tempfile.TemporaryDirectory() as out:
+            result = bench.smoke(dla, self.state, cases, Path(out))
+        self.assertEqual(result["failed"], [])
+        self.assertEqual(result["passed"], [c["id"] for c in cases])
+
     def test_the_pin_check(self):
         calls = {"tree": PLAN["skill"]["pin_tree"] + "\n", "dirty": ""}
 
@@ -604,16 +652,16 @@ class StageTwo(unittest.TestCase):
 
 
 class PilotBudget(unittest.TestCase):
-    def test_the_pilots_first_workload_is_admitted_and_the_next_waits_until_under_seven_dollars(self):
+    def test_the_first_workload_is_admitted_and_the_next_waits_until_it_no_longer_fits_the_declared_budget(self):
         decision = PLAN["stage2"]
         hold = decision["session_cap_usd"] + decision["session_headroom_usd"]
         limit = min(decision["budget"]["total_usd"], decision["budget"]["spent_before_usd"] + decision["budget"]["stage2_usd"])
-        self.assertEqual((hold, limit), (0.75, 25))
+        self.assertEqual((hold, limit), (0.75, 145.44))
         workload = 4 * 5 + 4
         self.assertEqual(workload * hold, 18)
         self.assertTrue(driver.Budget(limit, 0.0, hold).reserve(workload))
-        self.assertTrue(driver.Budget(limit, 6.99, hold).reserve(workload))
-        self.assertFalse(driver.Budget(limit, 7.0, hold).reserve(workload))
+        self.assertTrue(driver.Budget(limit, limit - 18.01, hold).reserve(workload))
+        self.assertFalse(driver.Budget(limit, limit - 18.0, hold).reserve(workload))
 
     def test_the_pilot_covers_eight_dev_workloads(self):
         self.assertEqual(len(CASES["dev"]), 8)

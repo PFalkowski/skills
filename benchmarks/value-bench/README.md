@@ -9,7 +9,7 @@ The platform is generic. Each skill gets an adapter folder: [memory-palace/](mem
 | File | What it does |
 |---|---|
 | `harness.py` | A sandbox per (workload, arm) with its own Claude config folder, the bubblewrap jail, one `claude -p` session, the stream-json parser, and the checks that make a session invalid (init event, contamination, exit) |
-| `stats.py` | The primary verdict by `benchmark-skill/METHOD.md` § Verdict precedence (its paired interval imported read-only), the sizing table, and a median-ratio interval with its own labels for the secondary axes |
+| `stats.py` | The primary verdict from `benchmark-skill/scripts/efficient.py analyze` (imported read-only: the tool that sizes the run), the fixed-design sizing table, and a median-ratio interval with its own labels for the secondary axes |
 | `driver.py` | Stage 2: workloads of real sessions, arms of a workload in parallel, retries, the canary, the budget guard and its ledger, and the score |
 | `bench.py` | Command line: `verify-jail`, `generate`, `freeze`, `verify`, `templates`, `selfcheck`, `size`, `run`, `score`; `python3 bench.py --help` lists them |
 | `fixtures/synthetic-stream.jsonl` | A hand-written stream for the parser tests; no real transcript is committed |
@@ -20,7 +20,7 @@ Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library on
 
 An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`.
 
-Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev`, and the run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid.
+Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev` and the scored `test-L` split, and a dev run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid.
 
 Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
 
