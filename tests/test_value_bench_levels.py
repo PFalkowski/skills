@@ -272,6 +272,18 @@ class GeneratedLevels(unittest.TestCase):
             with self.subTest(split=name):
                 self.assertEqual(len(ts), len(set(ts)))
 
+    def test_a_test_pool_is_generated_apart_and_a_scale_10_target_repeats_no_more_than_a_tenth_of_the_cases_allow(self):
+        rows = [dict(r, id=f"{r['id']}-{k}", pool="test") for k in "ab" for r in ROWS if r["level"] == "L3" and r["pool"] == "dev"]
+        splits = adapter.generate_levels(rows=rows, pools=("test",))
+        cases = splits["test-L3"]
+        self.assertEqual(len(cases), 60)
+        self.assertEqual([c for name, cs in splits.items() if name != "test-L3" for c in cs], [])
+        targets = [c["t"]["i"] for c in cases if c["scale"] == 10]
+        self.assertEqual((len(targets), max(targets.count(i) for i in set(targets))), (15, 2))
+        for scale in (100, 1000, 10000):
+            ts = [c["t"]["i"] for c in cases if c["scale"] == scale]
+            self.assertEqual(len(ts), len(set(ts)))
+
     def test_superseded_targets_are_about_one_in_four_by_scale(self):
         for name, cases in self.splits.items():
             with self.subTest(split=name):
@@ -370,6 +382,18 @@ class GeneratedLevels(unittest.TestCase):
         for case in self.cases():
             self.assertEqual([s["kind"] for s in case["sessions"]], ["learn", "change", "need", "need", "need"])
             self.assertEqual([s.get("item") for s in case["sessions"][2:]], ["x", "t", "y"])
+
+
+class SealedPool(unittest.TestCase):
+    def test_the_seal_names_each_sealed_file_by_a_sha256_and_holds_a_seed_and_a_date(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertRegex(seal["sealed"], r"^\d{4}-\d{2}-\d{2}$")
+        for level, entry in seal["levels"].items():
+            with self.subTest(level=level):
+                self.assertRegex(entry["rows_sha256"], r"^[0-9a-f]{64}$")
+                self.assertRegex(entry["split_sha256"], r"^[0-9a-f]{64}$")
+                self.assertIsInstance(entry["split_seed"], int)
+                self.assertEqual(entry["pool"], "test")
 
 
 class SelfCheck(unittest.TestCase):

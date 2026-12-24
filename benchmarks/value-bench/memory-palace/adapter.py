@@ -769,10 +769,11 @@ def load_levels(path=LEVEL_CASES / "splits.json"):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def generate_levels(seed=PLAN["seed"], rows=None, recs=None, table=None):
+def generate_levels(seed=PLAN["seed"], rows=None, recs=None, table=None, pools=LEVEL_SPLITS):
     """The dev and reserve splits of the harder levels from the author's rows: a seeded scale for each, fresh values never in the
     background, siblings for L4 and L5, the background target t with its description from the family table, and the fixed
-    fairness clause and kind hints the author does not write. Rows are never changed."""
+    fairness clause and kind hints the author does not write. Rows are never changed. A target repeats no more often than the
+    split's cases at its scale need: once in every dev and reserve split, up to a tenth of the scale-10 cases in a test pool."""
     rows, recs, table = list(rows or load_level_rows()), recs or records(), table or load_family_table()
     rng = random.Random(f"{seed}-levels")
     background = "\n".join(f"{r['topic']}: {r['value']} {r['old'] or ''}" for r in recs)
@@ -787,24 +788,25 @@ def generate_levels(seed=PLAN["seed"], rows=None, recs=None, table=None):
 
     out = {}
     for level in ("L2", "L3", "L4", "L5"):
-        for pool in LEVEL_SPLITS:
+        for pool in pools:
             taken, counts, cases = {}, {}, []
-            for n, row in enumerate(sorted((r for r in rows if r["level"] == level and r["pool"] == pool), key=lambda r: r["id"])):
-                scale = PLAN["scales"][n % len(PLAN["scales"])]
+            ordered = sorted((r for r in rows if r["level"] == level and r["pool"] == pool), key=lambda r: r["id"])
+            scales = [PLAN["scales"][n % len(PLAN["scales"])] for n in range(len(ordered))]
+            for row, scale in zip(ordered, scales):
                 counts[scale] = counts.get(scale, 0) + 1
-                cases.append(_level_case(row, scale, counts[scale], taken.setdefault(scale, set()), rng, fresh, recs, table))
+                cases.append(_level_case(row, scale, counts[scale], taken.setdefault(scale, {}), -(-scales.count(scale) // scale), rng, fresh, recs, table))
             out[f"{pool}-{level}"] = cases
     return out
 
 
-def _level_case(row, scale, nth, taken, rng, fresh, recs, table):
+def _level_case(row, scale, nth, taken, repeats, rng, fresh, recs, table):
     level, siblings = row["level"], row["level"] in ("L4", "L5")
     wanted = nth % 4 == 0
-    pool = [r for r in recs[:scale] if bool(r["old"]) == wanted and r["i"] not in taken] or [r for r in recs[:scale] if not r["old"] and r["i"] not in taken]
+    pool = [r for r in recs[:scale] if bool(r["old"]) == wanted and taken.get(r["i"], 0) < repeats] or [r for r in recs[:scale] if not r["old"] and taken.get(r["i"], 0) < repeats]
     frame = re.sub(r"\{[^{}]*\}", " ", row["need_t"]["prompt"])
     clash = {label for label in {r["label"] for r in pool} if level in ("L3", "L5") and _author().shared(frame, label)}
     t = rng.choice([r for r in pool if r["label"] not in clash])
-    taken.add(t["i"])
+    taken[t["i"]] = taken.get(t["i"], 0) + 1
     facts = row["facts"]
     x, x_new, y, z = (fresh(facts[k]["kind"]) for k in ("x", "x", "y", "z"))
     fill = {"{x}": x, "{x_new}": x_new, "{y}": y, "{z}": z, "{t_entity}": t["entity"]}

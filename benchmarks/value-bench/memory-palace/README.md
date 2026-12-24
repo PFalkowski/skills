@@ -175,7 +175,7 @@ Every need prompt at L2 and above gets one of three fixed sentences from the gen
 - Total spend of the calibration, preparation included: at most $20. Calibration runs need `--max-spend-usd`, the run's limit never passes the $20 in all, and `run` refuses holds above $3.75 in flight.
 - After a ceiling, a floor, or no qualifying level, stop and report to the owner; more money or a new author pass is the owner's call.
 
-**Not built here, and why.** The design's preparation ledger and `prep-left`, the key-review script, `sealed.json` and the sealed test rows, and `calibrate-report` are not in this change: they need model calls or test rows that do not exist yet, and the first calibration reads its counts from the runs' `score` output. The family-table review and the key review by a fresh model, both model calls, have not run.
+**Not built here, and why.** The design's preparation ledger and `prep-left`, the key-review script and `calibrate-report` are not in this change: they need model calls or test rows that do not exist yet, and the first calibration reads its counts from the runs' `score` output. The family-table review and the key review by a fresh model, both model calls, have not run.
 
 ## Not measured
 Remotes, sync, several machines, the reminder hook, two writers at once, encryption strength, description triggering, other models and efforts. Stage 1 measures no model: time is the mechanism's own, not the session's.

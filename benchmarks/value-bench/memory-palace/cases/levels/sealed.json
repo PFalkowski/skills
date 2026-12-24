@@ -1,0 +1,31 @@
+{
+ "sealed": "2026-12-24",
+ "note": "Hashes only: the rows and the generated split are kept outside the repository and reveal no case here. Check with sha256sum on the files in the state folder.",
+ "levels": {
+  "L3": {
+   "pool": "test",
+   "split": "test-L3",
+   "rows": 300,
+   "rows_file": "authored-l3-test.jsonl",
+   "rows_sha256": "cbe176e56745d906e661d735482f475c071bb672561452abf9a1bffde20dc38c",
+   "split_file": "splits-test-L3.json",
+   "split_sha256": "986c0b997a4cef086e5ef6b98e03ea2e79acfe12d864627d7030ec462891781d",
+   "rows_seed": 20261224,
+   "rows_generator": "the blind author's seeded generator, which reproduces the rows byte for byte",
+   "split_seed": 20261224,
+   "split_generator": "memory-palace adapter generate_levels(seed=20261224, rows=<rows>, pools=('test',))",
+   "checks": {
+    "validate": "the dev validator rules (level_errors) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one: 0 errors",
+    "case_errors": "0 errors on 300 generated cases",
+    "selfcheck": "the graders pass on 300 generated cases"
+   },
+   "edits_to_the_authors_rows": "none"
+  }
+ },
+ "not_sealed": [
+  "BRIEF.md",
+  "SEEN.txt"
+ ],
+ "not_sealed_reason": "Neither file exists in the repository.",
+ "resealed": []
+}
