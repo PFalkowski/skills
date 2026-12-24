@@ -257,3 +257,27 @@ Per-workload costs were small on Haiku (about $0.008 for notes against the plan'
 - The run-to-run noise was measured once, by the two L3 runs: per case, a correlation of 0.25 for notes and 0.46 for automem. The sizing uses those figures.
 - The palace and lessons costs in the projection are assumptions from stage 1 and the session count, not measurements.
 - The floor check on four L3 items, listed above, is still open.
+
+## Reruns after the floor check (2026-12-24)
+
+Baseline arms only, dev and reserve splits only, at this branch's wording (the font and cache TTL families fixed). Claude Code 2.1.357 for the Haiku runs and Sonnet L2; it updated itself to 2.1.358 during Sonnet L2, which halted that run as designed, and the later runs used a new state folder pinned to 2.1.358. Runs under the two pins are not pooled.
+
+| Model | Level | Split | Notes | Built-in memory | Invalid cells |
+|---|---|---|---|---|---|
+| Haiku 5.5 | L3 | dev | 6 of 30 | 16 of 30 | 0 |
+| Haiku 5.5 | L3 | reserve | 5 of 30 | 12 of 30 | 1 (notes) |
+| Haiku 5.5 | L3 | both | **11 of 60 (0.18)** | **28 of 60 (0.47)** | 1 |
+| Sonnet 5.6 | L2 | dev | 18 of 20 | 8 of 8 (halted by the version change) | 0 |
+| Sonnet 5.6 | L3 | dev | 19 of 20 valid | 15 of 15 | 1 |
+| Sonnet 5.6 | L4 | dev, 3 per scale | 11 of 11 valid | not run | 1 |
+| Sonnet 5.6 | L5 | dev, 3 per scale | 10 of 10 valid | not run | 2 |
+
+Sonnet runs stopped early at each run's `--max-spend-usd`; the counts are what ran. A Sonnet workload cost about $0.10 (notes) and $0.13 (built-in memory), close to Opus.
+
+**Result: no level places.** On Haiku, L2 is above the band (both 0.69) and L3 is just below it for notes (0.18; built-in memory 0.47), so the rule "the first whole level where both baselines pass 20 to 60%" is not met. The earlier L3 runs (h3, h4) would pool to 0.22, but they ran on the old wording and were declared superseded by this attempt, so they are not pooled. On Sonnet every level is at the ceiling for notes, L4 and L5 included, so no Sonnet level can place. Opus 5.5 at L3 gave notes 9 of 12 and built-in memory 10 of 12 earlier.
+
+**What this says:** on Sonnet and Opus a flat notes file recalls nearly every fact at every level built so far, including paraphrased needs and near-identical distractors. A memory store has little room to do better on recall there. Only Haiku finds these levels hard.
+
+**Spend:** $13.837 in the 2.1.357 state folder and $7.296 in the 2.1.358 one, $21.13 in total, against the $20 cap; the owner opened the benchmark budget on 2026-12-23.
+
+**Not decided here:** whether to score on Haiku at L3 with notes just under the band, or to change the rule. That is the owner's call.
