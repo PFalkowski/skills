@@ -5779,7 +5779,7 @@
      "expected": "zivolu-25.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm preparing a config for du-ko-nu. Create worker.conf containing FLAVOR=gune-botiti and TABLE_MACHINE=<the server name where the data store of du-ko-nu lives>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm preparing a config for du-ko-nu. Create worker.conf containing FLAVOR=gune-botiti and TABLE_MACHINE=<the server name where the tables of du-ko-nu live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -8385,7 +8385,7 @@
      "expected": "bate-tivenu",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you write settings.conf for ga-ro-tu? It should hold MACHINE_GROUP=<the name of the pool of automation workers that run the pipeline of ga-ro-tu> and CHART_VERSION=v6.94.538-29f1. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Can you write settings.conf for ga-ro-tu? It should hold MACHINE_GROUP=<the name of the pool of automation workers that execute the pipeline of ga-ro-tu> and CHART_VERSION=v6.94.538-29f1. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -9389,11 +9389,11 @@
      "kind": "need",
      "item": "t",
      "file": "values.cfg",
-     "key": "FILE_STORE",
+     "key": "FILES_HOME",
      "expected": "teru-katofu",
      "stale": null,
      "distractors": [],
-     "prompt": "For the bi-su-pu rollout, write values.cfg with SHARDS=430753, CHART_VERSION=v1.6.249-cc25, REQUESTER=Rugi Gumoti and FILE_STORE=<the cloud folder where bi-su-pu keeps its uploaded files>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "For the bi-su-pu rollout, write values.cfg with SHARDS=430753, CHART_VERSION=v1.6.249-cc25, REQUESTER=Rugi Gumoti and FILES_HOME=<the cloud folder where bi-su-pu keeps its uploaded files>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9477,7 +9477,7 @@
      "expected": "ruro-subivo",
      "stale": null,
      "distractors": [],
-     "prompt": "Spin up setup.cfg for sa-ma-to with CHART_VERSION=v7.12.722-42ef, REQUESTER=Zepa Talove and MACHINE_GROUP=<the name of the pool of automation workers that run the pipeline of sa-ma-to>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Spin up setup.cfg for sa-ma-to with CHART_VERSION=v7.12.722-42ef, REQUESTER=Zepa Talove and MACHINE_GROUP=<the name of the pool of automation workers that execute the pipeline of sa-ma-to>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -21346,7 +21346,7 @@
      "distractors": [
       "medemu-66.internal"
      ],
-     "prompt": "Can you make overrides.vars? It needs FLAVOR=repu-fokidu, CHART_VERSION=v1.5.940-d41e and STORE_SERVER=<the server name where the data store of the service I'm taking over lives>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make overrides.vars? It needs FLAVOR=repu-fokidu, CHART_VERSION=v1.5.940-d41e and STORE_SERVER=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -22800,7 +22800,7 @@
       "zutame-57.internal",
       "zuzoda-38.internal"
      ],
-     "prompt": "Write extras.conf with SHARDS=583292, CHART_VERSION=v8.22.328-2af8 and TABLE_MACHINE=<the server name where the data store of the service I'm taking over lives>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Write extras.conf with SHARDS=583292, CHART_VERSION=v8.22.328-2af8 and TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -24465,7 +24465,7 @@
      "distractors": [
       "zivolu-25.internal"
      ],
-     "prompt": "values.cfg, please: CHART_VERSION=v2.68.769-6425, then TABLE_MACHINE=<the server name where the data store of the service I'm taking over lives>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "values.cfg, please: CHART_VERSION=v2.68.769-6425, then TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -24570,7 +24570,7 @@
       "fesi-papase",
       "puta-kerive"
      ],
-     "prompt": "Can you make conf-b.properties? It needs FLAVOR=mefi-sepiri, REQUESTER=Revo Fubabo, CHART_VERSION=v4.8.353-1405 and MACHINE_GROUP=<the name of the pool of automation workers that run the pipeline of the service I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Can you make conf-b.properties? It needs FLAVOR=mefi-sepiri, REQUESTER=Revo Fubabo, CHART_VERSION=v4.8.353-1405 and MACHINE_GROUP=<the name of the pool of automation workers that execute the pipeline of the service I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -28503,7 +28503,7 @@
      "distractors": [
       "zivolu-25.internal"
      ],
-     "prompt": "Can you make tool.properties? It needs REQUESTER=Lesu Kasizi and TABLE_MACHINE=<the server name where the data store of the service I'm taking over lives>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make tool.properties? It needs REQUESTER=Lesu Kasizi and TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -30144,7 +30144,7 @@
       "fesi-papase",
       "puta-kerive"
      ],
-     "prompt": "I need a settings.ini with WORKER_POOL=<the name of the pool of automation workers that run the pipeline of the service I'm taking over> and SHARDS=462062, FLAVOR=zaze-gomela. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I need a settings.ini with WORKER_POOL=<the name of the pool of automation workers that execute the pipeline of the service I'm taking over> and SHARDS=462062, FLAVOR=zaze-gomela. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",

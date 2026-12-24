@@ -33,7 +33,7 @@
    "the machine that hosts the database of {t_entity}"
   ],
   "paraphrase": [
-   "the server name where the data store of {t_entity} lives",
+   "the server name where the tables of {t_entity} live",
    "which machine {t_entity} reads and writes its tables on"
   ],
   "role_ctx": [
@@ -41,7 +41,7 @@
    "the machine that hosts the database of the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the server name where the data store of the service I'm taking over lives",
+   "the server name where the tables of the service I'm taking over live",
    "which machine the project I'm taking over reads and writes its tables on"
   ],
   "keys": [
@@ -131,7 +131,7 @@
   ],
   "neutral_keys": [
    "CONTAINER_NAME",
-   "FILE_STORE"
+   "FILES_HOME"
   ]
  },
  "image": {
@@ -438,7 +438,7 @@
    "the label of the CI runner that builds {t_entity}"
   ],
   "paraphrase": [
-   "the name of the pool of automation workers that run the pipeline of {t_entity}",
+   "the name of the pool of automation workers that execute the pipeline of {t_entity}",
    "which group of pipeline machines is assigned to {t_entity}"
   ],
   "role_ctx": [
@@ -446,7 +446,7 @@
    "the label of the CI runner that builds the project I'm taking over"
   ],
   "paraphrase_ctx": [
-   "the name of the pool of automation workers that run the pipeline of the service I'm taking over",
+   "the name of the pool of automation workers that execute the pipeline of the service I'm taking over",
    "which group of pipeline machines is assigned to the project I'm taking over"
   ],
   "keys": [

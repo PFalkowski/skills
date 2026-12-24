@@ -86,6 +86,43 @@ def shared(a, b):
     return sorted(roots(a) & roots(b))
 
 
+ENDINGS = {"r", "rs", "d", "er", "ers", "ner", "ners", "ler", "lers", "or", "ors", "ry", "ery", "ion", "ions", "ment", "ments",
+           "age", "ing", "ings", "ist", "ists", "ness", "able", "ive"}
+RELATED = {"storage": "store", "storages": "store", "digital": "digit", "digitise": "digit", "digitised": "digit", "digitize": "digit", "digitized": "digit"}
+
+
+def close_roots(text):
+    """The roots of `roots`, less the words that name a unit, which a number's description may repeat (design 2.3), plus the table."""
+    found = set()
+    for t in tokens(text):
+        if t not in UNITS and t not in UNIT_NAMES:
+            found |= variants(RELATED.get(t, t))
+    return found
+
+
+def _close(x, y):
+    s, l = sorted((x, y), key=len)
+    if s != l and len(s) >= 3:
+        rest = l[len(s):] if l.startswith(s) else None
+        if rest is not None and (rest in ENDINGS or len(rest) >= (3 if len(s) >= 4 else 4)):
+            return True
+        rest = l[:-len(s)] if l.endswith(s) else None
+        if rest is not None and len(s) >= 4 and len(rest) >= 3:
+            return True
+    stem = 0
+    while stem < len(s) and s[stem] == l[stem]:
+        stem += 1
+    return stem >= 6 and len(s) >= 7
+
+
+def close_shared(a, b):
+    """What the test pool refuses on top of `shared`: a root that is another word's root plus an ending (serve, server), a
+    compound of it at either end (night, midnight), a stem of six letters held by two long words (certificate, certification),
+    and the words of the RELATED table."""
+    ra, rb = close_roots(a), close_roots(b)
+    return sorted(set(shared(a, b)) | (ra & rb)) + sorted(f"{x}~{y}" for x in ra for y in rb if x != y and _close(x, y))
+
+
 def words_in(text, words):
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", text, re.I)]
 
@@ -237,8 +274,9 @@ def _alternative_wordings():
     return alt
 
 
-def level_errors(rows, whole=True):
-    """The rules of the harder levels (design 2.1, 5 and 7) over authored rows. `whole` also demands 30 rows per level and pool."""
+def level_errors(rows, whole=True, close=False):
+    """The rules of the harder levels (design 2.1, 5 and 7) over authored rows. `whole` also demands 30 rows per level and pool.
+    `close` is for a test pool: an L3 need prompt may also hold no word that sits close to the stored wording (`close_shared`)."""
     errs, alt = [], _alternative_wordings()
     e = lambda i, m: errs.append(f"{i}: {m}")  # noqa: E731
     base = {"id", "level", "pool", "group", "facts", "learn", "change", "need_x", "need_t", "need_y", "answers"}
@@ -333,6 +371,10 @@ def level_errors(rows, whole=True):
                 found = shared(_authored(o["need_" + f]), wording)
                 if found:
                     e(i, "L3 shared words %s: %s" % (f, found))
+                elif close:
+                    found = close_shared(_authored(o["need_" + f]), wording)
+                    if found:
+                        e(i, "L3 close words %s: %s" % (f, found))
         if sib:
             _sibling_errors(o, e, pos, targets)
     errs += [f"{lv} {pool}: label reuse {lab} {n}" for (lv, pool, lab), n in labels.items() if n > 3]
@@ -431,9 +473,10 @@ def case_errors(case):
     tell = needs[1]
     if case["level"] in ("L3", "L5"):
         text = tell["prompt"].replace(case["t"]["entity"], " ")
-        found = shared(text.replace(tell["key"], tell["key"].replace("_", " ")), case["t"]["label"])
+        test_pool = case.get("split", "").startswith("test")
+        found = (close_shared if test_pool else shared)(text.replace(tell["key"], tell["key"].replace("_", " ")), case["t"]["label"])
         if found:
-            errs.append(f"{i}: the t need shares {found} with the family label")
+            errs.append(f"{i}: the t need shares {'close ' if test_pool else ''}{found} with the family label")
     if case["level"] in ("L4", "L5") and case["t"]["entity"] in tell["prompt"]:
         errs.append(f"{i}: the t need names the entity")
     return errs
@@ -473,11 +516,13 @@ def family_table_errors(table, families):
                 errs += [f"{slug} {field}: {p}" for key in keys for p in kind_problems(kind, text, key, label, keep_unit=True)]
                 if field.startswith("paraphrase") and shared(text, label):
                     errs.append(f"{slug}: {field} shares {shared(text, label)} with the label: {text}")
+                elif field.startswith("paraphrase") and close_shared(text, label):
+                    errs.append(f"{slug}: {field} shares close words {close_shared(text, label)} with the label: {text}")
                 if CUE.search(text):
                     errs.append(f"{slug}: {field} has a memory cue: {text}")
         for key in entry["neutral_keys"]:
-            if shared(key.replace("_", " ").lower(), label):
-                errs.append(f"{slug}: neutral key {key} shares {shared(key.replace('_', ' ').lower(), label)} with the label")
+            if close_shared(key.replace("_", " ").lower(), label):
+                errs.append(f"{slug}: neutral key {key} shares {close_shared(key.replace('_', ' ').lower(), label)} with the label")
     return errs
 
 

@@ -179,6 +179,62 @@ class FamilyTable(unittest.TestCase):
         self.assertTrue(any("kind window" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
 
 
+class CloseSharedWords(unittest.TestCase):
+    """The test pool's stricter word check: a root that sits inside another word as a compound or with an ending, or a long shared stem."""
+
+    CLOSE = [("serves", "the web server"), ("listeners", "it listens on"), ("classroom", "the class size"), ("midnight", "night manager"),
+             ("the data store", "database host"), ("henhouse", "the hens give"), ("counter", "trail count"), ("controller", "control panel"),
+             ("bakery", "morning bake"), ("digitised", "the digital archive"), ("certificate", "certification"), ("the file ref", "booking reference"),
+             ("the runner", "we run it"), ("FILE_STORE", "storage bucket"), ("tabletops", "picnic tables"), ("grapevines", "vines per row"),
+             ("overnight", "the night shift"), ("cookbook", "the recipe book"), ("backstage", "stage manager"), ("spotlight", "the lighting console")]
+    FAIR = [("report", "service port"), ("import", "port"), ("ahead", "head chef"), ("start", "star catalogue"), ("update", "date"),
+            ("event", "even hours"), ("listen", "list"), ("the quick fox", "a lazy dog"), ("secs", "seconds"), ("resolve", "solve")]
+
+    def test_a_root_inside_another_word_or_a_long_shared_stem_is_caught(self):
+        for a, b in self.CLOSE:
+            with self.subTest(a=a, b=b):
+                self.assertTrue(validate.close_shared(a, b), (a, b))
+
+    def test_fair_pairs_are_not_refused(self):
+        for a, b in self.FAIR:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(validate.close_shared(a, b), [], (a, b))
+
+    def test_an_exact_shared_root_is_still_caught(self):
+        self.assertTrue(validate.close_shared("which machines serve", "served from"))
+
+    def test_the_closer_check_is_off_unless_asked_for(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L3" and r["pool"] == "dev")
+        word = validate.tokens(row["facts"]["x"]["label"])[0]
+        row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<" + word + "house ", 1)
+        self.assertFalse(any("close" in e for e in validate.level_errors(rows, whole=False)))
+        self.assertTrue(any(row["id"] in e and "L3 close words" in e for e in validate.level_errors(rows, whole=False, close=True)))
+
+    def test_a_key_name_that_is_close_to_the_stored_wording_is_caught(self):
+        rows = copy.deepcopy(ROWS)
+        row = next(r for r in rows if r["level"] == "L3" and r["pool"] == "dev")
+        row["need_y"]["key"] = validate.tokens(row["facts"]["y"]["label"])[0].upper() + "ER"
+        self.assertTrue(any(row["id"] in e and "L3 close words" in e for e in validate.level_errors(rows, whole=False, close=True)))
+
+    def test_the_table_refuses_a_close_paraphrase_and_a_close_key(self):
+        bad = copy.deepcopy(TABLE)
+        bad["db-host"]["paraphrase"][0] = "the server name where the data store of {t_entity} lives"
+        bad["bucket"]["neutral_keys"][0] = "FILE_STORE"
+        errors = validate.family_table_errors(bad, adapter.FAMILIES)
+        self.assertTrue(any("db-host" in e and "close" in e for e in errors), errors)
+        self.assertTrue(any("bucket" in e and "FILE_STORE" in e for e in errors), errors)
+
+    def test_a_test_case_whose_t_need_is_close_to_the_family_is_caught_and_a_dev_case_is_not(self):
+        case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-L3"] if c["t"]["family"] == "port"))
+        tell = case["sessions"][3]
+        tell["prompt"] = tell["prompt"].replace(tell["key"] + "=", "serves, " + tell["key"] + "=", 1)
+        case["t"]["label"] = "web server port"
+        self.assertEqual([e for e in validate.case_errors(case) if "close" in e], [])
+        case["split"] = "test-L3"
+        self.assertTrue(any("close" in e for e in validate.case_errors(case)))
+
+
 class WholeIdFamily(unittest.TestCase):
     def test_a_code_family_described_as_a_part_of_the_id_is_caught(self):
         for field, text in (("paraphrase", "the letters in front of every issue number for {t_entity}"),
@@ -394,6 +450,25 @@ class SealedPool(unittest.TestCase):
                 self.assertRegex(entry["split_sha256"], r"^[0-9a-f]{64}$")
                 self.assertIsInstance(entry["split_seed"], int)
                 self.assertEqual(entry["pool"], "test")
+
+
+    def test_a_reseal_records_the_reason_the_rule_and_the_old_and_new_hash_of_each_changed_file(self):
+        seal = json.loads((ADAPTER / "cases" / "levels" / "sealed.json").read_text(encoding="utf-8"))
+        self.assertTrue(seal["resealed"])
+        for entry in seal["resealed"]:
+            self.assertRegex(entry["date"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(entry["rule"], "design 3.1")
+            self.assertTrue(entry["reason"])
+            self.assertRegex(entry["text_diff_sha256"], r"^[0-9a-f]{64}$")
+            self.assertTrue(entry["changed"])
+            for name, hashes in entry["changed"].items():
+                with self.subTest(file=name):
+                    self.assertRegex(hashes["old"], r"^[0-9a-f]{64}$")
+                    self.assertRegex(hashes["new"], r"^[0-9a-f]{64}$")
+                    self.assertNotEqual(hashes["old"], hashes["new"])
+        latest = seal["resealed"][-1]["changed"]
+        self.assertEqual(seal["levels"]["L3"]["rows_sha256"], latest[seal["levels"]["L3"]["rows_file"]]["new"])
+        self.assertEqual(seal["levels"]["L3"]["split_sha256"], latest[seal["levels"]["L3"]["split_file"]]["new"])
 
 
 class SelfCheck(unittest.TestCase):

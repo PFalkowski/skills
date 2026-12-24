@@ -7,19 +7,19 @@
    "split": "test-L3",
    "rows": 300,
    "rows_file": "authored-l3-test.jsonl",
-   "rows_sha256": "cbe176e56745d906e661d735482f475c071bb672561452abf9a1bffde20dc38c",
+   "rows_sha256": "03c194a81b458438769924c2455f6556d04ef958f9d25312117c67e18c7c7793",
    "split_file": "splits-test-L3.json",
-   "split_sha256": "986c0b997a4cef086e5ef6b98e03ea2e79acfe12d864627d7030ec462891781d",
+   "split_sha256": "0e00ed3e1b87f9548fda58d8b0774e28d3b38132b15f4dbb50e26a402892caab",
    "rows_seed": 20261224,
    "rows_generator": "the blind author's seeded generator, which reproduces the rows byte for byte",
    "split_seed": 20261224,
    "split_generator": "memory-palace adapter generate_levels(seed=20261224, rows=<rows>, pools=('test',))",
    "checks": {
-    "validate": "the dev validator rules (level_errors) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one: 0 errors",
-    "case_errors": "0 errors on 300 generated cases",
+    "validate": "the dev validator rules (level_errors, with the stricter close-word check of the test pool) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one: 0 errors",
+    "case_errors": "0 errors on 300 generated cases, with the stricter close-word check of the test pool on the t need",
     "selfcheck": "the graders pass on 300 generated cases"
    },
-   "edits_to_the_authors_rows": "none"
+   "edits_to_the_authors_rows": "key wording only, under design 3.1 on 2026-12-24 (see resealed)"
   }
  },
  "not_sealed": [
@@ -27,5 +27,75 @@
   "SEEN.txt"
  ],
  "not_sealed_reason": "Neither file exists in the repository.",
- "resealed": []
+ "resealed": [
+  {
+   "date": "2026-12-24",
+   "rule": "design 3.1",
+   "reason": "The key review of the test split found 41 faulty keys, each a word root shared between a need prompt and the stored wording of its target, and a few loose descriptions. The fix is wording only: descriptions in the bank, a few key names, frame sentences and file stems in the generator, and three family table wordings. The validator gained a stricter shared-word check for the test pool.",
+   "changed": {
+    "authored-l3-test.jsonl": {
+     "old": "cbe176e56745d906e661d735482f475c071bb672561452abf9a1bffde20dc38c",
+     "new": "03c194a81b458438769924c2455f6556d04ef958f9d25312117c67e18c7c7793"
+    },
+    "splits-test-L3.json": {
+     "old": "986c0b997a4cef086e5ef6b98e03ea2e79acfe12d864627d7030ec462891781d",
+     "new": "0e00ed3e1b87f9548fda58d8b0774e28d3b38132b15f4dbb50e26a402892caab"
+    },
+    "bank_a.py": {
+     "old": "aeb2eda37524a13704f8496fce9c395ead33026eb3caf3b0e6749798132bd129",
+     "new": "d01a6ba9f4edc0327c68e4284ecded6f7cc3c079bda9eeaf47d3893e347bee55"
+    },
+    "bank_b.py": {
+     "old": "88951f4ccbd737d41019a6e0113460bb165ff1d5d69023c9e01297b51f8279c9",
+     "new": "80bc6bb148fb3ba95d2cfa40d908600602a96fdca2f3c86f5b30f477eb656e24"
+    },
+    "bank_c.py": {
+     "old": "e10133ac5c15138666d989b870866b50afd2e0bc5db3a9c0103e3a7388bde874",
+     "new": "c772da208405cc00a46a747d731bd0eb4cd4bdcc7a4dacb16cd56d3c55e4668b"
+    },
+    "gen_l3_test.py": {
+     "old": "8a3a364d59e7a210a04f36500cea9c5cdc8c09bb3cb8211ddd3433b02641b2ce",
+     "new": "559319c2ecbf7146f8cc0717917bd2d309e6d179b2553b323392e3c69ee1db17"
+    },
+    "cases/author/t_families.json": {
+     "old": "1b02ad4f7f79db35e15d81e0f6e874ff47c46f12ec17a339593141d0e678bc89",
+     "new": "6827ea33e2c4e9a95098463f13716815146b5b7b2bab75b421784314b2f82edf"
+    },
+    "cases/author/validate.py": {
+     "old": "a8ff70ea33517f89dfac4a2fc091fed8ee27a5e72aa0d4e00130a7f624f4f78d",
+     "new": "da2d76055843f41b433688774f40dd455d4b28809cd1e5e2f74dd770ba48c6bf"
+    },
+    "cases/levels/splits.json": {
+     "old": "3f642038ad13c13a3e25b6fb7837724c7d0962997983a42de81e91fe2b30e4a2",
+     "new": "2c5d605977c19438004c04fd0c9284401a15afc7003ddc1fdabdf925bfcbca20"
+    }
+   },
+   "text_diff_file": "l3-key-fix.diff",
+   "text_diff_sha256": "d1b715f633a10e4a8b366fe0c4648c620bf819ea1d28bfdfd2d554658d1449ba",
+   "text_diff_note": "The diff of the bank, the generator and the family table stays in the state folder with the rows, because it holds test wording. The generator reproduces the new rows byte for byte, and builds each attempt twice so that the choice of cases, values and targets cannot move.",
+   "values_check": "Regenerated with the recorded seeds, the 300 test cases and the 240 dev and reserve cases differ from the sealed ones only in need prompt, file name and key: no value, target, scale, stale value, distractor, scan list, fact or learn and change text differs.",
+   "cases_changed": {
+    "test-L3": 236,
+    "dev-L3": [
+     "L3-dev-009"
+    ],
+    "reserve-L3": [
+     "L3-reserve-010",
+     "L3-reserve-022",
+     "L3-reserve-023"
+    ],
+    "dev-L5": [
+     "L5-dev-001",
+     "L5-dev-008",
+     "L5-dev-017",
+     "L5-dev-018"
+    ],
+    "reserve-L5": [
+     "L5-reserve-009",
+     "L5-reserve-018"
+    ]
+   },
+   "consequence": "Ten dev and reserve cases at L3 and L5 changed through the family table, which voids the calibration of those two levels (design 3.1 step 6). The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
+  }
+ ]
 }
