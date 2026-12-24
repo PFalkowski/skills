@@ -1,6 +1,6 @@
 88b26f7a5297db6451f045401aa19ec82e4f76730b230859186878f15d4e60cd  ../../benchmark-skill/scripts/efficient.py
 48ce4d005f11954822bf540618ecc5e2591dbac84ce849b35a1fc5b4bc700282  ../../benchmark-skill/scripts/score.py
-991d83731c93ee917c23c5981a46699aa6207f0ca9b5f6da45c705d69bc32503  bench.py
+9a513c063b8d3022929979d2dd2d8a1fb107fb2c72bda5b8ececfd9622e38e75  bench.py
 94b736197756dc99445379c526fde196e134ba49c455ad7785e255bd32666f2c  dream-lessons/adapter.py
 fd353c23d36faac7dc005f9b1f1cdad4176d2bb77f5107b7a094e4fdecc3dbf4  dream-lessons/plan.json
 7b134244ffe117983721fc02ab22f4354c8df17aafb295fe3ea344813d908f72  dream-lessons/stage1.py

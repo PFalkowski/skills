@@ -295,7 +295,7 @@ class ScoredRuns(unittest.TestCase):
                 with self.subTest(subject=name, model=model):
                     chosen = [*self.ARMS[model], *arms]
                     hold = entry["session_cap_usd"] + entry["session_headroom_usd"]
-                    held = bench.in_flight_usd(module, self.cases, chosen, entry["workers"], hold)
+                    held = bench.in_flight_usd(module, self.cases, chosen, entry["workers"], hold, scored=True)
                     self.assertGreater(held, 0)
                     self.assertLessEqual(held, entry["max_in_flight_usd"])
                     self.assertEqual(bench.scored_problems(module, PLAN, "test-L3", self.cases, chosen, model, entry["workers"]), [])
@@ -303,6 +303,17 @@ class ScoredRuns(unittest.TestCase):
     def test_more_workers_than_the_declared_run_holds_are_refused(self):
         problems = bench.scored_problems(adapter, PLAN, "test-L3", self.cases, ["none", "notes", "automem", "palace"], "claude-haiku-5-5", 64)
         self.assertIn("in flight", " ".join(problems))
+
+    def test_more_workers_than_the_declared_run_holds_are_refused_for_the_pilot_only_subject_too(self):
+        for model, arms in self.ARMS.items():
+            with self.subTest(model=model):
+                problems = bench.scored_problems(self.lessons, PLAN, "test-L3", self.cases, [*arms, "lessons"], model, 64)
+                self.assertIn("in flight", " ".join(problems))
+
+    def test_the_pilot_only_subject_runs_its_workloads_at_once_on_the_scored_split_only(self):
+        arms = ["none", "notes", "automem", "lessons"]
+        self.assertEqual(bench.in_flight_usd(self.lessons, self.cases, arms, 64, 0.15), 1 * (5 * 3 + 9) * 0.15)
+        self.assertEqual(bench.in_flight_usd(self.lessons, self.cases, arms, 64, 0.15, scored=True), 8 * (5 * 3 + 9) * 0.15)
 
     def test_no_in_flight_rule_applies_off_the_scored_split(self):
         self.assertEqual(bench.scored_problems(adapter, PLAN, "dev-L3", self.cases, ["none"], "claude-haiku-5-5", 64), [])

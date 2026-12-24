@@ -255,9 +255,10 @@ def gate_problems(name, adapter, split, arms, plan):
     return problems
 
 
-def in_flight_usd(adapter, chosen, arms, workers, hold):
-    """The most the guard can hold at once: the workloads that run together, the largest ones, each at every arm's sessions and dreams."""
-    together = 1 if getattr(adapter, "PILOT_ONLY", False) else max(1, workers // len(arms))
+def in_flight_usd(adapter, chosen, arms, workers, hold, scored=False):
+    """The most the guard can hold at once: the workloads that run together, the largest ones, each at every arm's sessions and dreams.
+    A pilot-only adapter runs one workload at a time, except on the scored split."""
+    together = 1 if getattr(adapter, "PILOT_ONLY", False) and not scored else max(1, workers // len(arms))
     dreaming = getattr(adapter, "DREAM_ARMS", ())
     sessions = sorted((sum(len(c["sessions"]) + (len(c["sessions"]) - 1 if a in dreaming else 0) for a in arms if a in c.get("arms", arms))
                        for c in chosen), reverse=True)
@@ -281,7 +282,7 @@ def scored_problems(adapter, plan, split, chosen, arms, model, workers):
     entry = plan["stage2"].get("runs", {}).get(model or plan["stage2"]["model"])
     if not scored_split(split) or not entry:
         return []
-    held = in_flight_usd(adapter, chosen, arms, workers, entry["session_cap_usd"] + entry["session_headroom_usd"])
+    held = in_flight_usd(adapter, chosen, arms, workers, entry["session_cap_usd"] + entry["session_headroom_usd"], scored=True)
     return [f"the declared run allows ${entry['max_in_flight_usd']} in flight, and this run holds ${held:.2f}: use fewer --workers or --arms"
             ] if held > entry["max_in_flight_usd"] else []
 
