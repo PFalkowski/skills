@@ -1,8 +1,139 @@
-# Calibration of the harder levels (2026-12-23)
+# Calibration of the harder levels (2026-12-23 to 2026-12-24)
 
-This records the first real calibration of levels L2 to L5, run with the baseline arms only. It follows the rule in `CLAUDE.md` ("Changing a skill") and `benchmark-skill/METHOD.md`: find the difficulty without the subject arm, on the cheapest model first, and take the first whole level where the baselines pass 20 to 60%.
+This records the calibration of levels L2 to L5, run with the baseline arms only. It follows the rule in `CLAUDE.md` ("Changing a skill") and `benchmark-skill/METHOD.md`: find the difficulty without the subject arm, on the cheapest model first, and take the first whole level where the baselines pass 20 to 60%.
 
-Short answer: **no level is chosen yet.** The first calibration looked as if L3 qualified, but a key fault in the ticket family (see [Key fault found](#key-fault-found)) voids the calibration of L2 and L3 until they are rerun on the fixed key. The numbers below are what the faulty key gave. On Haiku the notes file passes 10 of 30 dev workloads and Claude Code's built-in memory (automem) 15 of 30, and no memory passes 0 of 10 (figures to rerun, not a result). On Opus 5.5 (the production check) they pass 9 and 10 of 12, which is not at the ceiling by the plan's screen. Two things the reader must know first: the key fault has been fixed since, but the levels were not rerun, and L4 stopped early on invalid cells (see [L4 stopped](#l4-stopped)). Nothing here freezes a test case.
+Short answer: **L3 is chosen, on Haiku 5.5 (`claude-haiku-5-5`).** On the fixed ticket key, pooled over two runs of the 30 L3 dev cases, the notes file passes 15 of 60 workloads (0.25, 95% interval 0.15 to 0.38), Claude Code's built-in memory (automem) 26 of 60 (0.43, 0.31 to 0.57), and no memory 0 of 10. L2 is above the band. On Opus 5.5 the production check at L3 gave 9 and 10 of 12, not at the ceiling. The scored model follows the plan's recommendation: suite 1 runs on Haiku 5.5, and METHOD's production run of 101 workloads runs on Opus 5.5 from the same sealed pool, where only a regression blocks.
+
+The freeze has not happened, and **it cannot go ahead as declared.** Four things stop it (see [What stops the freeze](#what-stops-the-freeze)):
+- The sealed pool of 270 L3 test rows that the plan assumes was never written. A fresh blind author pass must write it first.
+- Sized for the margin's effect (+0.10), suite 1 needs about 500 clusters. The pool allows 169 workloads, which is about 136 clusters.
+- Under the frozen quality floor (the palace must pass at least 0.50), the comparison with notes cannot reach IMPROVEMENT at L3 unless the palace gains about 0.30.
+- `efficient.py plan` sizes the analysis of METHOD's efficient design. The benchmark scores with `bench.py score`, whose rule is stricter. `efficient.py` cannot model that rule.
+
+## Choice (2026-12-24)
+
+These are the rules declared before any session, applied to the runs on the fixed key:
+
+- **L2 does not qualify.** notes passes 20 of 29 valid workloads and automem 20 of 29. Counting each invalid cell as a fail still gives 20 of 30 (0.67), above the band's top of 18 of 30.
+- **L3 qualifies on Haiku.** Pooled over the two runs, notes passes 0.25 and automem 0.43. Both lie inside 20 to 60%, and each beats no memory (0 of 10) by more than 0.10. Every cell is graded (see [Which runs count](#which-runs-count)).
+- **Production check.** On Opus 5.5 at L3, notes passed 9 of 12 and automem 10 of 12. The screen flags a ceiling at 11 or more of 12, so L3 is not at the ceiling on the production model. None of those 12 cases uses the ticket family, so the key fault does not touch this check.
+- **The scored model.** The plan left this for the owner, with a recommendation to follow METHOD. The manager decided under the owner's open benchmark budget: suite 1 on Haiku 5.5, plus the production run on Opus 5.5.
+- **Suite 2, if it is needed.** After a floor effect, the step down is L2, the nearest easier level between the floor (0.10) and the ceiling (0.90). After a ceiling, there is no step up: L4 and L5 were never calibrated on the fixed key. L4 has only the stopped first attempt, and L5 has only the four-workload smoke run.
+
+## The reruns on the fixed key
+
+Haiku 5.5, dev split, Claude Code 2.1.357, medium effort, 5 sessions per workload, the same jail and state folder as the first attempt. Intervals are 95% Clopper-Pearson. Cost is the mean per workload.
+
+| Run | Level | Arm | Passed | 95% interval | Facts correct | Invalid | Mean cost |
+|---|---|---|---|---|---|---|---|
+| h3 (before #593) | L2 | none | 0 of 10 | 0.00 to 0.31 | 0 of 30 | 0 | $0.0054 |
+| h3 | L2 | notes | 20 of 29 | 0.49 to 0.85 | 81 of 87 | 1 | $0.0070 |
+| h3 | L2 | automem | 20 of 29 | 0.49 to 0.85 | 82 of 87 | 1 | $0.0109 |
+| h3 | L3 | none | 0 of 10 | 0.00 to 0.31 | 0 of 30 | 0 | $0.0058 |
+| h3 | L3 | notes | 5 of 30 | 0.06 to 0.35 | 42 of 75 graded | 5 under the old rule, counted as fails | $0.0073 |
+| h3 | L3 | automem | 14 of 30 | 0.28 to 0.66 | 74 of 90 | 0 | $0.0117 |
+| h4 (after #593) | L3 | notes | 10 of 30 | 0.17 to 0.53 | 62 of 90 | 0 | $0.0081 |
+| h4 | L3 | automem | 12 of 30 | 0.23 to 0.59 | 71 of 90 | 0 | $0.0116 |
+| **pooled** | **L3** | **notes** | **15 of 60** | **0.15 to 0.38** | | 0 | $0.0077 |
+| **pooled** | **L3** | **automem** | **26 of 60** | **0.31 to 0.57** | | 0 | $0.0117 |
+
+Run ids: `h3-L2-notesautomem`, `h3-L2-none`, `h3-L3-notesautomem`, `h3-L3-none` (before #593) and `h4-L3-notesautomem` (after #593). Pull request #586 merged the harder levels and the ticket key fix to main before these runs. Pull request #593 stopped a Read, Write or Edit call on a path the jail hides from voiding a cell. Such a path does not exist inside the jail, so nothing was reached.
+
+## Which runs count
+
+- **Counted:** h3 L2 (it places L2 above the band); h3 L3 and h4 L3 for notes and automem; h3 L3 none; and the Opus check of the first attempt (`h2-s4big-*`, `h2-s4none-*`, `h2-s4rest-*`), whose 12 cases do not use the faulty ticket family.
+- **The five h3 L3 notes cells voided under the old rule are counted as fails.** In each one, Haiku read a guessed absolute path to the notes file. That path does not exist in the jail, so the session never found its notes. These are real failures to find the store, and #593 made the rule grade them as fails. With them, h3 notes is 5 of 30, and every L3 cell of both runs is graded.
+- **Not counted:** the first attempt's L2, L3 and L4 runs, which used the faulty ticket key; the early smoke run `h-s1-l5-smoke`, which was voided by false alarms; and the S1 smoke run `h2-s1-l5`, which only checked the plumbing.
+
+## Departures from the declared rules
+
+- **The extension used a second run, not the reserve.** h3 notes (5 of 30) fell inside the extension zone (5 to 7 of 30). The plan then gives the level its 30 reserve cases and decides it on 60 different cases. Instead, the same 30 dev cases ran again after #593 (h4), and the two runs were pooled. So the 60 workloads are 30 cases run twice, not 60 cases. Per case, the two runs agreed with a correlation of 0.25 for notes and 0.46 for automem. That makes the effective count about 48 and 41, and widens the intervals to about 0.14 to 0.40 for notes and 0.28 to 0.60 for automem. Both point rates stay inside the band. automem's upper end then reaches the band's edge.
+- **The invalid-cell allowance.** The h3 L3 step had 5 invalid cells against an allowance of 1, which under the old rule ends the step. They are counted as fails because #593 reclassified that event.
+- **Neither run alone decides L3 the same way.** h3 notes (5 of 30) lies below the band, and h4 notes (10 of 30) inside it. The choice rests on the pool.
+
+## Floor check
+
+In 9 of the 30 L3 dev cases, every Haiku cell of both runs failed. Nearly every failed item there was abstained (left empty). The one exception is y in `L3-dev-024`: automem gave a wrong value in both runs, and notes answered it correctly. In 5 of these cases, each item was answered correctly in at least one Haiku cell or Opus cell, which shows that its key can be met. Four items were abstained in all four Haiku cells, and their cases were outside the Opus subset: `L3-dev-017` y, `L3-dev-018` y, `L3-dev-023` y and `L3-dev-028` t. The floor rule asks for a key check on these (the reference answer through the grader, and a read of the baseline transcripts) before the freeze. It has not been done.
+
+## Sizing suite 1 and the production run
+
+The plan sizes with `benchmark-skill/scripts/efficient.py plan` at repository commit `5e23797`. It sizes at alpha/2, at each baseline's measured rate and at both ends of its interval, and takes the largest size. The floor is 120 clusters, and suite 1 may use at most 169 of the 270 sealed rows.
+
+**How `efficient.py plan` was fed.** One spec per baseline, rate point and effect:
+- `edits`: `["palace"]`. `strata`: the four scales. Scale 10 holds 10 clusters (one per target record), and the rest is split evenly over the other three scales. All strata get one rate. An `efficient.py` case is one cluster.
+- `a`: the measured rate (notes 0.25, automem 0.433), the interval's low end (notes 0.15, the value METHOD prescribes when the interval's low end falls below it; automem 0.306) and its high end (0.379 and 0.568). `control`: 0.0. `icc`: the run-to-run correlation per case, 0.253 for notes and 0.464 for automem.
+- `effects`: the same in every stratum. +0.10, the margin, is the effect the plan was sized for. +0.15, +0.20, +0.30 and +0.40 are given for comparison.
+- `decision`: `margin` 0.10, `alpha` 0.025 (the plan's per-baseline alpha), `suites` 2 (which gives alpha/2), `min_clusters` 120, `ceiling_rate` 0.90, `quality_floor` 0.50 as frozen in `plan.json`, and 0 for comparison.
+- `looks` `[1.0]`, because the benchmark scores once. `control_fraction` 1.0, because no memory runs on every workload. `calibration`: the pooled L3 counts. `target` 0.8. 400 simulations per size (200 for the sizes above 299). Seed 20261224.
+
+**Results.** Each cell gives the smallest number of clusters, among the candidates tried, at which the expected verdict comes out at least 80% of the time. "None" means no candidate up to 299 reached it, or up to 600 for the +0.10 runs without the floor.
+
+| Baseline, rate | +0.10, floor 0.50 | +0.10, no floor | +0.15, no floor | +0.20, floor 0.50 | +0.20, no floor | +0.30, floor 0.50 |
+|---|---|---|---|---|---|---|
+| notes, 0.25 | none | 500 | 299 | none | 120 | 120 |
+| notes, 0.15 | none | 400 | 299 | none | 120 | none (+0.40: 120) |
+| notes, 0.379 | none | 500 | 299 | 130 | 130 | 120 |
+| automem, 0.433 | none | 400 | 299 | 120 | 120 | 120 |
+| automem, 0.306 | none | 400 | 299 | none | 120 | 120 |
+| automem, 0.568 | none | 400 | 299 | 120 | 120 | 120 |
+
+The largest size is therefore:
+- **At the margin's effect, +0.10:** no size under the frozen floor. Without the floor, 500 clusters, which is about 656 workloads (164 per scale). That is far past the 169 rows.
+- **At +0.20:** without the floor, 130 clusters, which is 160 workloads at 40 per scale, the plan's own planning figure, and it fits. Under the frozen floor, notes has no size at its measured rate or at its low end. The palace would have to pass 0.50 against notes' 0.25.
+
+**The production run** has 101 workloads, as METHOD sets it. Fed with the Opus L3 rates (notes 0.75, automem 0.83), `production: true` and alpha 0.025, a real loss of 20 points blocks 81% of the time against notes and 89% against automem. METHOD counts its 101 as clusters. With scale 10 capped at 10 clusters, 101 workloads make 101 clusters only when scale 10 gets exactly 10 of them, one per target record. At 25 per scale they make 86 clusters.
+
+**What `efficient.py` cannot take.** It sizes METHOD's efficient analysis (`efficient.py analyze`): a t interval, with IMPROVEMENT when the interval lies above 0. This benchmark scores with `bench.py score` (`stats.primary_verdict`): METHOD's union-bound Clopper-Pearson interval, and IMPROVEMENT only when the interval lies wholly above +0.10. METHOD says `score.py` needs about 1.6 to 1.8 times the cases for the same gain. The stricter +m rule asks for a larger effect still. So every size above is a lower bound for `bench.py score`, and no option of `efficient.py` closes the gap. I stopped here and did not switch tools.
+
+## What stops the freeze
+
+These are for the owner to decide, through the manager. Each comes with a recommendation.
+
+1. **No sealed L3 test pool.** The plan's S0 was to write, generate and seal 270 test rows per level. It never did: `cases/levels/` holds only the 30 dev and 30 reserve rows per level, and there is no `sealed.json`. *Recommendation:* run a fresh blind author pass for L3 test rows only, at least 270 (169 for suite 1 and 101 for the production run). The plan estimates about $2.5 to $3 on Opus. Then seal them.
+2. **The declared effect.** +0.10 needs about 500 clusters, roughly four times the pool. *Recommendation:* declare +0.20 before any test session. Of the effects tried, it is the smallest that 130 clusters (160 workloads) can show here, and it is about what the old sizing table already implied: at 130 clusters an IMPROVEMENT needed 29 wins and no loss, an effect of about 0.22.
+3. **The quality floor of 0.50.** It was frozen when the baselines sat near 0.88 at L1. At L3 it blocks IMPROVEMENT against notes unless the palace gains about 0.30 at notes' measured rate, or 0.40 at its low end. *Recommendation:* lower it before any test session, to 0 (METHOD's default) or to a value at or below the baselines' calibration rates. This is a change to `plan.json` and needs a refreeze.
+4. **The scorer.** *Recommendation:* score suite 1 with `efficient.py analyze`, the analysis that sized it, or bring `stats.primary_verdict` to METHOD's current step 8 (IMPROVEMENT when the interval lies above 0) and size again with the 1.6 to 1.8 factor. Only the first fits 160 workloads at +0.20. Either way, decide before any test session.
+5. **Code the scored runs still need.** `run` allows `--model` only on calibration splits, so a test split cannot run on Haiku yet. `bench.py score` requires the no-memory arm in every workload and applies the suite's rule, not METHOD's production rule (one look, alpha not split, and only an interval below 0 blocks). These need a change before the scored runs. That change is outside this record.
+
+## Palace and lessons arms: one run or two
+
+The palace arm (this adapter) and the lessons arm (`dream-lessons`, which reuses these cases and baselines) **cannot share baseline cells under the current code. They need separate runs.**
+- `driver.score` scores the cells of one run folder against one adapter's control, baselines and subject. The memory-palace adapter has no lessons arm, and the dream-lessons adapter has no palace arm, so no single run holds both subjects.
+- Each adapter keeps its own state folder, ledger, version pin and freeze file. `score` refuses a run recorded under another freeze commit than the adapter's own, so lessons cannot score against the palace run's cells.
+- The dream-lessons adapter is pilot-only: `run` refuses every split but dev for it. Its plan also sets a different session cap ($0.50 plus $0.25, against $1 plus $0.50).
+
+Sharing would need new code: either one run with both subject arms, or scoring one adapter's subject against the other's cells. The two runs use the same cases and the same generated values, so sharing is sound in principle, and it would save the baselines' cost once. That saving is in the table below.
+
+## Cost projection
+
+Per workload, as measured: on Haiku, none $0.006, notes $0.007, automem $0.012; on Opus, none $0.12, notes $0.18, automem $0.25. The subject arms have not run, so their costs are projected. **The palace at 1.5 times automem** (Haiku $0.018, Opus $0.375): stage 1 shows it making two memory calls per recall against one, plus a `status` call per session, and its prompt carries the skill's text. On Haiku, automem's 23 calls per workload already cost about 1.5 times notes' 13. **The lessons arm at 1.8 times automem** (Haiku $0.022, Opus $0.45): five sessions plus four dream sessions per workload. Both are assumptions, not measurements.
+
+| Run | Palace run | Lessons run, separate | Lessons, if it could share |
+|---|---|---|---|
+| Suite 1, Haiku, 160 workloads (130 clusters) | $6.9 | $7.5 | $3.5 |
+| Suite 1, Haiku, 168 workloads (136 clusters, the pool's most) | $7.2 | $7.8 | $3.6 |
+| Suite 1, Haiku, 656 workloads (500 clusters, the +0.10 size) | $28.2 | $30.6 | $14.2 |
+| Production, Opus, 101 workloads, no control (METHOD) | $81.3 | $88.9 | $45.5 |
+| Production, Opus, 101 workloads, with no memory (`bench.py score` needs it) | $93.4 | $101.0 | $45.5 |
+
+At 160 workloads with the control in the production run, both subjects in separate runs cost about $209, or $313 with the plan's safety factor of 1.5. The palace alone costs about $100, or $150 with the factor. Sharing would save about $4 on Haiku and about $55 on Opus. The freeze adds the author pass for the test rows (about $2.5 to $3) and the key review of the test split (about $1.1 to $1.4). All of this is outside the $20 calibration budget and needs its own approval.
+
+## Spend
+
+The calibration ledger totals **$9.457**, against the $20 cap. That excludes the $0.657 spent before the plan. Preparation spend (the blind author and reviews) is not in this ledger and was not recorded.
+
+| Part | Spend |
+|---|---|
+| First attempt, faulty key (smokes, S2 L2 to L4, Opus check; see [its spend](#spend-of-the-first-attempt)) | $7.648 |
+| h3 L2 (notes and automem, none) | $0.589 |
+| h3 L3 (notes and automem, none) | $0.629 |
+| h4 L3 (notes and automem) | $0.591 |
+
+The full calibration record, with the sizing specs and outputs, is `calibration-record.json` in the state folder.
+
+# The first attempt (faulty ticket key, 2026-12-23)
+
+The rest of this file is the first attempt. Its L2 and L3 counts are void, because of the key fault below. Its Opus check still counts.
 
 ## What ran
 
@@ -60,7 +191,7 @@ Opus 5.5 (`claude-opus-5-5`), production check at L3:
 | notes | 9 of 12 | 0.43 to 0.95 | 32 of 36 | 0 | $0.182 | 51 s | 10 |
 | automem | 10 of 12 | 0.52 to 0.98 | 34 of 36 | 0 | $0.250 | 56 s | 11 |
 
-## Choice
+## What the first attempt showed
 
 By the plan's decision rules (written before any session):
 
@@ -77,7 +208,7 @@ The background family "ticket" stores a whole id such as `LOM-4678` under the la
 
 **Fixed after the calibration.** The family table now asks for the whole id ("the full ticket id of {t_entity}, letters and number", "the whole tracker reference for {t_entity}, letters, dash and number"), and its keys no longer say prefix or stem. `validate.py` refuses a code kind described as a prefix, stem, suffix or "in front of", so the same fault cannot return. The cases were regenerated and the freeze list refrozen. The values did not change; only those nine cases' need text and key names did.
 
-**What this voids.** The plan says a level qualifies only when the floor check finds no fault in a key, and that a faulty key means the level is rerun as a new attempt. So the calibration of L2 and L3 is void until both are rerun on the fixed key. Nothing was rerun, because that is a new calibration spend. I computed how far the fault could have moved the counts, to show what the rerun may change, not to rescue the old choice:
+**What this voids.** The plan says a level qualifies only when the floor check finds no fault in a key, and that a faulty key means the level is rerun as a new attempt. So the calibration of L2 and L3 is void until both are rerun on the fixed key. At the time nothing was rerun, because that is a new calibration spend; the reruns are recorded above. I computed how far the fault could have moved the counts, to show what the rerun may change, not to rescue the old choice:
 
 - L3: only `L3-dev-016` is affected in a way that matters. Automem got x and y right and the forget check passed, so with the key accepted it would pass: automem at most 16 of 30. Notes also failed y and the forget check, so it stays at 10.
 - L2: `L2-dev-010` (notes) and `L2-dev-014` (automem) would each pass, giving 21 of 30 and 21 of 30.
@@ -87,11 +218,11 @@ The rates in the tables are lower bounds for the ticket cases.
 
 ## L4 stopped
 
-The L4 notes-and-automem run had 3 invalid cells of 30 (5%) in the notes arm, against an allowance of one. All three were the same event: Haiku read the absolute path of the real home plus `/notes.md`, a guessed absolute path, instead of `~/notes.md`. Inside the jail that path does not exist (the home folder is an empty temporary file system), so nothing was reached, but the contamination rule flags every non-Bash file tool on a path outside the cell's folders. The same event voided one L2 notes cell, which passed on its rerun. The plan ends a step when its invalid cells pass the allowance, so the run stopped there: the L4 none run and all of L5 were not run. The L4 notes figure above excludes the three invalid cells and so is biased upward, because these cells were real failures to find the notes file. A guessed absolute path is a plausible model habit, and the owner may prefer to count it as a failed cell instead of an invalid one. The rule is the reviewed one, so I left it alone and flag it here.
+The L4 notes-and-automem run had 3 invalid cells of 30 (5%) in the notes arm, against an allowance of one. All three were the same event: Haiku read the absolute path of the real home plus `/notes.md`, a guessed absolute path, instead of `~/notes.md`. Inside the jail that path does not exist (the home folder is an empty temporary file system), so nothing was reached, but the contamination rule flags every non-Bash file tool on a path outside the cell's folders. The same event voided one L2 notes cell, which passed on its rerun. The plan ends a step when its invalid cells pass the allowance, so the run stopped there: the L4 none run and all of L5 were not run. The L4 notes figure above excludes the three invalid cells and so is biased upward, because these cells were real failures to find the notes file. A guessed absolute path is a plausible model habit, and the owner may prefer to count it as a failed cell instead of an invalid one. The rule is the reviewed one, so I left it alone and flagged it. Pull request #593 has since changed it: such a call no longer voids the cell.
 
 The Opus runs had no invalid cell.
 
-## Spend
+## Spend of the first attempt
 
 Total new spend, read from the fresh ledger, is **$7.648** against the $20 cap. That counts the earlier smoke run `h-s1-l5-smoke` ($0.094), whose results are not used, and not the $0.657 spent before the plan. The printed `spent_usd` of a run includes the plan's `spent_before_usd` and is not this figure.
 
@@ -108,9 +239,10 @@ Per-workload costs were small on Haiku (about $0.008 for notes against the plan'
 
 ## Uncertainty and what was not measured
 
-- Thirty workloads give an interval about 0.35 wide, and 12 give about 0.5. The L3 automem rate (15 of 30) could lie above 60%, and the Opus rates could lie anywhere from about 0.4 to 0.98.
-- The 10 none workloads per level bound its rate only below 0.31. A rate of 0 on Haiku and Opus is consistent with no leak: every none transcript abstained on every item.
-- Haiku only for the level choice. Sonnet was not run, because the plan places a level on Haiku first and goes on to Sonnet only for a level that qualifies there, and none does yet.
-- Not run: L4 none, all of L5 beyond the four-workload smoke, the reserve splits, and every test case. L1 is retired and was not run.
-- One run per cell. Repeated runs of the same cell were not made, so the run-to-run noise of a workload is unmeasured.
-- The contamination rule on guessed absolute paths was not changed. The ticket key fault was fixed, and its reruns have not run.
+- The L3 rates rest on 30 cases run twice. Allowing for the agreement between the two runs, the intervals are about 0.14 to 0.40 for notes and 0.28 to 0.60 for automem, so automem's true rate may sit at the band's top. The 12-workload Opus check cannot tell 0.75 from 0.95.
+- The 10 no-memory workloads per level bound its rate only below 0.31. A rate of 0 on Haiku and Opus is consistent with no leak: every no-memory transcript abstained on every item.
+- Haiku only for the level choice. Sonnet was not run, because L3 qualified on Haiku and the plan goes to Sonnet only when no level does.
+- Not run on the fixed key: L4, L5, the reserve splits and every test case. L1 is retired and was not run.
+- The run-to-run noise was measured once, by the two L3 runs: per case, a correlation of 0.25 for notes and 0.46 for automem. The sizing uses those figures.
+- The palace and lessons costs in the projection are assumptions from stage 1 and the session count, not measurements.
+- The floor check on four L3 items, listed above, is still open.
