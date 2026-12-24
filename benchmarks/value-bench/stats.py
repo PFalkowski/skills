@@ -25,7 +25,7 @@ def primary_verdict(strata, a, b, control, *, invalid=False, **decision):
     wins = sum(1 for k in strata if b[k] and not a[k])
     losses = sum(1 for k in strata if a[k] and not b[k])
     out = {"n": n, "wins": wins, "losses": losses, "a_rate": sum(a.values()) / n if n else None, "b_rate": sum(b.values()) / n if n else None,
-           "control_rate": sum(control.values()) / n if n and control else None, "interval": None, "effect": None}
+           "control_rate": sum(control.values()) / n if n and control else None, "interval": None, "effect": None, "strata": None}
 
     def verdict(word, reason):
         return dict(out, verdict=word, reason=reason)
@@ -38,8 +38,9 @@ def primary_verdict(strata, a, b, control, *, invalid=False, **decision):
     spec = {"seed": 0, "edits": ["subject"], "cases": [{"id": k, "stratum": str(scale)} for k, scale in strata.items()], "looks": [1.0],
             "control_fraction": 1.0, "decision": decision}
     sched = efficient.schedule(spec)
-    claim = efficient.evaluate(spec, sched, *efficient.to_obs(spec, sched, rows))["claims"]["full"]
-    out.update(interval=claim.get("interval"), effect=claim.get("effect"))
+    analysis = efficient.evaluate(spec, sched, *efficient.to_obs(spec, sched, rows))
+    claim = analysis["claims"]["full"]
+    out.update(interval=claim.get("interval"), effect=claim.get("effect"), strata=analysis.get("strata"))
     return verdict(claim["verdict"], claim["reason"])
 
 

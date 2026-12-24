@@ -474,8 +474,13 @@ def main(argv=None):
     print(json.dumps({k: report[k] for k in ("cells", "invalid_share", "void", "workloads", "clusters", "spend_usd")}, indent=1))
     print(json.dumps(report["headline"]))
     for baseline, verdict in report["primary"].items():
+        if verdict["verdict"] == "INVALID":
+            print(f"{adapter.SUBJECT} vs {baseline}: INVALID ({verdict['reason']})")
+            continue
         print(f"{adapter.SUBJECT} vs {baseline}: {verdict['verdict']} ({verdict['reason']}), n={verdict['n']}, wins {verdict['wins']}, "
               f"losses {verdict['losses']}, interval {verdict['interval']}")
+        for scale, row in sorted((verdict["strata"] or {}).items(), key=lambda item: int(item[0])):
+            print(f"  scale {scale}: {row['cases']} clusters, effect {row['effect']}, interval {row['interval']}")
     if report["missing_cells"]:
         print(f"INVALID {len(report['missing_cells'])} declared cells have no record, first {report['missing_cells'][:10]}")
     return 1 if report["headline"].get("invalid") else 0

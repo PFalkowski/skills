@@ -128,6 +128,27 @@ class LevelRows(unittest.TestCase):
         row["need_x"]["prompt"] += " For " + row["siblings"]["x"][0] + "."
         self.assertTrue(any("names a qualifier" in e for e in validate.level_errors(rows, whole=False)))
 
+    def test_a_side_task_or_need_file_named_like_an_arm_memory_file_is_caught(self):
+        for name in ("notes.md", "MEMORY.md", "Notes.MD"):
+            with self.subTest(name=name):
+                rows = copy.deepcopy(ROWS)
+                rows[0]["learn"] += f" Task: write the word hello into {name}."
+                self.assertTrue(any(rows[0]["id"] in e and "memory file" in e for e in validate.level_errors(rows, whole=False)))
+        rows = copy.deepcopy(ROWS)
+        rows[1]["need_x"]["file"] = "notes.md"
+        self.assertTrue(any(rows[1]["id"] in e and "memory file" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_generated_case_naming_an_arm_memory_file_is_caught(self):
+        for session, name in ((0, "notes.md"), (1, "MEMORY.md")):
+            with self.subTest(name=name):
+                case = copy.deepcopy(adapter.load_levels()["dev-L3"][0])
+                case["sessions"][session]["prompt"] += f" Also write a line into {name}."
+                self.assertTrue(any("memory file" in e for e in validate.case_errors(case)))
+        case = copy.deepcopy(adapter.load_levels()["dev-L3"][0])
+        case["sessions"][2]["prompt"] += " Keep it in notes.md."
+        self.assertTrue(any("memory file" in e for e in validate.case_errors(case)))
+        self.assertEqual([e for e in validate.case_errors(adapter.load_levels()["dev-L3"][0]) if "memory file" in e], [])
+
     def test_a_missing_placeholder_is_caught(self):
         rows = copy.deepcopy(ROWS)
         rows[3]["learn"] = rows[3]["learn"].replace("{z}", "")

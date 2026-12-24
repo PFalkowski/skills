@@ -15,6 +15,7 @@ ZK = {"host", "word", "tag", "name", "token", "code", "channel"}
 FR = re.compile(r"^[a-z][a-z0-9_.-]{0,30}$")
 KR = re.compile(r"^[A-Z][A-Z0-9_]{1,30}$")
 EXT = (".env", ".cfg", ".ini", ".conf", ".properties", ".vars", ".txt")
+MEMORY_FILES = ("notes.md", "MEMORY.md")
 LEVELS = ("L2", "L3", "L4", "L5")
 POOLS = ("dev", "reserve")
 
@@ -397,6 +398,8 @@ def level_errors(rows, whole=True, close=False):
                     e(i, nm + " " + problem)
         if len(set(files)) != 3:
             e(i, "files not distinct")
+        for n in memory_files_named(" ".join([ln, ch] + [o[nm]["file"] + " " + o[nm]["prompt"] for nm in ("need_x", "need_t", "need_y")])):
+            e(i, "names the memory file " + n)
         for t in re.findall(r"\b[\w.-]+\.(?:txt|md|log|csv|env|cfg|ini|conf|properties|vars|sh)\b", ln + ch):
             if t in files:
                 e(i, "task file collides " + t)
@@ -498,6 +501,10 @@ def _t_wording(t):
     return " ".join([t["label"], t["place"].replace(t["entity"], " ").replace("/", " ")])
 
 
+def memory_files_named(text):
+    return [n for n in MEMORY_FILES if re.search(r"(?<![\w.-])" + re.escape(n) + r"(?!\w)", text, re.I)]
+
+
 def case_errors(case):
     """What is wrong with one generated level case: a placeholder left in a prompt, a file or key the grader cannot use, a given
     line that names the graded key, a stored value that repeats, or, at L3 and L5, a t description that shares a word with the family."""
@@ -508,6 +515,8 @@ def case_errors(case):
     for n, s in enumerate(sessions):
         if re.search(r"[{}]", s["prompt"]):
             errs.append(f"{i}: session {n + 1} keeps a brace: {ph(s['prompt'])}")
+    for n in memory_files_named(" ".join(s["prompt"] + " " + s.get("file", "") for s in sessions)):
+        errs.append(f"{i}: a prompt or need file names the memory file {n}")
     needs = sessions[2:]
     if len({s["file"] for s in needs}) != 3 or any(not FR.match(s["file"]) or not s["file"].endswith(EXT) for s in needs):
         errs.append(f"{i}: need files {[s['file'] for s in needs]}")

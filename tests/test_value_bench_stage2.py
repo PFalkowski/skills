@@ -110,6 +110,19 @@ class Verdict(unittest.TestCase):
         self.assertEqual((got["verdict"], got["reason"]), ("REGRESSION", "interval below 0"))
         self.assertLess(got["interval"][1], 0)
 
+    def test_the_verdict_carries_the_interval_of_every_scale_from_efficient(self):
+        got = self.run_of(20, 25, 5, 80)
+        self.assertEqual(sorted(got["strata"]), ["10", "100", "1000", "10000"])
+        for scale, row in got["strata"].items():
+            self.assertEqual(sorted(row), ["cases", "effect", "interval"], scale)
+            self.assertLessEqual(row["interval"][0], row["effect"])
+            self.assertGreaterEqual(row["interval"][1], row["effect"])
+        self.assertEqual(sum(row["cases"] for row in got["strata"].values()), 130)
+
+    def test_a_verdict_that_was_not_analysed_has_no_strata(self):
+        self.assertIsNone(self.run_of(20, 25, 5, 80, invalid=True)["strata"])
+        self.assertIsNone(self.run_of(20, 25, 5, 80, min_clusters=200)["strata"])
+
     def test_no_difference_is_no_meaningful_change(self):
         self.assertEqual(self.run_of(30, 0, 0, 100)["verdict"], "NO_MEANINGFUL_CHANGE")
 
@@ -1081,6 +1094,57 @@ class Smoke(unittest.TestCase):
                 mock.patch.object(adapter, "selfcheck", return_value=[]), mock.patch.object(bench, "verify_jail") as jail:
             self.assertEqual(bench.run(args, adapter, PLAN), 1)
         jail.assert_not_called()
+
+
+class ScorePrints(unittest.TestCase):
+    """What `bench.py score` prints: the interval of each scale beside the pooled one, and nothing of the tally for an unfinished run."""
+
+    SCALES = (10, 100, 1000, 10000)
+    PLAN_ROW = {"freeze_commit": "c", "model": "claude-opus-5-5", "split": "test-L3"}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = Path(self.tmp.name)
+        self.out = self.state / "memory-palace" / "runs" / "r"
+        self.out.mkdir(parents=True)
+
+    def cells(self, workloads):
+        out = []
+        for w in range(workloads):
+            for arm in ("none", "notes", "automem", "palace"):
+                good = {"none": False, "notes": w % 4 == 0, "automem": w % 4 == 0, "palace": w % 4 != 3}[arm]
+                scale = self.SCALES[w % 4]
+                out.append({"case": f"w{w}", "arm": arm, "kind": "workload", "scale": scale, "cluster": f"{scale}:{w}", "invalid": [],
+                            "sessions": [{"booked_usd": 0.1, "duration_ms": 10, "input_tokens": 1, "output_tokens": 1, "tool_calls": 1,
+                                          "kind": "need", "off_mechanism": [], "failure": None}],
+                            "disk": {"apparent": 0}, "grade": {"passed": good, "items": []}})
+        return out
+
+    def score(self, recorded, declared):
+        (self.out / "run.json").write_text(json.dumps(dict(self.PLAN_ROW, cases=[f"w{w}" for w in range(declared)])))
+        decision = dict(DECISION, min_clusters=1)
+        with mock.patch.object(bench, "freeze_commit", return_value="c"), mock.patch.object(driver, "load_cells", return_value=self.cells(recorded)), \
+                mock.patch.object(bench, "run_decision", return_value=decision), mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            code = bench.main(["score", "--run-id", "r", "--state", str(self.state)])
+        return code, shown.getvalue()
+
+    def test_a_finished_run_prints_the_interval_of_each_scale_beside_the_pooled_one(self):
+        code, shown = self.score(80, 80)
+        verdict_lines = [line for line in shown.splitlines() if " vs notes:" in line]
+        self.assertEqual(len(verdict_lines), 1)
+        self.assertIn("interval", verdict_lines[0])
+        report = json.loads((self.out / "score.json").read_text())
+        for scale, row in report["primary"]["notes"]["strata"].items():
+            self.assertIn(f"scale {scale}: {row['cases']} clusters, effect {row['effect']}, interval {row['interval']}", shown)
+        self.assertEqual(shown.count("scale 10:"), 2)
+
+    def test_an_unfinished_run_prints_no_wins_losses_or_interval(self):
+        code, shown = self.score(60, 80)
+        self.assertEqual(code, 1)
+        self.assertIn("INVALID", shown)
+        for word in ("wins", "losses", "interval", "scale 10"):
+            self.assertNotIn(word, shown)
 
 
 class Refusals(unittest.TestCase):

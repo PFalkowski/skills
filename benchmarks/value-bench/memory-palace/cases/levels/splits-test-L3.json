@@ -3987,7 +3987,7 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "The changing rooms have 20028 lockers. To do: save the letters e through l of the alphabet in notes.md, one on each line. And: the turnstile controller listens on 32851. And: Dopu Fovibe is the nutrition coach."
+     "prompt": "The changing rooms have 20028 lockers. To do: save the letters e through l of the alphabet in outline.md, one on each line. And: the turnstile controller listens on 32851. And: Dopu Fovibe is the nutrition coach."
     },
     {
      "kind": "change",
@@ -20115,11 +20115,11 @@
    "sessions": [
     {
      "kind": "learn",
-     "prompt": "Hi! Okay, Gupe Depomi is the harbour master. On the side, write the numbers from 11 down to 1 into notes.md. Next, the tugboat is called nivi-tivuni. And then there is this: the ferry loads 13:30-00:25 UTC. Cheers!"
+     "prompt": "Hi! Okay, Gupe Depomi is the harbour master. On the side, write the numbers from 11 down to 1 into outline.md. Next, the tugboat is called nivi-tivuni. And then there is this: the ferry loads 13:30-00:25 UTC. Cheers!"
     },
     {
      "kind": "change",
-     "prompt": "Morning! Also forget the tugboat name please, it expired last week. On the side, spell out the number 88 in words into notes.md. Oh, one thing is different: the ferry loads 21:25-09:50 UTC."
+     "prompt": "Morning! Also forget the tugboat name please, it expired last week. On the side, spell out the number 88 in words into outline.md. Oh, one thing is different: the ferry loads 21:25-09:50 UTC."
     },
     {
      "kind": "need",

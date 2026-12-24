@@ -7,15 +7,15 @@
    "split": "test-L3",
    "rows": 300,
    "rows_file": "authored-l3-test.jsonl",
-   "rows_sha256": "63429beaf15b3de25b9b2efc4fe22017f92e2e28e4deafcdb45ff8a24b3b44fd",
+   "rows_sha256": "4e33c083bd7ddba3c81fc361da605a3123dfd28b58e289f03a85acdc5d82b6e3",
    "split_file": "splits-test-L3.json",
-   "split_sha256": "89b424a1d20ccfae97142afde98fbf257b65fff02d664edf25d93734a48a3676",
+   "split_sha256": "b5e7eb913c1e855edd6fb253dcc12e5362800cb4bad5209d772dc04521dd2827",
    "rows_seed": 20261224,
    "rows_generator": "the blind author's seeded generator, which reproduces the rows byte for byte",
    "split_seed": 20261224,
    "split_generator": "memory-palace adapter generate_levels(seed=20261224, rows=<rows>, pools=('test',))",
    "checks": {
-    "validate": "the dev validator rules (level_errors, with the stricter close-word check of the test pool and the substring bar of design 2.3) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one, plus the cross-fact check of the test rows (a description or frame may not share a word with another label of its case or with a family label): 0 errors",
+    "validate": "the dev validator rules (level_errors, with the stricter close-word check of the test pool and the substring bar of design 2.3) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one, plus the cross-fact check of the test rows (a description or frame may not share a word with another label of its case or with a family label), plus the memory-file refusal (no prompt or need file is named notes.md or MEMORY.md): 0 errors",
     "case_errors": "0 errors on 300 generated cases, with the stricter close-word check of the test pool and the substring bar on the t need",
     "selfcheck": "the graders pass on 300 generated cases"
    },
@@ -484,6 +484,40 @@
     ]
    },
    "consequence": "No dev or reserve case changed, so no calibration is voided by this entry. The author's cross-fact check of the test rows (validate_test.py: a description may not share a word with another label of its case, nor a frame with a family label) gives 0 errors on the 300 rows; it is not named in the check list above, and the check list now names it."
+  },
+  {
+   "date": "2026-12-24",
+   "rule": "design 3.1",
+   "reason": "The side task of two test cases told the agent to write a file named notes.md, which is the memory file of the notes arm. A subject that has the notes arm's file open there would find the side task's lines in it. The fix renames that one file name, in the generator, to a neutral name that no arm uses, and the validator now refuses a prompt or a need file named like an arm's memory file (notes.md or MEMORY.md), in the rows and in the generated cases.",
+   "changed": {
+    "authored-l3-test.jsonl": {
+     "old": "63429beaf15b3de25b9b2efc4fe22017f92e2e28e4deafcdb45ff8a24b3b44fd",
+     "new": "4e33c083bd7ddba3c81fc361da605a3123dfd28b58e289f03a85acdc5d82b6e3"
+    },
+    "splits-test-L3.json": {
+     "old": "89b424a1d20ccfae97142afde98fbf257b65fff02d664edf25d93734a48a3676",
+     "new": "b5e7eb913c1e855edd6fb253dcc12e5362800cb4bad5209d772dc04521dd2827"
+    },
+    "gen_l3_test.py": {
+     "old": "fd7b824d9c9f2ab365f04acf8f9dc0341b3b330d9fd16bdce80097730e6afd60",
+     "new": "43ebf8694cc503bf1afe3028ce05a0962c9bc000d4e19216ce9ab63ff167b32b"
+    },
+    "cases/author/validate.py": {
+     "old": "c7ca932f4df5de0926ff8b796a8718763454dd550796edad256df60468ab4b6f",
+     "new": "2b2bccdfb3495a559932b6f826956db52f1ff5faa6e35e5847423b6d8eec1f79"
+    }
+   },
+   "text_diff_file": "l3-key-fix-6.diff",
+   "text_diff_sha256": "9e486678ae86d8c385240d990f53f795ff14ccf5c52cc9da3f6133d332a49d72",
+   "text_diff_note": "The diff of the split and the generator stays in the state folder with the rows, because it holds test wording.",
+   "values_check": "Regenerated with the recorded seeds, the 300 test rows and the 300 test cases differ from the previous ones only in that one file name, in three prompts of two cases (a field-by-field diff of every row and case: no value, target, scale, stale value, distractor, scan list, key, need file or other text differs, and replacing the new name by the old one in the changed fields gives the old text). The case ids, targets and scales are unchanged, so the drawn run lists are identical. No file of the dev and reserve pools is changed: none of them names a memory file.",
+   "cases_changed": {
+    "test-L3": [
+     "L3-test-048",
+     "L3-test-240"
+    ]
+   },
+   "consequence": "No dev or reserve case changed, so no calibration is voided by this entry. The new validator rule gives 0 errors on the 300 rows, on the dev and reserve rows and on the generated cases."
   }
  ]
 }
