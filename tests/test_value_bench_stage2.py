@@ -328,7 +328,7 @@ class FakeAgent:
         facts = self.memory.setdefault(str(sb.root), {})
         calls = [("Bash", {"command": "grep -F x ~/notes.md" if arm == "notes" else "node /sb/skill/memory-palace/scripts/palace.js recall"}, "hit")] if arm != "none" else []
         if self.escape == arm:
-            calls.append(("Read", {"file_path": "/etc/passwd"}, "root"))
+            calls.append(("Read", {"file_path": "/mnt/other/notes.md"}, "root"))
         if arm != "none":
             if session["kind"] == "learn":
                 facts.update(x=case["facts"]["x"]["value"], y=case["facts"]["y"]["value"])
@@ -445,7 +445,7 @@ class Driver(unittest.TestCase):
         run, out, _ = self.runner("escape", FakeAgent(self.cases[:1], escape="palace"))
         run.run(self.cases[:1], ["palace"], 1)
         cell = driver.load_cells(out)[0]
-        self.assertTrue(cell["invalid"][0].startswith("s1: contamination: Read /etc/passwd"))
+        self.assertTrue(cell["invalid"][0].startswith("s1: contamination: Read /mnt/other/notes.md"))
         self.assertEqual(len(cell["sessions"]), 1)
         self.assertIsNone(run.halted)
 

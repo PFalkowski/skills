@@ -288,10 +288,15 @@ def exposed_folders(state=None):
     return found
 
 
+def _reaches(path, allowed, config, exposed):
+    host = re.match(r"/(mnt|media|run/user)(/|$)", path)
+    return bool(host or (not _inside(path, allowed) and (_inside(path, config) or _inside(path, exposed))))
+
+
 def contamination(calls, allowed, state=None):
     """Calls that could have reached outside the sandbox: a path the jail exposes or the real config, host mounts, the user's
-    runtime folder, any tool path outside the allowed folders, another tool. A path under the home that the jail hides is not
-    flagged: a command over it reaches nothing. A parent of an exposed folder is not flagged either, because the jail shows it as
+    runtime folder, another tool, or a file tool given no absolute path. A path under the home that the jail hides is not
+    flagged, in a command or a file tool: it reaches nothing. A parent of an exposed folder is not flagged either, because the jail shows it as
     only an empty tmpfs beside binaries, so a search over the home reads no data. This is a validity check behind the jail, not
     the security control."""
     allowed = [os.path.normpath(str(a)) for a in allowed]
@@ -304,12 +309,11 @@ def contamination(calls, allowed, state=None):
             found.append(f"tool {name}")
         elif name == "Bash":
             for path in re.findall(r"(?:/[\w.@+~-]+)+/?", tool_input.get("command", "")):
-                host = re.match(r"/(mnt|media|run/user)(/|$)", path)
-                if host or (not _inside(path, allowed) and (_inside(path, config) or _inside(path, exposed))):
+                if _reaches(path, allowed, config, exposed):
                     found.append(f"bash names {path}")
         else:
             path = tool_input.get("file_path") or ""
-            if not _inside(path, allowed):
+            if not os.path.isabs(path) or _reaches(os.path.normpath("/" + path.lstrip("/")), allowed, config, exposed):
                 found.append(f"{name} {path}")
     return found
 
