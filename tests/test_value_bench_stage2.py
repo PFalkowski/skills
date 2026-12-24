@@ -949,6 +949,39 @@ class ScoredRunReport(unittest.TestCase):
         worse = driver.score(adapter, self.cells(("notes", "automem", "palace"), [(True, False)] * 40), self.PRODUCTION)
         self.assertEqual(worse["headline"]["regression_blocks"], True)
 
+    def declared(self, n):
+        return [f"w{w}" for w in range(n)]
+
+    def test_a_production_run_with_cases_unrecorded_is_invalid_whatever_the_cases_it_has_show(self):
+        arms = ("notes", "automem", "palace")
+        for recorded in (101, 12, 0):
+            report = driver.score(adapter, self.cells(arms, [(True, False)] * recorded), self.PRODUCTION, declared=self.declared(101))
+            if recorded == 101:
+                self.assertEqual(report["headline"]["regression_blocks"], True)
+                self.assertEqual(report["missing_cells"], [])
+                continue
+            self.assertEqual({v["verdict"] for v in report["primary"].values()}, {"INVALID"})
+            self.assertIn("101", report["primary"]["notes"]["reason"])
+            self.assertEqual(len(report["missing_cells"]), (101 - recorded) * 3)
+            self.assertNotIn("regression_blocks", report["headline"])
+            self.assertEqual(report["headline"]["invalid"], True)
+
+    def test_one_arm_unrecorded_in_one_workload_makes_the_run_invalid(self):
+        cells = [c for c in self.cells(("notes", "automem", "palace"), self.PASSES) if (c["case"], c["arm"]) != ("w3", "palace")]
+        report = driver.score(adapter, cells, self.PRODUCTION, declared=self.declared(40))
+        self.assertEqual(report["missing_cells"], ["w3 palace"])
+        self.assertEqual(report["headline"]["invalid"], True)
+
+    def test_suite_1_with_workloads_unrecorded_is_invalid_not_an_improvement(self):
+        arms = ("none", "notes", "automem", "palace")
+        decision = dict(DECISION, min_clusters=1)
+        whole = driver.score(adapter, self.cells(arms, self.PASSES), decision, declared=self.declared(40))
+        self.assertEqual(whole["primary"]["notes"]["verdict"], "IMPROVEMENT")
+        part = driver.score(adapter, self.cells(arms, self.PASSES[:30]), decision, declared=self.declared(40))
+        self.assertEqual({v["verdict"] for v in part["primary"].values()}, {"INVALID"})
+        self.assertNotIn("subject_better_than_every_baseline", part["headline"])
+        self.assertEqual(part["headline"]["invalid"], True)
+
     def test_suite_1_needs_the_control_arm_in_every_workload(self):
         report = driver.score(adapter, self.cells(("notes", "automem", "palace"), self.PASSES), dict(DECISION, min_clusters=1))
         self.assertEqual(report["workloads"], 0)
@@ -977,6 +1010,12 @@ class Headline(unittest.TestCase):
         self.assertFalse(driver.headline(verdicts("IMPROVEMENT", "NO_MEANINGFUL_CHANGE"))["subject_better_than_every_baseline"])
         self.assertFalse(driver.headline(verdicts("INCONCLUSIVE", "IMPROVEMENT"))["subject_better_than_every_baseline"])
         self.assertEqual(driver.headline(verdicts("IMPROVEMENT", "REGRESSION"))["per_baseline"], {"notes": "IMPROVEMENT", "automem": "REGRESSION"})
+
+    def test_an_invalid_run_has_no_regression_flag_and_no_better_than_baselines_claim(self):
+        verdicts = {"notes": {"verdict": "INVALID"}, "automem": {"verdict": "IMPROVEMENT"}}
+        self.assertEqual(driver.headline(verdicts, production=True), {"invalid": True, "per_baseline": {"notes": "INVALID", "automem": "IMPROVEMENT"}})
+        self.assertEqual(driver.headline(verdicts)["invalid"], True)
+        self.assertNotIn("subject_better_than_every_baseline", driver.headline(verdicts))
 
     def test_a_score_mixing_claude_versions_is_refused(self):
         cell = lambda v: {"case": "w", "arm": "none", "kind": "workload", "sessions": [{"claude_version": v}]}  # noqa: E731
@@ -1109,6 +1148,19 @@ class Refusals(unittest.TestCase):
         with mock.patch.object(bench, "freeze_commit", return_value="new"):
             self.assertEqual(bench.main(["score", "--run-id", "r", "--state", str(self.state)]), 1)
         self.assertFalse((out / "score.json").exists())
+
+    def test_score_of_a_halted_run_exits_nonzero_and_says_which_cells_are_missing(self):
+        out = self.state / "memory-palace" / "runs" / "r"
+        out.mkdir(parents=True)
+        (out / "run.json").write_text(json.dumps({"freeze_commit": "c", "model": "claude-opus-5-5", "split": "test-L3", "cases": ["a", "b"]}))
+        cells = [{"case": "a", "arm": arm, "kind": "workload", "scale": 10, "cluster": "10:a", "invalid": [], "sessions": [],
+                  "disk": {"apparent": 0}, "grade": {"passed": arm != "palace", "items": []}} for arm in ("notes", "automem", "palace")]
+        with mock.patch.object(bench, "freeze_commit", return_value="c"), mock.patch.object(driver, "load_cells", return_value=cells), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as shown:
+            self.assertEqual(bench.main(["score", "--run-id", "r", "--state", str(self.state)]), 1)
+        self.assertIn("b notes", shown.getvalue())
+        self.assertNotIn("regression_blocks", shown.getvalue())
+        self.assertIn("INVALID", shown.getvalue())
 
     def test_the_floor_refusal_says_why(self):
         self.args.split, self.args.level, self.args.model = "test", "L3", "claude-haiku-5-5"

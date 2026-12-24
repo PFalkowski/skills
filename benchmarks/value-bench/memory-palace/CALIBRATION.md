@@ -19,7 +19,7 @@ Setup: Claude Code 2.1.358 from a private copy of the binary (`VB_CLAUDE`; the p
 - **Invalid cells.** Two cells of 120 were invalid on the first pass, both a contamination flag on one session: `L3-dev-003` automem and `L3-reserve-002` notes. Each was rerun once as a new cell (runs `f3-rr-dev-a` and `f3-rr-res-a`). Both reruns were valid and both failed, so the counts above equal the counts with the invalid cells scored as fails. All 60 cells of each arm count.
 - **Rule of the floor and ceiling: met.** Notes 0.18 and automem 0.38 both lie between 0.10 and 0.90, so **L3 on Haiku stays the scored level**. Notes sits under the old 20 to 60% band, which the plan declares as a departure: the band guards against a floor effect, and 0.18 leaves the subjects 0.82 of room. None passes no item (0 of 30 need items correct), so the no-memory arm does not leak.
 - **Runs.** `f3-dev-notesautomem`, `f3-dev-none-c`, `f3-res-a`, `f3-rr-dev-a`, `f3-rr-res-a`. Two starts of the none run were refused before it began: one because another run held the spend lock, one by `verify-jail` (a live session wrote the `rm-guard` config path, which point 13 of the freeze adds to the list of live writes). The third start held. Nothing was resumed.
-- **Spend:** $1.97 in total, against the $5 limit of this step. No palace or lessons arm and no test split ran.
+- **Spend:** $1.31 in the ledger of this step ($1.97 as a run prints it, because the printed figure adds the $0.657 spent before the plan), against the $5 limit of this step. No palace or lessons arm and no test split ran.
 
 ## Choice (2026-12-24)
 
@@ -208,7 +208,7 @@ Both subjects, four runs: about $185.76 projected and $278.63 as budgeted. Keepi
 
 ## Spend
 
-The ledger of the first state folder totals **$9.457**. The runs of all state folders cost $21.13 before the final-key baselines (the figure of [the reruns](#reruns-after-the-floor-check-2026-12-24)), and the final-key baselines cost $1.97 more, so **$23.10** in all against the first cap of $20. The owner opened the benchmark budget on 2026-12-23, so the cap no longer binds. The totals exclude the $0.657 spent before the plan. Preparation spend (the blind author and the key reviews) is not in any ledger and was not recorded, so the cost of the freeze itself cannot be confirmed in full. That, and the departure from the reserve rule, are carried to issue 600.
+The ledger of the first state folder totals **$9.457**. The runs of all state folders cost $21.13 before the final-key baselines (the figure of [the reruns](#reruns-after-the-floor-check-2026-12-24)), and the final-key baselines cost $1.31 more, so **$22.44** in all against the first cap of $20. The owner opened the benchmark budget on 2026-12-23, so the cap no longer binds. The totals exclude the $0.657 spent before the plan. Preparation spend (the blind author and the key reviews) is not in any ledger and was not recorded, so the cost of the freeze itself cannot be confirmed in full. That, and the departure from the reserve rule, are carried to issue 600.
 
 | Part | Spend |
 |---|---|
@@ -216,7 +216,7 @@ The ledger of the first state folder totals **$9.457**. The runs of all state fo
 | h3 L2 (notes and automem, none) | $0.589 |
 | h3 L3 (notes and automem, none) | $0.629 |
 | h4 L3 (notes and automem) | $0.591 |
-| L3 baselines on the final keys (notes and automem on 60, none on 10; reruns of 2 invalid cells included) | $1.97 |
+| L3 baselines on the final keys (notes and automem on 60, none on 10; reruns of 2 invalid cells included) | $1.31 |
 
 The full calibration record, with the sizing specs and outputs, is `calibration-record.json` in the state folder.
 

@@ -466,7 +466,7 @@ def main(argv=None):
         print(json.dumps(report, indent=1))
         return 0
     try:
-        report = driver.score(adapter, driver.load_cells(out), run_decision(plan, record["model"], record["split"]))
+        report = driver.score(adapter, driver.load_cells(out), run_decision(plan, record["model"], record["split"]), record.get("cases"))
     except ValueError as err:
         print(f"REFUSED {err}")
         return 1
@@ -476,7 +476,9 @@ def main(argv=None):
     for baseline, verdict in report["primary"].items():
         print(f"{adapter.SUBJECT} vs {baseline}: {verdict['verdict']} ({verdict['reason']}), n={verdict['n']}, wins {verdict['wins']}, "
               f"losses {verdict['losses']}, interval {verdict['interval']}")
-    return 0
+    if report["missing_cells"]:
+        print(f"INVALID {len(report['missing_cells'])} declared cells have no record, first {report['missing_cells'][:10]}")
+    return 1 if report["headline"].get("invalid") else 0
 
 
 if __name__ == "__main__":
