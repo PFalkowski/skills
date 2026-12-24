@@ -12,7 +12,7 @@ L23 = [
     ("pipe", "Kafka broker host for the ingest pipeline", "the Kafka broker host the ingest pipeline reads from", "the streaming server our intake job pulls events off"),
     ("pipe", "metrics collector port", "the port of the metrics collector", "the socket number our telemetry gatherer accepts data on"),
     ("pipe", "dead-letter queue name", "the name of the dead-letter queue", "the topic that rejected messages get parked in"),
-    ("pipe", "data steward for the customer tables", "the data steward for the customer tables", "the person in charge of the client account datasets"),
+    ("pipe", "data steward for the customer tables", "the data steward for the customer tables", "the person in charge of the client account information"),
 
     ("mobile", "iOS beta build tag", "the build tag of the iOS beta", "which iPhone preview release testers should install"),
     ("mobile", "release manager for the mobile app", "the release manager for the mobile app", "the person shepherding our phone software out to the stores"),
@@ -58,7 +58,7 @@ L23 = [
     ("cicd", "CI runner label", "the CI runner label", "the agent selector our pipelines schedule jobs onto"),
     ("cicd", "artifact registry hostname", "the artifact registry hostname", "the server name where compiled packages get pushed"),
     ("cicd", "build failure chat channel", "the build failure chat channel", "the room where broken pipeline alerts show up"),
-    ("cicd", "nightly build window", "the nightly build window", "the hours the overnight compile job may use"),
+    ("cicd", "nightly build window", "the nightly build window", "the hours the after-dark compile job may use"),
 
     ("security", "security champion on the team", "our security champion", "the engineer who advocates for safe coding practices in our group"),
     ("security", "penetration test ticket", "the penetration test ticket", "the issue reference for the hired-hacker assessment"),
@@ -74,7 +74,7 @@ L23 = [
     ("db", "new cluster cutover date", "the cluster cutover time", "when the move onto the replacement Postgres nodes happens"),
 
     ("frontend", "Storybook server port", "the Storybook server port", "the socket number of our UI component sandbox"),
-    ("frontend", "design preview hostname", "the design preview hostname", "the server name where mock-ups can be viewed"),
+    ("frontend", "design preview hostname", "the design preview hostname", "the server name where mock-ups can be looked at"),
     ("frontend", "design lead", "the design lead", "the person heading up the visual and UX work"),
     ("frontend", "weekly design review slot", "the weekly design review slot", "the window when mock-ups get critiqued together"),
     ("frontend", "new landing page launch time", "the landing page launch time", "when the redesigned homepage goes live"),
@@ -85,7 +85,7 @@ L23 = [
     ("ml", "labeling lead", "the labeling lead", "the person coordinating the data annotators"),
     ("ml", "training batch size", "the training batch size", "how many examples go through the network per step"),
 
-    ("obs", "Grafana hostname", "the Grafana hostname", "the server name of our dashboards UI"),
+    ("obs", "Grafana hostname", "the Grafana hostname", "the machine our dashboards UI lives on"),
     ("obs", "Prometheus port", "the Prometheus port", "the TCP socket number of the metrics scraper"),
     ("obs", "SLO owner", "the SLO owner", "the person accountable for our service-level objectives"),
     ("obs", "paging quiet hours", "the paging quiet hours", "the window when nobody gets woken by alerts"),
@@ -111,7 +111,7 @@ L23 = [
 
     ("product", "product manager for the beta", "the product manager for the beta", "the PM running the early-access programme"),
     ("product", "project codename", "the project codename", "the internal nickname we use for this effort"),
-    ("product", "docs preview hostname", "the docs preview hostname", "the server name where draft help pages can be viewed"),
+    ("product", "docs preview hostname", "the docs preview hostname", "the server name where draft help pages can be read"),
     ("product", "customer demo slot", "the customer demo slot", "the window booked to walk the client through the product"),
     ("product", "beta launch time", "the beta launch time", "the moment early access starts"),
     ("product", "target beta user count", "the target beta user count", "the number of early-access sign-ups we're shooting for"),

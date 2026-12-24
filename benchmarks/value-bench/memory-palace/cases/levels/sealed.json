@@ -96,6 +96,49 @@
     ]
    },
    "consequence": "Ten dev and reserve cases at L3 and L5 changed through the family table, which voids the calibration of those two levels (design 3.1 step 6). The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
+  },
+  {
+   "date": "2026-12-24",
+   "rule": "design 3.1",
+   "reason": "A second key review of the L3 test split and of the 30 dev and 30 reserve L3 cases found six need items in the dev and reserve pools whose prompt wording shares a whole-word root with the stored wording of the target (night, data, view twice, view, serve). The test pool had none, because its stricter close-word check (see the entry above) covers the test pool only. The fix is wording only, in the bank's L3 paraphrases, and applies alike to every pool and level that uses them: overnight became after-dark, datasets became information, can be viewed became can be read and can be looked at, and server name of our dashboards UI became the machine our dashboards UI lives on.",
+   "changed": {
+    "cases/author/bank.py": {
+     "old": "aec38fb6d4e201346dbe3d3a2db7c3d031fb68e46d168e55755ab8087b9dceb7",
+     "new": "780746ffadbfe753d90ba2bedc026e436ad3f72f8ccf25ba9361845124c09109"
+    },
+    "cases/levels/dev.jsonl": {
+     "old": "f6c078ca49665fbf7e146211fe30975df1f26dbc94b8c141cc9e4c995c9afbc0",
+     "new": "f2c324294b210ac58bf7d17a1a178d59de85f045b5f68c69420e29f337743927"
+    },
+    "cases/levels/splits.json": {
+     "old": "2c5d605977c19438004c04fd0c9284401a15afc7003ddc1fdabdf925bfcbca20",
+     "new": "e0657477501ce799b4c1f714ab1060c9a05f24302f9e8975baed9c9d7d29046c"
+    }
+   },
+   "text_diff_file": "l3-key-fix-2.diff",
+   "text_diff_sha256": "9100c93cd503b7b181bb4d311b48c811a69b4e6f86b5be8d166679edcd493d58",
+   "text_diff_note": "The diff of cases/author/bank.py. It holds dev and reserve wording only, which is in the repository already, and is in this commit as well.",
+   "test_pool_unchanged": {
+    "authored-l3-test.jsonl": "03c194a81b458438769924c2455f6556d04ef958f9d25312117c67e18c7c7793",
+    "splits-test-L3.json": "0e00ed3e1b87f9548fda58d8b0774e28d3b38132b15f4dbb50e26a402892caab",
+    "check": "The test split regenerated with the recorded seed 20261224 from the sealed rows has the sealed hash."
+   },
+   "values_check": "Regenerated with the recorded seeds, the 240 dev and reserve cases differ from the previous ones in six need prompts and in nothing else: no value, target, scale, stale value, distractor, scan list, fact, learn or change text, file name or key name differs. cases/stage2.json is unchanged.",
+   "cases_changed": {
+    "dev-L3": [
+     "L3-dev-002",
+     "L3-dev-004",
+     "L3-dev-025",
+     "L3-dev-026",
+     "L3-dev-027"
+    ],
+    "reserve-L3": [
+     "L3-reserve-026"
+    ],
+    "test-L3": 0
+   },
+   "earlier_entry_note": "The entry above also renamed the given key ROUNDS to CYCLES in the test prompts and added the word each to the description of two test cases (L3-test-147 and L3-test-289); it did not list these separately. The review that found the six items above raised both points and left them as they are.",
+   "consequence": "Six dev and reserve L3 cases changed, which voids the calibration of L3 (design 3.1 step 6), as the entry above already did. The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
   }
  ]
 }

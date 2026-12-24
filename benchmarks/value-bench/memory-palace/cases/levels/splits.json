@@ -5181,7 +5181,7 @@
      "expected": "18:00-06:45 UTC",
      "stale": "20:45-02:30 UTC",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Can you write values.properties for me? It needs SHARDS=51036 and PERIOD=<the hours the overnight compile job may use> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the support rota. Can you write values.properties for me? It needs SHARDS=51036 and PERIOD=<the hours the after-dark compile job may use> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -5369,7 +5369,7 @@
      "expected": "Meri Lobofe",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm scripting Friday's rollout. Please put ASSIGNEE=<the person in charge of the client account datasets> into toolbox.conf, together with STAGE=vesa-mitiso, TOOL_VERSION=v7.64.561-efe0. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm scripting Friday's rollout. Please put ASSIGNEE=<the person in charge of the client account information> into toolbox.conf, together with STAGE=vesa-mitiso, TOOL_VERSION=v7.64.561-efe0. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#vivi-mape",
@@ -7133,7 +7133,7 @@
      "expected": "zufavu-52.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Pairing on a deploy script and we need a config. I'd like toolbox.env with MAX_ITEMS=668290, RETRIES=140418 and SERVER=<the server name where draft help pages can be viewed>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Pairing on a deploy script and we need a config. I'd like toolbox.env with MAX_ITEMS=668290, RETRIES=140418 and SERVER=<the server name where draft help pages can be read>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "KIM-6628",
@@ -7217,7 +7217,7 @@
      "expected": "zomozu-41.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Building a little health-check job. Write out values.ini with MODE=bula-patugi, VARIANT=gubo-fekuko, then SERVER=<the server name where mock-ups can be viewed> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Building a little health-check job. Write out values.ini with MODE=bula-patugi, VARIANT=gubo-fekuko, then SERVER=<the server name where mock-ups can be looked at> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#gube-pama",
@@ -7281,7 +7281,7 @@
      "expected": "Poga Digamu",
      "stale": "Keku Soreza",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Fill in main.conf for me: PARALLELISM=793013 and CONTACT=<the person in charge of the client account datasets>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the support rota. Fill in main.conf for me: PARALLELISM=793013 and CONTACT=<the person in charge of the client account information>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9739,7 +9739,7 @@
      "expected": "raneso-67.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm getting a teammate set up with the tooling today. Make toolbox.ini containing these lines: AUTHOR=Zore Poviro, CHART_VERSION=v1.49.495-c0b6, ZONES=88837, UPSTREAM=<the server name of our dashboards UI>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm getting a teammate set up with the tooling today. Make toolbox.ini containing these lines: AUTHOR=Zore Poviro, CHART_VERSION=v1.49.495-c0b6, ZONES=88837, UPSTREAM=<the machine our dashboards UI lives on>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v2.43.570-5f74",

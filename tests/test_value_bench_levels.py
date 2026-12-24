@@ -211,6 +211,17 @@ class CloseSharedWords(unittest.TestCase):
         self.assertFalse(any("close" in e for e in validate.level_errors(rows, whole=False)))
         self.assertTrue(any(row["id"] in e and "L3 close words" in e for e in validate.level_errors(rows, whole=False, close=True)))
 
+    REVIEWED = {"name~hostname", "add~additionally", "support~port", "homepage~page", "runtime~time", "work~network", "hold~threshold"}
+
+    def test_an_l3_need_prompt_of_a_dev_or_reserve_row_holds_no_close_word_but_the_reviewed_ones(self):
+        for row in (r for r in ROWS if r["level"] == "L3"):
+            for f in "xy":
+                sentences = [s for text in (row["learn"], row["change"]) for s in re.split(r"(?<=[.!?])\s+", text)]
+                wording = " ".join([row["facts"][f]["label"]] + [s for s in sentences if "{%s}" % f in s or (f == "x" and "{x_new}" in s)])
+                with self.subTest(id=row["id"], need=f):
+                    self.assertEqual(set(validate.close_shared(validate._authored(row["need_" + f]), wording)) - self.REVIEWED, set())
+        self.assertNotIn("overnight compile job", json.dumps(ROWS))
+
     def test_a_key_name_that_is_close_to_the_stored_wording_is_caught(self):
         rows = copy.deepcopy(ROWS)
         row = next(r for r in rows if r["level"] == "L3" and r["pool"] == "dev")
@@ -466,9 +477,10 @@ class SealedPool(unittest.TestCase):
                     self.assertRegex(hashes["old"], r"^[0-9a-f]{64}$")
                     self.assertRegex(hashes["new"], r"^[0-9a-f]{64}$")
                     self.assertNotEqual(hashes["old"], hashes["new"])
-        latest = seal["resealed"][-1]["changed"]
-        self.assertEqual(seal["levels"]["L3"]["rows_sha256"], latest[seal["levels"]["L3"]["rows_file"]]["new"])
-        self.assertEqual(seal["levels"]["L3"]["split_sha256"], latest[seal["levels"]["L3"]["split_file"]]["new"])
+        for field, name in (("rows_sha256", seal["levels"]["L3"]["rows_file"]), ("split_sha256", seal["levels"]["L3"]["split_file"])):
+            with self.subTest(file=name):
+                latest = [e["changed"][name]["new"] for e in seal["resealed"] if name in e["changed"]][-1]
+                self.assertEqual(seal["levels"]["L3"][field], latest)
 
 
 class SelfCheck(unittest.TestCase):
