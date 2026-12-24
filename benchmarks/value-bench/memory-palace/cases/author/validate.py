@@ -123,6 +123,34 @@ def close_shared(a, b):
     return sorted(set(shared(a, b)) | (ra & rb)) + sorted(f"{x}~{y}" for x in ra for y in rb if x != y and _close(x, y))
 
 
+UNIT_ALLOW = {
+    "second": "the label names the unit and the kind check makes a number's description repeat it, so the agent knows the scale",
+    "seconds": "the label names the unit and the kind check makes a number's description repeat it, so the agent knows the scale",
+    "points": "the font size family is stored in points and its description must repeat the unit, so no conversion is expected",
+}
+MIN_LETTERS = 4
+
+
+def _long_roots(word):
+    return {v for v in variants(word) if len(v) >= MIN_LETTERS}
+
+
+def substring_clashes(prompt, wording):
+    """The mechanical bar of design 2.3 for L3 and L5: a content word of `prompt` of 4 or more letters that equals, contains or sits
+    inside a content word of `wording` (the target's stored sentences and place path), plurals and simple endings stripped. Only the
+    words of UNIT_ALLOW are exempt, each with its reason. Returns the clashing pairs as `prompt-word~stored-word`."""
+    stored = {w: _long_roots(w) for w in tokens(wording) if len(w) >= MIN_LETTERS}
+    found = set()
+    for word in tokens(prompt):
+        if len(word) < MIN_LETTERS or word in UNIT_ALLOW:
+            continue
+        mine = _long_roots(word)
+        for other, theirs in stored.items():
+            if other not in UNIT_ALLOW and any(a == b or a in b or b in a for a in mine for b in theirs):
+                found.add(f"{word}~{other}")
+    return sorted(found)
+
+
 def words_in(text, words):
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", text, re.I)]
 
@@ -274,6 +302,14 @@ def _alternative_wordings():
     return alt
 
 
+def _stored_wording(row, f, alt):
+    """The target's stored wording in an authored row: its label, its alternative wording, and the sentences of the learn and change
+    texts that hold its value (at L4 and L5 also the sentences of its siblings)."""
+    names = {"{%s}" % f, "{%s_s1}" % f, "{%s_s2}" % f} | ({"{x_new}"} if f == "x" else set())
+    sentences = [s for text in (row["learn"], row["change"]) for s in re.split(r"(?<=[.!?])\s+", text) if any(n in s for n in names)]
+    return " ".join([row["facts"][f]["label"], alt.get(row["facts"][f]["label"], "")] + sentences)
+
+
 def level_errors(rows, whole=True, close=False):
     """The rules of the harder levels (design 2.1, 5 and 7) over authored rows. `whole` also demands 30 rows per level and pool.
     `close` is for a test pool: an L3 need prompt may also hold no word that sits close to the stored wording (`close_shared`)."""
@@ -375,6 +411,11 @@ def level_errors(rows, whole=True, close=False):
                     found = close_shared(_authored(o["need_" + f]), wording)
                     if found:
                         e(i, "L3 close words %s: %s" % (f, found))
+        if lv in ("L3", "L5"):
+            for f in ("x", "y"):
+                found = substring_clashes(_authored(o["need_" + f]), _stored_wording(o, f, alt))
+                if found:
+                    e(i, "%s substring clash %s: %s" % (lv, f, found))
         if sib:
             _sibling_errors(o, e, pos, targets)
     errs += [f"{lv} {pool}: label reuse {lab} {n}" for (lv, pool, lab), n in labels.items() if n > 3]
@@ -444,6 +485,19 @@ def _sibling_errors(o, e, pos, targets):
             e(i, "L5 t context shares %s" % shared(_authored(o["need_t"]), ct["t"]))
 
 
+_GIVEN_VALUE = re.compile(r"\b([A-Z][A-Z0-9_]+)=(?!<)(?:\d{4}-\d{2}-\d{2} \d{2}:\d{2}|\d{2}:\d{2}-\d{2}:\d{2} UTC|[A-Z][a-z]+ [A-Z][a-z]+(?![a-z])|[^\s,;]+)")
+
+
+def _rendered_need(need, entity):
+    """A generated need prompt as a reader meets it, without the entity name and without the values after the given keys."""
+    return _GIVEN_VALUE.sub(r"\1 ", need["prompt"].replace(entity, " ")).replace(need["key"], need["key"].replace("_", " "))
+
+
+def _t_wording(t):
+    """The stored wording of the background target: its family label and its place path, less the entity name."""
+    return " ".join([t["label"], t["place"].replace(t["entity"], " ").replace("/", " ")])
+
+
 def case_errors(case):
     """What is wrong with one generated level case: a placeholder left in a prompt, a file or key the grader cannot use, a given
     line that names the graded key, a stored value that repeats, or, at L3 and L5, a t description that shares a word with the family."""
@@ -477,6 +531,9 @@ def case_errors(case):
         found = (close_shared if test_pool else shared)(text.replace(tell["key"], tell["key"].replace("_", " ")), case["t"]["label"])
         if found:
             errs.append(f"{i}: the t need shares {'close ' if test_pool else ''}{found} with the family label")
+        found = substring_clashes(_rendered_need(tell, case["t"]["entity"]), _t_wording(case["t"]))
+        if found:
+            errs.append(f"{i}: the t need has a substring clash {found} with the family label or its place path")
     if case["level"] in ("L4", "L5") and case["t"]["entity"] in tell["prompt"]:
         errs.append(f"{i}: the t need names the entity")
     return errs

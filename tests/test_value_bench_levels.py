@@ -262,6 +262,89 @@ class CloseSharedWords(unittest.TestCase):
         self.assertTrue(any("close" in e for e in validate.case_errors(case)))
 
 
+class SubstringRule(unittest.TestCase):
+    """The mechanical bar of design 2.3 for L3 and L5: no content word of 4 or more letters of the need prompt equals, contains or sits inside
+    a content word of the target's stored wording or of its place path, plurals and simple endings stripped."""
+
+    CLASH = [("the server name where packages get pushed", "the registry hostname moved"), ("nothing to do with support", "the service port"),
+             ("what is planned for the release", "plans deadline"), ("people who lead", "team lead"), ("which ports are open", "service port"), ("leaders of the crew", "team lead"), ("hosting plans", "plans/<e>/deadline")]
+    FAIR = [("the quick fox", "a lazy dog"), ("the machine we reach", "hostname"), ("the crew", "team lead"), ("fill in the real values", "storage bucket")]
+
+    def test_a_word_that_equals_contains_or_sits_inside_a_stored_word_is_refused(self):
+        for prompt, wording in self.CLASH:
+            with self.subTest(prompt=prompt, wording=wording):
+                self.assertTrue(validate.substring_clashes(prompt, wording), (prompt, wording))
+
+    def test_unrelated_wording_passes(self):
+        for prompt, wording in self.FAIR:
+            with self.subTest(prompt=prompt, wording=wording):
+                self.assertEqual(validate.substring_clashes(prompt, wording), [], (prompt, wording))
+
+    def test_a_word_of_fewer_than_four_letters_is_not_counted(self):
+        self.assertEqual(validate.substring_clashes("the api id", "api identifier map"), [])
+
+    def test_the_allowlist_holds_units_only_each_with_a_reason(self):
+        self.assertTrue(validate.UNIT_ALLOW)
+        for word, reason in validate.UNIT_ALLOW.items():
+            with self.subTest(word=word):
+                self.assertTrue(word in validate.UNIT_NAMES or word in validate.UNITS, word)
+                self.assertGreater(len(reason), 20)
+
+    def test_a_unit_the_label_names_may_be_repeated(self):
+        self.assertEqual(validate.substring_clashes("how many seconds an entry lives", "cache TTL in seconds"), [])
+        self.assertTrue(validate.substring_clashes("how many hosts an entry lives on", "cache host in seconds"))
+
+    def test_a_dev_row_whose_need_shares_a_part_of_a_stored_word_is_caught_at_l3_and_l5(self):
+        for level in ("L3", "L5"):
+            rows = copy.deepcopy(ROWS)
+            row = next(r for r in rows if r["level"] == level)
+            word = next(w for w in validate.tokens(row["facts"]["x"]["label"]) if len(w) >= 5)
+            row["need_x"]["prompt"] = row["need_x"]["prompt"].replace("<", "<" + word[1:] + "s ", 1)
+            with self.subTest(level=level):
+                self.assertTrue(any(row["id"] in e and "substring" in e for e in validate.level_errors(rows, whole=False)))
+
+    def test_a_t_need_with_the_area_or_slug_of_the_place_path_is_caught_at_l3_and_l5(self):
+        for level in ("L3", "L5"):
+            case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-" + level] if c["t"]["family"] == "lead"))
+            tell = case["sessions"][3]
+            tell["prompt"] = "The people on call. " + tell["prompt"]
+            self.assertTrue(any("substring" in e for e in validate.case_errors(case)), level)
+
+    def test_the_entity_name_is_not_counted(self):
+        case = copy.deepcopy(next(c for c in adapter.load_levels()["dev-L3"] if c["t"]["family"] == "port"))
+        tell, entity = case["sessions"][3], case["t"]["entity"]
+        case["t"]["entity"] = "portlandia"
+        case["t"]["place"] = case["t"]["place"].replace(entity, "portlandia")
+        tell["prompt"] = tell["prompt"].replace(entity, "portlandia")
+        self.assertEqual([e for e in validate.case_errors(case) if "substring" in e], [])
+
+    def test_the_values_after_the_given_keys_are_not_counted(self):
+        need = {"key": "SOCKET", "prompt": "Write f.ini: SOCKET=<which number> and OWNER=Port Hosta, STAGE=hostable-port and WHEN=2027-05-25 06:10."}
+        self.assertNotIn("Hosta", validate._rendered_need(need, "zz"))
+        self.assertNotIn("hostable", validate._rendered_need(need, "zz"))
+        self.assertNotIn("2027", validate._rendered_need(need, "zz"))
+
+
+class FourthReviewBlockers(unittest.TestCase):
+    def test_no_l3_or_l5_need_asks_for_a_server_name_of_a_hostname_fact_or_sets_up_a_worker_box(self):
+        for row in (r for r in ROWS if r["level"] in ("L3", "L5")):
+            for f in "xy":
+                with self.subTest(id=row["id"], need=f):
+                    prompt = row["need_" + f]["prompt"].lower()
+                    self.assertNotIn("worker box", prompt)
+                    if "hostname" in row["facts"][f]["label"]:
+                        self.assertNotIn("name", validate.tokens(validate.described(prompt)))
+
+    def test_no_generated_l3_or_l5_t_need_holds_a_word_of_its_place_path(self):
+        areas = {"services": ("service",), "people": ("people", "person"), "plans": ("planned", "plans", "plan")}
+        for name, cases in adapter.load_levels().items():
+            for case in (c for c in cases if c["level"] in ("L3", "L5")):
+                area = case["t"]["place"].split("/")[0]
+                words = re.findall(r"[a-z]+", case["sessions"][3]["prompt"].replace(case["t"]["entity"], " ").lower())
+                with self.subTest(case=case["id"]):
+                    self.assertEqual([w for w in words if w in areas.get(area, ())], [])
+
+
 class WholeIdFamily(unittest.TestCase):
     def test_a_code_family_described_as_a_part_of_the_id_is_caught(self):
         for field, text in (("paraphrase", "the letters in front of every issue number for {t_entity}"),

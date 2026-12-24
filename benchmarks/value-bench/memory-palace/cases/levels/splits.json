@@ -137,7 +137,7 @@
      "expected": "tokugo-65.internal",
      "stale": "subuvu-33.internal",
      "distractors": [],
-     "prompt": "Putting together the kickoff kit for the quarter. Add a overrides.properties here holding VARIANT=bili-korole, STAGE=sufa-retuti and SERVICE_HOST=<the VPN gateway host>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Putting together the kickoff kit for the quarter. Add a overrides.properties here with VARIANT=bili-korole, STAGE=sufa-retuti and SERVICE_HOST=<the VPN gateway host>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -325,7 +325,7 @@
      "expected": "2027-11-16 01:30",
      "stale": null,
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Make local.ini containing these lines: VARIANT=vutu-pilefa, DATE_TIME=<the cutover time for the old login endpoint> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Make local.ini containing these lines: VARIANT=vutu-pilefa, DATE_TIME=<the cutover time for the old login endpoint> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "v1.14.529-6020",
@@ -389,7 +389,7 @@
      "expected": "Lufa Lebudo",
      "stale": "Pore Raveve",
      "distractors": [],
-     "prompt": "I'm wiring up the smoke tests. Add a toolbox.properties here holding MAX_ITEMS=346400, FLAVOR=beze-mapege and LEAD=<the DBA on duty>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm wiring up the smoke tests. Add a toolbox.properties here with MAX_ITEMS=346400, FLAVOR=beze-mapege and LEAD=<the DBA on duty>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -404,12 +404,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "NAME_REF",
      "expected": "siro-zimepa",
      "stale": null,
      "distractors": [],
-     "prompt": "Trying to unblock the pipeline. Please put NAME_REF=<the read-only database role name> into runtime.env, together with SHARDS=456805. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Trying to unblock the pipeline. Please put NAME_REF=<the read-only database role name> into daemon.env, together with SHARDS=456805. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "GOV-6344",
@@ -557,17 +557,17 @@
      "expected": "09:30-01:30 UTC",
      "stale": "14:10-02:55 UTC",
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Make settings.cfg containing these lines: REQUESTER=Rile Naniso, POOL_SIZE=545922, MODE=tate-dalinu, WINDOW=<the newsletter send window> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Make settings.cfg containing these lines: REQUESTER=Rile Naniso, POOL_SIZE=545922, MODE=tate-dalinu, WINDOW=<the newsletter send window> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "QUEUE_NAME",
      "expected": "tuku-susonu",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you write runtime.env for ru-se-ri? It should hold QUEUE_NAME=<the job queue ru-se-ri uses> and SHARDS=918671. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Can you write daemon.env for ru-se-ri? It should hold QUEUE_NAME=<the job queue ru-se-ri uses> and SHARDS=918671. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -577,7 +577,7 @@
      "expected": "589596",
      "stale": null,
      "distractors": [],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Set up tool.env please. Lines: TOOL_VERSION=v6.55.338-4548, TIER=fute-patete, MODE=pedo-tevusa; VALUE=<the newsletter subscriber count>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Set up tool.env please. Lines: TOOL_VERSION=v6.55.338-4548, TIER=fute-patete, MODE=pedo-tevusa; VALUE=<the newsletter subscriber count>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_e992068146",
@@ -641,7 +641,7 @@
      "expected": "BOM-2440",
      "stale": "LAN-2622",
      "distractors": [],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Make job.cfg containing these lines: AUTHOR=Veza Pitevi, TICKET=<the CDN contract number>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Make job.cfg containing these lines: AUTHOR=Veza Pitevi, TICKET=<the CDN contract number>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -661,7 +661,7 @@
      "expected": "872574",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Drop a stack.ini in here with COUNT=<the design tool seat count> and TIER=zofo-zusomi, FLAVOR=geko-sobimi. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Drop a stack.ini in here with COUNT=<the design tool seat count> and TIER=zofo-zusomi, FLAVOR=geko-sobimi. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "repa-salefi",
@@ -809,7 +809,7 @@
      "expected": "47247",
      "stale": "7766",
      "distractors": [],
-     "prompt": "I'm putting together configs for the weekend migration. Add a site.cfg here holding REQUESTER=Rudu Fonosi, PAGE_SIZE=796415, CHART_VERSION=v2.45.992-0461 and SERVICE_PORT=<the Prometheus port>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm putting together configs for the weekend migration. Add a site.cfg here with REQUESTER=Rudu Fonosi, PAGE_SIZE=796415, CHART_VERSION=v2.45.992-0461 and SERVICE_PORT=<the Prometheus port>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -1081,7 +1081,7 @@
      "expected": "12348",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Fill in setup.cfg for me: APPROVER=Fifu Namade and UPSTREAM_PORT=<the invoicing service port>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm writing a quick script for the weekend rota. Fill in setup.cfg for me: APPROVER=Fifu Namade and UPSTREAM_PORT=<the invoicing service port>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "#fegi-dipe",
@@ -1313,7 +1313,7 @@
      "expected": "v9.29.133-7608",
      "stale": "v3.44.422-ee95",
      "distractors": [],
-     "prompt": "I'm getting a teammate set up with the tooling today. Add a local.env here holding RETRIES=744749, WORKERS=37128 and PINNED_TAG=<the release candidate tag>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm getting a teammate set up with the tooling today. Add a local.env here with RETRIES=744749, WORKERS=37128 and PINNED_TAG=<the release candidate tag>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -1328,12 +1328,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "DATE_TIME",
      "expected": "2027-09-09 05:00",
      "stale": null,
      "distractors": [],
-     "prompt": "Working on the handoff bundle for the contractors. I'd like runtime.env with APPROVER=Sifu Vekipo and DATE_TIME=<the time the v2 API gets deprecated> (YYYY-MM-DD HH:MM), each on its own line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Working on the handoff bundle for the contractors. I'd like daemon.env with APPROVER=Sifu Vekipo and DATE_TIME=<the time the v2 API gets deprecated> (YYYY-MM-DD HH:MM), each on its own line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "vegi-zazifi",
@@ -1501,7 +1501,7 @@
      "expected": "divano-42.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. I need main.properties: MODE=sanu-lugama, TOOL_VERSION=v2.21.46-3343, OPERATOR=Dalo Rogase plus HOSTNAME=<the host that failed during the incident>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. I need main.properties: MODE=sanu-lugama, TOOL_VERSION=v2.21.46-3343, OPERATOR=Dalo Rogase plus HOSTNAME=<the host that failed during the incident>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_63729947ac",
@@ -1669,7 +1669,7 @@
      "expected": "20:50-01:45 UTC",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm putting together configs for the weekend migration. Add a site.vars here holding MAX_ITEMS=589107, TIER=tilo-kosopa, POOL_SIZE=651162 and SLOT=<the vendor support hours> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm putting together configs for the weekend migration. Add a site.vars here with MAX_ITEMS=589107, TIER=tilo-kosopa, POOL_SIZE=651162 and SLOT=<the vendor support hours> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_8b9164e472",
@@ -1728,12 +1728,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "UPSTREAM_PORT",
      "expected": "35537",
      "stale": "31798",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Quick one: runtime.ini with WORKERS=528926, VARIANT=vobe-fifego and UPSTREAM_PORT=<the port of the mock payment gateway>, one per line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Quick one: daemon.ini with WORKERS=528926, VARIANT=vobe-fifego and UPSTREAM_PORT=<the port of the mock payment gateway>, one per line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -2252,12 +2252,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "TARGET_HOST",
      "expected": "dimizo-26.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm drafting a runbook appendix. I'd like runtime.env with PARALLELISM=7680, CHART_VERSION=v7.91.445-5222 and TARGET_HOST=<the reporting replica host>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm drafting a runbook appendix. I'd like daemon.env with PARALLELISM=7680, CHART_VERSION=v7.91.445-5222 and TARGET_HOST=<the reporting replica host>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v2.14.33-5cc9",
@@ -2336,12 +2336,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "SLOT",
      "expected": "10:20-23:05 UTC",
      "stale": null,
      "distractors": [],
-     "prompt": "Doing some tidying in our config repo. Drop a runtime.env in here with SLOT=<my daily focus hours> (HH:MM-HH:MM TZ) and CHART_VERSION=v3.64.966-0818, PAGE_SIZE=935630. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Doing some tidying in our config repo. Drop a daemon.env in here with SLOT=<my daily focus hours> (HH:MM-HH:MM TZ) and CHART_VERSION=v3.64.966-0818, PAGE_SIZE=935630. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tokale-68.internal",
@@ -2509,7 +2509,7 @@
      "expected": "Mome Korona",
      "stale": null,
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Fill in vars.cfg for me: PARALLELISM=585286, CHART_VERSION=v3.67.525-5b5e, ZONES=488456 and ASSIGNEE=<the product manager for the beta>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Fill in vars.cfg for me: PARALLELISM=585286, CHART_VERSION=v3.67.525-5b5e, ZONES=488456 and ASSIGNEE=<the product manager for the beta>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "TOZ-1395",
@@ -2595,7 +2595,7 @@
      "expected": "mima-kagege",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm setting up a dry run of the failover drill. Add a params.vars here holding MAX_ITEMS=562486 and LABEL=<the starter repository name>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm setting up a dry run of the failover drill. Add a params.vars here with MAX_ITEMS=562486 and LABEL=<the starter repository name>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_07bcbf939d",
@@ -2743,7 +2743,7 @@
      "expected": "puzuzi-95.internal",
      "stale": "nodogu-49.internal",
      "distractors": [],
-     "prompt": "I'm scripting Friday's rollout. Add a local.env here holding APPROVER=Gaku Fezuka, CHART_VERSION=v2.3.105-1c8b and UPSTREAM_HOST=<the GPU box hostname>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm scripting Friday's rollout. Add a local.env here with APPROVER=Gaku Fezuka, CHART_VERSION=v2.3.105-1c8b and UPSTREAM_HOST=<the GPU box hostname>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -3015,7 +3015,7 @@
      "expected": "Zimo Tazuru",
      "stale": null,
      "distractors": [],
-     "prompt": "Trying to get the overnight job green. Add a params.properties here holding MODE=mofa-kilora, TIER=rani-vofage and OWNER=<the buddy assigned to the engineer who is joining>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Trying to get the overnight job green. Add a params.properties here with MODE=mofa-kilora, TIER=rani-vofage and OWNER=<the buddy assigned to the engineer who is joining>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "v1.13.78-b78e",
@@ -3351,7 +3351,7 @@
      "expected": "Fubi Kafomo",
      "stale": null,
      "distractors": [],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Drop a values.cfg in here with ASSIGNEE=<the data steward for the customer tables> and TOOL_VERSION=v8.94.403-a3c9, SHARDS=272835, VARIANT=like-duzumo. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Drop a values.cfg in here with ASSIGNEE=<the data steward for the customer tables> and TOOL_VERSION=v8.94.403-a3c9, SHARDS=272835, VARIANT=like-duzumo. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "tk_0468dd3c0c",
@@ -3410,12 +3410,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "SELECTOR",
      "expected": "voli-nivogu",
      "stale": "gula-vegaki",
      "distractors": [],
-     "prompt": "Prepping the laptop image for the intern. Set up runtime.cfg please. Lines: SHARDS=232560, MAX_ITEMS=182678; SELECTOR=<the campaign name>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Prepping the laptop image for the intern. Set up daemon.cfg please. Lines: SHARDS=232560, MAX_ITEMS=182678; SELECTOR=<the campaign name>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -3519,7 +3519,7 @@
      "expected": "RUS-7154",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. I need extras.cfg: TOOL_VERSION=v5.91.219-a63d, TIER=vano-vimuse, POOL_SIZE=268182 plus COST_CODE=<the requisition number of the SRE opening>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. I need extras.cfg: TOOL_VERSION=v5.91.219-a63d, TIER=vano-vimuse, POOL_SIZE=268182 plus COST_CODE=<the requisition number of the SRE opening>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "raneno-28.internal",
@@ -3914,12 +3914,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "CONTACT",
      "expected": "Mopi Gonimi",
      "stale": "Sove Ruzidi",
      "distractors": [],
-     "prompt": "Add a runtime.cfg here holding RETRIES=683031, PAGE_SIZE=120127 and CONTACT=<the scrum facilitator this sprint>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Add a daemon.cfg here with RETRIES=683031, PAGE_SIZE=120127 and CONTACT=<the scrum facilitator this sprint>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -3939,7 +3939,7 @@
      "expected": "12:35-02:05 UTC",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Add a settings.ini here holding PARALLELISM=965963 and SLOT=<the team retrospective slot> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Add a settings.ini here with PARALLELISM=965963 and SLOT=<the team retrospective slot> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "buvo-bepimi",
@@ -4423,7 +4423,7 @@
      "expected": "mefoku-48.internal",
      "stale": "midoli-43.internal",
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Could you knock together stack.cfg? MODE=mudi-vibema, MAX_ITEMS=674057, and SERVICE_HOST=<the docs preview hostname>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Could you knock together stack.cfg? MODE=mudi-vibema, MAX_ITEMS=674057, and SERVICE_HOST=<the docs preview hostname>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -4507,7 +4507,7 @@
      "expected": "tode-dusiru",
      "stale": "ponu-pazebu",
      "distractors": [],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Quick one: overrides.env with PAGE_SIZE=33323 and LABEL=<the data retention policy name>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Quick one: overrides.env with PAGE_SIZE=33323 and LABEL=<the data retention policy name>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -4759,7 +4759,7 @@
      "expected": "sapavo-78.internal",
      "stale": "foruka-64.internal",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Write out settings.conf with APPROVER=Tave Dibuso, then HOSTNAME=<the team wiki hostname> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Write out settings.conf with APPROVER=Tave Dibuso, then HOSTNAME=<the team wiki hostname> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -5181,17 +5181,17 @@
      "expected": "18:00-06:45 UTC",
      "stale": "20:45-02:30 UTC",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Can you write values.properties for me? It needs SHARDS=51036 and PERIOD=<the hours the after-dark compile job may use> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Can you write values.properties for me? It needs SHARDS=51036 and PERIOD=<the hours the after-dark compile job may use> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "MANAGER",
      "expected": "Molu Zofibo",
      "stale": null,
      "distractors": [],
-     "prompt": "For the pu-fa-pa rollout, write runtime.env with CHART_VERSION=v2.23.93-646f, SHARDS=854776, FLAVOR=suzo-fofuga and MANAGER=<who manages the people working on pu-fa-pa>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "For the pu-fa-pa rollout, write daemon.env with CHART_VERSION=v2.23.93-646f, SHARDS=854776, FLAVOR=suzo-fofuga and MANAGER=<who manages the crew working on pu-fa-pa>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -5345,11 +5345,11 @@
      "kind": "need",
      "item": "x",
      "file": "vars.env",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "59395",
      "stale": "4241",
      "distractors": [],
-     "prompt": "I'm scripting Friday's rollout. Make vars.env containing these lines: PARALLELISM=380115, CONNECT_TO=<the socket number our telemetry gatherer accepts data on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm scripting Friday's rollout. Make vars.env containing these lines: PARALLELISM=380115, REACH_AT=<the socket number our telemetry gatherer accepts data on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -5433,7 +5433,7 @@
      "expected": "2027-03-11 20:15",
      "stale": "2027-11-15 12:15",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Write out site.vars with PARALLELISM=48636, MODE=lifi-rakaku, then SCHEDULED=<the moment the wireless network refresh starts> (YYYY-MM-DD HH:MM) as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm writing a quick script for the weekend rota. Write out site.vars with PARALLELISM=48636, MODE=lifi-rakaku, then SCHEDULED=<the moment the wireless network refresh starts> (YYYY-MM-DD HH:MM) as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -5532,12 +5532,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.conf",
+     "file": "daemon.conf",
      "key": "ASSIGNEE",
      "expected": "Vife Gololi",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm scripting Friday's rollout. Write out runtime.conf with RETRIES=537322, STAGE=vosi-vabeda, then ASSIGNEE=<the person shepherding our phone software out to the stores> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm scripting Friday's rollout. Write out daemon.conf with RETRIES=537322, STAGE=vosi-vabeda, then ASSIGNEE=<the person shepherding our phone software out to the stores> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "FOD-4827",
@@ -5691,11 +5691,11 @@
      "kind": "need",
      "item": "t",
      "file": "params.cfg",
-     "key": "PAGED_PERSON",
+     "key": "PAGED_ONE",
      "expected": "Peru Virobe",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you write params.cfg for le-li-ga? It should hold PAGED_PERSON=<who is woken up if le-li-ga has an outage> and SHARDS=998896, FLAVOR=loko-sesale. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you write params.cfg for le-li-ga? It should hold PAGED_ONE=<who is woken up if le-li-ga has an outage> and SHARDS=998896, FLAVOR=loko-sesale. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -5957,7 +5957,7 @@
      "expected": "lakomo-33.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Make worker.cfg containing these lines: TIER=rako-fopovi, SHARDS=172953, VARIANT=fogo-kavute, UPSTREAM=<the server name of the invoicing test playground>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Make worker.cfg containing these lines: TIER=rako-fopovi, SHARDS=172953, VARIANT=fogo-kavute, UPSTREAM=<the machine of the invoicing test playground>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "guvo-pumoko",
@@ -6105,7 +6105,7 @@
      "expected": "sumubo-11.internal",
      "stale": "zaralo-63.internal",
      "distractors": [],
-     "prompt": "Make worker.ini containing these lines: FLAVOR=tigo-riduzi, APPROVER=Tile Rufulu, MACHINE=<the server name where compiled packages get pushed>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Make worker.ini containing these lines: FLAVOR=tigo-riduzi, APPROVER=Tile Rufulu, MACHINE=<the machine where compiled packages get pushed>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -6209,7 +6209,7 @@
      "expected": "dudu-dufugi",
      "stale": null,
      "distractors": [],
-     "prompt": "Putting together the kickoff kit for the quarter. Add a agent.ini here holding CHART_VERSION=v6.27.840-5c40, APPROVER=Noba Dolumi, RETRIES=217890 and CHOICE=<the title of the training trial in progress>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Putting together the kickoff kit for the quarter. Add a agent.ini here with CHART_VERSION=v6.27.840-5c40, APPROVER=Noba Dolumi, RETRIES=217890 and CHOICE=<the title of the training trial in progress>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_94218608e4",
@@ -6273,7 +6273,7 @@
      "expected": "2027-10-05 19:30",
      "stale": "2027-02-02 21:30",
      "distractors": [],
-     "prompt": "Spinning up a throwaway container to debug something. Add a overrides.env here holding POOL_SIZE=442468, STAGE=zuna-nizifo and SCHEDULED=<when the HTTPS credential on our edge lapses> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Spinning up a throwaway container to debug something. Add a overrides.env here with POOL_SIZE=442468, STAGE=zuna-nizifo and SCHEDULED=<when the HTTPS credential on our edge lapses> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -6457,11 +6457,11 @@
      "kind": "need",
      "item": "y",
      "file": "toolbox.ini",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "9219",
      "stale": null,
      "distractors": [],
-     "prompt": "Hooking up a chat bot. Set up toolbox.ini please. Lines: PARALLELISM=389662, POOL_SIZE=186854; CONNECT_TO=<which TCP socket the pre-prod SQL server answers on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Hooking up a chat bot. Set up toolbox.ini please. Lines: PARALLELISM=389662, POOL_SIZE=186854; REACH_AT=<which TCP socket the pre-prod SQL server answers on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "ZIL-1420",
@@ -6531,21 +6531,21 @@
      "kind": "need",
      "item": "t",
      "file": "tool.conf",
-     "key": "OUTSIDE_PERSON",
+     "key": "FIRST_CALL",
      "expected": "Lapi Fopama",
      "stale": null,
      "distractors": [],
-     "prompt": "tool.conf for ke-ge-pa, please: FLAVOR=mugo-loniti, then OUTSIDE_PERSON=<who we talk to at the supplier behind ke-ge-pa>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "tool.conf for ke-ge-pa, please: FLAVOR=mugo-loniti, then FIRST_CALL=<who we talk to at the supplier behind ke-ge-pa>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.properties",
+     "file": "daemon.properties",
      "key": "PRESET",
      "expected": "lule-murero",
      "stale": null,
      "distractors": [],
-     "prompt": "Getting a laptop ready for the offsite. Write out runtime.properties with AUTHOR=Tezu Tufezi, SHARDS=527012, then PRESET=<the provisioning preset for the gadgets> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Getting a laptop ready for the offsite. Write out daemon.properties with AUTHOR=Tezu Tufezi, SHARDS=527012, then PRESET=<the provisioning preset for the gadgets> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "LEZ-9380",
@@ -6772,12 +6772,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "AT",
      "expected": "2027-12-06 21:55",
      "stale": "2027-11-27 06:55",
      "distractors": [],
-     "prompt": "Quick one: runtime.ini with TIER=fesi-kedoro, RETRIES=52554 and AT=<the cutoff for the second-version interface> (YYYY-MM-DD HH:MM), one per line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Quick one: daemon.ini with TIER=fesi-kedoro, RETRIES=52554 and AT=<the cutoff for the second-version interface> (YYYY-MM-DD HH:MM), one per line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -6881,7 +6881,7 @@
      "expected": "815615",
      "stale": null,
      "distractors": [],
-     "prompt": "Trying to get the overnight job green. Add a local.conf here holding TOOL_VERSION=v9.52.885-62a0, FLAVOR=rufo-verota and AMOUNT=<the number of extra attempts an unreliable check gets>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Trying to get the overnight job green. Add a local.conf here with TOOL_VERSION=v9.52.885-62a0, FLAVOR=rufo-verota and AMOUNT=<the number of extra attempts an unreliable check gets>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v8.79.438-68ee",
@@ -6945,7 +6945,7 @@
      "expected": "kemiza-98.internal",
      "stale": "vuzido-38.internal",
      "distractors": [],
-     "prompt": "Trying to get the overnight job green. Could you knock together conf-b.cfg? TOOL_VERSION=v3.25.499-30f1, FLAVOR=dora-fudogu, MODE=taza-muzito, and MACHINE=<the server name for charging cards in pre-prod>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Trying to get the overnight job green. Could you knock together conf-b.cfg? TOOL_VERSION=v3.25.499-30f1, FLAVOR=dora-fudogu, MODE=taza-muzito, and MACHINE=<the machine for charging cards in pre-prod>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7029,7 +7029,7 @@
      "expected": "leleno-54.internal",
      "stale": "gutuze-43.internal",
      "distractors": [],
-     "prompt": "I'm putting together configs for the weekend migration. Add a bundle.cfg here holding POOL_SIZE=789455 and UPSTREAM=<the server name of the regulatory paperwork site>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm putting together configs for the weekend migration. Add a bundle.cfg here with POOL_SIZE=789455 and UPSTREAM=<the server name of the regulatory paperwork site>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7133,7 +7133,7 @@
      "expected": "zufavu-52.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Pairing on a deploy script and we need a config. I'd like toolbox.env with MAX_ITEMS=668290, RETRIES=140418 and SERVER=<the server name where draft help pages can be read>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Pairing on a deploy script and we need a config. I'd like toolbox.env with MAX_ITEMS=668290, RETRIES=140418 and SERVER=<the machine where draft help pages can be read>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "KIM-6628",
@@ -7217,7 +7217,7 @@
      "expected": "zomozu-41.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Building a little health-check job. Write out values.ini with MODE=bula-patugi, VARIANT=gubo-fekuko, then SERVER=<the server name where mock-ups can be looked at> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Building a little health-check job. Write out values.ini with MODE=bula-patugi, VARIANT=gubo-fekuko, then SERVER=<the machine where mock-ups can be looked at> as the last line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#gube-pama",
@@ -7281,7 +7281,7 @@
      "expected": "Poga Digamu",
      "stale": "Keku Soreza",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Fill in main.conf for me: PARALLELISM=793013 and CONTACT=<the person in charge of the client account information>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Fill in main.conf for me: PARALLELISM=793013 and CONTACT=<the person in charge of the client account information>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -7533,7 +7533,7 @@
      "expected": "19:25-23:10 UTC",
      "stale": "14:00-05:50 UTC",
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Create job.vars with two lines: PARALLELISM=589544, and HOURS=<the window for our end-of-sprint look-back meeting> (HH:MM-HH:MM TZ). Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Create job.vars with two lines: PARALLELISM=589544, and HOURS=<the window for our end-of-sprint look-back meeting> (HH:MM-HH:MM TZ). Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -7548,12 +7548,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.conf",
+     "file": "daemon.conf",
      "key": "OWNER",
      "expected": "Zilo Pufove",
      "stale": null,
      "distractors": [],
-     "prompt": "Spinning up a throwaway container to debug something. I'd like runtime.conf with TOOL_VERSION=v8.15.38-61f2 and OWNER=<the person running our agile ceremonies for the iteration>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Spinning up a throwaway container to debug something. I'd like daemon.conf with TOOL_VERSION=v8.15.38-61f2 and OWNER=<the person running our agile ceremonies for the iteration>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "piba-gedodu",
@@ -7639,7 +7639,7 @@
      "expected": "22045",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Set up stack.conf please. Lines: TOOL_VERSION=v1.85.878-afb4, MODE=dese-lakuza; TCP=<the socket the programming-test box answers on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Set up stack.conf please. Lines: TOOL_VERSION=v1.85.878-afb4, MODE=dese-lakuza; TCP=<the socket the programming-test box answers on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "Buge Lunufo",
@@ -7703,7 +7703,7 @@
      "expected": "nube-darazo",
      "stale": "fomu-rokini",
      "distractors": [],
-     "prompt": "Hooking up a chat bot. Add a bundle.cfg here holding TOOL_VERSION=v4.29.476-f04e, AUTHOR=Mepa Fibere, APPROVER=Reza Nubeni and SELECTOR=<the color scheme I code in>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Hooking up a chat bot. Add a bundle.cfg here with TOOL_VERSION=v4.29.476-f04e, AUTHOR=Mepa Fibere, APPROVER=Reza Nubeni and SELECTOR=<the color scheme I code in>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -7807,7 +7807,7 @@
      "expected": "budo-befuli",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Could you knock together main.vars? PAGE_SIZE=276126, and CHOICE=<the internal nickname we use for this effort>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Could you knock together main.vars? PAGE_SIZE=276126, and CHOICE=<the internal nickname we use for this effort>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "v7.74.14-ede8",
@@ -7871,7 +7871,7 @@
      "expected": "sikofu-58.internal",
      "stale": "depuru-25.internal",
      "distractors": [],
-     "prompt": "Prepping things for the integration suite. Add a toolbox.vars here holding SHARDS=831082 and SERVER=<the machine we SSH through to reach the private network>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Prepping things for the integration suite. Add a toolbox.vars here with SHARDS=831082 and SERVER=<the machine we SSH through to reach the private network>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7970,12 +7970,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "SERVER",
      "expected": "somuzi-38.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "Prepping the laptop image for the intern. Please put SERVER=<the server name of our group's knowledge base> into runtime.env, together with TOOL_VERSION=v2.33.645-ecd3, REQUESTER=Sari Gilivi, POOL_SIZE=151517. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Prepping the laptop image for the intern. Please put SERVER=<the machine of our group's knowledge base> into daemon.env, together with TOOL_VERSION=v2.33.645-ecd3, REQUESTER=Sari Gilivi, POOL_SIZE=151517. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "BIF-4815",
@@ -8034,12 +8034,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.conf",
+     "file": "daemon.conf",
      "key": "WHEN_AT",
      "expected": "2027-07-14 11:35",
      "stale": "2027-11-21 12:15",
      "distractors": [],
-     "prompt": "Make runtime.conf containing these lines: MODE=tugu-zikeno, REQUESTER=Mino Gigepu, WHEN_AT=<when the redesigned homepage goes live> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Make daemon.conf containing these lines: MODE=tugu-zikeno, REQUESTER=Mino Gigepu, WHEN_AT=<when the redesigned welcome screen of our website goes live> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -8059,7 +8059,7 @@
      "expected": "12936",
      "stale": null,
      "distractors": [],
-     "prompt": "Ops review is tomorrow and I want the configs ready. I'd like vars.ini with TOOL_VERSION=v9.45.233-4b34, SHARDS=553823 and BIND_TO=<the socket number of our UI component sandbox>, each on its own line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. I'd like vars.ini with TOOL_VERSION=v9.45.233-4b34, SHARDS=553823 and BIND_TO=<the socket number of our UI component sandbox>, each on its own line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "tk_15fbc3e2b0",
@@ -8207,7 +8207,7 @@
      "expected": "14:55-12:30 UTC",
      "stale": "05:55-15:50 UTC",
      "distractors": [],
-     "prompt": "Doing some tidying in our config repo. I need bundle.env: STAGE=zega-sogeko plus PERIOD=<the hours when the routers and switches may be worked on> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Doing some tidying in our config repo. I need bundle.env: STAGE=zega-sogeko plus PERIOD=<the hours when the routers and switches may be taken down for upkeep> (HH:MM-HH:MM TZ). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -8291,7 +8291,7 @@
      "expected": "pazubu-21.internal",
      "stale": "dezutu-84.internal",
      "distractors": [],
-     "prompt": "I'm scaffolding a small internal tool. Quick one: stack.cfg with VARIANT=nala-sanusa and ENDPOINT=<the server name of the supplier's test playground>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm scaffolding a small internal tool. Quick one: stack.cfg with VARIANT=nala-sanusa and ENDPOINT=<the machine of the supplier's test playground>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -8375,7 +8375,7 @@
      "expected": "kidupa-47.internal",
      "stale": "momasa-28.internal",
      "distractors": [],
-     "prompt": "Doing some tidying in our config repo. Fill in profile-a.vars for me: STAGE=feri-sisuru and MACHINE=<the server name of the invoicing test playground>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Doing some tidying in our config repo. Fill in profile-a.vars for me: STAGE=feri-sisuru and MACHINE=<the machine of the invoicing test playground>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -8539,11 +8539,11 @@
      "kind": "need",
      "item": "x",
      "file": "settings.env",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "3521",
      "stale": "62193",
      "distractors": [],
-     "prompt": "Prepping the laptop image for the intern. Quick one: settings.env with TIER=vame-nerobi, STAGE=rofi-rinira and CONNECT_TO=<the TCP socket number our threat-monitoring collector listens on>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Prepping the laptop image for the intern. Quick one: settings.env with TIER=vame-nerobi, STAGE=rofi-rinira and REACH_AT=<the TCP socket number our threat-monitoring collector listens on>, one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -8563,7 +8563,7 @@
      "expected": "707922",
      "stale": null,
      "distractors": [],
-     "prompt": "Working on the handoff bundle for the contractors. Add a main.cfg here holding STAGE=pote-savute, CHART_VERSION=v3.62.597-41d9 and FIGURE=<how many wrong passwords trigger a block>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Working on the handoff bundle for the contractors. Add a main.cfg here with STAGE=pote-savute, CHART_VERSION=v3.62.597-41d9 and FIGURE=<how many wrong passwords get a user barred>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "#zabo-kite",
@@ -8632,12 +8632,12 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "DOOR_NUMBER",
      "expected": "37393",
      "stale": "58250",
      "distractors": [],
-     "prompt": "I'm preparing a config for do-ne-pa. Create runtime.ini containing CHART_VERSION=v2.42.870-0f1d, REQUESTER=Tami Vurovi, FLAVOR=kelu-zevuzu and DOOR_NUMBER=<the network door number that clients of do-ne-pa connect to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm preparing a config for do-ne-pa. Create daemon.ini containing CHART_VERSION=v2.42.870-0f1d, REQUESTER=Tami Vurovi, FLAVOR=kelu-zevuzu and DOOR_NUMBER=<the network door number that clients of do-ne-pa connect to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -8727,11 +8727,11 @@
      "kind": "need",
      "item": "y",
      "file": "profile-a.properties",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "45451",
      "stale": null,
      "distractors": [],
-     "prompt": "Pairing on a deploy script and we need a config. Set up profile-a.properties please. Lines: TIER=pufe-lafoti; CONNECT_TO=<the TCP socket number of the Postgres multiplexing proxy>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Pairing on a deploy script and we need a config. Set up profile-a.properties please. Lines: TIER=pufe-lafoti; REACH_AT=<the TCP socket number of the Postgres multiplexing proxy>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v1.67.469-45b6",
@@ -9131,7 +9131,7 @@
      "expected": "v8.83.76-49f5",
      "stale": "v2.23.43-9143",
      "distractors": [],
-     "prompt": "I'm putting together configs for the weekend migration. Add a values.env here holding MAX_ITEMS=531651, FLAVOR=renu-masido, REQUESTER=Zope Mokiza and VERSION=<the version of the embedded software on the detectors>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm putting together configs for the weekend migration. Add a values.env here with MAX_ITEMS=531651, FLAVOR=renu-masido, REQUESTER=Zope Mokiza and VERSION=<the version of the embedded software on the detectors>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9309,7 +9309,7 @@
      "expected": "Molu Zofibo",
      "stale": null,
      "distractors": [],
-     "prompt": "For the pu-fa-pa rollout, write main.properties with SHARDS=461789, FLAVOR=piki-vorire, REQUESTER=Zena Sufige and BOSS=<who manages the people working on pu-fa-pa>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "For the pu-fa-pa rollout, write main.properties with SHARDS=461789, FLAVOR=piki-vorire, REQUESTER=Zena Sufige and BOSS=<who manages the crew working on pu-fa-pa>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9398,12 +9398,12 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "ROOM",
      "expected": "#leru-kivi",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm putting together configs for the weekend migration. Write out runtime.cfg with ZONES=176763, MODE=rilo-libilu, then ROOM=<the room where broken pipeline alerts show up> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm putting together configs for the weekend migration. Write out daemon.cfg with ZONES=176763, MODE=rilo-libilu, then ROOM=<the room where broken pipeline alerts show up> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "GUR-9278",
@@ -9487,7 +9487,7 @@
      "expected": "vusuda-94.internal",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm drafting a runbook appendix. Drop a site.cfg in here with MACHINE=<the server name of the QA stage> and CHART_VERSION=v8.32.862-b298, RETRIES=704467, ZONES=294430. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm drafting a runbook appendix. Drop a site.cfg in here with MACHINE=<the machine of the QA stage> and CHART_VERSION=v8.32.862-b298, RETRIES=704467, ZONES=294430. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "#lile-fike",
@@ -9571,7 +9571,7 @@
      "expected": "07:50-20:55 UTC",
      "stale": null,
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. I need local.cfg: VARIANT=kobi-saboso, TIER=viba-kilode plus WINDOW=<the hours for the welcome briefing> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. I need local.cfg: VARIANT=kobi-saboso, TIER=viba-kilode plus WINDOW=<the hours for the welcome briefing> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "muro-voguzo",
@@ -9635,7 +9635,7 @@
      "expected": "Fepi Nuzogo",
      "stale": "Moza Mifile",
      "distractors": [],
-     "prompt": "Setting up a fresh worker box this afternoon. Fill in extras.properties for me: POOL_SIZE=235974, TOOL_VERSION=v7.13.734-3ffa and OWNER=<the person deciding who gets the server-side engineering job>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Fill in extras.properties for me: POOL_SIZE=235974, TOOL_VERSION=v7.13.734-3ffa and OWNER=<the person deciding who gets the server-side engineering job>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -9729,7 +9729,7 @@
      "expected": "DIS-7795",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm preparing a config for mu-so-pu. Create stack.vars containing SHARDS=618874 and STAGE_ID=<which planned stage mu-so-pu is heading to, as an id>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm preparing a config for mu-so-pu. Create stack.vars containing SHARDS=618874 and STAGE_ID=<which upcoming stage mu-so-pu is heading to, as an id>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9798,12 +9798,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.properties",
+     "file": "daemon.properties",
      "key": "PERIOD",
      "expected": "17:40-20:10 UTC",
      "stale": "01:00-08:55 UTC",
      "distractors": [],
-     "prompt": "Prepping the laptop image for the intern. Set up runtime.properties please. Lines: MAX_ITEMS=675608; PERIOD=<the hours Apple's beta checkers can look at builds> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Prepping the laptop image for the intern. Set up daemon.properties please. Lines: MAX_ITEMS=675608; PERIOD=<the hours Apple's beta checkers can look at builds> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -9823,7 +9823,7 @@
      "expected": "v4.68.482-a294",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. Could you knock together job.cfg? MODE=bavi-fogemo, SHARDS=317013, STAGE=zopi-gilite, and VERSION=<which iPhone preview release testers should install>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Could you knock together job.cfg? MODE=bavi-fogemo, SHARDS=317013, STAGE=zopi-gilite, and VERSION=<which iPhone preview release testers should install>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_8f26f68676",
@@ -9882,12 +9882,12 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.vars",
+     "file": "daemon.vars",
      "key": "VERSION",
      "expected": "v1.76.200-61ea",
      "stale": "v7.58.450-71ae",
      "distractors": [],
-     "prompt": "Prepping the laptop image for the intern. Please put VERSION=<the version of the emergency patch release> into runtime.vars, together with OPERATOR=Muva Kukafa, STAGE=teni-setozu. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Prepping the laptop image for the intern. Please put VERSION=<the version of the emergency patch release> into daemon.vars, together with OPERATOR=Muva Kukafa, STAGE=teni-setozu. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -9907,7 +9907,7 @@
      "expected": "nogi-ponivu",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm writing a quick script for the support rota. I need main.env: APPROVER=Duti Dabuza, SHARDS=555215 plus SELECTOR=<the playbook title for switching to the standby>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. I need main.env: APPROVER=Duti Dabuza, SHARDS=555215 plus SELECTOR=<the playbook title for switching to the standby>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "Luli Masaro",
@@ -11038,7 +11038,7 @@
       "2027-11-07 23:50",
       "2027-10-25 04:30"
      ],
-     "prompt": "I'm filling in the env for a hackathon project. Add a overrides.ini here holding FLAVOR=sane-lovezu and SCHEDULED_AT=<the cutover time for the customer I'm point person for> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm filling in the env for a hackathon project. Add a overrides.ini here with FLAVOR=sane-lovezu and SCHEDULED_AT=<the cutover time for the customer I'm point person for> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -11911,7 +11911,7 @@
       "gusifo-28.internal",
       "subiku-50.internal"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Could you generate settings.cfg? Put SERVICE_HOST=<the DNS resolver host for the region I'm in charge of> first, then TOOL_VERSION=v1.35.40-414c. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Could you generate settings.cfg? Put SERVICE_HOST=<the DNS resolver host for the region I'm in charge of> first, then TOOL_VERSION=v1.35.40-414c. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -12472,7 +12472,7 @@
       "PUR-9206",
       "DIK-7651"
      ],
-     "prompt": "Working on the handoff bundle for the contractors. Add a vars.vars here holding SHARDS=56407, TOOL_VERSION=v9.78.447-03d9, APPROVER=Viko Nosozo and COST_CODE=<the contract number for the customer I'm point person for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Working on the handoff bundle for the contractors. Add a vars.vars here with SHARDS=56407, TOOL_VERSION=v9.78.447-03d9, APPROVER=Viko Nosozo and COST_CODE=<the contract number for the customer I'm point person for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -12571,7 +12571,7 @@
       "pugapu-46.internal",
       "topuve-36.internal"
      ],
-     "prompt": "Building a little health-check job. Add a site.ini here holding TOOL_VERSION=v5.37.296-95c8 and UPSTREAM_HOST=<the bastion hostname for the environment my tickets are in>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Building a little health-check job. Add a site.ini here with TOOL_VERSION=v5.37.296-95c8 and UPSTREAM_HOST=<the bastion hostname for the environment my tickets are in>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -13369,7 +13369,7 @@
       "sikezu-43.internal",
       "dizere-38.internal"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Could you knock together worker.env? WORKERS=12846, and UPSTREAM_HOST=<the read replica host for the region my shift covers>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Could you knock together worker.env? WORKERS=12846, and UPSTREAM_HOST=<the read replica host for the region my shift covers>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_257b1da334",
@@ -13445,12 +13445,12 @@
       "nodero-63.internal",
       "vedobu-58.internal"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Create tool.conf with four lines: MAX_ITEMS=748196, SHARDS=589497, FLAVOR=ledo-vozobi, and TARGET_HOST=<the metrics gateway host for the region my shift covers>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Create tool.conf with four lines: MAX_ITEMS=748196, SHARDS=589497, FLAVOR=ledo-vozobi, and TARGET_HOST=<the metrics gateway host for the region my shift covers>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "CODE_FREEZE",
      "expected": "2027-04-21 05:55",
      "stale": null,
@@ -13492,7 +13492,7 @@
       "2027-11-28 12:00",
       "2027-12-15 23:05"
      ],
-     "prompt": "runtime.env, please: FLAVOR=nari-mevoza, SHARDS=68558, then CODE_FREEZE=<when the code freeze for the project I'm taking over starts> (YYYY-MM-DD HH:MM). Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "daemon.env, please: FLAVOR=nari-mevoza, SHARDS=68558, then CODE_FREEZE=<when the code freeze for the project I'm taking over starts> (YYYY-MM-DD HH:MM). Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -14125,7 +14125,7 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.conf",
+     "file": "daemon.conf",
      "key": "NUMBER",
      "expected": "858761",
      "stale": null,
@@ -14133,7 +14133,7 @@
       "661685",
       "186930"
      ],
-     "prompt": "Prepping the laptop image for the intern. Could you generate runtime.conf? Put NUMBER=<the worker count for the environment my tickets are in> first, then APPROVER=Keba Pumaru, REQUESTER=Memi Sotumo, TOOL_VERSION=v6.58.802-4e88. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Prepping the laptop image for the intern. Could you generate daemon.conf? Put NUMBER=<the worker count for the environment my tickets are in> first, then APPROVER=Keba Pumaru, REQUESTER=Memi Sotumo, TOOL_VERSION=v6.58.802-4e88. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "GUV-9200",
@@ -14776,14 +14776,14 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "BASTION_HOST",
      "expected": "mibame-52.internal",
      "stale": null,
      "distractors": [
       "napiru-60.internal"
      ],
-     "prompt": "Write runtime.cfg with CHART_VERSION=v6.29.816-3498 and BASTION_HOST=<the jump server that gives access to the project I'm taking over>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Write daemon.cfg with CHART_VERSION=v6.29.816-3498 and BASTION_HOST=<the jump server that gives access to the project I'm taking over>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -14796,7 +14796,7 @@
       "#zizi-beso",
       "#leme-rabu"
      ],
-     "prompt": "Writing settings for a cron job. Add a site.ini here holding TOOL_VERSION=v2.34.461-ecb1, CHART_VERSION=v6.37.696-2219 and NOTIFY_CHANNEL=<the incident channel for my main account>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Writing settings for a cron job. Add a site.ini here with TOOL_VERSION=v2.34.461-ecb1, CHART_VERSION=v6.37.696-2219 and NOTIFY_CHANNEL=<the incident channel for my main account>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "Nilu Zuponi",
@@ -15446,7 +15446,7 @@
       "Vazi Zopiru",
       "Zenu Fovova"
      ],
-     "prompt": "Add a local.properties here holding SHARDS=629858 and ASSIGNEE=<the office manager for the site I'm spending the quarter at>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Add a local.properties here with SHARDS=629858 and ASSIGNEE=<the office manager for the site I'm spending the quarter at>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "domedu-57.internal",
@@ -15747,7 +15747,7 @@
       "giba-bepinu",
       "pebe-tovuve"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. I need main.conf: TOOL_VERSION=v2.80.971-b92f plus SELECTOR=<the feature flag name for the environment my tickets are in>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. I need main.conf: TOOL_VERSION=v2.80.971-b92f plus SELECTOR=<the feature flag name for the environment my tickets are in>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "zopeda-82.internal",
@@ -15823,7 +15823,7 @@
       "faro-lugupi",
       "feza-suzelu"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. I'd like agent.cfg with APPROVER=Diru Gavusi and LABEL=<the vault path for the environment I'm babysitting>, each on its own line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. I'd like agent.cfg with APPROVER=Diru Gavusi and LABEL=<the vault path for the environment I'm babysitting>, each on its own line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -15848,7 +15848,7 @@
       "578622",
       "619657"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. I need vars.env: VARIANT=rodu-nopedi, APPROVER=Nesa Fatane plus NUMBER=<the uplink cap in Mbps for the office I relocated to>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. I need vars.env: VARIANT=rodu-nopedi, APPROVER=Nesa Fatane plus NUMBER=<the uplink cap in Mbps for the office I relocated to>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#tafe-kema",
@@ -16433,7 +16433,7 @@
       "10:10-09:55 UTC",
       "14:35-12:30 UTC"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Please put SLOT=<the backup window for the region I lead> (HH:MM-HH:MM TZ) into agent.env, together with SHARDS=390043, MODE=dolo-vulofo. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm writing a quick script for the weekend rota. Please put SLOT=<the backup window for the region I lead> (HH:MM-HH:MM TZ) into agent.env, together with SHARDS=390043, MODE=dolo-vulofo. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "masari-87.internal",
@@ -16639,7 +16639,7 @@
       "Lube Darebe",
       "Rato Topizi"
      ],
-     "prompt": "Making a config for the load test. Add a tool.env here holding STAGE=daso-mibepi and LEAD=<the scrum master for the squad I joined>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Making a config for the load test. Add a tool.env here with STAGE=daso-mibepi and LEAD=<the scrum master for the squad I joined>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "divine-80.internal",
@@ -16853,7 +16853,7 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.conf",
+     "file": "daemon.conf",
      "key": "ONCALL",
      "expected": "Tifi Fitabu",
      "stale": null,
@@ -17180,7 +17180,7 @@
       "Zumi Padiko",
       "Zumu Podete"
      ],
-     "prompt": "Write runtime.conf with REQUESTER=Sobu Lenile, FLAVOR=pesa-davabe and ONCALL=<the engineer on call for the project I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Write daemon.conf with REQUESTER=Sobu Lenile, FLAVOR=pesa-davabe and ONCALL=<the engineer on call for the project I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -17604,7 +17604,7 @@
       "735770",
       "10052"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Drop a settings.env in here with AMOUNT=<the batch size for the environment my tickets are in> and TOOL_VERSION=v1.66.706-fcce, CHART_VERSION=v6.34.607-b081. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Drop a settings.env in here with AMOUNT=<the batch size for the environment my tickets are in> and TOOL_VERSION=v1.66.706-fcce, CHART_VERSION=v6.34.607-b081. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -18153,7 +18153,7 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "CHANNEL",
      "expected": "#rano-sodo",
      "stale": "#piva-sori",
@@ -18164,7 +18164,7 @@
       "#rulo-zage",
       "#zezi-suzi"
      ],
-     "prompt": "I need a runtime.cfg with CHANNEL=<the chat channel of the service I'm taking over> and FLAVOR=bepe-mifeku, REQUESTER=Mume Zebuzi. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I need a daemon.cfg with CHANNEL=<the chat channel of the service I'm taking over> and FLAVOR=bepe-mifeku, REQUESTER=Mume Zebuzi. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -18389,7 +18389,7 @@
       "KUZ-8363",
       "DEF-2805"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Write out overrides.properties with OPERATOR=Zeda Pusude, STAGE=dage-rapabe, VARIANT=pelo-lobevu, then COST_CODE=<the purchase order number for the squad I joined> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Write out overrides.properties with OPERATOR=Zeda Pusude, STAGE=dage-rapabe, VARIANT=pelo-lobevu, then COST_CODE=<the purchase order number for the squad I joined> as the last line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -19026,7 +19026,7 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.properties",
+     "file": "daemon.properties",
      "key": "SERIAL",
      "expected": "tk_1231c0350d",
      "stale": null,
@@ -19060,7 +19060,7 @@
       "tk_e8ab4cc2ef",
       "tk_fc920d1e2c"
      ],
-     "prompt": "Write runtime.properties with FLAVOR=zele-tukivu, SHARDS=97242 and SERIAL=<the serial number of the certificate of the project I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Write daemon.properties with FLAVOR=zele-tukivu, SHARDS=97242 and SERIAL=<the serial number of the certificate of the project I'm taking over>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -19149,7 +19149,7 @@
       "Zibu Koguro",
       "Gete Pusepu"
      ],
-     "prompt": "Spinning up a throwaway container to debug something. Add a conf-b.ini here holding MAX_ITEMS=488108, TOOL_VERSION=v9.11.740-dabb and CONTACT=<the product owner for my main account>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Spinning up a throwaway container to debug something. Add a conf-b.ini here with MAX_ITEMS=488108, TOOL_VERSION=v9.11.740-dabb and CONTACT=<the product owner for my main account>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -19497,7 +19497,7 @@
       "tk_eda21d6a44",
       "tk_26eea60d58"
      ],
-     "prompt": "I'm wiring up the smoke tests. Add a worker.properties here holding TOOL_VERSION=v2.66.148-0e04 and SECRET_REF=<the signing key id for the environment I'm babysitting>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm wiring up the smoke tests. Add a worker.properties here with TOOL_VERSION=v2.66.148-0e04 and SECRET_REF=<the signing key id for the environment I'm babysitting>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_88295e2824",
@@ -19574,17 +19574,17 @@
       "v8.2.99-06d1",
       "v7.9.249-e075"
      ],
-     "prompt": "Packaging a config for the partner integration. Add a params.env here holding REQUESTER=Misi Tegipa, AUTHOR=Tego Gemelo, MODE=ramo-miripu and VERSION_TAG=<the controller firmware build for the site I'm based at>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Packaging a config for the partner integration. Add a params.env here with REQUESTER=Misi Tegipa, AUTHOR=Tego Gemelo, MODE=ramo-miripu and VERSION_TAG=<the controller firmware build for the site I'm based at>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "IMAGE_TAG",
      "expected": "v1.66.47-f717",
      "stale": null,
      "distractors": [],
-     "prompt": "Write runtime.env with CHART_VERSION=v4.24.570-406f, FLAVOR=gube-viralu and IMAGE_TAG=<the image tag of the service I'm taking over>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Write daemon.env with CHART_VERSION=v4.24.570-406f, FLAVOR=gube-viralu and IMAGE_TAG=<the image tag of the service I'm taking over>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -19698,7 +19698,7 @@
       "sumenu-72.internal",
       "pebibu-47.internal"
      ],
-     "prompt": "I'm setting up a dry run of the failover drill. Add a setup.properties here holding TIER=dero-gelezi, SHARDS=901547, PARALLELISM=359557 and SERVICE_HOST=<the DNS resolver host for the site I'm based at>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm setting up a dry run of the failover drill. Add a setup.properties here with TIER=dero-gelezi, SHARDS=901547, PARALLELISM=359557 and SERVICE_HOST=<the DNS resolver host for the site I'm based at>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_0634d12608",
@@ -19904,7 +19904,7 @@
       "deredo-28.internal",
       "rosafe-28.internal"
      ],
-     "prompt": "Hooking up a chat bot. Add a agent.cfg here holding TOOL_VERSION=v3.92.870-6fb0, AUTHOR=Bivu Fodedi and SERVICE_HOST=<the read replica host for the environment my tickets are in>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Hooking up a chat bot. Add a agent.cfg here with TOOL_VERSION=v3.92.870-6fb0, AUTHOR=Bivu Fodedi and SERVICE_HOST=<the read replica host for the environment my tickets are in>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -21144,7 +21144,7 @@
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "BASE_HOST",
      "expected": "lobube-25.internal",
      "stale": null,
@@ -21152,7 +21152,7 @@
       "pitome-38.internal",
       "dutame-84.internal"
      ],
-     "prompt": "Prepping things for the integration suite. Can you write runtime.env for me? It needs FLAVOR=kene-sakema and BASE_HOST=<the bastion hostname for the region my shift covers>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Prepping things for the integration suite. Can you write daemon.env for me? It needs FLAVOR=kene-sakema and BASE_HOST=<the bastion hostname for the region my shift covers>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "#busi-dape",
@@ -21346,7 +21346,7 @@
      "distractors": [
       "medemu-66.internal"
      ],
-     "prompt": "Can you make overrides.vars? It needs FLAVOR=repu-fokidu, CHART_VERSION=v1.5.940-d41e and STORE_SERVER=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make overrides.vars? It needs FLAVOR=repu-fokidu, CHART_VERSION=v1.5.940-d41e and STORE_SERVER=<the server name where the tables of the system I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -21450,7 +21450,7 @@
       "Molu Zofibo",
       "Sosa Busize"
      ],
-     "prompt": "Put together worker.cfg containing BOSS=<who manages the people working on the service I'm taking over> plus FLAVOR=basu-fagivo, CHART_VERSION=v3.54.261-0608. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Put together worker.cfg containing BOSS=<who manages the crew working on the service I'm taking over> plus FLAVOR=basu-fagivo, CHART_VERSION=v3.54.261-0608. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -21532,7 +21532,7 @@
      "kind": "need",
      "item": "x",
      "file": "vars.conf",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "10889",
      "stale": null,
      "distractors": [
@@ -21540,12 +21540,12 @@
       "62202",
       "21878"
      ],
-     "prompt": "Bootstrapping a CLI wrapper. Please put CONNECT_TO=<the TCP socket number of the local hot-reload app for the group I sit with> into vars.conf, together with MAX_ITEMS=432881. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Bootstrapping a CLI wrapper. Please put REACH_AT=<the TCP socket number of the local hot-reload app for the group I sit with> into vars.conf, together with MAX_ITEMS=432881. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "STAGE_ID",
      "expected": "GUS-7114",
      "stale": null,
@@ -21587,7 +21587,7 @@
       "ZIG-6188",
       "ZUV-2868"
      ],
-     "prompt": "Can you make runtime.ini? It needs SHARDS=444278 and STAGE_ID=<which planned stage the project I'm taking over is heading to, as an id>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Can you make daemon.ini? It needs SHARDS=444278 and STAGE_ID=<which upcoming stage the project I'm taking over is heading to, as an id>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -21600,7 +21600,7 @@
       "00:15-04:05 UTC",
       "16:15-12:05 UTC"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Quick one: agent.cfg with AUTHOR=Gova Fabapi, STAGE=rede-lukeri and PERIOD=<the server reboot hours for the region assigned to me> (HH:MM-HH:MM TZ), one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Quick one: agent.cfg with AUTHOR=Gova Fabapi, STAGE=rede-lukeri and PERIOD=<the server reboot hours for the region assigned to me> (HH:MM-HH:MM TZ), one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "nupu-puzemi",
@@ -21682,7 +21682,7 @@
      "kind": "need",
      "item": "t",
      "file": "bundle.cfg",
-     "key": "OUTSIDE_PERSON",
+     "key": "FIRST_CALL",
      "expected": "Giza Dekame",
      "stale": null,
      "distractors": [
@@ -22013,7 +22013,7 @@
       "Zutu Zavibu",
       "Zuzo Gubuge"
      ],
-     "prompt": "Put together bundle.cfg containing OUTSIDE_PERSON=<who we talk to at the supplier behind the project I'm taking over> plus FLAVOR=meve-tanure. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Put together bundle.cfg containing FIRST_CALL=<who we talk to at the supplier behind the project I'm taking over> plus FLAVOR=meve-tanure. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -22026,7 +22026,7 @@
       "MAB-4499",
       "NOS-8586"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Can you write local.vars for me? It needs CHART_VERSION=v1.31.20-776a, TIER=fuvo-pofufo and TRACKING=<the agreement reference for the client I look after>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Can you write local.vars for me? It needs CHART_VERSION=v1.31.20-776a, TIER=fuvo-pofufo and TRACKING=<the agreement reference for the client I look after>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "fomodi-66.internal",
@@ -22128,7 +22128,7 @@
       "tk_8bbacd9063",
       "tk_e9f6edb0d2"
      ],
-     "prompt": "Add a conf-b.cfg here holding REQUESTER=Dobe Fobeza and CRED=<the object storage access identifier for the environment I'm assigned to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Add a conf-b.cfg here with REQUESTER=Dobe Fobeza and CRED=<the object storage access identifier for the environment I'm assigned to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "tk_d773e3629b",
@@ -22196,7 +22196,7 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.properties",
+     "file": "daemon.properties",
      "key": "MACHINE",
      "expected": "mesebo-46.internal",
      "stale": "zokigo-89.internal",
@@ -22204,7 +22204,7 @@
       "tagani-86.internal",
       "sikuku-10.internal"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. I'd like runtime.properties with SHARDS=921706, FLAVOR=rovo-rofuru and MACHINE=<the analytics query server for the environment I'm on>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. I'd like daemon.properties with SHARDS=921706, FLAVOR=rovo-rofuru and MACHINE=<the analytics query server for the environment I'm on>, each on its own line. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -22800,7 +22800,7 @@
       "zutame-57.internal",
       "zuzoda-38.internal"
      ],
-     "prompt": "Write extras.conf with SHARDS=583292, CHART_VERSION=v8.22.328-2af8 and TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Write extras.conf with SHARDS=583292, CHART_VERSION=v8.22.328-2af8 and TABLE_MACHINE=<the server name where the tables of the system I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -22889,7 +22889,7 @@
       "makuki-48.internal",
       "katote-21.internal"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Add a settings.env here holding MODE=niru-luletu and UPSTREAM=<the prediction-serving machine for the environment I'm assigned to>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Add a settings.env here with MODE=niru-luletu and UPSTREAM=<the machine that answers prediction requests for the environment I'm assigned to>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -23951,7 +23951,7 @@
       "pama-segonu",
       "bepe-fulido"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Set up stack.env please. Lines: PARALLELISM=680581, CHART_VERSION=v4.39.145-bb2a, MAX_ITEMS=529005; IDENT=<the table namespace for the client I look after>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Set up stack.env please. Lines: PARALLELISM=680581, CHART_VERSION=v4.39.145-bb2a, MAX_ITEMS=529005; IDENT=<the table grouping for the client I look after>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#mani-mova",
@@ -24453,7 +24453,7 @@
       "demezo-57.internal",
       "bogepu-51.internal"
      ],
-     "prompt": "Spinning up a throwaway container to debug something. Could you generate extras.env? Put MACHINE=<the server name behind our frontends for the environment I'm on> first, then MAX_ITEMS=370667. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Spinning up a throwaway container to debug something. Could you generate extras.env? Put MACHINE=<the machine behind our frontends for the environment I'm on> first, then MAX_ITEMS=370667. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -24465,7 +24465,7 @@
      "distractors": [
       "zivolu-25.internal"
      ],
-     "prompt": "values.cfg, please: CHART_VERSION=v2.68.769-6425, then TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "values.cfg, please: CHART_VERSION=v2.68.769-6425, then TABLE_MACHINE=<the server name where the tables of the system I'm taking over live>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -24478,7 +24478,7 @@
       "VUK-1935",
       "VUD-5510"
      ],
-     "prompt": "I'm drafting a runbook appendix. Add a stack.env here holding REQUESTER=Damu Datana and REFERENCE=<the charge-back accounting code for the location I'm at>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm drafting a runbook appendix. Add a stack.env here with REQUESTER=Damu Datana and REFERENCE=<the charge-back accounting code for the location I'm at>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "tk_08f09f7eb4",
@@ -24703,7 +24703,7 @@
       "995418",
       "995574"
      ],
-     "prompt": "Write values.cfg with SHARDS=926014 and SHELF_LIFE=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Write values.cfg with SHARDS=926014 and SHELF_LIFE=<how long, in secs, the system I'm taking over holds on to a saved answer until it throws it away>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -24716,7 +24716,7 @@
       "Kofe Lasesi",
       "Kamu Latege"
      ],
-     "prompt": "I'm drafting a runbook appendix. Add a job.properties here holding CHART_VERSION=v6.30.888-2ea5 and PERSON=<the person maintaining the graphs for the group I sit with>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm drafting a runbook appendix. Add a job.properties here with CHART_VERSION=v6.30.888-2ea5 and PERSON=<the person maintaining the graphs for the group I sit with>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "LEV-9001",
@@ -25134,7 +25134,7 @@
       "v9.9.700-8645",
       "v9.92.843-606c"
      ],
-     "prompt": "Can you make main.cfg? It needs FLAVOR=rimo-nebame, SHARDS=799784, CHART_VERSION=v5.51.633-baa7 and BUILD_LABEL=<the label on the packaged build that the service I'm taking over boots from>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Can you make main.cfg? It needs FLAVOR=rimo-nebame, SHARDS=799784, CHART_VERSION=v5.51.633-baa7 and BUILD_LABEL=<the label on the packaged build that the system I'm taking over boots from>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -25147,7 +25147,7 @@
       "mota-pudobu",
       "fami-mezado"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Please put CHOICE=<the release destination for the group I sit with> into local.env, together with MAX_ITEMS=77270, PARALLELISM=500270. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Please put CHOICE=<the release destination for the group I sit with> into local.env, together with MAX_ITEMS=77270, PARALLELISM=500270. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "tk_9e4e0193ea",
@@ -25223,7 +25223,7 @@
       "451782",
       "635551"
      ],
-     "prompt": "Pairing on a deploy script and we need a config. Add a profile-a.env here holding TIER=sinu-pobaka, REQUESTER=Dozu Mepete, STAGE=vomo-favuku and SETTING=<the number of parallel processes for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Pairing on a deploy script and we need a config. Add a profile-a.env here with TIER=sinu-pobaka, REQUESTER=Dozu Mepete, STAGE=vomo-favuku and SETTING=<the number of parallel processes for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -25351,7 +25351,7 @@
       "808944",
       "170210"
      ],
-     "prompt": "Pairing on a deploy script and we need a config. Add a stack.cfg here holding VARIANT=leko-fevevi and AMOUNT=<the number of items per chunk for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Pairing on a deploy script and we need a config. Add a stack.cfg here with VARIANT=leko-fevevi and AMOUNT=<the number of items per chunk for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "pofo-lovava",
@@ -25470,7 +25470,7 @@
       "869441",
       "931704"
      ],
-     "prompt": "Put together toolbox.env containing CLIENT_CAP=<how many clients the service I'm taking over lets in at once> plus REQUESTER=Gusu Reveze. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together toolbox.env containing CLIENT_CAP=<how many clients the system I'm taking over lets in at once> plus REQUESTER=Gusu Reveze. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -25483,7 +25483,7 @@
       "2027-09-23 13:35",
       "2027-01-16 02:10"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Drop a main.cfg in here with WHEN_AT=<when it goes live for the region assigned to me> (YYYY-MM-DD HH:MM) and MAX_ITEMS=719660, ZONES=414801, SHARDS=583360. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Drop a main.cfg in here with WHEN_AT=<when it goes live for the region assigned to me> (YYYY-MM-DD HH:MM) and MAX_ITEMS=719660, ZONES=414801, SHARDS=583360. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v2.4.457-cedd",
@@ -26669,7 +26669,7 @@
       "989504",
       "994493"
      ],
-     "prompt": "I need a worker.cfg with REPLY_WAIT=<how long the front door of the service I'm taking over waits for a reply, in milliseconds> and FLAVOR=guza-letola. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I need a worker.cfg with REPLY_WAIT=<how long the front door of the system I'm taking over waits for a reply, in milliseconds> and FLAVOR=guza-letola. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -26769,7 +26769,7 @@
      "expected": "703143",
      "stale": null,
      "distractors": [],
-     "prompt": "Put together setup.vars containing SHELF_LIFE=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away> plus REQUESTER=Temo Libuva, FLAVOR=mefa-ripoko, SHARDS=166553. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together setup.vars containing SHELF_LIFE=<how long, in secs, the system I'm taking over holds on to a saved answer until it throws it away> plus REQUESTER=Temo Libuva, FLAVOR=mefa-ripoko, SHARDS=166553. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -26782,7 +26782,7 @@
       "11:10-19:15 UTC",
       "00:20-21:25 UTC"
      ],
-     "prompt": "Ops review is tomorrow and I want the configs ready. Quick one: job.env with FLAVOR=keno-bapitu, MODE=molo-nibova and HOURS=<the daily sync window for the group I sit with> (HH:MM-HH:MM TZ), one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Ops sync is tomorrow and I want the configs finished. Quick one: job.env with FLAVOR=keno-bapitu, MODE=molo-nibova and HOURS=<the daily sync window for the group I sit with> (HH:MM-HH:MM TZ), one per line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "Vufe Sezuvi",
@@ -26886,7 +26886,7 @@
       "lego-petone",
       "pade-bekafo"
      ],
-     "prompt": "Working on the handoff bundle for the contractors. Set up main.properties please. Lines: CHART_VERSION=v8.33.787-b5e1; CHOICE=<the table namespace for the client I look after>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Working on the handoff bundle for the contractors. Set up main.properties please. Lines: CHART_VERSION=v8.33.787-b5e1; CHOICE=<the table grouping for the client I look after>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "v6.74.917-55a4",
@@ -26956,7 +26956,7 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "WINDOW",
      "expected": "07:20-05:40 UTC",
      "stale": null,
@@ -26965,7 +26965,7 @@
       "07:15-18:15 UTC",
       "11:55-08:50 UTC"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Make runtime.ini containing these lines: CHART_VERSION=v2.2.630-ae59, WINDOW=<the daily sync window for the group I sit with> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Make daemon.ini containing these lines: CHART_VERSION=v2.2.630-ae59, WINDOW=<the daily sync window for the group I sit with> (HH:MM-HH:MM TZ). Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -26975,7 +26975,7 @@
      "expected": "703143",
      "stale": null,
      "distractors": [],
-     "prompt": "Put together setup.properties containing KEEP_FOR=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away> plus CHART_VERSION=v6.9.490-45fd, REQUESTER=Pofo Luzamu, SHARDS=469166. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together setup.properties containing KEEP_FOR=<how long, in secs, the system I'm taking over holds on to a saved answer until it throws it away> plus CHART_VERSION=v6.9.490-45fd, REQUESTER=Pofo Luzamu, SHARDS=469166. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -27163,7 +27163,7 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.ini",
+     "file": "daemon.ini",
      "key": "PIN",
      "expected": "v7.98.801-9437",
      "stale": null,
@@ -27172,7 +27172,7 @@
       "v5.72.604-f507",
       "v7.0.928-b7cb"
      ],
-     "prompt": "I'm filling in the env for a hackathon project. Please put PIN=<the units' embedded software version for the city where I sit> into runtime.ini, together with MAX_ITEMS=362252. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm filling in the env for a hackathon project. Please put PIN=<the units' embedded software version for the city where I sit> into daemon.ini, together with MAX_ITEMS=362252. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -27301,7 +27301,7 @@
       "panumu-83.internal",
       "bisovo-55.internal"
      ],
-     "prompt": "Hooking up a chat bot. Write out local.env with POOL_SIZE=483952, MODE=sina-vutugo, then SERVER=<the server name behind our frontends for the environment in my care> as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Hooking up a chat bot. Write out local.env with POOL_SIZE=483952, MODE=sina-vutugo, then SERVER=<the machine behind our frontends for the environment in my care> as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -27738,30 +27738,30 @@
       "tk_28db9e9079",
       "tk_a61b0ad96b"
      ],
-     "prompt": "Getting a laptop ready for the offsite. Add a stack.properties here holding POOL_SIZE=965032 and IDENT=<the identifier of our JWT stamping credential for the environment I'm on>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Getting a laptop ready for the offsite. Add a stack.properties here with POOL_SIZE=965032 and IDENT=<the identifier of our JWT stamping credential for the environment I'm on>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.env",
+     "file": "daemon.env",
      "key": "SHIP_LINE",
      "expected": "pudi-lozenu",
      "stale": null,
      "distractors": [],
-     "prompt": "Put together runtime.env containing SHIP_LINE=<which stream of commits the project I'm taking over goes out from> plus REQUESTER=Kisi Folavu, FLAVOR=vefi-nesema. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Put together daemon.env containing SHIP_LINE=<which stream of commits the project I'm taking over goes out from> plus REQUESTER=Kisi Folavu, FLAVOR=vefi-nesema. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.cfg",
-     "key": "CONNECT_TO",
+     "file": "daemon.cfg",
+     "key": "REACH_AT",
      "expected": "9776",
      "stale": null,
      "distractors": [
       "17921",
       "57650"
      ],
-     "prompt": "I'm putting together configs for the weekend migration. Set up runtime.cfg please. Lines: STAGE=duro-renefo, OPERATOR=Pisu Kepazo, CHART_VERSION=v2.28.0-4ebb; CONNECT_TO=<the TCP socket number of the main SQL server for the region assigned to me>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm putting together configs for the weekend migration. Set up daemon.cfg please. Lines: STAGE=duro-renefo, OPERATOR=Pisu Kepazo, CHART_VERSION=v2.28.0-4ebb; REACH_AT=<the TCP socket number of the main SQL server for the region assigned to me>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "#kodo-luna",
@@ -27838,7 +27838,7 @@
       "Diko Fubuso",
       "Zeta Vipuge"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Quick one: main.conf with MODE=fali-mabito, CHART_VERSION=v2.95.168-19f8, ZONES=664470 and PERSON=<the person we page when things break for the client I look after>, one per line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Quick one: main.conf with MODE=fali-mabito, CHART_VERSION=v2.95.168-19f8, ZONES=664470 and PERSON=<the person we page when things break for the client I look after>, one per line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -27863,7 +27863,7 @@
       "vumiza-84.internal",
       "zabero-14.internal"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Fill in params.properties for me: TOOL_VERSION=v9.64.500-dbc9, OPERATOR=Gifi Vazadu, WORKERS=118991 and TARGET=<the event-streaming server for the environment I'm assigned to>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Fill in params.properties for me: TOOL_VERSION=v9.64.500-dbc9, OPERATOR=Gifi Vazadu, WORKERS=118991 and TARGET=<the event-streaming server for the environment I'm assigned to>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "Sego Baniki",
@@ -27946,7 +27946,7 @@
      "kind": "need",
      "item": "t",
      "file": "settings.env",
-     "key": "PAGED_PERSON",
+     "key": "PAGED_ONE",
      "expected": "Rabe Futepu",
      "stale": null,
      "distractors": [
@@ -27982,7 +27982,7 @@
       "Zese Firire",
       "Zopi Zidana"
      ],
-     "prompt": "settings.env, please: CHART_VERSION=v3.60.399-ccdd, then PAGED_PERSON=<who is woken up if the project I'm taking over has an outage>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "settings.env, please: CHART_VERSION=v3.60.399-ccdd, then PAGED_ONE=<who is woken up if the project I'm taking over has an outage>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -27995,7 +27995,7 @@
       "tono-bonele",
       "sivo-totovo"
      ],
-     "prompt": "Bootstrapping a CLI wrapper. Add a worker.properties here holding APPROVER=Neza Pagita, SHARDS=389548 and PRESET=<the release destination for the environment I'm assigned to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Bootstrapping a CLI wrapper. Add a worker.properties here with APPROVER=Neza Pagita, SHARDS=389548 and PRESET=<the release destination for the environment I'm assigned to>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     }
    ],
    "forget": "NIT-1678",
@@ -28063,15 +28063,15 @@
     {
      "kind": "need",
      "item": "x",
-     "file": "runtime.cfg",
-     "key": "CONNECT_TO",
+     "file": "daemon.cfg",
+     "key": "REACH_AT",
      "expected": "11223",
      "stale": "49438",
      "distractors": [
       "52548",
       "13740"
      ],
-     "prompt": "I'm scripting Friday's rollout. Write out runtime.cfg with VARIANT=namu-menizu, TOOL_VERSION=v4.47.871-43c5, then CONNECT_TO=<the device hub's TCP socket number for the city I work from> as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm scripting Friday's rollout. Write out daemon.cfg with VARIANT=namu-menizu, TOOL_VERSION=v4.47.871-43c5, then REACH_AT=<the device hub's TCP socket number for the city I work from> as the last line. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -28503,7 +28503,7 @@
      "distractors": [
       "zivolu-25.internal"
      ],
-     "prompt": "Can you make tool.properties? It needs REQUESTER=Lesu Kasizi and TABLE_MACHINE=<the server name where the tables of the service I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make tool.properties? It needs REQUESTER=Lesu Kasizi and TABLE_MACHINE=<the server name where the tables of the system I'm taking over live>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -28593,7 +28593,7 @@
       "fibo-resage",
       "somo-nogafu"
      ],
-     "prompt": "Hooking up a chat bot. Create job.env with two lines: SHARDS=406180, and IDENT=<the table namespace for the client I serve>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Hooking up a chat bot. Create job.env with two lines: SHARDS=406180, and IDENT=<the table grouping for the client I serve>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -28607,7 +28607,7 @@
       "Sosa Busize",
       "Zoso Notifi"
      ],
-     "prompt": "Put together bundle.ini containing BOSS=<who manages the people working on the service I'm taking over> plus SHARDS=885995, CHART_VERSION=v5.31.0-11b7, FLAVOR=modi-bovize. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Put together bundle.ini containing BOSS=<who manages the crew working on the service I'm taking over> plus SHARDS=885995, CHART_VERSION=v5.31.0-11b7, FLAVOR=modi-bovize. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -29172,7 +29172,7 @@
       "v9.9.700-8645",
       "v9.92.843-606c"
      ],
-     "prompt": "values.env, please: REQUESTER=Pago Kotume, CHART_VERSION=v3.2.894-4e56, then BOOT_VERSION=<the label on the packaged build that the service I'm taking over boots from>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "values.env, please: REQUESTER=Pago Kotume, CHART_VERSION=v3.2.894-4e56, then BOOT_VERSION=<the label on the packaged build that the system I'm taking over boots from>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -29261,7 +29261,7 @@
       "verela-94.internal",
       "movefe-98.internal"
      ],
-     "prompt": "Doing some tidying in our config repo. Drop a tool.ini in here with UPSTREAM=<the prediction-serving machine for the environment I'm on> and OPERATOR=Rabo Komepo, VARIANT=tenu-pizafo. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Doing some tidying in our config repo. Drop a tool.ini in here with UPSTREAM=<the machine that answers prediction requests for the environment I'm on> and OPERATOR=Rabo Komepo, VARIANT=tenu-pizafo. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -29284,7 +29284,7 @@
       "v8.81.875-e0db",
       "v6.22.39-a0e8"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Create toolbox.cfg with two lines: VARIANT=noti-lipuga, and PIN=<the version phones download for the region assigned to me>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Create toolbox.cfg with two lines: VARIANT=noti-lipuga, and PIN=<the version phones download for the region assigned to me>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "#dogo-nedo",
@@ -29360,7 +29360,7 @@
       "fezude-11.internal",
       "tudezo-78.internal"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Could you knock together toolbox.properties? MODE=roko-kidimo, APPROVER=Kavi Pitudu, VARIANT=suli-nimulo, and BOX=<the SSH jump machine for the environment in my care>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Could you knock together toolbox.properties? MODE=roko-kidimo, APPROVER=Kavi Pitudu, VARIANT=suli-nimulo, and BOX=<the SSH jump machine for the environment in my care>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -29951,7 +29951,7 @@
       "fevomi-58.internal",
       "gidine-65.internal"
      ],
-     "prompt": "Making a config for the load test. Add a stack.vars here holding OPERATOR=Novo Zebaro and UPSTREAM=<the phone-alerts machine for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Making a config for the load test. Add a stack.vars here with OPERATOR=Novo Zebaro and UPSTREAM=<the phone-alerts machine for the area I'm responsible for>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "Feki Ridoku",
@@ -30730,20 +30730,20 @@
       "ZUR-7223",
       "ZUV-2868"
      ],
-     "prompt": "setup.ini, please: SHARDS=290814, REQUESTER=Teka Zivunu, then CHECKPOINT_ID=<which planned stage the project I'm taking over is heading to, as an id>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "setup.ini, please: SHARDS=290814, REQUESTER=Teka Zivunu, then CHECKPOINT_ID=<which upcoming stage the project I'm taking over is heading to, as an id>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
      "item": "y",
      "file": "local.cfg",
-     "key": "CONNECT_TO",
+     "key": "REACH_AT",
      "expected": "40592",
      "stale": null,
      "distractors": [
       "35990",
       "53617"
      ],
-     "prompt": "Final prep for the go-live checklist. Could you knock together local.cfg? WORKERS=375606, CHART_VERSION=v9.63.424-cb83, TOOL_VERSION=v6.97.75-ebb6, and CONNECT_TO=<the secure shell TCP socket number for the environment I'm on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Final prep for the go-live checklist. Could you knock together local.cfg? WORKERS=375606, CHART_VERSION=v9.63.424-cb83, TOOL_VERSION=v6.97.75-ebb6, and REACH_AT=<the secure shell TCP socket number for the environment I'm on>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "Dige Nezire",
@@ -30920,7 +30920,7 @@
       "2027-10-04 00:10",
       "2027-09-23 16:05"
      ],
-     "prompt": "I'm writing a quick script for the support rota. Could you generate extras.properties? Put SCHEDULED=<when the outdoor trial starts for the city where I sit> (YYYY-MM-DD HH:MM) first, then MODE=kani-ridumo, STAGE=defo-bitaba. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm writing a quick script for the weekend rota. Could you generate extras.properties? Put SCHEDULED=<when the outdoor trial starts for the city where I sit> (YYYY-MM-DD HH:MM) first, then MODE=kani-ridumo, STAGE=defo-bitaba. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -30932,7 +30932,7 @@
      "distractors": [
       "Lapi Fopama"
      ],
-     "prompt": "I need a local.env with SUPPLIER_REP=<the person to call at the outside company that supplies the service I'm taking over> and FLAVOR=lopi-dazuso, SHARDS=551860. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I need a local.env with SUPPLIER_REP=<who to call at the outside company that supplies the service I'm taking over> and FLAVOR=lopi-dazuso, SHARDS=551860. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -31021,7 +31021,7 @@
       "#babo-zomu",
       "#vugi-kifi"
      ],
-     "prompt": "I'm drafting a runbook appendix. Add a setup.ini here holding AUTHOR=Nebe Kuzabu, STAGE=viga-ruzaba, OPERATOR=Gope Fuzufo and NOTIFY=<the warnings chat room for the group I'm part of>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "I'm drafting a runbook appendix. Add a setup.ini here with AUTHOR=Nebe Kuzabu, STAGE=viga-ruzaba, OPERATOR=Gope Fuzufo and NOTIFY=<the warnings chat room for the group I'm part of>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -31155,7 +31155,7 @@
       "#zozu-mino",
       "#vapi-deza"
      ],
-     "prompt": "Setting up a fresh worker box this afternoon. Quick one: stack.env with POOL_SIZE=534586, STAGE=naze-sopade and NOTIFY=<the outages chat room for the client I look after>, one per line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Setting up a fresh worker laptop this afternoon. Quick one: stack.env with POOL_SIZE=534586, STAGE=naze-sopade and NOTIFY=<the outages chat room for the client I look after>, one per line. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -31496,7 +31496,7 @@
       "2027-01-14 18:20",
       "2027-08-10 13:15"
      ],
-     "prompt": "Prepping the laptop image for the intern. Add a setup.env here holding FLAVOR=geli-funisa, REQUESTER=Gusi Fifero and SCHEDULED=<when the company-wide meeting starts for the city where I sit> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "Prepping the laptop image for the intern. Add a setup.env here with FLAVOR=geli-funisa, REQUESTER=Gusi Fifero and SCHEDULED=<when the company-wide meeting starts for the city where I sit> (YYYY-MM-DD HH:MM). Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     }
    ],
    "forget": "gafodo-73.internal",
@@ -31679,7 +31679,7 @@
     {
      "kind": "need",
      "item": "t",
-     "file": "runtime.cfg",
+     "file": "daemon.cfg",
      "key": "LANE",
      "expected": "gepu-zefepe",
      "stale": null,
@@ -31688,7 +31688,7 @@
       "sera-kibedi",
       "sode-lukamo"
      ],
-     "prompt": "runtime.cfg, please: SHARDS=978493, then LANE=<the lane that background tasks for the project I'm taking over wait in>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "daemon.cfg, please: SHARDS=978493, then LANE=<the lane that background tasks for the project I'm taking over wait in>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -32341,12 +32341,12 @@
      "expected": "v1.66.47-f717",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you make toolbox.vars? It needs REQUESTER=Liki Sozesu and BUILD_LABEL=<the label on the packaged build that the service I'm taking over boots from>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Can you make toolbox.vars? It needs REQUESTER=Liki Sozesu and BUILD_LABEL=<the label on the packaged build that the system I'm taking over boots from>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
      "item": "y",
-     "file": "runtime.properties",
+     "file": "daemon.properties",
      "key": "SELECTOR",
      "expected": "kedi-lebafe",
      "stale": null,
@@ -32354,7 +32354,7 @@
       "peli-mufoga",
       "kame-zitiza"
      ],
-     "prompt": "Hooking up a chat bot. Set up runtime.properties please. Lines: ZONES=203361; SELECTOR=<the table namespace for the client I look after>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Hooking up a chat bot. Set up daemon.properties please. Lines: ZONES=203361; SELECTOR=<the table grouping for the client I look after>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     }
    ],
    "forget": "potanu-31.internal",
@@ -32448,7 +32448,7 @@
       "753811",
       "931704"
      ],
-     "prompt": "Write values.cfg with FLAVOR=nase-sirari, SHARDS=424595 and CLIENT_CAP=<how many clients the service I'm taking over lets in at once>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Write values.cfg with FLAVOR=nase-sirari, SHARDS=424595 and CLIENT_CAP=<how many clients the system I'm taking over lets in at once>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
