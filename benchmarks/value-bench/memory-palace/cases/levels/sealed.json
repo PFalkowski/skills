@@ -7,15 +7,15 @@
    "split": "test-L3",
    "rows": 300,
    "rows_file": "authored-l3-test.jsonl",
-   "rows_sha256": "28aed0153eed57f2c228c5d3ca1e5e4cfd46b0919eb2a022c1ba8a8ddd36be2f",
+   "rows_sha256": "63429beaf15b3de25b9b2efc4fe22017f92e2e28e4deafcdb45ff8a24b3b44fd",
    "split_file": "splits-test-L3.json",
-   "split_sha256": "f9320cfce648c0f02c664bd9c278324ee6801ced077b1b88562af90ebfd1bac8",
+   "split_sha256": "89b424a1d20ccfae97142afde98fbf257b65fff02d664edf25d93734a48a3676",
    "rows_seed": 20261224,
    "rows_generator": "the blind author's seeded generator, which reproduces the rows byte for byte",
    "split_seed": 20261224,
    "split_generator": "memory-palace adapter generate_levels(seed=20261224, rows=<rows>, pools=('test',))",
    "checks": {
-    "validate": "the dev validator rules (level_errors, with the stricter close-word check of the test pool and the substring bar of design 2.3) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one: 0 errors",
+    "validate": "the dev validator rules (level_errors, with the stricter close-word check of the test pool and the substring bar of design 2.3) on the rows read as dev rows, plus label reuse of at most 4, no label shared with a dev or reserve row and no sentence of over 25 characters shared with one, plus the cross-fact check of the test rows (a description or frame may not share a word with another label of its case or with a family label): 0 errors",
     "case_errors": "0 errors on 300 generated cases, with the stricter close-word check of the test pool and the substring bar on the t need",
     "selfcheck": "the graders pass on 300 generated cases"
    },
@@ -451,6 +451,37 @@
     ]
    },
    "consequence": "Changed dev and reserve cases: dev-L2 14, dev-L3 19, dev-L4 9, dev-L5 18, reserve-L2 10, reserve-L3 21, reserve-L4 14, reserve-L5 20; test-L3 63. This voids the calibration of L3 and L5 (design 3.1 step 6), as the entries above already did, and of L2 and L4, whose cases share the generator lists (frames, body, file stem and key). The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
+  },
+  {
+   "date": "2026-12-24",
+   "rule": "design 3.1",
+   "reason": "A delta review of the fourth fix found one test need item, in L3-test-060, whose description is also a fair reading of another fact of the same case, and the author's own cross-fact check of the test rows refuses it on a shared word. The fix is one description variant in the test bank, reworded. Two more cases use the same variant and changed with it.",
+   "changed": {
+    "authored-l3-test.jsonl": {
+     "old": "28aed0153eed57f2c228c5d3ca1e5e4cfd46b0919eb2a022c1ba8a8ddd36be2f",
+     "new": "63429beaf15b3de25b9b2efc4fe22017f92e2e28e4deafcdb45ff8a24b3b44fd"
+    },
+    "splits-test-L3.json": {
+     "old": "f9320cfce648c0f02c664bd9c278324ee6801ced077b1b88562af90ebfd1bac8",
+     "new": "89b424a1d20ccfae97142afde98fbf257b65fff02d664edf25d93734a48a3676"
+    },
+    "bank_b.py": {
+     "old": "7e10a6f82fe3874dcff48507c8bc4a4515bf8b449460f45d13b549bdcbce8183",
+     "new": "8ef0f458a5a3e62a0d4669c57ec556eefdf49e78729d38ccd17f5006cfd39824"
+    }
+   },
+   "text_diff_file": "l3-key-fix-5.diff",
+   "text_diff_sha256": "c549640adce8fbf6d51ff2d257554a8fb827745dbeaceb2346d8861d56be4702",
+   "text_diff_note": "The diff of the bank stays in the state folder with the rows, because it holds test wording. Neither generator changed, so the choice of cases, values and targets cannot move.",
+   "values_check": "Regenerated with the recorded seeds, the 300 test cases differ from the previous ones only in the need prompt of three cases: no value, target, scale, stale value, distractor, scan list, fact, learn or change text, given line, key or file name differs (a field-by-field diff of every case and of every row). The dev and reserve splits and cases/stage2.json regenerate byte for byte, so no file of the repository other than this one changed.",
+   "cases_changed": {
+    "test-L3": [
+     "L3-test-060",
+     "L3-test-182",
+     "L3-test-207"
+    ]
+   },
+   "consequence": "No dev or reserve case changed, so no calibration is voided by this entry. The author's cross-fact check of the test rows (validate_test.py: a description may not share a word with another label of its case, nor a frame with a family label) gives 0 errors on the 300 rows; it is not named in the check list above, and the check list now names it."
   }
  ]
 }
