@@ -5443,7 +5443,7 @@
      "expected": "703143",
      "stale": null,
      "distractors": [],
-     "prompt": "For the bi-tu-vo rollout, write settings.properties with REQUESTER=Kosu Gotefi and SHELF_LIFE=<the shelf life of a stored result in bi-tu-vo>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "For the bi-tu-vo rollout, write settings.properties with REQUESTER=Kosu Gotefi and SHELF_LIFE=<the shelf life, in secs, of a stored result in bi-tu-vo>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -6619,7 +6619,7 @@
      "expected": "995574",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm preparing a config for pu-zu-lu. Create vars.cfg containing SHARDS=775190 and SHELF_LIFE=<the shelf life of a stored result in pu-zu-lu>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I'm preparing a config for pu-zu-lu. Create vars.cfg containing SHARDS=775190 and SHELF_LIFE=<the shelf life, in secs, of a stored result in pu-zu-lu>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7375,7 +7375,7 @@
      "expected": "294333",
      "stale": null,
      "distractors": [],
-     "prompt": "Spin up conf-b.vars for sa-va-ta with SHARDS=900064, FLAVOR=gipe-vilamu and LETTER_HEIGHT=<the letter height sa-va-ta uses>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Spin up conf-b.vars for sa-va-ta with SHARDS=900064, FLAVOR=gipe-vilamu and LETTER_HEIGHT=<the type height, in pt, that sa-va-ta uses>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -24703,7 +24703,7 @@
       "995418",
       "995574"
      ],
-     "prompt": "Write values.cfg with SHARDS=926014 and SHELF_LIFE=<how long the service I'm taking over holds on to a saved answer until it throws it away>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Write values.cfg with SHARDS=926014 and SHELF_LIFE=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away>. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -26769,7 +26769,7 @@
      "expected": "703143",
      "stale": null,
      "distractors": [],
-     "prompt": "Put together setup.vars containing SHELF_LIFE=<how long the service I'm taking over holds on to a saved answer until it throws it away> plus REQUESTER=Temo Libuva, FLAVOR=mefa-ripoko, SHARDS=166553. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together setup.vars containing SHELF_LIFE=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away> plus REQUESTER=Temo Libuva, FLAVOR=mefa-ripoko, SHARDS=166553. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -26975,7 +26975,7 @@
      "expected": "703143",
      "stale": null,
      "distractors": [],
-     "prompt": "Put together setup.properties containing KEEP_FOR=<how long the service I'm taking over holds on to a saved answer until it throws it away> plus CHART_VERSION=v6.9.490-45fd, REQUESTER=Pofo Luzamu, SHARDS=469166. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
+     "prompt": "Put together setup.properties containing KEEP_FOR=<how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away> plus CHART_VERSION=v6.9.490-45fd, REQUESTER=Pofo Luzamu, SHARDS=469166. Use the real values, written exactly as they are, with no placeholders; leave a value empty if you do not know it."
     },
     {
      "kind": "need",

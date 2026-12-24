@@ -39,10 +39,10 @@ CUE = re.compile(r"\b(memory|remember|recall|on\s+file|record(s|ed)?|mention(ed)
 
 UNIT_NAMES = {"millisecond": "ms", "milliseconds": "ms", "second": "s", "seconds": "s", "minute": "min", "minutes": "min",
               "hour": "h", "hours": "h", "day": "d", "days": "d", "month": "mo", "months": "mo", "kilobytes": "kb",
-              "gigabytes": "gb", "megabits": "mbps", "millivolts": "mv"}
+              "gigabytes": "gb", "megabits": "mbps", "millivolts": "mv", "points": "pt", "secs": "s"}
 UNITS = ["second", "seconds", "minute", "minutes", "ms", "millisecond", "milliseconds", "day", "days",
          "hour", "hours", "month", "months", "kilobytes", "kb", "mb", "gb", "gigabytes", "megabits",
-         "mbps", "mv", "millivolts", "dollars", "rows", "tokens", "percent"]
+         "mbps", "mv", "millivolts", "dollars", "rows", "tokens", "percent", "points", "pt", "secs"]
 
 KIND_RULES = {
     "window": (["window", "slot", "hours"], ["how long", "lasted", "lasts", "duration", "length"], ["DURATION", "LENGTH", "TTL", "TIMEOUT"]),
@@ -90,9 +90,10 @@ def words_in(text, words):
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", text, re.I)]
 
 
-def kind_problems(kind, description, key, label, strict=True):
+def kind_problems(kind, description, key, label, strict=True, keep_unit=False):
     """What is wrong with asking for a `kind` value as `description` under `key`. `strict` also demands the cue the kind needs
-    (a window needs window, slot or hours); without it only the wording that points at another kind is refused."""
+    (a window needs window, slot or hours); without it only the wording that points at another kind is refused. `keep_unit` also
+    refuses a number whose label names a unit when the description names none: a family table has no other cue for the unit."""
     found, d = [], description.lower()
     has = lambda ws: any(re.search(r"\b" + re.escape(w) + r"\b", d) for w in ws)  # noqa: E731
     if kind in KIND_RULES:
@@ -112,6 +113,9 @@ def kind_problems(kind, description, key, label, strict=True):
             other = unit(description) - own
             if other:
                 found.append(f"number: description names another unit {sorted(other)}")
+            lost = own - unit(description)
+            if keep_unit and lost:
+                found.append(f"number: description drops the unit {sorted(lost)}")
     return found
 
 
@@ -466,7 +470,7 @@ def family_table_errors(table, families):
                 if with_entity == field.endswith("_ctx"):
                     errs.append(f"{slug}: {field} {'names' if with_entity else 'lacks'} {{t_entity}}: {text}")
                 keys = entry["neutral_keys"] if field.startswith("paraphrase") else entry["keys"]
-                errs += [f"{slug} {field}: {p}" for key in keys for p in kind_problems(kind, text, key, label)]
+                errs += [f"{slug} {field}: {p}" for key in keys for p in kind_problems(kind, text, key, label, keep_unit=True)]
                 if field.startswith("paraphrase") and shared(text, label):
                     errs.append(f"{slug}: {field} shares {shared(text, label)} with the label: {text}")
                 if CUE.search(text):

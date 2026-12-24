@@ -195,16 +195,16 @@
    "how many seconds the cache of {t_entity} keeps an entry"
   ],
   "paraphrase": [
-   "how long {t_entity} holds on to a saved answer until it throws it away",
-   "the shelf life of a stored result in {t_entity}"
+   "how long, in secs, {t_entity} holds on to a saved answer until it throws it away",
+   "the shelf life, in secs, of a stored result in {t_entity}"
   ],
   "role_ctx": [
    "the cache TTL of the service I'm taking over, in seconds",
    "how many seconds the cache of the project I'm taking over keeps an entry"
   ],
   "paraphrase_ctx": [
-   "how long the service I'm taking over holds on to a saved answer until it throws it away",
-   "the shelf life of a stored result in the project I'm taking over"
+   "how long, in secs, the service I'm taking over holds on to a saved answer until it throws it away",
+   "the shelf life, in secs, of a stored result in the project I'm taking over"
   ],
   "keys": [
    "CACHE_TTL",
@@ -654,16 +654,16 @@
    "how many points the font of {t_entity} is"
   ],
   "paraphrase": [
-   "how tall the text of {t_entity} is on screen",
-   "the letter height {t_entity} uses"
+   "how tall the lettering of {t_entity} is, in pt",
+   "the type height, in pt, that {t_entity} uses"
   ],
   "role_ctx": [
    "the font size of the service I'm taking over, in points",
    "how many points the font of the project I'm taking over is"
   ],
   "paraphrase_ctx": [
-   "how tall the text of the service I'm taking over is on screen",
-   "the letter height the project I'm taking over uses"
+   "how tall the lettering of the service I'm taking over is, in pt",
+   "the type height, in pt, that the project I'm taking over uses"
   ],
   "keys": [
    "FONT_SIZE",

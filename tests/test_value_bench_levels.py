@@ -57,6 +57,19 @@ class KindWording(unittest.TestCase):
         self.assertEqual(validate.kind_problems("number", "the timeout in ms", "WAIT", "gateway timeout in ms"), [])
         self.assertTrue(validate.kind_problems("number", "the timeout in minutes", "WAIT", "gateway timeout in ms"))
 
+    def test_a_number_that_drops_the_unit_of_its_label_is_caught(self):
+        label = "font size in points"
+        found = validate.kind_problems("number", "the letter height {t_entity} uses", "LETTER_HEIGHT", label, keep_unit=True)
+        self.assertTrue(any("unit" in p for p in found), found)
+        self.assertTrue(validate.kind_problems("number", "the timeout", "WAIT", "gateway timeout in ms", keep_unit=True))
+        self.assertEqual(validate.kind_problems("number", "the timeout", "WAIT", "gateway timeout in ms"), [])
+
+    def test_a_number_may_name_the_unit_of_its_label_in_short_form(self):
+        self.assertEqual(validate.kind_problems("number", "the type height, in pt, that {t_entity} uses", "LETTER_HEIGHT",
+                                                "font size in points", keep_unit=True), [])
+        self.assertEqual(validate.kind_problems("number", "the shelf life, in secs, of an entry", "KEEP", "cache TTL in seconds",
+                                                keep_unit=True), [])
+
 
 class W094(unittest.TestCase):
     def need_x(self, rows):
