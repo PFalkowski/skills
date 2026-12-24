@@ -179,6 +179,22 @@ class FamilyTable(unittest.TestCase):
         self.assertTrue(any("kind window" in e for e in validate.family_table_errors(bad, adapter.FAMILIES)))
 
 
+    def test_the_timeout_paraphrases_and_neutral_keys_carry_no_ms_word_of_the_label(self):
+        entry = TABLE["timeout"]
+        for text in entry["paraphrase"] + entry["paraphrase_ctx"] + entry["neutral_keys"]:
+            with self.subTest(text=text):
+                self.assertNotIn("ms", re.findall(r"[a-z]+", text.lower()))
+        self.assertTrue(all("milliseconds" in text for text in entry["paraphrase"] + entry["paraphrase_ctx"]))
+
+    def test_no_l3_t_need_of_a_generated_case_asks_in_ms_or_names_a_key_with_ms(self):
+        splits = adapter.generate_levels()
+        for case in (c for cs in splits.values() for c in cs if c["level"] == "L3" and c["t"]["family"] == "timeout"):
+            need = case["sessions"][3]
+            with self.subTest(id=case["id"]):
+                self.assertNotIn("ms", re.findall(r"[a-z]+", validate.described(need["prompt"]).lower()))
+                self.assertNotIn("ms", re.findall(r"[a-z]+", need["key"].lower()))
+
+
 class CloseSharedWords(unittest.TestCase):
     """The test pool's stricter word check: a root that sits inside another word as a compound or with an ending, or a long shared stem."""
 

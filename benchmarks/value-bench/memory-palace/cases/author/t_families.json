@@ -60,24 +60,24 @@
    "how many ms the gateway of {t_entity} waits for a reply"
   ],
   "paraphrase": [
-   "how long the front door of {t_entity} waits for a reply, in ms",
-   "the longest wait, in ms, that edge traffic to {t_entity} may take"
+   "how long the front door of {t_entity} waits for a reply, in milliseconds",
+   "the longest wait, in milliseconds, that edge traffic to {t_entity} may take"
   ],
   "role_ctx": [
    "the gateway timeout of the service I'm taking over, in ms",
    "how many ms the gateway of the project I'm taking over waits for a reply"
   ],
   "paraphrase_ctx": [
-   "how long the front door of the service I'm taking over waits for a reply, in ms",
-   "the longest wait, in ms, that edge traffic to the project I'm taking over may take"
+   "how long the front door of the service I'm taking over waits for a reply, in milliseconds",
+   "the longest wait, in milliseconds, that edge traffic to the project I'm taking over may take"
   ],
   "keys": [
    "GATEWAY_TIMEOUT",
    "TIMEOUT_MS"
   ],
   "neutral_keys": [
-   "REPLY_WAIT_MS",
-   "PATIENCE_MS"
+   "REPLY_WAIT",
+   "PATIENCE"
   ]
  },
  "queue": {

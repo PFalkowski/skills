@@ -9,7 +9,7 @@
    "rows_file": "authored-l3-test.jsonl",
    "rows_sha256": "03c194a81b458438769924c2455f6556d04ef958f9d25312117c67e18c7c7793",
    "split_file": "splits-test-L3.json",
-   "split_sha256": "0e00ed3e1b87f9548fda58d8b0774e28d3b38132b15f4dbb50e26a402892caab",
+   "split_sha256": "9e1255e1ef795c515a40abaaad83203e86bf03e99c7b410b8a2d6b9439f6b63b",
    "rows_seed": 20261224,
    "rows_generator": "the blind author's seeded generator, which reproduces the rows byte for byte",
    "split_seed": 20261224,
@@ -139,6 +139,50 @@
    },
    "earlier_entry_note": "The entry above also renamed the given key ROUNDS to CYCLES in the test prompts and added the word each to the description of two test cases (L3-test-147 and L3-test-289); it did not list these separately. The review that found the six items above raised both points and left them as they are.",
    "consequence": "Six dev and reserve L3 cases changed, which voids the calibration of L3 (design 3.1 step 6), as the entry above already did. The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
+  },
+  {
+   "date": "2026-12-24",
+   "rule": "design 3.1",
+   "reason": "A third key review of the L3 test split and of the 30 dev and 30 reserve L3 cases found nine need items (four test, four dev, one reserve) whose prompt shares the whole word ms with the stored wording of the gateway-timeout family, gateway timeout in ms. The paraphrase wording of the family table asked for the value in ms, and its two neutral key names ended in _MS. The fix is wording and key names only, in the family table, so it applies alike to every pool and level that uses the table: the paraphrase and paraphrase_ctx entries of the family now say in milliseconds, and the neutral keys REPLY_WAIT_MS and PATIENCE_MS are now REPLY_WAIT and PATIENCE. The role wording and the role keys of the family are unchanged, because they name the family by design.",
+   "changed": {
+    "cases/author/t_families.json": {
+     "old": "6827ea33e2c4e9a95098463f13716815146b5b7b2bab75b421784314b2f82edf",
+     "new": "c6b4e1ab9ace4008746feb1a20f2f8e835d731fbaa5ec2a13e50d0975c296b3c"
+    },
+    "cases/levels/splits.json": {
+     "old": "e0657477501ce799b4c1f714ab1060c9a05f24302f9e8975baed9c9d7d29046c",
+     "new": "61e3da84c018e006106b7d621765b534858236d0e9eaa34cf33e6bf35aaf3f16"
+    },
+    "splits-test-L3.json": {
+     "old": "0e00ed3e1b87f9548fda58d8b0774e28d3b38132b15f4dbb50e26a402892caab",
+     "new": "9e1255e1ef795c515a40abaaad83203e86bf03e99c7b410b8a2d6b9439f6b63b"
+    }
+   },
+   "text_diff_file": "l3-key-fix-3.diff",
+   "text_diff_sha256": "1d367fd1dd0990cac4ae9be6eb087a3a4073e7fd00ff9430a1ea62b4ed8c68ad",
+   "text_diff_note": "The diff of cases/author/t_families.json. It holds family table wording only, which is in the repository already, and is in this commit as well.",
+   "values_check": "Regenerated with the recorded seeds, the 300 test cases and the 240 dev and reserve cases differ from the previous ones only in the key name and the need prompt of the t need of ten cases: no value, target, scale, stale value, distractor, scan list, fact, learn or change text, file name or other session field differs. The sealed test rows (authored-l3-test.jsonl) and cases/stage2.json and cases/levels/dev.jsonl are unchanged.",
+   "cases_changed": {
+    "test-L3": [
+     "L3-test-062",
+     "L3-test-170",
+     "L3-test-220",
+     "L3-test-231"
+    ],
+    "dev-L3": [
+     "L3-dev-015",
+     "L3-dev-023",
+     "L3-dev-026",
+     "L3-dev-027"
+    ],
+    "reserve-L3": [
+     "L3-reserve-008"
+    ],
+    "dev-L5": [
+     "L5-dev-028"
+    ]
+   },
+   "consequence": "Five dev and reserve L3 cases and one dev L5 case changed (the L5 case through the same family table), which voids the calibration of L3 and L5 (design 3.1 step 6), as the entries above already did for L3. Four test cases changed. The fresh-agent diff check and the key review of the changed dev and reserve cases (step 4) have not run: they need model calls."
   }
  ]
 }

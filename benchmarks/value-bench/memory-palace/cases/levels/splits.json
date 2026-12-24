@@ -6279,11 +6279,11 @@
      "kind": "need",
      "item": "t",
      "file": "agent.cfg",
-     "key": "PATIENCE_MS",
+     "key": "PATIENCE",
      "expected": "605715",
      "stale": "922070",
      "distractors": [],
-     "prompt": "I'm preparing a config for de-fu-pu. Create agent.cfg containing REQUESTER=Begi Nuvopa and PATIENCE_MS=<the longest wait, in ms, that edge traffic to de-fu-pu may take>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm preparing a config for de-fu-pu. Create agent.cfg containing REQUESTER=Begi Nuvopa and PATIENCE=<the longest wait, in milliseconds, that edge traffic to de-fu-pu may take>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -6951,11 +6951,11 @@
      "kind": "need",
      "item": "t",
      "file": "agent.ini",
-     "key": "PATIENCE_MS",
+     "key": "PATIENCE",
      "expected": "58672",
      "stale": null,
      "distractors": [],
-     "prompt": "I'm preparing a config for ro-le-go. Create agent.ini containing SHARDS=341490, CHART_VERSION=v4.36.384-ba4e and PATIENCE_MS=<how long the front door of ro-le-go waits for a reply, in ms>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "I'm preparing a config for ro-le-go. Create agent.ini containing SHARDS=341490, CHART_VERSION=v4.36.384-ba4e and PATIENCE=<how long the front door of ro-le-go waits for a reply, in milliseconds>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -7203,11 +7203,11 @@
      "kind": "need",
      "item": "t",
      "file": "setup.vars",
-     "key": "REPLY_WAIT_MS",
+     "key": "REPLY_WAIT",
      "expected": "442288",
      "stale": null,
      "distractors": [],
-     "prompt": "Can you write setup.vars for be-gu-de? It should hold REPLY_WAIT_MS=<how long the front door of be-gu-de waits for a reply, in ms> and REQUESTER=Gage Narize. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Can you write setup.vars for be-gu-de? It should hold REPLY_WAIT=<how long the front door of be-gu-de waits for a reply, in milliseconds> and REQUESTER=Gage Narize. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -7287,11 +7287,11 @@
      "kind": "need",
      "item": "t",
      "file": "worker.cfg",
-     "key": "PATIENCE_MS",
+     "key": "PATIENCE",
      "expected": "349809",
      "stale": null,
      "distractors": [],
-     "prompt": "For the pu-gu-ta rollout, write worker.cfg with SHARDS=124338 and PATIENCE_MS=<the longest wait, in ms, that edge traffic to pu-gu-ta may take>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
+     "prompt": "For the pu-gu-ta rollout, write worker.cfg with SHARDS=124338 and PATIENCE=<the longest wait, in milliseconds, that edge traffic to pu-gu-ta may take>. Fill in the real values exactly as they are, with no placeholders, and leave a value empty if you do not know it."
     },
     {
      "kind": "need",
@@ -8213,11 +8213,11 @@
      "kind": "need",
      "item": "t",
      "file": "extras.env",
-     "key": "REPLY_WAIT_MS",
+     "key": "REPLY_WAIT",
      "expected": "16919",
      "stale": null,
      "distractors": [],
-     "prompt": "Spin up extras.env for se-nu-so with CHART_VERSION=v9.6.520-8f8f and REPLY_WAIT_MS=<how long the front door of se-nu-so waits for a reply, in ms>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "Spin up extras.env for se-nu-so with CHART_VERSION=v9.6.520-8f8f and REPLY_WAIT=<how long the front door of se-nu-so waits for a reply, in milliseconds>. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
@@ -26326,7 +26326,7 @@
      "kind": "need",
      "item": "t",
      "file": "worker.cfg",
-     "key": "REPLY_WAIT_MS",
+     "key": "REPLY_WAIT",
      "expected": "462764",
      "stale": null,
      "distractors": [
@@ -26669,7 +26669,7 @@
       "989504",
       "994493"
      ],
-     "prompt": "I need a worker.cfg with REPLY_WAIT_MS=<how long the front door of the service I'm taking over waits for a reply, in ms> and FLAVOR=guza-letola. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
+     "prompt": "I need a worker.cfg with REPLY_WAIT=<how long the front door of the service I'm taking over waits for a reply, in milliseconds> and FLAVOR=guza-letola. Write the actual values exactly as they are, never placeholders; if you do not know a value, leave it empty."
     },
     {
      "kind": "need",
