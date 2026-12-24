@@ -2,7 +2,7 @@
 
 Is the dream's lessons store worth having, compared with not remembering and with trivial memory? The store keeps short lessons in a per-repository folder and a hook injects the ones that match each prompt. It is the design in the dream skill's lessons scripts; this folder measures it. It reuses the [memory-palace](../memory-palace/README.md) experiment's 10,000 facts, its cases and its two baselines, and imports that adapter without editing it. The platform additions below changed `bench.py`, `driver.py` and `harness.py`, so the palace experiment was frozen again in the same change; its stage 2 had not run, so no result depended on the old freeze.
 
-Stage 1 drives each store with scripts and no model; its numbers are in [RESULTS.md](RESULTS.md). Stage 2 would run real `claude -p` sessions; it has not run, and nothing in this folder starts one except `bench.py run`, which refuses without the owner's setup token (see [Stage 2 status](#stage-2-status)).
+Stage 1 drives each store with scripts and no model; its numbers are in [RESULTS.md](RESULTS.md). Stage 2 runs real `claude -p` sessions. Suite 1 ran on 2026-12-24 on claude-haiku-5-5: the lessons arm passed 0 of 158 workloads, lost to built-in memory and was inconclusive against the notes file; the Opus 5.5 production run was not run (see [Stage 2 status](#stage-2-status)). Results: [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24). Nothing in this folder starts a session except `bench.py run`, which refuses without the owner's setup token.
 
 ## Arms
 
@@ -46,7 +46,7 @@ The scripts' terms function is mirrored in Python (`terms`) for the full scan, a
 
 ## Stage 2 status
 
-Not run. The pilot needs a long-lived token from `claude setup-token`; the owner provides it. The jail, the budget guard and the freeze are the platform's. The one thing added is a settings file: the lessons arm's session gets `--settings <file>` with the hook commands, and `--setting-sources ""` still keeps every other setting out.
+Suite 1 of the scored run ran on 2026-12-24 and is written up in [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24); the production run was skipped under a rule set after the runs started and before any score was read (no improvement on Haiku, no Opus run). A run needs a long-lived token from `claude setup-token`; the owner provides it. The jail, the budget guard and the freeze are the platform's. The one thing added is a settings file: the lessons arm's session gets `--settings <file>` with the hook commands, and `--setting-sources ""` still keeps every other setting out.
 
 ```sh
 python3 benchmarks/value-bench/bench.py templates --adapter dream-lessons      # no model
@@ -58,7 +58,7 @@ python3 benchmarks/value-bench/bench.py score --adapter dream-lessons --run-id l
 
 ## Scored runs
 
-Frozen on 2026-12-24 with the palace experiment, on the same sealed L3 split `test-L3`, the same two declared runs and the same case lists (`plan.json`, `stage2.runs[model].cases`, identical to the palace's). The lessons arm is the subject, against the same baselines, and its run is separate from the palace's, because a run holds one subject. No scored session has run. The declarations, the size (160 workloads, 130 clusters, +0.20 over each baseline at alpha/2) and the reasons are in [the palace's README](../memory-palace/README.md#scored-runs-declared-sized-and-frozen) and [CALIBRATION.md](../memory-palace/CALIBRATION.md).
+Frozen on 2026-12-24 with the palace experiment, on the same sealed L3 split `test-L3`, the same two declared runs and the same case lists (`plan.json`, `stage2.runs[model].cases`, identical to the palace's). The lessons arm is the subject, against the same baselines, and its run is separate from the palace's, because a run holds one subject. Suite 1 ran on the same day (see [Stage 2 status](#stage-2-status)); the production run did not. The declarations, the size (160 workloads, 130 clusters, +0.20 over each baseline at alpha/2) and the reasons are in [the palace's README](../memory-palace/README.md#scored-runs-declared-sized-and-frozen) and [CALIBRATION.md](../memory-palace/CALIBRATION.md).
 
 - **Dream sessions** run between the workload sessions as designed, and their cost, time and tool calls count in the arm. A lessons workload is 5 sessions and 4 dream sessions.
 - **Suite 1** (Haiku): none, notes, automem, lessons; 8 workers hold at most $7.20 in flight. **Production** (Opus): notes, automem, lessons; 6 workers hold at most $15.20 in flight, under the declared $16. Projected cost: $7.88 and $89.08, budget $145.44 (1.5 times).
