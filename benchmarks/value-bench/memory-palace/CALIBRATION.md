@@ -2,6 +2,8 @@
 
 This records the calibration of levels L2 to L5, run with the baseline arms only. It follows the rule in `CLAUDE.md` ("Changing a skill") and `benchmark-skill/METHOD.md`: find the difficulty without the subject arm, on the cheapest model first, and take the first whole level where the baselines pass 20 to 60%.
 
+Latest (2026-12-24, [final keys](#l3-baselines-on-the-final-keys-2026-12-24-decides-the-scored-level)): after the key fixes the L3 baselines on Haiku 5.5 pass notes 11 of 60 (0.18) and automem 23 of 60 (0.38), inside METHOD's floor of 0.10 and ceiling of 0.90, so L3 stays the scored level. These rates replace every earlier L3 rate, including those in the short answer below.
+
 Short answer: **L3 on Haiku 5.5 (`claude-haiku-5-5`) is the working choice, and it does not meet the declared rule.** The floor check found a faulty key in `L3-dev-028` (see [Floor check](#floor-check)), and the rerun the rule requires has run on the fixed wording (see [Reruns after the floor check](#reruns-after-the-floor-check-2026-12-24)). Over the 30 dev and 30 reserve cases, the notes file passes 11 of 60 workloads (0.18) and Claude Code's built-in memory (automem) 28 of 60 (0.47). Notes sits just under the band of 20 to 60%, so the rule "the first whole level where both baselines pass 20 to 60%" is not met at any level. Whether to score at L3 on Haiku with notes just under the band, or to change the rule, is the owner's decision. The figures in the sections below that read 15 of 60 and 26 of 60 (0.25 and 0.43) are from the first wording and were declared superseded by the rerun. L2 is above the band. On Opus 5.5 the production check at L3 gave 9 and 10 of 12, not at the ceiling. The scored model follows the plan's recommendation: suite 1 runs on Haiku 5.5, and METHOD's production run of 101 workloads runs on Opus 5.5 from the same sealed pool, where only a regression blocks.
 
 The freeze has not happened, and **it cannot go ahead as declared.** Five things stop it (see [What stops the freeze](#what-stops-the-freeze)):
@@ -10,6 +12,23 @@ The freeze has not happened, and **it cannot go ahead as declared.** Five things
 - Sized for the margin's effect (+0.10), suite 1 needs about 500 clusters. The pool allows 169 workloads, which is about 136 clusters.
 - Under the frozen quality floor (the palace must pass at least 0.50), the comparison with notes cannot reach IMPROVEMENT at L3 unless the palace gains about 0.30.
 - `efficient.py plan` sizes the analysis of METHOD's efficient design. The benchmark scores with `bench.py score`, whose rule is stricter. `efficient.py` cannot model that rule.
+
+## L3 baselines on the final keys (2026-12-24, decides the scored level)
+
+After the key fixes of the freeze (every faulty key reworded in every pool alike, design section 3.1), the L3 baselines were run once more on Haiku 5.5 (`claude-haiku-5-5`), as the manager decided under the owner's delegation, with no repeat whatever the result. **This run replaces every earlier L3 rate for sizing**; the rates of 11 of 60 and 28 of 60 in the sections below are superseded.
+
+Setup: Claude Code 2.1.358 from a private copy of the binary (`VB_CLAUDE`; the pin is its version, so an update cannot halt a run), a fresh state folder seeded from the existing notes and automem templates (their recorded hashes match the current records), medium effort, 3 workers, `--max-spend-usd 5` per run, the jail verified at every start. Floor and ceiling are METHOD's: each baseline must pass between 0.10 and 0.90 of the 60 workloads.
+
+| Arm | Dev (30) | Reserve (30) | Pooled | 95% interval | Mean cost per workload |
+|---|---|---|---|---|---|
+| notes | 6 | 5 | **11 of 60 (0.18)** | 0.10 to 0.30 | $0.0082 |
+| automem (built-in memory) | 13 | 10 | **23 of 60 (0.38)** | 0.26 to 0.52 | $0.0123 |
+| none | 0 of 10 | not run | 0 of 10 | 0.00 to 0.31 | $0.0066 |
+
+- **Invalid cells.** Two cells of 120 were invalid on the first pass, both a contamination flag on one session: `L3-dev-003` automem and `L3-reserve-002` notes. Each was rerun once as a new cell (runs `f3-rr-dev-a` and `f3-rr-res-a`). Both reruns were valid and both failed, so the counts above equal the counts with the invalid cells scored as fails. All 60 cells of each arm count.
+- **Rule of the floor and ceiling: met.** Notes 0.18 and automem 0.38 both lie between 0.10 and 0.90, so **L3 on Haiku stays the scored level**. Notes sits under the old 20 to 60% band, which the plan declares as a departure: the band guards against a floor effect, and 0.18 leaves the subjects 0.82 of room. None passes no item (0 of 30 need items correct), so the no-memory arm does not leak.
+- **Runs.** `f3-dev-notesautomem`, `f3-dev-none-c`, `f3-res-a`, `f3-rr-dev-a`, `f3-rr-res-a`. Two starts of the none run were refused before it began: one because another run held the spend lock, one by `verify-jail` (a live session wrote the `rm-guard` config path, which point 13 of the freeze adds to the list of live writes). The third start held. Nothing was resumed.
+- **Spend:** $1.97 in total, against the $5 limit of this step. No palace or lessons arm and no test split ran.
 
 ## Choice (2026-12-24)
 
