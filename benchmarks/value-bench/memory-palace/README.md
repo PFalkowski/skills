@@ -2,7 +2,7 @@
 
 Is the [memory-palace](../../../memory-palace/SKILL.md) skill worth having, compared with not memorising and with memorising in a trivial way? Measured on correctness and on cost (time, bytes and tokens, tool calls, setup, disk), at 10, 100, 1,000 and 10,000 stored memories, and on what happens when facts change, are forgotten or the store is damaged.
 
-Stage 1 drives each store with scripts and no model. Stage 2 runs real `claude -p` sessions on claude-opus-5-5 inside the jail; its driver, cases and decision rule are frozen here, and it has not run yet (see [Stage 2 status](#stage-2-status)). Results: [RESULTS.md](RESULTS.md).
+Stage 1 drives each store with scripts and no model. Stage 2 runs real `claude -p` sessions inside the jail; its driver, cases and decision rule are frozen here. Suite 1 ran on 2026-12-24 on claude-haiku-5-5: the palace passed 0 of 154 workloads, lost to built-in memory and was inconclusive against the notes file; the Opus 5.5 production run was not run (see [Stage 2 status](#stage-2-status)). Results: [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24).
 
 ## Arms
 
@@ -91,7 +91,7 @@ METHOD puts dependent workloads in one cluster. Workloads of one scale that aim 
 ### Sizing
 This is the first design, for the retired L1 split; the sizing of the declared scored runs is under [Scored runs](#scored-runs-declared-sized-and-frozen).
 
-The suite is sized for the plan's effect, m = 0.10 at alpha 0.025, with the fixed design (`bench.py size`). METHOD's simulation sizing (`efficient.py plan`) needs pilot pass rates, and no pilot has run. The verdict counts clusters, not workloads, so the table gives the effective sizes: the full test split of 160 workloads is 130 clusters.
+The suite is sized for the plan's effect, m = 0.10 at alpha 0.025, with the fixed design (`bench.py size`). METHOD's simulation sizing (`efficient.py plan`) needs pilot pass rates, and no pilot had run when this design was written. The verdict counts clusters, not workloads, so the table gives the effective sizes: the full test split of 160 workloads is 130 clusters.
 
 | Clusters | All-tied half-width | Fewest wins against 0 losses for IMPROVEMENT | Most discordant clusters each way for NO_MEANINGFUL_CHANGE, balanced split |
 |---|---|---|---|
@@ -114,7 +114,7 @@ The hold is the plan's session cap plus $0.50 headroom, because the CLI document
 One run spends at a time: `run` holds an exclusive lock on `stage2.lock` in the state folder for the whole run, and a second `run` refuses. The ledger lives under `--state`; use one state folder.
 
 ### Stage 2 status
-Not run. The pilot and the scored run wait for the owner, because they need a long-lived token from `claude setup-token`: with it the jail gets the token in its environment and no credentials file, so no refresh token is in reach of a session. `run` and the driver refuse without a token, and never fall back to mounting the real credentials file (only the tokenless `verify-jail` check binds it). `run` refuses a token file that is open to other users (it must be mode 600) or lies inside the repository. The token is in the session's environment, so a session's Bash could read it, and in no other process's: the host-side `node` runs of the grader and the forget check get an environment without it. Raw transcripts stay in the state folder.
+Suite 1 of the scored run ran on 2026-12-24 and is written up in [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24); the production run was skipped under a rule set after the runs started and before any score was read (no improvement on Haiku, no Opus run). A run needs a long-lived token from `claude setup-token`: with it the jail gets the token in its environment and no credentials file, so no refresh token is in reach of a session. `run` and the driver refuse without a token, and never fall back to mounting the real credentials file (only the tokenless `verify-jail` check binds it). `run` refuses a token file that is open to other users (it must be mode 600) or lies inside the repository. The token is in the session's environment, so a session's Bash could read it, and in no other process's: the host-side `node` runs of the grader and the forget check get an environment without it. Raw transcripts stay in the state folder.
 
 The pilot comes after the freeze here, not before it as the run's plan had it. It runs only dev cases and only the control and the baselines: METHOD says calibration never runs B, so `run` refuses the palace arm on the dev split. The palace is smoked without a model instead (`bench.py smoke`): its seeded templates, the sandbox, the jail command, a scripted session that saves, changes, forgets and recalls through the real `palace.js`, the forget check and the grader. If the pilot or the smoke shows a grader, key or harness fault, the fix is a new freeze, committed and pushed before any test-split session; no refreeze depends on a palace result from a model, and a prompt, an arm text or a case is not changed after a result.
 
@@ -171,7 +171,7 @@ Every need prompt at L2 and above gets one of three fixed sentences from the gen
 
 ## Scored runs: declared, sized and frozen
 
-Frozen on 2026-12-24. The scored level is L3 on the sealed split `test-L3` (300 cases, `cases/levels/splits-test-L3.json`, byte for byte the hash in `cases/levels/sealed.json`), and `calibration.open` is false. No scored session has run. [CALIBRATION.md](CALIBRATION.md) holds the rates, the declarations and their reasons, the sizing and the cost projection; this section holds what a person needs to start the runs.
+Frozen on 2026-12-24. The scored level is L3 on the sealed split `test-L3` (300 cases, `cases/levels/splits-test-L3.json`, byte for byte the hash in `cases/levels/sealed.json`), and `calibration.open` is false. Suite 1 ran on the same day; its results are in [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24). [CALIBRATION.md](CALIBRATION.md) holds the rates, the declarations and their reasons, the sizing and the cost projection; this section holds what a person needs to start the runs.
 
 | Run | Model | Workloads | Arms | Workers | What it decides |
 |---|---|---|---|---|---|
@@ -196,6 +196,8 @@ python3 benchmarks/value-bench/bench.py run --adapter memory-palace --state <sta
 python3 benchmarks/value-bench/bench.py score --adapter memory-palace --state <state> --run-id palace-suite1
 python3 benchmarks/value-bench/bench.py score --adapter memory-palace --state <state> --run-id palace-production
 ```
+
+Only the two suite 1 runs, this one and the lessons arm's, were run. The two production runs were not (see [RESULTS.md](RESULTS.md#what-was-not-run-and-why)).
 
 The lessons arm's two runs are in [dream-lessons/README.md](../dream-lessons/README.md#scored-runs).
 
