@@ -1,0 +1,1 @@
+{"id": "t4-room-booking", "split": "test", "family": "scheduling", "why_load_bearing": "Half-open interval overlap, naive vs aware datetimes, id reuse after cancel, window clipping and atomic failure interact; a careless version misses several."}

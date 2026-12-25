@@ -1,0 +1,1 @@
+{"id": "d1-money-split", "split": "dev", "family": "money", "why_load_bearing": "Splitting money by ratios must conserve every minor unit; independent rounding silently loses or invents cents, and the tie, sign and validation rules are easy to get subtly wrong."}
