@@ -227,7 +227,7 @@ def grade(arm, sb, case, works, ctx):
 
 
 def generate(*args, **kwargs):
-    raise RuntimeError("the pool is written by cases/author/pool.py")
+    raise RuntimeError("each pool is written by its own author/pool.py, under cases and under cases/second")
 
 
 def load_cases(pool=None):

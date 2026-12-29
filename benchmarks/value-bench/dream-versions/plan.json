@@ -28,9 +28,9 @@
   }
  },
  "imports": {
-  "dream-lessons/adapter.py": "109f6fe255708eb9a01eaf8821d9c4dd1dbb5c76bc427a491bb810c3c512d573",
+  "dream-lessons/adapter.py": "8345a4b964a10ae9b4d060b85563a60d243f320eb0607dc8c27e2c6370b78903",
   "dream-lessons/plan.json": "c3a75cce12cbbbf88017a71f8279760829a4b7cadf2a93d9197f1ae80e57c55c",
-  "palace-versions/adapter.py": "c9cba265d5cc1f413570712de4d15ec41dc94caebf20576981b6a202b0bc7fed",
+  "palace-versions/adapter.py": "8277fa97e4dcf97f7c8c96a8e454c5422efbb99b523d61cacb87aa57d18cbb50",
   "palace-versions/declare.py": "8404f56260d0e5e9405b58f6f5f7fe88d45e837fd3ef27e97e879c1b8da9a549",
   "palace-versions/cases/sealed.json": "d635b09910ae4194180921e031e0430f54fff32cf4ecb2a6ba173d8a0b415fe3",
   "memory-palace/FROZEN.sha256": "93ae6a5ccbdbbbc6413c7daeb5cd2e105f1ee8ce5fe3a3d2339124950e1eda1c",
