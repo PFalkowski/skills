@@ -1,6 +1,7 @@
 ---
 name: relay-loop
 description: 'Runs long work as a relay of fresh contexts, one verified step per iteration via PLAN and HANDOFF files. Use for "relay loop" or resumable work.'
+disable-model-invocation: true
 license: MIT
 metadata:
   author: Piotr Falkowski

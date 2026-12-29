@@ -1,0 +1,114 @@
+[
+ {
+  "run": "disk-space script, sonnet",
+  "claim": "gain",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "fixed_margin_rule": "INCONCLUSIVE skill not visible",
+  "derived_margin_rule": "INCONCLUSIVE skill not visible",
+  "m2": -0.1715,
+  "effect": 0.287,
+  "interval": [
+   0.1619,
+   0.4122
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), sonnet",
+  "claim": "same result, cheaper",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "fixed_margin_rule": "the run would go on waiting for look 2",
+  "derived_margin_rule": "the run would go on waiting for look 2",
+  "m2": 0.0375,
+  "effect": 0.0664,
+  "interval": [
+   -0.2121,
+   0.3449
+  ],
+  "changes": false
+ },
+ {
+  "run": "manager save-tokens rung 2 (443-444), sonnet",
+  "claim": "gain",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "fixed_margin_rule": "the run would go on waiting for look 2",
+  "derived_margin_rule": "the run would go on waiting for look 2",
+  "m2": -0.0352,
+  "effect": 0.1013,
+  "interval": [
+   -0.1118,
+   0.3144
+  ],
+  "changes": false
+ },
+ {
+  "run": "disk-space script, opus",
+  "claim": "gain",
+  "published": "INCONCLUSIVE",
+  "margin": 0.05,
+  "fixed_margin_rule": "INCONCLUSIVE skill not visible",
+  "derived_margin_rule": "INCONCLUSIVE control not run",
+  "m2": null,
+  "effect": 0.2222,
+  "interval": [
+   0.0422,
+   0.4023
+  ],
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), opus",
+  "claim": "same result, cheaper",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "fixed_margin_rule": "INCONCLUSIVE quality floor or critical case not met",
+  "derived_margin_rule": "INCONCLUSIVE skill not visible",
+  "m2": -0.2909,
+  "effect": 0.08,
+  "interval": [
+   -0.5865,
+   0.7465
+  ],
+  "changes": false
+ },
+ {
+  "run": "manager save-tokens rung 2 (443-444), opus",
+  "claim": "gain",
+  "published": "INCONCLUSIVE",
+  "margin": 0.1,
+  "fixed_margin_rule": "INCONCLUSIVE interval straddles the margin",
+  "derived_margin_rule": "INCONCLUSIVE interval straddles the margin",
+  "m2": 0.1194,
+  "effect": -0.155,
+  "interval": [
+   -0.5049,
+   0.1949
+  ],
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), sonnet, step 2: its rows are not in the repository and no interval of A over the control is recorded, so M1 cannot be computed",
+  "claim": "no harm beyond the margin",
+  "published": "NO_MEANINGFUL_CHANGE",
+  "margin": 0.1,
+  "fixed_margin_rule": "NON_INFERIOR",
+  "derived_margin_rule": "cannot be computed",
+  "effect": 0.0214,
+  "interval": [
+   -0.0452,
+   0.0879
+  ],
+  "changes": null
+ },
+ {
+  "run": "unslop on real prose; a critical case failed, which no margin rule reaches",
+  "claim": "adapted skill against the upstream one",
+  "published": "REGRESSION",
+  "fixed_margin_rule": "REGRESSION",
+  "derived_margin_rule": "REGRESSION",
+  "changes": false
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "run": "slice review (439), claude-opus-5-5",
+  "published": "IMPROVEMENT",
+  "effect": 0.486,
+  "interval": [
+   0.279,
+   0.636
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "filing bar (440), claude-opus-5-5",
+  "published": "IMPROVEMENT",
+  "effect": 0.359,
+  "interval": [
+   0.186,
+   0.492
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "light tier (441), claude-opus-5-5",
+  "published": "REGRESSION",
+  "effect": 0.273,
+  "interval": [
+   0.041,
+   0.449
+  ],
+  "new_rule": "REGRESSION",
+  "changes": false
+ },
+ {
+  "run": "slice review (439), claude-sonnet-5-5",
+  "published": "IMPROVEMENT",
+  "effect": 0.5,
+  "interval": [
+   0.305,
+   0.636
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "filing bar (440), claude-sonnet-5-5",
+  "published": "IMPROVEMENT",
+  "effect": 0.333,
+  "interval": [
+   0.163,
+   0.465
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "light tier (441), claude-sonnet-5-5",
+  "published": "INCONCLUSIVE",
+  "effect": 0.295,
+  "interval": [
+   0.059,
+   0.473
+  ],
+  "new_rule": "INCONCLUSIVE",
+  "changes": false
+ },
+ {
+  "run": "go-go-go background wait, claude-opus-5-5",
+  "published": "IMPROVEMENT",
+  "effect": 0.48,
+  "interval": [
+   0.325,
+   0.595
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "manager modes, main to pr418",
+  "published": "INCONCLUSIVE",
+  "effect": 0.45,
+  "interval": [
+   0.01,
+   0.712
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": true
+ },
+ {
+  "run": "manager modes, main to pr417",
+  "published": "INCONCLUSIVE",
+  "effect": 0.4,
+  "interval": [
+   -0.027,
+   0.668
+  ],
+  "new_rule": "INCONCLUSIVE",
+  "changes": false
+ },
+ {
+  "run": "manager modes, main to pr416",
+  "published": "INCONCLUSIVE",
+  "effect": 0.4,
+  "interval": [
+   -0.027,
+   0.668
+  ],
+  "new_rule": "INCONCLUSIVE",
+  "changes": false
+ },
+ {
+  "run": "manager modes, main to pr419",
+  "published": "INCONCLUSIVE",
+  "effect": 0.4,
+  "interval": [
+   -0.072,
+   0.711
+  ],
+  "new_rule": "INCONCLUSIVE",
+  "changes": false
+ },
+ {
+  "run": "manager modes, pr416 to pr419",
+  "published": "INCONCLUSIVE",
+  "effect": 0.0,
+  "interval": [
+   -0.279,
+   0.279
+  ],
+  "new_rule": "INCONCLUSIVE",
+  "changes": false
+ },
+ {
+  "run": "unslop on real prose",
+  "published": "REGRESSION",
+  "effect": 0.167,
+  "interval": [
+   -0.128,
+   0.411
+  ],
+  "new_rule": "REGRESSION",
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), sonnet, missing workflow; interval as published, its rows are not in the repository",
+  "published": "IMPROVEMENT",
+  "effect": 0.5161,
+  "interval": [
+   0.276,
+   0.7563
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), sonnet, the other strata; interval as published, its rows are not in the repository",
+  "published": "NO_MEANINGFUL_CHANGE",
+  "effect": 0.0214,
+  "interval": [
+   -0.0452,
+   0.0879
+  ],
+  "new_rule": "NO_MEANINGFUL_CHANGE",
+  "changes": false
+ },
+ {
+  "run": "sweep fallback (e2), opus, missing workflow; interval as published, its rows are not in the repository",
+  "published": "IMPROVEMENT",
+  "effect": 0.4,
+  "interval": [
+   0.1709,
+   0.6291
+  ],
+  "new_rule": "IMPROVEMENT",
+  "changes": false
+ },
+ {
+  "run": "manager and save-tokens, rung 2, sonnet",
+  "published": "INCONCLUSIVE",
+  "effect": 0.1013,
+  "interval": [
+   -0.1118,
+   0.3144
+  ],
+  "main_rule_before": "INCONCLUSIVE futility",
+  "new_rule": "the run would go on",
+  "reason": "waiting for look 2",
+  "suites": 1,
+  "changes": true
+ },
+ {
+  "run": "disk-space script, sonnet",
+  "published": "INCONCLUSIVE",
+  "effect": 0.287,
+  "interval": [
+   0.1619,
+   0.4122
+  ],
+  "main_rule_before": "INCONCLUSIVE skill not visible",
+  "new_rule": "INCONCLUSIVE",
+  "reason": "skill not visible",
+  "suites": 2,
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), sonnet",
+  "published": "INCONCLUSIVE",
+  "effect": 0.0664,
+  "interval": [
+   -0.2121,
+   0.3449
+  ],
+  "main_rule_before": "INCONCLUSIVE futility",
+  "new_rule": "INCONCLUSIVE",
+  "reason": "futility",
+  "suites": 2,
+  "changes": false
+ },
+ {
+  "run": "manager and save-tokens, rung 2, opus",
+  "published": "INCONCLUSIVE",
+  "effect": -0.155,
+  "interval": [
+   -0.5049,
+   0.1949
+  ],
+  "main_rule_before": "INCONCLUSIVE interval straddles the margin",
+  "new_rule": "INCONCLUSIVE",
+  "reason": "interval straddles the margin",
+  "suites": 1,
+  "changes": false
+ },
+ {
+  "run": "disk-space script, opus",
+  "published": "INCONCLUSIVE",
+  "effect": 0.2222,
+  "interval": [
+   0.0422,
+   0.4023
+  ],
+  "main_rule_before": "INCONCLUSIVE skill not visible",
+  "new_rule": "INCONCLUSIVE",
+  "reason": "skill not visible",
+  "suites": 2,
+  "changes": false
+ },
+ {
+  "run": "incremental preflight (442), opus",
+  "published": "INCONCLUSIVE",
+  "effect": 0.08,
+  "interval": [
+   -0.5865,
+   0.7465
+  ],
+  "main_rule_before": "INCONCLUSIVE quality floor or critical case not met",
+  "new_rule": "INCONCLUSIVE",
+  "reason": "quality floor or critical case not met",
+  "suites": 2,
+  "changes": false
+ }
+]

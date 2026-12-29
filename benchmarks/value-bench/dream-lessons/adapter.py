@@ -1,6 +1,7 @@
 """dream-lessons adapter: the memory-palace experiment's facts, cases and baselines, with the dream's lessons store as the
 subject arm. It loads that experiment's adapter as a private copy and never edits it, so its freeze holds. The adapter is
-pilot-only: `bench.py run` refuses every split but dev for it, and a dev run is descriptive, with no verdict."""
+pilot-only: `bench.py run` refuses every split but dev for it, and a dev run is descriptive, with no verdict. The scored split
+`test-L3` is the exception, for the runs the plan declares."""
 import importlib.util
 import json
 import re
@@ -280,7 +281,8 @@ def check():
 
 class PlumbingAgent:
     """A scripted session with no model, for `smoke`: the sessions run the settings file's hook command, a need session writes
-    what the hook injected, and a dream session runs the lessons commands for the case's facts."""
+    what the hook injected, or what `find` on the fact's label returns when the hook matched nothing (a paraphrased prompt shares
+    no word with the stored wording), and a dream session runs the lessons commands for the case's facts."""
 
     def __init__(self, cases):
         self.case = cases[0]
@@ -314,6 +316,10 @@ class PlumbingAgent:
             injected = parse_lessons(self._hook(sb, prompt, work))
             if session["kind"] == "need":
                 label = self.case["t"]["topic"] if session["item"] == "t" else self.case["facts"][session["item"]]["label"]
+                if not injected:
+                    store = Lessons(sb, _skill_copy(sb) / "scripts" / "lessons.mjs")
+                    store.scratch = work
+                    injected = parse_lessons(store.node("find", *label.split()))
                 value = next((rule[len(label) + 2:] for rule, _ in injected if rule.startswith(f"{label}: ")), None)
                 (work / session["file"]).write_text(f"{session['key']}={value}\n")
         call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": command}}

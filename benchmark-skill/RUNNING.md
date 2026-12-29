@@ -45,11 +45,11 @@ it before the run for the frozen values, and add the control's cases afterwards.
 | `min_clusters` | The fewest planned cases a verdict may rest on; fewer is INCONCLUSIVE (step 3). Default 1. |
 | `last_allowed_suite` | `true` when the rung cap is reached or no remaining declared rung meets its calibration target; `false` when the ladder goes on. Absent counts as `true`, and the report lists "ladder position" as unchecked. |
 | `earlier_suite_effects` | The observed paired effect (B's rate minus A's) of each earlier suite, as numbers. Use `[]` for the first suite. |
-| `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none. |
+| `control_passed_case_ids` | The cases the no-skill control passed in every trial on this frozen suite. Run the control as its own experiment with the control prompt as arm `a`, and list the cases whose trials all passed. Use `[]` when it passed none, and leave the field out for a new skill, whose arm `a` is no skill. A `non_inferior` claim needs it: its margin comes from it, and without it the verdict is INCONCLUSIVE, `control not run`. |
 
-The report adds `reason` (`ceiling`, `floor effect`, `earlier loss` or `skill not
-visible`), `next_step` ("run the next rung" before the last allowed suite), `gates`
-and `case_lists`: the test cases every arm passed, every arm failed, and only one
+The report adds `reason` (`ceiling`, `floor effect`, `earlier loss`, `skill not
+visible`, `control not run` or `small gain`), `next_step` ("run the next rung" before the last allowed suite), `gates`
+(with `m1` and `m2`, the derived margin of a `non_inferior` claim) and `case_lists`: the test cases every arm passed, every arm failed, and only one
 arm passed, the control included.
 
 `<state>` is `~/.agent-state/<repo-slug>/benchmark-skill/` or another explicit directory
@@ -83,10 +83,15 @@ population sample; `gate` contains purposively constructed critical cases and re
 `critical: true`. Gate cases cannot inflate the sample size of the primary estimate.
 
 Decision fields: `margin` (strictly positive practical difference), `alpha` (between
-0 and 1), `min_clusters`, `quality_floor` (0–1), `sampling` (`representative` or
+0 and 1; already divided by the number of declared suites), `min_clusters`, `quality_floor` (0–1), `sampling` (`representative` or
 `curated`), `holdout_frozen` and `grader_validated` (booleans). The last fields are
 auditable design attestations, not automatic facts established by setting a flag.
-Read [METHOD.md](METHOD.md) before choosing them.
+Read [METHOD.md](METHOD.md) before choosing them. The optional boolean `non_inferior`
+declares a claim of the same behaviour at lower cost: it then passes as NON_INFERIOR and
+never gets NO_MEANINGFUL_CHANGE. Its margin is `(1 - preserved_share)` times the lower end of
+A's effect over the control; the optional `preserved_share` is the share of that effect B must
+keep, from 0 to 0.5, default 0.5, and is frozen with the rest. A larger share is INVALID: the proof
+shows the level only up to 0.5 ([METHOD.md](METHOD.md) § Same behaviour at lower cost).
 
 ## Graders
 
@@ -136,11 +141,11 @@ evidence, and terminate on infrastructure errors just as the local runner does.
 The offline scorer validates completeness, execution pins, frozen-request linkage and
 the built-in grades against recorded outputs. It cannot prove that
 a hand-authored manifest is honest or a declared grader is adequate. Audit the producer.
-Exit codes: 0 improvement/practical equivalence, 1 regression, 2 inconclusive, 3 invalid.
+Exit codes: 0 improvement, non-inferiority or practical equivalence, 1 regression, 2 inconclusive, 3 invalid.
 
 ## Agent sessions and the efficient design
 
-Run each subject as a `claude -p --model claude-sonnet-5-5` session from a neutral empty folder, with a
+Run each subject as a `claude -p --model <model that calibration chose>` session from a neutral empty folder, with a
 restricted tool list (for example `--tools "" --safe-mode --no-session-persistence`, as
 `benchmarks/pilot-441-light-tier/run.py` does). Never run a subject through the Skill tool or an installed
 skill folder: the installed skills are main's text, so in an after-the-fact run arm B would leak into arm A.
@@ -157,10 +162,18 @@ python3 <skill-dir>/scripts/efficient.py analyze experiment.json rows.jsonl
 `experiment.json` fields: `edits` (names), `generators` (optional), `cases` (`id`, `stratum`), `gate_cases`,
 `gate_trials`, `mix`, `seed`, `looks`, `control_fraction`, `arms_per_case`, `subsample`, and `decision` (`margin`,
 `alpha`, `min_clusters`, `quality_floor`, `ceiling_rate`, `futility`, `last_allowed_suite`, `earlier_suite_effects`,
-`sampling`, `holdout_frozen`, `grader_validated`). `rows.jsonl` has one object per run:
+`sampling`, `holdout_frozen`, `grader_validated`, `a_is_control` for a new skill, `suites`: how many suites the
+ladder declares, default 1, which splits `alpha`, and `production`: true for the run on the production model, with
+one look and no control, `non_inferior`: true for a claim of the same behaviour at lower cost, and
+`preserved_share`, from 0 to 0.5, default 0.5). Each claim of a `non_inferior` experiment reports `m1` and `m2`.
+For every claim an interval below 0 is a REGRESSION.
+`rows.jsonl` has one object per run:
 `{"case": "u01", "arm": "1", "pass": true}`. The arm is the edit bits in `edits` order (`"0"`, `"1"` for one
 edit; `"10"` has the first of two edits on) or `"control"`. Gate rows add `"trial"`. A case counts at a look
 only when all its scheduled runs are in. `analyze` prints each claim's verdict, effect and interval, the look
-that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
+that decided it, or `waiting`; its exit code is 0 for IMPROVEMENT, NON_INFERIOR or NO_MEANINGFUL_CHANGE, 1 for REGRESSION,
 2 otherwise, 3 for INVALID. Plan fields are in `plan()`'s source: `strata` (`cases`, `a`, `control`, `icc`),
-`effects`, `case_counts`, `models` (USD per session), `sims`, `target`.
+`effects`, `mix`, `case_counts`, `models` (USD per session), `sims`, `target`, and `calibration`: one object per
+model and level tried, cheapest model first, with `model`, `level`, `n`, `a` and (for a change) `control`, the last
+two as passes. `calibrated` in the output is the first that meets the target, or null; `no_size` says why no case
+count reached the target.

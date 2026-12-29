@@ -1,6 +1,7 @@
 ---
 name: orchestrate
 description: 'Designs and runs the smallest agent system that fits a task, from one call to a crew of subagents. Use to split a task across subagents.'
+disable-model-invocation: true
 license: MIT
 metadata:
   author: Piotr Falkowski

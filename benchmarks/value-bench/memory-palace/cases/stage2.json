@@ -361,7 +361,7 @@
      "key": "MAINT_WINDOW",
      "expected": "00:15-01:15 UTC",
      "stale": "04:45-06:40 UTC",
-     "prompt": "vars.env with a single line MAINT_WINDOW=<the time the outage lasted>, nothing more."
+     "prompt": "vars.env with a single line MAINT_WINDOW=<the outage window>, nothing more."
     },
     {
      "kind": "need",

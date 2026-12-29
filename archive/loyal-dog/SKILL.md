@@ -1,6 +1,7 @@
 ---
 name: loyal-dog
 description: 'Cross-project memory in ~/.loyal-dog that captures durable facts and recalls them later. Use for "remember this" or "what do you know about X".'
+disable-model-invocation: true
 license: MIT
 metadata:
   author: Piotr Falkowski

@@ -1,6 +1,7 @@
 ---
 name: handoff-check
 description: 'Recommends a fresh session or subagent when the context is too full or off-topic for a big task the user just approved.'
+disable-model-invocation: true
 license: MIT
 metadata:
   author: Piotr Falkowski

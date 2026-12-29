@@ -179,6 +179,16 @@ class RunTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn('"verdict": "INCONCLUSIVE"', captured.getvalue())
 
+    @patch.object(run, "Ollama", FakeOllama)
+    def test_cli_exits_zero_for_a_non_inferior_verdict(self):
+        output = self.root / "ni.jsonl"
+        captured = io.StringIO()
+        import score
+        with patch.object(score, "analyze", return_value={"verdict": "NON_INFERIOR"}):
+            with contextlib.redirect_stdout(captured):
+                code = run.main(["--config", str(self.config_path), "--output", str(output)])
+        self.assertEqual(code, 0)
+
     def test_non_string_host_is_a_config_error_not_a_verdict(self):
         self.config["host"] = 5
         self.config_path.write_text(json.dumps(self.config), encoding="utf-8")
@@ -186,6 +196,13 @@ class RunTests(unittest.TestCase):
             run.validate(self.config_path)
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(run.main(["--config", str(self.config_path), "--validate-only"]), 3)
+
+    def test_a_share_to_keep_above_half_is_refused_before_any_model_call(self):
+        for share in (0.6, 1.0):
+            self.config["decision"].update(non_inferior=True, preserved_share=share)
+            self.config_path.write_text(json.dumps(self.config), encoding="utf-8")
+            with self.assertRaisesRegex(run.RunError, "preserved_share"):
+                run.validate(self.config_path)
 
     def test_deeply_nested_json_output_is_an_ordinary_grader_failure(self):
         case = {"input": "x", "grader": {"type": "json_equal", "expected": {"x": True}}}

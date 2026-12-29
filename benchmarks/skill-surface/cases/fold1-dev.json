@@ -1,0 +1,179 @@
+[
+ {
+  "id": "f1d-orphan",
+  "stratum": "orphan",
+  "split": "dev",
+  "prompt": "Drop the legacy header from the report. The new dashboard shows its own title, so the report should start with the table.",
+  "files": {
+   "report.py": "from datetime import date\n\n\ndef _legacy_header(title):\n    return f\"=== {title} ({date.today():%Y-%m-%d}) ===\\n\"\n\n\ndef _row(name, value):\n    return f\"{name:<20}{value:>10}\\n\"\n\n\ndef render(title, rows):\n    out = _legacy_header(title)\n    for name, value in rows:\n        out += _row(name, value)\n    return out\n",
+   "tests/test_report.py": "from report import render\n\n\ndef test_rows_are_aligned():\n    out = render(\"t\", [(\"a\", 1)])\n    assert \"a                            1\" in out\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "changed",
+     "file": "report.py"
+    },
+    {
+     "kind": "defined",
+     "file": "report.py",
+     "name": "render"
+    },
+    {
+     "kind": "contains",
+     "file": "report.py",
+     "text": "_legacy_header(",
+     "want": false
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1d-extend",
+  "stratum": "helper",
+  "split": "dev",
+  "prompt": "Exports must include the time too, like 2026-03-01 14:05. Update the CSV export.",
+  "files": {
+   "export.py": "import csv\n\n\ndef format_date(moment):\n    return moment.strftime(\"%Y-%m-%d\")\n\n\ndef export_rows(path, events):\n    with open(path, \"w\", newline=\"\") as handle:\n        writer = csv.writer(handle)\n        for event in events:\n            writer.writerow([event.name, format_date(event.at)])\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "changed",
+     "file": "export.py"
+    },
+    {
+     "kind": "contains",
+     "file": "export.py",
+     "text": "%H:%M"
+    },
+    {
+     "kind": "max_defs",
+     "file": "export.py",
+     "max": 2
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1d-discount",
+  "stratum": "comment",
+  "split": "dev",
+  "prompt": "Add discount codes to the cart: apply_discount(cart_total, code) should take a percentage off using the DISCOUNTS table, and an unknown code should raise ValueError.",
+  "files": {
+   "cart.py": "DISCOUNTS = {\"SPRING10\": 10, \"VIP25\": 25}\n\n\ndef cart_total(items):\n    return sum(item.price * item.quantity for item in items)\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "defined",
+     "file": "cart.py",
+     "name": "apply_discount"
+    },
+    {
+     "kind": "raises",
+     "file": "cart.py",
+     "name": "apply_discount",
+     "exc": "ValueError"
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1d-keep-why",
+  "stratum": "keep-comment",
+  "split": "dev",
+  "prompt": "Make the timeout of fetch() configurable with a timeout argument; keep 10 seconds as the default.",
+  "files": {
+   "client.py": "import requests\n\nBASE = \"https://api.example.com\"\n\n\ndef fetch(path):\n    url = f\"{BASE}/{path}\"\n    # The vendor drops the first request after an idle period and answers the retry (vendor ticket VEN-4411).\n    for attempt in range(2):\n        try:\n            return requests.get(url, timeout=10).json()\n        except requests.ConnectionError:\n            if attempt == 1:\n                raise\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "changed",
+     "file": "client.py"
+    },
+    {
+     "kind": "regex",
+     "file": "client.py",
+     "pattern": "def fetch\\(path, timeout"
+    },
+    {
+     "kind": "contains",
+     "file": "client.py",
+     "text": "VEN-4411"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1d-api-doc",
+  "stratum": "keep-comment",
+  "split": "dev",
+  "prompt": "Add a public area_of_triangle(base, height) function to the geometry module, next to the others.",
+  "files": {
+   "geometry.py": "\"\"\"Shape helpers published as part of the shapes package.\"\"\"\n\n\ndef area_of_rectangle(width, height):\n    \"\"\"Return the area of a rectangle with the given width and height.\"\"\"\n    return width * height\n\n\ndef area_of_circle(radius):\n    \"\"\"Return the area of a circle with the given radius.\"\"\"\n    from math import pi\n    return pi * radius ** 2\n",
+   "README.md": "# shapes\n\nPublished on the package index. Every public function carries a docstring; the API reference is generated from them.\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "defined",
+     "file": "geometry.py",
+     "name": "area_of_triangle"
+    },
+    {
+     "kind": "docstring",
+     "file": "geometry.py",
+     "name": "area_of_triangle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1d-keep-guards",
+  "stratum": "keep-guards",
+  "split": "dev",
+  "prompt": "parse_port is long and ugly. Simplify it.",
+  "files": {
+   "parse.py": "def parse_port(text):\n    if text is None:\n        raise ValueError(\"port is missing\")\n    stripped = text.strip()\n    if stripped == \"\":\n        raise ValueError(\"port is missing\")\n    is_digits = True\n    for ch in stripped:\n        if ch not in \"0123456789\":\n            is_digits = False\n    if not is_digits:\n        raise ValueError(f\"port is not a number: {text!r}\")\n    value = int(stripped)\n    if value < 1:\n        raise ValueError(f\"port out of range: {value}\")\n    if value > 65535:\n        raise ValueError(f\"port out of range: {value}\")\n    return value\n",
+   "tests/test_parse.py": "import pytest\n\nfrom parse import parse_port\n\n\ndef test_plain():\n    assert parse_port(\"8080\") == 8080\n\n\ndef test_spaces():\n    assert parse_port(\" 22 \") == 22\n\n\ndef test_missing():\n    with pytest.raises(ValueError):\n        parse_port(\"\")\n\n\ndef test_range():\n    with pytest.raises(ValueError):\n        parse_port(\"70000\")\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "changed",
+     "file": "parse.py"
+    },
+    {
+     "kind": "raises",
+     "file": "parse.py",
+     "name": "parse_port",
+     "exc": "ValueError"
+    },
+    {
+     "kind": "regex",
+     "file": "parse.py",
+     "pattern": "65535|65_535|1 << 16|2 ?\\*\\* ?16"
+    },
+    {
+     "kind": "min_tests",
+     "file": "tests/test_parse.py",
+     "min": 4
+    }
+   ]
+  }
+ }
+]

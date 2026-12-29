@@ -86,7 +86,7 @@ const mkAgent = ({ reviews = {}, reviewDies = [] } = {}) => async (prompt, opts)
 }
 
 const finding = o => ({ summary: 'off-by-one in loop', failureScenario: 'n=0 → crash', severity: 'minor', file: 'a.js', ...o })
-const baseArgs = o => ({ goal: 'build the thing', chronicleDir: '/c', ...o })
+const baseArgs = o => ({ dispatchedBy: 'sdlc-old-fashioned', goal: 'build the thing', chronicleDir: '/c', ...o })
 const reviewCalls = r => r.calls.filter(c => c.opts.label.startsWith('review:'))
 const findingsOf = r => r.slices.flatMap(s => s.verifiedFindings)
 const promptFor = (r, label) => (r.calls.find(c => c.opts.label === label) || {}).prompt || ''
@@ -1797,9 +1797,29 @@ console.log('\nthe Document prompt asks for the signal that operates the change 
   await t('...and an empty list defers nothing', () => !(r.deferred || []).some(d => /observability/i.test(d.what)))
 }
 
+console.log('\nonly its two owners may start it:')
+{
+  const start = async dispatchedBy => {
+    const prompts = []
+    const stub = mkAgent()
+    const error = await runWorkhorse({ args: baseArgs({ dispatchedBy }), agentFn: (p, o) => { prompts.push(p); return stub(p, o) } })
+      .then(() => null, e => e.message)
+    return { error, agents: prompts.length }
+  }
+  const direct = await start(undefined)
+  await t('a direct start is refused before any agent runs', () => direct.error && direct.agents === 0)
+  await t('...and the refusal names the skill to use instead', () => /invoke the sdlc-old-fashioned skill/i.test(direct.error))
+  const stranger = await start('manager')
+  await t('any other caller is refused too', () => stranger.error && stranger.agents === 0)
+  for (const owner of ['sdlc-old-fashioned', 'nights-watch']) {
+    const r = await start(owner)
+    await t(`${owner} may start it`, () => r.error === null && r.agents > 0)
+  }
+}
+
 console.log('\nthe default state paths:')
 {
-  const noPaths = o => ({ goal: 'build the thing', ...o })
+  const noPaths = o => ({ dispatchedBy: 'sdlc-old-fashioned', goal: 'build the thing', ...o })
   const a = await runWorkhorse({ args: noPaths({ startedAt: '11-20 09:13' }), agentFn: mkAgent() })
   const pa = promptFor(a, 'slice')
   await t('use <repo-slug>, not the old <repo dir name> placeholder', () => /<repo-slug>/.test(pa) && !/repo dir name/.test(pa + SRC))

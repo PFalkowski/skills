@@ -121,7 +121,7 @@ host|host that failed during the incident|failed host|the host that failed was {
 number|peak error count during the outage|worst error count|errors peaked at {v}
 tag|hotfix build tag|tag of the hotfix|the hotfix build is tagged {v}
 token|alert rule id that missed the outage|id of the alert rule that stayed silent|the alert rule that stayed silent has id {v}
-window|outage window|time the outage lasted|the outage window was {v}
+window|outage window|time slot of the outage|the outage window was {v}
 port|port of the leaking service|leaking service port|the leaking service sits on {v}
 name|scribe for the incident review|incident review scribe|{v} is scribing the incident review
 """
