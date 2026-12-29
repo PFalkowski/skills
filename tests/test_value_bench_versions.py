@@ -20,6 +20,7 @@ sys.path.insert(0, str(PLATFORM))
 import bench  # noqa: E402
 import driver  # noqa: E402
 import harness  # noqa: E402
+from value_bench_plans import undeclare  # noqa: E402
 
 
 def load(path, name):
@@ -34,9 +35,16 @@ pool = load(HERE / "cases" / "author" / "pool.py", "value_bench_test_pool")
 with mock.patch.dict(sys.modules, {"adapter": pva}):
     declare = load(HERE / "declare.py", "value_bench_test_declare")
 second = load(HERE / "cases" / "second" / "author" / "pool.py", "value_bench_test_second_pool")
-PINNED = pva.PLAN["versions"]["a"]["commit"]
-has_pin = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{PINNED}^{{commit}}"], capture_output=True).returncode == 0
-needs_pin = unittest.skipUnless(has_pin, "this clone is shallow and lacks the pinned commit")
+PINNED, *DECLARED = [pin["commit"] for pin in pva.VERSIONS.values() if pin]
+undeclare(pva)
+
+
+def needs(commits):
+    held = all(subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{c}^{{commit}}"], capture_output=True).returncode == 0 for c in commits)
+    return unittest.skipUnless(held, "this clone lacks a pinned commit")
+
+
+needs_pin = needs([PINNED])
 
 
 def git(repo, *args):
@@ -391,8 +399,9 @@ class Pinned(unittest.TestCase):
         self.assertIn("same content as version A", out.getvalue())
         self.assertEqual(hashlib.sha256((HERE / "plan.json").read_bytes()).hexdigest(), before)
 
+    @needs(DECLARED)
     def test_the_pins_and_the_seal_hold(self):
-        self.assertEqual(pva.check(), [])
+        self.assertEqual(load(HERE / "adapter.py", "value_bench_test_committed_versions").check(), [])
 
     def fake_b(self, folder, printed):
         """A small version B whose reminder hook prints `printed` before the reminder of version A."""

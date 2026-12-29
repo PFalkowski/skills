@@ -16,6 +16,7 @@ HERE = PLATFORM / "dream-versions"
 sys.path.insert(0, str(PLATFORM))
 import bench  # noqa: E402
 import harness  # noqa: E402
+from value_bench_plans import undeclare  # noqa: E402
 
 
 def load(path, name):
@@ -29,9 +30,16 @@ dva = load(HERE / "adapter.py", "value_bench_test_dream_versions")
 with mock.patch.dict(sys.modules, {"adapter": dva}):
     declare = load(HERE / "declare.py", "value_bench_test_dream_declare")
 injections = load(HERE / "injections.py", "value_bench_test_injections")
-PINNED = dva.VERSIONS["a"]["commit"]
-has_pin = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{PINNED}^{{commit}}"], capture_output=True).returncode == 0
-needs_pin = unittest.skipUnless(has_pin, "this clone is shallow and lacks the pinned commit")
+PINNED, *DECLARED = [pin["commit"] for pin in dva.VERSIONS.values() if pin]
+undeclare(dva)
+
+
+def needs(commits):
+    held = all(subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{c}^{{commit}}"], capture_output=True).returncode == 0 for c in commits)
+    return unittest.skipUnless(held, "this clone lacks a pinned commit")
+
+
+needs_pin = needs([PINNED])
 
 
 class Freeze(unittest.TestCase):
@@ -156,8 +164,9 @@ class Pinned(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.state = Path(self.tmp.name) / "state"
 
+    @needs(DECLARED)
     def test_the_pins_and_the_seal_hold(self):
-        self.assertEqual(dva.check(), [])
+        self.assertEqual(load(HERE / "adapter.py", "value_bench_test_committed_dream_versions").check(), [])
 
     def test_declare_refuses_a_version_b_with_the_scripts_of_version_a_and_writes_nothing(self):
         before = (HERE / "plan.json").read_bytes()
