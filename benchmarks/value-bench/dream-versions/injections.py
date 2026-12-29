@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Counts what the lessons hook injected in a run, and how much of it did not help: `injections.py --state STATE --run-id RUN`.
+"""Counts what the lessons hook injected in a run, how much of it did not help, and apart from that what it showed at session start:
+`injections.py --state STATE --run-id RUN`.
 Descriptive: it is in no verdict. It starts no session."""
 import argparse
 import json
@@ -29,7 +30,8 @@ def report(cells):
             arm["lessons"]["shown"] += row["lessons"]
             arm["lessons"]["did_not_help"] += row["lessons"] - row["lessons_that_help"]
             arm["bytes"] += row["bytes"]
-    return {"label": "injections over the valid cells: descriptive, not part of the scored verdict", "arms": dict(sorted(arms.items()))}
+    return {"label": "injections over the valid cells: descriptive, not part of the scored verdict", "arms": dict(sorted(arms.items())),
+            "session_starts": driver.session_starts(cells)}
 
 
 def main(argv=None):

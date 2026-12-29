@@ -2,7 +2,7 @@
 
 Does a new version of the [dream](../../../dream/SKILL.md) skill's lessons store make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? [dream-lessons](../dream-lessons/README.md) scored one version against the baselines, and its test pool is spent. This folder takes two pinned versions. **No session of this folder has run yet.**
 
-It holds no second copy of anything. The cases, the pinning and the declaration come from [palace-versions](../palace-versions/README.md), the lessons arm, its dream sessions and the baselines from dream-lessons, and the driver and the scorer from the platform. [plan.json](plan.json) records a hash of each file it imports, and a run is refused when one changed.
+It holds no second copy of anything. The cases, the pinning and the declaration come from [palace-versions](../palace-versions/README.md), the lessons arm, its dream sessions and the baselines from dream-lessons, and the driver and the scorer from the platform. [plan.json](plan.json) records a hash of each file of another experiment it uses, directly or through that experiment's own freeze or seal, and a run is refused when one changed. The one exception is `palace-versions/plan.json`: that file changes when the palace versions are declared, and this folder uses its own plan instead. The platform's files are in `FROZEN.sha256`.
 
 ## Arms
 
@@ -23,6 +23,14 @@ A version is the folder `dream/scripts` of a commit, pinned by the commit and by
 The cases are the 90 calibration and 450 test workloads of palace-versions, at the levels L1, L2 and L3 described [there](../palace-versions/README.md#the-pool). The direct cases call `/memory-palace` and are left out.
 
 Both comparisons may score the same test split, because each has its own subjects. **The rule: one family's scored run leaves the split usable for the other only if nobody revised a version, of either skill, after reading results of that split.** Once somebody did, the split is spent for both, and the next comparison needs a fresh pool. So pin version B of both skills before the first score of either is read, or do not change a version after it.
+
+## The index at session start
+
+Both lessons arms register the version's hook for a normal session start, a clear and a compact (matcher `startup|clear|compact`), and for every prompt. Every session of a run is a new `claude -p` conversation, and Claude Code gives its hook the source [`startup`](https://code.claude.com/docs/en/hooks#sessionstart). Version A prints nothing then. A version B may print an index.
+
+The cell record keeps what the hook printed under `session_start` of each session, read from the session's own event stream, apart from the prompt injections. `injections.py` counts it under `session_starts`: the sessions, how many showed a text, and its bytes. A session with no such event did not run the hook and is invalid. The dream sessions run no hooks.
+
+`declare.py` takes `--b-start-text`, a phrase that only version B's index holds, or an empty string when version B prints nothing at a normal start. The smoke test fires the hook as a new session does, and fails when the phrase is missing, or when a version declared silent prints something.
 
 ## Injections that do not help
 
@@ -65,7 +73,7 @@ The limit is far above the projection because the guard also reserves the most t
 
 ```sh
 git fetch origin <branch of version B>
-python3 benchmarks/value-bench/dream-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30
+python3 benchmarks/value-bench/dream-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
 python3 $VB freeze --adapter dream-versions
 git add benchmarks/value-bench/dream-versions && git commit -m "Declare the scored runs of the dream versions"
 python3 $VB templates --adapter dream-versions --state <state>
@@ -81,7 +89,7 @@ python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --ru
 
 `declare.py` takes the arguments of the palace's and refuses for the same reasons, among them a version B with the scripts of version A. The suite is all 150 workloads of the level in five arms. When its model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, and only an interval below 0 blocks there.
 
-The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. It also asks the hook for each needed fact in the words the fact is stored under, and fails when the value is not shown, because the paraphrased prompts of L2 and L3 may rightly show nothing. The scripted agent also reads the line format of version A, so a failure there can be a fault of the agent and not of version B.
+The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. It also checks the index at session start, and asks the hook for each needed fact in the words the fact is stored under. It fails when the hook does not show the value for those stored words. It does not fail when the hook shows nothing for the reworded prompts of L2 and L3, because a version may rightly show nothing there. The scripted agent also reads the line format of version A, so a failure there can be a fault of the agent and not of version B.
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
@@ -89,12 +97,14 @@ The smoke after `declare.py` is the first time version B runs. It costs nothing,
 | claude-sonnet-5-6 | $99.00 | $68.68 | $252 |
 | claude-opus-5-5 | $184.20 | none | $277 |
 
+These prices do not count the tokens of an index, which no run has measured. Claude Code bounds it: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
+
 The size, the margin and alpha are those of [palace-versions](../palace-versions/README.md#scoring), and so is the power: 150 workloads show a true gain of 0.20 with a chance of 0.95 to 0.98 when A passes 0.15 to 0.60.
 
 After a change to an imported file, put its new hash in `imports` of `plan.json` and run `bench.py freeze`.
 
 ## Not measured
 
-- Anything version B changes outside `dream/scripts`, such as `SKILL.md`. Both versions get the same dream instruction, the one in the dream-lessons adapter, and the same hook events: every prompt, and session start after a clear or a compact.
+- Anything version B changes outside `dream/scripts`, such as `SKILL.md`. Both versions get the same dream instruction, the one in the dream-lessons adapter, and the same hook events. No session of a run is cleared or compacted on purpose, so what a version does then is not measured.
 - What an agent does with an injection that does not help, beyond the pass rate and the cost.
 - Two writers, and models other than the three above.

@@ -90,6 +90,16 @@ class Declare(unittest.TestCase):
         self.assertAlmostEqual(plan["stage2"]["projection"]["runs_usd"]["claude-haiku-5-5"], 150 * (0.0066 + 0.0082 + 0.0123 + 2 * 0.0165), places=2)
 
 
+class Registration(unittest.TestCase):
+    def test_a_normal_start_fires_the_session_start_hook_and_the_command_is_unchanged(self):
+        sb = harness.Sandbox(Path("/x/root"), Path("/x/config"), view=True)
+        before = dva.plain.hook_settings(sb)
+        after = dva.with_start(before)
+        self.assertEqual(after["hooks"]["SessionStart"][0].pop("matcher"), "startup|clear|compact")
+        self.assertEqual(before["hooks"]["SessionStart"][0].pop("matcher"), "clear|compact")
+        self.assertEqual(after, before)
+
+
 class Injections(unittest.TestCase):
     NEED = {"kind": "need", "item": "x", "expected": "41234", "stale": "8080"}
 
@@ -111,6 +121,13 @@ class Injections(unittest.TestCase):
         self.assertEqual(got["lessons-a"]["prompts_that_need_no_fact"], {"prompts": 1, "injected": 1})
         self.assertEqual(got["lessons-a"]["lessons"], {"shown": 5, "did_not_help": 4})
 
+    def test_the_report_counts_the_session_starts_apart_from_the_injections(self):
+        started = {"hook": "SessionStart:startup", "stdout": "index", "exit_code": 0, "outcome": "success"}
+        sessions = [{"session_start": [started]}, {"session_start": [{**started, "stdout": ""}]}, {"session_start": []}]
+        got = injections.report([{"arm": "lessons-b", "invalid": [], "grade": {}, "sessions": sessions}])
+        self.assertEqual(got["session_starts"], {"lessons-b": {"sessions": 2, "shown": 1, "bytes": 5}})
+        self.assertEqual(got["arms"], {})
+
 
 @needs_pin
 class Pinned(unittest.TestCase):
@@ -124,7 +141,7 @@ class Pinned(unittest.TestCase):
 
     def test_declare_refuses_a_version_b_with_the_scripts_of_version_a_and_writes_nothing(self):
         before = (HERE / "plan.json").read_bytes()
-        argv = ["--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30"]
+        argv = ["--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30", "--b-start-text", "index of"]
         with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(declare.shared, "git", return_value=PINNED):
             self.assertEqual(declare.shared.main(argv), 1)
         self.assertIn("same content as version A", out.getvalue())
@@ -186,17 +203,62 @@ class Pinned(unittest.TestCase):
         self.assertEqual((got["passed"], len(got["failed"])), ([], 3), got)
         self.assertTrue(all("the prompt hook of lessons-b did not show" in line for line in got["failed"]), got)
 
+    def start_printer(self):
+        """A small version B: at a normal start its hook also prints an index of the store, as plain text."""
+        scripts = Path(self.tmp.name) / "dream" / "scripts"
+        scripts.mkdir(parents=True)
+        for path in dva.pool.version_folder("lessons-a").glob("*.mjs"):
+            (scripts / path.name).write_bytes(path.read_bytes())
+        source, start = (scripts / "lessons.mjs").read_text(), "export function hook(rawInput) {\n"
+        self.assertIn(start, source)
+        (scripts / "lessons.mjs").write_text(source.replace(
+            start, start + "  if (JSON.parse(rawInput).source === 'startup') return 'index of ' + process.env.DREAM_LESSONS_STORE;\n"))
+        return scripts, dva.pool.content_sha256(scripts)
+
+    def smoke_b(self, prints, arms=("lessons-b",)):
+        (scripts, sha), real = self.start_printer(), dva.pool.export
+        self.addCleanup(dva.lessons.cache_clear)
+        case, out = next(c for c in dva.load_cases()["dev-L1"] if c["scale"] == 10), Path(self.tmp.name) / "out"
+        with mock.patch.dict(dva.VERSIONS, {"b": {"commit": "b", "sha256": sha, "start_text": prints}}), mock.patch.object(dva, "SMOKE_ARMS", arms), \
+                mock.patch.object(dva.pool, "export", lambda commit: (scripts, sha) if commit == "b" else real(commit)):
+            dva.build_templates(self.state, [10])
+            return bench.smoke(dva, self.state, [case], out), {p.stem.split("--")[1]: json.loads(p.read_text()) for p in (out / "cells").glob("*.json")}
+
+    @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
+    def test_the_index_of_version_b_is_recorded_in_every_session_and_version_a_prints_nothing(self):
+        result, cells = self.smoke_b("index of", tuple(dva.VERSION_ARMS))
+        self.assertEqual((len(result["passed"]), result["failed"]), (1, []))
+        for arm, printed in (("lessons-a", ""), ("lessons-b", "index of /home/dev/.agent-state/project/dream/lessons\n")):
+            rows = [s["session_start"] for s in cells[arm]["sessions"]]
+            self.assertEqual(rows, [[{"hook": "SessionStart:startup", "stdout": printed, "exit_code": 0, "outcome": "success"}]] * 5)
+            self.assertEqual(len(cells[arm]["grade"]["injections"]), 5)
+            self.assertFalse(any("index of" in json.dumps(row) for row in cells[arm]["grade"]["injections"]))
+            self.assertEqual([d["session_start"] for d in cells[arm]["dream"]], [[]] * 4)
+
+    @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
+    def test_the_smoke_fails_when_a_version_does_not_print_at_a_normal_start_as_declared(self):
+        result, _ = self.smoke_b("")
+        self.assertRegex(" ".join(result["failed"]), "lessons-b must show 'nothing', and it showed 'index of")
+        with mock.patch.dict(dva.VERSIONS, {"a": {**dva.VERSIONS["a"], "start_text": "index of"}}):
+            case = next(c for c in dva.load_cases()["dev-L1"] if c["scale"] == 10)
+            dva.build_templates(self.state, [10])
+            result = bench.smoke(dva, self.state, [case], Path(self.tmp.name) / "silent")
+        self.assertRegex(" ".join(result["failed"]), "lessons-a must show 'index of', and it showed ''")
+
     @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
     def test_a_session_whose_hook_did_not_fire_is_invalid(self):
         dva.build_templates(self.state, [10])
         case = next(c for c in dva.load_cases()["dev-L2"] if c["scale"] == 10)
         sb = harness.new_sandbox(Path(self.tmp.name) / "cells", "w", view=True)
         dva.prepare("lessons-a", sb, case, self.state)
-        rec, agent = {"argv": ["hello there world"]}, dva.lessons("lessons-a").PlumbingAgent([case])
+        started = {"hook": "SessionStart:startup", "stdout": "", "exit_code": 0, "outcome": "success"}
+        rec, agent = {"argv": ["hello there world"], "parsed": {"session_start": [started]}}, dva.lessons("lessons-a").PlumbingAgent([case])
         agent._hook(sb, "hello there world", sb.new_work())
         self.assertEqual(dva.valid("lessons-a", sb, rec), [])
         self.assertEqual(dva.valid("lessons-a", sb, rec), ["the hook did not fire: it left no output"])
         self.assertEqual(dva.valid("notes", sb, rec), [])
+        agent._hook(sb, "hello there world", sb.new_work())
+        self.assertEqual(dva.valid("lessons-a", sb, {**rec, "parsed": {"session_start": []}}), [harness.NO_START_HOOK])
 
 
 if __name__ == "__main__":

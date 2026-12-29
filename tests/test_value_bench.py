@@ -659,5 +659,35 @@ class NoHomePath(unittest.TestCase):
         self.assertEqual(hits, {})
 
 
+class SessionStart(unittest.TestCase):
+    EVENT = {"type": "system", "subtype": "hook_response", "hook_id": "h", "hook_name": "SessionStart:startup", "hook_event": "SessionStart",
+             "output": "index\n", "stdout": "index\n", "stderr": "", "exit_code": 0, "outcome": "success"}
+
+    def test_the_parser_keeps_what_each_session_start_hook_printed_and_no_other_hook(self):
+        events = [{**self.EVENT, "subtype": "hook_started"}, self.EVENT, {**self.EVENT, "hook_event": "Setup"}]
+        self.assertEqual(harness.parse_stream(map(json.dumps, events))["session_start"],
+                         [{"hook": "SessionStart:startup", "stdout": "index\n", "exit_code": 0, "outcome": "success"}])
+
+    def test_the_text_a_session_gets_is_the_plain_output_or_the_context_field(self):
+        shown = lambda stdout, code=0: harness.start_text([{"stdout": stdout, "exit_code": code}])  # noqa: E731
+        self.assertEqual(shown("index\n"), "index")
+        self.assertEqual(shown(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "index"}})), "index")
+        for silent in ("", " \n", "{}", '{"hookSpecificOutput": {}}'):
+            self.assertEqual(shown(silent), "")
+        self.assertEqual(shown("index", 1), "")
+
+    def test_a_new_session_fires_the_groups_with_no_matcher_or_one_that_names_startup(self):
+        group = lambda name, **more: {**more, "hooks": [{"type": "command", "command": "sh", "args": ["-c", f"cat; echo {name}"]}]}  # noqa: E731
+        hooks = {"SessionStart": [group("none"), group("listed", matcher="startup|clear"), group("other", matcher="clear|compact")]}
+        with tempfile.TemporaryDirectory() as tmp:
+            sb = harness.new_sandbox(Path(tmp), "w", view=harness.can_jail())
+            (sb.root / "settings.json").write_text(json.dumps({"hooks": hooks}))
+            rows = harness.fire_session_start(sb, sb.root / "settings.json")
+            self.assertEqual(list(sb.root.glob("work-*")), [])
+        self.assertEqual([r["stdout"].split("}")[-1].strip() for r in rows], ["none", "listed"])
+        payload = json.loads(rows[0]["stdout"].split("}")[0] + "}")
+        self.assertEqual((payload["hook_event_name"], payload["source"]), ("SessionStart", "startup"))
+
+
 if __name__ == "__main__":
     unittest.main()

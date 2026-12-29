@@ -1,5 +1,5 @@
 """palace-versions adapter: two pinned versions of the memory-palace skill, the text and scripts on main (palace-a) and those of a
-commit of another branch (palace-b), beside notes, built-in memory and no memory. Each version is copied out of git by commit and
+commit of another branch (palace-b), beside notes, built-in memory and no memory; palace-b-hook is palace-b with its reminder hook on. Each version is copied out of git by commit and
 checked against its content hash, never read from a working tree. It loads the memory-palace adapter as a private copy."""
 import functools
 import hashlib
@@ -31,13 +31,20 @@ base = _private_palace()
 PLAN = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
 FOLDER, VERSIONS, CASES = PLAN["skill"]["folder"], PLAN["versions"], HERE / "cases"
 CONTROL, BASELINES, SUBJECT = "none", ("palace-a", "notes", "automem"), "palace-b"
-DIRECT_ARMS = ("direct-a", "direct-b")
-PALACE_ARMS = {"palace-a": "a", "palace-b": "b", "direct-a": "a", "direct-b": "b"}
-CALIBRATION_ARMS, SUBJECT_ARMS = ("direct-a",), ("direct-b",)
-STAGE2_ARMS = (CONTROL, *BASELINES, SUBJECT, *DIRECT_ARMS)
+HOOK_ARM, DIRECT_ARMS = "palace-b-hook", ("direct-a", "direct-b")
+PALACE_ARMS = {"palace-a": "a", "palace-b": "b", HOOK_ARM: "b", "direct-a": "a", "direct-b": "b"}
+CALIBRATION_ARMS, SUBJECT_ARMS, EXPLORATORY_ARMS = ("direct-a",), ("direct-b", HOOK_ARM), (HOOK_ARM,)
+STAGE2_ARMS = (CONTROL, *BASELINES, SUBJECT, *EXPLORATORY_ARMS, *DIRECT_ARMS)
 SMOKE_ARMS = tuple(arm for arm, version in PALACE_ARMS.items() if VERSIONS[version])
+
+
+def settings_path(sb):
+    return sb.config / "settings.json"
+
+
 _DIRECT = {"env": base._NO_AUTOMEM, "prompt": lambda sb, case: None, "automem": False, "command": FOLDER}
 ARMS = {**{a: base.ARMS[a] for a in ("none", "notes", "automem")}, "palace-a": base.ARMS["palace"], "palace-b": base.ARMS["palace"],
+        HOOK_ARM: {**base.ARMS["palace"], "settings": settings_path},
         "direct-a": _DIRECT, "direct-b": _DIRECT}
 _exports = tempfile.TemporaryDirectory(prefix="vb-versions-")
 sessions, allowed_paths = base.sessions, base.allowed_paths
@@ -100,6 +107,16 @@ def build_templates(state, scales=PLAN["scales"], recs=None):
             base._arm_store = original
 
 
+def install_hook(sb):
+    """The skill's own command, run on the copy the sessions get, writes the user settings of the sandbox. A session loads no user
+    settings (`--setting-sources ""`), so the arm passes that file as `--settings`."""
+    script = sb.inside(base._skill_copy(sb) / "scripts" / "palace.js")
+    done = subprocess.run(sb.command(["node", script, "hook"]), input='{"action": "install"}', capture_output=True, text=True,
+                          env=harness.session_env(sb, {}, with_token=False), cwd=sb.root)
+    if done.returncode or json.loads(done.stdout)["settings"] != sb.inside(settings_path(sb)) or not settings_path(sb).is_file():
+        raise RuntimeError(f"the skill did not install its hook in the sandbox: {done.stdout.strip()} {done.stderr.strip()}")
+
+
 def prepare(arm, sb, case, state):
     """The arm's starting state. A direct arm gets its version where Claude Code finds a user's own skills; the others get the
     copy whose text is appended to the prompt."""
@@ -113,15 +130,17 @@ def prepare(arm, sb, case, state):
     shutil.copytree(folder, copy, ignore=shutil.ignore_patterns("*.test.js", "test-support.js"))
     sb.scripts, sb.answers = folder / "scripts", {}
     base.adopt(template, sb)
+    if arm == HOOK_ARM:
+        install_hook(sb)
     harness.stamp([p for p in footprint(arm, sb) if p.exists()])
     return {"cutoff": base._now(), "places": set(memories(sb)) if case["kind"] == "direct" else None}
 
 
 def valid(arm, sb, rec):
-    """Keeps the answer of each direct session for the grade; it finds no fault."""
+    """Keeps the answer of each direct session for the grade. A session of the hook arm must show that its hook ran."""
     if arm in DIRECT_ARMS:
         sb.answers[rec["argv"][-1]] = (rec["parsed"]["result"] or {}).get("result") or ""
-    return []
+    return [harness.NO_START_HOOK] if arm == HOOK_ARM and not rec["parsed"]["session_start"] else []
 
 
 def footprint(arm, sb):
@@ -195,8 +214,11 @@ def generate(*args, **kwargs):
 
 
 def load_cases():
-    """The direct cases of the test part belong to every test split, so one declared run holds both strata."""
+    """The direct cases of the test part belong to every test split, so one declared run holds both strata. The hook arm runs the
+    cases of version B."""
     cases = {k: v for name in ("calibration.json", "test.json") for k, v in json.loads((CASES / name).read_text(encoding="utf-8")).items()}
+    for case in (c for split in cases.values() for c in split if SUBJECT in c["arms"]):
+        case["arms"].append(HOOK_ARM)
     direct = cases.pop("test-direct")
     return {k: v + direct if k.startswith("test-") else v for k, v in cases.items()}
 
@@ -236,10 +258,14 @@ def check():
 class PlumbingAgent(base.PlumbingAgent):
     """The palace's scripted agent; a direct session runs the command its request asks for and answers from the store."""
 
-    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap, slash=False):
+    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap, slash=False, settings=None):
         case, session = self.prompts[prompt]
         if case["kind"] != "direct":
-            return super().__call__(sb, prompt, append, env, out, model=model, effort=effort, timeout=timeout, cap=cap)
+            started = harness.smoke_session_start(sb, settings, HOOK_ARM, VERSIONS["b"].get("start_text", "")) if settings else []
+            rec = super().__call__(sb, prompt, append, env, out, model=model, effort=effort, timeout=timeout, cap=cap)
+            rec["argv"] = harness.session_argv(sb, Path(rec["work"]), prompt, append, "smoke", model=model, effort=effort, cap=cap, settings=settings)
+            rec["parsed"]["session_start"] = started
+            return rec
         work, store, place = sb.new_work(), base.Palace(sb, plain=False), case["t"]["place"]
         answer = "The palace is ready."
         if session.get("request") == "save":

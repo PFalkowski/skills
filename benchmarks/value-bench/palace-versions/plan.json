@@ -64,7 +64,8 @@
   "declared": {
    "claim": "version B raises the workload pass rate over version A; IMPROVEMENT is an interval of B minus A above 0, at alpha 0.05 in one declared suite; the intervals of B minus notes and B minus built-in memory are reported and decide nothing; the production run is blocked only by an interval of B minus A below 0",
    "sized_for_effect": 0.2,
-   "suites": 1
+   "suites": 1,
+   "exploratory": "palace-b-hook is version B with its own reminder hook, on the suite's model only; its intervals are reported, take no alpha and decide nothing"
   },
   "draw": {
    "seed": 20261229,

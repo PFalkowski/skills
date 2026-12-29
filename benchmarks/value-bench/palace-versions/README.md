@@ -11,9 +11,18 @@ Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill
 | `automem` | Claude Code's own memory |
 | `palace-a` | version A: the skill on main, pinned in [plan.json](plan.json) |
 | `palace-b` | version B: a commit of another branch, pinned by `declare.py`; empty until then |
+| `palace-b-hook` | version B with its own reminder hook on; exploratory |
 | `direct-a`, `direct-b` | the same two versions, installed as a user's skill and called with `/memory-palace` |
 
-A version is pinned by its commit and by a hash of its content. The adapter copies it out of git with `git archive` and refuses it when the hash differs; it never reads a working tree. Each version's own scripts seed, read and forget in its store. Two versions with the same scripts share one seeded store. `score` prints the interval of B minus A and of B minus each baseline. B minus A decides; the others are reported.
+A version is pinned by its commit and by a hash of its content. The adapter copies it out of git with `git archive` and refuses it when the hash differs; it never reads a working tree. Each version's own scripts seed, read and forget in its store. Two versions with the same scripts share one seeded store. `score` prints the interval of B minus A and of B minus each baseline. B minus A, both without the hook, decides; the others are reported.
+
+## The reminder hook
+
+The skill can install a hook that prints a text at every session start. It is off by default, so the arms that decide leave it off. The arm `palace-b-hook` is `palace-b` with the hook installed by the skill's own `hook` command, which writes the settings file of the sandbox. Sessions run with `--setting-sources ""` and so load no user settings; the arm passes that file as `--settings`, or the hook would never run. A new `claude -p` session gives the hook the source [`startup`](https://code.claude.com/docs/en/hooks#sessionstart).
+
+The arm runs in the suite only, on the suite's model. `score` prints it under `exploratory`: its pass count, its cost, what its hook showed, and the intervals of the arm minus `palace-b`, minus `palace-a` and minus each baseline. It takes no alpha, and its cells, invalid ones included, change no number of the scored verdict.
+
+The cell record keeps what the hook printed under `session_start` of each session. A session of this arm with no such event is invalid. Version A's hook already prints a reminder of two lines, so `declare.py` takes `--b-start-text`, a phrase that only version B's index holds, and the smoke test fails when the hook does not show it.
 
 ## The pool
 
@@ -76,26 +85,28 @@ The limit is far above the projection because the guard also reserves the most t
 
 ```sh
 git fetch origin <branch of version B>
-python3 benchmarks/value-bench/palace-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30
+python3 benchmarks/value-bench/palace-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
 python3 $VB freeze --adapter palace-versions
 git add benchmarks/value-bench/palace-versions && git commit -m "Declare the scored runs of the palace versions"
 python3 $VB templates --adapter palace-versions --state <state>
 python3 $VB smoke --adapter palace-versions --state <state> --split dev --level <level>
 python3 $VB smoke --adapter palace-versions --state <state> --split dev --level direct
 python3 $VB verify-jail --token-file <token file>
-python3 $VB run --adapter palace-versions --state <state> --run-id versions-suite --split test --level <level> --model <model> --workers 10 --canary <canary file> --token-file <token file>
+python3 $VB run --adapter palace-versions --state <state> --run-id versions-suite --split test --level <level> --model <model> --workers 12 --canary <canary file> --token-file <token file>
 python3 $VB score --adapter palace-versions --state <state> --run-id versions-suite
 python3 $VB run --adapter palace-versions --state <state> --run-id versions-production --split test --level <level> --model claude-opus-5-5 --workers 8 --canary <canary file> --token-file <token file>
 python3 $VB score --adapter palace-versions --state <state> --run-id versions-production
 ```
 
-`declare.py` pins version B, refuses it when it equals A or when main no longer holds A, closes the calibration, and writes the case lists, arms and budget. The suite is all 150 workloads of the level and the 24 direct cases. When the suite's model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, plus the direct cases. Only an interval below 0 blocks there.
+`declare.py` pins version B, refuses it when it equals A or when main no longer holds A, closes the calibration, and writes the case lists, arms and budget. The suite is all 150 workloads of the level and the 24 direct cases. When the suite's model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, without the hook arm, plus the direct cases. Only an interval below 0 blocks there.
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
-| claude-haiku-5-5 | $8.98 | $69.24 | $118 |
-| claude-sonnet-5-6 | $97.03 | $69.24 | $250 |
-| claude-opus-5-5 | $182.11 | none | $274 |
+| claude-haiku-5-5 | $11.29 | $69.24 | $121 |
+| claude-sonnet-5-6 | $121.48 | $69.24 | $287 |
+| claude-opus-5-5 | $229.06 | none | $344 |
+
+The hook arm is priced like `palace-b`: $2.31, $24.45 or $46.95 of the suite. The tokens of the index are not counted, because no run has measured them.
 
 **Size.** `efficient.py plan` (400 simulations, alpha 0.05, one suite, no control passes) gives 150 workloads a chance of 0.95 to 0.98 to show a true gain of 0.20 when A passes 0.15 to 0.60. For a gain of 0.15 the chance is 0.79 to 0.88. The production run shows a true loss of 0.20 with a chance of 0.85 to 0.96.
 

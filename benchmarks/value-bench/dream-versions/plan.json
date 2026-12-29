@@ -14,16 +14,18 @@
  "versions": {
   "a": {
    "commit": "dcf6b0fd28c40382331f8e9aa6af9de5510362f2",
-   "sha256": "6a18df583b3f469a8fbb3810f9815a1aa161301a07b37df13097cf20cdad8fda"
+   "sha256": "6a18df583b3f469a8fbb3810f9815a1aa161301a07b37df13097cf20cdad8fda",
+   "start_text": ""
   },
   "b": null
  },
  "imports": {
   "dream-lessons/adapter.py": "109f6fe255708eb9a01eaf8821d9c4dd1dbb5c76bc427a491bb810c3c512d573",
-  "palace-versions/adapter.py": "822fc87a7f938dc78ad14f6444db303d73221213aaeda8d707426306c93195ac",
-  "palace-versions/declare.py": "7dd9145cc55b9df48cd386cf8ed790dcf6d0d74641da832a01547eb7e413f4b9",
+  "dream-lessons/plan.json": "c3a75cce12cbbbf88017a71f8279760829a4b7cadf2a93d9197f1ae80e57c55c",
+  "palace-versions/adapter.py": "ed4a24610f7bcaf5f52ce6f08e201a2cc3194906617c5ac7b6c691aa48ea3226",
+  "palace-versions/declare.py": "38ec1b3923e881ffafa61096879ff49b7262aa9723fe1ea8406024dcaaaaba55",
   "palace-versions/cases/sealed.json": "d635b09910ae4194180921e031e0430f54fff32cf4ecb2a6ba173d8a0b415fe3",
-  "memory-palace/FROZEN.sha256": "cad62fe1bc0394554f1b3f8c069fd7bb78cce982d9d09cc069d65b0a0c2eb61c"
+  "memory-palace/FROZEN.sha256": "d2f8086053cb28798563c22ef770fe3a6d9fc8503bf5765321004c9e7c6ce747"
  },
  "calibration": {
   "open": true,
