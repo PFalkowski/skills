@@ -142,17 +142,17 @@ function createTree(pages, { m, L }, rootId) {
     return old;
   }
 
-  function range(lo = '', hi = null) {
+  function range(lo = '', hi = null, limit = Infinity) {
     const found = [];
     const reach = walk();
     const visit = (ref, depth) => {
       const node = load(reach(ref, depth));
       if (node.t === 'l') {
-        for (let j = lowerBound(node.k, lo); j < node.k.length && (hi === null || node.k[j] < hi); j++) found.push([node.k[j], node.v[j]]);
+        for (let j = lowerBound(node.k, lo); j < node.k.length && found.length < limit && (hi === null || node.k[j] < hi); j++) found.push([node.k[j], node.v[j]]);
         return;
       }
       const last = hi === null ? node.c.length - 1 : lowerBound(node.k, hi);
-      for (let i = childIndex(node.k, lo); i <= last; i++) visit(node.c[i], depth + 1);
+      for (let i = childIndex(node.k, lo); i <= last && found.length < limit; i++) visit(node.c[i], depth + 1);
     };
     visit(root, 1);
     return found;
@@ -173,9 +173,9 @@ function createTree(pages, { m, L }, rootId) {
     return key !== undefined && (hi === null || key < hi) ? key : undefined;
   }
 
-  function children(prefix, hi) {
+  function children(prefix, hi, limit = Infinity) {
     const names = [];
-    for (let key = first(prefix, hi); key !== undefined; key = first(`${prefix}${names.at(-1)}\u0001`, hi)) {
+    for (let key = first(prefix, hi); key !== undefined && names.length < limit; key = first(`${prefix}${names.at(-1)}\u0001`, hi)) {
       names.push(key.slice(prefix.length).split('\0')[0]);
     }
     return names;

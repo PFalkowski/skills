@@ -261,6 +261,21 @@ test('A3: listings are exact and bounded', () => {
   }
 });
 
+test('606: a glance at a large palace reads few pages and no text', () => {
+  for (const [name, sizes] of Object.entries(palaces)) {
+    const palace = sizes[SORTED.length];
+    const shape = walk(palace);
+    const { L } = readJson(path.join(palace.dir, 'palace.json')).tree;
+    const run = counted(palace)('glance', 100);
+    assert.deepStrictEqual(run.result.rooms, ['atrium', 'wing', 'yard'], name);
+    assert.deepStrictEqual(run.result.memories.map((memory) => memory.place), SORTED.slice(0, 100), name);
+    const count = reads(run, shape);
+    const bound = 4 * (shape.height + 1) + Math.ceil(100 / Math.ceil(L / 2)) + shape.height + 1;
+    assert.ok(count.nodes <= bound, `${name}: ${count.nodes} node reads, bound ${bound}`);
+    assert.strictEqual(count.texts, 0, name);
+  }
+});
+
 test('A4: the counter can fail', () => {
   for (const [name, sizes] of Object.entries(palaces)) {
     const palace = sizes[SORTED.length];

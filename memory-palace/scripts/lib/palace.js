@@ -641,9 +641,18 @@ function open(ctx) {
     }
   }
 
-  function operate(command, work, { pulls = true } = {}) {
+  function openStore() {
     const raw = folderStore(dir);
-    const store = ctx.wrapStore ? ctx.wrapStore(raw) : raw;
+    return ctx.wrapStore ? ctx.wrapStore(raw) : raw;
+  }
+
+  function treeOf(store) {
+    const read = (id) => codec.decode(id, store.get(id));
+    return { read, tree: createTree({ get: read }, settings.tree, codec.decode(META, store.getMeta()).root) };
+  }
+
+  function operate(command, work, { pulls = true } = {}) {
+    const store = openStore();
     const write = WRITES.has(command);
     store.lock({ write, waitMs: ctx.lockWaitMs ?? LOCK_WAIT_MS, command });
     let result;
@@ -655,10 +664,8 @@ function open(ctx) {
       store.repair((bytes) => codec.decode(META, bytes), () => online && git.commit(env, online), () => online && git.refuseForeignHead(env, online));
       if (online) git.restore(env, online);
       const pulled = pulls ? pull(store, online, !write, command === 'sync') : undefined;
-      const meta = codec.decode(META, store.getMeta());
-      const read = (id) => codec.decode(id, store.get(id));
       const record = () => online && git.commit(env, online);
-      result = work({ store, read, tree: createTree({ get: read }, settings.tree, meta.root), record, pulled, online });
+      result = work({ store, ...treeOf(store), record, pulled, online });
       warnings.push(pulled, ...(result.warnings ?? []));
       if (write && online && command !== 'sync') warnings.push(git.gc(env, online));
     } finally {
@@ -711,6 +718,10 @@ function open(ctx) {
       return operate('list', ({ tree }) => ({
         children: key === null ? tree.children('', null) : tree.children(childPrefix(key), rangeOf(key)[1]),
       }));
+    },
+    glance(limit) {
+      const { tree } = treeOf(openStore());
+      return { rooms: tree.children('', null, limit), memories: tree.range('', null, limit).map(shown) };
     },
     forget(input) {
       requireStrings(input, ['place']);
@@ -830,4 +841,4 @@ function run(command, input, ctx) {
   return READS.has(command) ? labelled(command, result, scope) : { ...result, scope };
 }
 
-module.exports = { status, setup, join, unlock, open, run, readMachine, readSettings, boundFolders };
+module.exports = { DEFAULT_N, status, setup, join, unlock, open, run, readMachine, readSettings, boundFolders };

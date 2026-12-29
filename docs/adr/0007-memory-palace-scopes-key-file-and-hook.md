@@ -34,7 +34,7 @@ that belongs to Claude Code and that the user also edits.
 - **Machine key file:** the one key file that setup creates for this machine and reuses for
   every palace set up with the default protection.
 - **Reminder hook:** the one Claude Code hook the skill installs on request. It prints a
-  reminder; it never saves.
+  reminder and an index of stored names; it never saves.
 
 ## Decision
 
@@ -66,7 +66,11 @@ that belongs to Claude Code and that the user also edits.
    It runs `node` with the skill's script and the word `remind` as arguments, with no shell.
    The skill adds, repairs and removes only that handler, through the settings file's real
    path, and keeps the file's other content and its mode. The hook reads the machine record
-   and each palace's settings, never a key, a memory or the network.
+   and each palace's settings, and never uses the network. *Amended on 2026-12-29 (#606):* it
+   also prints an index of stored places and titles, at most 2,000 bytes per palace. For an
+   encrypted palace it therefore reads the key and puts those decrypted names in the session's
+   context. It never prints a summary or a text. Agents that were not told what a palace holds
+   did not look in it.
 6. **No SQLite.** ADR-0005's sentence about SQLite's journal no longer applies. A palace whose
    settings name the SQLite backend is refused with the steps to move it, and is left
    unchanged.
