@@ -60,7 +60,7 @@ step that drains it, and it is the [triage](../triage/SKILL.md) skill dispatched
 
 ## Tier rubric — lowest sufficient effort
 
-The rubric is [save-tokens](../save-tokens/SKILL.md) § *Send each job to the cheapest tier that does it*, one tier per row: `low` and `medium` are rangers on the house worker tier (`opus`) at that effort, `high` is the lifecycle on the strongest tier. Default **`medium`**, off it only when the ticket clearly matches another row, the lower tier when torn. Record the assigned tier in the claim comment.
+The rubric is [save-tokens](../save-tokens/SKILL.md) § *Send each job to the cheapest tier that does it*, with one difference: a ticket runs with nobody to ask, so `low` is only for a mechanical change that a search or a build verifies (callers, renames, version bumps, formatting), and a reproduced bug, a patterned feature or a module refactor stays `medium`. `low` and `medium` are rangers on `opus` at that effort, `high` is the lifecycle on the strongest tier. Default **`medium`**, off it only when the ticket clearly matches another tier, the lower tier when torn. Record the assigned tier in the claim comment.
 
 ## Process assignment (which sworn-brother skills the ranger runs)
 

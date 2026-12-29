@@ -163,7 +163,7 @@ const perFile = await pipeline(
          ok:true only if all three are clean. Otherwise list the problems concretely.
          Edit NOTHING yourself — you are the check, not a second editor. ${NO_SPAWN}`,
         { label: `check:${String(edited.doc).split('/').pop().slice(0, 24)}`, phase: 'Check',
-          model: args.tiers?.check ?? 'opus', schema: CHECK })
+          model: args.tiers?.check ?? 'opus', effort: 'medium', schema: CHECK })
       if (!c) { done.forEach(r => failed.push({ id: r.id, doc: edited.doc, why: 'checker died — the edit is applied but unverified; review the diff yourself' })); return { ...edited, check: null } }
       if (!c.ok) done.forEach(r => failed.push({ id: r.id, doc: edited.doc, why: [...(c.problems ?? []), ...(c.newClaims ?? []).map(n => `unapproved new claim: ${n}`)].join('; ') || 'the checker rejected the edit' }))
       return { ...edited, check: c }

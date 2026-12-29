@@ -119,7 +119,7 @@ One paragraph: starting state, actions, PR URL, auto-fixed/unresolved review fin
 
 ## Model selection
 
-Workers run on the house worker tier set in `CLAUDE.md`: low effort for discovery, mechanical code and commit messages, medium for implementation. Review and hard design run on the strongest tier available. The lead (this session) stays on its current model for synthesis. [save-tokens](../save-tokens/SKILL.md) owns the rubric.
+Workers run on the house worker tier set in `CLAUDE.md`, implementation included. Review and hard design run on the strongest tier available. The lead (this session) stays on its current model for synthesis. [save-tokens](../save-tokens/SKILL.md) owns the rubric.
 
 ## Extreme mode (at own discretion)
 

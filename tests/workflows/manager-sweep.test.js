@@ -110,9 +110,14 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
   const RM = /Never write an rm whose target is a bare variable or an open glob.*"\$\{dir:\?\}"/
   await t('the conflict prompt carries the rm rule', () => RM.test(conflict.dispatched[0].prompt))
   await t('the fix-pr prompt carries the rm rule', () => RM.test(loop.dispatched.find(d => d.opts.label === 'fixpr:T1:1').prompt))
-  await t('the reviewer runs on the strongest tier and the fixer on sonnet',
-    () => clean.dispatched.find(d => d.opts.label.startsWith('review:')).opts.model === 'opus' &&
-          clean.dispatched.find(d => d.opts.label.startsWith('fix:')).opts.model === 'sonnet')
+  const sent = [...clean.dispatched, ...loop.dispatched, ...conflict.dispatched].map(d => d.opts)
+  const kind = k => sent.filter(o => o.label.startsWith(k))
+  const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
+  await t(`the script has no agent() call beyond fix, review and fixpr (${callSites} calls)`, () => callSites === 3)
+  await t('the reviewer runs on the strongest tier at high effort',
+    () => kind('review:').length > 0 && kind('review:').every(o => o.model === 'opus' && o.effort === 'high'))
+  await t('every fixer runs on the house worker tier, opus at low effort',
+    () => ['fix:', 'fixpr:'].every(k => kind(k).length > 0 && kind(k).every(o => o.model === 'opus' && o.effort === 'low')))
 
   console.log(`\n${pass} passed, ${fail} failed`)
   process.exit(fail ? 1 : 0)

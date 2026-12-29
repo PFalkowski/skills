@@ -290,7 +290,7 @@ const perShardResults = await pipeline(
          You may correct 'sourceOfTruth' and 'action'; leave them null to keep the finding's own.
          ${READ_ONLY} ${NO_SPAWN}`,
         { label: `verify:${norm(f.doc).split('/').pop().slice(0, 20)}-${f.kind}`, phase: 'Verify',
-          model: args.tiers?.verify ?? 'opus', schema: VERDICT })
+          model: args.tiers?.verify ?? 'opus', effort: 'high', schema: VERDICT })
       if (!v) { uncovered.push(`verify "${f.claim.slice(0, 60)}" (${f.doc}): verifier died — finding unjudged`); return null }
       if (v.refuted) { refuted.push(`${f.doc} [${f.kind}] ${f.claim.slice(0, 80)} — ${v.why}`); return null }
       return { ...f,

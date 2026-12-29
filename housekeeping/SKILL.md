@@ -24,6 +24,8 @@ Use for a repository pass; fix a single stale paragraph directly. Report:
 - Authoritative external sources and access (MCP/CLI/URL). Externals are always read-only.
 - Issue tracker and conventions; ask if the repo does not establish them.
 
+The three scripts below set each agent's effort themselves; `args.tiers` changes only the model.
+
 ## Step 1 — Audit the documentation (read-only)
 
 ```

@@ -147,7 +147,7 @@ const refute = async f => {
        If the code it describes is GONE — fixed or deleted since — refute it and say so plainly in
        your reason: that is a fix, not a bad finding. ${RM_RULE}`,
       { label: `refute:${String(f.id).slice(0, 24)}`, phase: 'Refuters',
-        model: args.tiers?.refute ?? 'opus', isolation: 'worktree', schema: VERDICT })))).filter(Boolean)
+        model: args.tiers?.refute ?? 'opus', effort: 'high', isolation: 'worktree', schema: VERDICT })))).filter(Boolean)
     // Every refuter agent died — infrastructure, not a verdict. Defer it: an unrefuted candidate
     // is not a refuted one, and treating an API failure as "not real" is how a live vulnerability
     // gets marked fixed by a machine that never looked at it.
