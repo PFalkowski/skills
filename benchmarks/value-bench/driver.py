@@ -4,6 +4,7 @@ import contextlib
 import fcntl
 import json
 import os
+import re
 import shutil
 import statistics
 import tarfile
@@ -359,6 +360,21 @@ def recall_per_fact(cells):
     order = ("x", "t", "y", "all")
     return {"label": "recall per fact [correct, asked]: descriptive, not the scored verdict",
             "arms": {arm: {k: counts[k] for k in sorted(counts, key=lambda k: (order.index(k) if k in order else -1, k))} for arm, counts in sorted(arms.items())}}
+
+
+def wrong_values(cells, cases):
+    """The wrong values of the workloads' valid cells, per arm, in two groups. The right value counts as added to when it stands whole in
+    what the file holds, such as with a note behind it or on two lines."""
+    right = {(c["id"], s["item"]): s["expected"] for c in cases for s in c["sessions"] if s["kind"] == "need"}
+    arms = {}
+    for cell in cells:
+        if cell["kind"] == "workload" and not cell["invalid"]:
+            count = arms.setdefault(cell["arm"], {"another value": 0, "the right value with something added": 0})
+            for item in (i for i in cell["grade"]["items"] if i["outcome"] == "wrong"):
+                value = "\n".join(item["value"]) if isinstance(item["value"], list) else item["value"]
+                held = re.search(rf"(?<![A-Za-z0-9]){re.escape(right[cell['case'], item['item']])}(?![A-Za-z0-9])", value)
+                count["the right value with something added" if held else "another value"] += 1
+    return {"label": "wrong values by group: descriptive, both groups are graded wrong", "arms": dict(sorted(arms.items()))}
 
 
 def paired_difference(pairs, alpha):

@@ -1,6 +1,7 @@
 """palace-versions adapter: two pinned versions of the memory-palace skill, the text and scripts on main (palace-a) and those of a
 commit of another branch (palace-b), beside notes, built-in memory and no memory; palace-b-hook is palace-b with its reminder hook on. Each version is copied out of git by commit and
-checked against its content hash, never read from a working tree. It loads the memory-palace adapter as a private copy."""
+checked against its content hash, never read from a working tree. The plan's `pool` names the cases and the background that go with
+them. It loads the memory-palace adapter as a private copy."""
 import functools
 import hashlib
 import importlib.util
@@ -20,16 +21,17 @@ sys.path.insert(0, str(PLATFORM))
 import harness  # noqa: E402
 
 
-def _private_palace():
-    spec = importlib.util.spec_from_file_location("value_bench_versions_base", PLATFORM / "memory-palace" / "adapter.py")
+def _private(name, path):
+    spec = importlib.util.spec_from_file_location(f"value_bench_versions_{name}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-base = _private_palace()
+base = _private("base", PLATFORM / "memory-palace" / "adapter.py")
 PLAN = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
 FOLDER, VERSIONS, CASES = PLAN["skill"]["folder"], PLAN["versions"], HERE / "cases"
+POOLS = {"first": CASES, "second": CASES / "second"}
 CONTROL, BASELINES, SUBJECT = "none", ("palace-a", "notes", "automem"), "palace-b"
 HOOK_ARM, DIRECT_ARMS = "palace-b-hook", ("direct-a", "direct-b")
 PALACE_ARMS = {"palace-a": "a", "palace-b": "b", HOOK_ARM: "b", "direct-a": "a", "direct-b": "b"}
@@ -87,12 +89,26 @@ def _as_base(arm):
     return "palace" if arm in PALACE_ARMS else arm
 
 
+def sealed(pool):
+    return json.loads((POOLS[pool] / "sealed.json").read_text(encoding="utf-8"))
+
+
 def records():
-    return base.records(PLAN["records"], PLAN["seed"])
+    if PLAN["pool"] == "first":
+        return base.records(PLAN["records"], PLAN["seed"])
+    recs = _private("pool", POOLS[PLAN["pool"]] / "author" / "pool.py").background(PLAN["records"])
+    if base.records_sha256(recs) != sealed(PLAN["pool"])["records_sha256"]:
+        raise RuntimeError(f"the background of the {PLAN['pool']} pool is not the sealed one")
+    return recs
+
+
+def pool_state(state):
+    """The seeded stores hold the background of one pool, so each pool has its own."""
+    return state if PLAN["pool"] == "first" else state / f"pool-{PLAN['pool']}"
 
 
 def build_templates(state, scales=PLAN["scales"], recs=None):
-    recs = recs or records()
+    recs, state = recs or records(), pool_state(state)
     base.build_templates(state, scales, recs, ("notes", "automem"))
     for arm in SMOKE_ARMS:
         name, original, folder = _store_arm(arm), base._arm_store, version_folder(arm)
@@ -120,6 +136,7 @@ def install_hook(sb):
 def prepare(arm, sb, case, state):
     """The arm's starting state. A direct arm gets its version where Claude Code finds a user's own skills; the others get the
     copy whose text is appended to the prompt."""
+    state = pool_state(state)
     if arm not in PALACE_ARMS:
         return base.prepare(arm, sb, case, state)
     folder, name = version_folder(arm), _store_arm(arm)
@@ -213,10 +230,10 @@ def generate(*args, **kwargs):
     raise RuntimeError("the pool is written by cases/author/pool.py")
 
 
-def load_cases():
+def load_cases(pool=None):
     """The direct cases of the test part belong to every test split, so one declared run holds both strata. The hook arm runs the
     cases of version B."""
-    cases = {k: v for name in ("calibration.json", "test.json") for k, v in json.loads((CASES / name).read_text(encoding="utf-8")).items()}
+    cases = {k: v for name in ("calibration.json", "test.json") for k, v in json.loads((POOLS[pool or PLAN["pool"]] / name).read_text(encoding="utf-8")).items()}
     for case in (c for split in cases.values() for c in split if SUBJECT in c["arms"]):
         case["arms"].append(HOOK_ARM)
     direct = cases.pop("test-direct")
@@ -240,16 +257,16 @@ def selfcheck(cases, folder):
 
 
 def check():
-    """The pinned versions, the sealed pool and the imported experiment must be as recorded."""
+    """The pinned versions, the sealed pools and the imported experiment must be as recorded."""
     problems = []
     for arm in ("palace-a", "palace-b") if not PLAN["calibration"]["open"] else ("palace-a",):
         try:
             version_folder(arm)
         except RuntimeError as err:
             problems.append(str(err))
-    sealed = json.loads((CASES / "sealed.json").read_text(encoding="utf-8"))["sha256"]
+    seals = [(digest, folder / name) for pool, folder in POOLS.items() for name, digest in sealed(pool)["sha256"].items()]
     frozen = [line.split("  ", 1) for line in (PLATFORM / "memory-palace" / "FROZEN.sha256").read_text().splitlines()]
-    for digest, path in [*((d, CASES / n) for n, d in sealed.items()), *((d, PLATFORM / n) for d, n in frozen if n.startswith("memory-palace/"))]:
+    for digest, path in [*seals, *((d, PLATFORM / n) for d, n in frozen if n.startswith("memory-palace/"))]:
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             problems.append(f"{path.relative_to(PLATFORM)} changed since it was sealed or frozen")
     return problems

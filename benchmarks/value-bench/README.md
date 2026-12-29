@@ -2,7 +2,7 @@
 
 `benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
 
-The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on a fresh pool; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on that same pool.
+The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on fresh pools; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on that same pool.
 
 ## Files
 
@@ -28,6 +28,7 @@ For comparing two versions: `ARMS[arm]["command"]`, the name of a skill the arm'
 ## What a run keeps and reports
 
 - **Final stores.** Each cell's store is kept as `stores/<cell>.tar.gz` in the run folder, after grading. The cell record names it, or the reason it could not be kept.
+- **Wrong values.** `score` also prints the wrong values of each arm in two groups: another value, and the right value with something added, such as a note's ID. Both are graded wrong; the counts are descriptive.
 - **Recall per fact.** `score` and a descriptive run print the share of single facts recalled beside the all-or-nothing workload rate. It is labelled as not the scored verdict.
 - **Session start.** Each session's record holds what every `SessionStart` hook printed, from the `hook_response` events that [stream-json output always includes](https://code.claude.com/docs/en/cli-reference).
 - **Direct invocation.** Cases of kind `direct` get their own pass counts and interval, and are in no verdict.

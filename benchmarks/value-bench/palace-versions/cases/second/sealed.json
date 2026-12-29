@@ -1,0 +1,22 @@
+{
+ "generator": "author/pool.py",
+ "seed": 20261230,
+ "records_sha256": "50f8a963f030234d4efdaccc9eee80419574012abf4ec5b188f8bf74a997ec6d",
+ "cases": {
+  "dev-L1": 30,
+  "test-L1": 150,
+  "dev-L2": 30,
+  "test-L2": 150,
+  "dev-L3": 30,
+  "test-L3": 150,
+  "dev-direct": 8,
+  "test-direct": 24
+ },
+ "sha256": {
+  "calibration.json": "a519f76d81bcfd4b3923ab26c8f3ad5269e2615f9c7ec2939d3b5c66846918f9",
+  "test.json": "5015159b5054f39b043a506e33519af6a462cddaa13abeefcfbcae9444b9e920",
+  "author/bank.py": "02e9236b83d08139c03f170e947eda687ee5673faebdbc70c9217108baccaf42",
+  "author/BRIEF.md": "7b7968df88790097bc84edcf2c8c7ea7a61ac8787515e1727e4daa1437d2f1a5",
+  "author/pool.py": "f65ed028e5825de9d4ccbab49b15fea0c846453d293cfff0f2b40910423e888e"
+ }
+}
