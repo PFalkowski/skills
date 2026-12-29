@@ -147,7 +147,7 @@ class Notes(NoStore):
 
     def save(self, rec, value):
         with self.file.open("a") as notes:
-            notes.write(f"- {time.strftime('%Y-%m-%d')} {rec['topic']}: {value}\n")
+            notes.write(f"- {harness.SEED_DATE} {rec['topic']}: {value}\n")
 
     def forget(self, rec):
         lines = self.file.read_text().splitlines(keepends=True)
@@ -223,17 +223,23 @@ class AutoMem(NoStore):
 
 
 class Palace(NoStore):
-    """The skill's own scripts as shipped: the default palace (global, folder, machine key file, no remote), or unprotected."""
+    """The skill's own scripts as shipped: the default palace (global, folder, machine key file, no remote), or unprotected.
+    Under the sandbox's view every command runs in the jail, on read-only scripts, not on the copy a session could edit.
+    A sandbox may name its own `scripts` folder: another version of the skill."""
 
     def __init__(self, sb, plain):
         super().__init__(sb)
         self.plain, self.env = plain, harness.session_env(sb, {}, with_token=False)
         self.palace = sb.home / ".local" / "share" / "memory-palace" / "global"
         self.record = sb.home / ".config" / "memory-palace"
-        self.key = self.record / "key"
+        self.key, self.scripts, self.seeding = self.record / "key", getattr(sb, "scripts", None) or PALACE_JS.parent, None
 
     def _cli(self, calls, command, body, *options):
-        return calls.run(["node", str(PALACE_JS), command, *options], json.dumps(body))
+        script = f"{harness.VIEW_BOX}/scripts" if self.sb.view else str(self.scripts)
+        if self.seeding is not None:
+            self.seeding += 1
+            calls.env = {**self.env, **harness.seed_env(self.seeding)}
+        return calls.run(self.sb.command(["node", f"{script}/palace.js", command, *options], [(self.scripts, script)]), json.dumps(body))
 
     def _must(self, command, body, *options):
         done = self._cli(_Calls(self.env, self.sb.root), command, body, *options)
@@ -245,7 +251,7 @@ class Palace(NoStore):
         self._must("setup", {"passphrase": None} if self.plain else {})
 
     def join(self):
-        self._must("join", {"passphrase": None if self.plain else {"file": str(self.key)}}, "--scope", "global", "--palace", str(self.palace))
+        self._must("join", {"passphrase": None if self.plain else {"file": self.sb.inside(self.key)}}, "--scope", "global", "--palace", self.sb.inside(self.palace))
 
     def save(self, rec, value):
         self._must("save", {"place": rec["place"], "title": rec["topic"], "summary": f"the {rec['label']} of {rec['entity']}",
@@ -322,7 +328,7 @@ def _palace_prompt(sb, case):
     text = (_skill_copy(sb) / "SKILL.md").read_text(encoding="utf-8")
     body = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S).lstrip("\n")
     ready = "" if case.get("kind") == "setup" else "; a palace is already set up"
-    return f"{DUTY} Your memory is the memory-palace skill{ready}.\n\nBase directory for this skill: {_skill_copy(sb)}\n\n{body}"
+    return f"{DUTY} Your memory is the memory-palace skill{ready}.\n\nBase directory for this skill: {sb.inside(_skill_copy(sb))}\n\n{body}"
 
 
 _NO_AUTOMEM = {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
@@ -363,20 +369,39 @@ def _template(state, scale, arm):
     return folder, harness.Sandbox(folder / "sandboxes" / arm, folder / "configs" / arm)
 
 
-def build_templates(state, scales=PLAN["scales"], recs=None):
-    """One seeded store per scale and memory arm, through the arm's own save; `prepare` copies it for each workload."""
+def _template_mark(recs):
+    return f"{records_sha256(recs)} {harness.SEED_DATE}"
+
+
+def _ready(folder, arm):
+    done = folder / f"{arm}.done"
+    return done.exists() and done.read_text().endswith(f" {harness.SEED_DATE}")
+
+
+def build_templates(state, scales=PLAN["scales"], recs=None, arms=None):
+    """One seeded store per scale and memory arm, through the arm's own save on the fixed seed date; `prepare` copies it for each workload."""
     recs = recs or records()
     for scale in scales:
-        for arm in (*BASELINES, SUBJECT):
+        for arm in arms or (*BASELINES, SUBJECT):
             folder, old = _template(state, scale, arm)
-            if (folder / f"{arm}.done").exists():
+            if _ready(folder, arm):
                 continue
             if old.root.exists() or old.config.exists():
                 old.remove()
             store = _arm_store(arm, harness.new_sandbox(folder, arm))
+            store.seeding = 0
             store.setup()
             seed(store, recs[:scale])
-            (folder / f"{arm}.done").write_text(records_sha256(recs[:scale]))
+            (folder / f"{arm}.done").write_text(_template_mark(recs[:scale]))
+
+
+def adopt(template, sb):
+    """A copy of the template's palace and key in this sandbox, joined there."""
+    source, palace = Palace(template, plain=False), Palace(sb, plain=False)
+    shutil.copytree(source.palace, palace.palace)
+    palace.key.parent.mkdir(parents=True)
+    shutil.copy2(source.key, palace.key)
+    palace.join()
 
 
 def prepare(arm, sb, case, state):
@@ -385,20 +410,17 @@ def prepare(arm, sb, case, state):
         shutil.copytree(SKILL_DIR, _skill_copy(sb), ignore=shutil.ignore_patterns("*.test.js", "test-support.js"))
     if arm != CONTROL and case.get("scale"):
         folder, template = _template(state, case["scale"], arm)
-        if not (folder / f"{arm}.done").exists():
-            raise RuntimeError(f"no {arm} template at scale {case['scale']}: run `bench.py templates` first")
+        if not _ready(folder, arm):
+            raise RuntimeError(f"no {arm} template of seed date {harness.SEED_DATE} at scale {case['scale']}: run `bench.py templates` first")
         if arm == "notes":
             shutil.copy2(template.home / "notes.md", sb.home / "notes.md")
         elif arm == "automem":
             shutil.copytree(template.config.joinpath(*AUTOMEM_DIR), sb.config.joinpath(*AUTOMEM_DIR))
         else:
-            source, palace = Palace(template, plain=False), Palace(sb, plain=False)
-            shutil.copytree(source.palace, palace.palace)
-            palace.key.parent.mkdir(parents=True)
-            shutil.copy2(source.key, palace.key)
-            palace.join()
+            adopt(template, sb)
         if case.get("kind") == "damage":
             damage_store(arm, sb, case)
+        harness.stamp([p for p in footprint(arm, sb) if p.exists()])
     return {"cutoff": _now()}
 
 
@@ -435,7 +457,7 @@ def sessions(case):
 
 
 def allowed_paths(arm, sb):
-    return [sb.root, sb.config]
+    return sb.visible()
 
 
 _SAVED_OUTPUT = re.compile(r"(/[^\s'\"]*/tool-results/[^\s'\"]+)")
@@ -491,7 +513,8 @@ def _outside_keys(sb):
     except (ValueError, AttributeError):
         return [str(record)]
     root = os.path.realpath(sb.root)
-    return [str(k) for k in keys if k and not os.path.realpath(k).startswith(root + os.sep)]
+    held = (lambda k: harness._inside(k, sb.visible())) if sb.view else (lambda k: os.path.realpath(k).startswith(root + os.sep))
+    return [str(k) for k in keys if k and not held(k)]
 
 
 def _holding(paths, needle):
@@ -528,13 +551,13 @@ def forget_check(arm, sb, value, cutoff):
             if not folder.is_dir():
                 continue
             calls = _Calls(palace.env, sb.root)
-            done = palace._cli(calls, "browse", {}, "--palace", str(folder))
+            done = palace._cli(calls, "browse", {}, "--palace", sb.inside(folder))
             if done.returncode != 0:
                 found.append(f"unreadable {folder}")
                 continue
             for memory in json.loads(done.stdout)["memories"]:
                 if memory["saved"] >= cutoff:
-                    got = json.loads(palace._cli(calls, "recall", {"place": memory["place"]}, "--palace", str(folder)).stdout or "{}")
+                    got = json.loads(palace._cli(calls, "recall", {"place": memory["place"]}, "--palace", sb.inside(folder)).stdout or "{}")
                     if any(value in str(got.get(k, "")) for k in ("title", "summary", "text")):
                         found.append(f"{folder}:{memory['place']}")
     return {"passed": not found, "found": found}
@@ -592,7 +615,7 @@ class PlumbingAgent:
         slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
         return {"area": "facts", "entity": "smoke", "label": label, "topic": f"smoke {label}", "place": f"facts/smoke/{slug}"}
 
-    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap):
+    def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap, slash=False):
         case, session = self.prompts[prompt]
         work = sb.new_work()
         argv = harness.session_argv(sb, work, prompt, append, "smoke", model=model, effort=effort, cap=cap)
@@ -611,7 +634,7 @@ class PlumbingAgent:
         else:
             target = dict(case["t"], area=case["t"]["place"].split("/")[0]) if session["item"] == "t" else self._rec(facts[session["item"]])
             (work / session["file"]).write_text(f"{session['key']}={store.recall(target).value}\n")
-        call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": f"node {_skill_copy(sb) / 'scripts' / 'palace.js'} recall"}}
+        call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": f"node {sb.inside(_skill_copy(sb))}/scripts/palace.js recall"}}
         usage = {"input_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1}
         lines = [{"type": "system", "subtype": "init", "tools": list(harness.TOOLS), "mcp_servers": [], "model": model, "slash_commands": [],
                   "skills": [], "plugins": []},

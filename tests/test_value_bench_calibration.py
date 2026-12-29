@@ -434,7 +434,7 @@ class LevelOption(unittest.TestCase):
         self.assertEqual(bench.resolve_split("dev", None), "dev")
 
     def test_every_level_split_exists_and_its_ids_carry_the_level(self):
-        for level in bench.LEVELS:
+        for level in ("L2", "L3", "L4", "L5"):
             for pool in ("dev", "reserve"):
                 chosen = bench.pick(self.cases, bench.resolve_split(pool, level))
                 self.assertEqual(len(chosen), 30)

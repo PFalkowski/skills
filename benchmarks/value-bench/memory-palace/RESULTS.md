@@ -200,7 +200,7 @@ A diagnosis read the transcripts of the palace arm; no model ran. Every need ite
 | Surfaced, not used | 41 | 11% | A tool result in the need session held the value, and the agent still did not write it into the file |
 | Written to another path | 5 | 1% | The right value was written to a file the grader does not read |
 
-The t fact was already in the store, so its failures are only the last four classes: 64 never looked, 9 surfaced and not used, 4 written elsewhere. By item, the failures were x 141 of 159, y 150 of 159 and t 77 of 159. Across the 160 workloads, the palace was called in 140 learn sessions but saved at least one fact in only 88 of them, and in 145 change sessions with a save in 104. It was called in 204 of the 480 need sessions. Issue [#606](https://github.com/PFalkowski/skills/issues/606) traces the two big classes to the skill text: its rule to save only at recorded moments and only recorded kinds made the agent skip plainly stated lasting facts even with a standing instruction to keep them, and its trigger for reading, "the task touches a subject the palace holds", is one the agent cannot check before it looks. The store is encrypted, so a plain file search cannot stand in for the look. #606 holds the proposed changes; they are skill text and merge only on a new benchmark.
+The t fact was already in the store, so its failures are only the last four classes: 64 never looked, 9 surfaced and not used, 4 written elsewhere. By item, the failures were x 141 of 159, y 150 of 159 and t 77 of 159. Across the 160 workloads, the palace was called in 140 learn sessions but saved at least one fact in only 89 of them, and in 145 change sessions with a save in 105. It was called in 204 of the 480 need sessions. Issue [#606](https://github.com/PFalkowski/skills/issues/606) traces the two big classes to the skill text: its rule to save only at recorded moments and only recorded kinds made the agent skip plainly stated lasting facts even with a standing instruction to keep them, and its trigger for reading, "the task touches a subject the palace holds", is one the agent cannot check before it looks. The store is encrypted, so a plain file search cannot stand in for the look. #606 holds the proposed changes; they are skill text and merge only on a new benchmark.
 
 ### Known faults, and what correcting them changes
 
@@ -212,14 +212,14 @@ The t fact was already in the store, so its failures are only the last four clas
 - 35 of the 640 dream sessions of the lessons run refused to open their input; this does not touch the palace arm.
 - Report recall per fact beside the all-or-nothing workload rate, which hides differences near zero.
 - Keep each cell's final store, so a later diagnosis does not depend on transcripts alone.
-- 6 of the 160 learn prompts open with "Notes for the session:", which made Haiku save to a scope that is then lost.
+- 6 of the 160 learn prompts open with "Notes for the session:". In 5 of the 6, Haiku saved to the session scope, which is then lost.
 
-None of these changes a verdict. With the five misgraded items counted right, the palace passes 0 of 159 workloads. As an upper bound, if every item of the "looked, not surfaced", "surfaced, not used" and "written to another path" classes were also counted right, 6 of 159 would pass, against 34 of 160 for built-in memory. Correcting the faults leaves the palace at 0.
+None of these changes a verdict. With the five misgraded items counted right, the palace passes 0 of 159 workloads. As an upper bound, if every item of the "looked, not surfaced", "surfaced, not used" and "written to another path" classes were also counted right, 5 of 159 would pass (the forget check included), against 34 of 160 for built-in memory. Correcting the faults leaves the palace at 0.
 
 ### Limits
 
 - Haiku 5.5 only, at medium effort, on one Claude Code version (2.1.358). Another model may use the skill better or worse.
-- Only requests that share no word with the stored fact (level L3). A request that reuses the stored words is a different, easier test and was not scored.
+- Only requests that share no content word with the stored fact (level L3). The request for the background fact still names its entity. A request that reuses the stored words is a different, easier test and was not scored.
 - The size of the loss is not stable. Built-in memory passed 34 and 19 of the same 160 cases in the two runs, so the gap to the palace could be about 0.21 or about 0.12 of the workloads. The sign did not change.
 - Recall per fact (the "All facts correct" column) is an after-the-fact check. The scored verdicts are workload pass rates.
 - The calibration did not predict the scored pool. On the calibration cases (30 dev and 30 reserve) the notes file passed 11 of 60 (0.18, interval 0.10 to 0.30) and built-in memory 23 of 60 (0.38, 0.26 to 0.52). On the scored cases they passed 4 of 158 and 34 of 160 (0.03 and 0.21).
