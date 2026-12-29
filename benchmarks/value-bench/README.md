@@ -2,7 +2,7 @@
 
 `benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
 
-The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; and [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on a fresh pool.
+The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on a fresh pool; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on that same pool.
 
 ## Files
 

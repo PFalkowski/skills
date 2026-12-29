@@ -99,7 +99,7 @@ python3 $VB score --adapter palace-versions --state <state> --run-id versions-pr
 
 **Size.** `efficient.py plan` (400 simulations, alpha 0.05, one suite, no control passes) gives 150 workloads a chance of 0.95 to 0.98 to show a true gain of 0.20 when A passes 0.15 to 0.60. For a gain of 0.15 the chance is 0.79 to 0.88. The production run shows a true loss of 0.20 with a chance of 0.85 to 0.96.
 
-A revised version B needs a fresh pool once this test split has been scored.
+A revised version B needs a fresh pool once this test split has been scored. [dream-versions](../dream-versions/README.md#the-pool-and-when-a-test-split-may-be-scored-twice) scores the same split with other subjects; its README has the rule for that.
 
 ## Not measured
 

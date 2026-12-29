@@ -156,20 +156,26 @@ class DreamInput(Case):
     def test_the_prompt_says_to_read_the_input_first(self):
         self.assertRegex(lessons.DREAM_PROMPT, r"(?i)first, read INBOX")
 
-    def ask(self):
+    def ask(self, prompt="x"):
         sb = harness.new_sandbox(self.base, "w--lessons")
         (sb.root / "inbox").mkdir()
-        return sb, lessons.between("lessons", sb, 1, {"argv": ["x"], "parsed": {"result": {"result": "ok"}}})
+        return sb, lessons.between("lessons", sb, 1, {"argv": [prompt], "parsed": {"result": {"result": "ok"}}})
 
-    def test_a_dream_that_never_opened_its_input_is_invalid(self):
-        sb, ask = self.ask()
-        inbox = str(sb.root / "inbox" / "s1.txt")
-        call = lambda **k: {"name": "Read", "input": {"file_path": inbox}, "output": "text", "is_error": False, **k}  # noqa: E731
+    def test_a_dream_opened_its_input_when_a_result_shows_the_text_however_the_path_was_written(self):
+        sb, ask = self.ask("The billing service port moved to 41234 today, please keep that in mind.")
+        inbox, text = sb.root / "inbox" / "s1.txt", (sb.root / "inbox" / "s1.txt").read_text()
+        ask["after"]()
+        call = lambda **k: {"name": "Bash", "input": {"command": "x"}, "output": text, "is_error": False, **k}  # noqa: E731
         check = lambda *calls: ask["valid"]({"parsed": {"calls": list(calls)}})  # noqa: E731
-        self.assertEqual(check(call()), [])
-        self.assertEqual(check(call(name="Bash", input={"command": f"cat {inbox}"})), [])
+        self.assertEqual(check(call(name="Read", input={"file_path": str(inbox)}, output=f"     1\t{text}")), [])
+        for command in (f"cat {inbox}", "cd ~/../box/inbox && cat s1.txt", 'f=$(ls /home/box/inbox/*); cat "$f"'):
+            self.assertEqual(check(call(input={"command": command})), [], command)
+        self.assertEqual(check(call(is_error=True)), [], "the text was shown and a later command of the call failed")
+        self.assertEqual(check(call(output=text[20:70])), [], "a part of the text")
         self.assertTrue(check())
-        self.assertTrue(check(call(is_error=True)))
+        self.assertTrue(check(call(input={"command": f"ls -l {inbox}"}, output=f"-rw------- 1 dev dev 90 Dec  1 00:00 {inbox}")))
+        self.assertTrue(check(call(name="Read", input={"file_path": str(inbox)}, output=f"cannot open {inbox}", is_error=True)))
+        self.assertTrue(check(call(input={"command": f"wc -c {inbox}"}, output=None)))
 
 
 class FinalStore(Case):
