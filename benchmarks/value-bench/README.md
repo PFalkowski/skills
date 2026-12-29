@@ -23,12 +23,13 @@ An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name
 
 Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev` and the scored `test-L` split, and a dev run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid. `between` may return its own `"valid"` for the extra session.
 
-For comparing two versions: `ARMS[arm]["command"]`, the name of a skill the arm's sessions start with a slash command (see Sessions below); `CALIBRATION_ARMS` and `SUBJECT_ARMS`, further arms the calibration allows or never runs; `SMOKE_ARMS`; and `DIRECT_ARMS`, the two arms of the cases of kind `direct`. `plan.json` may name the run's `arms` and the `primary` baseline whose verdict is the headline.
+For comparing two versions: `ARMS[arm]["command"]`, the name of a skill the arm's sessions start with a slash command (see Sessions below); `CALIBRATION_ARMS` and `SUBJECT_ARMS`, further arms the calibration allows or never runs; `SMOKE_ARMS`; `DIRECT_ARMS`, the two arms of the cases of kind `direct`; and `EXPLORATORY_ARMS`, arms that `score` reports with their intervals and keeps out of every verdict and out of the invalid share. `plan.json` may name the run's `arms` and the `primary` baseline whose verdict is the headline.
 
 ## What a run keeps and reports
 
 - **Final stores.** Each cell's store is kept as `stores/<cell>.tar.gz` in the run folder, after grading. The cell record names it, or the reason it could not be kept.
 - **Recall per fact.** `score` and a descriptive run print the share of single facts recalled beside the all-or-nothing workload rate. It is labelled as not the scored verdict.
+- **Session start.** Each session's record holds what every `SessionStart` hook printed, from the `hook_response` events that [stream-json output always includes](https://code.claude.com/docs/en/cli-reference).
 - **Direct invocation.** Cases of kind `direct` get their own pass counts and interval, and are in no verdict.
 
 Anything that needs no model, such as a scripts-only stage, belongs to the adapter.

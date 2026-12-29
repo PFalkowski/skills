@@ -502,6 +502,8 @@ def main(argv=None):
     print(json.dumps({"recall": report["recall"]}))
     if report["direct"]:
         print(json.dumps({"direct": report["direct"]}))
+    if report["exploratory"]:
+        print(json.dumps({"exploratory": report["exploratory"]}))
     if report["missing_cells"]:
         print(f"INVALID {len(report['missing_cells'])} declared cells have no record, first {report['missing_cells'][:10]}")
     return 1 if report["headline"].get("invalid") else 0

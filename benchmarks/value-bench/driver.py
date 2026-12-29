@@ -134,7 +134,7 @@ def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True, st
             "duration_ms": result.get("duration_ms"), "num_turns": result.get("num_turns"), "first_context": parsed["first_context"],
             "input_tokens": sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
             "output_tokens": usage.get("output_tokens", 0), "tool_calls": len(parsed["calls"]), "memory_calls": len(memory),
-            "memory_bytes": sum(len((c["output"] or "").encode()) for c in memory), "stderr": rec["stderr"]}
+            "memory_bytes": sum(len((c["output"] or "").encode()) for c in memory), "session_start": parsed["session_start"], "stderr": rec["stderr"]}
 
 
 def keep_store(adapter, arm, sb, path):
@@ -361,6 +361,47 @@ def recall_per_fact(cells):
             "arms": {arm: {k: counts[k] for k in sorted(counts, key=lambda k: (order.index(k) if k in order else -1, k))} for arm, counts in sorted(arms.items())}}
 
 
+def paired_difference(pairs, alpha):
+    """Of (first, last) pass flags: the last minus the first, with its paired interval."""
+    wins, losses = sum(b and not a for a, b in pairs), sum(a and not b for a, b in pairs)
+    return {"n": len(pairs), "wins": wins, "losses": losses, "effect": (wins - losses) / len(pairs),
+            "interval": stats.paired_interval(wins, losses, len(pairs), alpha)}
+
+
+def session_starts(cells):
+    """What the session-start hooks showed, per arm over the valid cells: the sessions they ran in, how many got a text, and its bytes."""
+    arms = {}
+    for cell in cells:
+        for rows in (s.get("session_start") for s in cell.get("sessions", []) if not cell["invalid"]):
+            if rows:
+                text, count = harness.start_text(rows), arms.setdefault(cell["arm"], {"sessions": 0, "shown": 0, "bytes": 0})
+                count["sessions"] += 1
+                count["shown"] += bool(text)
+                count["bytes"] += len(text.encode())
+    return arms
+
+
+def exploratory_report(adapter, by, expected, decision):
+    """Arms beside the comparison: pass counts, cost and the paired intervals of each minus the subject and minus each baseline. Their
+    cells are in no verdict, in no invalid share and in no other arm's numbers."""
+    report = {"label": "exploratory: not part of the scored verdict, with no correction for the extra comparisons", "arms": {}}
+    ok = lambda key: key in by and not by[key]["invalid"]  # noqa: E731
+    for arm in getattr(adapter, "EXPLORATORY_ARMS", ()):
+        cells = [c for (_, a), c in by.items() if a == arm]
+        if not cells:
+            continue
+        valid, minus = [c for c in cells if not c["invalid"]], {}
+        for other in (adapter.SUBJECT, *adapter.BASELINES):
+            pairs = [(by[c["case"], other]["grade"]["passed"], c["grade"]["passed"]) for c in valid if ok((c["case"], other))]
+            if pairs:
+                minus[other] = paired_difference(pairs, decision["alpha"])
+        report["arms"][arm] = {"cells": len(cells), "invalid": len(cells) - len(valid), "passed": sum(c["grade"]["passed"] for c in valid),
+                               "missing": sum(arm in own and (case, arm) not in by for case, own in expected.items()), "minus": minus,
+                               "median_cost_usd": statistics.median(map(AXES["cost_usd"], valid)) if valid else None,
+                               "session_starts": session_starts(cells).get(arm)}
+    return report if report["arms"] else None
+
+
 def direct_report(adapter, cells, decision):
     """The direct stratum: sessions that start with the skill's own command. Pass counts per arm and request, and the paired interval of
     the last arm minus the first. Descriptive: it is in no verdict."""
@@ -380,9 +421,7 @@ def direct_report(adapter, cells, decision):
     pairs = [(by[case, first], by[case, last]) for case, arm in by if arm == first and (case, last) in by]
     pairs = [(ok(a), ok(b)) for a, b in pairs if not a["invalid"] and not b["invalid"]]
     if pairs:
-        wins, losses = sum(b and not a for a, b in pairs), sum(a and not b for a, b in pairs)
-        report["difference"] = {"of": f"{last} minus {first}", "n": len(pairs), "wins": wins, "losses": losses,
-                                "effect": (wins - losses) / len(pairs), "interval": stats.paired_interval(wins, losses, len(pairs), decision["alpha"])}
+        report["difference"] = {"of": f"{last} minus {first}", **paired_difference(pairs, decision["alpha"])}
     return report
 
 
@@ -399,10 +438,11 @@ def score(adapter, cells, decision, declared=None):
     baselines = [b for b in adapter.BASELINES if b in decision.get("arms", adapter.BASELINES)]
     arms = (*(() if production else (adapter.CONTROL,)), *baselines, adapter.SUBJECT)
     by = {(c["case"], c["arm"]): c for c in cells}
-    work = [c for c in cells if c["kind"] == "workload"]
+    beside = getattr(adapter, "EXPLORATORY_ARMS", ())
+    work = [c for c in cells if c["kind"] == "workload" and c["arm"] not in beside]
     invalid = [f"{c['case']} {c['arm']}" for c in work if c["invalid"]]
     expected = declared if isinstance(declared, dict) else {w: arms for w in declared or ()}
-    missing = [f"{w} {a}" for w, own in expected.items() for a in own if (w, a) not in by]
+    missing = [f"{w} {a}" for w, own in expected.items() for a in own if a not in beside and (w, a) not in by]
     ids = sorted({c["case"] for c in work})
     complete = [w for w in ids if all((w, a) in by and not by[w, a]["invalid"] for a in arms)]
     passed = {(w, a): by[w, a]["grade"]["passed"] for w in complete for a in arms}
@@ -428,6 +468,7 @@ def score(adapter, cells, decision, declared=None):
             result.update(verdict="INVALID", reason=f"{len(missing)} declared cells have no record ({len(declared)} cases, {len(arms)} arms): the run is incomplete and is run again")
     report["headline"] = headline(report["primary"], production, decision.get("primary"))
     report["recall"], report["direct"] = recall_per_fact(cells), direct_report(adapter, cells, decision)
+    report["exploratory"] = exploratory_report(adapter, by, expected, decision)
     for scale in sorted({by[w, arms[0]]["scale"] for w in complete}):
         mine = [w for w in complete if by[w, arms[0]]["scale"] == scale]
         report["per_scale"][scale] = {

@@ -18,6 +18,7 @@ STATE = Path(os.environ.get("VB_STATE") or HOME / ".agent-state" / "skills" / "b
 CLAUDE = os.path.realpath(os.environ.get("VB_CLAUDE") or next(
     (c for c in ("/usr/lib/claude-code/claude", shutil.which("claude")) if c and Path(c).exists()), "claude"))
 TOOLS = ("Bash", "Read", "Write", "Edit")
+NO_START_HOOK = "the session-start hook did not fire: the stream holds no event of it"
 TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
 ENV_PASS = ("PATH", "LANG", "LC_ALL", "TERM")
 SANDBOX_ENV = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "TMPDIR",
@@ -242,7 +243,7 @@ def _tool_output(content):
 
 
 def parse_stream(lines):
-    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None}
+    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None, "session_start": []}
     calls = {}
     for line in lines:
         try:
@@ -252,6 +253,9 @@ def parse_stream(lines):
         kind = event.get("type")
         if kind == "system" and event.get("subtype") == "init":
             parsed["init"] = event
+        elif kind == "system" and event.get("subtype") == "hook_response" and event.get("hook_event") == "SessionStart":
+            parsed["session_start"].append({"hook": event.get("hook_name"), "stdout": event.get("stdout", ""), "exit_code": event.get("exit_code"),
+                                            "outcome": event.get("outcome")})
         elif kind == "assistant":
             message = event.get("message", {})
             if message.get("model"):
@@ -274,6 +278,45 @@ def parse_stream(lines):
             parsed["result"] = event
     parsed["models"] = sorted(parsed["models"])
     return parsed
+
+
+def start_text(rows):
+    """What the session-start hooks of one session gave it: the context field of a JSON answer, or the plain output."""
+    shown = []
+    for row in rows:
+        text = row["stdout"].strip()
+        try:
+            answer = json.loads(text)
+        except ValueError:
+            answer = None
+        if isinstance(answer, dict):
+            text = (answer.get("hookSpecificOutput") or {}).get("additionalContext") or ""
+        shown += [text] if text and row["exit_code"] == 0 else []
+    return "\n".join(shown)
+
+
+def fire_session_start(sb, settings):
+    """For a smoke with no model: runs the session-start hooks a new session runs, those whose matcher is absent or names `startup`."""
+    rows, work = [], sb.new_work()
+    payload = json.dumps({"hook_event_name": "SessionStart", "source": "startup", "session_id": str(uuid.uuid4()), "cwd": sb.inside(work)})
+    groups = json.loads(settings.read_text()).get("hooks", {}).get("SessionStart", [])
+    for hook in (h for g in groups if "startup" in g.get("matcher", "startup").split("|") for h in g["hooks"]):
+        command = [hook["command"], *hook["args"]] if "args" in hook else ["sh", "-c", hook["command"]]
+        done = subprocess.run([*jail_args(sb, work), "--", *command] if sb.view else command, input=payload, capture_output=True, text=True,
+                              env=session_env(sb, {}, with_token=False), cwd=work, timeout=hook.get("timeout", 60))
+        rows.append({"hook": "SessionStart:startup", "stdout": done.stdout, "exit_code": done.returncode, "outcome": "error" if done.returncode else "success"})
+    shutil.rmtree(work)
+    return rows
+
+
+def smoke_session_start(sb, settings, arm, declared):
+    """Fires the hooks, and fails when the arm's version does not show at a normal start the phrase it declares, or declares none and
+    shows something."""
+    rows = fire_session_start(sb, settings)
+    text = start_text(rows)
+    if declared not in text or (text and not declared):
+        raise RuntimeError(f"at a normal session start {arm} must show {declared or 'nothing'!r}, and it showed {text[:200]!r}")
+    return rows
 
 
 def session_problems(parsed, returncode, model):

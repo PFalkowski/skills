@@ -62,13 +62,19 @@ def _hook_output(sb):
     return sb.root / "hook" / "out"
 
 
+def with_start(settings):
+    """The hook also runs when a new session starts. Every session of a run is one, and the matcher of dream-lessons leaves it out."""
+    start = settings["hooks"]["SessionStart"][0]
+    return {"hooks": {**settings["hooks"], "SessionStart": [{**start, "matcher": f"startup|{start['matcher']}"}]}}
+
+
 def prepare(arm, sb, case, state):
-    """The arm's starting state. In a lessons arm every run of the prompt hook also leaves its output, empty or not, for `valid`."""
+    """The arm's starting state, with the hook registered for a normal session start too. In a lessons arm every run of the prompt hook also leaves its output, empty or not, for `valid`."""
     context = _call("prepare", arm, sb, case, state)
     if arm in VERSION_ARMS:
         sb.arm, sb.version, sb.injected, path = arm, lessons(arm), {}, plain.settings_path(sb)
         _hook_output(sb).parent.mkdir()
-        settings = json.loads(path.read_text())
+        settings = with_start(json.loads(path.read_text()))
         hook = settings["hooks"]["UserPromptSubmit"][0]["hooks"][0]
         hook["command"] = f"out=$({hook['command']}); code=$?; printf '\\036%s' \"$out\" >> {sb.inside(_hook_output(sb))}; printf '%s' \"$out\"; exit $code"
         path.write_text(json.dumps(settings, indent=1))
@@ -90,7 +96,7 @@ def valid(arm, sb, rec):
     runs = path.read_text(encoding="utf-8").split("\x1e")[1:] if path.exists() else []
     path.unlink(missing_ok=True)
     sb.injected[rec["argv"][-1]] = "\n".join(filter(None, map(injected_text, runs)))
-    return [] if runs else ["the hook did not fire: it left no output"]
+    return ([] if runs else ["the hook did not fire: it left no output"]) + ([] if rec["parsed"]["session_start"] else [harness.NO_START_HOOK])
 
 
 def injection(session, text):
@@ -116,7 +122,7 @@ def generate(*args, **kwargs):
 def load_cases():
     """The workloads of the palace-versions pool, with the two lessons arms in the place of the two palace arms."""
     names = {"palace-a": "lessons-a", "palace-b": "lessons-b"}
-    return {split: [{**c, "arms": [names.get(a, a) for a in c["arms"]]} for c in cases if c["kind"] == "workload"]
+    return {split: [{**c, "arms": [names.get(a, a) for a in c["arms"] if names.get(a, a) in ARMS]} for c in cases if c["kind"] == "workload"]
             for split, cases in pool.load_cases().items() if split != "dev-direct"}
 
 
@@ -128,16 +134,19 @@ def check():
 
 class PlumbingAgent:
     """The scripted agent of dream-lessons, over the version the sandbox holds. A paraphrased prompt may rightly inject nothing, so each
-    need session also asks the hook in the words the fact is stored under, where every version must show the value."""
+    need session also asks the hook in the words the fact is stored under, where every version must show the value. Each session first
+    runs the session-start hook, which must show the phrase the version declares, or nothing; a dream session has no hooks."""
 
     def __init__(self, cases):
         self.cases = cases
         self.needs = {s["prompt"]: (c["t"]["topic"] if s["item"] == "t" else c["facts"][s["item"]]["label"], s["expected"])
                       for c in cases for s in c["sessions"] if s["kind"] == "need"}
 
-    def __call__(self, sb, prompt, *args, **kwargs):
-        agent = sb.version.PlumbingAgent(self.cases)
-        rec = agent(sb, prompt, *args, **kwargs)
+    def __call__(self, sb, prompt, *args, settings=None, **kwargs):
+        agent, version = sb.version.PlumbingAgent(self.cases), VERSIONS[VERSION_ARMS[sb.arm]]
+        started = harness.smoke_session_start(sb, settings, sb.arm, version.get("start_text", "")) if settings else []
+        rec = agent(sb, prompt, *args, settings=settings, **kwargs)
+        rec["parsed"]["session_start"] = started
         if prompt in self.needs:
             self._probe(agent, sb, Path(rec["work"]), *self.needs[prompt])
         return rec

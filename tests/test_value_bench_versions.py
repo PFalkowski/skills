@@ -5,6 +5,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -167,7 +168,7 @@ class Gates(unittest.TestCase):
         plan = {**pva.PLAN, "calibration": {**pva.PLAN["calibration"], "open": True}}
         self.assertEqual(bench.gate_problems("palace-versions", pva, "dev-L2", ["none", "palace-a"], plan), [])
         self.assertEqual(bench.gate_problems("palace-versions", pva, "dev-direct", ["direct-a"], plan), [])
-        for split, arm in (("dev-L2", "palace-b"), ("dev-direct", "direct-b"), ("test-L2", "palace-a")):
+        for split, arm in (("dev-L2", "palace-b"), ("dev-L2", "palace-b-hook"), ("dev-direct", "direct-b"), ("test-L2", "palace-a")):
             self.assertTrue(bench.gate_problems("palace-versions", pva, split, [arm], plan))
 
     def test_a_direct_case_runs_its_own_arms_only(self):
@@ -184,6 +185,9 @@ class Declare(unittest.TestCase):
         self.assertTrue(set(production["cases"]) < set(suite["cases"]))
         self.assertEqual((suite["production"], production["production"]), (False, True))
         self.assertFalse(plan["calibration"]["open"])
+        self.assertIn("palace-b-hook", suite["arms"])
+        self.assertEqual(production["arms"], ["palace-a", "palace-b", "direct-a", "direct-b"])
+        self.assertEqual(plan["stage2"]["primary"], "palace-a")
         for model, entry in plan["stage2"]["runs"].items():
             chosen = [c for c in pva.load_cases()["test-L2"] if c["id"] in entry["cases"]]
             self.assertEqual(bench.scored_problems(pva, plan, "test-L2", chosen, entry["arms"], model, entry["workers"]), [])
@@ -204,7 +208,7 @@ class Declare(unittest.TestCase):
 
 
 class Score(unittest.TestCase):
-    def test_the_interval_of_b_minus_a_and_of_b_minus_each_baseline(self):
+    def report(self, hook_passes=None, hook_invalid=0):
         zero = {"input_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1}
         decision = {**pva.PLAN["stage2"], "arms": list(pva.STAGE2_ARMS)}
         rate = {"none": 0, "notes": 40, "automem": 60, "palace-a": 50, "palace-b": 110}
@@ -215,7 +219,32 @@ class Score(unittest.TestCase):
                     "grade": {"passed": passed, "items": [{"item": "x", "outcome": "correct" if passed else "wrong"}]}, **more}
         cells = [cell(f"w{n:03d}", a, "workload", n < r) for a, r in rate.items() for n in range(150)]
         cells += [cell(f"d{n}", a, "direct", a == "direct-b" or n < 3, request="save") for a in pva.DIRECT_ARMS for n in range(8)]
-        report = driver.score(pva, cells, decision, {"w000": list(rate), "d0": list(pva.DIRECT_ARMS)})
+        if hook_passes is not None:
+            hook = [cell(f"w{n:03d}", "palace-b-hook", "workload", n < hook_passes) for n in range(149)]
+            for c in hook:
+                c["sessions"][0]["session_start"] = [{"hook": "SessionStart:startup", "stdout": "index", "exit_code": 0, "outcome": "success"}]
+            for c in hook[:hook_invalid]:
+                c["invalid"] = ["s1: x"]
+            cells += hook
+        return driver.score(pva, cells, decision, {**{f"w{n:03d}": [*rate, "palace-b-hook"] for n in range(150)}, "d0": list(pva.DIRECT_ARMS)})
+
+    def test_the_hook_arm_is_exploratory_and_never_moves_the_verdict(self):
+        without, whole, faulty = self.report(), self.report(130), self.report(130, hook_invalid=30)
+        for report in (whole, faulty):
+            for key in ("primary", "headline", "void", "missing_cells", "invalid_cells", "invalid_share", "clusters", "arms"):
+                self.assertEqual(report[key], without[key], key)
+        found = whole["exploratory"]
+        self.assertIn("exploratory", found["label"])
+        arm = found["arms"]["palace-b-hook"]
+        self.assertEqual((arm["passed"], arm["cells"], arm["invalid"], arm["missing"]), (130, 149, 0, 1))
+        self.assertEqual(set(arm["minus"]), {"palace-b", "palace-a", "notes", "automem"})
+        self.assertEqual((arm["minus"]["palace-b"]["n"], arm["minus"]["palace-b"]["wins"], arm["minus"]["palace-b"]["losses"]), (149, 20, 0))
+        self.assertGreater(arm["minus"]["palace-b"]["interval"][0], 0)
+        self.assertEqual(arm["session_starts"], {"sessions": 149, "shown": 149, "bytes": 745})
+        self.assertEqual((faulty["exploratory"]["arms"]["palace-b-hook"]["invalid"], faulty["exploratory"]["arms"]["palace-b-hook"]["minus"]["palace-a"]["n"]), (30, 119))
+
+    def test_the_interval_of_b_minus_a_and_of_b_minus_each_baseline(self):
+        report = self.report()
         verdict = report["primary"]["palace-a"]
         self.assertEqual((set(report["primary"]), verdict["verdict"]), ({"palace-a", "notes", "automem"}, "IMPROVEMENT"))
         self.assertAlmostEqual(verdict["effect"], 0.4)
@@ -235,7 +264,7 @@ class Freeze(unittest.TestCase):
 class Pinned(unittest.TestCase):
     def test_declare_refuses_a_version_b_with_the_content_of_version_a_and_writes_nothing(self):
         before = hashlib.sha256((HERE / "plan.json").read_bytes()).hexdigest()
-        argv = ["--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30"]
+        argv = ["--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30", "--b-start-text", "index of"]
         with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(declare, "git", return_value=PINNED):
             self.assertEqual(declare.main(argv), 1)
         self.assertIn("same content as version A", out.getvalue())
@@ -244,12 +273,64 @@ class Pinned(unittest.TestCase):
     def test_the_pins_and_the_seal_hold(self):
         self.assertEqual(pva.check(), [])
 
+    def fake_b(self, folder, printed):
+        """A small version B whose reminder hook prints `printed` before the reminder of version A."""
+        target = folder / "memory-palace"
+        shutil.copytree(pva.version_folder("palace-a"), target)
+        hook = target / "scripts" / "lib" / "hook.js"
+        source, start = hook.read_text(), "function remind(text, env) {\n"
+        self.assertIn(start, source)
+        hook.write_text(source.replace(start, f"function remind(text, env) {{ return {json.dumps(printed)} + reminder(text, env); }}\n\nfunction reminder(text, env) {{\n"))
+        return target, pva.content_sha256(target)
+
+    def smoke_b(self, tmp, printed, prints):
+        (folder, sha), real = self.fake_b(tmp / f"b-{len(printed)}", printed), pva.export
+        case, out = next(c for c in pva.load_cases()["dev-L2"] if c["scale"] == 10), tmp / f"out-{len(printed)}"
+        with mock.patch.dict(pva.VERSIONS, {"b": {"commit": "b", "sha256": sha, "start_text": prints}}), \
+                mock.patch.object(pva, "SMOKE_ARMS", ("palace-b", "palace-b-hook")), \
+                mock.patch.object(pva, "export", lambda commit: (folder, sha) if commit == "b" else real(commit)):
+            pva.build_templates(tmp / "state", [10])
+            return bench.smoke(pva, tmp / "state", [case], out), {p.stem.split("--")[1]: json.loads(p.read_text()) for p in (out / "cells").glob("*.json")}
+
+    @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
+    def test_the_hook_arm_shows_the_index_and_the_same_version_without_it_does_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, cells = self.smoke_b(Path(tmp), "index of the palace\n", "index of the palace")
+            self.assertEqual((len(result["passed"]), result["failed"]), (1, []))
+            for session in cells["palace-b-hook"]["sessions"]:
+                (row,) = session["session_start"]
+                self.assertRegex(row.pop("stdout"), r"\Aindex of the palace\nmemory-palace: .*\nglobal palace: ")
+                self.assertEqual(row, {"hook": "SessionStart:startup", "exit_code": 0, "outcome": "success"})
+            self.assertEqual([s["session_start"] for s in cells["palace-b"]["sessions"]], [[]] * 5)
+            for arm, wanted in (("palace-b", False), ("palace-b-hook", True)):
+                argv = cells[arm]["sessions"][0]["argv"]
+                self.assertEqual("--settings" in argv and argv[argv.index("--settings") + 1] == "/home/dev/.claude/settings.json", wanted)
+            result, _ = self.smoke_b(Path(tmp), "", "index of the palace")
+            self.assertRegex(" ".join(result["failed"]), "palace-b-hook must show 'index of the palace', and it showed 'memory-palace: ")
+
+    @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
+    def test_the_skill_installs_the_hook_in_the_settings_of_the_sandbox_and_in_no_other_arm(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(pva.VERSIONS, {"b": pva.VERSIONS["a"]}):
+            pva.build_templates(Path(tmp) / "state", [10])
+            case, written = next(c for c in pva.load_cases()["dev-L2"] if c["scale"] == 10), {}
+            for arm in ("palace-a", "palace-b", "palace-b-hook"):
+                sb = harness.new_sandbox(Path(tmp) / "cells", arm, view=True)
+                pva.prepare(arm, sb, case, Path(tmp) / "state")
+                written[arm] = json.loads((sb.config / "settings.json").read_text()) if (sb.config / "settings.json").exists() else None
+            hook = {"type": "command", "command": "node", "args": ["/home/box/skill/memory-palace/scripts/palace.js", "remind"], "timeout": 10}
+            self.assertEqual(written, {"palace-a": None, "palace-b": None, "palace-b-hook": {"hooks": {"SessionStart": [{"hooks": [hook]}]}}})
+
+    def test_a_hook_session_without_a_session_start_event_is_invalid(self):
+        silent = {"argv": ["p"], "parsed": {"session_start": []}}
+        self.assertEqual(pva.valid("palace-b-hook", None, silent), [harness.NO_START_HOOK])
+        self.assertEqual(pva.valid("palace-b", None, silent), [])
+
     @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
     def test_both_versions_run_through_the_driver_with_a_scripted_agent(self):
         cases = pva.load_cases()
         chosen = [next(c for c in cases["dev-L2"] if c["scale"] == 10)]
         chosen += [dict(next(c for c in cases["dev-direct"] if c["request"] == r)) for r in pool.REQUESTS]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(pva.VERSIONS, {"b": pva.VERSIONS["a"]}), \
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(pva.VERSIONS, {"b": {**pva.VERSIONS["a"], "start_text": "memory-palace: "}}), \
                 mock.patch.object(pva, "SMOKE_ARMS", tuple(pva.PALACE_ARMS)):
             state = Path(tmp) / "state"
             pva.build_templates(state, [10, 100])

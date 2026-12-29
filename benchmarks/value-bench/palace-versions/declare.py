@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Closes the calibration and declares the scored runs: `declare.py --level L2 --model claude-haiku-5-5 --version-b COMMIT
---a-passed 12 --none-passed 0 --of 30`. It pins version B by commit and content hash, takes the whole test split of the level for the
+--a-passed 12 --none-passed 0 --of 30 --b-start-text PHRASE`. It pins version B by commit and content hash, takes the whole test split of the level for the
 suite and a seeded draw of 101 cases for the production model, and sets the budget. It runs no session. Freeze and commit after it."""
 import argparse
 import json
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import adapter  # noqa: E402
 
-WORKERS = {"suite": 10, "production": 8}
+WORKERS = {"suite": 12, "production": 8}
 
 
 def git(*args):
@@ -79,6 +79,8 @@ def main(argv=None):
     parser.add_argument("--a-passed", required=True, type=int, help="calibration workloads version A passed at this level on this model")
     parser.add_argument("--none-passed", required=True, type=int)
     parser.add_argument("--of", required=True, type=int, help="calibration workloads run")
+    parser.add_argument("--b-start-text", required=True, help="a phrase that only the index of version B holds, which its hook must show when a new "
+                        "session starts, or an empty string when the hook must show nothing then; the smoke holds it to that")
     parser.add_argument("--departure", help="why a rate outside the band is taken")
     args = parser.parse_args(argv)
     plan, problems = json.loads((HERE / "plan.json").read_text(encoding="utf-8")), adapter.check()
@@ -95,7 +97,7 @@ def main(argv=None):
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
     result = {"level": args.level, "model": args.model, "a_passed": args.a_passed, "none_passed": args.none_passed, "of": args.of, "departure": args.departure}
-    plan = declare(plan, args.level, args.model, {"commit": commit, "sha256": sha}, adapter.load_cases(), result)
+    plan = declare(plan, args.level, args.model, {"commit": commit, "sha256": sha, "start_text": args.b_start_text}, adapter.load_cases(), result)
     (HERE / "plan.json").write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"declared": {m: {"name": r["name"], "cases": len(r["cases"]), "arms": r["arms"]} for m, r in plan["stage2"]["runs"].items()},
                       "projected_usd": plan["stage2"]["projection"]["runs_usd"], "budget_usd": plan["stage2"]["budget"]["total_usd"]}, indent=1))
