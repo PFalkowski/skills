@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Closes the calibration and declares the scored runs: `declare.py --level L2 --model claude-haiku-5-5 --version-b COMMIT
---a-passed 12 --none-passed 0 --of 30 --b-start-text PHRASE`. It pins version B by commit and content hash, takes the whole test split of the level for the
-suite and a seeded draw of 101 cases for the production model, and sets the budget. It runs no session. Freeze and commit after it."""
+"""Closes the calibration and declares the scored runs: `declare.py --pool first --level L2 --model claude-haiku-5-5
+--version-b COMMIT --a-passed 12 --none-passed 0 --of 30 --b-start-text PHRASE`. The pool is one no version B was declared on yet. It
+pins version B by commit and content hash, takes the whole test split of the level for the suite and a seeded draw of 101 cases for the
+production model, and sets the budget. It runs no session. Freeze and commit after it."""
 import argparse
 import json
 import math
@@ -33,6 +34,14 @@ def rate_problems(plan, passed, none, of, departure):
     return problems
 
 
+def spent_pools(plan):
+    return {*plan["spent_pools"], *([] if plan["calibration"]["open"] else [plan["pool"]])}
+
+
+def pool_problems(plan, pool):
+    return [f"the {pool} pool has a declared version B already: a revised version needs a fresh pool"] if pool in spent_pools(plan) else []
+
+
 def draw_production(cases, seed, per_scale):
     rng = random.Random(f"{seed}-production")
     chosen = [c["id"] for scale, count in per_scale.items() for c in rng.sample([c for c in cases if c["scale"] == int(scale)], count)]
@@ -54,7 +63,8 @@ def projected(plan, model, entry, cases):
     return sum(arm_cost(a) * (share if c["kind"] == "direct" else 1) for c in cases if c["id"] in entry["cases"] for a in entry["arms"] if a in c["arms"])
 
 
-def declare(plan, level, model, version_b, cases, result):
+def declare(plan, level, model, version_b, cases, result, pool):
+    """Of the plan as it stands: an earlier declaration's budget stays in the total, because the ledger still holds what it spent."""
     stage, split = plan["stage2"], cases[f"test-{level}"]
     workloads, direct = [c for c in split if c["kind"] == "workload"], [c for c in split if c["kind"] == "direct"]
     runs = {model: run_entry(plan, model, "suite", list(adapter.STAGE2_ARMS), workloads, direct)}
@@ -64,15 +74,17 @@ def declare(plan, level, model, version_b, cases, result):
                                                     [c for c in workloads if c["id"] in drawn], direct)
     cost = {m: round(projected(plan, m, entry, split), 2) for m, entry in runs.items()}
     allowed = math.ceil(sum(cost.values()) * stage["projection"]["safety"])
+    plan.update(pool=pool, spent_pools=sorted({*spent_pools(plan), pool}))
     plan["versions"]["b"], plan["calibration"] = version_b, {**plan["calibration"], "open": False, "result": result}
     stage.update(model=model, runs=runs, declared={**stage["declared"], "split": f"test-{level}", "level": level})
     stage["projection"]["runs_usd"] = cost
-    stage["budget"].update(total_usd=plan["calibration"]["budget_usd"] + allowed, stage2_usd=plan["calibration"]["budget_usd"] + allowed)
+    stage["budget"].update(total_usd=stage["budget"]["total_usd"] + allowed, stage2_usd=stage["budget"]["stage2_usd"] + allowed)
     return plan
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pool", required=True, choices=sorted(adapter.POOLS), help="the pool whose test split the runs score")
     parser.add_argument("--level", required=True, choices=("L1", "L2", "L3"))
     parser.add_argument("--model", required=True, choices=sorted(adapter.PLAN["calibration"]["models"]))
     parser.add_argument("--version-b", required=True, help="the commit of the branch that holds version B; fetch it first")
@@ -91,15 +103,14 @@ def main(argv=None):
         problems.append("version B has the same content as version A")
     if adapter.export(git("rev-parse", "origin/main"))[1] != pinned:
         problems.append("the skill on origin/main is no longer version A: pin A again and calibrate again")
-    if not plan["calibration"]["open"]:
-        problems.append("the runs are declared already: a revised version needs a fresh pool")
+    problems += pool_problems(plan, args.pool)
     if problems:
         print("\n".join(f"REFUSED {p}" for p in problems))
         return 1
     result = {"level": args.level, "model": args.model, "a_passed": args.a_passed, "none_passed": args.none_passed, "of": args.of, "departure": args.departure}
-    plan = declare(plan, args.level, args.model, {"commit": commit, "sha256": sha, "start_text": args.b_start_text}, adapter.load_cases(), result)
+    plan = declare(plan, args.level, args.model, {"commit": commit, "sha256": sha, "start_text": args.b_start_text}, adapter.load_cases(args.pool), result, args.pool)
     (HERE / "plan.json").write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({"declared": {m: {"name": r["name"], "cases": len(r["cases"]), "arms": r["arms"]} for m, r in plan["stage2"]["runs"].items()},
+    print(json.dumps({"pool": args.pool, "declared": {m: {"name": r["name"], "cases": len(r["cases"]), "arms": r["arms"]} for m, r in plan["stage2"]["runs"].items()},
                       "projected_usd": plan["stage2"]["projection"]["runs_usd"], "budget_usd": plan["stage2"]["budget"]["total_usd"]}, indent=1))
     return 0
 

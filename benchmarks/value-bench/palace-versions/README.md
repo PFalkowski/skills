@@ -1,6 +1,6 @@
 # palace-versions: two versions of the memory-palace skill
 
-Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? The [first experiment](../memory-palace/README.md) scored one version against the baselines, and its test pool is spent. This folder has a fresh pool and takes two pinned versions. **No session of this folder has run yet.**
+Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? The [first experiment](../memory-palace/README.md) scored one version against the baselines, and its test pool is spent. This folder has two fresh pools and takes two pinned versions. **No session of this folder has run yet.**
 
 ## Arms
 
@@ -24,7 +24,11 @@ The arm runs in the suite only, on the suite's model. `score` prints it under `e
 
 The cell record keeps what the hook printed under `session_start` of each session. A session of this arm with no such event is invalid. Version A's hook already prints a reminder of two lines, so `declare.py` takes `--b-start-text`, a phrase that only version B's index holds, and the smoke test fails when the hook does not show it.
 
-## The pool
+## The pools
+
+`pool` in [plan.json](plan.json) names the pool a run uses: its cases, its background facts and its seeded stores. `declare.py --pool` sets it. A pool takes one declared version B; `declare.py` lists the used ones under `spent_pools` and refuses them. A run recorded on an earlier pool is scored at its own freeze commit, in a checkout of that commit.
+
+### The first pool
 
 One [author bank](cases/author/bank.py) holds 143 stated facts and the wording of 30 kinds of background fact. [pool.py](cases/author/pool.py) draws the calibration sample and the sealed test split from it at random. The two parts share no case, no background entity and no stated fact. [BRIEF.md](cases/author/BRIEF.md) says what the author had seen: not version B, but the aggregate results of version A.
 
@@ -38,6 +42,16 @@ One [author bank](cases/author/bank.py) holds 143 stated facts and the wording o
 Every workload of a level has another target entity, so workloads and independent clusters are the same number. The stores hold 10, 100, 1,000 or 10,000 facts (3, 9, 9 and 9 calibration cases per level; 7, 43, 50 and 50 test cases). L1 leaves out the ticket kind, whose stored label calls a whole id a prefix.
 
 `python3 benchmarks/value-bench/palace-versions/cases/author/pool.py --check` checks the authoring rules and that the committed files are what the bank and the seed give.
+
+### The second pool
+
+[cases/second](cases/second/author/BRIEF.md) is for a revised version B. It has the levels, rules, scales and sizes of the first pool and comes out of the same generator, with its own seed and its own [bank](cases/second/author/bank.py) of 143 stated facts. It must be as hard as the first pool, because the calibration of version A was taken there:
+
+- each stated fact is the twin of one line of the first bank: the same kind, sentence shape and length, about another subject;
+- every other wording of a case, and the families of background facts, are the first bank's own;
+- on each test split the mean length of every kind of request is within 5 percent of the first pool's, and the share of a request's content words that stand in the stored label is within 0.05. `--hardness` prints both.
+
+`python3 benchmarks/value-bench/palace-versions/cases/second/author/pool.py --check` checks all of that and the authoring rules. It also checks that no case, entity, stated fact or value is shared with an earlier pool, the background facts included. No model has run on it, so equal difficulty is measured on the text only.
 
 ## Direct invocation
 
@@ -85,7 +99,7 @@ The limit is far above the projection because the guard also reserves the most t
 
 ```sh
 git fetch origin <branch of version B>
-python3 benchmarks/value-bench/palace-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
+python3 benchmarks/value-bench/palace-versions/declare.py --pool <first or second> --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
 python3 $VB freeze --adapter palace-versions
 git add benchmarks/value-bench/palace-versions && git commit -m "Declare the scored runs of the palace versions"
 python3 $VB templates --adapter palace-versions --state <state>
@@ -110,7 +124,7 @@ The hook arm is priced like `palace-b`: $2.31, $24.45 or $46.95 of the suite. Th
 
 **Size.** `efficient.py plan` (400 simulations, alpha 0.05, one suite, no control passes) gives 150 workloads a chance of 0.95 to 0.98 to show a true gain of 0.20 when A passes 0.15 to 0.60. For a gain of 0.15 the chance is 0.79 to 0.88. The production run shows a true loss of 0.20 with a chance of 0.85 to 0.96.
 
-A revised version B needs a fresh pool once this test split has been scored. [dream-versions](../dream-versions/README.md#the-pool-and-when-a-test-split-may-be-scored-twice) scores the same split with other subjects; its README has the rule for that.
+A revised version B needs a fresh pool once a test split has been scored: declare it with `--pool second`, on the level, the model and the pass counts of the calibration of version A, and give its runs new ids. The new budget adds to the old one, because the ledger in `<state>` keeps what the first runs spent. `templates` then seeds the second pool's stores beside the first's, which takes as long as the first time. [dream-versions](../dream-versions/README.md#the-pool-and-when-a-test-split-may-be-scored-twice) scores the same splits with other subjects; its README has the rule for that.
 
 ## Not measured
 

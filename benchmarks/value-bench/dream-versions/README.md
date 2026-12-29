@@ -20,9 +20,9 @@ A version is the folder `dream/scripts` of a commit, pinned by the commit and by
 
 ## The pool, and when a test split may be scored twice
 
-The cases are the 90 calibration and 450 test workloads of palace-versions, at the levels L1, L2 and L3 described [there](../palace-versions/README.md#the-pool). The direct cases call `/memory-palace` and are left out.
+The cases are the 90 calibration and 450 test workloads of one pool of palace-versions, the one `pool` in this folder's [plan.json](plan.json) names, at the levels L1, L2 and L3 described [there](../palace-versions/README.md#the-pools). The direct cases call `/memory-palace` and are left out.
 
-Both comparisons may score the same test split, because each has its own subjects. **The rule: one family's scored run leaves the split usable for the other only if nobody revised a version, of either skill, after reading results of that split.** Once somebody did, the split is spent for both, and the next comparison needs a fresh pool. So pin version B of both skills before the first score of either is read, or do not change a version after it.
+Both comparisons may score the same test split, because each has its own subjects. **The rule: one family's scored run leaves the split usable for the other only if nobody revised a version, of either skill, after reading results of that split.** Once somebody did, the split is spent for both, and the next comparison needs a fresh pool: `declare.py --pool second`. Each folder's `declare.py` refuses only the pools its own plan has used, so the other folder's use is yours to check. So pin version B of both skills before the first score of either is read, or do not change a version after it.
 
 ## The index at session start
 
@@ -73,7 +73,7 @@ The limit is far above the projection because the guard also reserves the most t
 
 ```sh
 git fetch origin <branch of version B>
-python3 benchmarks/value-bench/dream-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
+python3 benchmarks/value-bench/dream-versions/declare.py --pool <first or second> --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30 --b-start-text <phrase>
 python3 $VB freeze --adapter dream-versions
 git add benchmarks/value-bench/dream-versions && git commit -m "Declare the scored runs of the dream versions"
 python3 $VB templates --adapter dream-versions --state <state>

@@ -1,4 +1,6 @@
 {
+ "pool": "first",
+ "spent_pools": [],
  "seed": 20261229,
  "records": 10000,
  "records_sha256": "9b1759b5f8f961f220cc0a8f7b4fb41f06e61ddc11a7cba4d03adf0bd09cc78b",

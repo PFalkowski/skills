@@ -472,19 +472,21 @@ def main(argv=None):
     if not record or record.get("freeze_commit") != freeze_commit(frozen):
         print(f"REFUSED the run was not recorded under the freeze commit {freeze_commit(frozen) or 'none'}: it is not scored")
         return 1
+    cells, cases = driver.load_cells(out), adapter.load_cases().get(record["split"], [])
     if record.get("descriptive"):
-        report = driver.descriptive(driver.load_cells(out))
+        report = {**driver.descriptive(cells), "wrong_values": driver.wrong_values(cells, cases)}
         (out / "score.json").write_text(json.dumps(report, indent=1))
         print(json.dumps(report, indent=1))
         return 0
-    declared, own = record.get("cases"), {c["id"]: c["arms"] for c in adapter.load_cases().get(record["split"], []) if "arms" in c}
+    declared, own = record.get("cases"), {c["id"]: c["arms"] for c in cases if "arms" in c}
     if own and declared:
         declared = {i: [a for a in record["arms"] if a in own.get(i, record["arms"])] for i in declared}
     try:
-        report = driver.score(adapter, driver.load_cells(out), run_decision(plan, record["model"], record["split"]), declared)
+        report = driver.score(adapter, cells, run_decision(plan, record["model"], record["split"]), declared)
     except ValueError as err:
         print(f"REFUSED {err}")
         return 1
+    report["wrong_values"] = driver.wrong_values(cells, cases)
     if hasattr(adapter, "VERSIONS"):
         report["versions"] = adapter.VERSIONS
         print(json.dumps({"versions": adapter.VERSIONS}))
@@ -500,6 +502,7 @@ def main(argv=None):
         for scale, row in sorted((verdict["strata"] or {}).items(), key=lambda item: int(item[0])):
             print(f"  scale {scale}: {row['cases']} clusters, effect {row['effect']}, interval {row['interval']}")
     print(json.dumps({"recall": report["recall"]}))
+    print(json.dumps({"wrong_values": report["wrong_values"]}))
     if report["direct"]:
         print(json.dumps({"direct": report["direct"]}))
     if report["exploratory"]:

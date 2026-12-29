@@ -30,7 +30,7 @@ DREAM_ARMS, DIRECT_ARMS, STAGE2_ARMS = tuple(VERSION_ARMS), (), (CONTROL, *BASEL
 SMOKE_ARMS = tuple(arm for arm, version in VERSION_ARMS.items() if VERSIONS[version])
 PALACE_ARMS = {}  # read by the shared declare.py: here every arm has its own price
 ARMS = {arm: plain.ARMS[plain.SUBJECT if arm in VERSION_ARMS else arm] for arm in STAGE2_ARMS}
-REPO, CASES, export, records = pool.REPO, pool.CASES, pool.export, pool.records
+REPO, CASES, POOLS, export, records = pool.REPO, pool.CASES, pool.POOLS, pool.export, pool.records
 sessions, allowed_paths, selfcheck = plain.sessions, plain.allowed_paths, plain.selfcheck
 
 
@@ -52,7 +52,7 @@ between, disk, footprint, is_skill_call, scan = (functools.partial(_call, name) 
 
 
 def build_templates(state, scales=PLAN["scales"], recs=None):
-    recs = recs or records()
+    recs, state = recs or records(), pool.pool_state(state)
     plain.build_templates(state, scales, recs, ("notes", "automem"))
     for arm in SMOKE_ARMS:
         lessons(arm).build_templates(state, scales, recs, (lessons(arm).SUBJECT,))
@@ -70,7 +70,7 @@ def with_start(settings):
 
 def prepare(arm, sb, case, state):
     """The arm's starting state, with the hook registered for a normal session start too. In a lessons arm every run of the prompt hook also leaves its output, empty or not, for `valid`."""
-    context = _call("prepare", arm, sb, case, state)
+    context = _call("prepare", arm, sb, case, pool.pool_state(state))
     if arm in VERSION_ARMS:
         sb.arm, sb.version, sb.injected, path = arm, lessons(arm), {}, plain.settings_path(sb)
         _hook_output(sb).parent.mkdir()
@@ -119,15 +119,15 @@ def generate(*args, **kwargs):
     raise RuntimeError("the pool is the one of palace-versions: there is nothing to generate")
 
 
-def load_cases():
-    """The workloads of the palace-versions pool, with the two lessons arms in the place of the two palace arms."""
+def load_cases(name=None):
+    """The workloads of the palace-versions pool this folder's plan names, with the two lessons arms in the place of the two palace arms."""
     names = {"palace-a": "lessons-a", "palace-b": "lessons-b"}
     return {split: [{**c, "arms": [names.get(a, a) for a in c["arms"] if names.get(a, a) in ARMS]} for c in cases if c["kind"] == "workload"]
-            for split, cases in pool.load_cases().items() if split != "dev-direct"}
+            for split, cases in pool.load_cases(name).items() if split != "dev-direct"}
 
 
 def check():
-    """The pinned versions, the sealed pool, and the files of other experiments this one runs on must be as recorded."""
+    """The pinned versions, the sealed pools, and the files of other experiments this one runs on must be as recorded."""
     return pool.check() + [f"{name} changed since this experiment recorded it" for name, digest in PLAN["imports"].items()
                            if hashlib.sha256((PLATFORM / name).read_bytes()).hexdigest() != digest]
 
