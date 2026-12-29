@@ -447,7 +447,7 @@
   },
   "projection": {
    "safety": 1.5,
-   "direct_share": 0.4,
+   "direct_share": 0.62,
    "per_workload_usd": {
     "claude-haiku-5-5": {
      "none": 0.0066,
@@ -465,7 +465,7 @@
      "none": 0.116,
      "notes": 0.182,
      "automem": 0.25,
-     "palace": 0.313
+     "palace": 0.407
     }
    },
    "runs_usd": {

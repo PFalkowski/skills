@@ -1,6 +1,6 @@
 # palace-versions: two versions of the memory-palace skill
 
-Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? The [first experiment](../memory-palace/README.md) scored one version against the baselines, and its test pool is spent. This folder has two fresh pools and takes two pinned versions. **No session of this folder has run yet.**
+Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? The [first experiment](../memory-palace/README.md) scored one version against the baselines, and its test pool is spent. This folder has two fresh pools and takes two pinned versions. The first scored runs, of 2026-12-29, are in [RESULTS.md](RESULTS.md). Their version B is on main now.
 
 ## Arms
 
@@ -9,8 +9,8 @@ Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill
 | `none` | no memory; the control |
 | `notes` | `~/notes.md` |
 | `automem` | Claude Code's own memory |
-| `palace-a` | version A: the skill on main, pinned in [plan.json](plan.json) |
-| `palace-b` | version B: a commit of another branch, pinned by `declare.py`; empty until then |
+| `palace-a` | version A: a commit of the skill, pinned in [plan.json](plan.json); the plan holds the last one declared, which main has replaced |
+| `palace-b` | version B: a commit of another branch, pinned by `declare.py`; the plan holds the last one declared |
 | `palace-b-hook` | version B with its own reminder hook on; exploratory |
 | `direct-a`, `direct-b` | the same two versions, installed as a user's skill and called with `/memory-palace` |
 
@@ -64,7 +64,7 @@ A direct case has two sessions. The first is `/memory-palace` with a request to 
 
 The second answer must hold its fact in all four. The 24 test cases (6 per request) run in the same scored run as the workloads, in `direct-a` and `direct-b` only. They are too few for a verdict; the report calls them descriptive.
 
-The Claude Code documentation says that [`claude -p` accepts a prompt that starts with `/skill-name`](https://code.claude.com/docs/en/headless). The other arms pass `--disable-slash-commands`; the direct arms do not, and load the sandbox's own user folder. No real session has confirmed this in the jail. The first direct calibration does: a session whose init event does not list the command is invalid.
+The Claude Code documentation says that [`claude -p` accepts a prompt that starts with `/skill-name`](https://code.claude.com/docs/en/headless). The other arms pass `--disable-slash-commands`; the direct arms do not, and load the sandbox's own user folder. The first runs confirmed it in the jail: all 104 direct cases were valid. A session whose init event does not list the command is invalid.
 
 ## Calibration
 
@@ -91,9 +91,9 @@ One step is 30 workloads in two arms, 300 sessions:
 |---|---|---|---|---|
 | claude-haiku-5-5 | $0.66 | 8 | 7 | measured in the first scored run |
 | claude-sonnet-5-6 | $6.99 | 4 | 21 | notes and built-in memory measured, the palace and no memory estimated from them |
-| claude-opus-5-5 | $12.87 | 4 | 28 | no memory, notes and built-in memory measured, the palace estimated |
+| claude-opus-5-5 | $15.69 | 4 | 31 | all measured; the palace in the first production run |
 
-The limit is far above the projection because the guard also reserves the most that the running sessions could cost. The direct calibration is 16 sessions: about $0.05, $0.52 and $1.00. All nine steps and the three direct ones would cost about $63; the calibration budget is $95. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
+The limit is far above the projection because the guard also reserves the most that the running sessions could cost. The direct calibration is 16 sessions: about $0.08, $0.81 and $2.02. All nine steps and the three direct ones would cost about $73; the calibration budget is $95. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
 
 ## Scoring
 
@@ -116,13 +116,24 @@ python3 $VB score --adapter palace-versions --state <state> --run-id versions-pr
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
-| claude-haiku-5-5 | $11.29 | $69.24 | $121 |
-| claude-sonnet-5-6 | $121.48 | $69.24 | $287 |
-| claude-opus-5-5 | $229.06 | none | $344 |
+| claude-haiku-5-5 | $11.45 | $94.33 | $159 |
+| claude-sonnet-5-6 | $123.20 | $94.33 | $327 |
+| claude-opus-5-5 | $277.46 | none | $417 |
 
-The hook arm is priced like `palace-b`: $2.31, $24.45 or $46.95 of the suite. The tokens of the index are not counted, because no run has measured them.
+On Opus a palace workload costs $0.407, the mean of the 202 in the first production run. The estimate before it was $0.313, so expect the Sonnet price, estimated the same way, to be too low as well. A direct case is priced at 0.62 of a palace workload, the share measured on Opus; on Haiku it was 0.43.
+
+The hook arm is priced like `palace-b`: $2.31, $24.45 or $61.05 of the suite. In the first suite it cost 1.27 times as much as `palace-b`, with an index of about 2 KB in each session.
 
 **Size.** `efficient.py plan` (400 simulations, alpha 0.05, one suite, no control passes) gives 150 workloads a chance of 0.95 to 0.98 to show a true gain of 0.20 when A passes 0.15 to 0.60. For a gain of 0.15 the chance is 0.79 to 0.88. The production run shows a true loss of 0.20 with a chance of 0.85 to 0.96.
+
+**Before the next comparison.** Main now holds the version B of the first runs, so `declare.py` refuses with "the skill on origin/main is no longer version A". That is right: the old version A is no longer what a new version would replace. In [plan.json](plan.json):
+
+1. Set `versions.a` to the commit of main to compare against and the content hash of its `memory-palace` folder. That is `b5886a46a98799d852b04cb554e53c52a48d70269bbb1e1b691b3b413feee014` as long as the folder is the one the first runs scored. Set `versions.b` to `null`.
+2. Set `calibration.open` to `true` and `calibration.result` to `null`, and leave `spent_pools` as it is.
+3. Freeze, commit, and calibrate the new version A: its pass rate is not the old one's.
+4. Declare with `--pool second`.
+
+Until then version A stays pinned by its commit, so the recorded runs keep their meaning.
 
 A revised version B needs a fresh pool once a test split has been scored: declare it with `--pool second`, on the level, the model and the pass counts of the calibration of version A, and give its runs new ids. The new budget adds to the old one, because the ledger in `<state>` keeps what the first runs spent. `templates` then seeds the second pool's stores beside the first's, which takes as long as the first time. [dream-versions](../dream-versions/README.md#the-pool-and-when-a-test-split-may-be-scored-twice) scores the same splits with other subjects; its README has the rule for that.
 

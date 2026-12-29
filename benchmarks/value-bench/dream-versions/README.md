@@ -65,9 +65,9 @@ python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --ru
 |---|---|---|---|---|
 | claude-haiku-5-5 | $0.69 | 8 | 10 | measured in the earlier scored runs |
 | claude-sonnet-5-6 | $7.50 | 4 | 24 | notes and built-in memory measured, no memory estimated; the lessons arms estimated from Haiku's ratio of 1.34 to built-in memory |
-| claude-opus-5-5 | $13.68 | 4 | 30 | no memory, notes and built-in memory measured, the lessons arms estimated the same way |
+| claude-opus-5-5 | $16.74 | 4 | 33 | no memory, notes and built-in memory measured; the lessons arms estimated the same way, then raised by 1.30 |
 
-The limit is far above the projection because the guard also reserves the most that the running sessions could cost. All nine steps would cost about $66; the calibration budget is $100. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
+The limit is far above the projection because the guard also reserves the most that the running sessions could cost. All nine steps would cost about $75; the calibration budget is $100. The 1.30 is what the palace arms of palace-versions cost on Opus ($0.407 a workload) over their estimate ($0.313), which was made the same way. No lessons arm has been measured on Opus. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
 
 ## Scoring
 
@@ -93,9 +93,9 @@ The smoke after `declare.py` is the first time version B runs. It costs nothing,
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
-| claude-haiku-5-5 | $9.02 | $68.68 | $117 |
-| claude-sonnet-5-6 | $99.00 | $68.68 | $252 |
-| claude-opus-5-5 | $184.20 | none | $277 |
+| claude-haiku-5-5 | $9.02 | $89.28 | $148 |
+| claude-sonnet-5-6 | $99.00 | $89.28 | $283 |
+| claude-opus-5-5 | $214.80 | none | $323 |
 
 The first suite cost $6.02 with an index of 3.5 KB in each session of version B. Claude Code bounds an index: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
 
