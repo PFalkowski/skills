@@ -3,7 +3,7 @@ const path = require('path')
 
 const doc = fs.readFileSync(path.join(__dirname, '../../nights-watch', 'WATCH.md'), 'utf8')
 const script = [...doc.matchAll(/```js\n([\s\S]*?)```/g)].map(m => m[1]).find(s => s.includes('export const meta')) ?? ''
-const callSites = (script.match(/\bawait agent\(/g) || []).length
+const callSites = (script.match(/\bagent\((?!\))/g) || []).length
 const options = script.match(/\{ label: `[\s\S]*?schema:/g) || []
 
 let pass = 0, fail = 0
