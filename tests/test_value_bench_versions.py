@@ -224,6 +224,13 @@ class Score(unittest.TestCase):
         self.assertEqual(report["workloads"], 150)
 
 
+class Freeze(unittest.TestCase):
+    def test_the_committed_freeze_matches_and_lists_every_file_of_the_folder(self):
+        frozen = HERE / "FROZEN.sha256"
+        self.assertEqual(bench.verify(PLATFORM, frozen), [])
+        self.assertEqual({line.split("  ", 1)[1] for line in frozen.read_text().splitlines()}, set(bench.adapter_files("palace-versions")))
+
+
 @needs_pin
 class Pinned(unittest.TestCase):
     def test_declare_refuses_a_version_b_with_the_content_of_version_a_and_writes_nothing(self):
@@ -234,9 +241,8 @@ class Pinned(unittest.TestCase):
         self.assertIn("same content as version A", out.getvalue())
         self.assertEqual(hashlib.sha256((HERE / "plan.json").read_bytes()).hexdigest(), before)
 
-    def test_the_pins_the_seal_and_the_freeze_hold(self):
+    def test_the_pins_and_the_seal_hold(self):
         self.assertEqual(pva.check(), [])
-        self.assertEqual(bench.verify(PLATFORM, HERE / "FROZEN.sha256"), [])
 
     @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
     def test_both_versions_run_through_the_driver_with_a_scripted_agent(self):
