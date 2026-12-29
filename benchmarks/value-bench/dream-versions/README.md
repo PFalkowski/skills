@@ -81,7 +81,7 @@ python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --ru
 
 `declare.py` takes the arguments of the palace's and refuses for the same reasons, among them a version B with the scripts of version A. The suite is all 150 workloads of the level in five arms. When its model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, and only an interval below 0 blocks there.
 
-The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. The scripted agent also reads the line format of version A, so a failure there can be a fault of the agent and not of version B.
+The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. It also asks the hook for each needed fact in the words the fact is stored under, and fails when the value is not shown, because the paraphrased prompts of L2 and L3 may rightly show nothing. The scripted agent also reads the line format of version A, so a failure there can be a fault of the agent and not of version B.
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|

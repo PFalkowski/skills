@@ -168,6 +168,25 @@ class Pinned(unittest.TestCase):
         self.assertTrue(all(r["helps"] for r in named), named)
 
     @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
+    def test_the_smoke_fails_at_every_level_when_the_hook_of_a_version_shows_nothing(self):
+        broken = Path(self.tmp.name) / "dream" / "scripts"
+        broken.mkdir(parents=True)
+        for path in dva.pool.version_folder("lessons-a").glob("*.mjs"):
+            (broken / path.name).write_bytes(path.read_bytes())
+        source, start = (broken / "lessons.mjs").read_text(), "export function hook(rawInput) {\n"
+        self.assertIn(start, source)
+        (broken / "lessons.mjs").write_text(source.replace(start, start + "  throw new Error('broken hook');\n"))
+        sha, real = dva.pool.content_sha256(broken), dva.pool.export
+        self.addCleanup(dva.lessons.cache_clear)
+        chosen = [next(c for c in dva.load_cases()[f"dev-{level}"] if c["scale"] == 10) for level in ("L1", "L2", "L3")]
+        with mock.patch.dict(dva.VERSIONS, {"b": {"commit": "b", "sha256": sha}}), mock.patch.object(dva, "SMOKE_ARMS", ("lessons-b",)), \
+                mock.patch.object(dva.pool, "export", lambda commit: (broken, sha) if commit == "b" else real(commit)):
+            dva.build_templates(self.state, [10])
+            got = bench.smoke(dva, self.state, chosen, Path(self.tmp.name) / "out")
+        self.assertEqual((got["passed"], len(got["failed"])), ([], 3), got)
+        self.assertTrue(all("the prompt hook of lessons-b did not show" in line for line in got["failed"]), got)
+
+    @unittest.skipUnless(harness.can_jail(), "bubblewrap does not work here")
     def test_a_session_whose_hook_did_not_fire_is_invalid(self):
         dva.build_templates(self.state, [10])
         case = next(c for c in dva.load_cases()["dev-L2"] if c["scale"] == 10)

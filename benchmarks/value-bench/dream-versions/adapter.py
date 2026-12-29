@@ -66,7 +66,7 @@ def prepare(arm, sb, case, state):
     """The arm's starting state. In a lessons arm every run of the prompt hook also leaves its output, empty or not, for `valid`."""
     context = _call("prepare", arm, sb, case, state)
     if arm in VERSION_ARMS:
-        sb.version, sb.injected, path = lessons(arm), {}, plain.settings_path(sb)
+        sb.arm, sb.version, sb.injected, path = arm, lessons(arm), {}, plain.settings_path(sb)
         _hook_output(sb).parent.mkdir()
         settings = json.loads(path.read_text())
         hook = settings["hooks"]["UserPromptSubmit"][0]["hooks"][0]
@@ -127,10 +127,25 @@ def check():
 
 
 class PlumbingAgent:
-    """The scripted agent of dream-lessons, over the version the sandbox holds."""
+    """The scripted agent of dream-lessons, over the version the sandbox holds. A paraphrased prompt may rightly inject nothing, so each
+    need session also asks the hook in the words the fact is stored under, where every version must show the value."""
 
     def __init__(self, cases):
         self.cases = cases
+        self.needs = {s["prompt"]: (c["t"]["topic"] if s["item"] == "t" else c["facts"][s["item"]]["label"], s["expected"])
+                      for c in cases for s in c["sessions"] if s["kind"] == "need"}
 
-    def __call__(self, sb, *args, **kwargs):
-        return sb.version.PlumbingAgent(self.cases)(sb, *args, **kwargs)
+    def __call__(self, sb, prompt, *args, **kwargs):
+        agent = sb.version.PlumbingAgent(self.cases)
+        rec = agent(sb, prompt, *args, **kwargs)
+        if prompt in self.needs:
+            self._probe(agent, sb, Path(rec["work"]), *self.needs[prompt])
+        return rec
+
+    def _probe(self, agent, sb, work, subject, value):
+        path = _hook_output(sb)
+        session_output = path.read_bytes()
+        text = agent._hook(sb, f"What is the {subject}?", work)
+        path.write_bytes(session_output)
+        if not pool.held(text, value):
+            raise RuntimeError(f"the prompt hook of {sb.arm} did not show the {subject} when asked for it in its stored words")
