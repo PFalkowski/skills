@@ -2,7 +2,35 @@
 
 `benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
 
-The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on fresh pools; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on that same pool.
+## Results so far
+
+Two skills were measured on 2026-12-29. In a workload an agent is told facts, one of them changes, one is to be forgotten, and later sessions need them. It passes when every needed fact is right and the forgotten one is gone. The baselines are a plain notes file, Claude Code's built-in memory, and no memory. All numbers are for requests that name the fact in its stored words, the easiest kind.
+
+**memory-palace** (the user's memory store). Main holds the version of [#613](https://github.com/PFalkowski/skills/pull/613), commit `bd1fa35`.
+
+- **Haiku 5.5:** it passed 84 of 150 workloads. In the same run the version before it passed 34 of 148, built-in memory 82 of 150, the notes file 121 of 150 and no memory 0 of 149. So it is much better than before, level with built-in memory, and worse than a notes file.
+- **Opus 5.5:** 98 of 100, against 96 of 99 for the version before. That is no real difference: both are close to all right.
+- **Its session-start hook,** off by default, took the gain on Haiku away: 37 of 150 with it on ([#626](https://github.com/PFalkowski/skills/issues/626)).
+
+**dream, the lessons store** (short notes from past sessions, shown by a hook). Main holds the version of [#614](https://github.com/PFalkowski/skills/pull/614), commit `598928a`.
+
+- **Haiku 5.5:** it passed 141 of 150 workloads. In the same run the version before it passed 41 of 150, built-in memory 93 of 150, the notes file 130 of 150 and no memory 0 of 148. So it beat all of them; the lead over the notes file is small.
+- **Opus 5.5:** 98 of 101, against 88 of 101 for the version before, a real gain.
+- **Nobody gets this yet.** No skill writes lessons and no settings file switches the hook on ([#630](https://github.com/PFalkowski/skills/issues/630)).
+
+**Do not compare the two skills' pass rates with each other.** They ran on different sets of cases, and the baselines scored differently there too. Compare a skill only with the arms of its own run.
+
+**Not known, for both skills:**
+
+- How the versions on main do when a request words the fact differently. The earlier lessons store passed none of 158 workloads that shared no word with the stored fact.
+- Whether they beat a notes file or built-in memory on Opus. Neither baseline ran on Opus in these comparisons.
+- How they do on Sonnet, or in real use. The palace's text was put into every session, so whether an agent loads the skill by itself was not tested. The lessons were written by a separate prompt after every session, and no test held a hostile note.
+
+Details: [palace-versions/RESULTS.md](palace-versions/RESULTS.md) and [dream-versions/RESULTS.md](dream-versions/RESULTS.md). The first experiments, on earlier versions: [memory-palace/RESULTS.md](memory-palace/RESULTS.md) and [dream-lessons/RESULTS.md](dream-lessons/RESULTS.md).
+
+## Adapters
+
+The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on fresh pools; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on those same pools.
 
 ## Files
 
