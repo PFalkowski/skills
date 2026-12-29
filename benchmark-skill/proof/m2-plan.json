@@ -1,0 +1,275 @@
+{
+ "frozen": "2026-12-23, committed before the scored run of m2_proof.py",
+ "claim": "For a claim declared non_inferior, with M1 the lower end of A's effect over the no-skill control on the same suite and M2 = 0.5 x M1, efficient.py (one look and three looks, one and three strata) and score.py pass (NON_INFERIOR or IMPROVEMENT) a B that keeps exactly half of A's effect at most 2.5% of the time, and the block rule (an interval of B minus A wholly below 0 is a REGRESSION) blocks a B equal to A within its one-sided level of 2.5%.",
+ "decision": "Owner, issue #584: \"only if it's statistically significant. And we should not hardcode the points, but use the confidence intervals derived from the effect strength\", then \"yes, build it with 50% and apply it before scoring.\"",
+ "method": "Fixed-margin (95-95) method, FDA (2016) Non-Inferiority Clinical Trials to Establish Effectiveness, sections III.E and IV.A. M1 and the interval of B minus A are taken at the same level. The rule passes when (B - A) + (1 - f)(A - control) exceeds the sum of the two half-widths; the standard error of that sum is at most the sum of the two standard errors whatever their correlation, so sharing A's runs cannot make the rule looser than the synthesis method's single interval. This proof measures by how much it is stricter.",
+ "development": "Before the freeze: a run of this script at scale 0.25 on dev seeds (prefix dev, 1000 experiments per row, 13 baselines, 1240 rows) gave a worst false pass of 0.6% (efficient.py, one look), 0.3% (three looks) and 0.0% (score.py). The worst false REGRESSION of a B equal to A was 3.0% in one row of 1000 experiments; that rule needs the exact sign test to agree, which holds 2.5% exactly, so C2 and C3 are binomial tests of the rows against their level rather than a bound on the measured rate. After it the grid was cut to 9 baselines, 2000 experiments per false-pass row and 3000 per block row, and 500 planner simulations per size, to fit the run in about an hour. No rule or criterion was changed after a scored run; there is none yet.",
+ "alpha": 0.05,
+ "preserved_share": 0.5,
+ "seed_prefix": "m2-proof-20261223",
+ "chunk": 250,
+ "score_replica_checks": 400,
+ "old_rule": {
+  "commit": "2eb513bde828a493685ddff42775d335ca145724",
+  "sha256": "d796df87b35f09a23e6302575f870913178b88ef42e4a78a74bc1c799b3076b5",
+  "what": "efficient.py of #583: non_inferior with the fixed margin of 0.10, used for the cases-needed comparison only"
+ },
+ "new_rule": {
+  "commit": "170673093fd47cb7849fb518dc78686651517682",
+  "efficient_sha256": "4d1b0b751c24b8d337fffc9a7b53c532fc4ddf93904b877d76a417b044411dc0",
+  "score_sha256": "c287e317a5d4e2f8095e9c8131b9e226748097c28f52331820948c6a73afcdd3"
+ },
+ "cases_model": "Each case draws a difficulty z ~ N(0, 1); each arm's run passes when load * z + sqrt(1 - load^2) * e < the normal quantile of its rate, with fresh noise e per run, so each arm's rate is exact and the load sets how much of the difficulty the arms share. One run per case and arm; the control runs on every case. score.py rows are clusters of one case and one trial.",
+ "loads": {
+  "shared 0.3": {
+   "c": 0.5477,
+   "a": 0.5477,
+   "b": 0.5477
+  },
+  "shared 0.95": {
+   "c": 0.9747,
+   "a": 0.9747,
+   "b": 0.9747
+  },
+  "control apart": {
+   "c": 0.0,
+   "a": 0.8367,
+   "b": 0.8367
+  },
+  "B apart": {
+   "c": 0.8367,
+   "a": 0.8367,
+   "b": 0.0
+  },
+  "none": {
+   "c": 0.0,
+   "a": 0.0,
+   "b": 0.0
+  }
+ },
+ "gates": "In every row call() sees an A rate and a B rate of 0.5 and an observed gap of 1.0, as in ni_proof.py, so the floor, ceiling and observed-gap gates never block: each can only block, so the level must hold without them. No gate cases run. Futility runs as shipped. M1, M2 and the block rule are on. The stratum rule is off in the false-pass rows and on in the block rows.",
+ "false_pass": {
+  "reps": 2000,
+  "truth": "B = A - (1 - f)(A - control): B keeps exactly half of A's effect",
+  "scorers": [
+   [
+    "efficient",
+    [
+     1.0
+    ]
+   ],
+   [
+    "efficient",
+    [
+     0.4,
+     0.7,
+     1.0
+    ]
+   ],
+   [
+    "score",
+    [
+     1.0
+    ]
+   ]
+  ],
+  "baselines": [
+   [
+    0.3,
+    0.2
+   ],
+   [
+    0.3,
+    0.1
+   ],
+   [
+    0.5,
+    0.4
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    0.5,
+    0.1
+   ],
+   [
+    0.7,
+    0.6
+   ],
+   [
+    0.7,
+    0.4
+   ],
+   [
+    0.9,
+    0.8
+   ],
+   [
+    0.9,
+    0.5
+   ]
+  ],
+  "cases": [
+   40,
+   100,
+   250,
+   500
+  ],
+  "loads": [
+   "shared 0.3",
+   "shared 0.95",
+   "control apart",
+   "B apart",
+   "none"
+  ],
+  "designs": {
+   "three strata": {
+    "x": {
+     "cases": 120,
+     "a": 0.4,
+     "c": 0.2
+    },
+    "y": {
+     "cases": 60,
+     "a": 0.7,
+     "c": 0.3
+    },
+    "z": {
+     "cases": 20,
+     "a": 0.9,
+     "c": 0.4
+    }
+   }
+  }
+ },
+ "false_block": {
+  "reps": 3000,
+  "deltas": [
+   0.0,
+   0.02,
+   0.05
+  ],
+  "truth": "B = A + delta",
+  "scorers": [
+   [
+    "efficient",
+    [
+     1.0
+    ]
+   ],
+   [
+    "efficient",
+    [
+     0.4,
+     0.7,
+     1.0
+    ]
+   ],
+   [
+    "score",
+    [
+     1.0
+    ]
+   ]
+  ],
+  "baselines": [
+   [
+    0.3,
+    0.1
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    0.7,
+    0.4
+   ],
+   [
+    0.9,
+    0.5
+   ]
+  ],
+  "cases": [
+   40,
+   100,
+   250,
+   500
+  ],
+  "loads": [
+   "shared 0.3",
+   "shared 0.95",
+   "B apart"
+  ],
+  "designs": {
+   "three strata": {
+    "x": {
+     "cases": 120,
+     "a": 0.4,
+     "c": 0.2
+    },
+    "y": {
+     "cases": 60,
+     "a": 0.7,
+     "c": 0.3
+    },
+    "z": {
+     "cases": 20,
+     "a": 0.9,
+     "c": 0.4
+    }
+   }
+  }
+ },
+ "cases_needed": {
+  "what": "efficient.py plan, B doing nothing or 5 points worse, new rule against the old fixed margin; reported, not a criterion",
+  "a": [
+   0.4,
+   0.6,
+   0.8
+  ],
+  "gaps": [
+   0.1,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "effects": [
+   0.0,
+   -0.05
+  ],
+  "icc": 0.3,
+  "sims": 500,
+  "old_margin": 0.1,
+  "case_counts": [
+   40,
+   60,
+   80,
+   100,
+   120,
+   160,
+   200,
+   240,
+   280,
+   320,
+   400,
+   480,
+   560,
+   640,
+   800
+  ]
+ },
+ "past": "m2_past.py re-scores the stored rows of the efficient-design runs in benchmarks/ with non_inferior set, under both rules; for information only.",
+ "pass_criteria": {
+  "C1_limit": 0.025,
+  "C2_level": 0.025,
+  "C3_level": 0.05,
+  "C1": "Every false-pass row, all three scorers: the measured rate of NON_INFERIOR or IMPROVEMENT is at most 2.5%.",
+  "C2": "Every block row (B minus A of 0, +0.02 and +0.05; both scorers): the count of REGRESSION is not above 2.5%, by a one-sided binomial test of each row at 0.05 divided by the number of block rows (Bonferroni).",
+  "C3": "Every efficient.py block row: REGRESSION plus the stratum rule's block is not above 5%, the stratum rule's declared bound in METHOD.md, by the same test.",
+  "shipped_rule": "The efficient.py and score.py that ran hash to new_rule.",
+  "on_failure": "A failed criterion is reported as failed. Any redesign is a new frozen plan, stated as such."
+ }
+}

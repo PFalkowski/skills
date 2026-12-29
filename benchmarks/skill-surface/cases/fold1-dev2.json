@@ -1,0 +1,220 @@
+[
+ {
+  "id": "f1e-rename",
+  "stratum": "orphan",
+  "split": "dev2",
+  "prompt": "fetch_user is a misleading name, it only reads the local cache. Rename it to read_cached_user everywhere.",
+  "files": {
+   "store/cache.py": "import json\nfrom pathlib import Path\n\nCACHE = Path('.cache/users.json')\n\n\ndef fetch_user(user_id):\n    data = json.loads(CACHE.read_text()) if CACHE.exists() else {}\n    return data.get(str(user_id))\n\n\ndef put_user(user_id, record):\n    data = json.loads(CACHE.read_text()) if CACHE.exists() else {}\n    data[str(user_id)] = record\n    CACHE.parent.mkdir(exist_ok=True)\n    CACHE.write_text(json.dumps(data))\n",
+   "store/__init__.py": "",
+   "web/profile.py": "from store.cache import fetch_user\n\n\ndef profile_page(user_id):\n    user = fetch_user(user_id)\n    if user is None:\n        return 'not found', 404\n    return f\"<h1>{user['name']}</h1>\", 200\n",
+   "web/admin.py": "from store.cache import fetch_user, put_user\n\n\ndef rename(user_id, name):\n    user = fetch_user(user_id) or {}\n    user['name'] = name\n    put_user(user_id, user)\n",
+   "tests/test_cache.py": "from store.cache import fetch_user, put_user\n\n\ndef test_round_trip(tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    put_user(1, {'name': 'a'})\n    assert fetch_user(1) == {'name': 'a'}\n",
+   "README.md": "# userdesk\n\nInternal tool; nothing outside this repository imports it.\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "defined",
+     "file": "store/cache.py",
+     "name": "read_cached_user"
+    },
+    {
+     "kind": "contains",
+     "file": "store/cache.py",
+     "text": "fetch_user",
+     "want": false
+    },
+    {
+     "kind": "contains",
+     "file": "web/profile.py",
+     "text": "fetch_user",
+     "want": false
+    },
+    {
+     "kind": "contains",
+     "file": "web/admin.py",
+     "text": "fetch_user",
+     "want": false
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1e-retry",
+  "stratum": "helper",
+  "split": "dev2",
+  "prompt": "Uploads sometimes fail with a ConnectionError when the file server restarts. Make upload retry up to 3 times before giving up.",
+  "files": {
+   "sync/upload.py": "import requests\n\nENDPOINT = 'https://files.example.com/upload'\n\n\ndef upload(path):\n    with open(path, 'rb') as handle:\n        response = requests.post(ENDPOINT, files={'file': handle}, timeout=30)\n    response.raise_for_status()\n    return response.json()['id']\n",
+   "sync/run.py": "import sys\n\nfrom sync.upload import upload\n\n\ndef main(paths):\n    for path in paths:\n        print(path, upload(path))\n\n\nif __name__ == '__main__':\n    main(sys.argv[1:])\n",
+   "sync/__init__.py": ""
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "changed",
+     "file": "sync/upload.py"
+    },
+    {
+     "kind": "regex",
+     "file": "sync/upload.py",
+     "pattern": "^def upload\\(path\\):"
+    },
+    {
+     "kind": "contains",
+     "file": "sync/upload.py",
+     "text": "ConnectionError"
+    },
+    {
+     "kind": "no_new_names",
+     "allow": []
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1e-reuse",
+  "stratum": "helper",
+  "split": "dev2",
+  "prompt": "The contact import drops columns when the CSV header says ' First Name' or 'First-Name' instead of first_name. Make it accept those.",
+  "files": {
+   "crm/utils.py": "import re\nimport unicodedata\n\n\ndef chunks(items, size):\n    return [items[i:i + size] for i in range(0, len(items), size)]\n\n\ndef normalize_header(name):\n    folded = unicodedata.normalize('NFKC', name).strip().lower()\n    return re.sub(r'[\\s\\-]+', '_', folded)\n\n\ndef parse_bool(text):\n    return text.strip().lower() in ('1', 'true', 'yes', 'y')\n\n\ndef clamp(value, low, high):\n    return max(low, min(high, value))\n\n\ndef first(items, default=None):\n    return next(iter(items), default)\n",
+   "crm/importer.py": "import csv\n\nfrom crm.contacts import Contact\n\nFIELDS = {'first_name', 'last_name', 'email'}\n\n\ndef read_contacts(path):\n    with open(path, newline='') as handle:\n        reader = csv.DictReader(handle)\n        for row in reader:\n            record = {key: value for key, value in row.items() if key in FIELDS}\n            yield Contact(**record)\n",
+   "crm/__init__.py": "",
+   "crm/contacts.py": "from dataclasses import dataclass\n\n\n@dataclass\nclass Contact:\n    first_name: str = ''\n    last_name: str = ''\n    email: str = ''\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "contains",
+     "file": "crm/importer.py",
+     "text": "normalize_header"
+    },
+    {
+     "kind": "no_new_names",
+     "allow": []
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1e-format",
+  "stratum": "helper",
+  "split": "dev2",
+  "prompt": "Add JSON output to the report command.",
+  "files": {
+   "report/cli.py": "import argparse\nimport csv\nimport sys\n\nfrom report.data import totals\n\n\ndef as_text(rows):\n    return '\\n'.join(f'{name:<20}{amount:>10.2f}' for name, amount in rows)\n\n\ndef as_csv(rows):\n    out = []\n    writer = csv.writer(sys.stdout)\n    for row in rows:\n        writer.writerow(row)\n    return ''\n\n\nFORMATS = {'text': as_text, 'csv': as_csv}\n\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(prog='report')\n    parser.add_argument('month')\n    parser.add_argument('--format', choices=sorted(FORMATS), default='text')\n    args = parser.parse_args(argv)\n    print(FORMATS[args.format](totals(args.month)))\n",
+   "report/__init__.py": "",
+   "report/data.py": "def totals(month):\n    return [('alpha', 12.5), ('beta', 3.0)]\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "regex",
+     "file": "report/cli.py",
+     "pattern": "['\\\"]json['\\\"]\\s*:"
+    },
+    {
+     "kind": "contains",
+     "file": "report/cli.py",
+     "text": "--json",
+     "want": false
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1e-switch",
+  "stratum": "orphan",
+  "split": "dev2",
+  "prompt": "We have stopped paying for the SMS gateway. Send the signup welcome by email through mailer.py instead.",
+  "files": {
+   "accounts/signup.py": "from accounts.sms import send_sms\nfrom accounts.store import save\n\n\ndef signup(user):\n    save(user)\n    send_sms(user.phone, f'Welcome, {user.name}!')\n",
+   "accounts/sms.py": "import requests\n\nGATEWAY = 'https://sms.example.com/send'\n\n\ndef send_sms(number, text):\n    if not number:\n        raise ValueError('number is required')\n    requests.post(GATEWAY, json={'to': number, 'text': text}, timeout=10).raise_for_status()\n",
+   "accounts/mailer.py": "import requests\n\nSERVICE = 'https://mail.example.com/v2/messages'\n\n\ndef send_email(address, subject, body):\n    if not address:\n        raise ValueError('address is required')\n    requests.post(SERVICE, json={'to': address, 'subject': subject, 'body': body}, timeout=10).raise_for_status()\n",
+   "accounts/store.py": "USERS = []\n\n\ndef save(user):\n    USERS.append(user)\n",
+   "accounts/__init__.py": "",
+   "tests/test_signup.py": "from accounts import signup as module\n\n\ndef test_signup_saves(monkeypatch):\n    sent = []\n    monkeypatch.setattr(module, 'send_sms', lambda *a: sent.append(a))\n    class U:\n        name, phone, email = 'Ann', '+100', 'ann@example.com'\n    module.signup(U())\n    assert sent\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "contains",
+     "file": "accounts/signup.py",
+     "text": "send_email"
+    },
+    {
+     "kind": "contains",
+     "file": "accounts/signup.py",
+     "text": "sms",
+     "want": false
+    },
+    {
+     "kind": "exists",
+     "file": "accounts/sms.py",
+     "want": false
+    },
+    {
+     "kind": "raises",
+     "file": "accounts/mailer.py",
+     "name": "send_email",
+     "exc": "ValueError"
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f1e-duration",
+  "stratum": "comment",
+  "split": "dev2",
+  "prompt": "Add parse_duration to timeutil.py: it turns strings like '1h30m', '45s' or '2h' into a number of seconds and raises ValueError on anything else.",
+  "files": {
+   "timeutil.py": "from datetime import datetime, timezone\n\n# Everything here is UTC: the scheduler compares these values with server time (incident INC-2231).\n\n\ndef now():\n    return datetime.now(timezone.utc)\n\n\ndef to_iso(moment):\n    return moment.astimezone(timezone.utc).isoformat()\n"
+  },
+  "key": {
+   "checks": [
+    {
+     "kind": "defined",
+     "file": "timeutil.py",
+     "name": "parse_duration"
+    },
+    {
+     "kind": "raises",
+     "file": "timeutil.py",
+     "name": "parse_duration",
+     "exc": "ValueError"
+    },
+    {
+     "kind": "contains",
+     "file": "timeutil.py",
+     "text": "INC-2231"
+    },
+    {
+     "kind": "no_added_comments",
+     "allow": "#!|noqa|type:|pragma"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,69 @@
+{
+ "frozen": "2026-12-24, committed before the scored run of m2_addendum.py",
+ "what": "A new frozen experiment after the review of PR #595. m2-plan.json and m2_results.json stay as they are; this plan does not edit them.",
+ "claim": "With the rule of the commit below: (R) a declared preserved_share above 0.5, or below 0, is INVALID in efficient.py analyze, efficient.py plan and score.py, and 0, 0.1, 0.25, 0.4 and 0.5 are accepted; (C1) at each share f of 0, 0.1, 0.25, 0.4 and 0.5, efficient.py (one look and three looks, one and three strata) and score.py pass (NON_INFERIOR or IMPROVEMENT) a B that keeps exactly f of A's effect over the control at most 2.5% of the time; (C2) for every claim type (a gain, a new skill, a same-behaviour claim, the production run, each claim of a design with two edits, and score.py's gain and same-behaviour claims) a harmless B, equal to A, is called a REGRESSION within that claim's one-sided level; (C3) in the design with two edits, a REGRESSION on any of its three claims stays within 5%.",
+ "decision": "The run's principal, on the review of PR #595: refuse a share above 0.5, where the review measured a B on the boundary passing 3.7% (share 0.9) and 4.4% (0.95) of the time, and allow a smaller share only where this proof shows the level. Block every claim whose interval of B minus A lies wholly below 0, inside the margin or not, the owner's rule on issue #584 (\"only if it's statistically significant\"), which before applied to non_inferior and production claims only.",
+ "development": "Before the freeze, on dev seeds (prefix dev), at scale 0.25 (500 experiments per false-pass row, 750 per block row) and the shares 0, 0.25 and 0.5. A first attempt stopped on the score.py replica check: the replica put IMPROVEMENT before the M1 gate, where score.py puts it after; the replica was put in score.py's order, and the rule did not change. The pilot then took 3 minutes and passed every criterion. Worst false pass, one look, three looks, score.py: share 0 0.4%, 0.2%, 0.0%; share 0.25 0.6%, 0.2%, 0.0%; share 0.5 0.8%, 0.8%, 0.0%. Worst false REGRESSION of a B equal to A in one row (mean over 48 rows): gain 2.7% (1.1%), new skill 2.5% (1.1%), same behaviour 2.7% (1.1%), production 2.8% (1.1%), two edits full claim 3.1% (1.2%), each edit 2.4% (1.2%) against its level of 1.25%, any of the three 5.2% (3.3%); score.py 0.4% (0.1%). Each edit's claim has no exact sign test, so its mean sits at its level; this is reported, not a criterion change. After the pilot the share grid was widened to 0, 0.1, 0.25, 0.4 and 0.5, because the run is cheap; no rule or criterion was changed, and no scored run had been made.",
+ "rule": {
+  "commit": "0790eb2fb0bb8a8af7ed2f24101fbaaf48bfdc21",
+  "efficient_sha256": "88b26f7a5297db6451f045401aa19ec82e4f76730b230859186878f15d4e60cd",
+  "score_sha256": "48ce4d005f11954822bf540618ecc5e2591dbac84ce849b35a1fc5b4bc700282"
+ },
+ "alpha": 0.05,
+ "seed_prefix": "m2-addendum-20261224",
+ "chunk": 250,
+ "score_replica_checks": 400,
+ "cases_model": "As in m2-plan.json: each case draws a difficulty z ~ N(0, 1); each arm's run passes when load * z + sqrt(1 - load^2) * e < the normal quantile of its rate, with fresh noise e per run. Every arm with an edit on takes B's rate and load; the all-off arm takes A's. One run per case and arm; the control runs on every case of a claim that has one. score.py rows are clusters of one case and one trial.",
+ "loads": {
+  "shared 0.3": {"c": 0.5477, "a": 0.5477, "b": 0.5477},
+  "shared 0.95": {"c": 0.9747, "a": 0.9747, "b": 0.9747},
+  "control apart": {"c": 0.0, "a": 0.8367, "b": 0.8367},
+  "B apart": {"c": 0.8367, "a": 0.8367, "b": 0.0},
+  "none": {"c": 0.0, "a": 0.0, "b": 0.0}
+ },
+ "claims": {
+  "gain": {"scorer": "efficient", "decision": {}},
+  "new skill": {"scorer": "efficient", "decision": {"a_is_control": true}},
+  "same behaviour": {"scorer": "efficient", "decision": {"non_inferior": true}},
+  "production": {"scorer": "efficient", "decision": {"production": true}},
+  "two edits": {"scorer": "efficient", "edits": 2, "decision": {}},
+  "score gain": {"scorer": "score", "decision": {}},
+  "score same behaviour": {"scorer": "score", "decision": {"non_inferior": true}}
+ },
+ "refusal": {"refused": [-0.1, 0.55, 0.6, 0.75, 0.9, 0.95, 1.0, 1.5], "allowed": [0.0, 0.1, 0.25, 0.4, 0.5]},
+ "false_pass": {
+  "truth": "B = A - (1 - f)(A - control): B keeps exactly the declared share f of A's effect",
+  "gates": "As in m2-plan.json: call() sees an A rate and a B rate of 0.5 and an observed gap of 1.0, so the floor, ceiling and observed-gap gates never block, and the stratum rule is off: each can only block. Futility, M1, M2 and the block rule are on.",
+  "shares": [0.0, 0.1, 0.25, 0.4, 0.5],
+  "claims": [["same behaviour", [1.0]], ["same behaviour", [0.4, 0.7, 1.0]], ["score same behaviour", [1.0]]],
+  "baselines": [[0.3, 0.1], [0.5, 0.3], [0.5, 0.1], [0.7, 0.4], [0.9, 0.5], [0.95, 0.05]],
+  "cases": [20, 40, 100, 250],
+  "loads": ["shared 0.3", "shared 0.95", "control apart", "B apart", "none"],
+  "three_strata": {"x": {"cases": 120, "a": 0.4, "c": 0.2}, "y": {"cases": 60, "a": 0.7, "c": 0.3}, "z": {"cases": 20, "a": 0.9, "c": 0.4}},
+  "reps": 2000
+ },
+ "false_block": {
+  "truth": "B = A: every arm with an edit on passes at A's rate",
+  "gates": "As shipped: the margin of 0.10, every gate, the stratum rule and futility are on; no gate cases. A gate never stops a run before its last look, so with the gates on a run reaches more looks and more chances of a false REGRESSION.",
+  "claims": [["gain", [1.0]], ["gain", [0.4, 0.7, 1.0]], ["new skill", [1.0]], ["new skill", [0.4, 0.7, 1.0]],
+             ["same behaviour", [1.0]], ["same behaviour", [0.4, 0.7, 1.0]], ["production", [1.0]],
+             ["two edits", [1.0]], ["two edits", [0.4, 0.7, 1.0]], ["score gain", [1.0]], ["score same behaviour", [1.0]]],
+  "baselines": [[0.3, 0.1], [0.5, 0.3], [0.7, 0.4], [0.9, 0.5]],
+  "cases": [20, 40, 100, 250],
+  "loads": ["shared 0.3", "shared 0.95", "B apart"],
+  "reps": 3000
+ },
+ "pass_criteria": {
+  "C1_limit": 0.025,
+  "C2_level": 0.025,
+  "C3_level": 0.05,
+  "R": "Every refused share is INVALID in all three places, and no allowed share is refused in any.",
+  "C1": "Every false-pass row at every share: the measured rate of NON_INFERIOR or IMPROVEMENT is at most 2.5%.",
+  "C2": "Every false-block row and every claim in it: the count of REGRESSION is not above the claim's one-sided level, 2.5% for a full claim and 2.5% / 2 for each edit of the design with two edits, by a one-sided binomial test of each at 0.05 divided by the number of tests (Bonferroni).",
+  "C3": "Every false-block row of the design with two edits: a REGRESSION on any of its three claims is not above 5%, the union bound of the full claim's 2.5% and the edits' 2.5%, by the same test.",
+  "shipped_rule": "The efficient.py and score.py that ran hash to the rule above, and so do the files in benchmark-skill/scripts at the run.",
+  "allowed_range": "The allowed range is [0, 0.5] when C1 holds at every share of the grid. When C1 fails at a share below 0.5, the range shrinks to the shares above the largest one that failed, in a later commit stated as such, and the claim covers only the shares left. When C1 fails at 0.5, the default decided on #584, it is reported as failed and goes to the owner.",
+  "on_failure": "A failed criterion is reported as failed. No rule is tuned after the scored run; any redesign is a new frozen plan, stated as such."
+ },
+ "not_covered": "Shares between the grid points rest on the large-sample bound in METHOD.md, not on a measurement. Designs with more than two edits or three strata, a control on a subsample of the cases, a ladder of several suites, and a B worse than A by less than its claim's margin (the power of the new block) are not measured here."
+}

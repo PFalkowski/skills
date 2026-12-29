@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: 'Write a lossless handover for a fresh session or agent, including before /clear; lite prints inline.'
+description: 'Write a lossless handover for a fresh session or agent, including before /clear.'
 license: MIT
 metadata:
   author: Piotr Falkowski
