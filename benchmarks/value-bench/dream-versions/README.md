@@ -1,6 +1,6 @@
 # dream-versions: two versions of the dream's lessons store
 
-Does a new version of the [dream](../../../dream/SKILL.md) skill's lessons store make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? [dream-lessons](../dream-lessons/README.md) scored one version against the baselines, and its test pool is spent. This folder takes two pinned versions. The first scored suite, of 2026-12-29, is in [RESULTS.md](RESULTS.md); its version B is being revised and needs a run on the second pool.
+Does a new version of the [dream](../../../dream/SKILL.md) skill's lessons store make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? [dream-lessons](../dream-lessons/README.md) scored one version against the baselines, and its test pool is spent. This folder takes two pinned versions. The three scored runs, of 2026-12-29, are in [RESULTS.md](RESULTS.md). The last version B is on main now.
 
 It holds no second copy of anything. The cases, the pinning and the declaration come from [palace-versions](../palace-versions/README.md), the lessons arm, its dream sessions and the baselines from dream-lessons, and the driver and the scorer from the platform. [plan.json](plan.json) records a hash of each file of another experiment it uses, directly or through that experiment's own freeze or seal, and a run is refused when one changed. The one exception is `palace-versions/plan.json`: that file changes when the palace versions are declared, and this folder uses its own plan instead. The platform's files are in `FROZEN.sha256`.
 
@@ -11,7 +11,7 @@ It holds no second copy of anything. The cases, the pinning and the declaration 
 | `none` | no memory; the control |
 | `notes` | `~/notes.md` |
 | `automem` | Claude Code's own memory |
-| `lessons-a` | version A: the scripts on main, pinned in [plan.json](plan.json) |
+| `lessons-a` | version A: a commit of the scripts, pinned in [plan.json](plan.json); the plan holds the last one declared, which main has replaced |
 | `lessons-b` | version B: a commit of another branch, pinned by `declare.py`; the plan holds the last one declared |
 
 A version is the folder `dream/scripts` of a commit, pinned by the commit and by a hash of its content. It is copied out of git and never read from a working tree. Each version's own scripts seed the store, run the prompt hook, write the digest and take the dream's commands. A lessons workload is five sessions with four dream sessions between them, and the dreams count in the arm's cost.
@@ -65,9 +65,9 @@ python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --ru
 |---|---|---|---|---|
 | claude-haiku-5-5 | $0.69 | 8 | 10 | measured in the earlier scored runs |
 | claude-sonnet-5-6 | $7.50 | 4 | 24 | notes and built-in memory measured, no memory estimated; the lessons arms estimated from Haiku's ratio of 1.34 to built-in memory |
-| claude-opus-5-5 | $16.74 | 4 | 33 | no memory, notes and built-in memory measured; the lessons arms estimated the same way, then raised by 1.30 |
+| claude-opus-5-5 | $10.68 | 4 | 33 | measured in the earlier scored runs |
 
-The limit is far above the projection because the guard also reserves the most that the running sessions could cost. All nine steps would cost about $75; the calibration budget is $100. The 1.30 is what the palace arms of palace-versions cost on Opus ($0.407 a workload) over their estimate ($0.313), which was made the same way. No lessons arm has been measured on Opus. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
+The limit is far above the projection because the guard also reserves the most that the running sessions could cost. All nine steps would cost about $57; the calibration budget is $100. On Opus a lessons workload costs $0.240 in version A and $0.323 in version B, the means of the 101 each in the production run, dream sessions included. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
 
 ## Scoring
 
@@ -93,13 +93,23 @@ The smoke after `declare.py` is the first time version B runs. It costs nothing,
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
-| claude-haiku-5-5 | $9.02 | $89.28 | $148 |
-| claude-sonnet-5-6 | $99.00 | $89.28 | $283 |
-| claude-opus-5-5 | $214.80 | none | $323 |
+| claude-haiku-5-5 | $9.02 | $56.86 | $99 |
+| claude-sonnet-5-6 | $99.00 | $56.86 | $234 |
+| claude-opus-5-5 | $166.65 | none | $250 |
 
-The first suite cost $6.02 with an index of 3.5 KB in each session of version B. Claude Code bounds an index: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
+The two Haiku suites cost $6.02 and $6.17, with an index of 3.5 KB in each session of version B. Claude Code bounds an index: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
 
 The size, the margin and alpha are those of [palace-versions](../palace-versions/README.md#scoring), and so is the power: 150 workloads show a true gain of 0.20 with a chance of 0.95 to 0.98 when A passes 0.15 to 0.60.
+
+### Before the next comparison
+
+Main now holds the last version B, so `declare.py` refuses with "the skill on origin/main is no longer version A". It also refuses both pools, because each has had a declared version B here. A next comparison needs:
+
+1. A third pool in [palace-versions](../palace-versions/README.md#the-pools), known to its `pool.py` and `declare.py`.
+2. In [plan.json](plan.json), `versions.a` set to the commit of main to compare against and the content hash of its `dream/scripts`. That is `1deb30f1f0c83a63c0d7b30c1ccd7dadafc7da428782fb48bf182ad3ad88d7bc` as long as the folder is the one the last runs scored; `start_text` moves with it. Set `versions.b` to `null`, `calibration.open` to `true` and `calibration.result` to `null`, and leave `spent_pools` as it is.
+3. A new calibration of version A. The new version A passed 141 of 150 at L1 on Haiku, above the band, so expect to start at L2.
+
+By the rule above, the L1 test split of the second pool is also spent for a palace version that is revised after these results were read.
 
 After a change to an imported file, put its new hash in `imports` of `plan.json` and run `bench.py freeze`.
 
@@ -107,4 +117,5 @@ After a change to an imported file, put its new hash in `imports` of `plan.json`
 
 - Anything version B changes outside `dream/scripts`, such as `SKILL.md`. Both versions get the same dream instruction, the one in the dream-lessons adapter, and the same hook events. No session of a run is cleared or compacted on purpose, so what a version does then is not measured.
 - What an agent does with an injection that does not help, beyond the pass rate and the cost.
+- The store's own search in a session that needs a fact. The scripts refuse it outside a git repository, and the work folder of a session is not one ([#632](https://github.com/PFalkowski/skills/issues/632)). In 8 Opus sessions that changed a fact, the agent named the store itself and the search worked ([RESULTS.md](RESULTS.md#what-the-hook-injected)).
 - Two writers, and models other than the three above.

@@ -117,6 +117,10 @@ class Declare(unittest.TestCase):
             self.assertTrue(ask(entry["workers"] * 3))
         self.assertAlmostEqual(plan["stage2"]["projection"]["runs_usd"]["claude-haiku-5-5"], 150 * (0.0066 + 0.0082 + 0.0123 + 2 * 0.0165), places=2)
 
+    def test_the_opus_prices_project_what_the_first_production_run_cost(self):
+        plan = declare.shared.declare(copy.deepcopy(dva.PLAN), "L1", "claude-haiku-5-5", {"commit": "c", "sha256": "s"}, dva.load_cases(), {}, "first")
+        self.assertAlmostEqual(plan["stage2"]["projection"]["runs_usd"]["claude-opus-5-5"], 56.84, delta=0.5)
+
 
 class Registration(unittest.TestCase):
     def test_a_normal_start_fires_the_session_start_hook_and_the_command_is_unchanged(self):
