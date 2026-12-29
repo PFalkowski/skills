@@ -288,6 +288,10 @@ class Declare(unittest.TestCase):
             self.assertTrue(bench.scored_problems(pva, plan, "test-L2", chosen, entry["arms"], model, entry["workers"] * 3))
         self.assertGreaterEqual(plan["stage2"]["budget"]["total_usd"], 1.5 * sum(plan["stage2"]["projection"]["runs_usd"].values()))
 
+    def test_the_opus_prices_project_what_the_first_production_run_cost(self):
+        plan = self.declared(copy.deepcopy(pva.PLAN), "first")
+        self.assertAlmostEqual(plan["stage2"]["projection"]["runs_usd"]["claude-opus-5-5"], 94.42, delta=0.5)
+
     def declared(self, plan, *pools):
         for name in pools:
             plan = declare.declare(plan, "L2", "claude-haiku-5-5", {"commit": name, "sha256": "s"}, pva.load_cases(name), {"level": "L2"}, name)
