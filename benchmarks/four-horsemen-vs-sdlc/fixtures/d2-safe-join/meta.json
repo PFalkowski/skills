@@ -1,0 +1,1 @@
+{"id": "d2-safe-join", "split": "dev", "family": "security", "why_load_bearing": "A path-containment check that misses '..' in the middle, absolute paths and sibling-prefix folders lets a user write outside the upload root."}

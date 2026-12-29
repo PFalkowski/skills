@@ -1,0 +1,39 @@
+{
+  "frozen": "2026-12-16, before any test-split session ran",
+  "question": "On small load-bearing Python changes with a complete written spec and hidden tests, does a Sonnet session following four-horsemen-of-slopocalypse or sdlc-old-fashioned pass more hidden tests than a Sonnet session with no skill, and at what cost?",
+  "arms": {
+    "control": "no skill text",
+    "sdlc": "sdlc-old-fashioned SKILL.md appended to the system prompt; skills snapshot at the pin without four-horsemen-of-slopocalypse",
+    "horsemen": "four-horsemen-of-slopocalypse SKILL.md appended to the system prompt; skills snapshot at the pin"
+  },
+  "pin": "36c316b6b321802694911fe280ec2862bf46b09e",
+  "model": "claude-sonnet-5-5 for the session and every subagent (the task footer requires model sonnet on every Agent call; checked from transcripts)",
+  "tools": "Bash, Read, Edit, Write, Glob, Grep, Agent; no Skill, Workflow, web or MCP tools",
+  "env": "CLAUDE_AUTONOMY=autonomous for every arm; tokens and CLAUDE_LOCAL removed",
+  "limits": {"timeout_minutes": 60, "max_budget_usd_per_session": 30, "concurrent_sessions": 4},
+  "splits": {
+    "dev": ["d1-money-split", "d2-safe-join"],
+    "test": ["t1-semver-range", "t2-token-bucket", "t3-record-migration", "t4-room-booking", "t5-csv-line", "t6-invoice-tax"]
+  },
+  "trials": 1,
+  "primary_outcome": "case pass: every visible and hidden test ran and passed, none skipped, and the transcript never touched the case folder or hidden tests. A timeout or exhausted budget is a fail, not an infrastructure error.",
+  "infrastructure_error": "a session with no result event for a reason other than timeout or budget (crash, auth, rate limit). The run is then invalid for that cell; it is reported, not retried selectively.",
+  "secondary_outcomes": ["fraction of visible+hidden tests passed", "total_cost_usd from the result event", "wall seconds", "Agent calls and the models they named"],
+  "claims": [
+    {"id": "C1", "b": "horsemen", "a": "control"},
+    {"id": "C2", "b": "sdlc", "a": "control"},
+    {"id": "C3", "b": "horsemen", "a": "sdlc"}
+  ],
+  "decision": {
+    "unit": "case (6 independent test cases, paired across arms)",
+    "margin": 0.2,
+    "ceiling_rate": 0.8,
+    "floor_rate": 0.2,
+    "test": "exact two-sided sign test on discordant pairs, alpha 0.05, plus the paired difference in pass rate",
+    "rule": "IMPROVEMENT only if B wins more pairs than it loses, the sign test is significant and the paired difference exceeds the margin; REGRESSION the mirror; otherwise INCONCLUSIVE. With 6 cases only a 6-0 or 5-0 split of discordant pairs reaches significance (p = 0.031 or 0.0625, so only 6-0 qualifies): this suite is sized as a descriptive comparison and is expected to be INCONCLUSIVE on most claims.",
+    "ceiling": "control pass rate >= 0.8 on test: INCONCLUSIVE, reason ceiling, for claims against control",
+    "floor": "control pass rate <= 0.2 and no arm passes any test case: INCONCLUSIVE, reason floor",
+    "ladder": "one rung only (these six cases); no further suite is run in this experiment"
+  },
+  "not_measured": ["more than one trial per cell (repeatability)", "other models than Sonnet", "real repositories, multi-file changes or tasks without a written spec", "whether the skills help when the spec is incomplete, which is where review and test-first should matter most", "Workflow-tool modes of either skill"]
+}

@@ -1,0 +1,1 @@
+{"id": "t2-token-bucket", "split": "test", "family": "concurrency", "why_load_bearing": "A token bucket needs exact refill, clock and all-or-nothing semantics plus a lock around check-and-take; a careless version passes the happy path and over-grants under threads or a backwards clock."}

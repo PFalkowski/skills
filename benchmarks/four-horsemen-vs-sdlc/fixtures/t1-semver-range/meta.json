@@ -1,0 +1,1 @@
+{"id": "t1-semver-range", "split": "test", "family": "api", "why_load_bearing": "Range matching has many interacting rules (caret zero-major cases, prerelease gating per AND-set, strict validation) that a plausible implementation gets subtly wrong."}

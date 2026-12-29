@@ -1,0 +1,171 @@
+{
+ "run": "test-1",
+ "missing": [],
+ "infra_errors": [],
+ "arms": {
+  "control": {
+   "pass_rate": 1.0,
+   "mean_fraction": 1.0,
+   "cost_usd": 0.46,
+   "mean_seconds": 27.5,
+   "agent_calls": 0,
+   "agent_models": [],
+   "contaminated": [],
+   "timeouts": []
+  },
+  "sdlc": {
+   "pass_rate": 1.0,
+   "mean_fraction": 1.0,
+   "cost_usd": 6.32,
+   "mean_seconds": 457.3,
+   "agent_calls": 24,
+   "agent_models": [
+    "sonnet"
+   ],
+   "contaminated": [],
+   "timeouts": []
+  },
+  "horsemen": {
+   "pass_rate": 0.833,
+   "mean_fraction": 0.847,
+   "cost_usd": 11.54,
+   "mean_seconds": 986.2,
+   "agent_calls": 55,
+   "agent_models": [
+    "sonnet"
+   ],
+   "contaminated": [],
+   "timeouts": []
+  }
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "b": "horsemen",
+   "a": "control",
+   "b_wins": 0,
+   "b_losses": 1,
+   "paired_diff": -0.167,
+   "sign_p": 1.0,
+   "verdict": "INCONCLUSIVE",
+   "reason": "ceiling"
+  },
+  {
+   "id": "C2",
+   "b": "sdlc",
+   "a": "control",
+   "b_wins": 0,
+   "b_losses": 0,
+   "paired_diff": 0.0,
+   "sign_p": 1.0,
+   "verdict": "INCONCLUSIVE",
+   "reason": "ceiling"
+  },
+  {
+   "id": "C3",
+   "b": "horsemen",
+   "a": "sdlc",
+   "b_wins": 0,
+   "b_losses": 1,
+   "paired_diff": -0.167,
+   "sign_p": 1.0,
+   "verdict": "INCONCLUSIVE",
+   "reason": "underpowered: no decisive split of discordant pairs"
+  }
+ ],
+ "cases": {
+  "t1-semver-range": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    true,
+    1.0
+   ]
+  },
+  "t2-token-bucket": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    false,
+    0.0833
+   ]
+  },
+  "t3-record-migration": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    true,
+    1.0
+   ]
+  },
+  "t4-room-booking": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    true,
+    1.0
+   ]
+  },
+  "t5-csv-line": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    true,
+    1.0
+   ]
+  },
+  "t6-invoice-tax": {
+   "control": [
+    true,
+    1.0
+   ],
+   "sdlc": [
+    true,
+    1.0
+   ],
+   "horsemen": [
+    true,
+    1.0
+   ]
+  }
+ },
+ "non_discriminating": [
+  "t1-semver-range",
+  "t3-record-migration",
+  "t4-room-booking",
+  "t5-csv-line",
+  "t6-invoice-tax"
+ ],
+ "failed_by_all": [],
+ "single_arm_passes": {}
+}
