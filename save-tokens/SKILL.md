@@ -22,7 +22,7 @@ On first use on a machine, unexplained usage, or a large initial prefix, read [M
 
 ### Send each job to the cheapest tier that does it
 
-Set `model` on every dispatch, never below the `CLAUDE.md` house worker tier, and `effort` on every dispatch that needs more than low. Read MACHINE-SETTINGS when inheritance/version precedence matters.
+Set `model` and `effort` on every dispatch, never below the `CLAUDE.md` house worker tier. Read MACHINE-SETTINGS when inheritance/version precedence matters.
 
 | Tier | Work |
 |---|---|
@@ -30,7 +30,7 @@ Set `model` on every dispatch, never below the `CLAUDE.md` house worker tier, an
 | Worker, medium | Engineering with open choices and nobody to ask, such as a `nights-watch` ticket; the retry after low effort skipped files or tests |
 | Strongest available, high | Cross-cutting/hard-to-reverse decisions and adversarial work: plan/security review, unreproduced concurrency, public APIs, grading diffs |
 
-When torn, take the lower row. Before escalation, fix vague briefs; low-effort briefs must specify action and return format. Full context + genuine failed reasoning needs a bigger model; skipped files/tests or incomplete work needs more effort. A failed attempt gets one retry, one row up. Workflow `agent()`, agent definitions and the `Agent` tool all take `effort`; without one a subagent runs at `CLAUDE_CODE_SUBAGENT_EFFORT`, or at the session's effort when that is unset.
+When torn, take the lower row. Before escalation, fix vague briefs; low-effort briefs must specify action and return format. Full context + genuine failed reasoning needs a bigger model; skipped files/tests or incomplete work needs more effort. A failed attempt gets one retry, one row up. Workflow `agent()`, agent definitions and the `Agent` tool all take `effort`; a dispatch without one can inherit the session's.
 
 ### Keep noise out of the context that thinks
 

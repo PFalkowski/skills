@@ -285,7 +285,10 @@ console.log('\nevery dispatch names its model and effort (#350):')
   const sent = []
   const agentFn = mkAgent({ findings: [F()] })
   await runHunt({ args: baseArgs(), agentFn: (prompt, opts) => { sent.push(opts); return agentFn(prompt, opts) } })
-  await t('every kind of agent was dispatched', () => ['hunter:', 'refute:'].every(k => sent.some(o => o.label.startsWith(k))))
+  const kinds = ['hunter:', 'refute:']
+  const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
+  await t('every kind of agent was dispatched', () => kinds.every(k => sent.some(o => o.label.startsWith(k))))
+  await t(`the script has no agent() call beyond those kinds (${callSites} calls, ${kinds.length} kinds)`, () => callSites === kinds.length)
   await t('no dispatch leaves its model or effort to the machine default', () => {
     const bare = sent.filter(o => !o.model || !o.effort).map(o => o.label)
     if (bare.length) console.log('      no model or effort: ' + [...new Set(bare)].join(', '))

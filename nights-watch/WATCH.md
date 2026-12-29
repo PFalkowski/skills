@@ -391,7 +391,7 @@ await parallel(Array.from({ length: poolSize }, (_, i) => i + 1).map(w => async 
          otherwise reveals an automated process (Oath rule 8).
          Return JSON: {reviewed, findingsPosted, blocking, summary} — summary is also
          where any Not-run list goes; this schema has no separate field for it.`,
-        { label: `grill:${t.id}`, phase: 'Grill', model: 'opus',
+        { label: `grill:${t.id}`, phase: 'Grill', model: 'opus', effort: 'high',
           schema: { type: 'object',
             properties: { reviewed: {type:'boolean'}, findingsPosted: {type:'number'},
               blocking: {type:'boolean'}, summary: {type:'string'} },

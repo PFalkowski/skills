@@ -112,6 +112,8 @@ const t = async (n, f) => { try { if (await f()) { pass++; console.log('  ok  ' 
   await t('the fix-pr prompt carries the rm rule', () => RM.test(loop.dispatched.find(d => d.opts.label === 'fixpr:T1:1').prompt))
   const sent = [...clean.dispatched, ...loop.dispatched, ...conflict.dispatched].map(d => d.opts)
   const kind = k => sent.filter(o => o.label.startsWith(k))
+  const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
+  await t(`the script has no agent() call beyond fix, review and fixpr (${callSites} calls)`, () => callSites === 3)
   await t('the reviewer runs on the strongest tier at high effort',
     () => kind('review:').length > 0 && kind('review:').every(o => o.model === 'opus' && o.effort === 'high'))
   await t('every fixer runs on the house worker tier, opus at low effort',

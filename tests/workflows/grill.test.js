@@ -180,7 +180,10 @@ console.log('\nevery dispatch names its model and effort (#350):')
 {
   const r = await runGrill({ args: baseArgs(), agentFn: mkAgent({ findings: [F()] }) })
   const sent = r.dispatched.map(d => d.opts)
-  await t('every kind of agent was dispatched', () => ['house-rules', 'grill', 'verify:'].every(k => sent.some(o => o.label.startsWith(k))))
+  const kinds = ['house-rules', 'grill', 'verify:']
+  const callSites = (SRC.match(/\bagent\((?!\))/g) || []).length
+  await t('every kind of agent was dispatched', () => kinds.every(k => sent.some(o => o.label.startsWith(k))))
+  await t(`the script has no agent() call beyond those kinds (${callSites} calls, ${kinds.length} kinds)`, () => callSites === kinds.length)
   await t('no dispatch leaves its model or effort to the machine default', () => {
     const bare = sent.filter(o => !o.model || !o.effort).map(o => o.label)
     if (bare.length) console.log('      no model or effort: ' + [...new Set(bare)].join(', '))
