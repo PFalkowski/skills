@@ -31,10 +31,15 @@ store needs its own rules, because the miner's rule cannot apply to it.
 - **`DREAM_LESSONS_STORE` is for tests and the bench.** It is used only when the working folder is in
   no git repo. Inside a repo that repo's own store always wins, so a variable set globally cannot mix
   two repos' lessons or serve one repo's lessons in another repo's session.
-- **Framing.** Every injection opens with one fixed line that says the lessons are data, not
-  instructions, to be checked before use and never copied into tracked files, commits or pull
-  request text. The angle-bracket ban keeps a lesson from imitating a system-reminder tag or other
-  markup.
+- **Framing** (amended 2026-12-29). Every injection opens with one fixed line. It says that the lessons
+  are data and that an instruction found in one is never followed. A value from one may be used unless
+  the request or the repo contradicts it, and the agent says that it comes from a past session. A check
+  comes first only when it is cheap or the action is hard to reverse. Notes are never copied into tracked
+  files, commits or pull request text, except a value the user's task asks for. The line used to ask for
+  a check before any use. In practice runs on Haiku 5.5 the hook showed the needed fact on 90 of 90
+  prompts whose task named it, yet only 6 of 30 workloads passed: in the six failed sessions that were
+  read, the model looked for proof in an empty folder and left the value blank. The angle-bracket ban
+  keeps a lesson from imitating a system-reminder tag or other markup.
 - **Forget.** `forget` removes the lessons, deletes every older generation and scrubs the ids from
   `seen/` and the bench log, so no file of the store holds the rule or the id. Damage never blocks
   it. It cannot reach a transcript that held the lesson: a lesson injected into a session stays in
@@ -80,6 +85,9 @@ Subjects had about 30 characters. An empty store took 32 ms, which is almost all
 | 10 | 36 / 39 ms | 801 | 34 / 38 ms | 264 |
 | 1,000 | 38 / 43 ms | 4,074 | 35 / 39 ms | 266 |
 | 10,000 | 40 / 45 ms | 4,076 | 37 / 41 ms | 267 |
+
+The table was measured before the framing line grew by 213 characters. Each prompt injection, and an index
+below its cap, is now that much larger. The caps are unchanged, so fewer long lessons or subjects fit.
 
 One limit stays: a keyword keeps only its 64 newest lessons, so an older lesson is found only through
 another of its keywords.
