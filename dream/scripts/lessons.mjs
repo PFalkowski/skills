@@ -178,7 +178,7 @@ function scrub(dir, ids) {
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const quoted = (text) => JSON.stringify([...text.replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} ]|[<>"`$\\]/gu, ' ')].slice(0, 80).join(''));
+const quoted = (text) => JSON.stringify([...text.replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} ]|[<>"`$\\\p{Default_Ignorable_Code_Point}]/gu, ' ')].slice(0, 80).join(''));
 
 function page(head, rows, tail) {
   for (let shown = rows.length; ; shown--) {
