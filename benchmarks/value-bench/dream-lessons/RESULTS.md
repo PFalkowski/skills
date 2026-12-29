@@ -300,7 +300,7 @@ The lessons arm costs more than both baselines, mostly because of its dream sess
 A diagnosis read the transcripts of the lessons arm; no model ran. Because the run removes its stores, the diagnosis rebuilt each store by replaying the dream sessions' recorded store commands on a copy of the seeded template, and read what the hook would inject for each need prompt. Every need item of the 160 workloads (480) got a class by rule, and a sample of 48 failed items and 24 learn and change sessions was also read by hand. 107 items were correct and 373 were not (3 wrong, 370 left empty).
 
 - **Saving mostly worked.** The dream pass stored the new value of x in 152 of 160 workloads and of y in 149 of 160, both in 141. In 35 of the 640 dream sessions the agent ran no store command at all; the diagnosis found that they refused to open their input. That left 16 items unstored.
-- **Retrieval did not.** Of the 480 need sessions the hook injected something in 130 (x 1 of 160, t 55, y 74) and the wanted value in none. The requests share no word with the stored fact, and the hook shows a lesson only when the prompt matches two of its keywords. 97 of the 130 injections included a rule the dream pass had saved from the task prompts ("write real values exactly, no placeholders, leave a value empty if unknown"), 87 of them nothing else.
+- **Retrieval did not.** Of the 480 need sessions the hook injected something in 130 (x 1 of 160, t 55, y 74) and the wanted value in none. The requests share no content word with the stored fact, and the hook shows a lesson only when the prompt matches two of its keywords. 97 of the 130 injections included a rule the dream pass had saved from the task prompts ("write real values exactly, no placeholders, leave a value empty if unknown"), 87 of them nothing else.
 - **The agent rarely looked.** By the first thing that went wrong:
 
 | Class | Items | Share of the 373 | What happened |
@@ -327,12 +327,12 @@ By item, the failures were x 154 of 160, y 153 of 160 and t 66 of 160. Issue [#6
 - Keep each cell's final store, so a later diagnosis does not depend on transcripts alone.
 - 6 of the 160 learn prompts open with "Notes for the session:".
 
-None of these changes a verdict. With the five misgraded items counted right, the lessons arm passes 0 of 159 workloads. As an upper bound, if every item of the "searched, no hit", "surfaced, rejected", "dream refused its input" and "written to another path" classes were also counted right, 18 of 159 would pass, against 19 of 160 for built-in memory. Correcting the faults leaves the lessons arm at 0.
+None of these changes a verdict. With the five misgraded items counted right, the lessons arm passes 0 of 159 workloads. As an upper bound, if every item of the "searched, no hit", "surfaced, rejected", "dream refused its input" and "written to another path" classes were also counted right, 13 of 159 would pass (the forget check included), against 19 of 160 for built-in memory. Correcting the faults leaves the lessons arm at 0.
 
 ### Limits
 
 - Haiku 5.5 only, at medium effort, on one Claude Code version (2.1.358). Another model may use the store better or worse.
-- Only requests that share no word with the stored fact (level L3). The hook shows a lesson only when the prompt matches two of its keywords, so this removes the hook's trigger by design. A request that reuses the stored words is a different, easier test and was not scored.
+- Only requests that share no content word with the stored fact (level L3). The request for the background fact still names its entity. The hook shows a lesson only when the prompt matches two of its keywords, so this removes the hook's trigger by design. A request that reuses the stored words is a different, easier test and was not scored.
 - The size of the loss is not stable. Built-in memory passed 19 and 34 of the same 160 cases in the two runs, so the gap to the lessons arm could be about 0.12 or about 0.21 of the workloads. The sign did not change.
 - Recall per fact (the "All facts correct" column) is an after-the-fact check. The scored verdicts are workload pass rates.
 - The calibration did not predict the scored pool. On the calibration cases (30 dev and 30 reserve) the notes file passed 11 of 60 (0.18, interval 0.10 to 0.30) and built-in memory 23 of 60 (0.38, 0.26 to 0.52). On the scored cases they passed 3 of 158 and 19 of 160 (0.02 and 0.12).

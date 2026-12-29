@@ -4,6 +4,8 @@ Is the [memory-palace](../../../memory-palace/SKILL.md) skill worth having, comp
 
 Stage 1 drives each store with scripts and no model. Stage 2 runs real `claude -p` sessions inside the jail; its driver, cases and decision rule are frozen here. Suite 1 ran on 2026-12-24 on claude-haiku-5-5: the palace passed 0 of 154 workloads, lost to built-in memory and was inconclusive against the notes file; the Opus 5.5 production run was not run (see [Stage 2 status](#stage-2-status)). Results: [RESULTS.md](RESULTS.md#stage-2-real-sessions-scored-2026-12-24).
 
+The run above is reproducible at its own freeze commit only: check out `1b61f403a81cdaf2a901f5d6b28c1f8413163208` to score it again. `score` refuses it at a later commit, by design. Issue 608 then changed the platform (neutral paths, one seed date, kept stores, recall per fact), so this folder was frozen again; its cases, plan and recorded results did not change. The sealed test pool is spent: its results and wording have been read, so it judges no new version of the skill. New versions are compared in [palace-versions/](../palace-versions/README.md).
+
 ## Arms
 
 | Arm | Store | In stage 2 |

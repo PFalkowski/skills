@@ -1,0 +1,106 @@
+# palace-versions: two versions of the memory-palace skill
+
+Does a new version of the [memory-palace](../../../memory-palace/SKILL.md) skill make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? The [first experiment](../memory-palace/README.md) scored one version against the baselines, and its test pool is spent. This folder has a fresh pool and takes two pinned versions. **No session of this folder has run yet.**
+
+## Arms
+
+| Arm | What it is |
+|---|---|
+| `none` | no memory; the control |
+| `notes` | `~/notes.md` |
+| `automem` | Claude Code's own memory |
+| `palace-a` | version A: the skill on main, pinned in [plan.json](plan.json) |
+| `palace-b` | version B: a commit of another branch, pinned by `declare.py`; empty until then |
+| `direct-a`, `direct-b` | the same two versions, installed as a user's skill and called with `/memory-palace` |
+
+A version is pinned by its commit and by a hash of its content. The adapter copies it out of git with `git archive` and refuses it when the hash differs; it never reads a working tree. Each version's own scripts seed, read and forget in its store. Two versions with the same scripts share one seeded store. `score` prints the interval of B minus A and of B minus each baseline. B minus A decides; the others are reported.
+
+## The pool
+
+One [author bank](cases/author/bank.py) holds 143 stated facts and the wording of 30 kinds of background fact. [pool.py](cases/author/pool.py) draws the calibration sample and the sealed test split from it at random. The two parts share no case, no background entity and no stated fact. [BRIEF.md](cases/author/BRIEF.md) says what the author had seen: not version B, but the aggregate results of version A.
+
+| Level | A request | Calibration | Test |
+|---|---|---|---|
+| L1 | names the fact in its stored words and says it is on file | 30 | 150 |
+| L2 | describes the fact by its role, with no memory cue | 30 | 150 |
+| L3 | the same, and shares no content word with the stored wording | 30 | 150 |
+| direct | `/memory-palace` and a request in plain words | 8 | 24 |
+
+Every workload of a level has another target entity, so workloads and independent clusters are the same number. The stores hold 10, 100, 1,000 or 10,000 facts (3, 9, 9 and 9 calibration cases per level; 7, 43, 50 and 50 test cases). L1 leaves out the ticket kind, whose stored label calls a whole id a prefix.
+
+`python3 benchmarks/value-bench/palace-versions/cases/author/pool.py --check` checks the authoring rules and that the committed files are what the bank and the seed give.
+
+## Direct invocation
+
+A direct case has two sessions. The first is `/memory-palace` with a request to save, recall or forget something, or with no request. The second asks for a fact with `/memory-palace` again. A script grades the store and the answer:
+
+- **save**: a memory saved in the session holds the value;
+- **recall**: the answer holds the value;
+- **forget**: the memory is gone, no new memory holds the value, and nothing else was lost;
+- **nothing**: the store is unchanged and the answer is not empty.
+
+The second answer must hold its fact in all four. The 24 test cases (6 per request) run in the same scored run as the workloads, in `direct-a` and `direct-b` only. They are too few for a verdict; the report calls them descriptive.
+
+The Claude Code documentation says that [`claude -p` accepts a prompt that starts with `/skill-name`](https://code.claude.com/docs/en/headless). The other arms pass `--disable-slash-commands`; the direct arms do not, and load the sandbox's own user folder. No real session has confirmed this in the jail. The first direct calibration does: a session whose init event does not list the command is invalid.
+
+## Calibration
+
+It runs version A and the control, never version B, on the cheapest model first (`benchmark-skill/METHOD.md`). Take the first level where A passes 20 to 60 percent and beats the control by more than 0.10. Start at L2 on Haiku. Below 20 percent go to L1, above 60 percent to L3. When no level fits, go to the next model.
+
+```sh
+export VB_CLAUDE=<private copy of claude>
+VB=benchmarks/value-bench/bench.py
+python3 $VB templates --adapter palace-versions --state <state>
+python3 $VB smoke --adapter palace-versions --state <state> --split dev --level L2
+python3 $VB smoke --adapter palace-versions --state <state> --split dev --level direct
+python3 $VB verify-jail --token-file <token file>
+python3 $VB run --adapter palace-versions --state <state> --run-id cal-haiku-L2 --split dev --level L2 --model claude-haiku-5-5 --arms none,palace-a --workers 8 --max-spend-usd 7 --token-file <token file>
+python3 $VB score --adapter palace-versions --state <state> --run-id cal-haiku-L2
+python3 $VB run --adapter palace-versions --state <state> --run-id cal-haiku-direct --split dev --level direct --model claude-haiku-5-5 --arms direct-a --workers 4 --max-spend-usd 2 --token-file <token file>
+python3 $VB score --adapter palace-versions --state <state> --run-id cal-haiku-direct
+```
+
+`templates` takes about an hour, nearly all of it for the 10,000 facts of the palace. It skips a store that is already there. After `declare.py` it seeds only the store of version B, and none when B has the scripts of A.
+
+One step is 30 workloads in two arms, 300 sessions:
+
+| Model | Projected cost of a step | `--workers` | `--max-spend-usd` | Where the price comes from |
+|---|---|---|---|---|
+| claude-haiku-5-5 | $0.66 | 8 | 7 | measured in the first scored run |
+| claude-sonnet-5-6 | $6.99 | 4 | 21 | notes and built-in memory measured, the palace and no memory estimated from them |
+| claude-opus-5-5 | $12.87 | 4 | 28 | no memory, notes and built-in memory measured, the palace estimated |
+
+The limit is far above the projection because the guard also reserves the most that the running sessions could cost. The direct calibration is 16 sessions: about $0.05, $0.52 and $1.00. All nine steps and the three direct ones would cost about $63; the calibration budget is $95. Score each calibration run before `declare.py`, because `score` refuses a run recorded under another freeze.
+
+## Scoring
+
+```sh
+git fetch origin <branch of version B>
+python3 benchmarks/value-bench/palace-versions/declare.py --level <level> --model <model> --version-b <commit> --a-passed <n> --none-passed <n> --of 30
+python3 $VB freeze --adapter palace-versions
+git add benchmarks/value-bench/palace-versions && git commit -m "Declare the scored runs of the palace versions"
+python3 $VB templates --adapter palace-versions --state <state>
+python3 $VB smoke --adapter palace-versions --state <state> --split dev --level <level>
+python3 $VB smoke --adapter palace-versions --state <state> --split dev --level direct
+python3 $VB verify-jail --token-file <token file>
+python3 $VB run --adapter palace-versions --state <state> --run-id versions-suite --split test --level <level> --model <model> --workers 10 --canary <canary file> --token-file <token file>
+python3 $VB score --adapter palace-versions --state <state> --run-id versions-suite
+python3 $VB run --adapter palace-versions --state <state> --run-id versions-production --split test --level <level> --model claude-opus-5-5 --workers 8 --canary <canary file> --token-file <token file>
+python3 $VB score --adapter palace-versions --state <state> --run-id versions-production
+```
+
+`declare.py` pins version B, refuses it when it equals A or when main no longer holds A, closes the calibration, and writes the case lists, arms and budget. The suite is all 150 workloads of the level and the 24 direct cases. When the suite's model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, plus the direct cases. Only an interval below 0 blocks there.
+
+| Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
+|---|---|---|---|
+| claude-haiku-5-5 | $8.98 | $69.24 | $118 |
+| claude-sonnet-5-6 | $97.03 | $69.24 | $250 |
+| claude-opus-5-5 | $182.11 | none | $274 |
+
+**Size.** `efficient.py plan` (400 simulations, alpha 0.05, one suite, no control passes) gives 150 workloads a chance of 0.95 to 0.98 to show a true gain of 0.20 when A passes 0.15 to 0.60. For a gain of 0.15 the chance is 0.79 to 0.88. The production run shows a true loss of 0.20 with a chance of 0.85 to 0.96.
+
+A revised version B needs a fresh pool once this test split has been scored.
+
+## Not measured
+
+Whether an agent calls the skill unprompted from its description alone: as in the first experiment, the `palace` arms get the skill's text in their system prompt. Remotes, passphrases typed by a person, two writers, and models other than the three above.
