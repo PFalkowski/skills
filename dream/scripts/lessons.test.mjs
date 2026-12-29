@@ -486,7 +486,7 @@ test('hook: JSON in and out, at most 5 lessons, the framing line first, a count 
   assert.equal(lines[0], `dream-lessons: notes from past sessions in this repo that match this prompt. ${USE_RULE}`);
   assert.equal(lines.filter((l) => l.startsWith('- [')).length, 5);
   assert.match(lines.at(-1), /^11 more matched: node .*lessons\.mjs find /);
-  assert.match(lines[1], /^- \[\d{4}-\d\d-\d\d user\] lesson \d+: ok \([0-9a-f]{12}\)$/);
+  assert.match(lines[1], /^- \[\d{4}-\d\d-\d\d user\] lesson \d+: ok$/, 'no id: a reader copies it into a file as part of the value');
 });
 
 test('hook: an injection holds at most 1,500 characters', () => {
@@ -608,6 +608,16 @@ test('list: a small store shows its keywords, and a keyword shows its lessons an
   assert.ok(port.includes('alpha rule') && port.includes('beta rule') && port.includes('- portal (1 lesson)'), port);
   assert.ok(!port.includes('portal rule') && !port.includes('alphax ('));
   assert.match(run(sb, ['list', 'zzz']).stdout, /no keyword starts with "zzz"/);
+});
+
+test('find and list print the id before the rule, and forget takes it from there', () => {
+  const sb = sandbox();
+  run(sb, ['add'], { input: jsonl(lesson('onlyx lessonx', 'only: Tota Zazoto')) });
+  const [{ id }] = liveLines(sb.store);
+  const shown = new RegExp(`^- \\[\\d{4}-\\d\\d-\\d\\d user ${id}\\] only: Tota Zazoto$`, 'm');
+  assert.match(run(sb, ['find', 'onlyx', 'lessonx']).stdout, shown);
+  assert.match(list(sb, 'onlyx'), shown);
+  assert.equal(run(sb, ['forget', id]).stdout, 'forgot 1\n');
 });
 
 test('list: walking the tree from the root reaches every keyword, each page bounded', () => {

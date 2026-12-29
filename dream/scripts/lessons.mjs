@@ -187,7 +187,8 @@ function page(head, rows, tail) {
   }
 }
 
-const line = (l) => `- [${l.day} ${l.source}] ${l.rule} (${l.id})`;
+const hookLine = (l) => `- [${l.day} ${l.source}] ${l.rule}`;
+const idLine = (l) => `- [${l.day} ${l.source} ${l.id}] ${l.rule}`;
 
 function readStdin() {
   try {
@@ -260,7 +261,7 @@ const commands = {
     if (!query.length) return 'no searchable words\n';
     const result = lookup(fsReader(), dir, query);
     if (result.empty) return 'the store is empty\n';
-    if (result.passing.length) return `${result.passing.map((m) => line(m.lesson)).join('\n')}\n`;
+    if (result.passing.length) return `${result.passing.map((m) => idLine(m.lesson)).join('\n')}\n`;
     const near = result.misses.map((m) => `no keyword "${m.term}"; nearest keywords: ${[m.before, m.after].filter(Boolean).join(', ') || 'none'}`);
     const held = result.hits.map((h) => `keyword "${h.term}" is in ${plural(h.total, 'lesson')}: node ${SCRIPT} list ${h.term}`);
     return `${['no lesson matched', ...held, ...near].join('\n')}\n`;
@@ -275,7 +276,7 @@ const commands = {
     const names = branches.map((b) => (b.prefix ? `- ${b.prefix}* (${plural(b.keywords, 'keyword')})` : `- ${b.keyword} (${plural(b.lessons, 'lesson')})`));
     const open = names.length ? [`Open a line below, without its *: node ${SCRIPT} list NAME`, ...names] : [];
     const tail = (shown) => (held > shown ? [`${plural(held - shown, 'more lesson')} under "${prefix}"; add a word to narrow: node ${SCRIPT} find ${prefix} WORD`] : []);
-    return `${page([LIST_FRAMING, ...open], lessons.map(line), tail)}\n`;
+    return `${page([LIST_FRAMING, ...open], lessons.map(idLine), tail)}\n`;
   },
 
   check(dir) {
@@ -360,7 +361,7 @@ function hookText(reader, dir, input) {
     const compose = (list) => {
       const more = fresh.length - list.length;
       const tail = more > 0 ? [`${more} more matched: node ${SCRIPT} find ${result.hits.slice(0, 3).map((h) => h.term).join(' ')}`] : [];
-      return [FRAMING, ...list.map((m) => line(m.lesson)), ...tail].join('\n');
+      return [FRAMING, ...list.map((m) => hookLine(m.lesson)), ...tail].join('\n');
     };
     while (take.length && compose(take).length > MAX_CHARS) take = take.slice(0, -1);
     if (take.length) {

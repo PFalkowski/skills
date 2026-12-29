@@ -20,7 +20,7 @@
   "b": null
  },
  "imports": {
-  "dream-lessons/adapter.py": "109f6fe255708eb9a01eaf8821d9c4dd1dbb5c76bc427a491bb810c3c512d573",
+  "dream-lessons/adapter.py": "8345a4b964a10ae9b4d060b85563a60d243f320eb0607dc8c27e2c6370b78903",
   "dream-lessons/plan.json": "c3a75cce12cbbbf88017a71f8279760829a4b7cadf2a93d9197f1ae80e57c55c",
   "palace-versions/adapter.py": "ed4a24610f7bcaf5f52ce6f08e201a2cc3194906617c5ac7b6c691aa48ea3226",
   "palace-versions/declare.py": "38ec1b3923e881ffafa61096879ff49b7262aa9723fe1ea8406024dcaaaaba55",

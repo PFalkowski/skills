@@ -77,6 +77,10 @@ keywords, and nothing told the model that the store exists. So:
   backticks, dollar signs and backslashes become spaces, so a subject cannot add a line, close its quotes
   or run when it is pasted into a shell command. Its words can still read like an order; the framing line
   is the only guard against that.
+- **The id never follows the rule.** The prompt hook shows `- [day source] rule` with no id, because nothing in a
+  session needs one there. `find` and `list` show `- [day source id] rule`, because `forget` and `replaces` take
+  the id. The id used to stand in parentheses after the rule. In the scored run on Haiku 5.5, 51 of the 53 wrong
+  values were the right value with that id copied behind it.
 - **Not wired.** No skill and no settings file turns the hook on until a benchmark shows a gain.
 
 Measured on 2026-12-29 on one Linux desktop with Node 26: whole process, 51 runs, median and 95th percentile.
@@ -89,7 +93,8 @@ Subjects had about 30 characters. An empty store took 32 ms, which is almost all
 | 10,000 | 40 / 45 ms | 4,076 | 37 / 41 ms | 267 |
 
 The table was measured before the framing line grew by 354 characters. Each prompt injection, and an index
-below its cap, is now that much larger. The caps are unchanged, so fewer long lessons or subjects fit.
+below its cap, is now that much larger. A prompt injection has since lost 15 characters per lesson, the id.
+The caps are unchanged, so fewer long lessons or subjects fit.
 
 One limit stays: a keyword keeps only its 64 newest lessons, so an older lesson is found only through
 another of its keywords.
