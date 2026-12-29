@@ -16,6 +16,7 @@ HERE = PLATFORM / "dream-versions"
 sys.path.insert(0, str(PLATFORM))
 import bench  # noqa: E402
 import harness  # noqa: E402
+from value_bench_plans import undeclare  # noqa: E402
 
 
 def load(path, name):
@@ -29,9 +30,16 @@ dva = load(HERE / "adapter.py", "value_bench_test_dream_versions")
 with mock.patch.dict(sys.modules, {"adapter": dva}):
     declare = load(HERE / "declare.py", "value_bench_test_dream_declare")
 injections = load(HERE / "injections.py", "value_bench_test_injections")
-PINNED = dva.VERSIONS["a"]["commit"]
-has_pin = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{PINNED}^{{commit}}"], capture_output=True).returncode == 0
-needs_pin = unittest.skipUnless(has_pin, "this clone is shallow and lacks the pinned commit")
+PINNED, *DECLARED = [pin["commit"] for pin in dva.VERSIONS.values() if pin]
+undeclare(dva)
+
+
+def needs(commits):
+    held = all(subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{c}^{{commit}}"], capture_output=True).returncode == 0 for c in commits)
+    return unittest.skipUnless(held, "this clone lacks a pinned commit")
+
+
+needs_pin = needs([PINNED])
 
 
 class Freeze(unittest.TestCase):
@@ -64,6 +72,18 @@ class Pool(unittest.TestCase):
             self.assertTrue(all(set(c["arms"]) == set(dva.STAGE2_ARMS) for c in mine))
         self.assertEqual(dva.pool.base.records_sha256(dva.records()), dva.PLAN["records_sha256"])
 
+    def test_its_own_plan_chooses_the_pool_whatever_the_palace_plan_says(self):
+        with mock.patch.dict(dva.PLAN, {"pool": "second"}), tempfile.TemporaryDirectory() as tmp, mock.patch.object(dva, "SMOKE_ARMS", ()):
+            cases, state = dva.load_cases(), Path(tmp) / "state"
+            self.assertEqual({k: len(v) for k, v in cases.items()}, {"dev-L1": 30, "dev-L2": 30, "dev-L3": 30, "test-L1": 150, "test-L2": 150, "test-L3": 150})
+            self.assertTrue(all(c["id"].startswith("v3-") and set(c["arms"]) == set(dva.STAGE2_ARMS) for v in cases.values() for c in v))
+            dva.build_templates(state, [10])
+            case = next(c for c in cases["dev-L2"] if c["scale"] == 10)
+            sb = harness.new_sandbox(Path(tmp) / "cells", "notes")
+            dva.prepare("notes", sb, case, state)
+            self.assertIn(case["t"]["value"], (sb.home / "notes.md").read_text())
+        self.assertEqual({c["id"][:3] for v in dva.load_cases("second").values() for c in v}, {"v3-"})
+
 
 class Gates(unittest.TestCase):
     def test_the_open_calibration_runs_version_a_and_never_version_b(self):
@@ -86,7 +106,7 @@ class Gates(unittest.TestCase):
 
 class Declare(unittest.TestCase):
     def test_the_scored_runs_hold_the_lessons_arms_and_the_money_of_their_dreams(self):
-        plan = declare.shared.declare(copy.deepcopy(dva.PLAN), "L2", "claude-haiku-5-5", {"commit": "c", "sha256": "s"}, dva.load_cases(), {})
+        plan = declare.shared.declare(copy.deepcopy(dva.PLAN), "L2", "claude-haiku-5-5", {"commit": "c", "sha256": "s"}, dva.load_cases(), {}, "first")
         suite, production = (plan["stage2"]["runs"][m] for m in ("claude-haiku-5-5", "claude-opus-5-5"))
         self.assertEqual((suite["arms"], len(suite["cases"])), (list(dva.STAGE2_ARMS), 150))
         self.assertEqual((production["arms"], len(production["cases"])), (["lessons-a", "lessons-b"], 101))
@@ -144,12 +164,13 @@ class Pinned(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.state = Path(self.tmp.name) / "state"
 
+    @needs(DECLARED)
     def test_the_pins_and_the_seal_hold(self):
-        self.assertEqual(dva.check(), [])
+        self.assertEqual(load(HERE / "adapter.py", "value_bench_test_committed_dream_versions").check(), [])
 
     def test_declare_refuses_a_version_b_with_the_scripts_of_version_a_and_writes_nothing(self):
         before = (HERE / "plan.json").read_bytes()
-        argv = ["--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30", "--b-start-text", "index of"]
+        argv = ["--pool", "first", "--level", "L2", "--model", "claude-haiku-5-5", "--version-b", PINNED, "--a-passed", "12", "--none-passed", "0", "--of", "30", "--b-start-text", "index of"]
         with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(declare.shared, "git", return_value=PINNED):
             self.assertEqual(declare.shared.main(argv), 1)
         self.assertIn("same content as version A", out.getvalue())
