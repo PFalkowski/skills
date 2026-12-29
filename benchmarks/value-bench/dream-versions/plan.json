@@ -25,7 +25,7 @@
   "palace-versions/adapter.py": "ed4a24610f7bcaf5f52ce6f08e201a2cc3194906617c5ac7b6c691aa48ea3226",
   "palace-versions/declare.py": "38ec1b3923e881ffafa61096879ff49b7262aa9723fe1ea8406024dcaaaaba55",
   "palace-versions/cases/sealed.json": "d635b09910ae4194180921e031e0430f54fff32cf4ecb2a6ba173d8a0b415fe3",
-  "memory-palace/FROZEN.sha256": "985c52f4322c38ff023a5f22a0914cb6811aa105cb6bedff7b029082d10c4415"
+  "memory-palace/FROZEN.sha256": "ef1b451b19406bbb315056ca1a57a7bb81fbf3df797497711eb36b6594b8e889"
  },
  "calibration": {
   "open": true,

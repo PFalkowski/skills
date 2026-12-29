@@ -535,10 +535,12 @@ class Driver(unittest.TestCase):
     def test_an_error_the_answer_itself_caused_is_recorded_so_that_a_resume_does_not_draw_again(self):
         for error in ("invalid_request", "max_output_tokens", None):
             with self.subTest(error=error):
-                run, out, _ = self.runner(f"own-{error}", Refusing(FakeAgent(self.cases[:1]), refused(error, answered=["claude-opus-5-5"]), {1}), retries=0)
+                agent = Refusing(FakeAgent(self.cases[:1]), refused(error, answered=["claude-opus-5-5"]), {1})
+                run, out, _ = self.runner(f"own-{error}", agent)
                 run.run(self.cases[:1], ["notes"], 1)
                 self.assertIsNone(run.halted)
-                self.assertEqual(driver.load_cells(out)[0]["invalid"][-1], "s1: models ['<synthetic>', 'claude-opus-5-5']")
+                self.assertEqual(driver.load_cells(out)[0]["invalid"], ["s1: exit 1", "s1: error success", "s1: models ['<synthetic>', 'claude-opus-5-5']"])
+                self.assertEqual(len(agent.names), 1)
 
     def test_a_version_change_halts_the_run_even_with_another_init_problem(self):
         agent = FakeAgent(self.cases)
