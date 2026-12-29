@@ -117,5 +117,5 @@ After a change to an imported file, put its new hash in `imports` of `plan.json`
 
 - Anything version B changes outside `dream/scripts`, such as `SKILL.md`. Both versions get the same dream instruction, the one in the dream-lessons adapter, and the same hook events. No session of a run is cleared or compacted on purpose, so what a version does then is not measured.
 - What an agent does with an injection that does not help, beyond the pass rate and the cost.
-- The store's own search. The scripts refuse it outside a git repository, and the work folder of a session is not one ([RESULTS.md](RESULTS.md#what-the-hook-injected)).
+- The store's own search in a session that needs a fact. The scripts refuse it outside a git repository, and the work folder of a session is not one ([#632](https://github.com/PFalkowski/skills/issues/632)). In 8 Opus sessions that changed a fact, the agent named the store itself and the search worked ([RESULTS.md](RESULTS.md#what-the-hook-injected)).
 - Two writers, and models other than the three above.

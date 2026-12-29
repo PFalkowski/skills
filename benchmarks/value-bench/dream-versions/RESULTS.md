@@ -115,7 +115,12 @@ Both versions' hooks showed the needed value almost every time. The gain is in w
 
 The first request of a session held 8,138 tokens on average in version B against 6,301 in version A on Haiku, and 7,408 against 5,597 on Opus.
 
-**The store's own search never worked for an agent.** Version B's index names a command that searches the store. On Haiku, agents ran the store's script in 354 of the 450 sessions that needed a fact, and on Opus in 9 of 303. No call returned a note: the script refuses with "no store" outside a git repository, and the benchmark's work folder is not one. The harness names the store to the hook only. Version A's agents never ran it. The first suite has the same fault. So these results come from the hook's text alone, and searching by hand is untested.
+**The store's own search never worked in a session that needed a fact.** Version B's index names a command that searches the store. On Haiku, agents ran the store's script in 354 of the 450 sessions that needed a fact, and on Opus in 9 of 303. No call in those sessions returned a note: the script refuses with "no store" outside a git repository, and the benchmark's work folder is not one. The harness names the store to the hook only ([#632](https://github.com/PFalkowski/skills/issues/632)). Version A's agents never ran it. The first suite has the same fault. So searching by hand for a needed fact is untested.
+
+Agents reached the store without the hook in two other ways:
+
+- **They set the variable themselves, on Opus.** Version B's agents also ran the script in 91 of the 101 sessions that changed a fact. In 8 of them (workloads 016, 026, 078, 114, 120, 135, 137 and 148) the agent set `DREAM_LESSONS_STORE` itself. The search then returned notes, and the agent forgot one note and rewrote another. None of the 10 workloads gained on Opus is among those 8. On Haiku no call returned a note in any session.
+- **They read the store's data files.** In version B this happened in 2 of the 450 Haiku sessions that needed a fact, and it mattered in one: in session 5 of workload 114 the hook did not show the value and the agent took it from the file. That workload is one of the 99 wins, and one win does not move the verdict. Version A's agents read notes from the files in 48 such sessions on Haiku and 1 on Opus. In 44 and 1 of those the file held the value that they then answered correctly, and the hook had shown it each time.
 
 ### Spend
 
