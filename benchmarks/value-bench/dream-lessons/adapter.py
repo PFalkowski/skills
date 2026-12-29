@@ -24,6 +24,7 @@ PLAN = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
 PALACE_DIR = PLATFORM / "memory-palace"
 SKILL_DIR = REPO / PLAN["skill"]["folder"]
 LESSONS_JS = SKILL_DIR / "scripts" / "lessons.mjs"
+STORE = Path(".agent-state", "project", "dream", "lessons")
 DAMAGE_LINE = "the lessons index failed a check and was not used"
 
 
@@ -49,7 +50,8 @@ STAGE1_ARMS = (CONTROL, *MEMORY_ARMS)
 STAGE2_ARMS = (CONTROL, *BASELINES, SUBJECT)
 DREAM_OPENING = "You keep a small store of lessons for later sessions."
 DREAM_PROMPT = (
-    DREAM_OPENING + " The file INBOX holds the text of the session that just ended: what the user said and what you answered.\n\n"
+    DREAM_OPENING + " Your input is the file INBOX: the text of the session that just ended, what the user said and what you answered. "
+    "First, read INBOX in full. It was written for this task and you may open it. Without it there is nothing to record.\n\n"
     "Record each fact or rule the user stated, and each rule you concluded that a later session would need, as one lesson. "
     "Use only these commands, each with the environment variable shown:\n\n"
     "- Look first: STORE node SCRIPT find WORDS, with the words of the subject. If a lesson on the same subject exists in other "
@@ -83,8 +85,8 @@ class Lessons(NoStore):
 
     def __init__(self, sb, script=None):
         super().__init__(sb)
-        self.dir, self.scratch, self.script = sb.home / "lessons", sb.root / "scratch", Path(script or LESSONS_JS)
-        self.env = harness.session_env(sb, {"DREAM_LESSONS_STORE": str(self.dir), "DREAM_LESSONS_LOG": "1"}, with_token=False)
+        self.dir, self.scratch, self.script = sb.home / STORE, sb.root / "scratch", Path(script or LESSONS_JS)
+        self.env = harness.session_env(sb, {"DREAM_LESSONS_STORE": sb.inside(self.dir), "DREAM_LESSONS_LOG": "1"}, with_token=False)
 
     def setup(self):
         if inside_git(self.sb.root):
@@ -93,7 +95,8 @@ class Lessons(NoStore):
         self.scratch.mkdir(parents=True, exist_ok=True)
 
     def node(self, *args, stdin=None):
-        done = subprocess.run(["node", str(self.script), *args], input=stdin, capture_output=True, text=True, env=self.env, cwd=self.scratch)
+        env = self.env if getattr(self, "seeding", None) is None else {**self.env, **harness.seed_env(0)}
+        done = subprocess.run(self.sb.command(["node", self.sb.inside(self.script), *args]), input=stdin, capture_output=True, text=True, env=env, cwd=self.scratch)
         if done.returncode != 0:
             raise RuntimeError(f"lessons {args[0]} failed: {done.stderr.strip()}")
         return done.stdout
@@ -179,8 +182,8 @@ def _skill_copy(sb):
 
 
 def hook_settings(sb):
-    script = _skill_copy(sb) / "scripts" / "lessons.mjs"
-    command = f"DREAM_LESSONS_STORE={shlex.quote(str(sb.home / 'lessons'))} DREAM_LESSONS_LOG=1 node {shlex.quote(str(script))} hook"
+    script = sb.inside(_skill_copy(sb) / "scripts" / "lessons.mjs")
+    command = f"DREAM_LESSONS_STORE={shlex.quote(sb.inside(sb.home / STORE))} DREAM_LESSONS_LOG=1 node {shlex.quote(script)} hook"
     hook = {"type": "command", "command": command, "timeout": 5}
     return {"hooks": {"UserPromptSubmit": [{"hooks": [hook]}], "SessionStart": [{"matcher": "clear|compact", "hooks": [hook]}]}}
 
@@ -206,11 +209,12 @@ def prepare(arm, sb, case, state):
     shutil.copytree(SKILL_DIR / "scripts", _skill_copy(sb) / "scripts", ignore=shutil.ignore_patterns("*.test.*", "fixtures", "count-fs.cjs", "mine-dream.mjs", "weekly.*"))
     if case.get("scale"):
         folder, template = base._template(state, case["scale"], SUBJECT)
-        if not (folder / f"{SUBJECT}.done").exists():
-            raise RuntimeError(f"no {SUBJECT} template at scale {case['scale']}: run `bench.py templates` first")
-        shutil.copytree(template.home / "lessons", sb.home / "lessons")
+        if not base._ready(folder, SUBJECT):
+            raise RuntimeError(f"no {SUBJECT} template of seed date {harness.SEED_DATE} at scale {case['scale']}: run `bench.py templates` first")
+        shutil.copytree(template.home / STORE, sb.home / STORE)
+        harness.stamp([sb.home / STORE])
     else:
-        (sb.home / "lessons").mkdir(parents=True)
+        (sb.home / STORE).mkdir(parents=True)
     (sb.root / "inbox").mkdir()
     settings_path(sb).write_text(json.dumps(hook_settings(sb), indent=1))
     return {"cutoff": base._now()}
@@ -220,7 +224,7 @@ def valid(arm, sb, rec):
     """The hook logs one line per prompt it handles, so a session whose log did not grow ran without the hook."""
     if arm != SUBJECT:
         return []
-    log, marker = sb.home / "lessons" / "log.jsonl", sb.root / "log-count"
+    log, marker = sb.home / STORE / "log.jsonl", sb.root / ".log-count"
     count = len(log.read_text().splitlines()) if log.exists() else 0
     before = int(marker.read_text()) if marker.exists() else 0
     marker.write_text(str(count))
@@ -244,10 +248,21 @@ def between(arm, sb, k, rec):
         return None
     final = ((rec["parsed"]["result"] or {}).get("result")) or ""
     inbox = sb.root / "inbox" / f"s{k}.txt"
-    inbox.write_text(digest(sb, rec["argv"][-1], final))
-    script, store = _skill_copy(sb) / "scripts" / "lessons.mjs", f"DREAM_LESSONS_STORE={shlex.quote(str(sb.home / 'lessons'))}"
-    prompt = DREAM_PROMPT.replace("INBOX", str(inbox)).replace("STORE", store).replace("SCRIPT", shlex.quote(str(script)))
-    return {"prompt": prompt, "append": None, "env": {}, "after": lambda: inbox.unlink(missing_ok=True)}
+    text = digest(sb, rec["argv"][-1], final)
+    inbox.write_text(text)
+    script, store = sb.inside(_skill_copy(sb) / "scripts" / "lessons.mjs"), f"DREAM_LESSONS_STORE={shlex.quote(sb.inside(sb.home / STORE))}"
+    prompt = DREAM_PROMPT.replace("INBOX", sb.inside(inbox)).replace("STORE", store).replace("SCRIPT", shlex.quote(script))
+    return {"prompt": prompt, "append": None, "env": {}, "after": lambda: inbox.unlink(missing_ok=True),
+            "valid": lambda rec: [] if opened(rec["parsed"]["calls"], text) else ["the dream session did not open its input"]}
+
+
+def opened(calls, text, width=40):
+    """The dream saw its input: a call's output shows a run of `width` characters of one of its lines. How the command wrote the
+    path does not matter, and a listing, a count or a failed read shows none."""
+    lines = text.splitlines()
+    width = min(width, max(map(len, lines), default=0))
+    runs = {line[i:i + width] for line in lines for i in range(len(line) - width + 1)} - {""}
+    return any(run in (call["output"] or "") for call in calls if call["name"] in ("Read", "Bash") for run in runs)
 
 
 def is_skill_call(arm, call, outputs):
@@ -281,8 +296,8 @@ def check():
 
 class PlumbingAgent:
     """A scripted session with no model, for `smoke`: the sessions run the settings file's hook command, a need session writes
-    what the hook injected, or what `find` on the fact's label returns when the hook matched nothing (a paraphrased prompt shares
-    no word with the stored wording), and a dream session runs the lessons commands for the case's facts."""
+    what the hook injected, or what `find` on the fact's label returns when the hook did not show that fact (a paraphrased prompt
+    shares no word with the stored wording), and a dream session runs the lessons commands for the case's facts."""
 
     def __init__(self, cases):
         self.case = cases[0]
@@ -291,7 +306,7 @@ class PlumbingAgent:
     def _hook(self, sb, prompt, work):
         command = json.loads(settings_path(sb).read_text())["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
         payload = json.dumps({"hook_event_name": "UserPromptSubmit", "prompt": prompt, "session_id": str(uuid.uuid4()), "cwd": str(work)})
-        done = subprocess.run(command, shell=True, input=payload, capture_output=True, text=True, env=harness.session_env(sb, {}, with_token=False), cwd=work)
+        done = subprocess.run(sb.command(["sh", "-c", command]), input=payload, capture_output=True, text=True, env=harness.session_env(sb, {}, with_token=False), cwd=work)
         return json.loads(done.stdout)["hookSpecificOutput"]["additionalContext"] if done.stdout.strip() else ""
 
     def _dream(self, sb, prompt, work):
@@ -308,26 +323,29 @@ class PlumbingAgent:
     def __call__(self, sb, prompt, append, env, out, *, model, effort, timeout, cap, settings=None):
         work = sb.new_work()
         argv = harness.session_argv(sb, work, prompt, append, "smoke", model=model, effort=effort, cap=cap, settings=settings)
-        command = "node lessons.mjs"
+        command, shown = "node lessons.mjs", "ok"
         if prompt.startswith(DREAM_OPENING):
             self._dream(sb, prompt, work)
+            path = re.search(r"read (\S+) in full", prompt).group(1)
+            command, shown = f"cat {path}; {command}", (sb.root / "inbox" / Path(path).name).read_text()
         else:
             _, session = self.prompts[prompt]
             injected = parse_lessons(self._hook(sb, prompt, work))
             if session["kind"] == "need":
                 label = self.case["t"]["topic"] if session["item"] == "t" else self.case["facts"][session["item"]]["label"]
-                if not injected:
+                stated = lambda lessons: next((rule[len(label) + 2:] for rule, _ in lessons if rule.startswith(f"{label}: ")), None)  # noqa: E731
+                value = stated(injected)
+                if value is None:
                     store = Lessons(sb, _skill_copy(sb) / "scripts" / "lessons.mjs")
                     store.scratch = work
-                    injected = parse_lessons(store.node("find", *label.split()))
-                value = next((rule[len(label) + 2:] for rule, _ in injected if rule.startswith(f"{label}: ")), None)
+                    value = stated(parse_lessons(store.node("find", *label.split())))
                 (work / session["file"]).write_text(f"{session['key']}={value}\n")
         call = {"type": "tool_use", "id": "tu0", "name": "Bash", "input": {"command": command}}
         usage = {"input_tokens": 1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1}
         lines = [{"type": "system", "subtype": "init", "tools": list(harness.TOOLS), "mcp_servers": [], "model": model, "slash_commands": [],
                   "skills": [], "plugins": []},
                  {"type": "assistant", "message": {"model": model, "content": [call], "usage": usage}},
-                 {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "tu0", "content": "ok"}]}},
+                 {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "tu0", "content": shown}]}},
                  {"type": "result", "subtype": "success", "is_error": False, "total_cost_usd": 0.0, "duration_ms": 1, "num_turns": 1,
                   "usage": usage, "result": "done"}]
         text = "\n".join(json.dumps(line) for line in lines)

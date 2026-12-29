@@ -559,7 +559,7 @@ class StageTwo(unittest.TestCase):
     def test_the_lessons_template_is_seeded_and_the_others_are_the_palace_experiments(self):
         folder, template = dla.base._template(self.state, 10, "lessons")
         self.assertTrue((folder / "lessons.done").exists())
-        self.assertTrue((template.home / "lessons" / "CURRENT").exists())
+        self.assertTrue((template.home / dla.STORE / "CURRENT").exists())
         self.assertTrue((dla.base._template(self.state, 10, "notes")[0] / "notes.done").exists())
 
     def test_prepare_gives_the_arm_its_scripts_store_inbox_and_hook_settings(self):
@@ -575,7 +575,7 @@ class StageTwo(unittest.TestCase):
         start = settings["hooks"]["SessionStart"][0]
         self.assertEqual(start["matcher"], "clear|compact")
         command = settings["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
-        self.assertIn(str(sb.home / "lessons"), command)
+        self.assertIn(str(sb.home / dla.STORE), command)
         self.assertIn("DREAM_LESSONS_LOG=1", command)
         self.assertEqual(settings["hooks"]["UserPromptSubmit"][0]["hooks"][0]["timeout"], 5)
         self.assertEqual(dla.ARMS["lessons"]["settings"](sb), sb.root / "settings.json")
@@ -590,7 +590,7 @@ class StageTwo(unittest.TestCase):
         prompt = next(s["prompt"] for s in self.case["sessions"] if s["kind"] == "need" and s["item"] == "t")
         text = agent._hook(sb, prompt, work)
         self.assertIn(f"{self.case['t']['topic']}: {self.case['t']['value']}", text)
-        self.assertEqual(len((sb.home / "lessons" / "log.jsonl").read_text().splitlines()), 1)
+        self.assertEqual(len((sb.home / dla.STORE / "log.jsonl").read_text().splitlines()), 1)
 
     def test_the_hook_must_have_fired_in_a_lessons_session(self):
         sb = self.sandbox("valid")
@@ -611,7 +611,7 @@ class StageTwo(unittest.TestCase):
         self.assertIn("Noted: 41234.", inbox.read_text())
         self.assertTrue(ask["prompt"].startswith(dla.DREAM_OPENING))
         self.assertIn(str(inbox), ask["prompt"])
-        self.assertIn(f"DREAM_LESSONS_STORE={sb.home / 'lessons'}", ask["prompt"])
+        self.assertIn(f"DREAM_LESSONS_STORE={sb.home / dla.STORE}", ask["prompt"])
         self.assertIn(str(sb.root / "skill" / "dream" / "scripts" / "lessons.mjs"), ask["prompt"])
         self.assertIn("forget", ask["prompt"])
         ask["after"]()

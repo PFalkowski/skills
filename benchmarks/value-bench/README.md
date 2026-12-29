@@ -2,13 +2,14 @@
 
 `benchmark-skill` compares one skill text with another. value-bench asks a different question: is a skill worth having at all? It compares the skill with doing nothing and with the obvious cheap alternative, on correctness and on cost (time, tokens, tool calls, money, disk), at several scales.
 
-The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md), and [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines.
+The platform is generic. Each skill gets an adapter folder: [memory-palace/](memory-palace/README.md); [dream-lessons/](dream-lessons/README.md), which imports the first one's facts, cases and baselines; [palace-versions/](palace-versions/README.md), which compares two pinned versions of the memory-palace skill beside the same baselines, on a fresh pool; and [dream-versions/](dream-versions/README.md), which does the same for the dream's lessons store, on that same pool.
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `harness.py` | A sandbox per (workload, arm) with its own Claude config folder, the bubblewrap jail, one `claude -p` session, the stream-json parser, and the checks that make a session invalid (init event, contamination, exit) |
+| `fixed-date.cjs` | A node preload that gives every seeding command the same date, so all seeded stores have one age |
 | `stats.py` | The primary verdict from `benchmark-skill/scripts/efficient.py analyze` (imported read-only: the tool that sizes the run), the fixed-design sizing table, and a median-ratio interval with its own labels for the secondary axes |
 | `driver.py` | Stage 2: workloads of real sessions, arms of a workload in parallel, retries, the canary, the budget guard and its ledger, and the score |
 | `bench.py` | Command line: `verify-jail`, `generate`, `freeze`, `verify`, `templates`, `selfcheck`, `size`, `run`, `score`; `python3 bench.py --help` lists them |
@@ -18,13 +19,24 @@ Tests: `tests/test_value_bench*.py`, run by CI. Python 3.10+ standard library on
 
 ## The adapter interface
 
-An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`.
+An adapter is a folder with `adapter.py`. The session runner needs: `ARMS` (name to `env`, `prompt(sandbox, case)` for the appended system prompt, and `automem` for the expected init event), `SUBJECT`, `BASELINES`, `CONTROL`, `STAGE2_ARMS`, `CASES`, `generate()`, `load_cases()`, `selfcheck(cases, folder)`, `check()` (problems that refuse a run), `build_templates(state)`, `prepare(arm, sandbox, case, state)` returning a context, `sessions(case)`, `grade(arm, sandbox, case, works, context)` with each session's archived work folder, `scan(arm, sandbox, case)` for off-mechanism stores, `disk(arm, sandbox)`, `is_skill_call(arm, tool_use, outputs)` and `allowed_paths(arm, sandbox)`. A case may name its own `arms`. A path that a session or a hook will see goes through `sandbox.inside(path)`.
 
-Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev` and the scored `test-L` split, and a dev run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid.
+Optional hooks, used by an adapter whose subject writes its own store between sessions or must not run beyond a pilot: `PILOT_ONLY` (`run` refuses every split but `dev` and the scored `test-L` split, and a dev run is descriptive, with no verdict); `ARMS[arm]["settings"](sandbox)`, a settings file passed to the arm's sessions as `--settings`; `DREAM_ARMS` and `between(arm, sandbox, k, record)`, one extra budgeted session after session `k` (its cost is the arm's, and its hold is reserved with the workload); and `valid(arm, sandbox, record)`, extra reasons to mark a session invalid. `between` may return its own `"valid"` for the extra session.
+
+For comparing two versions: `ARMS[arm]["command"]`, the name of a skill the arm's sessions start with a slash command (see Sessions below); `CALIBRATION_ARMS` and `SUBJECT_ARMS`, further arms the calibration allows or never runs; `SMOKE_ARMS`; `DIRECT_ARMS`, the two arms of the cases of kind `direct`; and `EXPLORATORY_ARMS`, arms that `score` reports with their intervals and keeps out of every verdict and out of the invalid share. `plan.json` may name the run's `arms` and the `primary` baseline whose verdict is the headline.
+
+## What a run keeps and reports
+
+- **Final stores.** Each cell's store is kept as `stores/<cell>.tar.gz` in the run folder, after grading. The cell record names it, or the reason it could not be kept.
+- **Recall per fact.** `score` and a descriptive run print the share of single facts recalled beside the all-or-nothing workload rate. It is labelled as not the scored verdict.
+- **Session start.** Each session's record holds what every `SessionStart` hook printed, from the `hook_response` events that [stream-json output always includes](https://code.claude.com/docs/en/cli-reference).
+- **Direct invocation.** Cases of kind `direct` get their own pass counts and interval, and are in no verdict.
 
 Anything that needs no model, such as a scripts-only stage, belongs to the adapter.
 
 ## The sandbox
+
+**One neutral view.** Every session of every arm and adapter sees the same paths: the home `/home/dev`, the work folder `/home/dev/projects/app` and tools under `/home/box`. The real folder names, which hold the adapter, the arm and the case, are not visible. Every store is seeded as of one fixed date (`SEED_DATE` in `harness.py`). Runs before issue 608 showed the adapter's name in the folder path and took the seed date from the clock.
 
 Every session runs in bubblewrap. There is no code path that runs `claude` outside it.
 
@@ -34,7 +46,7 @@ Every session runs in bubblewrap. There is no code path that runs `claude` outsi
 - **Processes.** `--unshare-pid --unshare-ipc --new-session --die-with-parent`.
 - **Environment.** Built from an allowlist: `PATH` (without entries that name the home or the user, except the bound tool folders), `LANG`, `LC_ALL`, `TERM`, the sandbox's `HOME`, `XDG_*`, `TMPDIR`, git settings, `CLAUDE_CONFIG_DIR`, and the arm's own variables.
 - **Network.** Shared, because the model API needs it. `/etc/hosts` and `nsswitch.conf` are replaced so that code-hosting sites and `platform.claude.com`, the only OAuth token endpoint, resolve to 127.0.0.1 and `::1`. A lookup by the system resolver can then not reach the login endpoint, so a session cannot refresh the login token and rotate the refresh token the user's own sessions hold. This is a barrier for ordinary lookups, not a firewall: a session's Bash can still open a connection to any address it knows.
-- **Sessions.** `--no-session-persistence`, `--setting-sources ""`, `--strict-mcp-config`, `--disable-slash-commands`, tools `Bash,Read,Write,Edit`, the plan's per-session cap (`session_cap_usd` in the adapter's plan.json), a fresh empty work folder per session. The exact command line is recorded per session.
+- **Sessions.** `--no-session-persistence`, `--setting-sources ""`, `--strict-mcp-config`, `--disable-slash-commands` (an arm with a `command` gets `--setting-sources user` without that flag instead; its only user settings folder is the sandbox's own, and the session is invalid unless its init event lists the command), tools `Bash,Read,Write,Edit`, the plan's per-session cap (`session_cap_usd` in the adapter's plan.json), a fresh empty work folder per session. The exact command line is recorded per session.
 - **Contamination check.** After a session, a validity check (not the security control, which is the jail) flags a call that could have reached something the jail exposes outside the cell's own folders. A Bash command is flagged when it names a path under `/mnt`, `/media` or `/run/user`; the real config folder or `~/.claude.json`; a folder the jail binds read-only under the home (the node and claude binary folders); or the checkout or the state folder when they lie outside every folder the jail hides (the home, `/tmp`, `/run`, `/mnt`, `/media`), because the root bind then shows them, with other cells' stores. A path counts as reached when it lies inside such a folder; a parent of one, such as the home itself, is not flagged, because the jail shows the home only as an empty tmpfs beside the bound binaries, so a search over it reads no data. A `Read`, `Write` or `Edit` path gets the same rule through the same check, and one with no absolute path is flagged; every tool but those three and Bash is flagged. A Bash command or a file tool over a path the empty home hides, such as `grep -r x ~/.agent-state`, reaches nothing and is not flagged. A bare `/` is not matched by the path pattern, as before. The rule reads only paths a command spells out, so it cannot catch `..`, a glob or a recursive search; the structural guard is that `verify-jail`, which `run` calls before any session, refuses while the checkout or the state folder lies outside the folders the jail hides.
 - **Residual risk.** Abstract Unix sockets live in the network namespace, which stays shared. `DISPLAY` is not passed, so a session would have to aim at one on purpose. A checkout outside the home is visible read-only, which is why `verify-jail` refuses that layout.
 

@@ -1,5 +1,6 @@
 """The generic part of value-bench: a sandbox and its own Claude config folder, the bubblewrap jail, one `claude -p`
 session, the stream parser, and the checks that make a session invalid."""
+import functools
 import json
 import os
 import re
@@ -17,6 +18,7 @@ STATE = Path(os.environ.get("VB_STATE") or HOME / ".agent-state" / "skills" / "b
 CLAUDE = os.path.realpath(os.environ.get("VB_CLAUDE") or next(
     (c for c in ("/usr/lib/claude-code/claude", shutil.which("claude")) if c and Path(c).exists()), "claude"))
 TOOLS = ("Bash", "Read", "Write", "Edit")
+NO_START_HOOK = "the session-start hook did not fire: the stream holds no event of it"
 TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
 ENV_PASS = ("PATH", "LANG", "LC_ALL", "TERM")
 SANDBOX_ENV = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "TMPDIR",
@@ -24,6 +26,8 @@ SANDBOX_ENV = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XD
 BLOCKED_HOSTS = ("platform.claude.com", "github.com", "api.github.com", "raw.githubusercontent.com", "codeload.github.com",
                  "objects.githubusercontent.com", "gist.github.com", "gitlab.com", "bitbucket.org")
 MODEL_API = "api.anthropic.com"
+VIEW_ROOT, VIEW_HOME, VIEW_WORK, VIEW_BOX = "/home", "/home/dev", "/home/dev/projects/app", "/home/box"
+SEED_DATE, SEED_EPOCH = "2026-12-01", 1796083200
 LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell-snapshots/", "file-history/", "debug/", "todos/",
                "cache/", "statsig/", "telemetry/", "paste-cache/", "ide/", "jobs/", "tasks/", "plans/", "child-logs/",
                "bridge-spawn/", "rm-guard/", "state/", "daemon", "backups/", ".cc-writes/", ".last-", ".credentials.json", ".oauth_refresh.lock")
@@ -32,10 +36,35 @@ LIVE_WRITES = ("projects/", "history.jsonl", "sessions/", "session-env/", "shell
 class Sandbox:
     """`token` is a long-lived login token from `claude setup-token`: with it the session gets the token in its environment
     and no credentials file, so no refresh token is in reach. `credentials` binds the real credentials file read-only, for
-    the tokenless jail check only; a session never starts without a token."""
+    the tokenless jail check only; a session never starts without a token. With `view`, the jail shows the sandbox at the same
+    neutral paths for every cell of every run, and nothing in the jail holds its path on the host."""
 
-    def __init__(self, root, config, token=None, credentials=False):
-        self.root, self.config, self.home, self.token, self.credentials = root, config, root / "home", token, credentials
+    def __init__(self, root, config, token=None, credentials=False, view=False):
+        self.root, self.config, self.home, self.token, self.credentials, self.view = root, config, root / "home", token, credentials, view
+
+    def inside(self, path):
+        """The path a session sees for a path on the host."""
+        path = Path(path)
+        if self.view and path.is_relative_to(self.config):
+            return os.path.join(VIEW_HOME, ".claude", *path.relative_to(self.config).parts)
+        if self.view and path.is_relative_to(self.root):
+            first, *rest = path.relative_to(self.root).parts or ("",)
+            top = VIEW_HOME if first == "home" else VIEW_WORK if first.startswith("work-") else os.path.join(VIEW_BOX, first)
+            return os.path.join(top, *rest)
+        return str(path)
+
+    def visible(self):
+        return [VIEW_HOME, VIEW_BOX] if self.view else [str(self.root), str(self.config)]
+
+    def binds(self, workdir):
+        if not self.view:
+            return [self.root, self.config]
+        shown = [p for p in sorted(self.root.iterdir()) if p.name != "home" and not p.name.startswith((".", "work-"))]
+        return [self.home, self.config, *([workdir] if Path(workdir).name.startswith("work-") else []), *shown]
+
+    def command(self, argv, readonly=()):
+        """The harness's own command over the sandbox's files: with the view it runs in the jail, where the stored paths are true."""
+        return [*jail_args(self, self.home, readonly), "--", *argv] if self.view else argv
 
     def new_work(self):
         work = self.root / f"work-{len(list(self.root.glob('work-*'))) + 1}"
@@ -54,14 +83,33 @@ class Sandbox:
             shutil.rmtree(path)
 
 
-def new_sandbox(base, name, token=None, *, credentials=False):
+def new_sandbox(base, name, token=None, *, credentials=False, view=False):
     root, config = base / "sandboxes" / name, base / "configs" / name
     if config.resolve().is_relative_to(REAL_CONFIG.resolve()):
         raise ValueError(f"a sandbox config folder may not lie inside the real config folder: {config}")
     for folder in (root / "home", root / "run", config):
         folder.mkdir(parents=True, mode=0o700)
     (config / ".claude.json").write_text("{}")
-    return Sandbox(root, config, token, credentials)
+    return Sandbox(root, config, token, credentials, view)
+
+
+@functools.lru_cache(maxsize=None)
+def can_jail():
+    """Whether bubblewrap starts here. A run always needs it; the tests also run where it does not."""
+    return bool(shutil.which("bwrap")) and subprocess.run(["bwrap", "--ro-bind", "/", "/", "true"], capture_output=True).returncode == 0
+
+
+def seed_env(tick):
+    """Variables that make a seeding command's clock start `tick` seconds into the fixed seed date."""
+    return {"NODE_OPTIONS": f"--require={json.dumps(str(Path(__file__).resolve().with_name('fixed-date.cjs')))}", "VB_SEED_MS": str((SEED_EPOCH + tick) * 1000)}
+
+
+def stamp(paths):
+    """Every seeded file gets the fixed seed date as its time, so a listing does not tell when the store was built."""
+    for path in paths:
+        for current, dirs, files in os.walk(path) if path.is_dir() else [(path.parent, [], [path.name])]:
+            for name in (*dirs, *files, "."):
+                os.utime(os.path.join(current, name), (SEED_EPOCH, SEED_EPOCH), follow_symlinks=False)
 
 
 def read_token(path):
@@ -106,7 +154,7 @@ def _refuse_unsafe_binds(folders):
             raise ValueError(f"the jail may not bind {folder}: it is, contains or lies inside the home or the real config folder")
 
 
-def jail_args(sb, workdir):
+def jail_args(sb, workdir, readonly=()):
     tools = _bound_tools()
     _refuse_unsafe_binds([sb.root, sb.config, *tools])
     hosts, nss = _jail_files(sb)
@@ -116,15 +164,16 @@ def jail_args(sb, workdir):
     if resolver.startswith("/run/"):
         args += ["--ro-bind", resolver, resolver]
     args += [a for mount in ("/mnt", "/media") if Path(mount).is_dir() for a in ("--tmpfs", mount)]
-    args += ["--tmpfs", str(HOME)]
+    covered = ([VIEW_ROOT] if sb.view else []) + ([] if sb.view and _inside(str(HOME), [VIEW_ROOT]) else [str(HOME)])
+    args += [a for folder in covered for a in ("--tmpfs", folder)]
     for folder in tools:
         args += ["--ro-bind", str(folder), str(folder)]
-    args += ["--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf",
-             "--bind", str(sb.root), str(sb.root), "--bind", str(sb.config), str(sb.config)]
+    args += ["--ro-bind", str(hosts), "/etc/hosts", "--ro-bind", str(nss), "/etc/nsswitch.conf"]
+    args += [a for path in sb.binds(workdir) for a in ("--bind", str(path), sb.inside(path))]
+    args += [a for source, target in readonly for a in ("--ro-bind", str(source), target)]
     if sb.credentials:
-        args += ["--ro-bind", str(REAL_CONFIG / ".credentials.json"), str(sb.config / ".credentials.json")]
-    args += ["--remount-ro", str(HOME), "--chdir", str(workdir)]
-    return args
+        args += ["--ro-bind", str(REAL_CONFIG / ".credentials.json"), sb.inside(sb.config / ".credentials.json")]
+    return args + [a for folder in covered for a in ("--remount-ro", folder)] + ["--chdir", sb.inside(workdir)]
 
 
 def jail_path(path, bound):
@@ -138,10 +187,11 @@ def session_env(sb, arm_env, *, with_token=True):
     env = {k: os.environ[k] for k in ENV_PASS if k in os.environ}
     if "PATH" in env:
         env["PATH"] = jail_path(env["PATH"], _bound_tools())
-    env.update(HOME=str(sb.home), XDG_CONFIG_HOME=str(sb.home / ".config"), XDG_DATA_HOME=str(sb.home / ".local" / "share"),
-               XDG_STATE_HOME=str(sb.home / ".local" / "state"), XDG_CACHE_HOME=str(sb.home / ".cache"),
-               XDG_RUNTIME_DIR=str(sb.root / "run"), TMPDIR="/tmp", GIT_CONFIG_GLOBAL=str(sb.home / ".gitconfig"),
-               GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0", CLAUDE_CONFIG_DIR=str(sb.config))
+    home = Path(sb.inside(sb.home))
+    env.update(HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"), XDG_DATA_HOME=str(home / ".local" / "share"),
+               XDG_STATE_HOME=str(home / ".local" / "state"), XDG_CACHE_HOME=str(home / ".cache"),
+               XDG_RUNTIME_DIR=sb.inside(sb.root / "run"), TMPDIR="/tmp", GIT_CONFIG_GLOBAL=str(home / ".gitconfig"),
+               GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0", CLAUDE_CONFIG_DIR=sb.inside(sb.config))
     if sb.token and with_token:
         env[TOKEN_ENV] = sb.token
     return {**env, **arm_env}
@@ -154,24 +204,25 @@ def claude_version():
     return found.group() if found else ""
 
 
-def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap, settings=None):
+def session_argv(sb, workdir, prompt, append, session_id, *, model, effort, cap, settings=None, slash=False):
+    """With `slash` the session loads the skills of its own config folder, so a prompt may start with `/<skill>`."""
     command = [CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "stream-json", "--verbose",
-               "--setting-sources", "", "--disable-slash-commands", "--strict-mcp-config", "--tools", ",".join(TOOLS),
+               "--setting-sources", *(["user"] if slash else ["", "--disable-slash-commands"]), "--strict-mcp-config", "--tools", ",".join(TOOLS),
                "--permission-mode", "bypassPermissions", "--no-session-persistence", "--max-budget-usd", f"{cap:g}",
                "--session-id", session_id]
     if settings:
-        command += ["--settings", str(settings)]
+        command += ["--settings", sb.inside(settings)]
     if append:
         command += ["--append-system-prompt", append]
     return jail_args(sb, workdir) + ["--", *command, prompt]
 
 
-def run_session(sb, prompt, append, arm_env, out, *, model, effort, cap, timeout=900, settings=None):
+def run_session(sb, prompt, append, arm_env, out, *, model, effort, cap, timeout=900, settings=None, slash=False):
     """One new conversation in a fresh work folder, inside the jail. The raw stream goes to `out`."""
     if not sb.token:
         raise ValueError("a session needs the login token: it never falls back to the real credentials file")
     work = sb.new_work()
-    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort, cap=cap, settings=settings)
+    argv = session_argv(sb, work, prompt, append, str(uuid.uuid4()), model=model, effort=effort, cap=cap, settings=settings, slash=slash)
     started = time.time()
     try:
         done = subprocess.run(argv, env=session_env(sb, arm_env), capture_output=True, text=True, timeout=timeout, cwd=work)
@@ -192,7 +243,7 @@ def _tool_output(content):
 
 
 def parse_stream(lines):
-    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None}
+    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None, "session_start": []}
     calls = {}
     for line in lines:
         try:
@@ -202,6 +253,9 @@ def parse_stream(lines):
         kind = event.get("type")
         if kind == "system" and event.get("subtype") == "init":
             parsed["init"] = event
+        elif kind == "system" and event.get("subtype") == "hook_response" and event.get("hook_event") == "SessionStart":
+            parsed["session_start"].append({"hook": event.get("hook_name"), "stdout": event.get("stdout", ""), "exit_code": event.get("exit_code"),
+                                            "outcome": event.get("outcome")})
         elif kind == "assistant":
             message = event.get("message", {})
             if message.get("model"):
@@ -226,6 +280,45 @@ def parse_stream(lines):
     return parsed
 
 
+def start_text(rows):
+    """What the session-start hooks of one session gave it: the context field of a JSON answer, or the plain output."""
+    shown = []
+    for row in rows:
+        text = row["stdout"].strip()
+        try:
+            answer = json.loads(text)
+        except ValueError:
+            answer = None
+        if isinstance(answer, dict):
+            text = (answer.get("hookSpecificOutput") or {}).get("additionalContext") or ""
+        shown += [text] if text and row["exit_code"] == 0 else []
+    return "\n".join(shown)
+
+
+def fire_session_start(sb, settings):
+    """For a smoke with no model: runs the session-start hooks a new session runs, those whose matcher is absent or names `startup`."""
+    rows, work = [], sb.new_work()
+    payload = json.dumps({"hook_event_name": "SessionStart", "source": "startup", "session_id": str(uuid.uuid4()), "cwd": sb.inside(work)})
+    groups = json.loads(settings.read_text()).get("hooks", {}).get("SessionStart", [])
+    for hook in (h for g in groups if "startup" in g.get("matcher", "startup").split("|") for h in g["hooks"]):
+        command = [hook["command"], *hook["args"]] if "args" in hook else ["sh", "-c", hook["command"]]
+        done = subprocess.run([*jail_args(sb, work), "--", *command] if sb.view else command, input=payload, capture_output=True, text=True,
+                              env=session_env(sb, {}, with_token=False), cwd=work, timeout=hook.get("timeout", 60))
+        rows.append({"hook": "SessionStart:startup", "stdout": done.stdout, "exit_code": done.returncode, "outcome": "error" if done.returncode else "success"})
+    shutil.rmtree(work)
+    return rows
+
+
+def smoke_session_start(sb, settings, arm, declared):
+    """Fires the hooks, and fails when the arm's version does not show at a normal start the phrase it declares, or declares none and
+    shows something."""
+    rows = fire_session_start(sb, settings)
+    text = start_text(rows)
+    if declared not in text or (text and not declared):
+        raise RuntimeError(f"at a normal session start {arm} must show {declared or 'nothing'!r}, and it showed {text[:200]!r}")
+    return rows
+
+
 def session_problems(parsed, returncode, model):
     """(reasons the session is invalid, reason it failed without being invalid). A cap or a timeout is a failure [B4]."""
     result = parsed["result"]
@@ -243,11 +336,14 @@ def session_problems(parsed, returncode, model):
     return problems, None
 
 
-def init_problems(init, model, *, automem, version=None):
+def init_problems(init, model, *, automem, version=None, command=None):
+    """`command` is the skill a direct session invokes: the init event must list it. Any other session must list no skill at all."""
     if not init:
         return ["no init event"]
     problems = [f"tools {init.get('tools')}"] if sorted(init.get("tools") or []) != sorted(TOOLS) else []
-    problems += [f"{key} {init[key]}" for key in ("skills", "mcp_servers", "slash_commands") if init.get(key)]
+    problems += [f"{key} {init[key]}" for key in (("mcp_servers",) if command else ("skills", "mcp_servers", "slash_commands")) if init.get(key)]
+    if command and command not in (init.get("slash_commands") or []):
+        problems.append(f"/{command} is not a command of the session")
     problems += [f"plugin {p.get('name')} is not built in" for p in init.get("plugins") or [] if p.get("path") != "builtin"]
     if init.get("model") != model:
         problems.append(f"model {init.get('model')}")
@@ -392,20 +488,20 @@ def verify_jail(base, repo, token=None):
     With a token there must be no credentials file in the jail at all."""
     if exposed := exposure_problems(repo, base.parent):
         return exposed
-    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token, credentials=not token)
+    sb = new_sandbox(base, f"verify-jail-{uuid.uuid4().hex[:12]}", token, credentials=not token, view=True)
     try:
-        credentials = sb.config / ".credentials.json"
+        credentials = sb.inside(sb.config / ".credentials.json")
         spec = {"home": str(HOME), "config": str(REAL_CONFIG), "credentials": None if token else str(credentials),
-                "absent": [str(p) for p in (REAL_CONFIG, HOME / ".claude.json", REAL_CONFIG / "CLAUDE.md", repo,
+                "absent": [str(p) for p in (REAL_CONFIG, HOME / ".claude.json", REAL_CONFIG / "CLAUDE.md", repo, sb.root,
                                             *([credentials] if token else []))],
                 "hosts": [*BLOCKED_HOSTS, MODEL_API]}
         env = session_env(sb, {})
-        argv = jail_args(sb, sb.root) + ["--", "python3", "-I", "-c", JAIL_PROBE, json.dumps(spec)]
+        argv = jail_args(sb, sb.new_work()) + ["--", "python3", "-I", "-c", JAIL_PROBE, json.dumps(spec)]
         done = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=120)
         if done.returncode != 0:
             return [f"the jail probe exited {done.returncode}: {done.stderr.strip()[-500:]}"]
         tools = _bound_tools()
-        bound = [sb.root, sb.config, *tools]
+        bound = [*map(Path, sb.visible()), *tools]
         facts = {"env": env, "allowed": [str(p) for p in bound], "home": str(HOME), "user": HOME.name, "env_keys": [*env, "PWD"], "pid_ns": os.readlink("/proc/self/ns/pid"), "ipc_ns": os.readlink("/proc/self/ns/ipc"),
                  "home_entries": {p.relative_to(HOME).parts[0] for p in bound if p.is_relative_to(HOME)}, "blocked": BLOCKED_HOSTS}
         return jail_problems(json.loads(done.stdout), facts)

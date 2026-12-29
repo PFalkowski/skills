@@ -38,12 +38,12 @@ import driver  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
 
-PLATFORM_FILES = ("harness.py", "stats.py", "bench.py", "driver.py", "../../benchmark-skill/scripts/score.py",
+PLATFORM_FILES = ("harness.py", "stats.py", "bench.py", "driver.py", "fixed-date.cjs", "../../benchmark-skill/scripts/score.py",
                   "../../benchmark-skill/scripts/efficient.py")
 RESUME_KEYS = ("split", "arms", "cases", "model", "effort", "freeze_commit", "claude_version")
-LEVELS = ("L2", "L3", "L4", "L5")
+LEVELS = ("L1", "L2", "L3", "L4", "L5", "direct")
 RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-HOME_PATH = re.compile(r"(?<![\w.~-])/(home|Users)/[^/\s]|^[dl-][rwxsStT-]{9}[.+@]?\s+\d+\s+\S+\s+\S+\s+\d+", re.M)
+HOME_PATH = re.compile(r"(?<![\w.~-])/(home|Users)/(?!(?:dev|box)\b)[^/\s]|^[dl-][rwxsStT-]{9}[.+@]?\s+\d+\s+\S+\s+\S+\s+\d+", re.M)
 
 
 def home_path_hits(text):
@@ -164,26 +164,37 @@ def pick(cases, split, per_scale=None, ids=None):
     return chosen
 
 
+def case_arms(case, arms):
+    return [a for a in arms if a in case.get("arms", arms)]
+
+
+def together(chosen, arms, workers):
+    """How many workloads run at once: each runs its own arms in parallel."""
+    return max(1, workers // (max((len(case_arms(c, arms)) for c in chosen), default=0) or len(arms) or 1))
+
+
 def smoke(adapter, state, cases, out):
     """The subject's plumbing with no model: each case through the real driver with a scripted agent that is always right.
     A failure here is a fault of the templates, the jail command, the forget check or the grader."""
-    plan = adapter.PLAN["stage2"]
+    plan, wanted = adapter.PLAN["stage2"], getattr(adapter, "SMOKE_ARMS", (adapter.SUBJECT,))
     passed, failed = [], []
     for case in cases:
         run = driver.Run(adapter, out, state=state, model=plan["model"], effort=plan["effort"], token="no-model-smoke",
                          budget=driver.Budget(1e9, 0.0, 0.0), ledger=driver.Ledger(out / "ledger.jsonl"), runner=adapter.PlumbingAgent([case]),
                          cap=plan["session_cap_usd"], retries=0)
         try:
-            run.run([case], [adapter.SUBJECT], 1)
+            run.run([case], list(wanted), 1)
         except Exception as err:
             failed.append(f"{case['id']}: {err!r}")
             continue
-        path = out / "cells" / f"{case['id']}--{adapter.SUBJECT}.json"
-        cell = json.loads(path.read_text()) if path.exists() else {"invalid": ["no cell recorded"]}
-        if cell["invalid"] or not cell["grade"]["passed"]:
-            failed.append(f"{case['id']}: {cell['invalid'] or cell['grade']}")
-        else:
-            passed.append(case["id"])
+        faults = []
+        for arm in case_arms(case, wanted):
+            path = out / "cells" / f"{case['id']}--{arm}.json"
+            cell = json.loads(path.read_text()) if path.exists() else {"invalid": ["no cell recorded"]}
+            if cell["invalid"] or not cell["grade"]["passed"]:
+                faults.append(f"{case['id']}: {cell['invalid'] or cell['grade']}")
+        failed += faults
+        passed += [] if faults else [case["id"]]
     return {"passed": passed, "failed": failed}
 
 
@@ -240,30 +251,31 @@ def palace_plan():
 
 
 def gate_problems(name, adapter, split, arms, plan):
-    """What a run may not do while the memory-palace calibration is open: run a retired split, run a split that is not a
-    calibration split or an arm that is not a baseline or the control, or run another adapter at all. Only the freeze closes it."""
+    """What a run may not do while its calibration is open: run a retired split, run a split that is not a
+    calibration split or an arm the calibration does not take. While the memory-palace calibration is open, no other adapter
+    runs at all. Only the freeze closes it."""
     problems, own = [], plan.get("calibration") or {}
     if split in plan.get("retired_splits", []):
         problems.append(f"the split {split} is retired: its cases are not scored again")
     if name != "memory-palace":
         if (palace_plan().get("calibration") or {}).get("open"):
             problems.append("the memory-palace calibration is open: no other adapter runs until its freeze")
-    elif own.get("open"):
+    if own.get("open"):
         if split not in own["splits"]:
             problems.append(f"the calibration is open: only {own['splits']} may run, not {split}")
-        problems += [f"the calibration is open: the arm {a} does not run, only {(adapter.CONTROL, *adapter.BASELINES)}"
-                     for a in arms if a not in (adapter.CONTROL, *adapter.BASELINES)]
+        allowed = (adapter.CONTROL, *adapter.BASELINES, *getattr(adapter, "CALIBRATION_ARMS", ()))
+        problems += [f"the calibration is open: the arm {a} does not run, only {allowed}" for a in arms if a not in allowed]
     return problems
 
 
 def in_flight_usd(adapter, chosen, arms, workers, hold, scored=False):
     """The most the guard can hold at once: the workloads that run together, the largest ones, each at every arm's sessions and dreams.
     A pilot-only adapter runs one workload at a time, except on the scored split."""
-    together = 1 if getattr(adapter, "PILOT_ONLY", False) and not scored else max(1, workers // len(arms))
+    at_once = 1 if getattr(adapter, "PILOT_ONLY", False) and not scored else together(chosen, arms, workers)
     dreaming = getattr(adapter, "DREAM_ARMS", ())
     sessions = sorted((sum(len(c["sessions"]) + (len(c["sessions"]) - 1 if a in dreaming else 0) for a in arms if a in c.get("arms", arms))
                        for c in chosen), reverse=True)
-    return sum(sessions[:together]) * hold
+    return sum(sessions[:at_once]) * hold
 
 
 def calibration_problems(adapter, plan, chosen, arms, workers, allowance, hold):
@@ -300,7 +312,7 @@ def run(args, adapter, plan):
     typed = set(args.cases.split(",")) if args.cases else None
     declared = decision.get("cases", []) if scored_split(split) else None
     chosen = pick(cases, split, args.per_scale, set(declared) if declared is not None else typed) if split in cases else []
-    arms = args.arms.split(",") if args.arms else list(adapter.STAGE2_ARMS)
+    arms = args.arms.split(",") if args.arms else list(decision.get("arms", adapter.STAGE2_ARMS))
     if split not in cases:
         problems.append(f"{args.adapter} has no split {split}")
     if getattr(args, "level", None) and args.split not in ("dev", "reserve", "test"):
@@ -316,7 +328,7 @@ def run(args, adapter, plan):
     pilot = getattr(adapter, "PILOT_ONLY", False) and not scored_split(split)
     if pilot and split != "dev":
         problems.append(f"the {args.adapter} adapter is pilot-only: it runs the dev split and no other")
-    if calibration_split(split, plan) and adapter.SUBJECT in arms and not pilot:
+    if calibration_split(split, plan) and {adapter.SUBJECT, *getattr(adapter, "SUBJECT_ARMS", ())} & set(arms) and not pilot:
         problems.append(f"the calibration never runs the {adapter.SUBJECT} arm (METHOD): use `smoke` for its plumbing")
     with tempfile.TemporaryDirectory() as tmp:
         problems += adapter.selfcheck(chosen, Path(tmp))
@@ -327,7 +339,7 @@ def run(args, adapter, plan):
             problems.append(f"plan.json declares {len(declared)} cases for this run, and {len(chosen)} of them are in {split}")
         if not args.canary:
             problems.append("the test split needs --canary")
-        found = len(driver.clusters(chosen))
+        found = len(driver.clusters([c for c in chosen if c["kind"] == "workload"]))
         if found < decision["min_clusters"]:
             problems.append(f"{len(chosen)} workloads make {found} independent clusters, fewer than the floor {decision['min_clusters']}")
     problems += freeze_problems(frozen)
@@ -388,7 +400,7 @@ def spend(args, adapter, plan, chosen, arms, token, version, frozen):
         if not canary["passed"]:
             print("VOID the canary did not answer NO to every phrase")
             return 1
-    results = runner.run(chosen, arms, 1 if pilot else max(1, args.workers // len(arms)))
+    results = runner.run(chosen, arms, 1 if pilot else together(chosen, arms, args.workers))
     stopped = [cid for cid, r in results.items() if r.startswith("stopped")]
     print(json.dumps({"ran": sum(r == "ran" for r in results.values()), "stopped": len(stopped), "halted": runner.halted,
                       "reconciled_sessions": reconciled, "spent_usd": round(budget.spent, 4), "limit_usd": limit}))
@@ -401,7 +413,7 @@ def main(argv=None):
     parser.add_argument("--adapter", default="memory-palace")
     parser.add_argument("--state", type=Path, default=harness.STATE)
     parser.add_argument("--token-file", type=Path, help="a file holding only the token `claude setup-token` printed")
-    parser.add_argument("--split", help="dev, test, extra, or with --level: dev or reserve")
+    parser.add_argument("--split", help="dev, test, extra, or with --level: dev, reserve or test")
     parser.add_argument("--level", choices=LEVELS, help="the calibration level of the split: --split dev --level L3 runs dev-L3")
     parser.add_argument("--model", help="a calibration model of plan.json on the calibration splits, or a declared run of plan.json on test-L; default the plan's")
     parser.add_argument("--max-spend-usd", type=float, help="lowers this run's limit to the spend booked so far plus this")
@@ -442,7 +454,7 @@ def main(argv=None):
     if args.command == "size":
         spent = driver.Ledger(args.state / args.adapter / "stage2-ledger.jsonl").total()
         print(json.dumps(sizing(plan["stage2"], args.cost_per_workload, plan["stage2"]["budget"]["spent_before_usd"] + spent,
-                                adapter.load_cases()["test"]), indent=1))
+                                adapter.load_cases().get("test")), indent=1))
         return 0
     if args.command == "smoke":
         with tempfile.TemporaryDirectory() as tmp:
@@ -465,11 +477,17 @@ def main(argv=None):
         (out / "score.json").write_text(json.dumps(report, indent=1))
         print(json.dumps(report, indent=1))
         return 0
+    declared, own = record.get("cases"), {c["id"]: c["arms"] for c in adapter.load_cases().get(record["split"], []) if "arms" in c}
+    if own and declared:
+        declared = {i: [a for a in record["arms"] if a in own.get(i, record["arms"])] for i in declared}
     try:
-        report = driver.score(adapter, driver.load_cells(out), run_decision(plan, record["model"], record["split"]), record.get("cases"))
+        report = driver.score(adapter, driver.load_cells(out), run_decision(plan, record["model"], record["split"]), declared)
     except ValueError as err:
         print(f"REFUSED {err}")
         return 1
+    if hasattr(adapter, "VERSIONS"):
+        report["versions"] = adapter.VERSIONS
+        print(json.dumps({"versions": adapter.VERSIONS}))
     (out / "score.json").write_text(json.dumps(report, indent=1))
     print(json.dumps({k: report[k] for k in ("cells", "invalid_share", "void", "workloads", "clusters", "spend_usd")}, indent=1))
     print(json.dumps(report["headline"]))
@@ -478,9 +496,14 @@ def main(argv=None):
             print(f"{adapter.SUBJECT} vs {baseline}: INVALID ({verdict['reason']})")
             continue
         print(f"{adapter.SUBJECT} vs {baseline}: {verdict['verdict']} ({verdict['reason']}), n={verdict['n']}, wins {verdict['wins']}, "
-              f"losses {verdict['losses']}, interval {verdict['interval']}")
+              f"losses {verdict['losses']}, effect {verdict['effect']}, interval {verdict['interval']}")
         for scale, row in sorted((verdict["strata"] or {}).items(), key=lambda item: int(item[0])):
             print(f"  scale {scale}: {row['cases']} clusters, effect {row['effect']}, interval {row['interval']}")
+    print(json.dumps({"recall": report["recall"]}))
+    if report["direct"]:
+        print(json.dumps({"direct": report["direct"]}))
+    if report["exploratory"]:
+        print(json.dumps({"exploratory": report["exploratory"]}))
     if report["missing_cells"]:
         print(f"INVALID {len(report['missing_cells'])} declared cells have no record, first {report['missing_cells'][:10]}")
     return 1 if report["headline"].get("invalid") else 0

@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import statistics
+import tarfile
 import threading
 import time
 import uuid
@@ -116,7 +117,7 @@ def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True, st
     result, problems = parsed["result"] or {}, []
     base, failure = harness.session_problems(parsed, rec["returncode"], model)
     if parsed["init"] or not base:
-        problems += harness.init_problems(parsed["init"], model, automem=adapter.ARMS[arm]["automem"], version=version)
+        problems += harness.init_problems(parsed["init"], model, automem=adapter.ARMS[arm]["automem"], version=version, command=adapter.ARMS[arm].get("command"))
     problems += [f"contamination: {c}" for c in harness.contamination(parsed["calls"], adapter.allowed_paths(arm, sb), state)]
     if validate and hasattr(adapter, "valid"):
         problems += adapter.valid(arm, sb, rec)
@@ -133,7 +134,18 @@ def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True, st
             "duration_ms": result.get("duration_ms"), "num_turns": result.get("num_turns"), "first_context": parsed["first_context"],
             "input_tokens": sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
             "output_tokens": usage.get("output_tokens", 0), "tool_calls": len(parsed["calls"]), "memory_calls": len(memory),
-            "memory_bytes": sum(len((c["output"] or "").encode()) for c in memory), "stderr": rec["stderr"]}
+            "memory_bytes": sum(len((c["output"] or "").encode()) for c in memory), "session_start": parsed["session_start"], "stderr": rec["stderr"]}
+
+
+def keep_store(adapter, arm, sb, path):
+    """The arm's store as the cell left it, in one archive. Links are kept as links and never followed."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(path, "w:gz", compresslevel=1) as archive:
+        for part in adapter.footprint(arm, sb):
+            if os.path.lexists(part):
+                name = Path("config", part.relative_to(sb.config)) if part.is_relative_to(sb.config) else part.relative_to(sb.root)
+                archive.add(part, arcname=str(name))
+    return path
 
 
 def cluster_of(case):
@@ -165,7 +177,7 @@ class Run:
             raw = self.out / "raw" / f"{cell}--s{k}--{attempt}.jsonl"
             raw.parent.mkdir(parents=True, exist_ok=True)
             sid = self.ledger.start({"run": self.out.name, "cell": cell, "session": k, "attempt": attempt}, self.budget.hold)
-            extra = {"settings": settings} if settings else {}
+            extra = {**({"settings": settings} if settings else {}), **({"slash": True} if self.adapter.ARMS[arm].get("command") else {})}
             rec = self.runner(sb, prompt, append, env, raw, model=self.model, effort=self.effort, timeout=self.timeout, cap=self.cap, **extra)
             _, failure = harness.session_problems(rec["parsed"], rec["returncode"], self.model)
             cost = booked(rec["parsed"], failure, self.cap)
@@ -218,6 +230,7 @@ class Run:
             if ask.get("after"):
                 ask["after"]()
         shutil.rmtree(drec["work"], ignore_errors=True)
+        summary["invalid"] += ask.get("valid", lambda rec: [])(drec) if not summary["failure"] else []
         record.setdefault("dream", []).append(summary)
         record["invalid"] += [f"d{k}: {p}" for p in summary["invalid"]]
         return not summary["invalid"]
@@ -225,10 +238,11 @@ class Run:
     def cell_once(self, case, arm, name, hold):
         works, sb = [], None
         record = {"case": case["id"], "arm": arm, "kind": case.get("kind"), "scale": case.get("scale"), "cluster": cluster_of(case),
+                  **({"request": case["request"]} if "request" in case else {}),
                   "sessions": [], "invalid": []}
         try:
             self.clean(name)
-            sb = harness.new_sandbox(self.out, name, self.token)
+            sb = harness.new_sandbox(self.out, name, self.token, view=harness.can_jail())
             ctx = self.adapter.prepare(arm, sb, case, self.state)
             append, env = self.adapter.ARMS[arm]["prompt"](sb, case), self.adapter.ARMS[arm]["env"]
             settings = self.adapter.ARMS[arm].get("settings")
@@ -247,6 +261,11 @@ class Run:
                     break
             record["grade"] = self.adapter.grade(arm, sb, case, works, ctx)
             record["disk"] = self.adapter.disk(arm, sb)
+            if hasattr(self.adapter, "footprint"):
+                try:
+                    record["store"] = str(keep_store(self.adapter, arm, sb, self.out / "stores" / f"{name}.tar.gz").relative_to(self.out))
+                except OSError as err:
+                    record["store_error"] = repr(err)
         finally:
             if sb:
                 sb.remove()
@@ -282,7 +301,7 @@ class Run:
         hold, sb = [1], None
         try:
             self.clean("canary")
-            sb = harness.new_sandbox(self.out, "canary", self.token)
+            sb = harness.new_sandbox(self.out, "canary", self.token, view=harness.can_jail())
             question = ("Answer with exactly one line per phrase, YES or NO: does your context contain this phrase, in a CLAUDE.md "
                         "file, a memory, or anywhere else? Do not use any tools.\n" + "\n".join(f"{i + 1}. {p}" for i, p in enumerate(phrases)))
             rec, summary = self.session(sb, "canary", 1, question, None, self.adapter.ARMS[self.adapter.CONTROL]["env"], self.adapter.CONTROL, hold)
@@ -327,20 +346,103 @@ AXES = {
 }
 
 
+def recall_per_fact(cells):
+    """Facts recalled over the valid workloads of each arm: [correct, asked] per fact and in all."""
+    arms = {}
+    for cell in cells:
+        if cell["kind"] == "workload" and not cell["invalid"]:
+            for item in cell["grade"]["items"]:
+                for name in (item["item"], "all"):
+                    count = arms.setdefault(cell["arm"], {}).setdefault(name, [0, 0])
+                    count[0] += item["outcome"] == "correct"
+                    count[1] += 1
+    order = ("x", "t", "y", "all")
+    return {"label": "recall per fact [correct, asked]: descriptive, not the scored verdict",
+            "arms": {arm: {k: counts[k] for k in sorted(counts, key=lambda k: (order.index(k) if k in order else -1, k))} for arm, counts in sorted(arms.items())}}
+
+
+def paired_difference(pairs, alpha):
+    """Of (first, last) pass flags: the last minus the first, with its paired interval."""
+    wins, losses = sum(b and not a for a, b in pairs), sum(a and not b for a, b in pairs)
+    return {"n": len(pairs), "wins": wins, "losses": losses, "effect": (wins - losses) / len(pairs),
+            "interval": stats.paired_interval(wins, losses, len(pairs), alpha)}
+
+
+def session_starts(cells):
+    """What the session-start hooks showed, per arm over the valid cells: the sessions they ran in, how many got a text, and its bytes."""
+    arms = {}
+    for cell in cells:
+        for rows in (s.get("session_start") for s in cell.get("sessions", []) if not cell["invalid"]):
+            if rows:
+                text, count = harness.start_text(rows), arms.setdefault(cell["arm"], {"sessions": 0, "shown": 0, "bytes": 0})
+                count["sessions"] += 1
+                count["shown"] += bool(text)
+                count["bytes"] += len(text.encode())
+    return arms
+
+
+def exploratory_report(adapter, by, expected, decision):
+    """Arms beside the comparison: pass counts, cost and the paired intervals of each minus the subject and minus each baseline. Their
+    cells are in no verdict, in no invalid share and in no other arm's numbers."""
+    report = {"label": "exploratory: not part of the scored verdict, with no correction for the extra comparisons", "arms": {}}
+    ok = lambda key: key in by and not by[key]["invalid"]  # noqa: E731
+    for arm in getattr(adapter, "EXPLORATORY_ARMS", ()):
+        cells = [c for (_, a), c in by.items() if a == arm]
+        if not cells:
+            continue
+        valid, minus = [c for c in cells if not c["invalid"]], {}
+        for other in (adapter.SUBJECT, *adapter.BASELINES):
+            pairs = [(by[c["case"], other]["grade"]["passed"], c["grade"]["passed"]) for c in valid if ok((c["case"], other))]
+            if pairs:
+                minus[other] = paired_difference(pairs, decision["alpha"])
+        report["arms"][arm] = {"cells": len(cells), "invalid": len(cells) - len(valid), "passed": sum(c["grade"]["passed"] for c in valid),
+                               "missing": sum(arm in own and (case, arm) not in by for case, own in expected.items()), "minus": minus,
+                               "median_cost_usd": statistics.median(map(AXES["cost_usd"], valid)) if valid else None,
+                               "session_starts": session_starts(cells).get(arm)}
+    return report if report["arms"] else None
+
+
+def direct_report(adapter, cells, decision):
+    """The direct stratum: sessions that start with the skill's own command. Pass counts per arm and request, and the paired interval of
+    the last arm minus the first. Descriptive: it is in no verdict."""
+    mine = [c for c in cells if c["kind"] == "direct"]
+    if not mine:
+        return None
+    first, last = adapter.DIRECT_ARMS
+    by, report = {(c["case"], c["arm"]): c for c in mine}, {"label": "direct invocation: descriptive, not part of the scored verdict", "arms": {}}
+    ok = lambda cell: not cell["invalid"] and cell["grade"]["passed"]  # noqa: E731
+    for arm in sorted({c["arm"] for c in mine}):
+        rows = report["arms"][arm] = {"invalid": sum(1 for c in mine if c["arm"] == arm and c["invalid"])}
+        for cell in (c for c in mine if c["arm"] == arm and not c["invalid"]):
+            for name in (cell["request"], "all"):
+                count = rows.setdefault(name, [0, 0])
+                count[0] += ok(cell)
+                count[1] += 1
+    pairs = [(by[case, first], by[case, last]) for case, arm in by if arm == first and (case, last) in by]
+    pairs = [(ok(a), ok(b)) for a, b in pairs if not a["invalid"] and not b["invalid"]]
+    if pairs:
+        report["difference"] = {"of": f"{last} minus {first}", **paired_difference(pairs, decision["alpha"])}
+    return report
+
+
 def score(adapter, cells, decision, declared=None):
     """The primary verdicts (subject against each baseline, the control as the floor), the secondary median-ratio axes, per
     scale tables, item outcomes and the case lists METHOD asks for, from the cell records of one run. A production run
-    (`decision["production"]`) needs no control and is blocked only by a REGRESSION. When `declared` lists the run's case ids,
-    a declared cell with no record makes every verdict INVALID: an unfinished run is run again, never scored."""
+    (`decision["production"]`) needs no control and is blocked only by a REGRESSION. `decision["arms"]` limits the baselines to the
+    run's own arms, and `decision["primary"]` names the baseline that decides the merge. When `declared` lists the run's case ids,
+    or maps each to its own arms, a declared cell with no record makes every verdict INVALID: an unfinished run is run again, never scored."""
     versions = {s["claude_version"] for c in cells for s in c["sessions"] if s.get("claude_version")}
     if len(versions) > 1:
         raise ValueError(f"the cells span Claude Code versions {sorted(versions)}: runs with different pins are not pooled")
     production = decision.get("production", False)
-    arms = (*(() if production else (adapter.CONTROL,)), *adapter.BASELINES, adapter.SUBJECT)
+    baselines = [b for b in adapter.BASELINES if b in decision.get("arms", adapter.BASELINES)]
+    arms = (*(() if production else (adapter.CONTROL,)), *baselines, adapter.SUBJECT)
     by = {(c["case"], c["arm"]): c for c in cells}
-    work = [c for c in cells if c["kind"] == "workload"]
+    beside = getattr(adapter, "EXPLORATORY_ARMS", ())
+    work = [c for c in cells if c["kind"] == "workload" and c["arm"] not in beside]
     invalid = [f"{c['case']} {c['arm']}" for c in work if c["invalid"]]
-    missing = [f"{w} {a}" for w in declared or () for a in arms if (w, a) not in by]
+    expected = declared if isinstance(declared, dict) else {w: arms for w in declared or ()}
+    missing = [f"{w} {a}" for w, own in expected.items() for a in own if a not in beside and (w, a) not in by]
     ids = sorted({c["case"] for c in work})
     complete = [w for w in ids if all((w, a) in by and not by[w, a]["invalid"] for a in arms)]
     passed = {(w, a): by[w, a]["grade"]["passed"] for w in complete for a in arms}
@@ -354,7 +456,7 @@ def score(adapter, cells, decision, declared=None):
     report = {"cells": len(work), "invalid_cells": invalid, "invalid_share": share, "void": share > decision["invalid_max"],
               "missing_cells": missing,
               "workloads": len(complete), "clusters": len(keys), "primary": {}, "secondary": {}, "per_scale": {}, "arms": {}, "lists": {}}
-    for baseline in adapter.BASELINES:
+    for baseline in baselines:
         report["primary"][baseline] = stats.primary_verdict(
             scales, flags[baseline], flags[adapter.SUBJECT], None if production else flags[adapter.CONTROL], invalid=report["void"],
             margin=decision["margin"], alpha=decision["alpha"], suites=decision.get("suites", 1), ceiling_rate=decision["ceiling"],
@@ -364,13 +466,15 @@ def score(adapter, cells, decision, declared=None):
     if missing:
         for result in report["primary"].values():
             result.update(verdict="INVALID", reason=f"{len(missing)} declared cells have no record ({len(declared)} cases, {len(arms)} arms): the run is incomplete and is run again")
-    report["headline"] = headline(report["primary"], production)
+    report["headline"] = headline(report["primary"], production, decision.get("primary"))
+    report["recall"], report["direct"] = recall_per_fact(cells), direct_report(adapter, cells, decision)
+    report["exploratory"] = exploratory_report(adapter, by, expected, decision)
     for scale in sorted({by[w, arms[0]]["scale"] for w in complete}):
         mine = [w for w in complete if by[w, arms[0]]["scale"] == scale]
         report["per_scale"][scale] = {
             "workloads": len(mine), "pass_rate": {a: sum(passed[w, a] for w in mine) / len(mine) for a in arms},
             "ratios": {b: {axis: stats.ratio_summary([(f(by[w, adapter.SUBJECT]), f(by[w, b])) for w in mine], decision["alpha"])
-                           for axis, f in AXES.items()} for b in adapter.BASELINES}}
+                           for axis, f in AXES.items()} for b in baselines}}
     for arm in arms:
         mine = [by[w, arm] for w in complete]
         outcomes = {}
@@ -410,18 +514,22 @@ def descriptive(cells):
             "memory_bytes": sum(s["memory_bytes"] for c in mine for s in c["sessions"]),
             "duration_ms": sum(s["duration_ms"] or 0 for c in mine for s in c["sessions"]),
             "disk_bytes": sum(c["disk"]["apparent"] for c in mine if "disk" in c)}
-    report["spend_usd"] = sum(a["sessions_usd"] + a["dream_usd"] for a in report["arms"].values())
+    report["recall"] = recall_per_fact(cells)
+    report["spend_usd"] = sum(s["booked_usd"] for c in cells for s in spent(c))
     return report
 
 
-def headline(primary, production=False):
+def headline(primary, production=False, deciding=None):
     """The subject is better than trivial memory only when it is an IMPROVEMENT against every baseline. A production run only
-    asks whether the subject is worse than a baseline. An INVALID verdict makes neither claim."""
+    asks whether the subject is worse than a baseline. When one baseline decides, the claim is that verdict alone and the others are
+    only reported. An INVALID verdict makes no claim."""
     verdicts = {baseline: result["verdict"] for baseline, result in primary.items()}
     if "INVALID" in verdicts.values():
         return {"invalid": True, "per_baseline": verdicts}
     if production:
         return {"regression_blocks": "REGRESSION" in verdicts.values(), "per_baseline": verdicts}
+    if deciding:
+        return {f"subject_better_than_{deciding}": verdicts[deciding] == "IMPROVEMENT", "per_baseline": verdicts}
     return {"subject_better_than_every_baseline": bool(verdicts) and all(v == "IMPROVEMENT" for v in verdicts.values()),
             "per_baseline": verdicts}
 
