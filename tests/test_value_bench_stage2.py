@@ -350,6 +350,33 @@ def stream(calls=(), cost=0.05, automem=False, error=None):
     return "\n".join(json.dumps(line) for line in lines)
 
 
+def refused(error, status=None, answered=(), cost=0.0):
+    """The stream of a session that ended on an error, shaped as Claude Code 2.1.358 wrote it against a local server that refused
+    the request. `answered` names the models that spoke before the error."""
+    init, *_ = stream().split("\n")
+    spoke = [{"type": "assistant", "message": {"model": m, "content": [{"type": "text", "text": "hello"}]}} for m in answered]
+    says = {"type": "assistant", "error": error, "is_api_error_message": True, "api_error_status": status,
+            "message": {"model": "<synthetic>", "content": [{"type": "text", "text": f"API Error: {status}"}]}}
+    result = {"type": "result", "subtype": "success", "is_error": True, "api_error_status": status, "terminal_reason": "api_error",
+              "total_cost_usd": cost, "num_turns": 1, "result": f"API Error: {status}"}
+    return "\n".join([init, *(json.dumps(line) for line in (*spoke, says, result))])
+
+
+API_REFUSALS = (("authentication_failed", 401), ("rate_limit", 429), ("billing_error", 400), ("server_error", 529), ("server_error", None))
+
+
+class Refusing:
+    """A fake agent whose sessions number `at` (from 1) end with the given stream."""
+
+    def __init__(self, agent, text, at):
+        self.agent, self.text, self.at, self.names = agent, text, at, []
+
+    def __call__(self, sb, prompt, append, env, out, **kw):
+        self.names.append(sb.root.name)
+        rec = self.agent(sb, prompt, append, env, out, **kw)
+        return {**rec, "returncode": 1, "parsed": harness.parse_stream(self.text.splitlines())} if len(self.names) in self.at else rec
+
+
 class FakeAgent:
     """Remembers through a dict per sandbox in the memory arms, recalls nothing in the control, and writes the artifact."""
 
@@ -465,6 +492,55 @@ class Driver(unittest.TestCase):
         run.halted = None
         self.assertEqual(set(run.run(self.cases, ["notes"], 1).values()), {"ran"})
         self.assertTrue(all(c["grade"]["passed"] for c in driver.load_cells(out)))
+
+    def test_a_session_the_api_refused_halts_the_run_and_a_resume_repeats_exactly_the_unrecorded_cells(self):
+        cases = [*self.cases, dict(self.cases[0], id="third")]
+        first, second, third = (f"{c['id']}--notes" for c in cases)
+        for error, status in API_REFUSALS:
+            with self.subTest(error=error, status=status):
+                name = f"refused-{error}-{status}"
+                run, out, ledger = self.runner(name, Refusing(FakeAgent(cases), refused(error, status, cost=0.02), {7}), retries=0)
+                self.assertEqual(list(run.run(cases, ["notes"], 1).values()), ["ran", "ran", "stopped: halted"])
+                self.assertTrue(run.halted.startswith(second))
+                self.assertEqual([p.stem for p in (out / "cells").iterdir()], [first])
+                finished = (out / "cells" / f"{first}.json").read_bytes()
+                self.assertAlmostEqual(run.budget.spent, 6 * 0.05 + 0.02)
+                self.assertAlmostEqual(run.budget.reserved, 0.0)
+                self.assertAlmostEqual(ledger.total(), 6 * 0.05 + 0.02)
+                again = Refusing(FakeAgent(cases), "", set())
+                resumed, _, ledger = self.runner(name, again, retries=0)
+                self.assertEqual(list(resumed.run(cases, ["notes"], 1).values()), ["done before", "ran", "ran"])
+                self.assertEqual(again.names, [second] * 5 + [third] * 5)
+                self.assertEqual((out / "cells" / f"{first}.json").read_bytes(), finished)
+                self.assertTrue(all(c["grade"]["passed"] and not c["invalid"] for c in driver.load_cells(out)))
+                self.assertAlmostEqual(ledger.total(), 16 * 0.05 + 0.02)
+
+    def test_a_refused_session_is_retried_before_the_run_halts(self):
+        agent = Refusing(FakeAgent(self.cases[:1]), refused("rate_limit", 429), {1})
+        run, out, _ = self.runner("refused-once", agent, retries=1)
+        run.run(self.cases[:1], ["notes"], 1)
+        self.assertIsNone(run.halted)
+        self.assertEqual((driver.load_cells(out)[0]["invalid"], len(agent.names)), ([], 6))
+
+    def test_an_error_does_not_hide_that_another_model_answered(self):
+        for answered in (["claude-other-1"], ["claude-opus-5-5", "claude-other-1"]):
+            with self.subTest(answered=answered):
+                agent = Refusing(FakeAgent(self.cases[:1]), refused("authentication_failed", 401, answered), {1})
+                run, out, _ = self.runner(f"other-{len(answered)}", agent)
+                run.run(self.cases[:1], ["notes"], 1)
+                self.assertIsNone(run.halted)
+                self.assertEqual(driver.load_cells(out)[0]["invalid"], ["s1: exit 1", "s1: error success", f"s1: models {['<synthetic>', *sorted(answered)]}"])
+                self.assertEqual(len(agent.names), 1)
+
+    def test_an_error_the_answer_itself_caused_is_recorded_so_that_a_resume_does_not_draw_again(self):
+        for error in ("invalid_request", "max_output_tokens", None):
+            with self.subTest(error=error):
+                agent = Refusing(FakeAgent(self.cases[:1]), refused(error, answered=["claude-opus-5-5"]), {1})
+                run, out, _ = self.runner(f"own-{error}", agent)
+                run.run(self.cases[:1], ["notes"], 1)
+                self.assertIsNone(run.halted)
+                self.assertEqual(driver.load_cells(out)[0]["invalid"], ["s1: exit 1", "s1: error success", "s1: models ['<synthetic>', 'claude-opus-5-5']"])
+                self.assertEqual(len(agent.names), 1)
 
     def test_a_version_change_halts_the_run_even_with_another_init_problem(self):
         agent = FakeAgent(self.cases)

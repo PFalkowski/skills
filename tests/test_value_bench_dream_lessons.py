@@ -171,6 +171,27 @@ class Reservation(unittest.TestCase):
         self.assertEqual(cell["dream"][0]["booked_usd"], 0.05)
         self.assertNotIn("dream", json.loads((out / "cells" / f"{self.cases[0]['id']}--none.json").read_text()))
 
+    def test_a_dream_session_the_api_refused_halts_the_run_and_the_cell_is_not_recorded(self):
+        adapter, agent, ends = Dreaming(palace, []), Agent(self.cases), []
+        between = adapter.between
+        adapter.between = lambda *args: {**between(*args), "valid": lambda rec: ["the dream session did not open its input"]}
+
+        def refusing(sb, prompt, *args, **kw):
+            rec = agent(sb, prompt, *args, **kw)
+            if not prompt.startswith("dream after"):
+                return rec
+            ends.append(prompt)
+            init = stream().split("\\n")[0]
+            says = {"type": "assistant", "error": "rate_limit", "message": {"model": "<synthetic>", "content": [{"type": "text", "text": "limit"}]}}
+            result = {"type": "result", "subtype": "success", "is_error": True, "total_cost_usd": 0, "result": "limit"}
+            return {**rec, "returncode": 1, "parsed": harness.parse_stream([init, json.dumps(says), json.dumps(result)])}
+
+        run, out = self.runner("dream-refused", adapter, refusing)
+        run.run(self.cases, ["notes"], 1)
+        self.assertEqual(ends, ["dream after 1"])
+        self.assertTrue(run.halted)
+        self.assertFalse((out / "cells").exists())
+
     def test_the_between_callback_sees_the_prompt_of_the_session_that_ended(self):
         asked = []
         run, _ = self.runner("prompt", Dreaming(palace, asked), Agent(self.cases))

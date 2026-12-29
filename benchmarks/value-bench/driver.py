@@ -128,7 +128,7 @@ def summarize(adapter, arm, sb, rec, model, cap, version=None, validate=True, st
             outputs.append(call["output"] or "")
     usage = result.get("usage") or {}
     return {"returncode": rec["returncode"], "wall_s": rec["wall_s"], "argv": rec["argv"], "failure": failure,
-            "invalid": base + problems, "retry": bool(base) and not problems and failure is None and not parsed["calls"],
+            "invalid": base + problems, "retry": bool(base) and all(r.startswith(API_FAULTS) for r in base) and not problems and failure is None and not parsed["calls"],
             "cost_usd": result.get("total_cost_usd"), "booked_usd": booked(parsed, failure, cap),
             "claude_version": (parsed["init"] or {}).get("claude_code_version"),
             "duration_ms": result.get("duration_ms"), "num_turns": result.get("num_turns"), "first_context": parsed["first_context"],
@@ -230,7 +230,7 @@ class Run:
             if ask.get("after"):
                 ask["after"]()
         shutil.rmtree(drec["work"], ignore_errors=True)
-        summary["invalid"] += ask.get("valid", lambda rec: [])(drec) if not summary["failure"] else []
+        summary["invalid"] += ask.get("valid", lambda rec: [])(drec) if not summary["failure"] and not summary["invalid"] else []
         record.setdefault("dream", []).append(summary)
         record["invalid"] += [f"d{k}: {p}" for p in summary["invalid"]]
         return not summary["invalid"]

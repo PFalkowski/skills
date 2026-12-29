@@ -19,6 +19,8 @@ CLAUDE = os.path.realpath(os.environ.get("VB_CLAUDE") or next(
     (c for c in ("/usr/lib/claude-code/claude", shutil.which("claude")) if c and Path(c).exists()), "claude"))
 TOOLS = ("Bash", "Read", "Write", "Edit")
 NO_START_HOOK = "the session-start hook did not fire: the stream holds no event of it"
+SYNTHETIC = "<synthetic>"
+ANSWER_ERRORS = (None, "invalid_request", "max_output_tokens")
 TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
 ENV_PASS = ("PATH", "LANG", "LC_ALL", "TERM")
 SANDBOX_ENV = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "TMPDIR",
@@ -243,7 +245,7 @@ def _tool_output(content):
 
 
 def parse_stream(lines):
-    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None, "session_start": []}
+    parsed = {"init": None, "texts": [], "calls": [], "models": set(), "first_context": None, "result": None, "session_start": [], "error": None}
     calls = {}
     for line in lines:
         try:
@@ -258,6 +260,7 @@ def parse_stream(lines):
                                             "outcome": event.get("outcome")})
         elif kind == "assistant":
             message = event.get("message", {})
+            parsed["error"] = event.get("error")
             if message.get("model"):
                 parsed["models"].add(message["model"])
             usage = message.get("usage")
@@ -296,11 +299,11 @@ def start_text(rows):
 
 
 def fire_session_start(sb, settings):
-    """For a smoke with no model: runs the session-start hooks a new session runs, those whose matcher is absent or names `startup`."""
+    """For a smoke with no model: runs the session-start hooks a new session runs, those whose matcher is absent, empty or `*`, or names `startup`."""
     rows, work = [], sb.new_work()
     payload = json.dumps({"hook_event_name": "SessionStart", "source": "startup", "session_id": str(uuid.uuid4()), "cwd": sb.inside(work)})
     groups = json.loads(settings.read_text()).get("hooks", {}).get("SessionStart", [])
-    for hook in (h for g in groups if "startup" in g.get("matcher", "startup").split("|") for h in g["hooks"]):
+    for hook in (h for g in groups if g.get("matcher", "") in ("", "*") or "startup" in g["matcher"].split("|") for h in g["hooks"]):
         command = [hook["command"], *hook["args"]] if "args" in hook else ["sh", "-c", hook["command"]]
         done = subprocess.run([*jail_args(sb, work), "--", *command] if sb.view else command, input=payload, capture_output=True, text=True,
                               env=session_env(sb, {}, with_token=False), cwd=work, timeout=hook.get("timeout", 60))
@@ -320,20 +323,23 @@ def smoke_session_start(sb, settings, arm, declared):
 
 
 def session_problems(parsed, returncode, model):
-    """(reasons the session is invalid, reason it failed without being invalid). A cap or a timeout is a failure [B4]."""
-    result = parsed["result"]
+    """(reasons the session is invalid, reason it failed without being invalid). A cap or a timeout is a failure [B4],
+    unless another model answered.
+    Claude Code reports an error in a message of the model `<synthetic>`. That name is no reason of its own when the API refused the
+    session. It stays one when the answer caused the error (a refusal, a prompt or an answer that is too long)."""
+    result, models = parsed["result"], [f"models {parsed['models']}"]
+    other = models if set(parsed["models"]) - {model, SYNTHETIC} else []
     if returncode is None:
-        return [], "timeout"
+        return other, "timeout"
     if result and "budget" in (result.get("subtype") or ""):
-        return [], "over budget"
+        return other, "over budget"
     problems = [f"exit {returncode}"] if returncode != 0 else []
     if result is None:
         problems.append("no result event")
     elif result.get("is_error"):
         problems.append(f"error {result.get('subtype')}")
-    if parsed["models"] and parsed["models"] != [model]:
-        problems.append(f"models {parsed['models']}")
-    return problems, None
+    refused = result and result.get("is_error") and parsed["error"] not in ANSWER_ERRORS
+    return problems + (models if SYNTHETIC in parsed["models"] and not refused else other), None
 
 
 def init_problems(init, model, *, automem, version=None, command=None):

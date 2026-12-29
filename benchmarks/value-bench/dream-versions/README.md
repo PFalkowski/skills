@@ -79,7 +79,7 @@ git add benchmarks/value-bench/dream-versions && git commit -m "Declare the scor
 python3 $VB templates --adapter dream-versions --state <state>
 python3 $VB smoke --adapter dream-versions --state <state> --split dev --level <level>
 python3 $VB verify-jail --token-file <token file>
-python3 $VB run --adapter dream-versions --state <state> --run-id versions-suite --split test --level <level> --model <model> --workers 10 --canary <canary file> --token-file <token file>
+python3 $VB run --adapter dream-versions --state <state> --run-id versions-suite --split test --level <level> --model <model> --workers 12 --canary <canary file> --token-file <token file>
 python3 $VB score --adapter dream-versions --state <state> --run-id versions-suite
 python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --run-id versions-suite
 python3 $VB run --adapter dream-versions --state <state> --run-id versions-production --split test --level <level> --model claude-opus-5-5 --workers 8 --canary <canary file> --token-file <token file>

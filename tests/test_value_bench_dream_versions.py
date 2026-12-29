@@ -47,6 +47,14 @@ class Freeze(unittest.TestCase):
                 self.assertEqual(dva.check(), ["dream-lessons/adapter.py changed since this experiment recorded it"])
 
 
+class Readme(unittest.TestCase):
+    def test_the_scored_commands_state_the_workers_that_declare_writes(self):
+        text = (HERE / "README.md").read_text(encoding="utf-8")
+        for name, workers in declare.shared.WORKERS.items():
+            line = next(row for row in text.splitlines() if f"run --adapter dream-versions --state <state> --run-id versions-{name} " in row)
+            self.assertIn(f" --workers {workers} ", line)
+
+
 class Pool(unittest.TestCase):
     def test_the_cases_are_the_workloads_of_the_palace_pool_in_the_lessons_arms(self):
         cases, theirs = dva.load_cases(), dva.pool.load_cases()
