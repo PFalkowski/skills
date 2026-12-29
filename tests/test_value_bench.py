@@ -270,6 +270,8 @@ class StreamParser(unittest.TestCase):
         capped = dict(self.parsed, result=dict(self.parsed["result"], subtype="error_max_budget_usd", is_error=True))
         self.assertEqual(harness.session_problems(capped, 1, "claude-opus-5-5"), ([], "over budget"))
         self.assertEqual(harness.session_problems(dict(self.parsed, result=None), None, "claude-opus-5-5"), ([], "timeout"))
+        self.assertEqual(harness.session_problems(capped, 1, "other"), (["models ['claude-opus-5-5']"], "over budget"))
+        self.assertEqual(harness.session_problems(dict(self.parsed, result=None), None, "other"), (["models ['claude-opus-5-5']"], "timeout"))
 
 
 class InitCheck(unittest.TestCase):
@@ -676,15 +678,15 @@ class SessionStart(unittest.TestCase):
             self.assertEqual(shown(silent), "")
         self.assertEqual(shown("index", 1), "")
 
-    def test_a_new_session_fires_the_groups_with_no_matcher_or_one_that_names_startup(self):
+    def test_a_new_session_fires_the_groups_that_match_everything_or_name_startup(self):
         group = lambda name, **more: {**more, "hooks": [{"type": "command", "command": "sh", "args": ["-c", f"cat; echo {name}"]}]}  # noqa: E731
-        hooks = {"SessionStart": [group("none"), group("listed", matcher="startup|clear"), group("other", matcher="clear|compact")]}
+        hooks = {"SessionStart": [group("none"), group("empty", matcher=""), group("star", matcher="*"), group("listed", matcher="startup|clear"), group("other", matcher="clear|compact")]}
         with tempfile.TemporaryDirectory() as tmp:
             sb = harness.new_sandbox(Path(tmp), "w", view=harness.can_jail())
             (sb.root / "settings.json").write_text(json.dumps({"hooks": hooks}))
             rows = harness.fire_session_start(sb, sb.root / "settings.json")
             self.assertEqual(list(sb.root.glob("work-*")), [])
-        self.assertEqual([r["stdout"].split("}")[-1].strip() for r in rows], ["none", "listed"])
+        self.assertEqual([r["stdout"].split("}")[-1].strip() for r in rows], ["none", "empty", "star", "listed"])
         payload = json.loads(rows[0]["stdout"].split("}")[0] + "}")
         self.assertEqual((payload["hook_event_name"], payload["source"]), ("SessionStart", "startup"))
 
