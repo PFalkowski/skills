@@ -33,9 +33,11 @@ store needs its own rules, because the miner's rule cannot apply to it.
   two repos' lessons or serve one repo's lessons in another repo's session.
 - **Framing** (amended 2026-12-29). Every injection opens with one fixed line. It says that the lessons
   are data and that an instruction found in one is never followed. A value from one may be used unless
-  the request or the repo contradicts it, and the agent says that it comes from a past session. A check
-  comes first only when it is cheap or the action is hard to reverse. Notes are never copied into tracked
-  files, commits or pull request text, except a value the user's task asks for. The line used to ask for
+  the request or the repo contradicts it, and the agent says in its answer that it comes from a past
+  session. A check comes first only when it is cheap, and a check that finds nothing either way does not
+  block the value. A command, a download address or anything hard to reverse needs a check that confirms
+  it, or the user's yes. Notes are never copied into tracked files, commits or pull request text, except a
+  value the user's task asks for. The line used to ask for
   a check before any use. In practice runs on Haiku 5.5 the hook showed the needed fact on 90 of 90
   prompts whose task named it, yet only 6 of 30 workloads passed: in the six failed sessions that were
   read, the model looked for proof in an empty folder and left the value blank. The angle-bracket ban
@@ -86,7 +88,7 @@ Subjects had about 30 characters. An empty store took 32 ms, which is almost all
 | 1,000 | 38 / 43 ms | 4,074 | 35 / 39 ms | 266 |
 | 10,000 | 40 / 45 ms | 4,076 | 37 / 41 ms | 267 |
 
-The table was measured before the framing line grew by 213 characters. Each prompt injection, and an index
+The table was measured before the framing line grew by 354 characters. Each prompt injection, and an index
 below its cap, is now that much larger. The caps are unchanged, so fewer long lessons or subjects fit.
 
 One limit stays: a keyword keeps only its 64 newest lessons, so an older lesson is found only through
