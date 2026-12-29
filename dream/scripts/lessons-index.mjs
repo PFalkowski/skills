@@ -22,6 +22,8 @@ export const MAX_LESSONS = 20000;
 export const MAX_FIXED = 4096;
 export const MAX_TERMS = 64;
 export const MAX_KEYWORDS = 8;
+export const MAX_RARE = 3;
+export const MAX_BRANCHES = 40;
 export const FILES = ['keys.idx', 'post.bin', 'lessons.off', 'lessons.dat'];
 export const DAMAGE_LINE = 'dream-lessons: the lessons index failed a check and was not used; run lessons.mjs check';
 
@@ -36,6 +38,28 @@ so some such than that the their theirs them themselves then there these they th
 when where which while who whom why will with would you your yours yourself yourselves please need make want write file thanks thank hey hello
 hi okay yes let get got put use used using one two three like still onto via per whose don doesn didn isn aren wasn weren won cannot shall may
 might must ever every many much another anything something nothing everything someone thing things kind sure quick`.split(/\s+/));
+
+const COMMON = new Set(`able access account action add address agent answer app application area argument array article ask auth backend backup base
+best better big block body book bot box branch break browser bug build button cache call case cause change character check class clean clear cli client
+clone close cloud code column command comment commit common company compare compile complete component computer config configuration configure connect
+connection console container content context copy core correct cost count create credential current customer cut daily dashboard data database date day
+debug default define delete deploy deployment describe description design dev develop developer development device diff different directory disk doc
+docker document documentation domain done download draft drive edit editor email enable end endpoint engine entry environment error event exact example
+exist exit expect explain export extra fail failure fast feature fetch field filter final find fine finish first fix flag flow folder follow font form
+format frontend full function general generate git github give good graph great group guide handle hard head header help high home hook host hour html
+idea image implement import improve include index info information input install instance interface internal issue item java javascript job json keep
+key keyword kind know label language large last latest layout lesson level library limit line link linux list little load local lock log login logic long
+look low machine main manage manager map mark markdown match mean memory menu merge message method minute miss mode model module money month move name
+native network new next node note number object old open operation option order output package page parse part pass password patch path pattern people
+person phone place plan platform play plugin point policy pool port post previous print private problem process product production profile program
+project prompt proper public pull push python query question queue read ready real reason record reference refactor region release remote remove rename
+replace report repo repository request require research response rest result return review right role root route row rule run safe sample save scale
+schedule schema scope screen script search second secret section secure security see select send server service session set setting setup share shell
+short show simple site size skill small software solution source space spec speed sql stack staging standard start state status step stop storage store
+story string structure style subject success suggest summary support switch system table tag target task team template term terminal test testing text
+theme thought ticket time timeout title today token tomorrow tool top total track try type typescript understand unit update upgrade upload url user
+username valid value variable verify version video view wait warning watch way web website week window word work worker workflow world wrong xml yaml
+year yesterday zip zone`.split(/\s+/).map(fold));
 
 const KEYWORD = /^[a-z0-9-]{3,32}$/;
 const CONTROL = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]');
@@ -369,23 +393,26 @@ function openGeneration(reader, dir) {
   return { name, manifest, file, close: () => handles.forEach((h) => reader.close(h)) };
 }
 
+function readKey(reader, gen, index) {
+  const rec = reader.read(gen.file('keys.idx'), KEY_RECORD, index * KEY_RECORD);
+  if (rec.length !== KEY_RECORD || check4(rec.subarray(0, 48)) !== rec.readUInt32LE(48)) throw new Damage('a key record failed its check');
+  const key = rec.subarray(0, KEY_WIDTH).toString('latin1');
+  const term = key.replace(/\0+$/, '');
+  if (!KEYWORD.test(term) || key !== term.padEnd(KEY_WIDTH, '\0')) throw new Damage('a key record holds a bad keyword');
+  return { term, total: rec.readUInt32LE(40), stored: rec.readUInt32LE(36), offset: rec.readUInt32LE(32), check: rec.readUInt32LE(44) };
+}
+
 function searchKey(reader, gen, term) {
-  const keys = gen.manifest.keywords;
   let lo = 0;
-  let hi = keys;
+  let hi = gen.manifest.keywords;
   let before = null;
   let after = null;
   while (lo < hi) {
     const mid = (lo + hi) >> 1;
-    const rec = reader.read(gen.file('keys.idx'), KEY_RECORD, mid * KEY_RECORD);
-    if (rec.length !== KEY_RECORD || check4(rec.subarray(0, 48)) !== rec.readUInt32LE(48)) throw new Damage('a key record failed its check');
-    const key = rec.subarray(0, KEY_WIDTH).toString('latin1');
-    const name = key.replace(/\0+$/, '');
-    if (!/^[a-z0-9-]{3,32}$/.test(name) || key !== name.padEnd(KEY_WIDTH, '\0')) throw new Damage('a key record holds a bad keyword');
+    const record = readKey(reader, gen, mid);
+    const name = record.term;
     if ((before !== null && name <= before) || (after !== null && name >= after)) throw new Damage('key records are out of order');
-    if (name === term) {
-      return { term, total: rec.readUInt32LE(40), stored: rec.readUInt32LE(36), offset: rec.readUInt32LE(32), check: rec.readUInt32LE(44) };
-    }
+    if (name === term) return record;
     if (term < name) {
       hi = mid;
       after = name;
@@ -394,7 +421,7 @@ function searchKey(reader, gen, term) {
       before = name;
     }
   }
-  return { term, before, after };
+  return { term, before, after, index: lo };
 }
 
 function readPostings(reader, gen, hit) {
@@ -461,8 +488,9 @@ function lookupOnce(reader, dir, queryTerms) {
       const { lesson, rarest } = fetchLesson(reader, gen, number);
       const matched = lesson.keywords.filter((k) => wanted.has(k));
       if (matched.some((k) => !totals.has(k))) throw new Damage('the index and a lesson disagree');
-      const enough = matched.length >= 2 || (lesson.keywords.length === 1 && matched.length === 1);
-      if (enough && matched.some((k) => totals.get(k) === rarest)) {
+      const rare = matched.some((k) => totals.get(k) <= MAX_RARE && !COMMON.has(k));
+      const several = matched.length >= 2 && (matched.some((k) => totals.get(k) === rarest) || terms(lesson.subject).every((t) => wanted.has(t)));
+      if (rare || several || (lesson.keywords.length === 1 && matched.length === 1)) {
         passing.push({ number, lesson, matched, weight: matched.reduce((s, k) => s + 1 / totals.get(k), 0) });
       }
     }
@@ -473,18 +501,62 @@ function lookupOnce(reader, dir, queryTerms) {
   }
 }
 
-export function lookup(reader, dir, queryTerms) {
+function twice(read) {
   try {
-    return lookupOnce(reader, dir, queryTerms);
+    return read();
   } catch (err) {
     if (!(err instanceof Missing)) throw err;
   }
   try {
-    return lookupOnce(reader, dir, queryTerms);
+    return read();
   } catch (err) {
     if (err instanceof Missing) throw new Damage(`a file of the live generation is missing: ${err.message}`);
     throw err;
   }
+}
+
+export const lookup = (reader, dir, queryTerms) => twice(() => lookupOnce(reader, dir, queryTerms));
+
+export function newest(reader, dir, limit) {
+  return twice(() => {
+    const gen = openGeneration(reader, dir);
+    if (!gen) return { total: 0, lessons: [] };
+    try {
+      const total = gen.manifest.lessons;
+      return { total, lessons: Array.from({ length: Math.min(total, limit) }, (_, n) => fetchLesson(reader, gen, n).lesson) };
+    } finally {
+      gen.close();
+    }
+  });
+}
+
+const PAST_KEYWORDS = '~';
+
+export function browse(reader, dir, prefix) {
+  return twice(() => {
+    const gen = openGeneration(reader, dir);
+    if (!gen) return { total: 0 };
+    try {
+      const end = (start) => searchKey(reader, gen, start + PAST_KEYWORDS).index;
+      const found = searchKey(reader, gen, prefix);
+      const exact = 'total' in found ? found : null;
+      const last = end(prefix);
+      const first = exact ? searchKey(reader, gen, `${prefix}\0`).index : found.index;
+      const branches = [];
+      for (let at = first; at < last; ) {
+        const key = readKey(reader, gen, at);
+        const branch = key.term.slice(0, prefix.length + 1);
+        const next = last - first <= MAX_BRANCHES ? at + 1 : end(branch);
+        if (next <= at) throw new Damage('key records are out of order');
+        branches.push(next === at + 1 ? { keyword: key.term, lessons: key.total } : { prefix: branch, keywords: next - at });
+        at = next;
+      }
+      const lessons = exact ? readPostings(reader, gen, exact).map((n) => fetchLesson(reader, gen, n).lesson) : [];
+      return { total: gen.manifest.lessons, held: exact?.total ?? 0, lessons, branches };
+    } finally {
+      gen.close();
+    }
+  });
 }
 
 function tryRead(path) {
