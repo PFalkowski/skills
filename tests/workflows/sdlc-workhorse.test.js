@@ -612,6 +612,107 @@ console.log('\na dead refuter is no verdict:')
           r.calls.filter(c => c.opts.label.startsWith('refute:') && c.prompt.includes(claim)).length === 2)
 }
 
+console.log('\ntiers.refuters escalates a claim from the cheapest refuter; without it nothing changes:')
+{
+  const LIST = [{ model: 'haiku', effort: 'low' }, { model: 'sonnet' }, { model: 'opus', effort: 'max' }]
+  const refutes = r => r.calls.filter(c => c.opts.label.startsWith('refute:'))
+  // `answers` maps a model to its verdict; a model without one returns nothing, like a dead agent.
+  const reviewing = (refuters, answers, summaries) => runWorkhorse({ args: baseArgs(refuters && { tiers: { refuters } }), agentFn: overriding(
+    { 'refute:': (p, o) => answers[o.model] ? { status: answers[o.model], evidence: `${o.model} evidence` } : null },
+    mkAgent({ reviews: { _single: summaries.map(summary => finding({ summary, severity: 'blocker' })) } })) })
+  const outcome = r => findingsOf(r).length ? 'confirmed' : r.mergeBlockedBy.some(b => /unadjudicated/.test(b)) ? 'unsettled' : 'refuted'
+
+  // Frozen from the script as it was before tiers.refuters existed.
+  const BEFORE = 'workspace sonnet/low, baseline opus/low, spec opus/high, claims:spec opus/medium, refute:1 opus/high, grill:r1 opus/high, ' +
+    'claims:sharpened spec opus/medium, plan:r1 opus/high, plan-review:r1 opus/high, claims:plan opus/medium, refute:1 opus/high, ' +
+    'decompose opus/high, split-check opus/high, refute:1 opus/high, answer opus/high, refute:1 opus/high, slice opus/medium, red:s1 opus/low, ' +
+    'red-check:s1 opus/high, guard:s1:red sonnet/low, green:s1 opus/low, guard:s1:green sonnet/low, review:s1 opus/high, refute:1 opus/high, ' +
+    'refute:1 opus/high, refute:1 opus/high, refute:1 opus/high, document opus/medium, retro opus/medium, record sonnet/low'
+  const untiered = await runWorkhorse({ args: baseArgs(), agentFn: overriding({
+    'claims:spec': () => ({ claims: [{ claim: 'the spec claim', whyLoadBearing: 'w', blastRadius: 'total' }] }),
+    'claims:plan': () => ({ claims: [{ claim: 'the plan claim', whyLoadBearing: 'w', blastRadius: 'total' }] }),
+    'refute:': p => /Claim: (the plan claim|the atom holds|finding 1)\n/.test(p) && !p.includes('ANSWER-EVIDENCE') ? { status: 'unverifiable', evidence: 'no runtime' }
+      : p.includes('Claim: finding 2\n') ? { status: 'refuted', evidence: 'guarded' } : p.includes('Claim: finding 3\n') ? null : undefined,
+    'answer': () => ({ answers: [{ id: 'C1', action: 'answered', evidence: 'ANSWER-EVIDENCE ran it' }] }),
+  }, mkAgent({ reviews: { _single: ['0', '1', '2', '3'].map(n => finding({ summary: `finding ${n}` })) } })) })
+  await t('without a list the run dispatches the same calls as before, in the same order, on the same models and efforts',
+    () => untiered.calls.map(c => `${c.opts.label} ${c.opts.model}/${c.opts.effort}`).join(', ') === BEFORE)
+  await t('...and neither logs nor records anything new', () => !untiered.logs.some(l => /Refuters:/.test(l)) && !('refutations' in untiered))
+
+  const many = Array.from({ length: 1000 }, (_, i) => `finding ${i} drops the last row`)
+  const summaryOf = c => c.prompt.match(/^Claim: (.*)$/m)[1]
+  const sampled = async texts => refutes(await reviewing(LIST, { haiku: 'confirmed', sonnet: 'confirmed' }, texts))
+    .filter(c => c.opts.model === 'sonnet').map(summaryOf).sort()
+  const spotted = await sampled(many)
+  await t(`about 5% of plain confirmations are spot-checked (${spotted.length} of ${many.length})`, () => spotted.length >= 30 && spotted.length <= 70)
+  await t('...chosen by the claim text alone, so a resumed run picks the same ones',
+    async () => (await sampled([...many].reverse())).join() === spotted.join())
+  const spot = spotted[0]
+  const plain = many.find(m => !spotted.includes(m))
+
+  const TWO = [LIST[0], LIST[2]]
+  for (const [refuters, text, answers, asked, expected] of [
+    [LIST, plain, { haiku: 'confirmed' }, 'haiku', 'confirmed'],
+    [LIST, plain, { haiku: 'refuted', sonnet: 'refuted' }, 'haiku,sonnet', 'refuted'],
+    [LIST, plain, { haiku: 'unverifiable', sonnet: 'unverifiable' }, 'haiku,sonnet', 'unsettled'],
+    [LIST, plain, { haiku: 'refuted', sonnet: 'confirmed', opus: 'confirmed' }, 'haiku,sonnet,opus', 'confirmed'],
+    [LIST, plain, { haiku: 'refuted', sonnet: 'confirmed', opus: 'refuted' }, 'haiku,sonnet,opus', 'refuted'],
+    [LIST, plain, { haiku: 'unverifiable', sonnet: 'refuted', opus: 'confirmed' }, 'haiku,sonnet,opus', 'confirmed'],
+    [LIST, plain, { sonnet: 'confirmed', opus: 'refuted' }, 'haiku,sonnet,opus', 'refuted'],
+    [LIST, plain, { opus: 'confirmed' }, 'haiku,sonnet,opus', 'confirmed'],
+    [LIST, plain, { haiku: 'refuted', sonnet: 'confirmed' }, 'haiku,sonnet,opus', 'unsettled'],
+    [TWO, plain, { haiku: 'refuted', opus: 'confirmed' }, 'haiku,opus', 'confirmed'],
+    [TWO, plain, { haiku: 'unverifiable', opus: 'refuted' }, 'haiku,opus', 'refuted'],
+    [TWO, plain, { haiku: 'refuted' }, 'haiku,opus', 'unsettled'],
+    [[LIST[0]], spot, { haiku: 'confirmed' }, 'haiku', 'confirmed'],
+    [LIST, spot, { haiku: 'confirmed', sonnet: 'confirmed' }, 'haiku,sonnet', 'confirmed'],
+    [LIST, spot, { haiku: 'confirmed', sonnet: 'refuted', opus: 'confirmed' }, 'haiku,sonnet,opus', 'confirmed'],
+    [LIST, spot, { haiku: 'confirmed', sonnet: 'refuted', opus: 'refuted' }, 'haiku,sonnet,opus', 'refuted'],
+    [TWO, spot, { haiku: 'confirmed', opus: 'refuted' }, 'haiku,opus', 'refuted'],
+  ]) {
+    const r = await reviewing(refuters, answers, [text])
+    const told = refuters.map(({ model }) => `${model} ${answers[model] || 'no verdict'}`).join(', ')
+    await t(`${text === spot ? 'spot check: ' : ''}${told} -> asks ${asked}, ${expected}`,
+      () => refutes(r).map(c => c.opts.model).join() === asked && outcome(r) === expected)
+  }
+
+  const split = await reviewing(LIST, { haiku: 'refuted', sonnet: 'confirmed', opus: 'refuted' }, [plain])
+  const single = await reviewing(null, { opus: 'confirmed' }, [plain])
+  await t('each refuter runs at its own effort, or at efforts.verify when it names none',
+    () => refutes(split).map(c => `${c.opts.label} ${c.opts.effort}`).join() === 'refute:1 low,refute:2 high,refute:3 max')
+  await t('every refuter gets the very prompt a single refuter gets, so none learns of another verdict',
+    () => new Set([...refutes(split), ...refutes(single)].map(c => c.prompt.replace(/\bh\d+\b/g, 'sha'))).size === 1)
+
+  const tally = await reviewing(TWO, { haiku: 'confirmed', opus: 'refuted' }, [plain, spot])
+  const refuterLines = r => r.logs.filter(l => /^Refuters: /.test(l))
+  await t('the run logs one line with claims per model, escalations, spot checks and overturned ones', () =>
+    refuterLines(tally).join() === 'Refuters: haiku 2 claim(s), opus 1 claim(s); 0 escalated; 1 spot-checked, 1 overturned' &&
+    refuterLines(split).join() === 'Refuters: haiku 1 claim(s), sonnet 1 claim(s), opus 1 claim(s); 1 escalated; 0 spot-checked, 0 overturned')
+  const dead = await reviewing(TWO, { haiku: 'confirmed' }, [spot])
+  await t('a spot check whose refuter died is not counted as overturned', () => /1 spot-checked, 0 overturned$/.test(refuterLines(dead).join()))
+  await t('the record keeps every vote with its model', () => JSON.stringify(split.refutations) === JSON.stringify([{ phase: 'Review', claim: plain,
+    spotCheck: false, votes: [{ model: 'haiku', status: 'refuted' }, { model: 'sonnet', status: 'confirmed' }, { model: 'opus', status: 'refuted' }] }]))
+
+  const gated = (answers, refuters = LIST) => runWorkhorse({ args: baseArgs({ tiers: { refuters } }), agentFn: overriding({
+    'refute:': (p, o) => { const a = answers(o); return a ? { status: a, evidence: `${o.model} evidence` } : null } },
+  mkClaimAgent({ claims: [plain], verdicts: {} })) })
+  const settled = await gated(o => ({ haiku: 'refuted', sonnet: 'confirmed', opus: 'confirmed' })[o.model])
+  await t('an escalated verdict is memoized: a later gate that extracts the same claim asks nobody', () => refutes(settled).length === 3)
+  let opusCalls = 0
+  const retried = await gated(o => o.model === 'opus' ? (opusCalls++ ? 'confirmed' : null) : 'refuted', TWO)
+  await t('a dead deciding refuter is not memoized: the later gate asks again and can hold the claim',
+    () => refutes(retried).map(c => c.opts.model).join() === 'haiku,opus,haiku,opus')
+  const refused = await gated(o => ({ haiku: 'refuted', sonnet: 'confirmed', opus: 'refuted' })[o.model])
+  await t('the planner is shown every vote on a refuted claim', () => ['vote refuted: haiku evidence', 'vote confirmed: sonnet evidence',
+    'vote refuted: opus evidence'].every(line => promptFor(refused, 'plan:r2').includes(line)))
+
+  for (const [what, refuters] of Object.entries({ 'an empty list': [], 'more than three refuters': [...LIST, { model: 'opus' }], 'a bare model name': ['sonnet'],
+    'a refuter without a model': [{ effort: 'low' }], 'a fable refuter': [{ model: 'sonnet' }, { model: 'fable' }],
+    'an unknown effort': [{ model: 'sonnet', effort: 'extreme' }], 'a list that is not a list': { model: 'sonnet' } })) {
+    await t(`${what} throws`, () => rejects(baseArgs({ tiers: { refuters } }), /tiers\.refuters must be/))
+  }
+}
+
 console.log('\na verdict on one slice is not reused for another:')
 {
   const r = await runWorkhorse({ args: baseArgs(), agentFn: overriding({
