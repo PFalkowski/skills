@@ -205,7 +205,7 @@ Give the refuters distinct angles, or they agree for the same reason:
 - **exploitability / blast radius** — granted the flaw is real and reachable, what does it actually cost? Does a caller already constrain the input?
 - **repro** — make it happen. A runnable case with real output is the strongest evidence a report can carry, and this is the one refuter that can *promote* a finding on it. Citing the exact source lines instead, without running anything, does not promote the finding — that is the substitution the finding-type rule (rule 2) forbids for anything a run could settle.
 
-Refuters run at the strongest tier available, **`opus`** by default (`tiers.refute` overrides), because a refuter that can't follow the call graph refutes nothing and rubber-stamps everything.
+Refuters run at the strongest tier available, **`opus`** by default (`tiers.refute` overrides), at **`high`** effort, set by the script, because a refuter that can't follow the call graph refutes nothing and rubber-stamps everything.
 
 ## Fingerprints — a closed vocabulary, not a hash
 

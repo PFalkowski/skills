@@ -181,6 +181,19 @@ console.log('rm targets must be guarded:')
   await t('every dispatched prompt carries the rm rule', () => r.dispatched.every(d => RULE.test(d.prompt)))
 }
 
+console.log('\nevery dispatch names its model and effort (#350):')
+{
+  const r = await run({ args: baseArgs([D()]), agentFn: mkAgent() })
+  const sent = r.dispatched.map(d => d.opts)
+  await t('every kind of agent was dispatched', () => ['edit:', 'check:'].every(k => sent.some(o => o.label.startsWith(k))))
+  await t('no dispatch leaves its model or effort to the machine default', () => {
+    const bare = sent.filter(o => !o.model || !o.effort).map(o => o.label)
+    if (bare.length) console.log('      no model or effort: ' + [...new Set(bare)].join(', '))
+    return bare.length === 0
+  })
+  await t('the checker runs at medium effort', () => sent.filter(o => o.label.startsWith('check:')).every(o => o.effort === 'medium'))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()

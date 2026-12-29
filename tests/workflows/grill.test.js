@@ -176,6 +176,20 @@ console.log('stamped output — every line says which run it belongs to:')
           r.dispatched.filter(d => /^(grill|verify)/.test(d.opts.label)).every(d => RULE.test(d.prompt)))
 }
 
+console.log('\nevery dispatch names its model and effort (#350):')
+{
+  const r = await runGrill({ args: baseArgs(), agentFn: mkAgent({ findings: [F()] }) })
+  const sent = r.dispatched.map(d => d.opts)
+  await t('every kind of agent was dispatched', () => ['house-rules', 'grill', 'verify:'].every(k => sent.some(o => o.label.startsWith(k))))
+  await t('no dispatch leaves its model or effort to the machine default', () => {
+    const bare = sent.filter(o => !o.model || !o.effort).map(o => o.label)
+    if (bare.length) console.log('      no model or effort: ' + [...new Set(bare)].join(', '))
+    return bare.length === 0
+  })
+  await t('the reviewer runs at high effort', () => sent.filter(o => o.label.startsWith('grill')).every(o => o.effort === 'high'))
+  await t('the verifier runs at high effort', () => sent.filter(o => o.label.startsWith('verify:')).every(o => o.effort === 'high'))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()

@@ -280,6 +280,20 @@ console.log('stamped output — every line says which run it belongs to:')
           seen.every(s => RULE.test(s.p)))
 }
 
+console.log('\nevery dispatch names its model and effort (#350):')
+{
+  const sent = []
+  const agentFn = mkAgent({ findings: [F()] })
+  await runHunt({ args: baseArgs(), agentFn: (prompt, opts) => { sent.push(opts); return agentFn(prompt, opts) } })
+  await t('every kind of agent was dispatched', () => ['hunter:', 'refute:'].every(k => sent.some(o => o.label.startsWith(k))))
+  await t('no dispatch leaves its model or effort to the machine default', () => {
+    const bare = sent.filter(o => !o.model || !o.effort).map(o => o.label)
+    if (bare.length) console.log('      no model or effort: ' + [...new Set(bare)].join(', '))
+    return bare.length === 0
+  })
+  await t('the refuter runs at high effort', () => sent.filter(o => o.label.startsWith('refute:')).every(o => o.effort === 'high'))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
 })()

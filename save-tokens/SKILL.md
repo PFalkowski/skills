@@ -22,15 +22,15 @@ On first use on a machine, unexplained usage, or a large initial prefix, read [M
 
 ### Send each job to the cheapest tier that does it
 
-Set `model` on every dispatch, never below the `CLAUDE.md` house worker tier, except the workers and `fix-pr` agents of a `Workflow` the [manager](../manager/SKILL.md) dispatches, single items included, which run on Sonnet. Read MACHINE-SETTINGS when inheritance/version precedence matters.
+Set `model` on every dispatch, never below the `CLAUDE.md` house worker tier, and `effort` on every dispatch that needs more than low. Read MACHINE-SETTINGS when inheritance/version precedence matters.
 
 | Tier | Work |
 |---|---|
-| Worker, low effort | Read-only discovery and mechanical changes verifiable by search/build: callers, renames, version bumps, formatting, log summaries |
-| Worker, medium (default) | Local engineering and tests: reproduced bugs, patterned features, module refactors |
-| Strongest available | Cross-cutting/hard-to-reverse decisions and adversarial work: plan/security review, unreproduced concurrency, public APIs, grading diffs |
+| Worker, low effort (default) | Discovery, mechanical changes and local engineering with tests: callers, renames, version bumps, formatting, log summaries, reproduced bugs, patterned features, module refactors |
+| Worker, medium | Engineering with open choices and nobody to ask, such as a `nights-watch` ticket; the retry after low effort skipped files or tests |
+| Strongest available, high | Cross-cutting/hard-to-reverse decisions and adversarial work: plan/security review, unreproduced concurrency, public APIs, grading diffs |
 
-When torn, take the lower row. Before escalation, fix vague briefs; low-effort briefs must specify action and return format. Full context + genuine failed reasoning needs a bigger model; skipped files/tests or incomplete work needs more effort. A failed attempt gets one retry, one row up. Workflow `agent()` and definitions support `effort`; plain dispatch uses model defaults.
+When torn, take the lower row. Before escalation, fix vague briefs; low-effort briefs must specify action and return format. Full context + genuine failed reasoning needs a bigger model; skipped files/tests or incomplete work needs more effort. A failed attempt gets one retry, one row up. Workflow `agent()`, agent definitions and the `Agent` tool all take `effort`; without one a subagent runs at `CLAUDE_CODE_SUBAGENT_EFFORT`, or at the session's effort when that is unset.
 
 ### Keep noise out of the context that thinks
 

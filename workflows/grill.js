@@ -149,7 +149,7 @@ const reviews = await parallel(lenses.map(concern => () => (async () => {
   try {
     const r = await agent(grillPrompt(concern),
       { label: concern ? `grill:${concern}` : 'grill', phase: 'Reviewers',
-        model: args.tiers?.review ?? 'opus', schema: FINDINGS,
+        model: args.tiers?.review ?? 'opus', effort: 'high', schema: FINDINGS,
         isolation: 'worktree' })   // reviewers run diffs and repro experiments — never in the user's tree
     // A dead agent returns null, and silence is not a clean review: without this the concern
     // would look covered, the ledger would mark the PR grilled, and the gate ran degraded.
@@ -192,7 +192,7 @@ const verified = await parallel(candidates.map(f => () => (async () => {
        in-repo or documentable claim, the exact lines or an authoritative reference, as before.
        ${NO_SPAWN} ${RM_RULE}`,
       { label: `verify:${norm(f.title).slice(0, 24)}`, phase: 'Verifiers',
-        model: args.tiers?.verify ?? 'opus', schema: VERDICT, isolation: 'worktree' })
+        model: args.tiers?.verify ?? 'opus', effort: 'high', schema: VERDICT, isolation: 'worktree' })
     // A dead verifier is not a verdict: an unverified finding must not post (the skill's rule —
     // speculation is not a finding) and must not vanish either. It blocks the ledger entry so
     // the next grill re-finds and re-verifies it.

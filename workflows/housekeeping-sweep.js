@@ -200,7 +200,7 @@ const perLens = await pipeline(
          never a path:line in its place; for a claim about this codebase, the exact path:line.
          ${NO_FIX} ${NO_SPAWN}`,
         { label: `verify:${norm(c.title).slice(0, 24)}`, phase: 'Verify',
-          model: args.tiers?.verify ?? 'opus', schema: VERDICT,
+          model: args.tiers?.verify ?? 'opus', effort: 'high', schema: VERDICT,
           ...(args.isolate ? { isolation: 'worktree' } : {}) })
       if (!v) { uncovered.push(`verify "${c.title}": verifier died — candidate unjudged`); return null }
       if (v.refuted) { refuted.push(`[${c.lens}] ${c.title} — ${v.why}`); return null }

@@ -6,7 +6,7 @@ export const meta = {
 // args: { startedAt: '12-02 18:58',
 //         items: [{ id: 'T1', kind: 'ticket', ticket: 12, instruction: 'fix the typo in README' },
 //                 { id: 'C1', kind: 'conflict', pr: 40, instruction: 'merge origin/main into the PR branch' }, ...],
-//         maxRounds: 4, local: true (one agent at a time, for a local-model session), tiers: { fix: 'sonnet', review: 'opus' } }
+//         maxRounds: 4, local: true (one agent at a time, for a local-model session), tiers: { fix: 'opus', review: 'opus' } }
 //
 // The manager's small-item sweep and conflict resolution, shipped so a conductor dispatches it
 // instead of writing it again. Each item gets one fixer in its own worktree; each PR then gets a
@@ -21,7 +21,7 @@ if (typeof args === 'string') {
 }
 
 const maxRounds = args.maxRounds ?? 4
-const fixModel = args.tiers?.fix ?? 'sonnet'
+const fixModel = args.tiers?.fix ?? 'opus'
 const reviewModel = args.tiers?.review ?? 'opus'
 
 const NO_SPAWN = `You are the ONLY agent on your task. You have no Agent, Task or Workflow tool — do
@@ -79,7 +79,7 @@ const failed = []
 phase('Fix')
 const items = args.items ?? []
 const fixStage = async it => {
-  const f = await agent(fixPrompt(it), { label: `fix:${it.id}`, phase: 'Fix', model: fixModel,
+  const f = await agent(fixPrompt(it), { label: `fix:${it.id}`, phase: 'Fix', model: fixModel, effort: 'low',
     schema: FIXED, isolation: 'worktree' })
   if (!f || !sha(f.head)) { failed.push({ id: it.id, why: 'fixer died or returned no head sha' }); return null }
   return { id: it.id, pr: f.pr, head: sha(f.head) }
@@ -91,14 +91,14 @@ const reviewStage = async st => {
   while (round < maxRounds) {
     round++
     const r = await agent(reviewPrompt(st.pr, head, round, prev),
-      { label: `review:${st.id}:${round}`, phase: 'Review', model: reviewModel, schema: REVIEWED,
+      { label: `review:${st.id}:${round}`, phase: 'Review', model: reviewModel, effort: 'high', schema: REVIEWED,
         isolation: 'worktree' })
     if (!r) { failed.push({ id: st.id, why: `reviewer died in round ${round}` }); return null }
     last = { reviewed: sha(r.head), blockers: r.blockers, verdict: r.verdict ?? '' }
     if (!last.blockers) break
     prev = head
     const f = await agent(fixReviewPrompt(st.pr, head),
-      { label: `fixpr:${st.id}:${round}`, phase: 'Review', model: fixModel, schema: FIXED,
+      { label: `fixpr:${st.id}:${round}`, phase: 'Review', model: fixModel, effort: 'low', schema: FIXED,
         isolation: 'worktree' })
     if (!f || !sha(f.head)) { failed.push({ id: st.id, why: `fix-pr died in round ${round}` }); return null }
     head = sha(f.head)
