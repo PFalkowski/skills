@@ -1,6 +1,6 @@
 # dream-versions: two versions of the dream's lessons store
 
-Does a new version of the [dream](../../../dream/SKILL.md) skill's lessons store make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? [dream-lessons](../dream-lessons/README.md) scored one version against the baselines, and its test pool is spent. This folder takes two pinned versions. **No session of this folder has run yet.**
+Does a new version of the [dream](../../../dream/SKILL.md) skill's lessons store make an agent recall more than the version on main, and how do both compare with a notes file, with Claude Code's own memory and with nothing? [dream-lessons](../dream-lessons/README.md) scored one version against the baselines, and its test pool is spent. This folder takes two pinned versions. The first scored suite, of 2026-12-29, is in [RESULTS.md](RESULTS.md); its version B is being revised and needs a run on the second pool.
 
 It holds no second copy of anything. The cases, the pinning and the declaration come from [palace-versions](../palace-versions/README.md), the lessons arm, its dream sessions and the baselines from dream-lessons, and the driver and the scorer from the platform. [plan.json](plan.json) records a hash of each file of another experiment it uses, directly or through that experiment's own freeze or seal, and a run is refused when one changed. The one exception is `palace-versions/plan.json`: that file changes when the palace versions are declared, and this folder uses its own plan instead. The platform's files are in `FROZEN.sha256`.
 
@@ -12,7 +12,7 @@ It holds no second copy of anything. The cases, the pinning and the declaration 
 | `notes` | `~/notes.md` |
 | `automem` | Claude Code's own memory |
 | `lessons-a` | version A: the scripts on main, pinned in [plan.json](plan.json) |
-| `lessons-b` | version B: a commit of another branch, pinned by `declare.py`; empty until then |
+| `lessons-b` | version B: a commit of another branch, pinned by `declare.py`; the plan holds the last one declared |
 
 A version is the folder `dream/scripts` of a commit, pinned by the commit and by a hash of its content. It is copied out of git and never read from a working tree. Each version's own scripts seed the store, run the prompt hook, write the digest and take the dream's commands. A lessons workload is five sessions with four dream sessions between them, and the dreams count in the arm's cost.
 
@@ -89,7 +89,7 @@ python3 benchmarks/value-bench/dream-versions/injections.py --state <state> --ru
 
 `declare.py` takes the arguments of the palace's and refuses for the same reasons, among them a version B with the scripts of version A. The suite is all 150 workloads of the level in five arms. When its model is not claude-opus-5-5, the production run is a seeded draw of 101 of those workloads in the two versions only, and only an interval below 0 blocks there.
 
-The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. It also checks the index at session start, and asks the hook for each needed fact in the words the fact is stored under. It fails when the hook does not show the value for those stored words. It does not fail when the hook shows nothing for the reworded prompts of L2 and L3, because a version may rightly show nothing there. The scripted agent also reads the line format of version A, so a failure there can be a fault of the agent and not of version B.
+The smoke after `declare.py` is the first time version B runs. It costs nothing, and it shows whether version B still takes the commands `add`, `find`, `forget`, `digest` and `hook`. It also checks the index at session start, and asks the hook for each needed fact in the words the fact is stored under. It fails when the hook does not show the value for those stored words. It does not fail when the hook shows nothing for the reworded prompts of L2 and L3, because a version may rightly show nothing there. The scripted agent reads a lesson line with its ID behind the rule, with the ID inside the brackets, or with none. Another format fails there as a fault of the agent, not of version B.
 
 | Calibrated on | Suite | Production run | Budget for the scored runs (1.5 times) |
 |---|---|---|---|
@@ -97,7 +97,7 @@ The smoke after `declare.py` is the first time version B runs. It costs nothing,
 | claude-sonnet-5-6 | $99.00 | $68.68 | $252 |
 | claude-opus-5-5 | $184.20 | none | $277 |
 
-These prices do not count the tokens of an index, which no run has measured. Claude Code bounds it: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
+The first suite cost $6.02 with an index of 3.5 KB in each session of version B. Claude Code bounds an index: of a text over [10,000 characters](https://code.claude.com/docs/en/hooks#json-output) a session gets a file path and a preview of at most 2,000 characters, while the cell record keeps the whole text.
 
 The size, the margin and alpha are those of [palace-versions](../palace-versions/README.md#scoring), and so is the power: 150 workloads show a true gain of 0.20 with a chance of 0.95 to 0.98 when A passes 0.15 to 0.60.
 

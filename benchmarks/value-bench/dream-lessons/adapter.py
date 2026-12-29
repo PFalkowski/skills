@@ -77,7 +77,8 @@ def lesson_row(rec, value):
 
 
 def parse_lessons(text):
-    return [m.groups() for m in re.finditer(r"^- \[[^\]]*\] (.*) \(([0-9a-f]{12})\)$", text, re.M)]
+    """(rule, id) of each lesson line. The id stands inside the brackets, or after the rule in older versions; the hook may print none."""
+    return [(m[2], m[1] or m[3]) for m in re.finditer(r"^- \[[^\]]*?([0-9a-f]{12})?\] (.*?)(?: \(([0-9a-f]{12})\))?$", text, re.M)]
 
 
 class Lessons(NoStore):

@@ -426,6 +426,12 @@ class LessonsStore(StoreCase):
         self.assertTrue(any(r["old"] for r in SMALL))
         self.assertEqual({store.recall(r).calls for r in SMALL}, {0})
 
+    def test_a_lesson_is_read_in_every_form_a_version_prints(self):
+        for text, row in (("- [2026-12-29 user] port: 41234 (6f5b43130781)", ("port: 41234", "6f5b43130781")),
+                          ("- [2026-12-29 user 6f5b43130781] port: 41234", ("port: 41234", "6f5b43130781")),
+                          ("- [2026-12-29 user] port: 41234", ("port: 41234", None))):
+            self.assertEqual(dla.parse_lessons(f"a framing line\n{text}\n1 more matched"), [row])
+
     def test_update_forget_and_residue(self):
         store = self.seeded()
         rec = SMALL[0]
